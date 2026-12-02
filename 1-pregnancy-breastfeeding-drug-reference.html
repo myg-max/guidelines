@@ -58,4 +58,10 @@ document.getElementById('cnt').innerHTML='Showing <b>'+L.length+'</b> of '+D.len
 document.getElementById('g').innerHTML=L.map(c=>'<div class="card"><h3>'+e(c.name)+'<span class="cat">'+e(c.cat)+'</span></h3><div class="al">'+e(c.alias)+'</div><div class="b2"><div class="b '+cl(c.preg)+'">PREGNANCY<b>'+e(c.preg)+'</b></div><div class="b '+cl(c.bf)+'">BREASTFEEDING<b>'+e(c.bf)+'</b></div></div>'+(c.dose?'<span class="doseb">Dose-dependent</span>':'')+'<p class="tx">'+e(c.text)+'</p>'+(c.alt?'<p class="alt">↗ <b>Safer alternative:</b> '+e(c.alt)+'</p>':'')+'<div class="src"><b>SOURCE</b> '+e(c.src)+'</div></div>').join('')}
 ['q','fp','fb'].forEach(i=>document.getElementById(i).oninput=r);
 document.getElementById('rs').onclick=()=>{q.value='';fp.value='';fb.value='';cat='';[...cats.children].forEach((x,i)=>x.classList.toggle('on',i===0));r()};r();
-</script></body></html>
+</script><script>
+/* Open external reference links in a new tab (requested by Dr. ElGendy, 2 Dec 2026) */
+(function(){function fix(a){if(a&&!a.target){a.target="_blank";a.rel="noopener";}}
+document.querySelectorAll('a[href^="http"]').forEach(fix);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
+</script>
+</body></html>
