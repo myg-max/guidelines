@@ -62,6 +62,39 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tab[aria-selected="true"] small{color:inherit;opacity:.85}
 
+/* Per-cancer accent palettes */
+.tab[data-id="cervix"]{--tc:#0b6e5d}
+.tab[data-id="endometrium"]{--tc:#5b2a86}
+.tab[data-id="ovary"]{--tc:#1e40af}
+.tab[data-id="vulva"]{--tc:#a21c5b}
+.tab[data-id="vagina"]{--tc:#c2410c}
+.tab[data-id="gtn"]{--tc:#8a6d00}
+.tab::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);margin-right:7px}
+.tab[aria-selected="true"]{background:var(--tc);border-color:var(--tc);color:#fff}
+.tab[aria-selected="true"]::before{background:#fff}
+#sec-cervix{--accent:#0b6e5d;--accent-soft:#e2f1ec}
+#sec-endometrium{--accent:#5b2a86;--accent-soft:#ece2f5}
+#sec-ovary{--accent:#1e40af;--accent-soft:#e3eafb}
+#sec-vulva{--accent:#a21c5b;--accent-soft:#f7e2ee}
+#sec-vagina{--accent:#c2410c;--accent-soft:#fdeadd}
+#sec-gtn{--accent:#8a6d00;--accent-soft:#f5eed7}
+@media (prefers-color-scheme: dark){
+  .tab[data-id="cervix"]{--tc:#2cb79b}
+  .tab[data-id="endometrium"]{--tc:#c9a2ef}
+  .tab[data-id="ovary"]{--tc:#7ea2f5}
+  .tab[data-id="vulva"]{--tc:#f06ba8}
+  .tab[data-id="vagina"]{--tc:#fb923c}
+  .tab[data-id="gtn"]{--tc:#e3c566}
+  .tab[aria-selected="true"]{color:#10201b}
+  .tab[aria-selected="true"]::before{background:#10201b}
+  #sec-cervix{--accent:#2cb79b;--accent-soft:#173b32}
+  #sec-endometrium{--accent:#c9a2ef;--accent-soft:#2f2145}
+  #sec-ovary{--accent:#7ea2f5;--accent-soft:#1a2440}
+  #sec-vulva{--accent:#f06ba8;--accent-soft:#40182c}
+  #sec-vagina{--accent:#fb923c;--accent-soft:#3d2412}
+  #sec-gtn{--accent:#e3c566;--accent-soft:#39301a}
+}
+
 /* Cancer section */
 .cancer{margin-top:26px}
 .cancer-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:12px}
