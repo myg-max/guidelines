@@ -434,7 +434,7 @@
           <li><a href="https://www.nice.org.uk/guidance/ng207" target="_blank" rel="noopener">NICE NG207 — Inducing labour (induction from 41+0; post-term is 42+0 or over)</a></li>
         </ul>
         <div class="fineprint">
-          <p><strong>Methods.</strong> Dating: Naegele's rule (LMP + 280 days); INTERGROWTH-21st CRL equation, GA (days) = 40.9041 + 3.21585 x sqrt(CRL) + 0.348956 x CRL (Papageorghiou et al., 2014); conception + 266 days, with embryo-transfer dates adjusted for embryo age. EFW from biometry: Hadlock equations (Hadlock et al., 1985), measurements in cm. Hadlock centiles: 50th centile ln(weight) = 0.578 + 0.332 x MA - 0.00354 x MA squared; the 3rd, 10th, 90th and 97th centiles are 0.75, 0.83, 1.17 and 1.25 times the 50th, which reproduces the published Table 1 values. A centile for a measured EFW is interpolated between those lines. The Hadlock table is printed to 40 weeks; values from 40+1 to 40+6 are extrapolated from the same equation.</p>
+          <p><strong>Methods.</strong> Dating: Naegele's rule (LMP + 280 days); INTERGROWTH-21st CRL equation, GA (days) = 40.9041 + 3.21585 x sqrt(CRL) + 0.348956 x CRL (Papageorghiou et al., 2014); conception + 266 days, with embryo-transfer dates adjusted for embryo age. EFW from biometry: Hadlock equations (Hadlock et al., 1985), measurements in cm. Hadlock centiles: 50th centile ln(weight) = 0.578 + 0.332 x MA - 0.00354 x MA squared; the 3rd, 10th, 90th and 97th centiles are 0.75, 0.83, 1.17 and 1.25 times the 50th, which reproduces the published Table 1 values to within 1 g. A centile for a measured EFW is interpolated between those lines. The Hadlock table is printed to 40 weeks; values from 40+1 to 40+6 are extrapolated from the same equation.</p>
           <p><strong>Please note:</strong> Hadlock is the default because NHS England asked English maternity units to stop using INTERGROWTH-21st EFW charts (December 2025), and RCOG GTG 31 was corrected in July 2026 to list Hadlock, WHO, FMF and GROW as supported. RCOG does not recommend one over the others, so always follow your own unit's current chart and protocol. INTERGROWTH-21st remains selectable for comparison only.</p>
         </div>
       </section>
@@ -551,7 +551,9 @@
       function centileText(c) {
         if (c < 0.1) return "<0.1th";
         if (c > 99.9) return ">99.9th";
-        return (Math.round(c * 10) / 10).toFixed(1).replace(/\.0$/, "") + "th";
+        var r = Math.round(c * 10) / 10, t = r.toFixed(1).replace(/\.0$/, ""), ip = Math.floor(r), suf = "th";
+        if (t.indexOf(".") < 0 && ip % 100 < 11 || t.indexOf(".") < 0 && ip % 100 > 13) { suf = ip % 10 === 1 ? "st" : ip % 10 === 2 ? "nd" : ip % 10 === 3 ? "rd" : "th"; }
+        return t + suf;
       }
 
       /* ---------- Hadlock EFW (cm in, grams out) ---------- */
