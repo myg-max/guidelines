@@ -99,7 +99,23 @@
       footer{ margin-top:28px; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.6; }
       .hidden{ display:none !important; }
     </style>
-  </head>
+  <style id="identity">
+/* Visual identity: prescription pad (accent palette unchanged; clinical content and logic untouched) */
+
+:root{--bg:#f3f5fa}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:0}
+h2{font-family:Georgia,"Times New Roman",serif}
+.panel{border-radius:8px;box-shadow:0 4px 16px rgba(30,64,175,.07)}
+.drug-btn{border-radius:6px}
+.result{border-radius:8px;border:1px dashed #b9c4e4;background:#fbfcff}
+.dose-big{font-size:1.5em}
+.row{border-bottom:1px dashed #d7deee}
+.badge{border-radius:4px;letter-spacing:.04em}
+.chip{border-radius:4px}
+input,select{border-radius:6px}
+
+</style>
+</head>
   <body>
     <div class="wrap">
       <h1>Obstetric Drug Dose Calculator</h1>
@@ -636,4 +652,3 @@
   
 
 </body></html>
-
