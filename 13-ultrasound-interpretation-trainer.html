@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ultrasound Interpretation Trainer | Dr. Mostafa ElGendy - MRCOG</title>
+    <style>
+      :root{
+        --bg:#f1f3f6; --card:#ffffff; --ink:#15211d; --muted:#5a6d66;
+        --accent:#3f4a5a; --accent-dark:#2b3340; --line:#d9dee6;
+        --good:#177245; --good-bg:#e5f4ec; --bad:#b3261e; --bad-bg:#fbeae9;
+        --warn-bg:#fdf3e0; --warn-line:#e3c98a; --warn-ink:#6b5312;
+        --chip:#e6eaf0; --scan:#000000;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1218; --card:#181c25; --ink:#e9f0ec; --muted:#9db3aa;
+          --accent:#9fb0c8; --accent-dark:#9fb0c8; --line:#2b3140;
+          --good:#4cc07f; --good-bg:#123324; --bad:#ff8a80; --bad-bg:#3a1a17;
+          --warn-bg:#33290f; --warn-line:#6d5a24; --warn-ink:#ecd28a;
+          --chip:#222836;
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        line-height:1.5;}
+      .wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+      h1{font-size:1.55rem;line-height:1.2;margin:6px 0 4px;letter-spacing:-.01em}
+      .sub{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+      .disclaimer{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+        border-radius:10px;padding:12px 14px;font-size:.93rem;margin:0 0 16px}
+      .disclaimer strong{font-weight:700}
+      .controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+      .chip{appearance:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+        border-radius:999px;padding:9px 14px;font-size:.92rem;min-height:40px;cursor:pointer}
+      .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+      .mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+      .btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;
+        border-radius:10px;padding:11px 16px;font-size:.95rem;font-weight:600;min-height:44px;cursor:pointer}
+      .btn.secondary{background:transparent;color:var(--accent-dark)}
+      @media (prefers-color-scheme: dark){.btn.secondary{color:var(--accent)}}
+      .btn:disabled{opacity:.45;cursor:default}
+      .statusbar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+      .statusbar .pos{font-weight:700}
+      .statusbar .score{color:var(--muted);font-size:.95rem}
+      .statusbar .score b{color:var(--ink)}
+      .track{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;margin:0 0 16px}
+      .track>div{height:100%;background:var(--accent);width:0;transition:width .3s ease}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+      .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+      .tag{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+        border-radius:6px;padding:3px 8px;background:var(--chip);color:var(--muted)}
+      .tag.abn{background:var(--bad-bg);color:var(--bad)}
+      .tag.nor{background:var(--good-bg);color:var(--good)}
+      .scenario{font-size:1.02rem;margin:0 0 12px}
+      .scanbox{background:var(--scan);border-radius:10px;overflow:hidden;margin:0 0 14px}
+      .scanbox img{display:block;width:100%;height:auto}
+      .scanbox svg{display:block;width:100%;height:auto}
+      .question{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+      .options{display:grid;gap:9px}
+      .opt{appearance:none;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+        border-radius:10px;padding:13px 14px;font-size:1rem;min-height:48px;cursor:pointer;width:100%}
+      .opt:hover:not(:disabled){border-color:var(--accent)}
+      .opt:disabled{cursor:default;opacity:1}
+      .opt.correct{border-color:var(--good);background:var(--good-bg);font-weight:600}
+      .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+      .opt .mark{font-weight:800;margin-right:6px}
+      .feedback{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+      .feedback.show{display:block}
+      .verdict{font-weight:800;font-size:1.05rem;margin:0 0 8px}
+      .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
+      .feedback h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 4px}
+      .feedback p{margin:0 0 6px}
+      .source{font-size:.9rem;color:var(--muted)}
+      .source b{color:var(--ink)}
+      .srclinks a{color:var(--accent);text-decoration:none;white-space:nowrap}
+      .srclinks a:hover{text-decoration:underline}
+      .nextrow{margin-top:16px;display:flex;justify-content:flex-end}
+      .summary h2{margin:0 0 6px;font-size:1.3rem}
+      .bigscore{font-size:2rem;font-weight:800;margin:4px 0}
+      .review-item{border-top:1px solid var(--line);padding:12px 0}
+      .review-item:first-of-type{border-top:none}
+      .review-item .rq{font-weight:700;margin:0 0 2px}
+      .review-item p{margin:2px 0;font-size:.95rem}
+      .review-item .yours{color:var(--bad)} .review-item .right{color:var(--good)}
+      .hidden{display:none !important}
+      footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:.9rem}
+      footer .credit{color:var(--ink);font-weight:600}
+      @media (prefers-reduced-motion: reduce){.track>div{transition:none}}
+    
+      .byline{margin:4px 0 12px;font-size:.88rem;color:var(--muted)}
+      h1{border-bottom:3px solid var(--accent);padding-bottom:6px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Ultrasound Interpretation Trainer</h1>
+      <p class="byline"><strong>By Dr. Mostafa ElGendy - MRCOG</strong> · Last reviewed: December 2026 · Referenced to NICE NG126 / NG201 / NG12 / NG88, FASP and RCOG GTG 21, 27a, 31, 38 and 62.</p>
+      <p class="sub">Obstetric and gynaecological scan cases — identify the structure or finding, then check yourself against the explanation.</p>
+
+      <div class="disclaimer" role="note">
+        <strong>Clinician disclaimer:</strong> This is a training aid for doctors and sonographers. It is
+        <strong>not a substitute for supervised scanning practice, formal training or your local protocol</strong>.
+        All scan images are computer-generated training illustrations, not real patient scans, and still images
+        cannot replace a real-time examination.
+      </div>
+
+      <div class="controls" id="filters" role="group" aria-label="Filter cases">
+        <button class="chip" data-filter="all" aria-pressed="true">All cases</button>
+        <button class="chip" data-filter="ft" aria-pressed="false">First trimester</button>
+        <button class="chip" data-filter="anomaly" aria-pressed="false">Anomaly scan</button>
+        <button class="chip" data-filter="third" aria-pressed="false">Third trimester</button>
+        <button class="chip" data-filter="gynae" aria-pressed="false">Gynaecology</button>
+        <button class="chip" data-filter="normal" aria-pressed="false">Normal only</button>
+        <button class="chip" data-filter="abnormal" aria-pressed="false">Abnormal only</button>
+      </div>
+      <div class="mode-row">
+        <button class="btn secondary" id="randomBtn" type="button">Random quiz — 10 cases</button>
+        <button class="btn secondary" id="restartBtn" type="button">Restart</button>
+      </div>
+
+      <div class="statusbar">
+        <span class="pos" id="posLabel">Case 1 of 29</span>
+        <span class="score" id="scoreLabel">Score: <b>0 / 0</b></span>
+      </div>
+      <div class="track" aria-hidden="true"><div id="progressFill"></div></div>
+
+      <section class="card" id="caseCard" aria-live="polite">
+        <div class="tags" id="caseTags"></div>
+        <p class="scenario" id="caseScenario"></p>
+        <div class="scanbox" id="scanBox"></div>
+        <p class="question" id="caseQuestion"></p>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedbackBox">
+          <p class="verdict" id="verdictText"></p>
+          <h3>What to look for</h3>
+          <p id="lookText"></p>
+          <h3>Explanation</h3>
+          <p id="explainText"></p>
+          <p class="source" id="sourceText"></p>
+          <div class="nextrow">
+            <button class="btn" id="nextBtn" type="button">Next case</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card summary hidden" id="summaryCard">
+        <h2>Session complete</h2>
+        <p class="bigscore" id="finalScore"></p>
+        <p id="finalMsg"></p>
+        <div id="reviewBox"></div>
+        <div class="nextrow">
+          <button class="btn" id="againBtn" type="button">Start again</button>
+        </div>
+      </section>
+
+      <footer>
+        <p class="credit">Made by Dr. Mostafa ElGendy - MRCOG</p>
+        <p>Teaching cases referenced to RCOG Green-top Guidelines, NICE guidelines and the NHS Fetal Anomaly Screening Programme (FASP) standards. Always confirm findings against the current guideline and your local protocol.</p>
+      </footer>
+    </div>
+
+    <script src="13-img-1.js"></script>
+    <script src="13-img-2.js"></script>
+    <script src="13-img-3.js"></script>
+    <script src="13-img-4.js"></script>
+    <script src="13-img-5.js"></script>
+    <script src="13-img-6.js"></script>
+    <script>
+    "use strict";
+    /* ---------- Doppler waveform traces (drawn, not photographed) ---------- */
+    function waveSVG(kind){
+      var W=640,H=230,base=185,cycles=5,cw=W/cycles,i,x,d;
+      if(kind==="normal"){
+        d="M0,"+(base-58);
+        for(i=0;i<cycles;i++){
+          x=i*cw;
+          d+=" C "+(x+cw*0.10)+","+(base-150)+" "+(x+cw*0.20)+","+(base-158)+" "+(x+cw*0.30)+","+(base-150)
+            +" C "+(x+cw*0.42)+","+(base-138)+" "+(x+cw*0.50)+","+(base-96)+" "+(x+cw*0.66)+","+(base-70)
+            +" C "+(x+cw*0.82)+","+(base-60)+" "+(x+cw*0.92)+","+(base-58)+" "+(x+cw)+","+(base-58);
+        }
+        d+=" L "+W+","+base+" L 0,"+base+" Z";
+      }else{
+        d="M0,"+base;
+        for(i=0;i<cycles;i++){
+          x=i*cw;
+          d+=" C "+(x+cw*0.08)+","+(base-120)+" "+(x+cw*0.16)+","+(base-158)+" "+(x+cw*0.24)+","+(base-156)
+            +" C "+(x+cw*0.32)+","+(base-152)+" "+(x+cw*0.40)+","+base+" "+(x+cw*0.52)+","+base
+            +" L "+(x+cw)+","+base;
+        }
+        d+=" Z";
+      }
+      return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Umbilical artery spectral Doppler trace">'
+        +'<rect width="'+W+'" height="'+H+'" fill="#000"/>'
+        +'<g stroke="#2c2c2c" stroke-width="1">'
+        +'<line x1="0" y1="45" x2="'+W+'" y2="45"/><line x1="0" y1="95" x2="'+W+'" y2="95"/><line x1="0" y1="140" x2="'+W+'" y2="140"/>'
+        +'</g>'
+        +'<path d="'+d+'" fill="#e8e8e8" opacity="0.92"/>'
+        +'<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="#8a8a8a" stroke-width="1.5"/>'
+        +'</svg>';
+    }
+
+    /* ---------- Case bank ---------- */
+    var CATNAMES={ft:"First trimester",anomaly:"Anomaly scan 18–20+6",third:"Third trimester",gynae:"Gynaecology"};
+    var CASES=[
+    {cat:"ft",type:"normal",img:"assets/us-viable-iup.webp",alt:"Early intrauterine gestational sac containing an embryo and a round yolk sac",
+     title:"Viable intrauterine pregnancy",
+     scenario:"A 26-year-old attends for a first scan at 8 weeks by dates with mild nausea. This transvaginal image is obtained; on real-time scanning a fetal heartbeat is seen.",
+     q:"Which description best fits this scan?",
+     options:["A viable intrauterine pregnancy — gestational sac in the uterus containing an embryo and yolk sac","An anembryonic pregnancy (empty sac)","A tubal ectopic pregnancy","A complete hydatidiform mole"],
+     answer:0,
+     look:"Confirm the sac is inside the uterine cavity (surrounded by myometrium), then look for a yolk sac and an embryo within it. Cardiac activity is assessed on real-time scanning or M-mode — never diagnose viability from a still image alone.",
+     explain:"An intrauterine sac containing a yolk sac and embryo, with a heartbeat, is a viable intrauterine pregnancy. The yolk sac is the first structure seen inside the sac and confirms it is a true gestational sac rather than a pseudosac. When viability is in doubt, NICE advises looking for the heartbeat first, then measuring the crown–rump length, and only measuring the mean sac diameter if no fetal pole is visible.",
+     source:"NICE NG126 — Ectopic pregnancy and miscarriage: diagnosis and initial management"},
+    {cat:"ft",type:"normal",img:"assets/us-crl.webp",alt:"First-trimester fetus in mid-sagittal profile inside the gestational sac",
+     title:"Crown–rump length for dating",
+     scenario:"A woman with uncertain dates attends her booking scan. The fetus is shown in a mid-sagittal section, in a neutral position, filling most of the screen.",
+     q:"What is this view used for?",
+     options:["Measuring the crown–rump length (CRL) to date the pregnancy","Measuring the biparietal diameter","Measuring the femur length","Assessing the outflow tracts"],
+     answer:0,
+     look:"The fetus must lie in a true mid-sagittal plane, neither flexed nor extended, with the full length visible. Callipers go on the crown and the rump, excluding the yolk sac and limbs. The CRL is the longest straight length of the embryo/fetus.",
+     explain:"CRL is the most accurate ultrasound measurement for dating a pregnancy and is used at the booking/dating scan, offered between 10+0 and 13+6 weeks. Once the CRL exceeds 84 mm it can no longer be used for dating and head circumference is used instead. The same mid-sagittal plane, at CRL 45–84 mm, is used for the nuchal translucency measurement in combined screening.",
+     source:"NICE NG201 — Antenatal care; NHS FASP first-trimester screening standards"},
+    {cat:"ft",type:"abnormal",img:"assets/us-ectopic.webp",alt:"Adnexal ring-like mass sitting beside an ovary with small follicles; the uterus is empty",
+     title:"Tubal ectopic pregnancy",
+     scenario:"A 30-year-old with 6 weeks of amenorrhoea and left iliac fossa pain has a positive pregnancy test. Transvaginal scan: the uterus is empty, and this adnexal view is obtained next to the ovary.",
+     q:"What is the most likely diagnosis?",
+     options:["Tubal ectopic pregnancy","Corpus luteum of pregnancy","Simple ovarian cyst","A pseudosac of an intrauterine pregnancy"],
+     answer:0,
+     look:"First prove the uterus is empty. Then find the ovary and look beside it: an inhomogeneous adnexal mass (the 'blob sign'), or a mass with a gestational-sac-like ring, that moves separately from the ovary on probe pressure is an ectopic until proven otherwise. Look for free fluid in the pouch of Douglas.",
+     explain:"Most ectopic pregnancies are tubal and appear as an adnexal mass separate from the ovary; a definite extrauterine sac with a yolk sac or embryo is diagnostic but is seen in a minority. The key discriminator from a corpus luteum is location: the corpus luteum is within the ovary and moves with it, whereas an ectopic mass sits beside the ovary and slides separately.",
+     source:"RCOG Green-top Guideline No. 21 — Diagnosis and Management of Ectopic Pregnancy"},
+    {cat:"ft",type:"abnormal",img:"assets/us-molar.webp",alt:"Uterus filled with a snowstorm pattern of innumerable tiny cystic vesicles and no fetus",
+     title:"Complete hydatidiform mole",
+     scenario:"A 24-year-old presents at 11 weeks with severe hyperemesis and vaginal bleeding. The uterus feels large for dates and the serum hCG is very high. This is the uterine view.",
+     q:"What does this image show?",
+     options:["Complete hydatidiform mole","Missed miscarriage","Uterine fibroids","Twin pregnancy"],
+     answer:0,
+     look:"The uterine cavity is filled with echogenic tissue containing innumerable small cystic spaces — the classic vesicular 'snowstorm' or 'bunch of grapes' pattern of swollen chorionic villi. In a complete mole there is no fetus and no normal gestational sac.",
+     explain:"A complete mole is an androgenetic conception with diffuse villous hydrops and trophoblastic proliferation and no fetal tissue. Ultrasound is suggestive but histology of evacuated tissue is diagnostic, and all cases must be registered with a gestational trophoblastic disease centre for hCG follow-up because of the risk of persistent trophoblastic neoplasia.",
+     source:"RCOG Green-top Guideline No. 38 — Gestational Trophoblastic Disease"},
+    {cat:"ft",type:"abnormal",img:"assets/us-subchorionic.webp",alt:"Gestational sac with a crescent-shaped dark collection lifting the chorion along one side",
+     title:"Subchorionic haematoma",
+     scenario:"A 29-year-old at 9 weeks presents with light vaginal bleeding. A live embryo is seen in the sac, and this crescent-shaped collection is noted alongside it.",
+     q:"What is the collection?",
+     options:["Subchorionic haematoma","Placenta praevia","A second gestational sac (vanishing twin)","Molar change in the placenta"],
+     answer:0,
+     look:"A crescent of blood — echogenic when fresh, becoming darker as it organises — sits between the chorion and the uterine wall, lifting the membranes off the wall. Check the embryo is alive and note the size of the haematoma relative to the sac.",
+     explain:"Subchorionic haematoma is bleeding beneath the chorion and is a common ultrasound finding in women presenting with first-trimester bleeding. Most resolve and the pregnancy continues; larger haematomas are associated with a higher risk of miscarriage and later placental complications, so follow-up is arranged clinically. There is no specific drug treatment of proven benefit.",
+     source:"NICE NG126 — Ectopic pregnancy and miscarriage: diagnosis and initial management"},
+    {cat:"ft",type:"abnormal",img:"assets/us-empty-sac.webp",alt:"Large round completely empty gestational sac with no yolk sac or embryo",
+     title:"Anembryonic pregnancy",
+     scenario:"Transvaginal scan for a woman who should be 9 weeks by a certain LMP. The gestational sac is well formed but, as shown, completely empty. The mean sac diameter measures 28 mm.",
+     q:"How should this be interpreted?",
+     options:["Anembryonic pregnancy (a form of miscarriage) — the sac is ≥25 mm with no fetal pole","A normal 5-week pregnancy — simply rescan in a fortnight as routine","An ectopic pregnancy","A pseudosac"],
+     answer:0,
+     look:"Measure the mean sac diameter in three planes and search the whole sac carefully for a yolk sac or fetal pole. An empty sac is only diagnostic of pregnancy failure once it reaches the validated size threshold.",
+     explain:"On transvaginal scanning, a mean gestational sac diameter of 25 mm or more with no fetal pole meets the NICE criterion for diagnosing miscarriage (anembryonic pregnancy); below 25 mm the scan must be repeated after a minimum of 7 days. Likewise, a CRL of 7 mm or more with no heartbeat is diagnostic. Because no single scan is 100% accurate, NICE advises a second opinion and/or a repeat scan before final confirmation where there is any doubt.",
+     source:"NICE NG126 — Ectopic pregnancy and miscarriage: diagnosis and initial management"},
+    {cat:"anomaly",type:"normal",img:"assets/us-head-normal.webp",alt:"Axial transventricular section of a fetal head with midline, cavum septum pellucidum and choroid-filled ventricles",
+     title:"Normal transventricular plane of the head",
+     scenario:"Routine anomaly scan at 19+5 weeks. This is the standard transventricular section of the fetal head used for the head circumference.",
+     q:"Which statement about this view is correct?",
+     options:["It is normal — the ventricles are filled by echogenic choroid plexus and the atrium measures under 10 mm","It shows ventriculomegaly","It shows holoprosencephaly","It shows anencephaly"],
+     answer:0,
+     look:"Check the landmarks in order: intact skull, midline falx, the cavum septum pellucidum as a box-like structure anteriorly, and the lateral ventricle with its echogenic choroid plexus. The atrial width is measured at the glomus of the choroid plexus, inner wall to inner wall, perpendicular to the ventricular axis.",
+     explain:"This is the FASP transventricular plane. The choroid plexus normally fills much of the ventricle at this gestation, which must not be mistaken for a mass or clot. An atrial measurement below 10 mm is normal; 10 mm or more is ventriculomegaly and requires referral for further assessment.",
+     source:"NHS FASP — 18+0 to 20+6 week fetal anomaly scan base menu and standards"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-anencephaly.webp",alt:"Fetal face with prominent bulging orbits and no cranial vault above the level of the eyes",
+     title:"Anencephaly",
+     scenario:"Anomaly scan at 20 weeks. The sonographer cannot obtain a head circumference. This coronal view of the fetal face and head is obtained.",
+     q:"What is the diagnosis?",
+     options:["Anencephaly","Ventriculomegaly","Encephalocoele","Normal head — the plane is simply oblique"],
+     answer:0,
+     look:"Trace the skull outline: above the orbits there is no cranial vault, no normal cerebral hemispheres, and the prominent orbits give the classic 'frog-eye' appearance, with irregular angiomatous tissue where the vault should be.",
+     explain:"Anencephaly is failure of closure of the rostral neural tube with absence of the cranial vault and cerebral hemispheres; it is incompatible with life and is one of the conditions screened for in the FASP base menu. It can be recognised from the late first trimester onwards. Care is a sensitive discussion of options, including continuation of pregnancy with a palliative birth plan or termination, per parental wishes.",
+     source:"NHS FASP — fetal anomaly screening programme handbook (base menu conditions)"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-ventriculomegaly.webp",alt:"Axial head section with a markedly dilated fluid-filled lateral ventricle and choroid plexus dangling within it",
+     title:"Ventriculomegaly",
+     scenario:"Anomaly scan at 20+2 weeks. On the transventricular section, the atrium of the far lateral ventricle measures 13 mm and the choroid plexus hangs down within the fluid.",
+     q:"What is this finding called?",
+     options:["Ventriculomegaly","Normal variant — no action needed","Holoprosencephaly","Dandy–Walker malformation"],
+     answer:0,
+     look:"Measure the atrium at the glomus of the choroid plexus, on-to-on, perpendicular to the long axis of the ventricle. In dilatation the choroid 'dangles' away from the medial wall instead of filling the ventricle. Always measure both ventricles and check the rest of the anatomy, including the posterior fossa.",
+     explain:"An atrial width of 10 mm or more is ventriculomegaly (10–12 mm is usually classed mild, 13–15 mm moderate, above 15 mm severe) and is a FASP reportable finding requiring referral to fetal medicine. It is associated with aneuploidy, congenital infection, and other structural anomalies, so a detailed scan, infection screen and an offer of diagnostic testing form part of the assessment.",
+     source:"NHS FASP — fetal anomaly scan standards (ventriculomegaly ≥10 mm is reportable and referred)"},
+    {cat:"anomaly",type:"normal",img:"assets/us-spine-normal.webp",alt:"Sagittal section of a fetal spine showing two parallel rows of ossification centres with intact skin covering",
+     title:"Normal fetal spine",
+     scenario:"Anomaly scan at 19+6 weeks. This sagittal section shows the full length of the fetal spine down to the sacrum.",
+     q:"Which feature confirms this spine is normal in this plane?",
+     options:["Two parallel lines of ossification centres with a continuous, intact skin line over the whole back","The spine cannot be assessed in a sagittal plane","A cystic sac at the sacrum","Splaying of the posterior ossification centres"],
+     answer:0,
+     look:"Follow the two parallel rows of bright ossification centres from neck to sacrum — they should stay parallel and evenly spaced — then check the skin line overlying the back is continuous and unbroken along its whole length.",
+     explain:"The FASP base menu requires a sagittal view of the spine including the sacrum and the overlying skin. Parallel posterior elements with intact skin exclude an open spinal defect in that plane; the spine is also checked in transverse section, where the three ossification centres should form a closed triangle.",
+     source:"NHS FASP — 18+0 to 20+6 week fetal anomaly scan base menu"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-spina-bifida.webp",alt:"Fetal spine with a cystic sac protruding through a defect at the lower end of the vertebral column",
+     title:"Open spina bifida (myelomeningocoele)",
+     scenario:"Anomaly scan at 20+1 weeks. Sweeping down the spine, the posterior elements at the lumbosacral level splay apart and this sac is seen protruding from the back.",
+     q:"What is the diagnosis?",
+     options:["Open spina bifida with myelomeningocoele","Normal sacrum","Sacrococcygeal teratoma","Spina bifida occulta"],
+     answer:0,
+     look:"In transverse section the posterior ossification centres splay into a U or V shape instead of converging; the skin line is interrupted and a thin-walled cystic sac containing neural tissue or CSF protrudes. Then examine the head: frontal bone scalloping ('lemon sign') and a small, curved cerebellum ('banana sign') reflect the associated Chiari II malformation.",
+     explain:"Open spina bifida results from failure of neural tube closure and is a FASP base-menu condition. Most cases are detected at the anomaly scan through the spinal defect and the cranial signs. Periconception folic acid reduces the risk of neural tube defects. Referral to fetal medicine and paediatric neurosurgery planning is required.",
+     source:"NHS FASP — fetal anomaly screening programme handbook (base menu conditions)"},
+    {cat:"anomaly",type:"normal",img:"assets/us-heart-normal.webp",alt:"Four-chamber view of a fetal heart with four equal chambers divided by an intact crux",
+     title:"Normal four-chamber view",
+     scenario:"Anomaly scan at 20+0 weeks. This is the four-chamber view of the fetal heart, obtained in a transverse section of the chest.",
+     q:"Which statement is correct?",
+     options:["Normal — four chambers of equal size with an intact crux, the heart occupying about a third of the chest","Abnormal — this is a hypoplastic left heart","Abnormal — atrioventricular septal defect","The view is inadequate because the outflow tracts are not shown"],
+     answer:0,
+     look:"Work through the checklist: situs and axis (apex to the left, ~45°), heart about one third of the chest, four chambers with ventricles of equal size forming the apex, an intact crux where the septa and AV valves meet, and two AV valves opening in real time, the tricuspid inserting slightly more apically than the mitral.",
+     explain:"A normal four-chamber view excludes many major cardiac anomalies, but it is not the whole cardiac examination: the FASP cardiac protocol also requires the outflow tracts (aorta and pulmonary artery) and the three-vessel/trachea view, because lesions such as transposition have a normal four-chamber view.",
+     source:"NHS FASP — fetal cardiac protocol, 18+0 to 20+6 week anomaly scan"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-hlhs.webp",alt:"Four-chamber view in which the chambers on one side are large and fluid-filled while the other side fails to form normal chambers",
+     title:"Hypoplastic left heart syndrome",
+     scenario:"Anomaly scan at 20+3 weeks. The overall size of the heart in the chest looks near normal, but on this four-chamber view the chambers are strikingly unequal.",
+     q:"What is the most likely diagnosis?",
+     options:["Hypoplastic left heart syndrome","Normal four-chamber view","Atrioventricular septal defect","Ebstein anomaly"],
+     answer:0,
+     look:"Compare the two sides of the heart. The right ventricle is dominant and forms the apex, while the left ventricle is tiny and slit-like and does not reach the apex, with a small left atrium. Beware: overall heart size is often normal, so the abnormality is missed if you do not specifically compare ventricular size.",
+     explain:"In hypoplastic left heart syndrome the left-sided structures (mitral valve, left ventricle, aortic valve and ascending aorta) are underdeveloped and the systemic circulation is duct-dependent after birth. It is a FASP base-menu cardiac condition; suspected cases need urgent referral to fetal cardiology for confirmation, counselling and delivery planning at a cardiac surgical centre.",
+     source:"NHS FASP — fetal cardiac protocol (base menu cardiac conditions)"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-omphalocele.webp",alt:"Transverse abdominal section with a membrane-covered midline mass containing bowel, the cord inserting onto it",
+     title:"Omphalocoele (exomphalos)",
+     scenario:"Anomaly scan at 19+4 weeks. A mass protrudes from the front of the fetal abdomen in the midline, and the umbilical cord is seen inserting onto the mass.",
+     q:"What is this abdominal wall defect?",
+     options:["Omphalocoele (exomphalos)","Gastroschisis","Physiological gut herniation","Bladder exstrophy"],
+     answer:0,
+     look:"Three features make the diagnosis: the defect is midline, the herniated contents (bowel, and often liver) are covered by a smooth membrane, and the umbilical cord inserts onto the sac itself rather than into the abdomen.",
+     explain:"Omphalocoele is a midline defect with herniation into the cord, covered by a membrane of peritoneum and amnion. Unlike gastroschisis it has a significant association with chromosomal abnormalities (notably trisomies 13 and 18) and other structural anomalies, so a detailed scan and an offer of diagnostic testing are part of the work-up. Physiological herniation, by contrast, resolves by about 12 weeks and is not seen at the anomaly scan.",
+     source:"NHS FASP — fetal anomaly screening programme handbook (base menu conditions)"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-gastroschisis.webp",alt:"Loops of bowel floating freely in the amniotic fluid beside the fetal abdomen with no covering membrane",
+     title:"Gastroschisis",
+     scenario:"Anomaly scan at 20+4 weeks. Beside the fetal abdomen, loops of bowel are seen floating freely in the amniotic fluid. The cord insertion into the abdomen looks normal.",
+     q:"What is this abdominal wall defect?",
+     options:["Gastroschisis","Omphalocoele (exomphalos)","Limb–body wall complex","Umbilical hernia"],
+     answer:0,
+     look:"The bowel loops have no covering membrane and float freely in the fluid, giving a 'cauliflower' cluster. The defect is small and typically to the right of a normally inserted umbilical cord — the opposite pattern to omphalocoele, which is midline, membrane-covered, with the cord on the sac.",
+     explain:"Gastroschisis is a paraumbilical (usually right-sided) full-thickness defect with evisceration of bowel, most common in young mothers. It is not usually associated with chromosomal abnormality, but the exposed bowel is at risk of damage and the fetus of growth restriction, so serial growth surveillance and delivery planning with paediatric surgery are required.",
+     source:"NHS FASP — fetal anomaly screening programme handbook (base menu conditions)"}
+    ];
+
+    CASES.push(
+    {cat:"anomaly",type:"abnormal",img:"assets/us-double-bubble.webp",alt:"Two round fluid-filled circles side by side in the fetal upper abdomen — the double bubble sign",
+     title:"Duodenal atresia — double bubble",
+     scenario:"A scan at 28 weeks for polyhydramnios shows this transverse section of the fetal upper abdomen: two fluid-filled circles of similar size, side by side.",
+     q:"What does the 'double bubble' sign indicate?",
+     options:["Duodenal atresia","A normal stomach and gallbladder","Jejunal atresia","A choledochal cyst"],
+     answer:0,
+     look:"The two bubbles are the dilated stomach and the dilated proximal duodenum, and they must be shown to connect with each other in the midline — that continuity separates a double bubble from two unrelated cystic structures. Look for associated polyhydramnios, which develops as swallowed fluid cannot pass.",
+     explain:"Duodenal atresia causes complete obstruction at the duodenum, so fluid accumulates in the stomach and duodenal cap. It has a well-recognised association with trisomy 21, so an offer of diagnostic testing and a careful search for other anomalies are part of the assessment; delivery should be planned where neonatal surgery is available.",
+     source:"NHS FASP — fetal anomaly screening programme handbook"},
+    {cat:"anomaly",type:"abnormal",img:"assets/us-hygroma.webp",alt:"Transverse section of a fetal neck encircled by a large multiseptated cystic mass",
+     title:"Cystic hygroma",
+     scenario:"First-trimester scan at 13+2 weeks. In transverse section the fetal neck is encircled by this large cystic mass divided by thin septa.",
+     q:"What is this finding?",
+     options:["Cystic hygroma","A simple increase in nuchal translucency only","Cervical teratoma","Normal neck anatomy"],
+     answer:0,
+     look:"A cystic hygroma is a multiseptated, fluid-filled lymphatic mass arising from the posterior and lateral neck, often much larger than simple increased nuchal translucency, and it may extend around the whole neck with associated generalised skin oedema (hydrops).",
+     explain:"Cystic hygroma is strongly associated with chromosomal abnormality — including trisomy 21, Turner syndrome (45,X) and Noonan syndrome — and with fetal hydrops and structural anomalies. It requires urgent referral to fetal medicine and an offer of invasive diagnostic testing; prognosis depends on the karyotype and whether hydrops develops.",
+     source:"NHS FASP — fetal anomaly screening programme handbook"},
+    {cat:"anomaly",type:"normal",img:"assets/us-femur.webp",alt:"A single bright straight bony shaft diagonally across the image — the ossified femur diaphysis",
+     title:"Femur length",
+     scenario:"Anomaly scan at 20+1 weeks. This image of the fetal thigh has been frozen for a routine biometric measurement.",
+     q:"Which measurement is taken from this image, and how?",
+     options:["Femur length — the ossified diaphysis only, excluding the cartilaginous epiphyses","Femur length — including the femoral head and condyles","Crown–rump length","Humerus length"],
+     answer:0,
+     look:"The femur must be imaged along its full length with the beam as perpendicular to the shaft as possible, so the whole ossified diaphysis is one straight bright line. Only the ossified shaft is measured: the distal femoral epiphysis (and the 'spur' artefact at its end) must be excluded, or the length is overestimated.",
+     explain:"Femur length is one of the standard biometric measurements archived at the FASP anomaly scan, alongside head circumference and abdominal circumference. A femur below the expected centile range on its own is usually a normal variant, but short long bones across the skeleton raise the possibility of skeletal dysplasia or aneuploidy and need further assessment.",
+     source:"NHS FASP — 18+0 to 20+6 week fetal anomaly scan base menu (required images and measurements)"},
+    {cat:"anomaly",type:"normal",img:"assets/us-profile.webp",alt:"Mid-sagittal profile of a fetal face showing forehead, nasal bone, lips and chin",
+     title:"Fetal profile and nasal bone",
+     scenario:"Anomaly scan at 19+3 weeks. This mid-sagittal view of the fetal face has been obtained as part of the facial assessment.",
+     q:"What does this normal view demonstrate?",
+     options:["A normal profile with a present nasal bone and intact forehead, nose, lips and chin","Anencephaly","A cleft lip","Frontal bossing of skeletal dysplasia"],
+     answer:0,
+     look:"In a true mid-sagittal plane, trace the profile in sequence: forehead, the bright line of the nasal bone, nose, upper and lower lips and chin. The same mid-sagittal plane is used in the first trimester for the nuchal translucency measurement and nasal bone assessment; the lips are additionally checked in a coronal view at the anomaly scan to exclude cleft lip.",
+     explain:"Facial assessment is part of the FASP base menu: the lips (with the nasal tip) are imaged coronally to exclude cleft lip, and the profile view confirms a normal forehead and a present nasal bone. An absent nasal bone in the first trimester is a marker associated with trisomy 21, interpreted only as part of formal screening.",
+     source:"NHS FASP — 18+0 to 20+6 week fetal anomaly scan base menu"},
+    {cat:"third",type:"normal",img:"assets/us-ac-growth.webp",alt:"Round transverse section of a fetal abdomen with spine, stomach bubble and umbilical vein segment",
+     title:"Abdominal circumference plane — growth scan",
+     scenario:"Growth scan at 32 weeks for a woman with a major risk factor for a small-for-gestational-age fetus. This transverse abdominal section is frozen for measurement; the AC plots on the 45th centile.",
+     q:"Which landmarks confirm this is the correct plane for the abdominal circumference?",
+     options:["A circular section with the spine, the stomach bubble and a short segment of umbilical vein, and no kidneys visible","The kidneys and bladder in the same section","The heart in the same section","A longitudinal section of the abdomen"],
+     answer:0,
+     look:"The correct AC plane is a true cross-section: round (not oval) abdomen, spine at the back, stomach bubble on one side and the intrahepatic umbilical vein in the midline. If the kidneys are visible the plane is too low and the measurement will be wrong.",
+     explain:"The abdominal circumference is the key measurement for estimating fetal weight and detecting small-for-gestational-age fetuses: an AC or estimated fetal weight below the 10th centile defines SGA and triggers serial growth assessment with umbilical artery Doppler, which is the primary surveillance tool. Ultrasound biometry in SGA is repeated about every 2 weeks.",
+     source:"RCOG Green-top Guideline No. 31 — Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus"},
+    {cat:"third",type:"abnormal",img:"assets/us-praevia.webp",alt:"Lower uterine segment largely occupied by homogeneous placental tissue at the cervix",
+     title:"Placenta praevia",
+     scenario:"A woman had a low-lying placenta at her anomaly scan and now attends the recommended follow-up scan at 32 weeks; she has had one episode of painless vaginal bleeding. Transvaginal scanning shows placental tissue over the internal os.",
+     q:"What is the correct term for this finding?",
+     options:["Placenta praevia — the placenta lies directly over the internal os","Low-lying placenta","Vasa praevia","Placental abruption"],
+     answer:0,
+     look:"Identify the internal os on a sagittal transvaginal view and define the placenta's relationship to it: covering the os is praevia; an edge within 20 mm but not covering it is low-lying. Transvaginal scanning is the gold standard for placental localisation and is safe in praevia — it does not provoke bleeding.",
+     explain:"Terminology matters because management differs: 'placenta praevia' is used when the placenta lies directly over the internal os, and 'low-lying placenta' when the edge is less than 20 mm from the os after 16 weeks. A low placenta at the anomaly scan is followed up with a scan including TVS at 32 weeks to diagnose persistence; most resolve as the lower segment develops. Abruption, by contrast, is a clinical diagnosis with a normally sited placenta.",
+     source:"RCOG Green-top Guideline No. 27a — Placenta Praevia and Placenta Accreta: Diagnosis and Management"},
+    {cat:"third",type:"abnormal",img:"assets/us-oligo.webp",alt:"Fetal parts crowded together with almost no dark amniotic fluid pockets around the fetus",
+     title:"Oligohydramnios",
+     scenario:"A woman at 34 weeks reports leaking fluid for 10 days. On scan the fetal parts look crowded and the deepest vertical pool of liquor measures 1.2 cm.",
+     q:"How is this liquor volume classified?",
+     options:["Oligohydramnios — deepest vertical pool under 2 cm","Normal liquor volume","Polyhydramnios","Anhydramnios can only be diagnosed clinically"],
+     answer:0,
+     look:"Measure the deepest vertical pool of fluid in a cord-free, fetal-part-free pocket, with the transducer held vertically. Scan all four quadrants before concluding: a single pool under 2 cm defines oligohydramnios, and complete absence of measurable pockets is anhydramnios.",
+     explain:"A deepest vertical pool below 2 cm is oligohydramnios. The main causes are preterm prelabour rupture of membranes, placental insufficiency with fetal growth restriction, and fetal urinary tract anomalies — so assessment includes membrane history, growth measurement and umbilical artery Doppler, and a check of the fetal kidneys and bladder.",
+     source:"NICE NG201 — Antenatal care; RCOG Green-top Guideline No. 31 (assessment of the SGA fetus)"},
+    {cat:"third",type:"normal",svg:"normal",alt:"Umbilical artery Doppler trace with systolic peaks and continuous forward flow through diastole",
+     title:"Umbilical artery Doppler — normal",
+     scenario:"Surveillance scan for a small-for-gestational-age fetus at 30 weeks. This is the umbilical artery spectral Doppler trace (drawn trace).",
+     q:"How should this waveform be described?",
+     options:["Normal — forward end-diastolic flow is present throughout the cardiac cycle","Absent end-diastolic flow","Reversed end-diastolic flow","A uterine artery waveform with a notch"],
+     answer:0,
+     look:"Follow the trace across a full cycle: after each systolic peak the flow descends but stays clearly above the baseline until the next beat — the placenta is a low-resistance bed, so forward flow never stops. Compare with the abnormal trace where diastole falls to (or below) the baseline.",
+     explain:"A normal umbilical artery Doppler with continuous forward end-diastolic flow is reassuring in the SGA fetus. Umbilical artery Doppler is the primary surveillance tool in SGA; when it is normal, surveillance is repeated at least every 14 days, with growth biometry about every 2 weeks.",
+     source:"RCOG Green-top Guideline No. 31 — Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus"},
+    {cat:"third",type:"abnormal",svg:"aedf",alt:"Umbilical artery Doppler trace with sharp systolic spikes returning to the baseline, leaving empty gaps in diastole",
+     title:"Umbilical artery Doppler — absent end-diastolic flow",
+     scenario:"A fetus with an estimated weight below the 3rd centile at 30 weeks has this umbilical artery Doppler trace (drawn trace) on surveillance.",
+     q:"What does this waveform show?",
+     options:["Absent end-diastolic flow","Normal end-diastolic flow","Reversed end-diastolic flow","A normal ductus venosus waveform"],
+     answer:0,
+     look:"Each systolic spike falls steeply back to the baseline and the trace then runs empty along the baseline until the next beat — there is no flow at all in diastole. In reversed end-diastolic flow the trace would dip below the baseline in diastole, which is a further deterioration.",
+     explain:"Absent (or reversed) end-diastolic flow signals severe placental insufficiency in the growth-restricted fetus and carries a high risk of fetal compromise. Under RCOG GTG 31 these fetuses need intensified surveillance with fetal medicine, antenatal corticosteroids if preterm, and a planned timing and mode of birth decided with the fetal medicine team. Follow the current edition of GTG 31 and your local protocol.",
+     source:"RCOG Green-top Guideline No. 31 — Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus"},
+    {cat:"gynae",type:"normal",img:"assets/us-simple-cyst.webp",alt:"Perfectly round black anechoic cyst with a hairline wall and bright posterior enhancement",
+     title:"Simple ovarian cyst",
+     scenario:"A 32-year-old has a transvaginal scan for irregular periods. A 4 cm cyst is found in the right ovary, shown here.",
+     q:"What type of cyst is this?",
+     options:["Simple cyst — unilocular, anechoic, thin-walled with posterior acoustic enhancement","Dermoid cyst (mature cystic teratoma)","Endometrioma","Haemorrhagic cyst"],
+     answer:0,
+     look:"Run through the simple-cyst checklist: completely black (anechoic) contents, a hairline-thin smooth wall, a single locule with no septa, no solid components or papillary projections, and a bright band of through-transmission (posterior enhancement) behind it.",
+     explain:"Simple cysts are benign. In premenopausal women, simple cysts under 5 cm are usually physiological and generally need neither follow-up imaging nor intervention; cysts of 5–7 cm are usually monitored with a yearly follow-up ultrasound (RCOG GTG 62), and larger or symptomatic cysts referred. Features that would change management are solid areas, thick septa, papillae or ascites.",
+     source:"RCOG Green-top Guideline No. 62 — Management of Suspected Ovarian Masses in Premenopausal Women"},
+    {cat:"gynae",type:"abnormal",img:"assets/us-dermoid.webp",alt:"Complex ovarian cyst containing a bright echogenic nodule with dense acoustic shadowing and hair-like echoes",
+     title:"Dermoid cyst (mature cystic teratoma)",
+     scenario:"A 25-year-old presents with intermittent right iliac fossa pain. Transvaginal scan shows this complex ovarian mass with a strongly echogenic component casting a dense shadow.",
+     q:"What is the most likely diagnosis?",
+     options:["Mature cystic teratoma (dermoid cyst)","Simple cyst","Endometrioma","Mucinous cystadenocarcinoma"],
+     answer:0,
+     look:"Look for the dermoid signature: an echogenic Rokitansky nodule (the bright 'dermoid plug') with marked posterior acoustic shadowing — the 'tip of the iceberg' effect — plus fine echogenic lines and dots from hair within fat ('dot–dash' pattern). The contents are mixed, never purely anechoic.",
+     explain:"Dermoid cysts are the commonest ovarian germ cell tumour in young women and are benign in the great majority. Because they are a leading cause of ovarian torsion — the likely explanation for intermittent pain — elective ovarian-conserving surgery (cystectomy) is usually advised rather than watchful waiting, with care to avoid spilling the contents.",
+     source:"RCOG Green-top Guideline No. 62 — Management of Suspected Ovarian Masses in Premenopausal Women"},
+    {cat:"gynae",type:"abnormal",img:"assets/us-fibroid.webp",alt:"Large round whorled mass with concentric swirl pattern and fan-shaped shadowing distorting the uterus",
+     title:"Uterine fibroid (leiomyoma)",
+     scenario:"A 44-year-old with heavy menstrual bleeding and a palpable pelvic mass has this transvaginal scan of the uterus, showing a large whorled mass distorting the uterine outline.",
+     q:"What is the mass?",
+     options:["Intramural fibroid (leiomyoma)","Adenomyosis","Endometrial polyp","Ovarian cyst"],
+     answer:0,
+     look:"A fibroid is a well-circumscribed, round, whorled hypoechoic mass arising from the myometrium, often with edge refraction and fan-shaped shadowing behind it, and it distorts the uterine contour and displaces the endometrial stripe. Adenomyosis, the main mimic, is ill-defined and blends into the myometrium without a capsule or a discrete round mass.",
+     explain:"Fibroids are benign smooth-muscle tumours and a common cause of heavy menstrual bleeding; ultrasound maps their number, size and position (submucosal, intramural, subserosal), which determines treatment options along the NICE heavy menstrual bleeding pathway, from medical therapy to myomectomy, uterine artery embolisation or hysterectomy.",
+     source:"NICE NG88 — Heavy menstrual bleeding: assessment and management"},
+    {cat:"gynae",type:"abnormal",img:"assets/us-endometrium.webp",alt:"Sagittal uterus with a markedly thickened, irregular, bright endometrial stripe in its centre",
+     title:"Thickened endometrium — postmenopausal bleeding",
+     scenario:"A 58-year-old, three years postmenopausal, presents with postmenopausal bleeding. Transvaginal scan shows the endometrium measuring 12 mm and looking irregular.",
+     q:"What is the correct interpretation and next step?",
+     options:["Abnormally thickened endometrium for a postmenopausal woman — she needs urgent endometrial assessment with hysteroscopy and biopsy","Normal postmenopausal endometrium — reassure and discharge","An endometrial polyp is certain — book a routine scan in a year","Atrophic endometrium"],
+     answer:0,
+     look:"Measure the endometrial thickness as the double-layer thickness in the sagittal plane at its thickest point. After the menopause the endometrium should be a thin line; a thick, heterogeneous or irregular endometrium in a woman with bleeding is abnormal until histology proves otherwise.",
+     explain:"Postmenopausal bleeding is a red-flag symptom on the urgent suspected cancer pathway. On transvaginal ultrasound, an endometrial thickness of about 4 mm or less has a high negative predictive value for endometrial cancer, whereas a thickened endometrium — such as the 12 mm shown here — requires direct assessment with hysteroscopy and endometrial sampling. Ultrasound alone cannot exclude cancer.",
+     source:"NICE NG12 — Suspected cancer: recognition and referral (postmenopausal bleeding)"},
+    {cat:"gynae",type:"normal",img:"assets/us-corpus-luteum.webp",alt:"Round cyst within the ovary with a thick crenulated wall and a fine lace-like web of internal echoes",
+     title:"Corpus luteum — the ectopic mimic",
+     scenario:"A woman with a positive pregnancy test and pelvic pain has an empty uterus on transvaginal scan. This structure is found, clearly contained within the ovary itself.",
+     q:"What is this structure?",
+     options:["A (haemorrhagic) corpus luteum","A tubal ectopic pregnancy","A dermoid cyst","A simple cyst"],
+     answer:0,
+     look:"Two features give it away: the structure sits inside the ovary, wrapped in ovarian tissue, and it has a thick, crenulated wall with a fine reticular 'fishnet' web of internal echoes from retracting clot. On colour Doppler it shows a peripheral 'ring of fire'. An ectopic mass, in contrast, lies outside the ovary and slides separately from it under probe pressure.",
+     explain:"The corpus luteum is a normal physiological structure of early pregnancy and the commonest cause of a false alarm for ectopic pregnancy. Because both it and an ectopic can show a ring of vascularity, location is the discriminator: within the ovary and moving with it means corpus luteum. With an empty uterus the pregnancy remains of unknown location until located, so hCG follow-up and rescanning still apply.",
+     source:"RCOG Green-top Guideline No. 21 — Diagnosis and Management of Ectopic Pregnancy"}
+    );
+
+    /* ---------- App logic ---------- */
+    var allIdx = CASES.map(function(_,i){return i;});
+    var queue = allIdx.slice();
+    var pos = 0, answered = 0, correctCount = 0, wrongList = [], currentOpts = [], answeredThis = false, finished = false;
+
+    var $ = function(id){return document.getElementById(id);};
+    var posLabel=$("posLabel"), scoreLabel=$("scoreLabel"), fill=$("progressFill"),
+        caseCard=$("caseCard"), summaryCard=$("summaryCard"), tagsBox=$("caseTags"),
+        scenarioEl=$("caseScenario"), scanBox=$("scanBox"), qEl=$("caseQuestion"),
+        optsBox=$("optionsBox"), fbBox=$("feedbackBox"), verdictEl=$("verdictText"),
+        lookEl=$("lookText"), explainEl=$("explainText"), sourceEl=$("sourceText");
+
+    function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+    function updateStatus(){
+      posLabel.textContent = finished ? "Session complete" : (queue.length ? ("Case "+Math.min(pos+1,queue.length)+" of "+queue.length) : "No cases");
+      scoreLabel.innerHTML = "Score: <b>"+correctCount+" / "+answered+"</b>"+(answered?(" ("+Math.round(correctCount/answered*100)+"%)"):"");
+      fill.style.width = finished ? "100%" : (queue.length ? (Math.round((pos/queue.length)*100)+"%") : "0%");
+    }
+
+    function renderCase(){
+      answeredThis=false; finished=false;
+      summaryCard.classList.add("hidden");
+      caseCard.classList.remove("hidden");
+      var c = CASES[queue[pos]];
+      tagsBox.innerHTML = "";
+      var t1=document.createElement("span"); t1.className="tag"; t1.textContent=CATNAMES[c.cat]; tagsBox.appendChild(t1);
+      var t2=document.createElement("span"); t2.className="tag "+(c.type==="normal"?"nor":"abn");
+      t2.textContent = c.type==="normal" ? "Normal" : "Abnormal"; tagsBox.appendChild(t2);
+      scenarioEl.textContent = c.scenario;
+      if(c.svg){ scanBox.innerHTML = waveSVG(c.svg); }
+      else{
+        scanBox.innerHTML = "";
+        var img=document.createElement("img");
+        img.src=(window.USIMG&&window.USIMG[c.img])||c.img; img.alt=c.alt; img.loading="eager";
+        scanBox.appendChild(img);
+      }
+      qEl.textContent = c.q;
+      currentOpts = shuffle(c.options.map(function(text,i){return {text:text, correct:i===c.answer};}));
+      optsBox.innerHTML="";
+      currentOpts.forEach(function(o,i){
+        var b=document.createElement("button");
+        b.className="opt"; b.type="button"; b.textContent=o.text;
+        b.addEventListener("click",function(){choose(i,b);});
+        optsBox.appendChild(b);
+      });
+      fbBox.classList.remove("show");
+      updateStatus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function choose(i,btn){
+      if(answeredThis) return;
+      answeredThis=true; answered++;
+      var c = CASES[queue[pos]];
+      var picked = currentOpts[i];
+      var buttons = optsBox.querySelectorAll(".opt");
+      buttons.forEach(function(b,j){
+        b.disabled=true;
+        if(currentOpts[j].correct){
+          b.classList.add("correct");
+          b.innerHTML = '<span class="mark" aria-hidden="true">✓</span>' + b.textContent;
+        }
+      });
+      if(picked.correct){
+        correctCount++;
+        verdictEl.textContent="Correct.";
+        verdictEl.className="verdict ok";
+      }else{
+        btn.classList.add("wrong");
+        btn.innerHTML = '<span class="mark" aria-hidden="true">✗</span>' + btn.textContent.replace(/^✗ /,"");
+        verdictEl.textContent="Not quite — the correct answer is highlighted.";
+        verdictEl.className="verdict no";
+        wrongList.push({title:c.title, q:c.q, yours:picked.text, right:c.options[c.answer]});
+      }
+      lookEl.textContent=c.look;
+      explainEl.textContent=c.explain;
+            var SRCLINKS = [
+        [/NICE NG126/, "https://www.nice.org.uk/guidance/ng126"],
+        [/NICE NG201/, "https://www.nice.org.uk/guidance/ng201"],
+        [/NICE NG12\b/, "https://www.nice.org.uk/guidance/ng12"],
+        [/NICE NG88\b/, "https://www.nice.org.uk/guidance/ng88"],
+        [/NHS FASP/, "https://www.gov.uk/government/publications/fetal-anomaly-screening-programme-handbook"],
+        [/No\.\s*21\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/"],
+        [/No\.\s*27a/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/"],
+        [/No\.\s*31\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/"],
+        [/No\.\s*38\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/gestational-trophoblastic-disease-green-top-guideline-no-38/"],
+        [/No\.\s*62\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-suspected-ovarian-masses-in-premenopausal-women-green-top-guideline-no-62/"]
+      ];
+      function srcHtml(t) {
+        var out = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), links = [];
+        SRCLINKS.forEach(function (p) { if (p[0].test(t) && links.indexOf(p[1]) < 0) links.push(p[1]); });
+        if (!links.length) return out;
+        return out + ' <span class="srclinks">' + links.map(function (u) {
+          var host = u.replace(/^https?:\/\//, "").split("/")[0];
+          return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + host + ' \u2197</a>';
+        }).join(" ") + "</span>";
+      }
+sourceEl.innerHTML="<b>Source:</b> "+srcHtml(c.source);
+      $("nextBtn").textContent = (pos===queue.length-1) ? "See results" : "Next case";
+      fbBox.classList.add("show");
+      updateStatus();
+      fbBox.scrollIntoView({block:"nearest",behavior:"smooth"});
+    }
+
+    function next(){
+      if(pos<queue.length-1){ pos++; renderCase(); }
+      else{ showSummary(); }
+    }
+
+    function showSummary(){
+      finished=true;
+      caseCard.classList.add("hidden");
+      summaryCard.classList.remove("hidden");
+      fill.style.width="100%";
+      var pct = answered? Math.round(correctCount/answered*100):0;
+      $("finalScore").textContent = correctCount+" / "+answered+" correct ("+pct+"%)";
+      $("finalMsg").textContent = wrongList.length===0
+        ? "No wrong answers — every case identified correctly."
+        : "Review the "+wrongList.length+" case"+(wrongList.length===1?"":"s")+" below that you answered incorrectly:";
+      var rb=$("reviewBox"); rb.innerHTML="";
+      wrongList.forEach(function(w){
+        var d=document.createElement("div"); d.className="review-item";
+        var h=document.createElement("p"); h.className="rq"; h.textContent=w.title;
+        var q=document.createElement("p"); q.textContent=w.q;
+        var y=document.createElement("p"); y.innerHTML='Your answer: <span class="yours"></span>';
+        y.querySelector(".yours").textContent=w.yours;
+        var r=document.createElement("p"); r.innerHTML='Correct answer: <span class="right"></span>';
+        r.querySelector(".right").textContent=w.right;
+        d.appendChild(h); d.appendChild(q); d.appendChild(y); d.appendChild(r);
+        rb.appendChild(d);
+      });
+      updateStatus();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function start(newQueue){
+      queue=newQueue.slice(); pos=0; answered=0; correctCount=0; wrongList=[];
+      if(queue.length===0){ queue=allIdx.slice(); }
+      renderCase();
+    }
+
+    function applyFilter(f){
+      var chips=document.querySelectorAll("#filters .chip");
+      chips.forEach(function(ch){ ch.setAttribute("aria-pressed", ch.dataset.filter===f ? "true":"false"); });
+      var q;
+      if(f==="all") q=allIdx.slice();
+      else if(f==="normal") q=allIdx.filter(function(i){return CASES[i].type==="normal";});
+      else if(f==="abnormal") q=allIdx.filter(function(i){return CASES[i].type==="abnormal";});
+      else q=allIdx.filter(function(i){return CASES[i].cat===f;});
+      start(q);
+    }
+
+    document.querySelectorAll("#filters .chip").forEach(function(ch){
+      ch.addEventListener("click",function(){ applyFilter(ch.dataset.filter); });
+    });
+    $("randomBtn").addEventListener("click",function(){
+      document.querySelectorAll("#filters .chip").forEach(function(ch){ ch.setAttribute("aria-pressed","false"); });
+      start(shuffle(allIdx.slice()).slice(0,10));
+    });
+    $("restartBtn").addEventListener("click",function(){ start(queue.length? allIdx.slice(): allIdx.slice()); applyFilter("all"); });
+    $("againBtn").addEventListener("click",function(){ applyFilter("all"); });
+    $("nextBtn").addEventListener("click",next);
+
+    applyFilter("all");
+    </script>
+  </body>
+</html>
