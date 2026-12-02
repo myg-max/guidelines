@@ -1,0 +1,24 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:sans-serif;background:#f3f6fa;color:#1c2733}
+header{position:sticky;top:0;background:linear-gradient(135deg,#12355B 0%,#1B6F8A 100%);color:#fff;padding:10px 12px 0;z-index:5}
+h1{margin:0;font-size:20px;letter-spacing:.2px}#sub{font-size:12px;opacity:.85;margin:2px 0 8px}
+#q{width:100%;padding:11px 12px;border:0;border-radius:12px;font-size:16px;background:#fff}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.tab{flex:none;border:0;border-radius:18px;padding:8px 13px;background:rgba(255,255,255,.16);color:#fff;font-size:14px}
+.tab.on{background:#fff;color:var(--c);font-weight:700}
+.tab small{margin-left:5px;font-size:11px;padding:1px 6px;border-radius:9px;background:rgba(255,255,255,.22)}
+.tab.on small{background:var(--c);color:#fff}
+.k-gtg{--c:#1F8A5B;--t:#E2F4EB}.k-nice{--c:#2F6FDE;--t:#E4EDFC}.k-tog{--c:#8B4FC4;--t:#EFE5F8}.k-sip{--c:#D9791A;--t:#FCEBD6}.k-pil{--c:#D1486E;--t:#FADEE6}
+main{padding:8px 10px 4px}
+h3{font-size:13px;color:var(--c);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.5px}
+h2{font-size:12px;color:#5d6b7a;margin:14px 4px 4px}
+a.r{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;border-left:4px solid var(--c);padding:11px 12px;margin:0 0 7px;text-decoration:none;color:#1c2733;box-shadow:0 1px 3px rgba(18,53,91,.10)}
+a.r:active{background:var(--t)}
+.b{flex:none;min-width:56px;font-size:12px;font-weight:700;color:var(--c);background:var(--t);border-radius:7px;padding:3px 6px;text-align:center}
+.t{font-size:15px;line-height:1.35}.s{font-size:12px;color:#6b7886;margin-top:2px}
+.none{padding:30px 10px;text-align:center;color:#5d6b7a}
+footer{padding:14px 12px 28px;text-align:center;font-size:12px;color:#6b7886}
+#refreshrow{margin-bottom:12px}
+#refresh{border:1px solid #1B6F8A;color:#1B6F8A;background:#fff;border-radius:16px;padding:7px 14px;font-size:13px}
+#rmsg{display:block;margin-top:5px}
+#sig{font-size:12px;margin-top:4px;color:#8793a0}
