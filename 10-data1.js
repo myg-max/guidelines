@@ -416,8 +416,8 @@ function commPatientHTML(c, i){
   var lines = c.patient || COMM_PATIENT[i];
   if(!lines) return "";
   var h = '<h4>Patient script — what she says</h4><div class="ps-box">';
-  lines.forEach(function(L){
-    h += '<div class="pline"><div class="pline-text"><i>'+esc(L[0])+':</i> <blockquote style="display:inline">“'+esc(L[1])+'”</blockquote></div></div>';
+  lines.forEach(function(L, li){
+    h += '<div class="pline"><div class="pline-text"><i>'+esc(L[0])+':</i> <blockquote style="display:inline">“'+esc(L[1])+'”</blockquote></div><button class="listen-btn" type="button" data-listen="comm:'+i+':'+li+'">'+SPEAKER_SVG+'Listen</button></div>';
   });
   return h + '</div>';
 }

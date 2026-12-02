@@ -648,11 +648,79 @@ function speakAs(text, force, onstate){
     }, 60);
   }catch(e){ state("error", "exception"); }
 }
+
+/* ================= PRE-RECORDED PATIENT AUDIO ================= */
+/* The patient’s voice is a real pre-recorded British voice — the same on every
+   device, with nothing to install. Device text-to-speech stays as an automatic
+   fallback if a recording is missing or cannot play. */
+var AUDIO_MAP = (typeof AUDIO_MANIFEST !== "undefined" && AUDIO_MANIFEST) ? AUDIO_MANIFEST : {};
+var audioUnits = {};
+var audioCurrent = null;
+function playClip(unit, key, fallbackText, force, onstate){
+  var m = AUDIO_MAP[unit];
+  var seg = (m && m.s) ? m.s[key] : null;
+  if(!m || !seg){ speakAs(fallbackText, force, onstate); return; }
+  if(!force && !patientVoiceOn) return;
+  var gen = ++speakGen;
+  var state = function(s, extra){ if(gen === speakGen && onstate){ try{ onstate(s, extra); }catch(e){} } };
+  try{ if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} } }catch(e){}
+  if(audioCurrent){ try{ audioCurrent.el.pause(); }catch(e){} audioCurrent = null; }
+  var rec = audioUnits[unit];
+  if(!rec){
+    rec = audioUnits[unit] = { el:new Audio(m.f), broken:false };
+    rec.el.preload = "auto";
+  }
+  if(rec.broken){ speakAs(fallbackText, force, onstate); return; }
+  var el = rec.el;
+  var finished = false;
+  var cleanup = function(){
+    if(finished) return;
+    finished = true;
+    el.removeEventListener("timeupdate", onTime);
+    el.removeEventListener("error", onErr);
+    try{ el.pause(); }catch(e){}
+    if(audioCurrent && audioCurrent.gen === gen) audioCurrent = null;
+  };
+  var onTime = function(){
+    if(gen !== speakGen || finished) return;
+    if(el.currentTime >= seg[1] - 0.05){ cleanup(); state("done", ""); }
+  };
+  var onErr = function(){
+    if(gen !== speakGen) return;
+    cleanup();
+    rec.broken = true;
+    speakAs(fallbackText, force, onstate);
+  };
+  el.addEventListener("timeupdate", onTime);
+  el.addEventListener("error", onErr);
+  try{ el.playbackRate = voiceSettings.rate; }catch(e){}
+  audioCurrent = { unit:unit, el:el, gen:gen };
+  var begin = function(){
+    if(gen !== speakGen){ cleanup(); return; }
+    try{ el.currentTime = seg[0]; }catch(e){}
+    var p;
+    try{ p = el.play(); }catch(e){ onErr(); return; }
+    state("queued");
+    if(p && typeof p.then === "function"){
+      p.then(function(){ if(gen === speakGen && !finished) state("playing"); })
+       .catch(function(){ if(gen === speakGen) onErr(); });
+    } else {
+      state("playing");
+    }
+  };
+  if(el.readyState >= 1){ begin(); }
+  else {
+    var onMeta = function(){ el.removeEventListener("loadedmetadata", onMeta); if(!finished) begin(); };
+    el.addEventListener("loadedmetadata", onMeta);
+    try{ el.load(); }catch(e){}
+  }
+}
+
 function speak(text){ speakAs(text, false); }
 function speakPreview(text){
   var st = document.getElementById("voice-test-status");
   var set = function(msg, cls){ if(!st) return; st.textContent = msg; st.className = "vp-test-note" + (cls ? " " + cls : ""); };
-  speakAs(text, true, function(s, extra){
+  playClip("ps-pe", "say-0", text, true, function(s, extra){
     if(s === "queued") set("Playing…", "ok");
     else if(s === "playing") set("Playing… you should hear the patient now.", "ok");
     else if(s === "done") set("Finished playing. If you heard nothing: check the phone is not on silent and the media volume is up, then tap Test voice again. Still silent? " + VOICE_FIX_HINT, "");
@@ -660,7 +728,7 @@ function speakPreview(text){
     else set("The voice could not play on this device. " + VOICE_FIX_HINT, "warn");
   });
 }
-function stopSpeak(){ speakGen++; if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+function stopSpeak(){ speakGen++; if(audioCurrent){ try{ audioCurrent.el.pause(); }catch(e){} audioCurrent = null; } if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
 
 /* ================= VOICE SETTINGS PANEL ================= */
 var TEST_LINE = "Hello doctor, thank you for seeing me. I've been feeling really worried about this, and I just want to understand what is going to happen next.";
@@ -750,6 +818,7 @@ function refreshVoicePanel(){
     rate.addEventListener("input", function(){
       voiceSettings.rate = parseFloat(rate.value);
       if(rateVal) rateVal.textContent = fmt(voiceSettings.rate) + "×";
+      if(audioCurrent){ try{ audioCurrent.el.playbackRate = voiceSettings.rate; }catch(e){} }
       saveVoiceSettings();
     });
   }
@@ -787,9 +856,17 @@ document.addEventListener("click", function(ev){
   var b = ev.target && ev.target.closest ? ev.target.closest("[data-listen]") : null;
   if(!b) return;
   var parts = b.getAttribute("data-listen").split(":");
+  if(parts[0] === "comm"){
+    var ci = parseInt(parts[1],10), li = parseInt(parts[2],10);
+    var cc = COMM[ci];
+    var clines = cc ? (cc.patient || COMM_PATIENT[ci]) : null;
+    if(clines && clines[li]) playClip("comm-"+ci, "line-"+li, clines[li][1], false);
+    return;
+  }
   var arr = PSLINES[parts[0]] || [];
-  var line = arr[parseInt(parts[1],10)];
-  if(line) speak(line);
+  var lidx = parseInt(parts[1],10);
+  var line = arr[lidx];
+  if(line) playClip("ps-"+parts[0], "say-"+lidx, line, false);
 });
 
 /* ================= PATIENT SCRIPT RENDERING ================= */
@@ -914,7 +991,7 @@ function showPracStep(){
     patientVoiceOn = !patientVoiceOn;
     this.textContent = "Patient voice: "+(patientVoiceOn?"on":"off");
     this.setAttribute("aria-pressed", patientVoiceOn ? "false" : "true");
-    if(!patientVoiceOn) stopSpeak(); else speak(step.say);
+    if(!patientVoiceOn) stopSpeak(); else playClip("ps-"+prac.id, "say-"+prac.step, step.say, false);
   });
   document.getElementById("prac-voice-settings").addEventListener("click", function(){
     var p = document.getElementById("voice-panel");
@@ -922,7 +999,7 @@ function showPracStep(){
     var vs = document.getElementById("voice-select");
     if(vs) setTimeout(function(){ try{ vs.focus({preventScroll:true}); }catch(e){} }, 500);
   });
-  document.getElementById("prac-replay").addEventListener("click", function(){ speak(step.say); });
+  document.getElementById("prac-replay").addEventListener("click", function(){ playClip("ps-"+prac.id, "say-"+prac.step, step.say, false); });
   document.getElementById("prac-type-toggle").addEventListener("click", function(){ document.getElementById("prac-typed").classList.toggle("on"); });
   document.getElementById("prac-send-text").addEventListener("click", function(){
     var v = document.getElementById("prac-text").value.trim();
@@ -943,6 +1020,7 @@ function showPracStep(){
     if(prac.step < prac.ps.steps.length-1){ prac.step++; showPracStep(); }
     else { showEvaluation(); }
   });
+  playClip("ps-"+prac.id, "say-"+prac.step, step.say, false);
   var micBtn = document.getElementById("prac-mic");
   if(micBtn && SR){
     micBtn.addEventListener("click", function(){
@@ -956,7 +1034,6 @@ function showPracStep(){
       prac.mode = "voice"; submitSpoken(t);
     });
   }
-  speak(step.say);
 }
 
 function startListening(){
@@ -1050,7 +1127,7 @@ function showStepFeedback(frac, hit, missed, chosenText){
   fb.style.background = cls==="good" ? "var(--green-bg)" : (cls==="mid" ? "var(--amber-bg)" : "var(--red-bg)");
   fb.innerHTML = h;
   document.getElementById("prac-next-row").classList.add("show");
-  speak(reaction);
+  playClip("ps-"+prac.id, "react-"+prac.step+"-"+(frac>=0.4?"0":"1"), reaction, false);
 }
 function submitSpoken(text){
   stopRecog();
@@ -1330,7 +1407,7 @@ var simState = null;
     muteBtn.textContent = "Patient voice: "+(simVoiceOn?"on":"off");
     muteBtn.setAttribute("aria-pressed", simVoiceOn ? "false" : "true");
     if(!simVoiceOn) stopSpeak();
-    else if(simState && !document.getElementById("sim-result").classList.contains("show")){ speak(simState.sim.steps[simState.step].says); }
+    else if(simState && !document.getElementById("sim-result").classList.contains("show")){ playClip(simState.sim.id, "says-"+simState.step, simState.sim.steps[simState.step].says, false); }
   });
   document.getElementById("sim-restart").addEventListener("click", function(){ if(simState) startSim(simState.sim); });
   document.getElementById("sim-change").addEventListener("click", function(){
@@ -1369,7 +1446,7 @@ function showStep(){
     b.addEventListener("click", function(){ pickChoice(b, c, step); });
     box.appendChild(b);
   });
-  if(simVoiceOn){ speak(step.says); }
+  if(simVoiceOn){ playClip(st.sim.id, "says-"+st.step, step.says, false); }
 }
 function pickChoice(btn, choice, step){
   var st = simState;
