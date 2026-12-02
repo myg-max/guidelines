@@ -71,3 +71,19 @@ function syncAll(manual){
 rb.onclick=function(){syncAll(true)};
 render();
 syncAll(false);
+
+(function(){var h=document.querySelector("header"),t=document.getElementById("tabs");if(!h||!t)return;
+var c=document.createElement("details");c.id="calc";
+c.innerHTML='<summary>Pregnancy calculator</summary><div class="cb"><label for="lmp">First day of last period (LMP)</label><input type="date" id="lmp"><div id="cres"></div></div>';
+h.insertBefore(c,t);
+var L=document.getElementById("lmp"),R=document.getElementById("cres");
+function iso(d){return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)}
+var n=new Date();var today=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());L.max=iso(new Date(today));
+function go(){var v=L.value;if(!v){R.innerHTML="";return}try{localStorage.setItem("gl_lmp",v)}catch(e){}
+var p=v.split("-"),l=Date.UTC(+p[0],+p[1]-1,+p[2]),d=Math.round((today-l)/864e5);
+if(d<0){R.innerHTML='<div class="cw">LMP is in the future</div>';return}
+var e=new Date(l+280*864e5),M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var s=M[e.getUTCMonth()]+" "+e.getUTCDate()+", "+e.getUTCFullYear();
+var w=Math.floor(d/7),dd=d%7,x=d>300?'<div class="cw">Over 42 weeks. Check the date.</div>':"";
+R.innerHTML='<div class="cr"><div><span>Gestational age</span><b>'+w+'w + '+dd+'d</b></div><div><span>EDD</span><b>'+s+'</b></div></div><div class="cn">EDD = LMP + 280 days (Naegele). Assumes a 28-day cycle.</div>'+x}
+L.onchange=go;L.oninput=go;try{var sv=localStorage.getItem("gl_lmp");if(sv){L.value=sv;go()}}catch(e){}})();
