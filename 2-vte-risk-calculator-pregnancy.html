@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VTE Risk Calculator - Pregnancy and the Puerperium</title>
+<title>VTE Risk Calculator - Pregnancy, Puerperium and Gynaecology</title>
 <style>
 :root{--navy:#14284b;--teal:#0e8f86;--bg:#f3f6f8;--line:#dbe3e8}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1b2a33;line-height:1.45}
@@ -42,10 +42,10 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-si
 @media print{.bar .btn,.tabs,.btns,.draft,input[type=checkbox]{display:none}.bar{position:static;box-shadow:none}}
 </style></head><body><div class="w">
 <div class="bar"><div class="in"><div class="sc" id="sc">0<small>SCORE</small></div><div class="bt" id="bt"></div></div></div>
-<h1>VTE Risk Calculator: Pregnancy and the Puerperium</h1>
-<div class="ver"><b>Version followed:</b> RCOG Green-top Guideline 37a (3rd edition, April 2015; amended 2023) <b>with the RCOG position statement of September 2026</b>, which replaces the 2015 risk table (Appendix I) and LMWH dosing table and adds the BMI 50+ rule. The RCOG is still updating 37a in full. <b>Last reviewed: 2 December 2026.</b></div>
-<div class="note">Clinician quick reference, not a substitute for the guideline, your judgement or local protocol. Where bleeding and thrombosis risk compete, discuss with a haematologist experienced in thrombosis and bleeding in pregnancy.</div>
-<div class="tabs"><button class="tab on" id="t1">Antenatal</button><button class="tab" id="t2">Postnatal</button></div>
+<h1>VTE Risk Calculator: Pregnancy, Puerperium and Gynaecology</h1>
+<div class="ver" id="ver"><b>Version followed:</b> RCOG Green-top Guideline 37a (3rd edition, April 2015; amended 2023) <b>with the RCOG position statement of September 2026</b>, which replaces the 2015 risk table (Appendix I) and LMWH dosing table and adds the BMI 50+ rule. The RCOG is still updating 37a in full. <b>Last reviewed: 2 December 2026.</b></div>
+<div class="note" id="nt">Clinician quick reference, not a substitute for the guideline, your judgement or local protocol. Where bleeding and thrombosis risk compete, discuss with a haematologist experienced in thrombosis and bleeding in pregnancy.</div>
+<div class="tabs"><button class="tab on" id="t1">Antenatal</button><button class="tab" id="t2">Postnatal</button><button class="tab" id="t3">Gynae</button></div>
 <div id="form"></div>
 <div class="res" id="res"></div>
 <div class="btns"><button class="b p" id="copy">Copy summary</button><button class="b" id="print">Print</button><button class="b" id="reset">Reset</button></div>
@@ -53,7 +53,7 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-si
 <p>Prophylaxis: RCOG September 2026 position statement, Table 1 (replaces the 2015 table, which had a 20 mg band under 50 kg and bands at 50, 90, 130, 170 kg). Treatment: GTG 37b. Use booking weight antenatally; reweigh at 28 weeks and postnatally.</p>
 <label>Weight (kg) <input class="n" id="wt" type="number" inputmode="decimal" min="30" max="300" placeholder="e.g. 72"></label>
 <div id="doseout" style="margin-top:10px"></div></div>
-<div class="card"><h2>Timing around delivery and neuraxial anaesthesia (GTG 37a section 6)</h2><ul>
+<div class="card" id="tim"><h2>Timing around delivery and neuraxial anaesthesia (GTG 37a section 6)</h2><ul>
 <li>Antenatal LMWH: stop injecting at the start of labour or with any vaginal bleeding; reassess on admission.</li>
 <li>No spinal or epidural for at least 12 hours after a prophylactic dose, and at least 24 hours after a treatment dose.</li>
 <li>Do not give LMWH for 4 hours after a spinal or after epidural catheter removal. Do not remove the catheter within 12 hours of the last injection.</li>
@@ -68,7 +68,7 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-si
 <li><b>Obese women:</b> GTG 37a states there are no evidence-based doses for obesity; the table is a suggestion.</li>
 <li><b>Renal impairment:</b> reduce enoxaparin and dalteparin if CrCl under 30 mL/min, tinzaparin if under 20 mL/min, and seek haematology advice.</li></ul></div>
 <footer><div class="cr"><i></i><b>Made by Dr. Mostafa ElGendy</b></div>
-Sources: RCOG Green-top Guideline 37a (April 2015, amended 2023), Appendices I and III, sections 6 and 7; RCOG position statement on GTG 37a, September 2026 (Appendix I, Table 1); RCOG GTG 37b for treatment doses. Last reviewed 2 December 2026. This page is a summary: check the current guideline and local protocol before prescribing.</footer>
+Sources: RCOG Green-top Guideline 37a (April 2015, amended 2023), Appendices I and III, sections 6 and 7; RCOG position statement on GTG 37a, September 2026 (Appendix I, Table 1); RCOG GTG 37b for treatment doses. Gynae tab: NICE NG89 (published 21 March 2018, last updated 13 August 2019) and the Department of Health VTE risk assessment tool it reproduces; Nambiar D et al, Thromboprophylaxis in gynaecology: a review of current evidence, The Obstetrician &amp; Gynaecologist 2023;25:59-71 (context only). Last reviewed 2 December 2026. This page is a summary: check the current guideline and local protocol before prescribing.</footer>
 </div>
 <script>
 const S={};let tab='ante';
@@ -116,9 +116,30 @@ const G=[
  {id:'rea',k:'c',label:'Readmission, or prolonged admission, in the puerperium',sub:'Intermediate risk: consider LMWH for at least 10 days',v:0,flag:'rea',a:0,p:1},
  {id:'anl',k:'c',label:'Required antenatal LMWH',sub:'High-risk group postnatally: at least 6 weeks',v:0,flag:'anl',a:0,p:1}]}
 ];
+
+const GY=[
+{t:'Thrombosis risk: patient-related',items:[
+{id:'g_ca',label:'Active cancer or cancer treatment'},{id:'g_age',label:'Age over 60'},{id:'g_deh',label:'Dehydration'},{id:'g_thr',label:'Known thrombophilia'},{id:'g_bmi',label:'Obesity (BMI over 30 kg/m²)'},
+{id:'g_com',label:'One or more significant medical comorbidities',sub:'e.g. heart disease; metabolic, endocrine or respiratory conditions; acute infection; inflammatory conditions'},
+{id:'g_fh',label:'Personal history, or first-degree relative with a history, of VTE'},{id:'g_hrt',label:'Hormone replacement therapy'},{id:'g_coc',label:'Oestrogen-containing contraception'},{id:'g_var',label:'Varicose veins with phlebitis'},
+{id:'g_preg',label:'Pregnant, or within 6 weeks of birth, miscarriage or termination',sub:'Ticks as a risk factor here. Score it on the Antenatal or Postnatal tab (see the note in the result).'}]},
+{t:'Thrombosis risk: admission-related',items:[
+{id:'g_mob',label:'Significantly reduced mobility for 3 days or more'},{id:'g_t90',label:'Total anaesthetic plus surgical time over 90 minutes'},{id:'g_t60',label:'Surgery involving the pelvis or lower limb, total anaesthetic plus surgical time over 60 minutes',sub:'Most gynaecological surgery is pelvic surgery, so this threshold usually applies.'},
+{id:'g_acute',label:'Acute surgical admission with an inflammatory or intra-abdominal condition'},{id:'g_mobs',label:'Surgery with a significant reduction in mobility'},{id:'g_icu',label:'Critical care admission'}]},
+{t:'Bleeding risk: patient-related',items:[
+{id:'b_act',label:'Active bleeding'},{id:'b_acq',label:'Acquired bleeding disorder (e.g. acute liver failure)'},{id:'b_ac',label:'Anticoagulant that raises bleeding risk (e.g. warfarin with INR over 2)'},{id:'b_str',label:'Acute stroke'},{id:'b_plt',label:'Platelets under 75 x 10⁹/L'},{id:'b_bp',label:'Uncontrolled systolic hypertension (230/120 mmHg or higher)'},{id:'b_inh',label:'Untreated inherited bleeding disorder (e.g. haemophilia, von Willebrand disease)'}]},
+{t:'Bleeding risk: admission-related',items:[
+{id:'b_proc',label:'Procedure with a high bleeding risk'},{id:'b_neur',label:'Neurosurgery, spinal surgery or eye surgery'},{id:'b_epi',label:'Lumbar puncture, epidural or spinal anaesthesia expected within 12 hours, or done within the previous 4 hours'}]},
+{t:'Other things that change the advice',items:[
+{id:'g_loc',label:'Procedure under local infiltration anaesthesia only, with no limitation of mobility',sub:'NICE 1.10.3: not routinely offered pharmacological or mechanical prophylaxis.'},
+{id:'g_cas',label:'Major cancer surgery in the abdomen or pelvis'},{id:'g_cons',label:'Elective surgery, and she takes oestrogen-containing contraception or HRT'}]}];
+const GT=['g_ca','g_age','g_deh','g_thr','g_bmi','g_com','g_fh','g_hrt','g_coc','g_var','g_preg','g_mob','g_t90','g_t60','g_acute','g_mobs','g_icu'];
+const GB=['b_act','b_acq','b_ac','b_str','b_plt','b_bp','b_inh','b_proc','b_neur','b_epi'];
+const GLAB={};GY.forEach(g=>g.items.forEach(i=>GLAB[i.id]=i.label));
 function init(){G.forEach(g=>g.items.forEach(i=>{if(i.k==='r'&&i.def)S[i.name]=i.id;}));}
 init();
 function render(){const f=document.getElementById('form');f.innerHTML='';
+if(tab==='gyn'){GY.forEach(g=>{const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+g.t+'</legend>';g.items.forEach(i=>{const l=document.createElement('label');l.className='r';l.innerHTML='<input type="checkbox" '+(S[i.id]?'checked':'')+'><span class="t">'+i.label+(i.sub?'<small>'+i.sub+'</small>':'')+'</span>';l.querySelector('input').onchange=e=>{S[i.id]=e.target.checked;calc()};fs.appendChild(l)});f.appendChild(fs)});return;}
 G.forEach(g=>{const its=g.items.filter(i=>tab==='ante'?i.a:i.p);if(!its.length)return;
 const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+g.t+'</legend>'+(g.t.startsWith('Transient')?'<div class="hint">Scores marked with a star (4*): start LMWH when the factor is present, continue while it persists and for 7 days afterwards.</div>':'');
 its.forEach(i=>{const l=document.createElement('label');l.className='r';
@@ -128,7 +149,30 @@ l.querySelectorAll('input').forEach(c=>c.onchange=()=>{S.med=[...l.querySelector
 else{l.innerHTML='<input type="checkbox" '+(S[i.id]?'checked':'')+'><span class="t">'+i.label+(i.sub?'<small>'+i.sub+'</small>':'')+'</span>'+(i.flag&&!i.v?'<span class="pt x">flag</span>':'<span class="pt'+(i.x?' x':'')+'">+'+i.v+(i.x?'*':'')+'</span>');l.querySelector('input').onchange=e=>{S[i.id]=e.target.checked;calc()};}
 fs.appendChild(l)});f.appendChild(fs)});}
 const sel=i=>i.k==='r'?S[i.name]===i.id:i.k==='m'?(S.med||[]).length>0:!!S[i.id];
+function gcalc(){
+const T=GT.filter(k=>S[k]),B=GB.filter(k=>S[k]);const rec=[];let grp,sh;
+if(S.g_loc){grp='LOWER RISK';sh='No routine prophylaxis (local anaesthesia only)';rec.push('Local infiltration anaesthesia with no limitation of mobility: do not routinely offer pharmacological or mechanical prophylaxis (NICE NG89 1.10.3). Encourage mobilisation and avoid dehydration.');}
+else if(T.length){grp=B.length?'INTERMEDIATE RISK':'HIGH RISK';sh=B.length?'Prophylaxis offered: weigh bleeding risk before LMWH':'Mechanical plus LMWH or fondaparinux';
+ rec.push('At least one thrombosis risk factor is ticked: the Department of Health tool says this should prompt thromboprophylaxis according to NICE guidance.');
+ rec.push('Mechanical prophylaxis from admission: anti-embolism stockings or intermittent pneumatic compression, until mobility is no longer significantly reduced (NG89 1.14.2).');
+ if(B.length)rec.push('Bleeding risk ticked ('+B.length+'): decide whether it is enough to preclude pharmacological prophylaxis (NG89 1.1.6). If it is, use mechanical prophylaxis alone and reassess.');
+ else rec.push('No bleeding risk ticked: add LMWH or fondaparinux for a minimum of 7 days when thrombosis risk outweighs bleeding risk (NG89 1.14.3). Start within 14 hours of the decision to admit (NG89 1.1.7). Doses per the BNF and local protocol.');
+ if(S.g_cas)rec.push('Major cancer surgery in the abdomen: consider extending pharmacological prophylaxis to 28 days after surgery (NG89 1.14.4).');
+}else{grp='LOWER RISK';sh='No thrombosis risk factor ticked';rec.push('No thrombosis risk factor ticked. Surgical patients are still assessed: encourage early mobilisation and hydration, and reassess at consultant review or if the clinical condition changes (NG89 1.1.8).');}
+if(S.g_preg)rec.push('Pregnant, or within 6 weeks of birth, miscarriage or termination: NICE NG89 1.16 applies. Consider LMWH if VTE risk outweighs bleeding risk; after miscarriage or termination, start 4 to 8 hours after the event and continue for at least 7 days. Score pregnancy risk on the Antenatal or Postnatal tab (RCOG GTG 37a).');
+if(S.g_cons||S.g_coc||S.g_hrt)rec.push('Oestrogen-containing contraception or HRT: advise considering stopping 4 weeks before elective surgery, with advice on alternative contraception (NG89 1.3.13).');
+if(!S.g_loc){rec.push('Consider regional anaesthesia for the individual patient: lower VTE risk than general anaesthesia (NG89 1.10.1). Time LMWH around neuraxial procedures per the SmPC (NG89 1.10.2).');
+rec.push('Do not give anti-embolism stockings with peripheral arterial disease, neuropathy, severe leg oedema, fragile skin or a poor fit; use intermittent pneumatic compression instead if suitable (NG89 1.3.1, 1.3.9).');}
+rec.push('Explain the risks and the prophylaxis to the patient, and reassess at consultant review or if the clinical condition changes (NG89 1.2.2, 1.1.8).');
+const cls=grp==='HIGH RISK'?'hi':grp==='INTERMEDIATE RISK'?'mid':'lo';
+document.getElementById('sc').innerHTML=T.length+'<small>FACTORS</small>';
+document.getElementById('bt').innerHTML='<span class="pill '+cls+'">'+grp+'</span><b>Gynae: '+sh+'</b>';
+const ts=T.map(k=>GLAB[k].replace(/\s*\(.*\)/,'')).join('; ')||'none',bs=B.map(k=>GLAB[k].replace(/\s*\(.*\)/,'')).join('; ')||'none';
+document.getElementById('res').innerHTML='<h2>Gynae result</h2><span class="pill '+cls+'">'+grp+'</span> <b>Thrombosis factors ticked: '+T.length+' | Bleeding factors ticked: '+B.length+'</b><ul>'+rec.map(r=>'<li>'+r+'</li>').join('')+'</ul><div class="hint" style="margin-top:8px">Thrombosis: '+ts+'. Bleeding: '+bs+'. NICE NG89 does not give a numeric score; this follows the Department of Health tool (any thrombosis tick prompts prophylaxis).</div>';
+window._sum='GYNAE surgical VTE assessment (NICE NG89 + Department of Health VTE risk tool)\n'+grp+' | '+T.length+' thrombosis factor(s), '+B.length+' bleeding factor(s)\nThrombosis: '+ts+'\nBleeding: '+bs+'\n'+rec.map(r=>'- '+r).join('\n')+'\nAssessed: '+new Date().toLocaleString()+'\nCalculator reference only, not a substitute for clinical judgement.';
+}
 function calc(){
+if(tab==='gyn')return gcalc();
 const act=[];G.forEach(g=>g.items.forEach(i=>{if((tab==='ante'?i.a:i.p)&&sel(i)&&i.id!=='pv'&&i.id!=='th0'&&i.id!=='b0'&&i.id!=='cs0')act.push(i)}));
 const score=act.reduce((s,i)=>s+i.v,0);const has=f=>act.some(i=>i.flag===f);const lab=[];
 let grp,rec=[];const ante=tab==='ante';
@@ -165,9 +209,13 @@ const calc=b===3?['enoxaparin '+(0.6*w).toFixed(0)+' mg/day','dalteparin '+Math.
 const r=n=>Math.round(n/5)*5;
 o.innerHTML='<table><tr><th>Weight band</th><th>Enoxaparin</th><th>Dalteparin</th><th>Tinzaparin (75 u/kg/day)</th></tr>'+rows.map((x,n)=>'<tr class="'+(n===b?'hl':'')+'"><td>'+x.join('</td><td>')+'</td></tr>').join('')+'</table><div class="hint">* may be given in two divided doses. Highlighted row for '+w+' kg.'+(calc?' Calculated for '+w+' kg: '+calc.join('; ')+'.':'')+'</div>'+
 '<p><b>Treatment dose (confirmed VTE, GTG 37b), at '+w+' kg:</b> enoxaparin '+Math.round(w)+' mg 12-hourly or '+Math.round(1.5*w)+' mg once daily (1 mg/kg bd or 1.5 mg/kg od); dalteparin '+r(100*w)+' units 12-hourly or '+r(200*w)+' units once daily; tinzaparin '+r(175*w)+' units once daily. Round to a practical syringe size per local protocol, use early-pregnancy weight, and involve haematology.</p>';calc2=null;}
-document.getElementById('wt').oninput=()=>{dose();calc()};
-document.getElementById('t1').onclick=()=>{tab='ante';t1.classList.add('on');t2.classList.remove('on');render();calc()};
-document.getElementById('t2').onclick=()=>{tab='post';t2.classList.add('on');t1.classList.remove('on');render();calc()};
+document.getElementById('wt').oninput=()=>{dose();if(tab!=='gyn')calc()};
+const VER=document.getElementById('ver').innerHTML;const NT=document.getElementById('nt').innerHTML;const GNT='Clinician quick reference, not a substitute for the guideline, your judgement or local protocol. Balance each patient\'s thrombosis risk against bleeding risk and involve haematology for complex cases.';
+const GVER='<b>Version followed (gynae tab):</b> NICE guideline NG89, Venous thromboembolism in over 16s (published 21 March 2018, last updated 13 August 2019), with the Department of Health VTE risk assessment tool it reproduces. <b>This is NICE guidance, not RCOG:</b> there is no current RCOG guideline on VTE prophylaxis in gynaecological surgery (RCOG GTG 40 on hormonal contraception and GTG 19 on HRT are archived). Gynae context: Nambiar et al, TOG 2023;25:59-71. <b>Last reviewed: 2 December 2026.</b>';
+function setTab(t){tab=t;['t1','t2','t3'].forEach((id,n)=>document.getElementById(id).classList.toggle('on',['ante','post','gyn'][n]===t));const g=t==='gyn';['dose','tim','unsc'].forEach(id=>document.getElementById(id).style.display=g?'none':'');document.getElementById('ver').innerHTML=g?GVER:VER;document.getElementById('nt').innerHTML=g?GNT:NT;render();calc()}
+document.getElementById('t1').onclick=()=>setTab('ante');
+document.getElementById('t2').onclick=()=>setTab('post');
+document.getElementById('t3').onclick=()=>setTab('gyn');
 document.getElementById('reset').onclick=()=>{for(const k in S)delete S[k];init();wt.value='';render();calc();dose()};
 document.getElementById('print').onclick=()=>window.print();
 document.getElementById('copy').onclick=async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText(window._sum)}catch(e){const t=document.createElement('textarea');t.value=window._sum;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500)};
