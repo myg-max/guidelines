@@ -165,6 +165,57 @@
       .chip.risk{ background:var(--accent); color:var(--accent-ink); }
       .risk-reason{ background:var(--accent-soft); border-radius:8px; padding:8px 10px;
         font-size:.88rem; margin:10px 0 0; }
+      /* Saved patients (device-local records) */
+      .storage-note{ background:var(--accent-soft); border:1px solid var(--line); border-radius:10px;
+        padding:10px 12px; font-size:.9rem; margin:0 0 14px; }
+      .search-block label{ display:block; font-weight:700; font-size:.95rem; margin-bottom:6px; }
+      .search-block .name-label{ margin-top:12px; font-weight:600; color:var(--ink2); }
+      .search-block input{ width:100%; padding:10px 12px; border:1px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); }
+      .search-block input.mrn-input{ font-size:1.15rem; font-weight:700; padding:14px;
+        border:2px solid var(--accent); }
+      .plist{ display:grid; gap:10px; margin-top:14px; }
+      .plist-empty{ color:var(--ink2); font-size:.92rem; margin:0; }
+      .pcard{ display:block; width:100%; text-align:left; background:var(--surface2);
+        border:1px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; color:var(--ink); }
+      .pcard .pname{ font-weight:800; font-size:1.05rem; }
+      .pcard .pmeta{ display:block; color:var(--ink2); font-size:.88rem; margin-top:3px; }
+      .pcard .popen{ display:block; margin-top:6px; color:var(--accent); font-weight:700; font-size:.9rem; }
+      .pcard.exact{ border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); background:var(--accent-soft); }
+      .pcard.open{ border-color:var(--accent); }
+      .chip.exactm{ background:var(--accent); color:var(--accent-ink); }
+      .btn{ border:1px solid var(--line); background:var(--surface); color:var(--ink);
+        border-radius:10px; padding:9px 14px; cursor:pointer; font-weight:700; }
+      .btn.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+      .btn.danger{ color:var(--danger); border-color:var(--danger); background:var(--surface); }
+      .btn.danger-solid{ background:var(--danger); color:var(--bg); border-color:var(--danger); }
+      .row-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+      .row-btns.small{ margin-top:8px; }
+      .pform{ border-top:1px dashed var(--line); margin-top:16px; padding-top:14px; }
+      .pform h3{ margin:0 0 12px; font-size:1rem; }
+      .record-view{ border-top:1px dashed var(--line); margin-top:16px; padding-top:14px; }
+      .rec-head{ display:flex; flex-wrap:wrap; gap:10px 28px; justify-content:space-between;
+        background:var(--accent-soft); border-radius:12px; padding:12px 14px; }
+      .rec-head .lbl{ font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink2); display:block; }
+      .rec-name{ font-size:1.3rem; font-weight:800; line-height:1.25; }
+      .rec-meta{ color:var(--ink2); font-size:.9rem; }
+      .rec-ga{ display:flex; gap:8px 22px; flex-wrap:wrap; }
+      .rec-ga .val{ font-weight:700; }
+      .notes-label{ display:block; font-weight:600; font-size:.92rem; margin:14px 0 6px; }
+      textarea.notes{ width:100%; min-height:84px; padding:10px 12px; border:1px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); font:inherit; }
+      .confirm-box{ background:var(--warn-bg); border:1px solid var(--due-line); border-radius:10px;
+        padding:12px; margin-top:12px; }
+      .confirm-box p{ margin:0; font-size:.92rem; }
+      .done-box{ margin-top:12px; border-top:1px dashed var(--line); padding-top:10px; }
+      .done-strip{ background:var(--ok-bg); border-radius:8px; padding:8px 10px; font-size:.92rem; }
+      .done-tag{ font-weight:800; color:var(--ok); }
+      .done-form{ display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+      .done-form .df-l{ display:block; font-weight:600; font-size:.85rem; }
+      .done-form .df-l.grow{ flex:1 1 180px; }
+      .done-form input{ display:block; width:100%; margin-top:4px; padding:9px 10px;
+        border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); font-weight:400; }
+      .done-form .df-btns{ display:flex; gap:8px; }
       @media (max-width:560px){ .pat-grid{ grid-template-columns:1fr; } }
       @media (prefers-reduced-motion: reduce){ .progress > div{ transition:none; } }
     </style>
@@ -183,6 +234,84 @@
         <p>Enter the expected date of delivery (EDD) or last menstrual period (LMP), or pick a gestational week, to see which screening tests, blood tests, scans, vaccines and reviews fall due at each stage — with the correct windows, what each test is for, and what an abnormal result means.</p>
       </header>
 
+      <section class="panel" aria-labelledby="saved-h">
+        <h2 id="saved-h">Saved patients</h2>
+        <p class="sub">Find a patient by her MRN — the fastest way back to her record — or by name. Tap a patient to open her record: her personalised timeline, risk factors, tests marked done and notes are all kept here, so you can pick up where you left off at her next visit.</p>
+        <p class="storage-note"><strong>Saved on this device only.</strong> Patient records are stored in this browser's local storage on this phone or laptop — not on any server, and nothing is sent anywhere. They do not sync, so this patient list will not appear on another phone, laptop or browser, and clearing this browser's site data deletes the records.</p>
+        <p class="err" id="storage-warn" hidden="">This browser is blocking local storage, so records cannot be kept between visits on this device.</p>
+        <div class="search-block">
+          <label for="search-mrn">Find by MRN</label>
+          <input type="text" id="search-mrn" class="mrn-input" autocomplete="off" placeholder="Type the MRN — an exact match jumps to the top">
+          <label for="search-name" class="name-label">or find by name</label>
+          <input type="text" id="search-name" autocomplete="off" placeholder="Type the patient's name">
+        </div>
+        <div class="plist" id="patient-list"><p class="plist-empty">No saved patients yet — add the first one with the button below. Her record stays on this device, so you can continue with her at the next visit.</p></div>
+        <div class="row-btns">
+          <button type="button" class="btn primary" id="add-btn">+ Add new patient</button>
+        </div>
+
+        <div class="pform" id="patient-form" hidden="">
+          <h3 id="pf-title">Add a new patient</h3>
+          <div class="pat-grid">
+            <div>
+              <label for="pf-name">Patient name</label>
+              <input type="text" id="pf-name" autocomplete="off" placeholder="Patient name">
+            </div>
+            <div>
+              <label for="pf-mrn">MRN (medical record number)</label>
+              <input type="text" id="pf-mrn" autocomplete="off" placeholder="Medical record number">
+            </div>
+          </div>
+          <div class="mode-tabs" role="group" aria-label="How her dates are given" style="margin-top:14px">
+            <button type="button" data-fbasis="edd" aria-pressed="true">By EDD</button>
+            <button type="button" data-fbasis="lmp" aria-pressed="false">By LMP</button>
+          </div>
+          <div class="mode-pane">
+            <label for="pf-date" id="pf-date-label">Expected date of delivery (EDD)</label>
+            <input type="date" id="pf-date">
+          </div>
+          <fieldset class="risks">
+            <legend>Risk factors</legend>
+            <p class="sub" style="margin-top:4px">Tick all that apply — they adjust her personalised recommendations.</p>
+            <div class="risk-grid" id="pf-risks"><label class="risk-item"><input type="checkbox" data-frisk="prev-pe"><span>Previous pre-eclampsia</span></label><label class="risk-item"><input type="checkbox" data-frisk="chronic-htn"><span>Chronic hypertension</span></label><label class="risk-item"><input type="checkbox" data-frisk="diabetes"><span>Pre-existing diabetes</span></label><label class="risk-item"><input type="checkbox" data-frisk="prev-gdm"><span>Previous gestational diabetes</span></label><label class="risk-item"><input type="checkbox" data-frisk="bmi30"><span>BMI 30 or above</span></label><label class="risk-item"><input type="checkbox" data-frisk="age40"><span>Maternal age 40 or over</span></label><label class="risk-item"><input type="checkbox" data-frisk="multiple"><span>Multiple pregnancy</span></label><label class="risk-item"><input type="checkbox" data-frisk="prev-stillbirth"><span>Previous stillbirth or neonatal death</span></label><label class="risk-item"><input type="checkbox" data-frisk="prev-sga"><span>Previous small-for-gestational-age baby</span></label><label class="risk-item"><input type="checkbox" data-frisk="aps"><span>Antiphospholipid syndrome or other autoimmune disease</span></label><label class="risk-item"><input type="checkbox" data-frisk="ckd"><span>Chronic kidney disease</span></label><label class="risk-item"><input type="checkbox" data-frisk="fh-pe"><span>Family history of pre-eclampsia</span></label><label class="risk-item"><input type="checkbox" data-frisk="smoking"><span>Smoking</span></label><label class="risk-item"><input type="checkbox" data-frisk="prev-pph"><span>Previous postpartum haemorrhage</span></label><label class="risk-item"><input type="checkbox" data-frisk="rhd-neg"><span>RhD-negative blood group</span></label><label class="risk-item"><input type="checkbox" data-frisk="prev-cs"><span>Previous caesarean section</span></label></div>
+          </fieldset>
+          <p class="err" id="pf-err" hidden=""></p>
+          <div class="row-btns">
+            <button type="button" class="btn primary" id="pf-save">Save patient</button>
+            <button type="button" class="btn" id="pf-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="record-view" id="record-view" hidden="">
+          <div class="rec-head">
+            <div>
+              <span class="lbl">Record open</span>
+              <div class="rec-name" id="rec-name"></div>
+              <div class="rec-meta"><span id="rec-mrn"></span> · <span id="rec-basis"></span></div>
+            </div>
+            <div class="rec-ga">
+              <div><span class="lbl">Gestation today</span><span class="val" id="rec-ga">—</span></div>
+              <div><span class="lbl">EDD</span><span class="val" id="rec-edd">—</span></div>
+              <div><span class="lbl">Progress</span><span class="val" id="rec-progress">—</span></div>
+            </div>
+          </div>
+          <label for="rec-notes" class="notes-label">Notes for this patient</label>
+          <textarea id="rec-notes" class="notes" placeholder="Free-text notes — saved on this device as you type"></textarea>
+          <div class="row-btns">
+            <button type="button" class="btn" id="rec-edit">Edit details</button>
+            <button type="button" class="btn" id="rec-close">Close record</button>
+            <button type="button" class="btn danger" id="rec-delete">Delete record</button>
+          </div>
+          <div class="confirm-box" id="del-confirm" hidden="">
+            <p id="del-text"></p>
+            <div class="row-btns">
+              <button type="button" class="btn danger-solid" id="del-yes">Yes, delete this record</button>
+              <button type="button" class="btn" id="del-cancel">Keep the record</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="panel" aria-labelledby="pat-h">
         <h2 id="pat-h">Patient details &amp; risk factors</h2>
         <p class="sub">Add the patient, then tick any risk factors — the timeline below highlights and adds the extra tests and surveillance those factors trigger, with the guideline reason for each.</p>
@@ -196,7 +325,7 @@
             <input type="text" id="pat-mrn" autocomplete="off" placeholder="Medical record number">
           </div>
         </div>
-        <p class="session-note">Session only — the name and MRN stay in this browser for the current session. Nothing is saved or sent anywhere, and both clear when the page closes.</p>
+        <p class="session-note">With a saved record open above, edits here are written to that record on this device straight away. With no record open, this panel is a scratch view for this session only and clears when the page closes.</p>
         <fieldset class="risks">
           <legend>Risk factors</legend>
           <p class="sub" style="margin-top:4px">Tick all that apply — the recommendations below update immediately.</p>
@@ -753,7 +882,7 @@ function render(){
         + '<p><b>If positive / abnormal:</b> ' + it.positive + '</p>'
         + '<p><b>If missed:</b> ' + it.missed + '</p>'
         + '<p class="src">Source: ' + it.src + '</p>'
-        + '</div></div></article>';
+        + '</div></div>' + doneHtml(it) + '</article>';
     });
     if (cards) html += '<section class="stage"><h2>' + stage.name + ' <span class="wk">' + stage.wk + '</span></h2><p>' + stage.blurb + '</p>' + cards + '</section>';
   });
@@ -837,11 +966,15 @@ document.getElementById("edd").addEventListener("change", function(){
   if (!this.value) return;
   var t = new Date(this.value + "T00:00:00"); var today = new Date(); today.setHours(0,0,0,0);
   setGA(280 - Math.round((t.getTime() - today.getTime())/DAY), "That EDD gives a gestation outside the antenatal range — please check the date.");
+  var p = activePatient();
+  if (p){ p.basis = "edd"; p.date = this.value; savePatients(); renderRecord(); renderPatientList(); }
 });
 document.getElementById("lmp").addEventListener("change", function(){
   if (!this.value) return;
   var t = new Date(this.value + "T00:00:00"); var today = new Date(); today.setHours(0,0,0,0);
   setGA(Math.round((today.getTime() - t.getTime())/DAY), "That LMP gives a gestation outside the antenatal range — please check the date.");
+  var p = activePatient();
+  if (p){ p.basis = "lmp"; p.date = this.value; savePatients(); renderRecord(); renderPatientList(); }
 });
 function weekChanged(){
   var w = parseInt(document.getElementById("wk").value,10), d = parseInt(document.getElementById("dy").value,10);
@@ -883,7 +1016,7 @@ timeline.addEventListener("click", function(e){
   btn.setAttribute("aria-expanded", open ? "true" : "false");
 });
 
-/* ---------- Patient & risk factor controls (session only — nothing is stored) ---------- */
+/* ---------- Patient & risk factor controls ---------- */
 var riskGrid = document.getElementById("risk-grid");
 riskGrid.innerHTML = RISKS.map(function(r){
   return '<label class="risk-item"><input type="checkbox" data-risk="' + r.id + '" /><span>' + r.label + '</span></label>';
@@ -897,8 +1030,373 @@ riskGrid.addEventListener("change", function(e){
   if (lbl) lbl.classList.toggle("on", cb.checked);
   renderRiskSummary();
   render();
+  var p = activePatient();
+  if (p){
+    p.risks = RISKS.filter(function(r){ return ticked[r.id]; }).map(function(r){ return r.id; });
+    savePatients(); renderRecord();
+  }
 });
 
+/* ---------- Saved patient records — this device only (browser local storage) ----------
+   Records live under one localStorage key in this browser on this device. Nothing is
+   sent anywhere and nothing syncs to other devices. */
+var LS_KEY = "ptbw.patients.v1";
+var storageOK = (function(){
+  try{ var k = LS_KEY + ".probe"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; }
+  catch(e){ return false; }
+})();
+function loadPatients(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if (!raw) return [];
+    var arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){ return []; }
+}
+function savePatients(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(patients)); }
+  catch(e){ storageOK = false; var w = document.getElementById("storage-warn"); if (w) w.hidden = false; }
+}
+var patients = loadPatients();
+var activeId = null;
+var doneEditingId = null;
+var editingId = null;
+var formBasis = "edd";
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function getPatient(id){
+  for (var i = 0; i < patients.length; i++) if (patients[i].id === id) return patients[i];
+  return null;
+}
+function activePatient(){ return activeId ? getPatient(activeId) : null; }
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function dateStrFromTs(ts){
+  var d = new Date(ts);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+function todayStr(){ var d = new Date(); d.setHours(0,0,0,0); return dateStrFromTs(d.getTime()); }
+function parseDateStr(s){
+  if (!s) return null;
+  var t = new Date(s + "T00:00:00");
+  return isNaN(t.getTime()) ? null : t;
+}
+function fmtDateStr(s){ var t = parseDateStr(s); return t ? fmtDate(t.getTime()) : (s || ""); }
+function patientDates(p){
+  var t = parseDateStr(p.date);
+  if (!t) return null;
+  if (p.basis === "lmp") return { lmpTs: t.getTime(), eddTs: t.getTime() + 280 * DAY };
+  return { eddTs: t.getTime(), lmpTs: t.getTime() - 280 * DAY };
+}
+function patientGA(p){
+  var d = patientDates(p);
+  if (!d) return null;
+  var today = new Date(); today.setHours(0,0,0,0);
+  return Math.round((today.getTime() - d.lmpTs) / DAY);
+}
+function patientItemIds(p){
+  var ids = ITEMS.map(function(it){ return it.id; });
+  EXTRA.forEach(function(x){
+    if (x.risks.some(function(r){ return p.risks.indexOf(r) > -1; })) ids.push(x.id);
+  });
+  return ids;
+}
+function patientDoneCount(p){
+  var ids = patientItemIds(p), n = 0;
+  ids.forEach(function(id){ if (p.done && p.done[id]) n++; });
+  return { done: n, total: ids.length };
+}
+
+/* ---------- Patient list & search (MRN first, name second) ---------- */
+var listEl = document.getElementById("patient-list");
+var searchMrnEl = document.getElementById("search-mrn");
+var searchNameEl = document.getElementById("search-name");
+function renderPatientList(){
+  var qM = searchMrnEl.value.trim().toLowerCase();
+  var qN = searchNameEl.value.trim().toLowerCase();
+  if (!patients.length){
+    listEl.innerHTML = '<p class="plist-empty">No saved patients yet — add the first one with the button below. Her record stays on this device, so you can continue with her at the next visit.</p>';
+    return;
+  }
+  var matches = patients.filter(function(p){
+    if (qM && p.mrn.toLowerCase().indexOf(qM) === -1) return false;
+    if (qN && p.name.toLowerCase().indexOf(qN) === -1) return false;
+    return true;
+  });
+  matches.sort(function(a, b){
+    function score(p){
+      if (!qM) return 0;
+      var m = p.mrn.toLowerCase();
+      if (m === qM) return 0;
+      if (m.indexOf(qM) === 0) return 1;
+      return 2;
+    }
+    var d = score(a) - score(b);
+    if (d) return d;
+    return a.name.localeCompare(b.name);
+  });
+  if (!matches.length){
+    listEl.innerHTML = '<p class="plist-empty">No saved patient matches that search. Check the MRN, or try searching by name.</p>';
+    return;
+  }
+  listEl.innerHTML = matches.map(function(p){
+    var ga = patientGA(p);
+    var dts = patientDates(p);
+    var dc = patientDoneCount(p);
+    var exact = !!qM && p.mrn.toLowerCase() === qM;
+    return '<button type="button" class="pcard' + (exact ? ' exact' : '') + (p.id === activeId ? ' open' : '') + '" data-open="' + p.id + '">'
+      + '<span class="pname">' + esc(p.name) + '</span>'
+      + (exact ? ' <span class="chip exactm">Exact MRN match</span>' : '')
+      + (p.id === activeId ? ' <span class="chip risk">Record open</span>' : '')
+      + '<span class="pmeta">MRN ' + esc(p.mrn)
+      + (ga !== null && ga >= 0 && ga <= 320 ? ' · ' + fmtGA(ga) + ' today' : '')
+      + (dts ? ' · EDD ' + fmtDate(dts.eddTs) : '')
+      + ' · ' + dc.done + ' of ' + dc.total + ' tests done</span>'
+      + '<span class="popen">Open record ›</span></button>';
+  }).join("");
+}
+listEl.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-open]") : null;
+  if (b) openPatient(b.getAttribute("data-open"));
+});
+searchMrnEl.addEventListener("input", renderPatientList);
+searchNameEl.addEventListener("input", renderPatientList);
+searchMrnEl.addEventListener("keydown", function(e){
+  if (e.key !== "Enter") return;
+  var q = searchMrnEl.value.trim().toLowerCase();
+  if (!q) return;
+  for (var i = 0; i < patients.length; i++){
+    if (patients[i].mrn.toLowerCase() === q){ openPatient(patients[i].id); return; }
+  }
+});
+
+/* ---------- Add / edit patient form ---------- */
+var formEl = document.getElementById("patient-form");
+var formRiskGrid = document.getElementById("pf-risks");
+formRiskGrid.innerHTML = RISKS.map(function(r){
+  return '<label class="risk-item"><input type="checkbox" data-frisk="' + r.id + '" /><span>' + r.label + '</span></label>';
+}).join("");
+formRiskGrid.addEventListener("change", function(e){
+  var cb = e.target;
+  if (!cb || !cb.getAttribute || !cb.getAttribute("data-frisk")) return;
+  var lbl = cb.closest ? cb.closest("label") : null;
+  if (lbl) lbl.classList.toggle("on", cb.checked);
+});
+function setFormBasis(b){
+  formBasis = b;
+  document.querySelectorAll("[data-fbasis]").forEach(function(x){
+    x.setAttribute("aria-pressed", x.getAttribute("data-fbasis") === b ? "true" : "false");
+  });
+  document.getElementById("pf-date-label").textContent =
+    b === "edd" ? "Expected date of delivery (EDD)" : "First day of last menstrual period (LMP)";
+}
+document.querySelectorAll("[data-fbasis]").forEach(function(b){
+  b.addEventListener("click", function(){ setFormBasis(b.getAttribute("data-fbasis")); });
+});
+function openForm(p){
+  editingId = p ? p.id : null;
+  document.getElementById("pf-title").textContent = p ? "Edit patient details" : "Add a new patient";
+  document.getElementById("pf-save").textContent = p ? "Save changes" : "Save patient";
+  document.getElementById("pf-name").value = p ? p.name : "";
+  document.getElementById("pf-mrn").value = p ? p.mrn : "";
+  setFormBasis(p ? p.basis : "edd");
+  document.getElementById("pf-date").value = p ? p.date : "";
+  formRiskGrid.querySelectorAll("[data-frisk]").forEach(function(cb){
+    var on = p ? p.risks.indexOf(cb.getAttribute("data-frisk")) > -1 : false;
+    cb.checked = on;
+    var lbl = cb.closest ? cb.closest("label") : null;
+    if (lbl) lbl.classList.toggle("on", on);
+  });
+  document.getElementById("pf-err").hidden = true;
+  formEl.hidden = false;
+}
+function closeForm(){ formEl.hidden = true; editingId = null; }
+document.getElementById("add-btn").addEventListener("click", function(){ openForm(null); });
+document.getElementById("pf-cancel").addEventListener("click", closeForm);
+document.getElementById("pf-save").addEventListener("click", function(){
+  var err = document.getElementById("pf-err");
+  function fail(msg){ err.textContent = msg; err.hidden = false; }
+  var name = document.getElementById("pf-name").value.trim();
+  var mrn = document.getElementById("pf-mrn").value.trim();
+  var date = document.getElementById("pf-date").value;
+  if (!name) return fail("Please enter the patient's name.");
+  if (!mrn) return fail("Please enter the MRN — it is how you will find her record again.");
+  if (!parseDateStr(date)) return fail(formBasis === "edd"
+    ? "Please enter her expected date of delivery."
+    : "Please enter the first day of her last menstrual period.");
+  var dup = patients.some(function(p){
+    return p.id !== editingId && p.mrn.toLowerCase() === mrn.toLowerCase();
+  });
+  if (dup) return fail("Another saved patient already has that MRN — check the number, or open her record from the list above.");
+  var risks = [];
+  formRiskGrid.querySelectorAll("[data-frisk]").forEach(function(cb){
+    if (cb.checked) risks.push(cb.getAttribute("data-frisk"));
+  });
+  var p = editingId ? getPatient(editingId) : null;
+  if (p){
+    p.name = name; p.mrn = mrn; p.basis = formBasis; p.date = date; p.risks = risks;
+  } else {
+    p = { id: "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+          name: name, mrn: mrn, basis: formBasis, date: date, risks: risks, notes: "", done: {} };
+    patients.push(p);
+  }
+  savePatients();
+  closeForm();
+  renderPatientList();
+  openPatient(p.id);
+});
+
+/* ---------- Open record: personalised timeline, notes, edit, delete ---------- */
+function renderRecord(){
+  var p = activePatient();
+  var view = document.getElementById("record-view");
+  if (!p){ view.hidden = true; return; }
+  view.hidden = false;
+  document.getElementById("rec-name").textContent = p.name;
+  document.getElementById("rec-mrn").textContent = "MRN " + p.mrn;
+  var ga = patientGA(p), dts = patientDates(p);
+  document.getElementById("rec-ga").textContent = (ga !== null && ga >= 0 && ga <= 320) ? fmtGA(ga) : "—";
+  document.getElementById("rec-edd").textContent = dts ? fmtDate(dts.eddTs) : "—";
+  document.getElementById("rec-basis").textContent = dts
+    ? (p.basis === "lmp" ? "Worked out from LMP " + fmtDate(dts.lmpTs) : "Worked out from EDD " + fmtDate(dts.eddTs))
+    : "";
+  var dc = patientDoneCount(p);
+  document.getElementById("rec-progress").textContent = dc.done + " of " + dc.total + " tests done";
+  var notes = document.getElementById("rec-notes");
+  if (document.activeElement !== notes) notes.value = p.notes || "";
+}
+function openPatient(id){
+  var p = getPatient(id);
+  if (!p) return;
+  activeId = id;
+  doneEditingId = null;
+  document.getElementById("del-confirm").hidden = true;
+  /* Load her into the details panel: name, MRN and risk factors */
+  document.getElementById("pat-name").value = p.name;
+  document.getElementById("pat-mrn").value = p.mrn;
+  ticked = {};
+  p.risks.forEach(function(r){ ticked[r] = true; });
+  riskGrid.querySelectorAll("[data-risk]").forEach(function(cb){
+    var on = !!ticked[cb.getAttribute("data-risk")];
+    cb.checked = on;
+    var lbl = cb.closest ? cb.closest("label") : null;
+    if (lbl) lbl.classList.toggle("on", on);
+  });
+  renderRiskSummary();
+  /* Set the calculator from her EDD/LMP so the timeline is hers */
+  var dts = patientDates(p);
+  if (dts){
+    document.getElementById("edd").value = dateStrFromTs(dts.eddTs);
+    document.getElementById("lmp").value = dateStrFromTs(dts.lmpTs);
+    modeBtns.forEach(function(b){ if (b.getAttribute("data-mode") === p.basis) b.click(); });
+    var ga = patientGA(p);
+    if (ga !== null && ga >= 0 && ga <= 320) setGA(ga);
+    else {
+      errEl.textContent = "Her dates put her outside the calculator range — check the EDD/LMP in her record.";
+      errEl.hidden = false;
+      render();
+    }
+  } else render();
+  renderRecord();
+  renderPatientList();
+}
+function closePatient(){
+  activeId = null;
+  doneEditingId = null;
+  document.getElementById("record-view").hidden = true;
+  document.getElementById("del-confirm").hidden = true;
+  renderPatientList();
+  render();
+}
+document.getElementById("rec-close").addEventListener("click", closePatient);
+document.getElementById("rec-edit").addEventListener("click", function(){
+  var p = activePatient();
+  if (p) openForm(p);
+});
+document.getElementById("rec-notes").addEventListener("input", function(){
+  var p = activePatient();
+  if (!p) return;
+  p.notes = this.value;
+  savePatients();
+});
+document.getElementById("rec-delete").addEventListener("click", function(){
+  var p = activePatient();
+  if (!p) return;
+  document.getElementById("del-text").textContent =
+    "Delete the saved record for " + p.name + " (MRN " + p.mrn + ")? This removes her details, risk factors, notes and done marks from this device. It cannot be undone.";
+  document.getElementById("del-confirm").hidden = false;
+});
+document.getElementById("del-cancel").addEventListener("click", function(){
+  document.getElementById("del-confirm").hidden = true;
+});
+document.getElementById("del-yes").addEventListener("click", function(){
+  patients = patients.filter(function(p){ return p.id !== activeId; });
+  savePatients();
+  closePatient();
+});
+/* Edits in the details panel write straight back to the open record */
+["pat-name", "pat-mrn"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(){
+    var p = activePatient();
+    if (!p) return;
+    if (id === "pat-name") p.name = this.value; else p.mrn = this.value;
+    savePatients(); renderRecord(); renderPatientList();
+  });
+});
+
+/* ---------- Marking tests done (only while a record is open) ---------- */
+function doneHtml(it){
+  var p = activePatient();
+  if (!p) return "";
+  var d = p.done ? p.done[it.id] : null;
+  if (doneEditingId === it.id){
+    return '<div class="done-box"><div class="done-form">'
+      + '<label class="df-l">Date done<input type="date" data-done-date="' + it.id + '" value="' + (d ? esc(d.d) : todayStr()) + '" /></label>'
+      + '<label class="df-l grow">Result / short note<input type="text" data-done-note="' + it.id + '" value="' + (d ? esc(d.n) : "") + '" placeholder="e.g. Normal · Hb 112" /></label>'
+      + '<span class="df-btns"><button type="button" class="btn primary" data-done-save="' + it.id + '">Save</button>'
+      + '<button type="button" class="btn" data-done-cancel="1">Cancel</button></span>'
+      + '</div></div>';
+  }
+  if (d){
+    return '<div class="done-box"><div class="done-strip"><span class="done-tag">✓ Done</span> · '
+      + esc(fmtDateStr(d.d))
+      + (d.n ? ' · ' + esc(d.n) : '')
+      + '</div><div class="row-btns small"><button type="button" class="btn" data-done-open="' + it.id + '">Edit</button>'
+      + '<button type="button" class="btn" data-done-undo="' + it.id + '">Mark not done</button></div></div>';
+  }
+  return '<div class="done-box"><button type="button" class="btn" data-done-open="' + it.id + '">Mark as done</button></div>';
+}
+timeline.addEventListener("click", function(e){
+  if (!e.target.closest) return;
+  var p = activePatient();
+  if (!p) return;
+  var sv = e.target.closest("[data-done-save]");
+  if (sv){
+    var id = sv.getAttribute("data-done-save");
+    var dEl = timeline.querySelector('[data-done-date="' + id + '"]');
+    var nEl = timeline.querySelector('[data-done-note="' + id + '"]');
+    if (!p.done) p.done = {};
+    p.done[id] = { d: (dEl && dEl.value) ? dEl.value : todayStr(), n: nEl ? nEl.value.trim() : "" };
+    doneEditingId = null;
+    savePatients(); render(); renderRecord(); renderPatientList();
+    return;
+  }
+  var op = e.target.closest("[data-done-open]");
+  if (op){ doneEditingId = op.getAttribute("data-done-open"); render(); return; }
+  var un = e.target.closest("[data-done-undo]");
+  if (un){
+    if (p.done) delete p.done[un.getAttribute("data-done-undo")];
+    savePatients(); render(); renderRecord(); renderPatientList();
+    return;
+  }
+  if (e.target.closest("[data-done-cancel]")){ doneEditingId = null; render(); }
+});
+
+if (!storageOK) document.getElementById("storage-warn").hidden = false;
+renderPatientList();
 renderRiskSummary();
 updateGA();
 })();
