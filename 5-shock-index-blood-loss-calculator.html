@@ -112,6 +112,19 @@
   .warnbox{background:var(--amber-bg);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:12px}
   @media (prefers-color-scheme: dark){.warnbox{color:var(--amber-ink)}}
 </style>
+<style id="identity">
+/* Visual identity: emergency panel (accent palette unchanged; clinical content and logic untouched) */
+
+:root{--bg:#f8f4f4}
+h1{font-size:22px;border-left:6px solid var(--accent,#8f1d3a);padding-left:12px;letter-spacing:-.01em}
+.card{border-radius:6px;box-shadow:none;border:1px solid #e6d9dc;border-left:4px solid rgba(143,29,58,.55)}
+#resultCard{border-left-width:6px}
+.sev-banner{border-radius:6px;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.big-nums{font-size:1.35em;font-variant-numeric:tabular-nums}
+.field input,.field select{border-radius:6px;font-variant-numeric:tabular-nums}
+button,.btn{border-radius:6px}
+
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -433,4 +446,3 @@
 
 
 </body></html>
-
