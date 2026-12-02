@@ -609,7 +609,43 @@ cervix:
       "<strong>III</strong> — pelvic wall, lower vagina, or nodes (IIIC)") +
   fig(cxBase({ param:true, tum:'<ellipse class="dg-organ" cx="80" cy="108" rx="19" ry="14"/><ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><ellipse class="dg-tum" cx="80" cy="99" rx="10" ry="6"/>' + dots([[126,12],[134,18],[122,20]], 2.6, "dg-tum"),
       labels: lead(97, 102, 110, 94) + lab(111, 92, "Bladder") + lab(146, 9, "Distant", "end") }),
-      "<strong>IV</strong> — bladder / rectum, or distant spread"),
+      "<strong>IV</strong> — bladder / rectum, or distant spread") +
+  /* — per sub-stage — */
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="74" rx="4.5" ry="3.6"/>' +
+      '<rect class="dg-soft" x="4" y="98" width="36" height="42"/><line class="dg-thin" x1="13" y1="104" x2="13" y2="134"/><line class="dg-thin" x1="9" y1="116" x2="17" y2="116"/><line class="dg-thin" x1="9" y1="130" x2="17" y2="130"/>' + lab(29, 118, "3 mm") + lab(29, 132, "5 mm"),
+      labels: lab(22, 94, "Depth", "middle") }),
+      "<strong>IA</strong> — microscopy only: IA1 ≤3 mm, IA2 >3–5 mm") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="6" ry="5"/>', labels: lab(80, 145, "Tumour ≤2 cm", "middle") }),
+      "<strong>IB1</strong> — confined to the cervix, ≤2 cm") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="9" ry="7.5"/>', labels: lab(80, 145, "Tumour >2–4 cm", "middle") }),
+      "<strong>IB2</strong> — confined to the cervix, >2–4 cm") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="73" rx="12" ry="10"/>', labels: lab(80, 145, "Tumour >4 cm", "middle") }),
+      "<strong>IB3</strong> — confined to the cervix, >4 cm") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><path class="dg-tum" d="M76 82 L84 82 L83.5 99 L76.5 99 Z"/>',
+      labels: lab(80, 145, "Upper vagina — parametria clear", "middle") }),
+      "<strong>IIA</strong> — upper two-thirds vagina (IIA1 ≤4 cm, IIA2 >4 cm)") +
+  fig(cxBase({ param:true, tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><rect class="dg-tum" x="62" y="70" width="8" height="9"/><rect class="dg-tum" x="90" y="70" width="8" height="9"/>',
+      labels: lab(80, 145, "Parametrium — wall clear", "middle") }),
+      "<strong>IIB</strong> — parametrial invasion, not the pelvic wall") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><path class="dg-tum" d="M76 82 L84 82 L83 122 Q80 125 77 122 Z"/>',
+      labels: lab(80, 145, "Reaches the lower third", "middle") }),
+      "<strong>IIIA</strong> — lower third of the vagina") +
+  fig(cxBase({ param:true, paramWall:true, tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><rect class="dg-tum" x="58" y="70" width="10" height="9"/><rect class="dg-tum" x="92" y="70" width="10" height="9"/>' +
+      '<ellipse class="dg-organ2" cx="33" cy="20" rx="9" ry="6"/><path class="dg-fluid" d="M27 20 Q33 26 39 20 L39 23 Q33 28 27 23 Z"/>' + lead(40, 22, 56, 40),
+      labels: lab(33, 8, "Hydronephrosis", "middle") }),
+      "<strong>IIIB</strong> — pelvic wall, or hydronephrosis") +
+  fig(cxBase({ nodes:true, tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="7" ry="5.5"/>',
+      labels: lab(25, 145, "Pelvic nodes +") }),
+      "<strong>IIIC1</strong> — pelvic lymph-node metastasis") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="7" ry="5.5"/>' + dots([[64,18],[80,12],[96,18],[72,26],[88,26]], 3.2, "dg-nodepos"),
+      labels: lab(80, 40, "Para-aortic nodes +", "middle") }),
+      "<strong>IIIC2</strong> — para-aortic lymph-node metastasis") +
+  fig(cxBase({ tum:'<ellipse class="dg-organ" cx="80" cy="108" rx="19" ry="14"/><ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><ellipse class="dg-tum" cx="80" cy="99" rx="10" ry="6"/>',
+      labels: lead(97, 102, 112, 94) + lab(113, 92, "Bladder mucosa") }),
+      "<strong>IVA</strong> — bladder or rectal mucosa (biopsy-proven)") +
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/>' + dots([[24,16],[31,22],[20,26]], 2.6, "dg-tum") + dots([[136,14],[143,20],[132,24]], 2.6, "dg-tum"),
+      labels: lab(4, 8, "Lung") + lab(156, 8, "Bone", "end") }),
+      "<strong>IVB</strong> — distant metastases"),
 
 endometrium:
   fig(emBase({ dash:true, tum:'<ellipse class="dg-tum" cx="80" cy="50" rx="12" ry="9"/><rect class="dg-tum" x="55" y="45" width="8" height="10" rx="2"/>',
@@ -623,7 +659,41 @@ endometrium:
       "<strong>II</strong> — cervical stromal invasion, or substantial LVSI") +
   fig(emBase({ tum:'<ellipse class="dg-tum" cx="104" cy="26" rx="13" ry="9"/><circle class="dg-nodepos" cx="136" cy="66" r="5"/>' + dots([[24,20],[31,26],[20,28]], 2.6, "dg-tum"),
       labels: lab(136, 84, "Node", "middle") + lab(10, 14, "Distant") + lab(104, 10, "Through serosa", "middle") }),
-      "<strong>III–IV</strong> — through the serosa, to nodes, or distant"),
+      "<strong>III–IV</strong> — through the serosa, to nodes, or distant") +
+  /* — per sub-stage — */
+  fig(emBase({ tum: dots([[74,44],[84,40],[80,52]], 3, "dg-tum"),
+      labels: lab(80, 9, "Cavity only — no invasion", "middle") }),
+      "<strong>IA1</strong> — polyp or endometrium only (non-aggressive)") +
+  fig(emBase({ dash:true, tum:'<ellipse class="dg-tum" cx="80" cy="50" rx="12" ry="9"/><rect class="dg-tum" x="55" y="45" width="8" height="10" rx="2"/>',
+      labels: lab(80, 9, "Less than half", "middle") + lab(52, 97, "½", "middle") }),
+      "<strong>IA2</strong> — <½ myometrium, no / focal LVSI (non-aggressive)") +
+  fig(emBase({ tum: dots([[74,44],[84,40],[80,52]], 3, "dg-tum") + '<ellipse class="dg-organ" cx="130" cy="34" rx="12" ry="8"/><circle class="dg-tum" cx="130" cy="34" r="3.4"/>',
+      labels: lab(130, 52, "Ovary", "middle") + lab(80, 140, "Low-grade, both organs", "middle") }),
+      "<strong>IA3</strong> — synchronous low-grade, uterus + ovary") +
+  fig(emBase({ tum: dots([[74,44],[84,40],[80,52],[78,58]], 3, "dg-tum"),
+      labels: lab(80, 9, "Aggressive type", "middle") }),
+      "<strong>IC</strong> — aggressive type, polyp / endometrium only") +
+  fig(emBase({ tum:'<ellipse class="dg-tum" cx="80" cy="50" rx="11" ry="8"/><rect class="dg-tum" x="74" y="106" width="12" height="17" rx="2"/>',
+      labels: lab(80, 140, "Cervical stroma", "middle") }),
+      "<strong>IIA</strong> — cervical stromal invasion (non-aggressive)") +
+  fig(emBase({ tum: dots([[74,44],[84,40]], 3, "dg-tum") + '<circle class="dg-out" cx="126" cy="56" r="7"/>' + dots([[124,53],[128,56],[125,59],[129,60]], 1.9, "dg-tum") + '<circle class="dg-out" cx="126" cy="80" r="7"/>' + dots([[124,77],[128,80],[125,83]], 1.9, "dg-tum"),
+      labels: lab(126, 98, "LVSI", "middle") }),
+      "<strong>IIB</strong> — substantial LVSI (non-aggressive)") +
+  fig(emBase({ dash:true, tum:'<ellipse class="dg-tum" cx="80" cy="52" rx="14" ry="11"/><rect class="dg-tum" x="52" y="44" width="10" height="14" rx="2"/>',
+      labels: lab(80, 9, "Aggressive type", "middle") + lab(52, 97, "½", "middle") }),
+      "<strong>IIC</strong> — aggressive type, ANY myometrial invasion") +
+  fig(emBase({ tum: dots([[74,44],[84,40]], 3, "dg-tum") + '<ellipse class="dg-organ" cx="130" cy="34" rx="12" ry="8"/><circle class="dg-tum" cx="130" cy="34" r="3.4"/>',
+      labels: lab(130, 52, "Ovary / tube", "middle") }),
+      "<strong>IIIA1</strong> — spread to ovary / tube (IA3 criteria not met)") +
+  fig(emBase({ tum: dots([[74,44],[84,40]], 3, "dg-tum") + dots([[48,36],[54,60],[50,84]], 3.6, "dg-nodepos"),
+      labels: lab(28, 62, "Pelvic nodes", "middle") }),
+      "<strong>IIIC1</strong> — pelvic lymph nodes") +
+  fig(emBase({ tum: dots([[74,44],[84,40]], 3, "dg-tum") + dots([[70,14],[88,12],[79,22]], 3.2, "dg-nodepos"),
+      labels: lab(80, 34, "Para-aortic nodes", "middle") }),
+      "<strong>IIIC2</strong> — para-aortic nodes (to the renal vessels)") +
+  fig(emBase({ tum: dots([[74,44],[84,40]], 3, "dg-tum") + dots([[130,110],[138,118],[124,120]], 2.6, "dg-tum"),
+      labels: lab(131, 134, "Distant", "middle") }),
+      "<strong>IVC</strong> — distant (incl. nodes above the renal vessels)"),
 
 ovary:
   /* I — tube + ovary, tumour inside an intact capsule */
@@ -666,7 +736,32 @@ ovary:
     dots([[104,38],[118,32],[126,44],[112,48]], 3, "dg-tum") +
     lab(115, 78, "Liver parenchyma", "middle") + lab(115, 89, "(capsule only = IIIC)", "middle") +
     lab(80, 142, "Distant spread, not peritoneal", "middle"),
-    "<strong>IV</strong> — parenchymal spread, or pleural effusion"),
+    "<strong>IV</strong> — parenchymal spread, or pleural effusion") +
+  /* — per sub-stage — */
+  fig(ovBase() + lab(120, 82, "One ovary / tube", "middle"),
+      "<strong>IA</strong> — one ovary or tube, capsule intact") +
+  fig('<path class="dg-thin" d="M40 44 Q80 32 120 44"/>' +
+      '<ellipse class="dg-organ" cx="52" cy="64" rx="17" ry="13"/><circle class="dg-tum" cx="52" cy="64" r="8"/>' +
+      '<ellipse class="dg-organ" cx="110" cy="64" rx="17" ry="13"/><circle class="dg-tum" cx="110" cy="64" r="8"/>' +
+      lab(81, 100, "Both ovaries / tubes", "middle"),
+      "<strong>IB</strong> — both ovaries or tubes, capsules intact") +
+  fig('<ellipse class="dg-organ" cx="76" cy="66" rx="26" ry="20"/><circle class="dg-tum" cx="76" cy="66" r="12"/>' +
+      dots([[104,48],[112,42],[108,54]], 2.6, "dg-tum") +
+      lead(100, 50, 122, 36) + lab(124, 34, "Spill at surgery"),
+      "<strong>IC1</strong> — capsule ruptured during surgery") +
+  fig('<ellipse class="dg-organ" cx="76" cy="66" rx="26" ry="20"/><circle class="dg-tum" cx="76" cy="66" r="12"/>' +
+      dots([[56,50],[96,50],[60,82],[94,82]], 2.8, "dg-tum") +
+      lab(76, 100, "Surface tumour / pre-op rupture", "middle"),
+      "<strong>IC2</strong> — rupture before surgery, or surface tumour") +
+  fig('<rect class="dg-fluid" x="16" y="60" width="128" height="60" rx="10"/>' +
+      '<ellipse class="dg-organ" cx="46" cy="46" rx="14" ry="10"/>' +
+      dots([[40,80],[70,92],[100,78],[124,96],[88,106],[56,104]], 2.8, "dg-tum") +
+      lab(80, 136, "Malignant cells in ascites / washings", "middle"),
+      "<strong>IC3</strong> — malignant ascites or washings") +
+  fig('<circle class="dg-nodepos" cx="52" cy="58" r="6"/>' + lab(52, 78, "≤10 mm → (i)", "middle") +
+      '<circle class="dg-nodepos" cx="110" cy="56" r="11"/>' + lab(110, 82, ">10 mm → (ii)", "middle") +
+      lab(80, 130, "Retroperitoneal nodes only", "middle"),
+      "<strong>IIIA1</strong> — retroperitoneal nodes: (i) ≤10 mm, (ii) >10 mm"),
 
 vulva:
   fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/>' +
@@ -682,7 +777,21 @@ vulva:
   fig('<path class="dg-bone" d="M8 30 Q80 -6 152 30 L152 44 Q80 10 8 44 Z"/>' +
       vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/><path class="dg-tum" d="M98 62 Q90 44 84 28 L94 26 Q102 44 106 60 Z"/><circle class="dg-nodepos" cx="80" cy="140" r="4"/>' + dots([[140,120],[148,126],[136,128]], 2.4, "dg-tum"),
       labels: lab(4, 12, "Pelvic bone") }),
-      "<strong>IV</strong> — fixed to bone, fixed / ulcerated nodes, or distant (incl. pelvic nodes)"),
+      "<strong>IV</strong> — fixed to bone, fixed / ulcerated nodes, or distant (incl. pelvic nodes)") +
+  /* — per sub-stage — */
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="10" ry="15"/>' +
+      '<rect class="dg-soft" x="4" y="104" width="42" height="32"/><rect class="dg-thin" x="4" y="104" width="42" height="32"/><line class="dg-thin" x1="4" y1="112" x2="46" y2="112"/><path class="dg-tum" d="M17 112 L25 124 L33 112 Z"/>' + lab(25, 132, ">1 mm", "middle"),
+      labels: lab(80, 10, "Vulva", "middle") }),
+      "<strong>IB</strong> — >2 cm, or invasion >1 mm") +
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="80" cy="45" rx="3.5" ry="3"/><ellipse class="dg-tum" cx="80" cy="66" rx="6" ry="4"/><circle class="dg-nodepos" cx="24" cy="16" r="3.6"/>',
+      labels: lab(80, 145, "Upper structures, or node ≤5 mm", "middle") }),
+      "<strong>IIIA</strong> — upper urethra / vagina, bladder or rectal mucosa, nodes ≤5 mm") +
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/><circle class="dg-nodepos" cx="26" cy="16" r="6"/>',
+      labels: lab(26, 32, "Node >5 mm", "middle") }),
+      "<strong>IIIB</strong> — regional node metastasis >5 mm") +
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/><circle class="dg-nodepos" cx="26" cy="16" r="4.6"/>' + dots([[18,10],[34,10],[20,24],[33,23]], 2, "dg-tum"),
+      labels: lab(26, 36, "Extracapsular", "middle") }),
+      "<strong>IIIC</strong> — extracapsular nodal spread"),
 
 vagina:
   fig(vgBase({ tum:'<rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>',
@@ -694,7 +803,14 @@ vagina:
       "<strong>III</strong> — extended to the pelvic wall") +
   fig(vgBase({ tum:'<ellipse class="dg-tum" cx="52" cy="54" rx="7" ry="12"/><rect class="dg-tum" x="103" y="48" width="11" height="20" rx="5"/><rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>' + dots([[14,14],[21,20],[10,22]], 2.4, "dg-tum"),
       labels: lab(8, 34, "Distant") + lab(40, 86, "Bladder", "middle") + lab(109, 136, "Rectum", "middle") }),
-      "<strong>IVA–IVB</strong> — bladder / rectal mucosa, or distant organs"),
+      "<strong>IVA–IVB</strong> — bladder / rectal mucosa, or distant organs") +
+  /* — per sub-stage — */
+  fig(vgBase({ tum:'<ellipse class="dg-tum" cx="52" cy="54" rx="7" ry="12"/><rect class="dg-tum" x="103" y="48" width="11" height="20" rx="5"/><rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>',
+      labels: lab(40, 86, "Bladder", "middle") + lab(109, 136, "Rectum", "middle") }),
+      "<strong>IVA</strong> — bladder / rectal mucosa, beyond the true pelvis") +
+  fig(vgBase({ tum:'<rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>' + dots([[14,14],[21,20],[10,22]], 2.4, "dg-tum"),
+      labels: lab(8, 34, "Distant") }),
+      "<strong>IVB</strong> — distant organs"),
 
 gtn:
   fig(emBase({ tum: dots([[72,48],[82,42],[88,52],[76,58],[86,62]], 3.2, "dg-tum") + dots([[79,50],[70,62]], 2.4, "dg-tum2"),
@@ -711,7 +827,14 @@ gtn:
   fig('<circle class="dg-organ" cx="42" cy="38" r="17"/><circle class="dg-tum" cx="46" cy="34" r="3.5"/><circle class="dg-tum" cx="36" cy="44" r="2.4"/>' +
       '<path class="dg-organ2" d="M84 22 C104 12 132 18 136 34 C138 46 128 54 112 54 L88 54 C78 44 76 30 84 22 Z"/><circle class="dg-tum" cx="108" cy="36" r="4.5"/>' +
       lab(42, 70, "Brain", "middle") + lab(108, 68, "Liver", "middle") + lab(80, 140, "Also kidney, spleen, GI tract", "middle"),
-      "<strong>IV</strong> — all other metastatic sites")
+      "<strong>IV</strong> — all other metastatic sites") +
+  /* — per sub-stage: the WHO score applies at every stage — */
+  fig('<rect class="dg-soft" x="12" y="34" width="62" height="48" rx="9"/>' +
+      '<rect class="dg-tum2" x="86" y="34" width="62" height="48" rx="9"/>' +
+      lab(43, 56, "WHO ≤6", "middle") + lab(43, 70, "Low risk", "middle") +
+      lab(117, 56, "WHO ≥7", "middle") + lab(117, 70, "High risk", "middle") +
+      lab(80, 108, "Scored at every stage", "middle") + lab(80, 122, "Age · interval · hCG · size · sites · prior chemo", "middle"),
+      "<strong>WHO score</strong> — ≤6 low risk, ≥7 high risk")
 };
 
 /* ============ RENDER ============ */
@@ -770,7 +893,7 @@ CANCERS.forEach(function(cancer){
   if(DIAGRAMS[cancer.id]){
     var dg = el('<div class="diagram"></div>');
     dg.appendChild(el('<h3>Stages at a glance</h3>'));
-    dg.appendChild(el('<p class="dgsub">Schematic diagrams — red shows the tumour extent for each stage group. Not to scale.</p>'));
+    dg.appendChild(el('<p class="dgsub">Schematic diagrams — red shows the tumour extent: first by stage group, then per sub-stage. Not to scale.</p>'));
     var figs = el('<div class="figs"></div>');
     figs.innerHTML = DIAGRAMS[cancer.id];
     dg.appendChild(figs);
