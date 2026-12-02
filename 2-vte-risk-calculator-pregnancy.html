@@ -41,7 +41,23 @@ tr.hl td{background:#e1f5f2;font-weight:700}
 footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:#55656f}
 .cr{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:8px}.cr i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}.cr b{color:var(--navy)}
 @media print{.bar .btn,.tabs,.btns,.draft,input[type=checkbox]{display:none}.bar{position:static;box-shadow:none}}
-</style></head><body><div class="w">
+</style><style id="identity">
+/* Visual identity: score console (accent palette unchanged; clinical content and logic untouched) */
+
+:root{--bg:#edf4f4}
+body{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+h1{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:21px;letter-spacing:-.02em}
+.sc{border-radius:999px}
+.sc b,.bt b,.res b,input.n,table{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.card{border-radius:18px;box-shadow:0 8px 26px rgba(14,143,134,.09)}
+.tabs .tab{border-radius:999px}
+button.b{border-radius:999px}
+.pill{border-radius:999px}
+input.n{border-radius:10px}
+fieldset{border-radius:14px}
+
+</style>
+</head><body><div class="w">
 <div class="bar"><div class="in"><div class="sc" id="sc">0<small>SCORE</small></div><div class="bt" id="bt"></div></div></div>
 <h1>VTE Risk Calculator: Pregnancy, Puerperium and Gynaecology</h1>
 <div class="ver" id="ver"><b>Version followed:</b> RCOG Green-top Guideline 37a (3rd edition, April 2015; amended 2023) <b>with the RCOG position statement of September 2026</b>, which replaces the 2015 risk table (Appendix I) and LMWH dosing table and adds the BMI 50+ rule. The RCOG is still updating 37a in full. <b>Last reviewed: 2 December 2026.</b></div>
