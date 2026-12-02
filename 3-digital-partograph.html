@@ -1,1 +1,327 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Digital Partograph</title>
+<style>
+:root{--navy:#14284b;--teal:#0e8f86;--c:#0e8f86;--cd:#0b6a64;--bg:#f3f6f8;--line:#dbe3e8;--alert:#b3540a;--action:#b3282d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1b2a33;line-height:1.45}
+.w{max-width:900px;margin:0 auto;padding:10px 14px 30px}
+h1{font-size:21px;margin:14px 0 4px;color:var(--navy)}h2{font-size:16px;color:var(--navy);margin:0 0 8px}
+.madeby{font-size:12.5px;color:#55656f;margin:2px 0 8px}.madeby b{color:var(--navy)}
+.sub{font-size:14px;color:#40525c;margin:0 0 10px}
+.note{background:#fff7e0;border:1px solid #ecd58a;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+.ver{background:#e8f4f3;border:1px solid #b7dbd8;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#e4f3f1;color:#0a625b;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+button.b{font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.b.p{background:var(--navy);color:#fff}
+button.b.danger{background:#8a1f1f;border-color:#8a1f1f;color:#fff}
+button.sm{padding:4px 10px;font-size:12.5px}
+label.f{display:block;font-size:13px;font-weight:600;color:#40525c;margin:8px 0 2px}
+input.n,select.n,textarea.n{font:inherit;padding:8px 10px;border:1px solid #c3ced5;border-radius:8px;background:#fff;width:100%}
+textarea.n{min-height:70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
+.alert{border-radius:10px;padding:9px 12px;margin:8px 0;font-size:13.5px}
+.alert.red{background:#fde8e8;border:1px solid #e9a3a3;color:#8a1f1f}
+.alert.amber{background:#fff3d6;border:1px solid #ecd58a;color:#7a4b00}
+.alert b{display:block;font-size:13px;letter-spacing:.4px}
+.chartscroll{overflow-x:auto}
+canvas{max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#40525c;margin:6px 0}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#eef3f6}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.bad{background:#ffd9d9;color:#8a1111}.warn{background:#ffe9b8;color:#7a4b00}
+.hint{font-size:12.5px;color:#5d6d77;margin:2px 0 4px}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:#55656f}
+.cr{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:8px}
+.cr i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
+.cr b{color:var(--navy)}
+a{color:var(--cd)}
+</style></head>
+<body><div class="w">
 
+<h1>Digital Partograph</h1>
+<div class="madeby">Made by <b>Dr. Mostafa ElGendy</b>, MRCOG</div>
+<p class="sub">Labour progress plotted against the WHO partograph alert and action lines, with maternal and fetal observations, aligned to <a href="https://www.nice.org.uk/guidance/ng235">NICE NG235 (Intrapartum care)</a>. The partograph starts in the active phase of the first stage, from 4&nbsp;cm dilatation.</p>
+
+<div class="note"><b>Clinical aid only.</b> This digital partograph supports, it does not replace, continuous clinical judgement, direct assessment of the woman and baby, and your local protocol. Always act on the full clinical picture, not on this chart alone. Entries are stored only on this device (browser local storage); nothing is uploaded.</div>
+
+<div class="card" id="startCard">
+<h2>Start of partograph</h2>
+<p class="hint">Set the time active-phase monitoring begins and the dilatation at that first vaginal examination. The alert line is drawn from this point at 1&nbsp;cm per hour; the action line runs parallel, 4 hours to its right.</p>
+<div class="grid">
+<div><label class="f">Start date &amp; time</label><input class="n" type="datetime-local" id="startTime"></div>
+<div><label class="f">Initial dilatation (cm)</label><select class="n" id="startDil">
+<option value="4" selected>4 cm — active phase begins</option><option value="5">5 cm</option><option value="6">6 cm</option><option value="7">7 cm</option><option value="8">8 cm</option><option value="9">9 cm</option><option value="10">10 cm — fully dilated</option></select></div>
+<div><label class="f">Woman's name / ID (optional)</label><input class="n" id="woman" placeholder="e.g. initials or hospital no."></div>
+</div>
+<div style="margin-top:10px"><button class="b p" id="startBtn">Start partograph</button></div>
+<div id="startedBox" style="display:none">
+<div class="chips" id="chips"></div>
+<button class="b danger" id="newBtn">Start new partograph</button>
+</div>
+</div>
+
+<div id="alerts"></div>
+
+<div class="card">
+<h2>Partograph chart</h2>
+<p class="hint">Cervical dilatation (&times;) against time, with the alert line (1&nbsp;cm/hour) and action line (4 hours to the right). Fetal heart rate and descent of the presenting part are plotted below on the same time axis.</p>
+<div id="emptyChart" class="hint">Start the partograph above, then add observations — the chart draws itself as you go.</div>
+<div class="chartscroll"><canvas id="cv" width="860" height="640" style="display:none"></canvas></div>
+<div class="legend" id="legend" style="display:none">
+<span><i class="sw" style="border-color:var(--alert)"></i>Alert line — 1 cm/hour</span>
+<span><i class="sw" style="border-color:var(--action);border-top-style:dashed"></i>Action line — 4 h to the right</span>
+<span>&times; Dilatation</span>
+<span>&#9642; FHR (normal band 110–160)</span>
+<span>&#9675; Descent</span>
+</div>
+<p class="hint">Progress is assessed from vaginal examination findings. NICE NG235: suspect delay in the first stage if dilatation is less than 2&nbsp;cm in 4 hours. A curve moving to the right of the alert line means slow progress; reaching the action line means a decision and action are needed.</p>
+</div>
+
+<div class="card" id="obsCard" style="display:none">
+<h2>Add observation</h2>
+<p class="hint">Record each set of observations with its time. Leave any field blank if it was not measured at this round.</p>
+<input type="hidden" id="editIdx" value="-1">
+<div class="grid">
+<div><label class="f">Observation time</label><input class="n" type="datetime-local" id="oTime"></div>
+<div><label class="f">Cervical dilatation (cm)</label><input class="n" type="number" id="oDil" min="0" max="10" step="0.5" placeholder="0–10"></div>
+<div><label class="f">Descent — fifths palpable</label><select class="n" id="oDesc"><option value="">— not assessed —</option><option>5/5 palpable</option><option>4/5 palpable</option><option>3/5 palpable</option><option>2/5 palpable</option><option>1/5 palpable</option><option>0/5 palpable</option></select></div>
+<div><label class="f">Fetal heart rate (bpm)</label><input class="n" type="number" id="oFhr" min="40" max="220"></div>
+<div><label class="f">Contractions in 10 minutes</label><input class="n" type="number" id="oConN" min="0" max="10"></div>
+<div><label class="f">Contraction duration (seconds)</label><input class="n" type="number" id="oConD" min="0" max="120"></div>
+<div><label class="f">Contraction strength</label><select class="n" id="oConS"><option value="">—</option><option>Mild</option><option>Moderate</option><option>Strong</option></select></div>
+<div><label class="f">Liquor</label><select class="n" id="oLiq"><option value="">— membranes intact / not recorded —</option><option>Clear</option><option>Meconium-stained</option><option>Blood-stained</option><option>Absent</option></select></div>
+<div><label class="f">Moulding</label><select class="n" id="oMould"><option value="">—</option><option>0 — none</option><option>+ — sutures apposed</option><option>++ — sutures overlapped, reducible</option><option>+++ — overlapped, irreducible</option></select></div>
+<div><label class="f">BP — systolic (mmHg)</label><input class="n" type="number" id="oSys" min="40" max="260"></div>
+<div><label class="f">BP — diastolic (mmHg)</label><input class="n" type="number" id="oDia" min="20" max="180"></div>
+<div><label class="f">Maternal pulse (bpm)</label><input class="n" type="number" id="oPulse" min="20" max="220"></div>
+<div><label class="f">Temperature (°C)</label><input class="n" type="number" id="oTemp" min="30" max="43" step="0.1"></div>
+<div><label class="f">Urine output</label><input class="n" id="oUrine" placeholder="e.g. passed +++, catheter 100 ml"></div>
+<div><label class="f">Urine ketones</label><select class="n" id="oKet"><option value="">—</option><option>Negative</option><option>Trace</option><option>+</option><option>++</option><option>+++</option></select></div>
+<div><label class="f">Urine protein</label><select class="n" id="oProt"><option value="">—</option><option>Negative</option><option>Trace</option><option>+</option><option>++</option><option>+++</option></select></div>
+<div><label class="f">Oxytocin infusion rate</label><input class="n" id="oOxy" placeholder="e.g. 12 ml/hr (or mU/min)"></div>
+<div><label class="f">Drugs / fluids given</label><input class="n" id="oDrugs" placeholder="e.g. IV fluids 500 ml, paracetamol 1 g PO"></div>
+</div>
+<div style="margin-top:10px"><button class="b p" id="addBtn">Add observation</button> <button class="b" id="cancelEdit" style="display:none">Cancel edit</button></div>
+</div>
+
+<div class="card" id="tblCard" style="display:none">
+<h2>Recorded observations</h2>
+<p class="hint">Every observation, in time order. Abnormal values are flagged against the alert thresholds.</p>
+<table id="tbl"><thead><tr><th>Time</th><th>Dilatation</th><th>Descent</th><th>FHR</th><th>Contractions</th><th>BP</th><th>Temp</th><th>Urine</th><th>Other</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="card" id="planCard" style="display:none">
+<h2>Clinical plan</h2>
+<p class="hint">Decisions, reviews and the agreed plan — for example "senior review at action line", "consider amniotomy / oxytocin", escalation and who has been informed.</p>
+<textarea class="n" id="plan" placeholder="Write the plan here..."></textarea>
+</div>
+
+<footer>
+<div class="cr"><i></i><b>Made by Dr. Mostafa ElGendy</b></div>
+Alert and action lines per the WHO partograph; thresholds aligned with <a href="https://www.nice.org.uk/guidance/ng235">NICE NG235, Intrapartum care</a>. Maternal pulse flags per MEOWS-style obstetric early warning triggers (amber &gt;100, red &ge;120 bpm); severe-range blood pressure &ge;160/110 per <a href="https://www.nice.org.uk/guidance/ng133">NICE NG133</a>. Entries stay on this device.<br>
+Sources: WHO partograph alert and action lines · NICE NG235 Intrapartum care (nice.org.uk).
+</footer>
+</div>
+<script>
+'use strict';
+const LS='partograph.v1';
+let S={started:false,start:null,dil0:4,woman:'',obs:[],plan:''};
+function save(){localStorage.setItem(LS,JSON.stringify(S))}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS));if(d&&typeof d==='object')S=Object.assign(S,d)}catch(e){}}
+const $=id=>document.getElementById(id);
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function fmtT(iso){const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function fmtD(iso){const d=new Date(iso);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()}
+function hrs(iso){return (new Date(iso)-new Date(S.start))/3600000}
+
+function render(){
+  const on=S.started;
+  $('startedBox').style.display=on?'block':'none';
+  $('startBtn').style.display=on?'none':'inline-block';
+  ['obsCard','planCard'].forEach(i=>$(i).style.display=on?'block':'none');
+  $('tblCard').style.display=(on&&S.obs.length)?'block':'none';
+  $('emptyChart').style.display=on?'none':'block';
+  $('cv').style.display=on?'block':'none';
+  $('legend').style.display=on?'flex':'none';
+  if(on){
+    const el=(new Date()-new Date(S.start))/3600000;
+    $('chips').innerHTML='<span class="chip">Started '+fmtD(S.start)+' '+fmtT(S.start)+'</span>'+
+      '<span class="chip">Initial dilatation '+S.dil0+' cm</span>'+
+      '<span class="chip">Elapsed '+Math.floor(el)+' h '+String(Math.round((el%1)*60)).padStart(2,'0')+' min</span>'+
+      '<span class="chip">'+S.obs.length+' observation'+(S.obs.length===1?'':'s')+'</span>'+
+      (S.woman?'<span class="chip">'+esc(S.woman)+'</span>':'');
+    draw(); renderTable(); renderAlerts();
+  }
+  $('plan').value=S.plan||'';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* Thresholds: FHR 110-160 (NICE); temp >=38.0 pyrexia; BP >=140/90 raised, >=160/110 severe (NICE NG133); pulse >100 amber, >=120 red (MEOWS-style triggers) */
+function flags(o){
+  const f=[];
+  if(o.fhr!=null&&(o.fhr<110||o.fhr>160))f.push({k:'fhr',lvl:'red',txt:'FHR '+o.fhr+' bpm outside 110–160'});
+  if(o.temp!=null&&o.temp>=38)f.push({k:'temp',lvl:'red',txt:'Pyrexia '+o.temp+' °C'});
+  if(o.sys!=null&&o.dia!=null){
+    if(o.sys>=160||o.dia>=110)f.push({k:'bp',lvl:'red',txt:'Severe BP '+o.sys+'/'+o.dia+' (≥160/110)'});
+    else if(o.sys>=140||o.dia>=90)f.push({k:'bp',lvl:'amber',txt:'Raised BP '+o.sys+'/'+o.dia+' (≥140/90)'});
+  }
+  if(o.pulse!=null){if(o.pulse>=120)f.push({k:'pulse',lvl:'red',txt:'Pulse '+o.pulse+' ≥120'});else if(o.pulse>100)f.push({k:'pulse',lvl:'amber',txt:'Pulse '+o.pulse+' >100'});}
+  return f;
+}
+function linePos(hours,d0){return d0+hours} // alert line dilatation at given elapsed hours
+
+function renderAlerts(){
+  const box=$('alerts');box.innerHTML='';
+  const out=[];
+  const withDil=S.obs.filter(o=>o.dil!=null);
+  if(withDil.length){
+    const last=withDil[withDil.length-1];
+    const h=hrs(last.t), d0=+S.dil0;
+    const alertAt=d0+h, actionAt=d0+h-4;
+    if(last.dil<=actionAt)out.push({lvl:'red',t:'ACTION LINE REACHED',m:'Dilatation of '+last.dil+' cm at '+fmtT(last.t)+' is on or beyond the action line. Senior obstetric review now — decide on the cause of slow progress and act (for example augmentation or operative birth) per local protocol.'});
+    else if(last.dil<alertAt)out.push({lvl:'amber',t:'RIGHT OF THE ALERT LINE',m:'Dilatation of '+last.dil+' cm at '+fmtT(last.t)+' is to the right of the alert line — slow progress. Assess contractions, descent, liquor and the full clinical picture, and review the plan.'});
+  }
+  const lastFhr=[...S.obs].reverse().find(o=>o.fhr!=null);
+  if(lastFhr&&(lastFhr.fhr<110||lastFhr.fhr>160))out.push({lvl:'red',t:'ABNORMAL FETAL HEART RATE',m:'Latest fetal heart rate '+lastFhr.fhr+' bpm at '+fmtT(lastFhr.t)+' is outside the normal 110–160 bpm range. Start intrauterine resuscitation and obtain urgent obstetric review / continuous CTG assessment.'});
+  const lastTemp=[...S.obs].reverse().find(o=>o.temp!=null);
+  if(lastTemp&&lastTemp.temp>=38)out.push({lvl:'amber',t:'MATERNAL PYREXIA',m:'Temperature '+lastTemp.temp+' °C at '+fmtT(lastTemp.t)+' (≥ 38.0 °C). Consider infection/sepsis — screen, culture and treat per local protocol, and monitor the fetal heart rate.'});
+  const lastBp=[...S.obs].reverse().find(o=>o.sys!=null&&o.dia!=null);
+  if(lastBp){
+    if(lastBp.sys>=160||lastBp.dia>=110)out.push({lvl:'red',t:'SEVERE HYPERTENSION',m:'BP '+lastBp.sys+'/'+lastBp.dia+' mmHg at '+fmtT(lastBp.t)+' is in the severe range (≥160 systolic or ≥110 diastolic, NICE NG133). Repeat within 15 minutes, treat per the severe hypertension in pregnancy pathway and escalate urgently.'});
+    else if(lastBp.sys>=140||lastBp.dia>=90)out.push({lvl:'amber',t:'RAISED BLOOD PRESSURE',m:'BP '+lastBp.sys+'/'+lastBp.dia+' mmHg at '+fmtT(lastBp.t)+' is at or above 140/90. Repeat the measurement, check urine protein and symptoms, and escalate per the hypertension in pregnancy pathway.'});
+  }
+  const lastPulse=[...S.obs].reverse().find(o=>o.pulse!=null);
+  if(lastPulse&&lastPulse.pulse>=120)out.push({lvl:'red',t:'MATERNAL TACHYCARDIA',m:'Pulse '+lastPulse.pulse+' bpm at '+fmtT(lastPulse.t)+' is ≥120 (MEOWS red trigger). Review the full clinical picture — consider sepsis, haemorrhage, pain, anxiety — and escalate per the obstetric early warning pathway.'});
+  else if(lastPulse&&lastPulse.pulse>100)out.push({lvl:'amber',t:'MATERNAL PULSE RAISED',m:'Pulse '+lastPulse.pulse+' bpm at '+fmtT(lastPulse.t)+' is above 100. Recheck, review causes and keep under observation.'});
+  box.innerHTML=out.map(a=>'<div class="alert '+a.lvl+'"><b>'+a.t+'</b>'+a.m+'</div>').join('');
+}
+
+function draw(){
+  const cv=$('cv'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const L=44,R=14;
+  const lastH=Math.max(12,...S.obs.map(o=>hrs(o.t)+1));
+  const px=h=>L+(W-L-R)*h/lastH;
+  // Panel 1: dilatation 0-10
+  const p1={t:26,b:236};const y1=d=>p1.b-(p1.b-p1.t)*d/10;
+  ctx.font='11px system-ui';ctx.fillStyle='#40525c';
+  ctx.strokeStyle='#dbe3e8';ctx.lineWidth=1;
+  for(let d=0;d<=10;d++){ctx.beginPath();ctx.moveTo(px(0),y1(d));ctx.lineTo(px(lastH),y1(d));ctx.stroke();ctx.fillText(d,18,y1(d)+4)}
+  for(let h=0;h<=lastH;h++){ctx.beginPath();ctx.moveTo(px(h),p1.t);ctx.lineTo(px(h),p1.b);ctx.stroke()}
+  ctx.strokeStyle='#5d6d77';ctx.strokeRect(px(0),p1.t,px(lastH)-px(0),p1.b-p1.t);
+  ctx.fillStyle='#1b2a33';ctx.font='bold 12px system-ui';ctx.fillText('Cervical dilatation (cm)',px(0)+4,p1.t-8);
+  // alert + action lines
+  const d0=+S.dil0, xEnd=10-d0;
+  ctx.lineWidth=2.5;ctx.strokeStyle='#b3540a';ctx.beginPath();ctx.moveTo(px(0),y1(d0));ctx.lineTo(px(Math.min(xEnd,lastH)),y1(Math.min(10,d0+lastH)));ctx.stroke();
+  ctx.fillStyle='#b3540a';ctx.font='bold 11px system-ui';ctx.fillText('ALERT',px(Math.min(xEnd,lastH))-44,p1.t+12);
+  ctx.strokeStyle='#b3282d';ctx.setLineDash([6,5]);ctx.beginPath();
+  const aS=4,aE=4+xEnd;
+  if(aE>0){ctx.moveTo(px(Math.max(aS,0)),y1(aS<0?d0-aS:d0));const a2=Math.min(aE,lastH);if(a2>aS)ctx.lineTo(px(a2),y1(Math.min(10,d0+(a2-aS))));ctx.stroke();ctx.setLineDash([]);if(a2<=lastH){ctx.fillStyle='#b3282d';ctx.fillText('ACTION',px(Math.min(aE,lastH))-48,p1.t+12)}}
+  // dilatation points (x) in time order
+  const pts=S.obs.filter(o=>o.dil!=null).sort((a,b)=>new Date(a.t)-new Date(b.t));
+  ctx.strokeStyle='#0e6e4f';ctx.lineWidth=2;
+  let prev=null;
+  pts.forEach(o=>{const X=px(hrs(o.t)),Y=y1(o.dil);
+    if(prev){ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(X,Y);ctx.stroke()}
+    ctx.beginPath();ctx.moveTo(X-5,Y-5);ctx.lineTo(X+5,Y+5);ctx.moveTo(X+5,Y-5);ctx.lineTo(X-5,Y+5);ctx.stroke();
+    ctx.fillStyle='#0e6e4f';ctx.font='bold 11px system-ui';ctx.fillText(o.dil,X+7,Y-6);
+    prev=[X,Y]});
+  // Panel 2: FHR 60-200
+  const p2={t:268,b:428};const y2=v=>p2.b-(p2.b-p2.t)*(v-60)/140;
+  ctx.fillStyle='rgba(14,143,134,.09)';ctx.fillRect(px(0),y2(160),px(lastH)-px(0),y2(110)-y2(160));
+  ctx.strokeStyle='#dbe3e8';ctx.lineWidth=1;ctx.fillStyle='#40525c';ctx.font='11px system-ui';
+  for(let v=60;v<=200;v+=20){ctx.beginPath();ctx.moveTo(px(0),y2(v));ctx.lineTo(px(lastH),y2(v));ctx.stroke();ctx.fillText(v,10,y2(v)+4)}
+  for(let h=0;h<=lastH;h++){ctx.beginPath();ctx.moveTo(px(h),p2.t);ctx.lineTo(px(h),p2.b);ctx.stroke()}
+  ctx.strokeStyle='#5d6d77';ctx.strokeRect(px(0),p2.t,px(lastH)-px(0),p2.b-p2.t);
+  ctx.fillStyle='#1b2a33';ctx.font='bold 12px system-ui';ctx.fillText('Fetal heart rate (bpm)',px(0)+4,p2.t-8);
+  S.obs.filter(o=>o.fhr!=null).forEach(o=>{const X=px(hrs(o.t)),Y=y2(Math.max(60,Math.min(200,o.fhr)));
+    const bad=o.fhr<110||o.fhr>160;ctx.fillStyle=bad?'#b3282d':'#0e6e4f';
+    ctx.beginPath();ctx.arc(X,Y,4.5,0,7);ctx.fill()});
+  // Panel 3: descent 5/5..0/5
+  const p3={t:460,b:560};const y3=n=>p3.t+(p3.b-p3.t)*n/5;
+  ctx.strokeStyle='#dbe3e8';ctx.fillStyle='#40525c';ctx.font='11px system-ui';
+  for(let n=0;n<=5;n++){ctx.beginPath();ctx.moveTo(px(0),y3(n));ctx.lineTo(px(lastH),y3(n));ctx.stroke();ctx.fillText((5-n)+'/5',10,y3(n)+4)}
+  for(let h=0;h<=lastH;h++){ctx.beginPath();ctx.moveTo(px(h),p3.t);ctx.lineTo(px(h),p3.b);ctx.stroke()}
+  ctx.strokeStyle='#5d6d77';ctx.strokeRect(px(0),p3.t,px(lastH)-px(0),p3.b-p3.t);
+  ctx.fillStyle='#1b2a33';ctx.font='bold 12px system-ui';ctx.fillText('Descent — fifths palpable',px(0)+4,p3.t-8);
+  S.obs.filter(o=>o.desc).forEach(o=>{const n=parseInt(o.desc);const X=px(hrs(o.t)),Y=y3(n);
+    ctx.strokeStyle='#14284b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(X,Y,5,0,7);ctx.stroke()});
+  // time axis
+  ctx.fillStyle='#40525c';ctx.font='11px system-ui';
+  for(let h=0;h<=lastH;h++){ctx.fillText(h+'h',px(h)-5,578);
+    const dt=new Date(new Date(S.start).getTime()+h*3600000);ctx.fillText(fmtT(dt.toISOString()),px(h)-13,592)}
+}
+
+function renderTable(){
+  const tb=$('tbl').querySelector('tbody');tb.innerHTML='';
+  S.obs.forEach((o,i)=>{
+    const fl=flags(o);
+    const pill=(l)=>'<span class="pill '+(l==='red'?'bad':'warn')+'">!</span>';
+    const cell=(v,bad)=>v==null||v===''?'—':esc(v)+(bad?' '+pill(bad):'');
+    const fFhr=fl.find(f=>f.k==='fhr'),fBp=fl.find(f=>f.k==='bp'),fT=fl.find(f=>f.k==='temp'),fP=fl.find(f=>f.k==='pulse');
+    const contr=(o.conN!=null?o.conN+'/10':'')+(o.conD?' × '+o.conD+'s':'')+(o.conS?' '+o.conS:'');
+    const urine=[o.urine,o.ket&&'Ket '+o.ket,o.prot&&'Prot '+o.prot].filter(Boolean).join('; ');
+    const other=[o.pulse!=null?'Pulse '+o.pulse:null,o.liq,o.mould&&'Mould '+o.mould.split(' ')[0],o.oxy&&'Oxy '+o.oxy,o.drugs].filter(Boolean).join('; ');
+    const h=hrs(o.t);const hh=Math.floor(h),mm=Math.round((h-hh)*60);
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+fmtT(o.t)+'</b><br><span class="hint">+'+hh+'.'+String(Math.round(mm/60*10)).padStart(1,'0')+' h</span></td>'+
+      '<td>'+(o.dil!=null?o.dil+' cm':'—')+'</td>'+
+      '<td>'+(o.desc?esc(o.desc.split(' ')[0]):'—')+'</td>'+
+      '<td>'+(o.fhr!=null?o.fhr+(fFhr?' '+pill(fFhr.lvl):''):'—')+'</td>'+
+      '<td>'+(contr||'—')+'</td>'+
+      '<td>'+(o.sys!=null&&o.dia!=null?o.sys+'/'+o.dia+(fBp?' '+pill(fBp.lvl):''):'—')+'</td>'+
+      '<td>'+(o.temp!=null?o.temp+' °C'+(fT?' '+pill(fT.lvl):''):'—')+'</td>'+
+      '<td>'+(urine||'—')+'</td>'+
+      '<td>'+other.replace(/Pulse (\d+)/,(m,v)=>'Pulse '+v+(fP?' ':'') )+(fP?' '+pill(fP.lvl):'')+'</td>'+
+      '<td><button class="b sm" data-e="'+i+'">Edit</button> <button class="b sm" data-d="'+i+'">Delete</button></td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editObs(+b.dataset.e));
+  tb.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Delete this observation?')){S.obs.splice(+b.dataset.d,1);save();render()}});
+}
+
+function editObs(i){
+  const o=S.obs[i];$('editIdx').value=i;
+  $('oTime').value=o.t;$('oDil').value=o.dil??'';$('oDesc').value=o.desc||'';$('oFhr').value=o.fhr??'';
+  $('oConN').value=o.conN??'';$('oConD').value=o.conD??'';$('oConS').value=o.conS||'';$('oLiq').value=o.liq||'';
+  $('oMould').value=o.mould||'';$('oSys').value=o.sys??'';$('oDia').value=o.dia??'';$('oPulse').value=o.pulse??'';
+  $('oTemp').value=o.temp??'';$('oUrine').value=o.urine||'';$('oKet').value=o.ket||'';$('oProt').value=o.prot||'';
+  $('oOxy').value=o.oxy||'';$('oDrugs').value=o.drugs||'';
+  $('addBtn').textContent='Save observation';$('cancelEdit').style.display='inline-block';
+  $('obsCard').scrollIntoView({behavior:'smooth'});
+}
+function clearForm(){
+  $('editIdx').value=-1;['oDil','oFhr','oConN','oConD','oSys','oDia','oPulse','oTemp','oUrine','oOxy','oDrugs'].forEach(i=>$(i).value='');
+  ['oDesc','oConS','oLiq','oMould','oKet','oProt'].forEach(i=>$(i).value='');
+  $('oTime').value=nowLocal();$('addBtn').textContent='Add observation';$('cancelEdit').style.display='none';
+}
+function num(id){const v=$(id).value;return v===''?null:+v}
+
+$('startBtn').onclick=()=>{
+  const t=$('startTime').value||nowLocal();
+  S={started:true,start:t,dil0:+$('startDil').value,woman:$('woman').value.trim(),obs:[],plan:''};
+  save();clearForm();render();
+};
+$('newBtn').onclick=()=>{
+  if(confirm('Start a new partograph? This clears the current chart and all recorded observations on this device.')){
+    S={started:false,start:null,dil0:4,woman:'',obs:[],plan:''};save();render();
+  }
+};
+$('addBtn').onclick=()=>{
+  const t=$('oTime').value;if(!t){alert('Set the observation time first.');return}
+  const o={t,dil:num('oDil'),desc:$('oDesc').value||null,fhr:num('oFhr'),conN:num('oConN'),conD:num('oConD'),conS:$('oConS').value||null,liq:$('oLiq').value||null,mould:$('oMould').value||null,sys:num('oSys'),dia:num('oDia'),pulse:num('oPulse'),temp:num('oTemp'),urine:$('oUrine').value.trim()||null,ket:$('oKet').value||null,prot:$('oProt').value||null,oxy:$('oOxy').value.trim()||null,drugs:$('oDrugs').value.trim()||null};
+  const i=+$('editIdx').value;
+  if(i>=0){S.obs[i]=o}else{S.obs.push(o)}
+  S.obs.sort((a,b)=>new Date(a.t)-new Date(b.t));
+  save();clearForm();render();
+};
+$('cancelEdit').onclick=clearForm;
+$('plan').oninput=e=>{S.plan=e.target.value;save()};
+
+load();
+$('startTime').value=nowLocal();
+clearForm();
+render();
+</script></body></html>
