@@ -25,7 +25,7 @@ function render(){
   var last=null;a.forEach(function(i){tot++;if(i.g&&i.g!==last){out+=(q?'<h2>':'<h3 class="k-'+k+'">')+esc(i.g)+(q?'</h2>':'</h3>');last=i.g}out+=row(i)})});
  if(!tot)out='<div class="none">Nothing matches "'+esc(q)+'".</div>';
  document.getElementById("list").innerHTML=out;
- document.getElementById("sub").textContent=(q?tot+" matches · ":"")+"Links checked "+DATE+" · works offline";
+ document.getElementById("sub").textContent=(q?tot+" matches · ":"")+"Links checked "+DATE+(window.Android?" · works offline":"");
  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){document.getElementById("q").value="";tab=b.getAttribute("data-t");localStorage.setItem("gl_tab",tab);render();window.scrollTo(0,0)}})}
 document.getElementById("q").oninput=render;
 window.appBack=function(){var q=document.getElementById("q");if(q.value){q.value="";render();return true}return false};
