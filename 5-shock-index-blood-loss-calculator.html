@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Shock Index &amp; Blood Loss Calculator | Dr. Mostafa ElGendy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#14201c; --muted:#5a6b64;
+    --line:#d7e0db; --accent:#8f1d3a; --accent-ink:#ffffff;
+    --green:#15803d; --green-bg:#dcfce7; --green-ink:#14532d;
+    --amber:#b45309; --amber-bg:#fef3c7; --amber-ink:#78350f;
+    --red:#b91c1c; --red-bg:#fee2e2; --red-ink:#7f1d1d;
+    --danger:#991b1b; --danger-bg:#fef2f2;
+    --shadow:0 1px 3px rgba(20,32,28,.08),0 8px 24px rgba(20,32,28,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1311; --surface:#16201c; --surface2:#1c2924; --ink:#e6efeb; --muted:#9db3aa;
+      --line:#2b3d36; --accent:#f08aa4; --accent-ink:#2a0a14;
+      --green:#4ade80; --green-bg:#14532d; --green-ink:#dcfce7;
+      --amber:#fbbf24; --amber-bg:#451a03; --amber-ink:#fef3c7;
+      --red:#f87171; --red-bg:#450a0a; --red-ink:#fee2e2;
+      --danger:#f87171; --danger-bg:#2a0d0d;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  .wrap{max-width:880px;margin:0 auto;padding:14px 14px 40px}
+  h1{font-size:1.45rem;line-height:1.2;margin:14px 0 4px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+  .disclaimer{background:var(--danger-bg);border:2px solid var(--danger);border-radius:var(--radius);padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+  .disclaimer .ic{font-size:1.3rem;line-height:1.2}
+  .disclaimer p{margin:0;font-size:.93rem}
+  .disclaimer strong{color:var(--danger)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+  .card h2{font-size:1.02rem;margin:0 0 4px;font-weight:700}
+  .card .hint{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+  .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
+  .field .unit{color:var(--muted);font-weight:400;font-size:.82rem}
+  .field input{width:100%;font-size:1.35rem;font-weight:600;font-family:"IBM Plex Mono",ui-monospace,monospace;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--accent)}
+  .field.full{grid-column:1/-1}
+  .note{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+  .note strong{color:var(--accent)}
+  details{margin-top:12px}
+  summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:6px 0;min-height:36px;display:flex;align-items:center}
+  /* Result */
+  #resultCard{border-width:2px;transition:border-color .2s, background .2s}
+  #resultCard.sev-green{border-color:var(--green);background:linear-gradient(0deg,var(--green-bg),var(--green-bg)) , var(--surface)}
+  #resultCard.sev-amber{border-color:var(--amber)}
+  #resultCard.sev-red{border-color:var(--red)}
+  .sev-banner{border-radius:10px;padding:12px 14px;font-weight:700;font-size:1.05rem;text-align:center;margin-bottom:14px}
+  .sev-green .sev-banner{background:var(--green-bg);color:var(--green-ink)}
+  .sev-amber .sev-banner{background:var(--amber-bg);color:var(--amber-ink)}
+  .sev-red .sev-banner{background:var(--red-bg);color:var(--red-ink)}
+  .mhp{display:none;border-radius:10px;padding:12px 14px;margin-bottom:14px;background:var(--red);color:#fff;font-weight:700;text-align:center;font-size:1rem}
+  @media (prefers-color-scheme: dark){.mhp{color:#1a0505}}
+  .mhp.show{display:block;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.82}}
+  @media (prefers-reduced-motion: reduce){.mhp.show{animation:none}}
+  .big-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+  @media (max-width:560px){.big-nums{grid-template-columns:1fr 1fr 1fr;gap:6px}}
+  .big-nums .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:2rem;font-weight:700;line-height:1.1}
+  @media (max-width:560px){.big-nums .num{font-size:1.45rem}}
+  .big-nums .lab{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+  .si-scale{display:flex;gap:4px;margin:16px 0 4px}
+  .si-scale div{flex:1;height:12px;border-radius:6px;background:var(--surface2);border:1px solid var(--line)}
+  .si-scale div.on-0{background:var(--green);border-color:var(--green)}
+  .si-scale div.on-1{background:var(--amber);border-color:var(--amber)}
+  .si-scale div.on-2{background:#ea580c;border-color:#ea580c}
+  .si-scale div.on-3{background:var(--red);border-color:var(--red)}
+  .si-scale-labs{display:flex;gap:4px;font-size:.7rem;color:var(--muted);text-align:center}
+  .si-scale-labs span{flex:1}
+  .interp{font-size:.95rem;margin:12px 0 0}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px;font-size:.93rem}
+  @media (max-width:560px){.kv{grid-template-columns:1fr}}
+  .kv div{background:var(--surface2);border-radius:10px;padding:9px 12px}
+  .kv b{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .empty{color:var(--muted);text-align:center;padding:18px 6px;font-size:.95rem}
+  ul.actions{margin:8px 0 0;padding-left:20px}
+  ul.actions li{margin:7px 0;font-size:.95rem}
+  ul.actions li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--surface2);border:1px solid var(--line);vertical-align:middle;margin-left:4px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+  th,td{padding:8px 8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  tr.hl td{background:var(--amber-bg);font-weight:600}
+  @media (prefers-color-scheme: dark){tr.hl td{background:var(--surface2)}}
+  .scrollx{overflow-x:auto}
+  .btns{display:flex;gap:10px;margin-top:14px}
+  button.reset{flex:1;background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;font-size:1.05rem;font-weight:700;padding:13px;cursor:pointer;min-height:52px}
+  button.reset:active{opacity:.85}
+  .src{font-size:.83rem;color:var(--muted)}
+  .src li{margin:5px 0}
+  a{color:var(--accent)}
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:.88rem}
+  .byline{margin:-4px 0 8px;color:var(--muted);font-size:.95rem}.byline strong{color:#14284b}@media (prefers-color-scheme: dark){.byline strong{color:var(--ink)}}
+  .cr{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;margin:6px 0}.cr i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}.cr strong{color:#14284b}@media (prefers-color-scheme: dark){.cr strong{color:var(--ink)}}
+  footer .credit{font-weight:600;color:var(--ink)}
+  .warnbox{background:var(--amber-bg);color:var(--amber-ink);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:12px}
+  @media (prefers-color-scheme: dark){.warnbox{color:var(--amber-ink)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="disclaimer" role="alert">
+    <div class="ic" aria-hidden="true">⚠️</div>
+    <p><strong>Clinical aid for doctors — do not delay resuscitation to calculate.</strong>
+    Always follow your local major haemorrhage protocol and senior advice. Start resuscitation, call for help and treat the cause while you use this tool — never instead of it.</p>
+  </div>
+
+  <h1>Shock Index &amp; Blood Loss Calculator</h1>
+  <p class="byline">Made by <strong>Dr. Mostafa ElGendy</strong>, MRCOG &middot; Last reviewed 2 December 2026</p>
+  <p class="sub">Obstetric haemorrhage — live shock index, % blood volume lost, severity class and RCOG GTG 52 actions.</p>
+
+  <!-- INPUTS -->
+  <section class="card" aria-label="Patient observations">
+    <h2>Observations &amp; measured loss</h2>
+    <p class="hint">Enter values — results update instantly. Use <b>quantitatively measured</b> blood loss, not a visual guess.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="hr">Heart rate <span class="unit">bpm</span></label>
+        <input id="hr" type="number" inputmode="numeric" min="30" max="220" placeholder="e.g. 110" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sbp">Systolic BP <span class="unit">mmHg</span></label>
+        <input id="sbp" type="number" inputmode="numeric" min="40" max="280" placeholder="e.g. 100" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="wt">Weight <span class="unit">kg</span></label>
+        <input id="wt" type="number" inputmode="decimal" min="30" max="250" placeholder="e.g. 70" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="loss">Measured blood loss <span class="unit">mL</span></label>
+        <input id="loss" type="number" inputmode="numeric" min="0" max="15000" placeholder="e.g. 1500" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Measure, don't guess:</strong> quantitative blood loss (QBL) = weighed drapes, swabs and pads (<b>1 g of weighed blood ≈ 1 mL</b> — subtract the dry weight) <b>+</b> suction container volume <b>+</b> calibrated under-buttock drape volume. RCOG GTG 52: visual estimation of peripartum blood loss is inaccurate and typically <b>underestimates</b> the true loss — include clinical signs in the assessment.
+    </div>
+
+    <h2 style="margin-top:18px">Optional — haemoglobin (g/L)</h2>
+    <p class="hint">Leave blank if not available. In acute haemorrhage the Hb may still look normal before equilibration / fluid resuscitation — GTG 52 warns that a reassuring point-of-care Hb has falsely reassured staff. Do not delay transfusion awaiting Hb if the clinical picture demands it.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="hbPre">Hb before bleed <span class="unit">g/L</span></label>
+        <input id="hbPre" type="number" inputmode="numeric" min="30" max="220" placeholder="e.g. 115" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="hbPost">Hb after bleed <span class="unit">g/L</span></label>
+        <input id="hbPost" type="number" inputmode="numeric" min="30" max="220" placeholder="e.g. 82" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="reset" id="resetBtn" type="button">↺ &nbsp;Reset all values</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card" id="resultCard" aria-label="Results" aria-live="polite">
+    <div id="emptyState" class="empty">Enter heart rate, systolic BP, weight and measured blood loss above — the shock index, % blood volume lost, severity class and recommended actions will appear here instantly.</div>
+    <div id="results" hidden="">
+      <div class="mhp" id="mhpBanner">🚨 ACTIVATE MAJOR HAEMORRHAGE PROTOCOL — call senior help now</div>
+      <div class="sev-banner" id="sevBanner">—</div>
+      <div class="big-nums">
+        <div><div class="num" id="siVal">–</div><div class="lab">Shock index<br>HR ÷ SBP</div></div>
+        <div><div class="num" id="pctVal">–</div><div class="lab">Blood volume<br>lost</div></div>
+        <div><div class="num" id="classVal">–</div><div class="lab">Haemorrhage<br>class</div></div>
+      </div>
+      <div class="si-scale" aria-hidden="true"><div id="seg0" class=""></div><div id="seg1" class=""></div><div id="seg2" class=""></div><div id="seg3" class=""></div></div>
+      <div class="si-scale-labs" aria-hidden="true"><span>&lt; 0.9</span><span>0.9 – 1.39</span><span>1.4 – 1.69</span><span>≥ 1.7</span></div>
+      <p class="interp" id="siInterp"></p>
+      <div class="kv">
+        <div>Estimated blood volume (100 mL/kg at term): <b id="ebvVal">–</b></div>
+        <div>RCOG GTG 52 category: <b id="rcogVal">–</b></div>
+        <div>15% of blood volume = <b id="v15">–</b> &nbsp;·&nbsp; 30% = <b id="v30">–</b> &nbsp;·&nbsp; 40% = <b id="v40">–</b></div>
+        <div id="hbBox">Hb: <b id="hbVal">enter optional Hb values above</b></div>
+      </div>
+      <p class="interp" id="classSigns"></p>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="card" id="actionsCard" aria-label="Recommended actions">
+    <h2>Recommended actions — RCOG GTG 52</h2>
+    <p class="hint" id="actionsHint">Actions update with the calculated severity. Resuscitate, monitor and arrest the bleeding <b>simultaneously</b> — and keep looking for the cause (Tone, Tissue, Trauma, Thrombin).</p>
+    <div id="actionsBody"><p class="empty">Enter heart rate, systolic BP, weight and measured blood loss to see the actions for this severity.</p></div>
+  </section>
+
+  <!-- TRANSFUSION TARGETS -->
+  <section class="card" aria-label="Transfusion guidance">
+    <h2>Transfusion &amp; blood products — GTG 52 targets</h2>
+    <ul class="actions">
+      <li><b>Red cells:</b> no firm Hb criterion in GTG 52 — decide on clinical <i>and</i> haematological assessment. Transfusion is almost always required if Hb &lt; 60 g/L and rarely required if Hb &gt; 100 g/L. If immediate transfusion is needed, give emergency <b>group O, RhD-negative, K-negative</b> units, then switch to group-specific blood as soon as feasible. Cross-match ≥ 4 units in major PPH.</li>
+      <li><b>FFP:</b> <b>12–15 mL/kg</b> if PT / APTT &gt; 1.5 × normal and bleeding is ongoing. If no haemostatic results are available and bleeding continues after <b>4 units of red cells</b>, give FFP (4 units). Give FFP early if coagulopathy is suspected — abruption, amniotic fluid embolism, or delayed detection of PPH. Order early: thawing takes time.</li>
+      <li><b>Fibrinogen:</b> maintain <b>&gt; 2 g/L</b> during ongoing PPH. If fibrinogen &lt; 2 g/L and bleeding continues, give <b>cryoprecipitate 2 pools</b> (GTG 52); fibrinogen concentrate may be used where it is the local protocol.</li>
+      <li><b>Platelets:</b> transfuse 1 pool if the count is <b>&lt; 75 × 10⁹/L</b> and bleeding is ongoing; maintain platelets <b>&gt; 50 × 10⁹/L</b>.</li>
+      <li><b>Tranexamic acid:</b> <b>1 g IV over 10 minutes, as soon as possible and within 3 hours of birth</b>; a second 1 g dose if bleeding continues after 30 minutes or restarts within 24 hours (WOMAN trial / WHO — benefit falls with delay and there is no benefit after 3 hours). GTG 52 (2016) predates WOMAN and advises considering TXA in PPH.</li>
+      <li><b>Calcium:</b> citrate in transfused blood products chelates calcium — <b>monitor ionised calcium</b> (e.g. on blood gases) during major transfusion and replace it <b>per your local major haemorrhage protocol</b>. GTG 52 does not specify a calcium dose, so no dose is stated here. Also keep the woman warm and correct acidosis and hypothermia.</li>
+      <li><b>Fluids while awaiting blood:</b> up to <b>3.5 L of warmed clear fluids</b> in total — up to 2 L warmed isotonic crystalloid, then up to 1.5 L colloid (succinylated gelatin). <b>Do not use hydroxyethyl starch.</b> Give blood as soon as it is available.</li>
+      <li><b>Therapeutic goals in major haemorrhage</b> (BCSH goals quoted in GTG 52): Hb &gt; 80 g/L · platelets &gt; 50 × 10⁹/L · PT &lt; 1.5 × normal · APTT &lt; 1.5 × normal · fibrinogen &gt; 2 g/L.</li>
+    </ul>
+  </section>
+
+  <!-- REFERENCE TABLES -->
+  <section class="card" aria-label="Reference tables">
+    <h2>Reference — shock index bands</h2>
+    <div class="scrollx">
+    <table>
+      <tbody><tr><th>Shock index</th><th>Meaning</th><th>Source</th></tr>
+      <tr id="rowSI0"><td><b>&lt; 0.9</b></td><td>Within the normal postpartum range (median 0.66; 90% reference range 0.52–0.89 in well women after birth). Reassuring — continue monitoring.</td><td>Nathan et al., BJOG 2015; PLoS One 2016</td></tr>
+      <tr id="rowSI1"><td><b>0.9 – 1.39</b></td><td>Raised. SI ≥ 0.9 is 100% sensitive for adverse outcomes in PPH cohorts and predicts need for transfusion / intervention. Escalate, resuscitate, prepare blood.</td><td>Nathan 2015; El Ayadi 2016</td></tr>
+      <tr id="rowSI2"><td><b>1.4 – 1.69</b></td><td>High. Threshold for <b>urgent intervention</b> in a tertiary facility.</td><td>El Ayadi et al., PLoS One 2016</td></tr>
+      <tr id="rowSI3"><td><b>≥ 1.7</b></td><td>Critical. High chance of adverse outcome — ICU admission, massive transfusion, surgical intervention, death.</td><td>El Ayadi 2016; Nathan 2015</td></tr>
+    </tbody></table>
+    </div>
+    <p class="hint" style="margin-top:8px">For comparison, the normal shock index in non-pregnant adults is 0.5–0.7; pregnancy values run higher (often quoted 0.7–0.9). A rising trend matters as much as a single value — repeat the observations.</p>
+
+    <h2 style="margin-top:20px">Reference — haemorrhage classes (by % of blood volume lost)</h2>
+    <div class="scrollx">
+    <table>
+      <tbody><tr><th>Class</th><th>% lost</th><th>Expected signs (ATLS, adapted)</th></tr>
+      <tr id="rowC1"><td><b>I</b></td><td>&lt; 15%</td><td>Vital signs usually normal; HR &lt; 100; BP normal; urine output &gt; 30 mL/h; minimal anxiety.</td></tr>
+      <tr id="rowC2"><td><b>II</b></td><td>15–30%</td><td>HR 100–120; BP often still normal with narrowed pulse pressure; RR 20–30; urine 20–30 mL/h; mildly anxious; cool, clammy skin; delayed capillary refill.</td></tr>
+      <tr id="rowC3"><td><b>III</b></td><td>30–40%</td><td>HR 120–140; BP falls; RR 30–40; urine 5–15 mL/h; anxious or confused. Blood transfusion usually required.</td></tr>
+      <tr id="rowC4"><td><b>IV</b></td><td>&gt; 40%</td><td>HR &gt; 140; marked hypotension; RR &gt; 35; negligible urine output; lethargic / confused; cold, pale skin. Life-threatening — RCOG GTG 52 regards loss &gt; 40% of blood volume as life-threatening.</td></tr>
+    </tbody></table>
+    </div>
+    <div class="warnbox"><b>Pregnancy caveat:</b> healthy pregnant women compensate well — up to ~30% of blood volume may be lost before tachycardia or hypotension becomes obvious, and blood pressure often does not fall until Class III. A normal BP does <b>not</b> exclude major haemorrhage. Small women have small blood volumes: in a woman &lt; 60 kg, a lower absolute loss is clinically significant (GTG 52).</div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="card" aria-label="Sources">
+    <h2>Sources &amp; basis</h2>
+    <ul class="src">
+      <li><b>RCOG Green-top Guideline No. 52</b> — Prevention and Management of Postpartum Haemorrhage (December 2016): PPH categories (minor 500–1000 mL; major &gt; 1000 mL — moderate 1001–2000 mL, severe &gt; 2000 mL), resuscitation measures, fluid limits, FFP / cryoprecipitate / platelet thresholds and surgical escalation. Blood volume ≈ 100 mL/kg at term and &gt; 40% loss as life-threatening are from GTG 52 (2009, retained in subsequent teaching); the 2016 update stresses that the clinical picture is the main determinant of transfusion need.</li>
+      <li><b>Nathan HL et al.</b> Shock index: an effective predictor of outcome in postpartum haemorrhage? <i>BJOG</i> 2015;122:268–275 — SI &lt; 0.9 reassuring; SI ≥ 1.7 needs urgent attention. Normal postpartum SI ranges: Nathan et al., <i>PLoS One</i> 2016 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5173287/" target="_blank" rel="noopener">PMC5173287</a>.</li>
+      <li><b>El Ayadi AM et al.</b> Vital sign prediction of adverse maternal outcomes in women with hypovolaemic shock: the role of shock index. <i>PLoS One</i> 2016 — thresholds ≥ 0.9 (referral / escalation), ≥ 1.4 (urgent intervention), ≥ 1.7 (high chance of adverse outcome).</li>
+      <li><b>WOMAN Trial Collaborators.</b> <i>Lancet</i> 2017;389:2105–2116, and WHO recommendation on TXA for PPH (2017) — 1 g IV within 3 hours of birth, second dose as described above.</li>
+      <li><b>ATLS</b> (American College of Surgeons, Advanced Trauma Life Support) classification of haemorrhagic shock — Classes I–IV by % blood volume lost and expected signs, adapted here for obstetric use.</li>
+      <li>Where sources differ, the range is shown and named rather than a single invented cut-off: e.g. normal SI is 0.5–0.7 in non-pregnant adults but up to 0.9 after birth; the major haemorrhage protocol trigger in GTG 52 is &gt; 1000 mL with ongoing bleeding or clinical shock — this tool also flags SI ≥ 1.0, a trigger used in many local protocols, alongside the GTG 52 criteria.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="cr"><i></i><span>Made by <strong>Dr. Mostafa ElGendy</strong></span></p>
+    <p><b>Last reviewed: 2 December 2026.</b> Sources: RCOG Green-top Guideline 52 (2016); WOMAN trial / WHO tranexamic acid recommendation (2017); Nathan et al. 2015/2016; El Ayadi et al. 2016.</p>
+    <p>Reference aid only — not a substitute for your local major haemorrhage protocol, senior clinical judgement, or the full RCOG Green-top Guideline 52.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ids = ['hr','sbp','wt','loss','hbPre','hbPost'];
+  var els = {};
+  ids.forEach(function(id){ els[id] = document.getElementById(id); });
+
+  function val(id){
+    var v = parseFloat(els[id].value);
+    return isNaN(v) ? null : v;
+  }
+  function fmt(n){ return Math.round(n).toLocaleString('en-GB'); }
+
+  var classSigns = {
+    1: 'Class I (<15% lost): vital signs usually normal — HR <100, BP normal, urine output >30 mL/h, minimal anxiety. Keep monitoring; losses are often underestimated.',
+    2: 'Class II (15–30% lost): HR 100–120, BP often still normal with narrowed pulse pressure, RR 20–30, urine 20–30 mL/h, mildly anxious, cool clammy skin, delayed capillary refill.',
+    3: 'Class III (30–40% lost): HR 120–140, blood pressure falls, RR 30–40, urine 5–15 mL/h, anxious or confused. Blood transfusion is usually required.',
+    4: 'Class IV (>40% lost): HR >140, marked hypotension, RR >35, negligible urine output, lethargic/confused, cold pale skin. Life-threatening — aggressive resuscitation and immediate senior / theatre / critical care involvement.'
+  };
+
+  var siText = [
+    'Shock index < 0.9 — within the normal postpartum range and reassuring (Nathan 2015). Continue close monitoring; a rising trend still matters.',
+    'Shock index 0.9–1.39 — RAISED. SI ≥ 0.9 predicts adverse outcomes and the need for transfusion / intervention (Nathan 2015; El Ayadi 2016). Escalate now: senior help, full resuscitation, blood available.',
+    'Shock index 1.4–1.69 — HIGH. This is the El Ayadi (2016) threshold for urgent intervention in a tertiary facility. Major haemorrhage protocol, blood products and theatre readiness.',
+    'Shock index ≥ 1.7 — CRITICAL. High chance of adverse outcome including ICU admission, massive transfusion and death (El Ayadi 2016; Nathan 2015). Immediate senior, anaesthetic, haematology and critical care involvement.'
+  ];
+
+  function actionsFor(level, ctx){
+    // level: 0 minor/monitoring, 1 major, 2 severe
+    var common = [];
+    if(level === 0){
+      common = [
+        '<b>Alert:</b> midwife in charge and first-line obstetric &amp; anaesthetic staff (minor PPH 500–1000 mL without shock — GTG 52). Inform the woman and her partner what is happening.',
+        '<b>IV access:</b> one 14-gauge cannula. Urgent venepuncture (20 mL) for group &amp; screen, full blood count, coagulation screen <b>including fibrinogen</b>.',
+        '<b>Monitor:</b> pulse, respiratory rate and BP every 15 minutes; commence <b>warmed crystalloid</b> infusion; keep the woman warm; record on a MEOWS chart.',
+        '<b>Find &amp; treat the cause (4 Ts):</b> Tone — rub up a contraction, uterotonics per local protocol, empty the bladder; Tissue — check placenta complete, evacuate retained tissue; Trauma — inspect cervix, vagina and perineum; Thrombin — check clotting.',
+        '<b>Reassess continuously:</b> if loss exceeds 1000 mL, bleeding continues, or any sign of shock appears, move immediately to the full major PPH protocol below.'
+      ];
+    } else if(level === 1){
+      common = [
+        '<b>CALL FOR HELP — full major PPH protocol:</b> summon the multidisciplinary team including <b>senior</b> obstetrician and anaesthetist; alert haematology, the transfusion laboratory, theatre and porters; consider HDU / critical care. (GTG 52: major PPH = &gt; 1000 mL with ongoing bleeding or clinical shock.)',
+        '<b>ABCDE:</b> assess airway &amp; breathing, give <b>oxygen 10–15 L/min</b> by facemask; evaluate circulation; lay the woman flat; <b>keep her warm</b>.',
+        '<b>IV access &amp; bloods:</b> <b>two 14-gauge cannulae</b>; 20 mL for cross-match (<b>minimum 4 units</b>), FBC, coagulation including fibrinogen, U&amp;E / renal &amp; liver baseline. Continuous pulse, BP, RR, SpO₂ / ECG monitoring; temperature every 15 min; Foley catheter for urine output; MEOWS chart; document fluids, blood and products.',
+        '<b>Fluids:</b> transfuse blood as soon as possible if clinically required; until then up to <b>3.5 L warmed clear fluids</b> (up to 2 L isotonic crystalloid, then up to 1.5 L colloid — succinylated gelatin; <b>no hydroxyethyl starch</b>), given rapidly and warmed.',
+        '<b>Tranexamic acid:</b> <b>1 g IV over 10 min as soon as possible and within 3 hours of birth</b> (WOMAN / WHO); second 1 g if bleeding continues after 30 min or restarts within 24 h.',
+        '<b>Blood &amp; products:</b> emergency group O RhD-negative K-negative units if transfusion cannot wait, then group-specific. FFP 12–15 mL/kg if PT/APTT &gt; 1.5 × normal; cryoprecipitate 2 pools if fibrinogen &lt; 2 g/L; platelets if &lt; 75 × 10⁹/L. Monitor ionised calcium and replace per local protocol. Targets: Hb &gt; 80 g/L, platelets &gt; 50 × 10⁹/L, PT &amp; APTT &lt; 1.5 × normal, fibrinogen &gt; 2 g/L.',
+        '<b>Arrest the bleeding (4 Ts):</b> uterotonics in sequence for atony; remove retained tissue; repair trauma; correct coagulopathy. If drugs fail, do not delay mechanical / surgical steps — see escalation below.'
+      ];
+      if(ctx.loss > 1500){
+        common.push('<b>Document &amp; review:</b> GTG 52 — every case with blood loss &gt; 1500 mL should have a formal clinical incident review; accurate documentation and a later debrief for the woman are essential.');
+      }
+    } else {
+      common = [
+        '<b>🚨 SEVERE / LIFE-THREATENING HAEMORRHAGE — activate the major haemorrhage protocol now.</b> Consultant obstetrician, consultant anaesthetist, haematologist, transfusion laboratory, theatre team and critical care — all summoned immediately.',
+        '<b>ABCDE + oxygen 10–15 L/min</b>, lay flat, keep warm, two 14-gauge cannulae, cross-match at least 4 units (more per local massive transfusion protocol), continuous monitoring, arterial line if skilled staff available, Foley catheter, MEOWS.',
+        '<b>Blood first:</b> transfuse as soon as possible — emergency group O RhD-negative K-negative if needed, then group-specific / cross-matched. Limit clear fluids to the GTG 52 maximum of 3.5 L warmed fluids while blood is coming. Consider intraoperative <b>cell salvage</b>.',
+        '<b>Tranexamic acid 1 g IV</b> over 10 min if within 3 hours of birth (second dose per WOMAN criteria).',
+        '<b>Correct coagulopathy early:</b> FFP 12–15 mL/kg (give early — and empirically after 4 units of red cells if results are unavailable, or immediately if abruption / AFE suspected); cryoprecipitate 2 pools to keep fibrinogen &gt; 2 g/L; platelets to keep &gt; 50 × 10⁹/L (transfuse if &lt; 75 × 10⁹/L); monitor and replace <b>calcium</b> per local protocol; correct acidosis and hypothermia. Liaise closely with haematology / transfusion.',
+        '<b>Stop the bleeding — escalate surgically sooner rather than later (GTG 52):</b> intrauterine <b>balloon tamponade</b> is the first-line “surgical” step for atony; then brace (B-Lynch) suture, uterine / internal iliac artery ligation; <b>interventional radiology</b> — selective arterial embolisation — where available and the woman is stable enough; <b>hysterectomy sooner rather than later</b>, especially with placenta accreta spectrum or uterine rupture, ideally with a second experienced clinician involved in the decision.',
+        '<b>After control:</b> HDU / intensive care monitoring, serial FBC / coagulation / fibrinogen, thromboprophylaxis assessment once bleeding is controlled, full documentation, incident review (&gt; 1500 mL — GTG 52) and debrief.'
+      ];
+    }
+    return '<ul class="actions"><li>' + common.join('</li><li>') + '</li></ul>';
+  }
+
+  function clearRowHl(){
+    ['rowSI0','rowSI1','rowSI2','rowSI3','rowC1','rowC2','rowC3','rowC4'].forEach(function(id){
+      var r = document.getElementById(id); if(r) r.classList.remove('hl');
+    });
+    [0,1,2,3].forEach(function(i){ var s=document.getElementById('seg'+i); s.className=''; });
+  }
+
+  function calc(){
+    var hr = val('hr'), sbp = val('sbp'), wt = val('wt'), loss = val('loss');
+    var hbPre = val('hbPre'), hbPost = val('hbPost');
+    var results = document.getElementById('results');
+    var empty = document.getElementById('emptyState');
+    var actionsBody = document.getElementById('actionsBody');
+
+    if(hr === null || sbp === null || wt === null || loss === null || sbp === 0 || wt <= 0){
+      results.hidden = true; empty.hidden = false;
+      document.getElementById('resultCard').className = 'card';
+      actionsBody.innerHTML = '<p class="empty">Enter heart rate, systolic BP, weight and measured blood loss to see the actions for this severity.</p>';
+      clearRowHl();
+      return;
+    }
+    results.hidden = false; empty.hidden = true;
+
+    var si = hr / sbp;
+    var ebv = wt * 100; // mL, term pregnancy ~100 mL/kg (GTG 52)
+    var pct = (loss / ebv) * 100;
+
+    var hClass = pct < 15 ? 1 : (pct < 30 ? 2 : (pct <= 40 ? 3 : 4));
+    var siBand = si < 0.9 ? 0 : (si < 1.4 ? 1 : (si < 1.7 ? 2 : 3));
+
+    var rcog;
+    if(loss < 500) rcog = 'Below PPH threshold (< 500 mL)';
+    else if(loss <= 1000) rcog = 'Minor PPH (500–1000 mL)';
+    else if(loss <= 2000) rcog = 'Major PPH — moderate (1001–2000 mL)';
+    else rcog = 'Major PPH — severe (> 2000 mL)';
+
+    // Overall severity: worst of SI band, class, RCOG category
+    var sev = 0; // 0 green, 1 amber, 2 red
+    if(siBand >= 1 || hClass >= 2 || loss > 1000) sev = 1;
+    if(siBand >= 2 || hClass >= 3 || loss > 2000) sev = 2;
+    // SI >=1.0 with major loss also red-level urgency for MHP purposes
+    var mhp = (loss > 1000) || (si >= 1.0) || (hClass >= 3);
+
+    var card = document.getElementById('resultCard');
+    card.className = 'card ' + (sev === 0 ? 'sev-green' : sev === 1 ? 'sev-amber' : 'sev-red');
+
+    var banner = document.getElementById('sevBanner');
+    banner.textContent = sev === 0 ? '🟢 Stable range — monitor closely'
+      : sev === 1 ? '🟠 Raised — escalate & resuscitate'
+      : '🔴 Severe — major haemorrhage: act now';
+
+    document.getElementById('mhpBanner').className = 'mhp' + (mhp ? ' show' : '');
+
+    document.getElementById('siVal').textContent = si.toFixed(2);
+    document.getElementById('pctVal').textContent = pct.toFixed(1) + '%';
+    document.getElementById('classVal').textContent = ['I','II','III','IV'][hClass-1];
+    document.getElementById('siInterp').innerHTML = '<b>Shock index ' + si.toFixed(2) + ':</b> ' + siText[siBand] +
+      (mhp ? '<br><b>Major haemorrhage protocol criteria met</b> — ' +
+        (loss > 1000 ? 'blood loss &gt; 1000 mL (GTG 52) ' : '') +
+        (si >= 1.0 ? '· shock index ≥ 1.0 ' : '') +
+        (hClass >= 3 ? '· Class III–IV loss (≥ 30% of blood volume)' : '') + '.' : '');
+    document.getElementById('ebvVal').textContent = fmt(ebv) + ' mL (' + (ebv/1000).toFixed(1) + ' L)';
+    document.getElementById('rcogVal').textContent = rcog;
+    document.getElementById('v15').textContent = fmt(ebv*0.15) + ' mL';
+    document.getElementById('v30').textContent = fmt(ebv*0.30) + ' mL';
+    document.getElementById('v40').textContent = fmt(ebv*0.40) + ' mL';
+    document.getElementById('classSigns').innerHTML = '<b>Expected picture — </b>' + classSigns[hClass];
+
+    if(hbPre !== null && hbPost !== null && hbPre > 0){
+      var drop = hbPre - hbPost;
+      var dropPct = (drop / hbPre) * 100;
+      var hbMsg = 'Hb ' + hbPre + ' → ' + hbPost + ' g/L (drop ' + drop + ' g/L, ' + dropPct.toFixed(0) + '%). ';
+      if(hbPost < 60) hbMsg += 'Hb < 60 g/L — transfusion almost always required (GTG 52).';
+      else if(hbPost > 100) hbMsg += 'Hb > 100 g/L — transfusion rarely required on Hb alone (GTG 52); judge clinically.';
+      else hbMsg += 'Decide on clinical + haematological assessment together (GTG 52); during major haemorrhage aim Hb > 80 g/L.';
+      document.getElementById('hbVal').textContent = hbMsg;
+    } else if(hbPost !== null){
+      document.getElementById('hbVal').textContent = 'Current Hb ' + hbPost + ' g/L. ' + (hbPost < 60 ? 'Hb < 60 g/L — transfusion almost always required (GTG 52).' : hbPost > 100 ? 'Hb > 100 g/L — transfusion rarely required on Hb alone (GTG 52).' : 'During major haemorrhage aim Hb > 80 g/L (GTG 52 goals).');
+    } else {
+      document.getElementById('hbVal').textContent = 'enter optional Hb values above';
+    }
+
+    clearRowHl();
+    var sr = document.getElementById('rowSI' + siBand); if(sr) sr.classList.add('hl');
+    var cr = document.getElementById('rowC' + hClass); if(cr) cr.classList.add('hl');
+    var seg = document.getElementById('seg' + siBand); seg.className = 'on-' + siBand;
+
+    var level = sev === 2 ? 2 : (mhp || loss > 1000 || siBand >= 1 || hClass >= 2 ? 1 : 0);
+    // Minor protocol only when truly minor: loss <=1000, SI <0.9, class I
+    if(loss <= 1000 && si < 0.9 && hClass === 1) level = 0;
+    actionsBody.innerHTML = actionsFor(level, {loss: loss, si: si});
+  }
+
+  ids.forEach(function(id){ els[id].addEventListener('input', calc); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    ids.forEach(function(id){ els[id].value = ''; });
+    calc();
+    els.hr.focus();
+  });
+  calc();
+})();
+</script>
+
+
+</body></html>
+
