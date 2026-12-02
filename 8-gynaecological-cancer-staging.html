@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Gynaecological Cancer Staging | Dr. Mostafa ElGendy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f3; --surface:#ffffff; --surface2:#f2ede7; --ink:#211b16; --ink2:#53483f; --ink3:#77695c;
+  --line:#e3dcd3; --accent:#c2410c; --accent-ink:#ffffff; --accent-soft:#fdeadd;
+  --warn-bg:#fdf3e0; --warn-line:#e8c877; --warn-ink:#6b4e00;
+  --s1:#0b6e5d; --s2:#1d5fa8; --s3:#b25e09; --s4:#b02a30;
+  --chip:#f2ede7; --radius:14px;
+  --shadow:0 1px 2px rgba(40,28,16,.06),0 4px 14px rgba(40,28,16,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161310; --surface:#201a15; --surface2:#282118;
+    --ink:#efe9e2; --ink2:#c0b6ab; --ink3:#9a9084; --line:#3a322a;
+    --accent:#fb923c; --accent-ink:#2a1206; --accent-soft:#3d2412;
+    --warn-bg:#3a2f14; --warn-line:#8a6d2a; --warn-ink:#f0d48a;
+    --s1:#2cb79b; --s2:#5b9bd9; --s3:#e09a4a; --s4:#e0686d;
+    --chip:#2e261e; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+
+/* Disclaimer */
+.disclaimer{margin:14px 0 0;background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:var(--radius);padding:14px 16px;color:var(--warn-ink)}
+.disclaimer strong{display:block;font-family:"Archivo",sans-serif;font-size:1.02rem;letter-spacing:.01em;margin-bottom:2px}
+.disclaimer p{margin:0;font-size:.93rem}
+
+/* Header */
+header{padding:22px 0 6px}
+header h1{font-family:"Archivo",sans-serif;font-weight:800;font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 6px;letter-spacing:-.01em}
+header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
+
+/* Search */
+.searchbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px}
+.searchbox{display:flex;gap:8px;align-items:stretch}
+.searchbox .field{flex:1;display:flex;align-items:center;gap:9px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 12px;box-shadow:var(--shadow)}
+.searchbox svg{flex:none;color:var(--ink3)}
+.searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;min-width:0;outline:none}
+.searchbox input::placeholder{color:var(--ink3)}
+.clearbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:12px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer;display:none}
+.clearbtn.show{display:block}
+.resultline{font-size:.88rem;color:var(--ink3);margin:8px 2px 0;min-height:1.2em}
+
+/* Cancer tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;font-size:.93rem;cursor:pointer;min-height:2.75rem}
+.tab small{display:block;font-weight:500;color:var(--ink3);font-size:.72rem;line-height:1.2}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+
+/* Cancer section */
+.cancer{margin-top:26px}
+.cancer-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:12px}
+.cancer-head h2{font-family:"Archivo",sans-serif;font-size:clamp(1.3rem,3.6vw,1.7rem);font-weight:800;margin:0;line-height:1.15}
+.edition{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px;margin-top:6px}
+.srclink{font-size:.88rem;font-weight:600;white-space:nowrap;padding:10px 0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+@media(max-width:680px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow)}
+.note h3{margin:0 0 6px;font-family:"Archivo",sans-serif;font-size:.92rem;font-weight:700;text-transform:none}
+.note ul{margin:0;padding-left:18px}
+.note li{margin:3px 0;font-size:.92rem;color:var(--ink2)}
+.note li strong{color:var(--ink)}
+.note p{margin:0;font-size:.92rem;color:var(--ink2)}
+
+/* Stage groups */
+.group{margin-top:20px}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.group-badge{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1rem;color:#fff;border-radius:9px;padding:5px 12px}
+.g1 .group-badge{background:var(--s1)} .g2 .group-badge{background:var(--s2)} .g3 .group-badge{background:var(--s3)} .g4 .group-badge{background:var(--s4)}
+.group-head .gtitle{font-weight:700;font-family:"Archivo",sans-serif;font-size:1.02rem}
+.group-head .gsub{color:var(--ink3);font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+@media(max-width:380px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+.card .stage{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+.g1 .card .stage{color:var(--s1)} .g2 .card .stage{color:var(--s2)} .g3 .card .stage{color:var(--s3)} .g4 .card .stage{color:var(--s4)}
+.card .crit{margin:5px 0 0;font-size:.95rem;color:var(--ink2)}
+.card .crit strong{color:var(--ink)}
+.card .extra{margin:8px 0 0;font-size:.86rem;color:var(--ink3);border-top:1px dashed var(--line);padding-top:8px}
+mark{background:#ffe58a;color:#3a2c00;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme: dark){mark{background:#7a5f14;color:#ffe9a8}}
+.hidden{display:none !important}
+.noresults{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink2);margin-top:20px}
+
+/* GTN score */
+.score-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.score-wrap h3{font-family:"Archivo",sans-serif;margin:0 0 4px;font-size:1.05rem}
+.score-wrap .hint{color:var(--ink3);font-size:.88rem;margin:0 0 12px}
+.scorerow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.scorerow:first-of-type{border-top:0}
+.scorerow label{font-weight:600;font-size:.93rem}
+.scorerow select{width:100%;font:inherit;font-size:.93rem;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:2.75rem}
+@media(max-width:560px){.scorerow{grid-template-columns:1fr}}
+.scoretotal{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;background:var(--surface2);border-radius:12px;padding:13px 15px}
+.scoretotal .num{font-family:"IBM Plex Mono",monospace;font-size:1.7rem;font-weight:700}
+.riskbadge{font-weight:700;border-radius:999px;padding:5px 13px;font-size:.9rem}
+.risk-low{background:#dff2e4;color:#145c2e}.risk-high{background:#fbe3e1;color:#8c1d18}
+@media (prefers-color-scheme: dark){.risk-low{background:#173d26;color:#8fe0ab}.risk-high{background:#4a1d1a;color:#ffaba4}}
+.scoretable{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+.scoretable th,.scoretable td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.scoretable th{background:var(--surface2);font-family:"Archivo",sans-serif}
+.scoretable td:first-child{font-weight:600;white-space:nowrap}
+.table-scroll{overflow-x:auto}
+@media(max-width:680px){.table-scroll{overflow-x:visible}.scoretable{font-size:.82rem}.scoretable th,.scoretable td{padding:6px 6px}}
+
+/* Stage diagrams */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 15px;margin:14px 0 4px}
+.diagram h3{margin:0 0 2px;font-family:"Archivo",sans-serif;font-size:1rem;font-weight:700}
+.diagram .dgsub{margin:0 0 10px;font-size:.85rem;color:var(--ink3)}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:680px){.figs{grid-template-columns:repeat(2,1fr)}}
+.fig{margin:0;text-align:center}
+.fig svg{width:100%;height:auto;max-width:190px}
+.fig figcaption{font-size:.8rem;color:var(--ink2);line-height:1.35;margin-top:2px}
+.fig figcaption strong{color:var(--ink);font-family:"IBM Plex Mono",monospace}
+.dg-organ{fill:#f2cfc2}
+.dg-organ2{fill:#e7b39e}
+.dg-cavity{fill:#fdf6f1}
+.dg-soft{fill:#e9e2d4}
+.dg-bone{fill:#ddd5ba}
+.dg-fluid{fill:#a9cde3}
+.dg-node{fill:#8cab74}
+.dg-nodepos{fill:var(--s4)}
+.dg-tum{fill:var(--s4)}
+.dg-tum2{fill:var(--s3)}
+.dg-wall{stroke:#93a198;stroke-width:5;stroke-linecap:round;fill:none}
+.dg-out{fill:none;stroke:var(--ink3);stroke-width:1.3}
+.dg-thin{fill:none;stroke:var(--ink3);stroke-width:.9}
+.dg-dash{fill:none;stroke:var(--ink2);stroke-width:1.1;stroke-dasharray:3.5 2.5}
+.dg-lab{font-family:"Public Sans",sans-serif;font-size:8px;font-weight:600;fill:var(--ink2)}
+@media (prefers-color-scheme: dark){
+  .dg-organ{fill:#5d3b31}.dg-organ2{fill:#74493a}.dg-cavity{fill:#241a16}
+  .dg-soft{fill:#4d4636}.dg-bone{fill:#5a543d}.dg-fluid{fill:#2f546e}.dg-node{fill:#5f7f4f}
+  .dg-wall{stroke:#5c6d63}
+}
+
+footer{margin-top:36px;border-top:2px solid var(--line);padding-top:16px;color:var(--ink2);font-size:.9rem}
+footer .credit{font-weight:700;color:var(--ink)}
+.byline{margin:-4px 0 8px;color:var(--ink3);font-size:.95rem}
+.byline strong,.cr strong{color:#14284b}
+@media (prefers-color-scheme: dark){.byline strong,.cr strong{color:var(--ink)}}
+.cr{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;margin:6px 0}
+.cr i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="disclaimer" role="alert">
+    <strong>⚠ Quick reference for clinicians — not a substitute for the full staging</strong>
+    <p>Always check the current FIGO staging and your local protocol, and stage each patient with the full clinical, imaging and histology picture. FIGO editions differ between cancers — the edition used is stated for each cancer below.</p>
+  </div>
+
+  <header>
+    <h1>Gynaecological Cancer Staging</h1>
+    <p class="byline">Made by <strong>Dr. Mostafa ElGendy</strong>, MRCOG &middot; Last reviewed 2 December 2026</p>
+    <p class="sub">Every FIGO stage and sub-stage for cervix, endometrium, ovary / fallopian tube / peritoneum, vulva, vagina and gestational trophoblastic neoplasia — with the exact criteria, what changed between editions, and the distinctions that matter most.</p>
+  </header>
+
+  <div class="searchbar">
+    <div class="searchbox">
+      <div class="field">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input id="search" type="search" placeholder="Search stages or keywords — e.g. para-aortic, LVSI, IIIC1, spill…" aria-label="Search stages and criteria" autocomplete="off">
+      </div>
+      <button class="clearbtn" id="clearBtn" type="button">Clear</button>
+    </div>
+    <p class="resultline" id="resultLine" aria-live="polite"></p>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Choose a cancer"></nav>
+
+  <main id="main"></main>
+
+  <div class="noresults hidden" id="noResults">
+    <p><strong>No stage matches that search.</strong></p>
+    <p>Try a stage label (e.g. <em>IIIC1</em>), a site (<em>para-aortic</em>, <em>bladder</em>), or a term such as <em>LVSI</em>, <em>spill</em> or <em>hydronephrosis</em>.</p>
+  </div>
+
+  <footer>
+    <p class="cr"><i></i><span>Made by <strong>Dr. Mostafa ElGendy</strong></span></p>
+    <p>Quick reference only. Stage definitions summarised from the FIGO staging publications linked under each cancer — verify against the current FIGO text and local protocol before clinical use.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============ DATA — verified against the FIGO staging publications ============ */
+var CANCERS = [
+{
+  id:"cervix", name:"Cervical cancer", edition:"FIGO 2018",
+  sourceLabel:"FIGO 2018 staging — Bhatla et al., Int J Gynaecol Obstet 2019 (FIGO Cancer Report)",
+  sourceUrl:"https://pmc.ncbi.nlm.nih.gov:443/articles/PMC6393641/",
+  changed:[
+    "First FIGO system to allow <strong>imaging (r) and pathology (p)</strong> to allocate stage — previously clinical only. Pathology supersedes imaging and clinical findings.",
+    "<strong>Stage IB split into three</strong> by size: IB1 ≤2 cm, IB2 &gt;2–≤4 cm, IB3 &gt;4 cm — boundaries as corrected in the FIGO 2018 corrigendum, used consistently throughout this page (2009 had a single IB1 ≤4 cm / IB2 &gt;4 cm split).",
+    "<strong>New stage IIIC</strong> for lymph-node metastasis (2009 had no nodal stage). Micrometastases count; isolated tumour cells do not change the stage but should be recorded.",
+    "Horizontal (lateral) extent <strong>removed</strong> from the definition of stage IA — depth of invasion only."
+  ],
+  keypoints:[
+    "<strong>Any pelvic node = IIIC1, any para-aortic node = IIIC2</strong> — regardless of tumour size or local extent. Add the notation: IIIC1r / IIIC1p (imaging vs pathology).",
+    "<strong>IB boundaries are 2 cm and 4 cm</strong>; IIA splits at 4 cm (IIA1 / IIA2). Parametrial involvement without pelvic-wall extension = IIB.",
+    "Hydronephrosis or a non-functioning kidney (unless known to be from another cause) = <strong>IIIB</strong>, even without pelvic-wall extension.",
+    "LVSI is recorded but <strong>does not change the FIGO stage</strong>. Bullous oedema of the bladder alone does <strong>not</strong> make stage IV — bladder/rectal involvement must be biopsy-proven mucosa.",
+    "Extension to the uterine corpus is <strong>disregarded</strong> in stage I."
+  ],
+  groups:[
+    {n:1, title:"Stage I — strictly confined to the cervix", sub:"Extension to the corpus is disregarded", cards:[
+      {s:"IA", c:"Invasive carcinoma diagnosed <strong>only by microscopy</strong>, maximum depth of invasion <strong>≤5 mm</strong>.", x:"Measured on a specimen containing the whole lesion with clear margins; if excision margins are positive for invasive cancer, allocate IB1."},
+      {s:"IA1", c:"Measured stromal invasion <strong>≤3 mm</strong> in depth."},
+      {s:"IA2", c:"Measured stromal invasion <strong>&gt;3 mm and ≤5 mm</strong> in depth."},
+      {s:"IB", c:"Invasive carcinoma with deepest invasion <strong>&gt;5 mm</strong>, lesion limited to the cervix. Split by greatest tumour dimension:"},
+      {s:"IB1", c:"Depth of invasion &gt;5 mm and tumour <strong>≤2 cm</strong> in greatest dimension."},
+      {s:"IB2", c:"Tumour <strong>&gt;2 cm and ≤4 cm</strong> in greatest dimension."},
+      {s:"IB3", c:"Tumour <strong>&gt;4 cm</strong> in greatest dimension."}
+    ]},
+    {n:2, title:"Stage II — beyond the uterus, not to lower vagina or pelvic wall", sub:"", cards:[
+      {s:"IIA", c:"Involvement limited to the <strong>upper two-thirds of the vagina</strong>, <strong>without</strong> parametrial involvement."},
+      {s:"IIA1", c:"Invasive carcinoma <strong>≤4 cm</strong> in greatest dimension."},
+      {s:"IIA2", c:"Invasive carcinoma <strong>&gt;4 cm</strong> in greatest dimension."},
+      {s:"IIB", c:"<strong>Parametrial involvement</strong> but <strong>not</strong> up to the pelvic wall."}
+    ]},
+    {n:3, title:"Stage III — lower vagina, pelvic wall, kidney, or nodes", sub:"", cards:[
+      {s:"IIIA", c:"Carcinoma involves the <strong>lower third of the vagina</strong>, with <strong>no</strong> extension to the pelvic wall."},
+      {s:"IIIB", c:"Extension to the <strong>pelvic wall</strong> and/or <strong>hydronephrosis or non-functioning kidney</strong> (unless known to be due to another cause)."},
+      {s:"IIIC", c:"Involvement of <strong>pelvic and/or para-aortic lymph nodes</strong> (including micrometastases), <strong>irrespective of tumour size and extent</strong>. Record how it was found: <strong>r</strong> = imaging, <strong>p</strong> = pathology."},
+      {s:"IIIC1", c:"<strong>Pelvic lymph node metastasis only.</strong>"},
+      {s:"IIIC2", c:"<strong>Para-aortic lymph node metastasis</strong> (with or without pelvic nodes)."}
+    ]},
+    {n:4, title:"Stage IV — beyond the true pelvis or distant spread", sub:"", cards:[
+      {s:"IVA", c:"Spread to <strong>adjacent pelvic organs</strong> — carcinoma has extended beyond the true pelvis or involved (<strong>biopsy-proven</strong>) the <strong>mucosa of the bladder or rectum</strong>. Bullous oedema alone does not qualify."},
+      {s:"IVB", c:"Spread to <strong>distant organs</strong> — e.g. lung, liver, bone, intraperitoneal disease and inguinal lymph nodes."}
+    ]}
+  ]
+},
+{
+  id:"endometrium", name:"Endometrial cancer", edition:"FIGO 2023",
+  sourceLabel:"FIGO staging of endometrial cancer: 2023 — Berek et al., Int J Gynaecol Obstet 2023",
+  sourceUrl:"https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.14923",
+  changed:[
+    "Replaces FIGO 2009. For the first time, <strong>histological type, LVSI and molecular classification</strong> — not anatomy alone — define substages.",
+    "<strong>Non-aggressive types</strong> = low-grade (grade 1–2) endometrioid carcinoma. <strong>Aggressive types</strong> = serous, high-grade (grade 3) endometrioid, clear cell, carcinosarcoma, undifferentiated / dedifferentiated, mixed and other unusual types.",
+    "New substages with no 2009 equivalent: <strong>IA3</strong> (synchronous low-grade uterus + ovary), <strong>IC</strong> (aggressive, no myometrial invasion), <strong>IIB</strong> (substantial LVSI), and <strong>IVC</strong> (distant metastasis split from IVB).",
+    "<strong>Molecular classification</strong> (POLEmut, MMRd, NSMP, p53abn) is encouraged in all cases. It is recorded by adding <strong>m</strong> plus a subscript — and it <strong>changes the stage in stage I–II disease only</strong> (see Molecular box below)."
+  ],
+  keypoints:[
+    "<strong>Myometrial invasion still matters, but only within the right histology:</strong> &lt;½ with no/focal LVSI = IA2; ≥½ with no/focal LVSI = IB — both only for non-aggressive types.",
+    "<strong>Substantial LVSI alone upstages to IIB</strong> (non-aggressive types), even without cervical stromal invasion. Substantial = ≥5 vessels involved (WHO definition used by FIGO 2023).",
+    "An aggressive histology with <strong>no</strong> myometrial invasion is <strong>IC</strong>; with <strong>any</strong> myometrial invasion it is <strong>IIC</strong>.",
+    "Cervical <em>stromal</em> invasion = IIA; endocervical glandular involvement alone does not upstage.",
+    "Nodes: pelvic = IIIC1, para-aortic up to the renal vessels = IIIC2; nodes <strong>above</strong> the renal vessels = IVC. Suffix <strong>i</strong> = micrometastasis, <strong>ii</strong> = macrometastasis.",
+    "<strong>IA3 vs IIIA1 trap:</strong> synchronous low-grade endometrioid cancer of uterus and ovary meeting all IA3 criteria stays IA3; anything else with ovarian spread is IIIA1."
+  ],
+  molecular:{
+    title:"Molecular classification — FIGO 2023",
+    points:[
+      "<strong>IAm<sub>POLEmut</sub></strong> — a POLE-mutated cancer confined to the uterine corpus, or with cervical extension, is stage IA <strong>regardless of LVSI or histological type</strong> (downstaging).",
+      "<strong>IICm<sub>p53abn</sub></strong> — a p53-abnormal cancer confined to the corpus with <strong>any myometrial invasion</strong> (± cervical invasion, regardless of LVSI) is stage IIC (upstaging).",
+      "<strong>MMRd and NSMP</strong> are recorded (e.g. stage IBm<sub>MMRd</sub>) but do <strong>not</strong> change the anatomical stage.",
+      "Stages <strong>III and IV are not modified</strong> by molecular classification — but the result should still be recorded for every tumour where it is known."
+    ]
+  },
+  groups:[
+    {n:1, title:"Stage I — confined to the uterine corpus and ovary", sub:"", cards:[
+      {s:"IA1", c:"<strong>Non-aggressive</strong> histological type <strong>limited to an endometrial polyp or confined to the endometrium</strong> (no myometrial invasion)."},
+      {s:"IA2", c:"<strong>Non-aggressive</strong> type involving <strong>less than half (&lt;50%) of the myometrium</strong>, with <strong>no or focal LVSI</strong>."},
+      {s:"IA3", c:"<strong>Low-grade endometrioid</strong> carcinomas limited to the <strong>uterus and ovary</strong> (synchronous tumours).", x:"All IA3 criteria must be met: no more than superficial myometrial invasion; no substantial LVSI; no additional metastases; unilateral ovarian tumour, capsule intact, no invasion or rupture (otherwise it is IIIA1)."},
+      {s:"IB", c:"<strong>Non-aggressive</strong> types with invasion of <strong>half or more (≥50%) of the myometrium</strong>, with <strong>no or focal LVSI</strong>."},
+      {s:"IC", c:"<strong>Aggressive</strong> histological types <strong>limited to a polyp or confined to the endometrium</strong> — i.e. <strong>no myometrial invasion</strong>."}
+    ]},
+    {n:2, title:"Stage II — cervical stroma, substantial LVSI, or aggressive type", sub:"No extrauterine extension", cards:[
+      {s:"IIA", c:"Invasion of the <strong>cervical stroma</strong> by a <strong>non-aggressive</strong> histological type."},
+      {s:"IIB", c:"<strong>Substantial LVSI</strong> in a <strong>non-aggressive</strong> histological type."},
+      {s:"IIC", c:"<strong>Aggressive</strong> histological types with <strong>any myometrial invasion</strong>."}
+    ]},
+    {n:3, title:"Stage III — local and/or regional spread, any histology", sub:"", cards:[
+      {s:"IIIA1", c:"Spread to the <strong>ovary or fallopian tube</strong> by direct extension or metastasis (except when stage IA3 criteria are met)."},
+      {s:"IIIA2", c:"Involvement of the <strong>uterine subserosa or spread through the uterine serosa</strong>."},
+      {s:"IIIB1", c:"Metastasis or direct spread to the <strong>vagina and/or parametria</strong>."},
+      {s:"IIIB2", c:"Metastasis to the <strong>pelvic peritoneum</strong>."},
+      {s:"IIIC1", c:"Metastasis to the <strong>pelvic lymph nodes</strong>.", x:"IIIC1i = micrometastasis · IIIC1ii = macrometastasis."},
+      {s:"IIIC2", c:"Metastasis to the <strong>para-aortic lymph nodes up to the renal vessels</strong>, with or without pelvic node metastasis.", x:"IIIC2i = micrometastasis · IIIC2ii = macrometastasis."}
+    ]},
+    {n:4, title:"Stage IV — bladder / bowel mucosa or distant spread", sub:"", cards:[
+      {s:"IVA", c:"Invasion of the <strong>bladder mucosa and/or intestinal (bowel) mucosa</strong>."},
+      {s:"IVB", c:"<strong>Abdominal peritoneal metastasis beyond the pelvis</strong>."},
+      {s:"IVC", c:"<strong>Distant metastasis</strong> — including lymph nodes <strong>above the renal vessels</strong> (extra- or intra-abdominal), lung, liver, brain or bone."}
+    ]}
+  ]
+},
+{
+  id:"ovary", name:"Ovary, fallopian tube & peritoneum", edition:"FIGO 2014 revision — current (FIGO Cancer Report)",
+  sourceLabel:"Cancer of the ovary, fallopian tube, and peritoneum — FIGO Cancer Report update (staging revised 2014)",
+  sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12411830/",
+  changed:[
+    "The 2014 revision put <strong>ovarian, fallopian tube and primary peritoneal</strong> cancer into <strong>one</strong> staging system — still current, reaffirmed in the FIGO Cancer Reports. Primary site should be designated where possible.",
+    "<strong>Stage IC split by mechanism:</strong> IC1 surgical spill, IC2 rupture before surgery / surface tumour, IC3 positive washings or ascites.",
+    "Node-only spread was moved <strong>out of IIIC into IIIA1</strong>, split at 10 mm (IIIA1i / IIIA1ii). Inguinal nodes moved from IIIC to <strong>IVB</strong>.",
+    "There is <strong>no stage I primary peritoneal cancer</strong> — peritoneal cancer enters the system at stage II."
+  ],
+  keypoints:[
+    "This is a <strong>surgical–pathological</strong> staging: capsule status, surface tumour, washings/ascites cytology and node histology all decide the stage.",
+    "<strong>2 cm is the IIIB / IIIC cut-off</strong> for macroscopic peritoneal metastasis beyond the pelvis.",
+    "Extension to the <strong>capsule</strong> of liver or spleen = IIIC; <strong>parenchymal</strong> liver/spleen metastasis = IVB. That distinction is the classic trap.",
+    "A pleural effusion is only IVA if the <strong>cytology is positive</strong>.",
+    "Retroperitoneal nodes alone (no peritoneal spread beyond the pelvis) = <strong>IIIA1</strong>, not IIIC."
+  ],
+  groups:[
+    {n:1, title:"Stage I — confined to ovaries or fallopian tube(s)", sub:"", cards:[
+      {s:"IA", c:"Tumour limited to <strong>one</strong> ovary (capsule intact) or fallopian tube; <strong>no tumour on the surface</strong>; <strong>no malignant cells</strong> in ascites or peritoneal washings."},
+      {s:"IB", c:"Tumour limited to <strong>both</strong> ovaries (capsules intact) or fallopian tubes; no surface tumour; no malignant cells in ascites or washings."},
+      {s:"IC1", c:"Tumour limited to one or both ovaries/tubes with <strong>surgical spill</strong> (capsule ruptured during surgery)."},
+      {s:"IC2", c:"<strong>Capsule ruptured before surgery</strong>, or <strong>tumour on the ovarian or fallopian tube surface</strong>."},
+      {s:"IC3", c:"<strong>Malignant cells in the ascites or peritoneal washings</strong>."}
+    ]},
+    {n:2, title:"Stage II — pelvic extension (below the pelvic brim)", sub:"Or primary peritoneal cancer", cards:[
+      {s:"IIA", c:"Extension and/or implants on the <strong>uterus and/or fallopian tubes and/or ovaries</strong>."},
+      {s:"IIB", c:"Extension to <strong>other pelvic intraperitoneal tissues</strong>."}
+    ]},
+    {n:3, title:"Stage III — spread beyond the pelvis and/or retroperitoneal nodes", sub:"Cytologically or histologically confirmed", cards:[
+      {s:"IIIA1", c:"<strong>Positive retroperitoneal lymph nodes only</strong> (cytologically or histologically proven)."},
+      {s:"IIIA1(i)", c:"Nodal metastasis <strong>≤10 mm</strong> in greatest dimension."},
+      {s:"IIIA1(ii)", c:"Nodal metastasis <strong>&gt;10 mm</strong> in greatest dimension."},
+      {s:"IIIA2", c:"<strong>Microscopic</strong> extrapelvic (above the pelvic brim) peritoneal involvement, with or without positive retroperitoneal nodes."},
+      {s:"IIIB", c:"<strong>Macroscopic</strong> peritoneal metastasis beyond the pelvis <strong>≤2 cm</strong>, ± retroperitoneal nodes.", x:"Includes extension to the capsule of the liver/spleen."},
+      {s:"IIIC", c:"<strong>Macroscopic</strong> peritoneal metastasis beyond the pelvis <strong>&gt;2 cm</strong>, ± retroperitoneal nodes.", x:"Includes extension to the capsule of the liver/spleen without parenchymal involvement."}
+    ]},
+    {n:4, title:"Stage IV — distant metastasis (excluding peritoneal metastasis)", sub:"", cards:[
+      {s:"IVA", c:"<strong>Pleural effusion with positive cytology.</strong>"},
+      {s:"IVB", c:"<strong>Parenchymal metastases</strong> and metastases to <strong>extra-abdominal organs</strong> — including <strong>inguinal lymph nodes</strong> and lymph nodes outside the abdominal cavity, and transmural intestinal involvement."}
+    ]}
+  ]
+},
+{
+  id:"vulva", name:"Vulval cancer", edition:"FIGO 2021",
+  sourceLabel:"Revised 2021 FIGO staging of vulvar cancer — Olawaiye et al., FIGO Cancer Report 2021",
+  sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9102312/",
+  changed:[
+    "Stage III nodal substages are now based on the <strong>size of the nodal metastasis</strong> (≤5 mm = IIIA, &gt;5 mm = IIIB) — the 2009 system counted the <strong>number</strong> of involved nodes.",
+    "Invasion of the <strong>upper two-thirds of urethra/vagina and bladder/rectal mucosa</strong> moved from IVA (2009) down to <strong>IIIA</strong> (2021). Stage IV is now reserved for disease fixed to bone, fixed/ulcerated nodes, or distant spread.",
+    "<strong>New method of measuring depth of invasion:</strong> from the basement membrane of the deepest adjacent dysplastic, tumour-free rete ridge to the deepest point of invasion (2009 measured from the most superficial dermal papilla).",
+    "<strong>Imaging may now be used</strong> to allocate stage (2009 was surgical–pathological). Applies to all vulval cancer types <strong>except melanoma</strong>. Isolated tumour cells in a node do not change the stage but should be recorded."
+  ],
+  keypoints:[
+    "<strong>Regional nodes = inguinal and femoral (inguinofemoral) nodes.</strong> Pelvic node metastasis counts as <strong>distant</strong> metastasis (IVB).",
+    "Stage I split is <strong>2 cm and 1 mm</strong>: IA needs both ≤2 cm <em>and</em> stromal invasion ≤1 mm; either one exceeded = IB.",
+    "Extracapsular spread in a regional node = <strong>IIIC</strong>, whatever the size of the metastasis.",
+    "Lower-third structures (urethra / vagina / anus) with negative nodes = II; the <strong>upper</strong> parts of the same structures = IIIA."
+  ],
+  groups:[
+    {n:1, title:"Stage I — tumour confined to the vulva", sub:"", cards:[
+      {s:"IA", c:"Tumour size <strong>≤2 cm</strong> <strong>and</strong> stromal invasion <strong>≤1 mm</strong>."},
+      {s:"IB", c:"Tumour size <strong>&gt;2 cm</strong> <strong>or</strong> stromal invasion <strong>&gt;1 mm</strong>."}
+    ]},
+    {n:2, title:"Stage II — extension to lower adjacent structures, nodes negative", sub:"", cards:[
+      {s:"II", c:"Tumour of any size with extension to the <strong>lower one-third of the urethra</strong>, <strong>lower one-third of the vagina</strong>, or <strong>lower one-third of the anus</strong>, with <strong>negative nodes</strong>."}
+    ]},
+    {n:3, title:"Stage III — upper structures, or non-fixed non-ulcerated nodes", sub:"Regional = inguinal and femoral nodes", cards:[
+      {s:"IIIA", c:"Tumour of any size with extension to the <strong>upper two-thirds of the urethra</strong>, <strong>upper two-thirds of the vagina</strong>, <strong>bladder mucosa</strong> or <strong>rectal mucosa</strong> — <strong>or</strong> regional lymph node metastases <strong>≤5 mm</strong>."},
+      {s:"IIIB", c:"Regional lymph node metastases <strong>&gt;5 mm</strong>."},
+      {s:"IIIC", c:"Regional lymph node metastases with <strong>extracapsular spread</strong>."}
+    ]},
+    {n:4, title:"Stage IV — fixed disease or distant metastasis", sub:"", cards:[
+      {s:"IVA", c:"Disease <strong>fixed to the pelvic bone</strong>, or <strong>fixed or ulcerated</strong> regional lymph node metastases."},
+      {s:"IVB", c:"<strong>Distant metastases</strong> (including pelvic lymph node metastasis)."}
+    ]}
+  ]
+},
+{
+  id:"vagina", name:"Vaginal cancer", edition:"FIGO — current (2021 update, FIGO Cancer Report 2021)",
+  sourceLabel:"Cancer of the vagina: 2021 update — Adams et al., FIGO Cancer Report 2021, Int J Gynaecol Obstet 155(S1)",
+  sourceUrl:"https://obgyn.onlinelibrary.wiley.com/doi/full/10.1002/ijgo.13867",
+  changed:[
+    "Unlike cervix, endometrium and vulva, vaginal staging has had <strong>no recent FIGO revision</strong> — the long-standing <strong>clinical</strong> staging below remains the FIGO system in current use, reaffirmed in the FIGO Cancer Report 2021 (Adams et al.).",
+    "Stage 0 (carcinoma in situ) is <strong>no longer included</strong> in the FIGO system (it is retained in AJCC)."
+  ],
+  keypoints:[
+    "Staging is primarily <strong>clinical</strong> — examination, cystoscopy, proctoscopy and imaging findings do not change the clinical stage allocation in the classic FIGO rules.",
+    "<strong>Primary-site rules:</strong> a tumour involving the cervix that has reached the external os is a <strong>cervical</strong> primary; a tumour involving the vulva is a <strong>vulval</strong> primary — neither is staged as vaginal cancer.",
+    "Bullous oedema alone does <strong>not</strong> make stage IV — bladder or rectal <strong>mucosal</strong> involvement is required for IVA."
+  ],
+  groups:[
+    {n:1, title:"Stage I — limited to the vaginal wall", sub:"", cards:[
+      {s:"I", c:"The carcinoma is <strong>limited to the vaginal wall</strong>."}
+    ]},
+    {n:2, title:"Stage II — subvaginal tissue, not to pelvic wall", sub:"", cards:[
+      {s:"II", c:"The carcinoma has involved the <strong>subvaginal tissue</strong> but has <strong>not extended to the pelvic wall</strong>."}
+    ]},
+    {n:3, title:"Stage III — extended to the pelvic wall", sub:"", cards:[
+      {s:"III", c:"The carcinoma has <strong>extended to the pelvic wall</strong>."}
+    ]},
+    {n:4, title:"Stage IV — beyond the true pelvis, bladder/rectal mucosa, or distant", sub:"", cards:[
+      {s:"IVA", c:"Tumour <strong>invades bladder and/or rectal mucosa</strong> and/or <strong>direct extension beyond the true pelvis</strong>. Bullous oedema alone does not permit allocation to stage IV."},
+      {s:"IVB", c:"<strong>Spread to distant organs.</strong>"}
+    ]}
+  ]
+},
+{
+  id:"gtn", name:"Gestational trophoblastic neoplasia", edition:"FIGO anatomical staging + WHO prognostic score (FIGO/WHO 2000, current)",
+  sourceLabel:"FIGO/WHO GTN staging and prognostic scoring — Ngan et al., FIGO Cancer Report 2018, Int J Gynaecol Obstet 143(S2)",
+  sourceUrl:"https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.12615",
+  changed:[
+    "GTN is the exception: it is staged <strong>anatomically (I–IV)</strong> <em>and</em> given a <strong>WHO prognostic score</strong>. The two are written together, separated by a colon — e.g. <strong>Stage III:7</strong>.",
+    "The score, not the anatomical stage alone, decides treatment intensity: <strong>0–6 = low risk</strong> (single-agent chemotherapy), <strong>≥7 = high risk</strong> (multi-agent chemotherapy)."
+  ],
+  keypoints:[
+    "<strong>Lung metastases = stage III</strong> however extensive the genital tract disease — lungs are scored 0 in the WHO system, the most favourable metastatic site.",
+    "The heaviest-weighted factors (score 4) are: interval ≥13 months, pre-treatment hCG ≥10<sup>5</sup> IU/L, liver or brain metastases, &gt;8 metastases, and previous failed multi-drug chemotherapy.",
+    "Antecedent <strong>term pregnancy</strong> (score 2) and interval from the index pregnancy are the factors most often missed — always date the antecedent pregnancy.",
+    "Placental site and epithelioid trophoblastic tumours (PSTT/ETT) are staged anatomically, but the WHO score predicts their behaviour poorly and management is surgery-centred — refer to a specialist trophoblastic centre."
+  ],
+  groups:[
+    {n:1, title:"Stage I — confined to the uterus", sub:"", cards:[
+      {s:"I", c:"Disease <strong>confined to the uterus</strong>."}
+    ]},
+    {n:2, title:"Stage II — genital structures only", sub:"", cards:[
+      {s:"II", c:"GTN extends <strong>outside the uterus</strong> but is <strong>limited to the genital structures</strong> — adnexa, vagina, broad ligament."}
+    ]},
+    {n:3, title:"Stage III — lungs", sub:"", cards:[
+      {s:"III", c:"GTN extends to the <strong>lungs</strong>, with or without known genital tract involvement."}
+    ]},
+    {n:4, title:"Stage IV — all other metastatic sites", sub:"", cards:[
+      {s:"IV", c:"<strong>All other metastatic sites</strong> — e.g. liver, brain, kidney, spleen, gastrointestinal tract."}
+    ]}
+  ],
+  gtnScore:true
+}
+];
+
+/* WHO prognostic scoring factors for GTN: options are [label, score] */
+var WHO_FACTORS = [
+  {name:"Age", opts:[["< 40 years",0],["≥ 40 years",1]]},
+  {name:"Antecedent pregnancy", opts:[["Hydatidiform mole",0],["Abortion",1],["Term pregnancy",2]]},
+  {name:"Interval from index pregnancy", opts:[["< 4 months",0],["4 – <7 months",1],["7 – <13 months",2],["≥ 13 months",4]]},
+  {name:"Pre-treatment serum hCG", opts:[["< 10³ IU/L",0],["10³ – <10⁴ IU/L",1],["10⁴ – <10⁵ IU/L",2],["≥ 10⁵ IU/L",4]]},
+  {name:"Largest tumour size (incl. uterus)", opts:[["< 3 cm",0],["3 – <5 cm",1],["≥ 5 cm",2]]},
+  {name:"Site of metastases", opts:[["Lung",0],["Spleen, kidney",1],["Gastrointestinal tract",2],["Liver, brain",4]]},
+  {name:"Number of metastases", opts:[["None",0],["1 – 4",1],["5 – 8",2],["> 8",4]]},
+  {name:"Previous failed chemotherapy", opts:[["None",0],["Single drug",2],["Two or more drugs",4]]}
+];
+
+/* ============ DIAGRAMS — schematic flat SVG, tumour extent in red ============ */
+function fig(svg, cap){
+  return '<figure class="fig"><svg viewBox="0 0 160 150" role="img" aria-label="' + cap.replace(/<[^>]+>/g,"") + '">' + svg + '</svg><figcaption>' + cap + '</figcaption></figure>';
+}
+function dots(pts, r, cls){
+  var s = "";
+  pts.forEach(function(p){ s += '<circle class="' + cls + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '"/>'; });
+  return s;
+}
+function lab(x, y, text, anchor){
+  return '<text class="dg-lab" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + text + '</text>';
+}
+function lead(x1, y1, x2, y2){
+  return '<line class="dg-thin" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+}
+
+/* Coronal pelvis — cervix panels */
+function cxBase(o){
+  o = o || {};
+  var s = "";
+  s += '<line class="dg-wall" x1="14" y1="16" x2="14" y2="134"/>';
+  s += '<line class="dg-wall" x1="146" y1="16" x2="146" y2="134"/>';
+  s += '<path class="dg-thin" d="M61 25 Q49 18 41 29"/>';
+  s += '<path class="dg-thin" d="M99 25 Q111 18 119 29"/>';
+  s += '<ellipse class="dg-organ" cx="39" cy="35" rx="9" ry="6"/>';
+  s += '<ellipse class="dg-organ" cx="121" cy="35" rx="9" ry="6"/>';
+  var pc = o.param ? "dg-tum2" : "dg-soft";
+  var pl = o.paramWall ? 18 : 36, pr = o.paramWall ? 142 : 124;
+  s += '<rect class="' + pc + '" x="' + pl + '" y="69" width="' + (70 - pl) + '" height="11"/>';
+  s += '<rect class="' + pc + '" x="90" y="69" width="' + (pr - 90) + '" height="11"/>';
+  s += '<path class="dg-organ" d="M59 26 C59 15 101 15 101 26 C101 42 96 55 91 67 L69 67 C64 55 59 42 59 26 Z"/>';
+  s += '<rect class="dg-organ" x="70" y="67" width="20" height="15" rx="3"/>';
+  s += '<path class="dg-organ" d="M73 82 L87 82 L86 124 Q80 129 74 124 Z"/>';
+  var nc = o.nodes ? "dg-nodepos" : "dg-node";
+  [48, 76, 104].forEach(function(y){
+    s += '<circle class="' + nc + '" cx="25" cy="' + y + '" r="3.6"/>';
+    s += '<circle class="' + nc + '" cx="135" cy="' + y + '" r="3.6"/>';
+  });
+  if(o.tum) s += o.tum;
+  if(o.labels) s += o.labels;
+  return s;
+}
+var CX_LABELS =
+  lab(80, 9, "Uterus", "middle") +
+  lab(39, 24, "Ovary", "middle") +
+  lead(90, 74, 107, 63) + lab(108, 61, "Cervix") +
+  lead(87, 112, 103, 116) + lab(104, 119, "Vagina") +
+  lab(2, 145, "Pelvic wall");
+
+/* Cut-section uterus — endometrium / GTN panels. Dashed line = half the myometrial thickness */
+function emBase(o){
+  o = o || {};
+  var s = "";
+  s += '<path class="dg-organ2" d="M44 28 C44 14 116 14 116 28 C116 58 109 84 100 106 L60 106 C51 84 44 58 44 28 Z"/>';
+  s += '<path class="dg-cavity" d="M61 34 C61 25 99 25 99 34 C99 54 95 74 90 92 L70 92 C65 74 61 54 61 34 Z"/>';
+  s += '<rect class="dg-organ2" x="69" y="106" width="22" height="17" rx="3"/>';
+  if(o.dash) s += '<line class="dg-dash" x1="52" y1="38" x2="52" y2="86"/>';
+  if(o.tum) s += o.tum;
+  if(o.labels) s += o.labels;
+  return s;
+}
+
+/* Mini pelvis — ovary panels I–II */
+function ovBase(extra){
+  var s = "";
+  s += '<path class="dg-thin" d="M68 44 Q54 40 46 48"/>';
+  s += '<ellipse class="dg-organ" cx="43" cy="54" rx="10" ry="7"/>';
+  s += '<rect class="dg-organ" x="66" y="42" width="28" height="32" rx="9"/>';
+  s += '<rect class="dg-organ" x="73" y="74" width="14" height="10"/>';
+  s += '<rect class="dg-organ" x="75" y="84" width="10" height="26"/>';
+  s += '<circle class="dg-organ" cx="120" cy="54" r="15"/>';
+  s += '<circle class="dg-tum" cx="120" cy="54" r="8.5"/>';
+  s += '<circle class="dg-out" cx="120" cy="54" r="15"/>';
+  if(extra) s += extra;
+  return s;
+}
+
+/* External vulva — vulva panels */
+function vuBase(o){
+  o = o || {};
+  var s = "";
+  s += '<ellipse class="dg-organ" cx="80" cy="80" rx="36" ry="54"/>';
+  s += '<ellipse class="dg-soft" cx="80" cy="82" rx="21" ry="40"/>';
+  s += '<circle class="dg-out" cx="80" cy="36" r="2.5"/>';
+  s += '<circle class="dg-out" cx="80" cy="50" r="3"/>';
+  s += '<ellipse class="dg-cavity" cx="80" cy="78" rx="7" ry="11"/>';
+  s += '<ellipse class="dg-out" cx="80" cy="78" rx="7" ry="11"/>';
+  s += '<circle class="dg-out" cx="80" cy="118" r="3.5"/>';
+  if(o.tum) s += o.tum;
+  if(o.labels) s += o.labels;
+  return s;
+}
+
+/* Sagittal pelvis — vagina panels */
+function vgBase(o){
+  o = o || {};
+  var s = "";
+  s += '<path class="dg-wall" d="M140 18 Q128 75 140 134"/>';
+  s += '<rect class="dg-organ" x="103" y="34" width="11" height="90" rx="5"/>';
+  s += '<path class="dg-organ" d="M57 32 C55 15 78 8 90 16 C100 22 96 36 84 38 L66 40 C59 39 58 37 57 32 Z"/>';
+  s += '<ellipse class="dg-organ" cx="40" cy="54" rx="16" ry="20"/>';
+  s += '<path class="dg-thin" d="M52 66 Q64 78 74 84"/>';
+  s += '<rect class="dg-organ2" x="76" y="38" width="13" height="88" rx="4"/>';
+  s += '<line class="dg-thin" x1="82.5" y1="42" x2="82.5" y2="122"/>';
+  if(o.tum) s += o.tum;
+  if(o.labels) s += o.labels;
+  return s;
+}
+
+var DIAGRAMS = {
+cervix:
+  fig(cxBase({ tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/>', labels: CX_LABELS }),
+      "<strong>I</strong> — tumour confined to the cervix") +
+  fig(cxBase({ param:true, tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><path class="dg-tum" d="M74 82 L86 82 L85.5 100 L74.5 100 Z"/>',
+      labels: lab(80, 145, "Parametrium involved", "middle") }),
+      "<strong>II</strong> — upper vagina &amp; parametrium, not pelvic wall") +
+  fig(cxBase({ param:true, paramWall:true, nodes:true, tum:'<ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><path class="dg-tum" d="M74 82 L86 82 L85 123 Q80 127 75 123 Z"/>',
+      labels: lab(146, 145, "Lymph node +", "end") }),
+      "<strong>III</strong> — pelvic wall, lower vagina, or nodes (IIIC)") +
+  fig(cxBase({ param:true, tum:'<ellipse class="dg-organ" cx="80" cy="108" rx="19" ry="14"/><ellipse class="dg-tum" cx="80" cy="75" rx="8" ry="6.5"/><ellipse class="dg-tum" cx="80" cy="99" rx="10" ry="6"/>' + dots([[126,12],[134,18],[122,20]], 2.6, "dg-tum"),
+      labels: lead(97, 102, 110, 94) + lab(111, 92, "Bladder") + lab(146, 9, "Distant", "end") }),
+      "<strong>IV</strong> — bladder / rectum, or distant spread"),
+
+endometrium:
+  fig(emBase({ dash:true, tum:'<ellipse class="dg-tum" cx="80" cy="50" rx="12" ry="9"/><rect class="dg-tum" x="55" y="45" width="8" height="10" rx="2"/>',
+      labels: lab(80, 9, "Uterus — cut section", "middle") + lab(52, 97, "½", "middle") }),
+      "<strong>IA</strong> — endometrium only, or &lt;½ myometrial invasion (dashed line = ½)") +
+  fig(emBase({ dash:true, tum:'<ellipse class="dg-tum" cx="80" cy="50" rx="12" ry="9"/><rect class="dg-tum" x="46" y="45" width="17" height="10" rx="2"/>',
+      labels: lab(52, 97, "½", "middle") }),
+      "<strong>IB</strong> — invasion of ≥½ of the myometrium") +
+  fig(emBase({ tum:'<path class="dg-tum" d="M71 40 L89 40 L88 92 L72 92 Z"/><rect class="dg-tum" x="73" y="100" width="14" height="21" rx="2"/><circle class="dg-out" cx="130" cy="56" r="6"/>' + dots([[128,54],[132,58],[129,59]], 1.7, "dg-tum"),
+      labels: lab(130, 74, "LVSI", "middle") + lab(80, 140, "Cervical stroma", "middle") }),
+      "<strong>II</strong> — cervical stromal invasion, or substantial LVSI") +
+  fig(emBase({ tum:'<ellipse class="dg-tum" cx="104" cy="26" rx="13" ry="9"/><circle class="dg-nodepos" cx="136" cy="66" r="5"/>' + dots([[24,20],[31,26],[20,28]], 2.6, "dg-tum"),
+      labels: lab(136, 84, "Node", "middle") + lab(10, 14, "Distant") + lab(104, 10, "Through serosa", "middle") }),
+      "<strong>III–IV</strong> — through the serosa, to nodes, or distant"),
+
+ovary:
+  /* I — tube + ovary, tumour inside an intact capsule */
+  fig(
+    '<path class="dg-thin" d="M55 42 Q80 30 106 42"/>' +
+    '<ellipse class="dg-organ" cx="80" cy="76" rx="30" ry="23"/>' +
+    '<ellipse class="dg-out" cx="80" cy="76" rx="30" ry="23"/>' +
+    dots([[72,70],[84,66],[80,82],[88,78]], 3, "dg-tum") +
+    lead(95, 90, 118, 104) + lab(120, 108, "Capsule intact", "middle") +
+    lab(52, 28, "Tube", "middle"),
+    "<strong>I</strong> — confined to ovary / tube, capsule intact") +
+  /* II — spread onto neighbouring pelvic tissues */
+  fig(
+    '<path class="dg-thin" d="M55 42 Q80 30 106 42"/>' +
+    '<ellipse class="dg-organ" cx="80" cy="72" rx="26" ry="20"/>' +
+    dots([[74,66],[84,72],[78,80]], 3, "dg-tum") +
+    '<path class="dg-organ" d="M112 96 C112 84 148 84 148 96 C148 110 142 118 138 124 L122 124 C118 118 112 110 112 96 Z"/>' +
+    dots([[126,102],[134,108],[122,112]], 2.6, "dg-tum") +
+    '<path class="dg-thin" d="M16 132 Q80 142 144 132"/>' +
+    dots([[40,133],[68,137],[100,135]], 2.6, "dg-tum") +
+    lab(62, 24, "Ovary", "middle") + lab(129, 80, "Uterus", "middle") + lab(80, 149, "Implants on pelvic tissues", "middle"),
+    "<strong>II</strong> — extension to other pelvic tissues") +
+  /* III — peritoneal implants beyond the pelvis, sized, plus nodes */
+  fig(
+    '<rect class="dg-soft" x="10" y="10" width="140" height="118" rx="14"/>' +
+    '<circle class="dg-tum" cx="45" cy="60" r="7"/>' +
+    lab(45, 84, "≤2 cm → IIIB", "middle") +
+    '<circle class="dg-tum" cx="98" cy="58" r="14"/>' +
+    lab(98, 86, ">2 cm → IIIC", "middle") +
+    '<circle class="dg-nodepos" cx="135" cy="34" r="4.5"/><circle class="dg-nodepos" cx="135" cy="50" r="4.5"/><circle class="dg-nodepos" cx="135" cy="66" r="4.5"/>' +
+    lead(130, 50, 112, 96) + lab(111, 100, "Nodes (IIIA1)", "middle") +
+    lab(80, 142, "Peritoneal cavity beyond the pelvis", "middle"),
+    "<strong>III</strong> — peritoneal spread beyond the pelvis, and / or nodes") +
+  /* IV — pleural effusion and liver parenchyma */
+  fig(
+    '<path class="dg-organ" d="M26 24 C14 30 10 52 12 74 C13 88 24 94 32 90 C40 86 40 32 26 24 Z"/>' +
+    '<path class="dg-fluid" d="M13 62 L37 62 L37 80 C30 89 17 87 13 75 Z"/>' +
+    lab(32, 104, "Pleural effusion", "middle") + lab(32, 115, "(cytology +)", "middle") +
+    '<path class="dg-organ2" d="M84 24 C106 12 140 18 146 36 C150 52 138 62 118 62 L92 62 C80 50 76 34 84 24 Z"/>' +
+    dots([[104,38],[118,32],[126,44],[112,48]], 3, "dg-tum") +
+    lab(115, 78, "Liver parenchyma", "middle") + lab(115, 89, "(capsule only = IIIC)", "middle") +
+    lab(80, 142, "Distant spread, not peritoneal", "middle"),
+    "<strong>IV</strong> — parenchymal spread, or pleural effusion"),
+
+vulva:
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/>' +
+      '<rect class="dg-soft" x="4" y="104" width="42" height="32"/><rect class="dg-thin" x="4" y="104" width="42" height="32"/><line class="dg-thin" x1="4" y1="112" x2="46" y2="112"/><path class="dg-tum" d="M19 112 L25 121 L31 112 Z"/>' + lab(25, 132, "≤1 mm", "middle"),
+      labels: lab(80, 10, "Vulva", "middle") + lab(25, 98, "Depth", "middle") }),
+      "<strong>I</strong> — confined to the vulva (invasion ≤1 mm = IA)") +
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/><ellipse class="dg-tum" cx="80" cy="55" rx="3" ry="2.5"/><ellipse class="dg-tum" cx="80" cy="90" rx="6" ry="4"/><ellipse class="dg-tum" cx="80" cy="118" rx="3.5" ry="3"/>',
+      labels: lab(80, 145, "Lower third: urethra · vagina · anus", "middle") }),
+      "<strong>II</strong> — extension to the lower third of adjacent structures") +
+  fig(vuBase({ tum:'<ellipse class="dg-tum" cx="80" cy="45" rx="3" ry="2.5"/><ellipse class="dg-tum" cx="80" cy="66" rx="6" ry="4"/>',
+      labels: dots([[16,18],[24,12],[26,22]], 3.4, "dg-nodepos") + dots([[144,18],[136,12],[134,22]], 3.4, "dg-nodepos") + lab(80, 145, "Upper structures, or groin nodes", "middle") }),
+      "<strong>III</strong> — upper structures, or inguinofemoral nodes") +
+  fig('<path class="dg-bone" d="M8 30 Q80 -6 152 30 L152 44 Q80 10 8 44 Z"/>' +
+      vuBase({ tum:'<ellipse class="dg-tum" cx="104" cy="72" rx="7" ry="11"/><path class="dg-tum" d="M98 62 Q90 44 84 28 L94 26 Q102 44 106 60 Z"/><circle class="dg-nodepos" cx="80" cy="140" r="4"/>' + dots([[140,120],[148,126],[136,128]], 2.4, "dg-tum"),
+      labels: lab(4, 12, "Pelvic bone") }),
+      "<strong>IV</strong> — fixed to bone, fixed / ulcerated nodes, or distant (incl. pelvic nodes)"),
+
+vagina:
+  fig(vgBase({ tum:'<rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>',
+      labels: lab(40, 86, "Bladder", "middle") + lab(109, 136, "Rectum", "middle") + lead(82, 100, 60, 118) + lab(58, 128, "Vagina", "middle") + lab(140, 145, "Pelvic wall", "end") }),
+      "<strong>I</strong> — limited to the vaginal wall") +
+  fig(vgBase({ tum:'<rect class="dg-tum2" x="70" y="44" width="25" height="28" rx="6"/><rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>' }),
+      "<strong>II</strong> — into the subvaginal tissue, not to the pelvic wall") +
+  fig(vgBase({ tum:'<rect class="dg-tum2" x="76" y="48" width="62" height="18"/><rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>' }),
+      "<strong>III</strong> — extended to the pelvic wall") +
+  fig(vgBase({ tum:'<ellipse class="dg-tum" cx="52" cy="54" rx="7" ry="12"/><rect class="dg-tum" x="103" y="48" width="11" height="20" rx="5"/><rect class="dg-tum" x="76" y="46" width="13" height="22" rx="4"/>' + dots([[14,14],[21,20],[10,22]], 2.4, "dg-tum"),
+      labels: lab(8, 34, "Distant") + lab(40, 86, "Bladder", "middle") + lab(109, 136, "Rectum", "middle") }),
+      "<strong>IVA–IVB</strong> — bladder / rectal mucosa, or distant organs"),
+
+gtn:
+  fig(emBase({ tum: dots([[72,48],[82,42],[88,52],[76,58],[86,62]], 3.2, "dg-tum") + dots([[79,50],[70,62]], 2.4, "dg-tum2"),
+      labels: lab(80, 9, "Uterus", "middle") + lab(80, 140, "GTN tissue in the cavity", "middle") }),
+      "<strong>I</strong> — disease confined to the uterus") +
+  fig(emBase({ tum: dots([[72,48],[82,42],[88,52],[76,58],[86,62]], 3.2, "dg-tum") + '<rect class="dg-tum2" x="98" y="100" width="30" height="8"/><ellipse class="dg-organ" cx="132" cy="52" rx="9" ry="6"/><circle class="dg-tum" cx="132" cy="52" r="3"/><circle class="dg-tum" cx="80" cy="132" r="3"/>',
+      labels: lab(132, 70, "Adnexa", "middle") + lab(80, 145, "Vagina", "middle") }),
+      "<strong>II</strong> — outside the uterus, genital structures only") +
+  fig('<line class="dg-thin" x1="80" y1="12" x2="80" y2="40"/>' +
+      '<path class="dg-organ" d="M72 34 C54 36 44 58 46 88 C47 106 58 114 68 108 C76 102 78 44 72 34 Z"/>' +
+      '<path class="dg-organ" d="M88 34 C106 36 116 58 114 88 C113 106 102 114 92 108 C84 102 82 44 88 34 Z"/>' +
+      dots([[58,60],[64,82],[100,58],[96,84]], 3, "dg-tum") + lab(80, 132, "Lungs", "middle"),
+      "<strong>III</strong> — spread to the lungs") +
+  fig('<circle class="dg-organ" cx="42" cy="38" r="17"/><circle class="dg-tum" cx="46" cy="34" r="3.5"/><circle class="dg-tum" cx="36" cy="44" r="2.4"/>' +
+      '<path class="dg-organ2" d="M84 22 C104 12 132 18 136 34 C138 46 128 54 112 54 L88 54 C78 44 76 30 84 22 Z"/><circle class="dg-tum" cx="108" cy="36" r="4.5"/>' +
+      lab(42, 70, "Brain", "middle") + lab(108, 68, "Liver", "middle") + lab(80, 140, "Also kidney, spleen, GI tract", "middle"),
+      "<strong>IV</strong> — all other metastatic sites")
+};
+
+/* ============ RENDER ============ */
+var main = document.getElementById("main");
+var tabsEl = document.getElementById("tabs");
+var activeId = "cervix";
+
+function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstElementChild; }
+
+CANCERS.forEach(function(cancer){
+  var tab = document.createElement("button");
+  tab.type="button"; tab.className="tab"; tab.dataset.id=cancer.id;
+  tab.setAttribute("aria-selected", cancer.id===activeId ? "true":"false");
+  tab.innerHTML = cancer.name.replace(" cancer","") + "<small>" + cancer.edition + "</small>";
+  if(cancer.id==="gtn") tab.innerHTML = "GTN<small>FIGO stage + WHO score</small>";
+  if(cancer.id==="ovary") tab.innerHTML = "Ovary / tube / peritoneum<small>" + cancer.edition + "</small>";
+  tab.addEventListener("click", function(){
+    activeId = cancer.id;
+    document.getElementById("search").value=""; applySearch("");
+    syncTabs(); render();
+    document.getElementById("sec-"+cancer.id).scrollIntoView({block:"start"});
+  });
+  tabsEl.appendChild(tab);
+
+  var sec = document.createElement("section");
+  sec.className="cancer"; sec.id="sec-"+cancer.id; sec.dataset.cancer=cancer.name;
+
+  var head = el('<div class="cancer-head"></div>');
+  var left = el('<div></div>');
+  left.appendChild(el('<h2>'+cancer.name+'</h2>'));
+  left.appendChild(el('<span class="edition">'+cancer.edition+'</span>'));
+  head.appendChild(left);
+  var src = el('<a class="srclink" target="_blank" rel="noopener">Official FIGO source ↗</a>');
+  src.href = cancer.sourceUrl; src.title = cancer.sourceLabel;
+  head.appendChild(src);
+  sec.appendChild(head);
+
+  var notes = el('<div class="notes"></div>');
+  var ch = el('<div class="note"><h3>What changed / how this edition works</h3></div>');
+  var ul1 = document.createElement("ul");
+  cancer.changed.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ul1.appendChild(li); });
+  ch.appendChild(ul1); notes.appendChild(ch);
+  var kp = el('<div class="note"><h3>Key points — the distinctions that matter</h3></div>');
+  var ul2 = document.createElement("ul");
+  cancer.keypoints.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ul2.appendChild(li); });
+  kp.appendChild(ul2); notes.appendChild(kp);
+  sec.appendChild(notes);
+
+  if(cancer.molecular){
+    var mol = el('<div class="note" style="margin:0 0 4px"><h3>'+cancer.molecular.title+'</h3></div>');
+    var ulm = document.createElement("ul");
+    cancer.molecular.points.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ulm.appendChild(li); });
+    mol.appendChild(ulm); sec.appendChild(mol);
+  }
+
+  if(DIAGRAMS[cancer.id]){
+    var dg = el('<div class="diagram"></div>');
+    dg.appendChild(el('<h3>Stages at a glance</h3>'));
+    dg.appendChild(el('<p class="dgsub">Schematic diagrams — red shows the tumour extent for each stage group. Not to scale.</p>'));
+    var figs = el('<div class="figs"></div>');
+    figs.innerHTML = DIAGRAMS[cancer.id];
+    dg.appendChild(figs);
+    sec.appendChild(dg);
+  }
+
+  cancer.groups.forEach(function(g){
+    var gw = el('<div class="group g'+g.n+'"></div>');
+    var gh = el('<div class="group-head"><span class="group-badge">Stage ' + ["","I","II","III","IV"][g.n] + '</span></div>');
+    var tt = el('<span><span class="gtitle"></span></span>');
+    tt.querySelector(".gtitle").textContent = g.title.replace(/^Stage [IVX]+ — /,"");
+    gh.appendChild(tt);
+    if(g.sub){ var gs=el('<span class="gsub"></span>'); gs.textContent="· "+g.sub; gh.appendChild(gs); }
+    gw.appendChild(gh);
+    var cards = el('<div class="cards"></div>');
+    g.cards.forEach(function(card){
+      var cd = el('<article class="card"></article>');
+      cd.dataset.search = (cancer.name+" "+card.s+" "+card.c+" "+(card.x||"")).replace(/<[^>]+>/g," ").toLowerCase();
+      cd.appendChild(el('<div class="stage">'+card.s+'</div>'));
+      var p = el('<p class="crit"></p>'); p.innerHTML = card.c; cd.appendChild(p);
+      if(card.x){ var px = el('<p class="extra"></p>'); px.innerHTML = card.x; cd.appendChild(px); }
+      cards.appendChild(cd);
+    });
+    gw.appendChild(cards);
+    sec.appendChild(gw);
+  });
+
+  if(cancer.gtnScore){
+    sec.appendChild(buildScoreSection());
+  }
+
+  var srcNote = el('<p style="font-size:.85rem;color:var(--ink3);margin-top:14px"></p>');
+  srcNote.innerHTML = "Source: ";
+  var a = document.createElement("a"); a.href=cancer.sourceUrl; a.target="_blank"; a.rel="noopener"; a.textContent=cancer.sourceLabel;
+  srcNote.appendChild(a);
+  sec.appendChild(srcNote);
+
+  main.appendChild(sec);
+});
+
+function buildScoreSection(){
+  var wrap = el('<div class="score-wrap" id="whoScore"></div>');
+  wrap.appendChild(el('<h3>WHO prognostic score — calculator</h3>'));
+  wrap.appendChild(el('<p class="hint">Pick one option per factor. The total is the number written after the colon in the FIGO stage (e.g. Stage III:7). Score 0–6 = low risk · ≥7 = high risk.</p>'));
+  WHO_FACTORS.forEach(function(f, i){
+    var row = el('<div class="scorerow"></div>');
+    var lab = el('<label></label>'); lab.textContent = f.name; lab.htmlFor = "who-"+i; row.appendChild(lab);
+    var sel = document.createElement("select"); sel.id="who-"+i; sel.dataset.factor=f.name;
+    f.opts.forEach(function(o){ var op=document.createElement("option"); op.textContent=o[0]+"  ·  "+o[1]; op.value=o[1]; sel.appendChild(op); });
+    sel.addEventListener("change", updateScore);
+    row.appendChild(sel);
+    wrap.appendChild(row);
+  });
+  var tot = el('<div class="scoretotal"><span>Total score</span><span class="num" id="scoreNum">0</span><span class="riskbadge risk-low" id="scoreRisk">Low risk — single-agent chemotherapy is the usual approach</span></div>');
+  wrap.appendChild(tot);
+
+  /* Full scoring table for reference */
+  var tblWrap = el('<div class="table-scroll"></div>');
+  var tbl = el('<table class="scoretable" aria-label="WHO prognostic scoring system for GTN"></table>');
+  var thead = "<tr><th>Prognostic factor</th><th>Score 0</th><th>Score 1</th><th>Score 2</th><th>Score 4</th></tr>";
+  tbl.innerHTML = thead;
+  var rows = [
+    ["Age","< 40","≥ 40","—","—"],
+    ["Antecedent pregnancy","Mole","Abortion","Term","—"],
+    ["Interval (months)","< 4","4 – <7","7 – <13","≥ 13"],
+    ["Pre-treatment hCG (IU/L)","< 10³","10³ – <10⁴","10⁴ – <10⁵","≥ 10⁵"],
+    ["Largest tumour size","< 3 cm","3 – <5 cm","≥ 5 cm","—"],
+    ["Site of metastases","Lung","Spleen, kidney","Gastrointestinal","Liver, brain"],
+    ["Number of metastases","None","1 – 4","5 – 8","> 8"],
+    ["Previous failed chemotherapy","None","—","Single drug","≥ 2 drugs"]
+  ];
+  rows.forEach(function(r){
+    var tr = document.createElement("tr");
+    r.forEach(function(cell){ var td=document.createElement("td"); td.textContent=cell; tr.appendChild(td); });
+    tbl.appendChild(tr);
+  });
+  tblWrap.appendChild(tbl);
+  wrap.appendChild(tblWrap);
+  wrap.appendChild(el('<p class="hint" style="margin-top:10px">There is no score of 3 — the scale runs 0, 1, 2, 4. Low risk: total 0–6. High risk: total ≥7.</p>'));
+  return wrap;
+}
+function updateScore(){
+  var total = 0;
+  WHO_FACTORS.forEach(function(f,i){ total += parseInt(document.getElementById("who-"+i).value,10); });
+  document.getElementById("scoreNum").textContent = total;
+  var badge = document.getElementById("scoreRisk");
+  if(total >= 7){ badge.className="riskbadge risk-high"; badge.textContent="High risk — multi-agent chemotherapy is the usual approach"; }
+  else { badge.className="riskbadge risk-low"; badge.textContent="Low risk — single-agent chemotherapy is the usual approach"; }
+}
+
+/* ============ TABS + SEARCH ============ */
+function syncTabs(){
+  tabsEl.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.id===activeId ? "true":"false");
+  });
+}
+function render(){
+  CANCERS.forEach(function(c){
+    document.getElementById("sec-"+c.id).classList.toggle("hidden", c.id!==activeId);
+  });
+  document.getElementById("noResults").classList.add("hidden");
+  document.getElementById("resultLine").textContent = "";
+}
+var searchInput = document.getElementById("search");
+var clearBtn = document.getElementById("clearBtn");
+function applySearch(q){
+  q = q.trim().toLowerCase();
+  clearBtn.classList.toggle("show", q.length>0);
+  if(!q){ render(); return; }
+  var totalShown = 0;
+  CANCERS.forEach(function(c){
+    var sec = document.getElementById("sec-"+c.id);
+    sec.classList.remove("hidden");
+    var secShown = 0;
+    sec.querySelectorAll(".card").forEach(function(card){
+      var hit = card.dataset.search.indexOf(q) !== -1;
+      card.classList.toggle("hidden", !hit);
+      if(hit) secShown++;
+    });
+    sec.querySelectorAll(".group").forEach(function(g){
+      var any = g.querySelectorAll(".card:not(.hidden)").length>0;
+      g.classList.toggle("hidden", !any);
+    });
+    /* hide notes/source while searching to keep results focused */
+    sec.querySelectorAll(".note,.notes,.score-wrap,.diagram").forEach(function(n){ n.classList.add("hidden"); });
+    var srcP = sec.querySelector("p:last-of-type");
+    sec.classList.toggle("hidden", secShown===0);
+    totalShown += secShown;
+  });
+  document.getElementById("noResults").classList.toggle("hidden", totalShown>0);
+  document.getElementById("resultLine").textContent = totalShown>0
+    ? totalShown + " stage card" + (totalShown===1?"":"s") + " matching \u201C" + q + "\u201D across all cancers. Clear the search to return to the tabs."
+    : "";
+}
+searchInput.addEventListener("input", function(){ applySearch(searchInput.value); });
+clearBtn.addEventListener("click", function(){
+  searchInput.value="";
+  /* restore notes hidden by search */
+  document.querySelectorAll(".note,.notes,.score-wrap,.diagram").forEach(function(n){ n.classList.remove("hidden"); });
+  document.querySelectorAll(".card,.group").forEach(function(n){ n.classList.remove("hidden"); });
+  applySearch(""); searchInput.focus();
+});
+/* When leaving search via tab click, restore everything */
+tabsEl.addEventListener("click", function(){
+  document.querySelectorAll(".note,.notes,.score-wrap,.diagram").forEach(function(n){ n.classList.remove("hidden"); });
+  document.querySelectorAll(".card,.group").forEach(function(n){ n.classList.remove("hidden"); });
+});
+render();
+</script>
+
+
+</body></html>
