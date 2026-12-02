@@ -381,6 +381,8 @@
       .vp-note{ font-size:.9rem; border-radius:10px; padding:10px 12px; margin-bottom:12px; background:var(--surface-2); color:var(--ink); }
       .vp-note.warn{ background:var(--amber-bg); }
       .vp-note.ok{ background:var(--green-bg); }
+      .vp-test-note.ok{ color:#166534; font-weight:700; }
+      .vp-test-note.warn{ color:#92400e; font-weight:700; }
       .vp-sliders{ display:grid; gap:12px; margin-bottom:12px; }
       @media (min-width:640px){ .vp-sliders{ grid-template-columns:1fr 1fr; } }
       .vp-slider label{ display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:.92rem; margin-bottom:2px; }
@@ -516,7 +518,7 @@
         </div>
         <div class="vp-row" style="margin-bottom:0;">
           <button class="btn small" type="button" id="voice-test">Test voice</button>
-          <span class="vp-test-note">Hear one sample patient line with the voice and settings above.</span>
+          <span class="vp-test-note" id="voice-test-status">Hear one sample patient line with the voice and settings above.</span>
         </div>
       </div>
 
