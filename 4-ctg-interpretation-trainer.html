@@ -514,4 +514,10 @@ details.ref{border-radius:12px}
     </script>
   
 
+<script>
+/* Open external reference links in a new tab (requested by Dr. ElGendy, 2 Dec 2026) */
+(function(){function fix(a){if(a&&!a.target){a.target="_blank";a.rel="noopener";}}
+document.querySelectorAll('a[href^="http"]').forEach(fix);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
+</script>
 </body></html>
