@@ -37,7 +37,23 @@ footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-si
 .cr i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
 .cr b{color:var(--navy)}
 a{color:var(--cd)}
-</style></head>
+</style><style id="identity">
+/* Visual identity: chart paper (accent palette unchanged; clinical content and logic untouched) */
+
+:root{--c:#14284b;--cd:#0f1e38;--teal:#14284b;--bg:#f4f6fb;--line:#ccd5e6}
+body{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;background-image:linear-gradient(rgba(20,40,75,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,75,.05) 1px,transparent 1px);background-size:28px 28px}
+h1{text-transform:uppercase;letter-spacing:.1em;font-size:20px}
+h2{letter-spacing:.02em}
+.card{border-radius:2px;box-shadow:none;border:1px solid var(--line)}
+button.b,button.sm{border-radius:2px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.chips .chip{border-radius:2px}
+input.n,select.n,textarea.n{border-radius:2px;font-variant-numeric:tabular-nums}
+table{font-variant-numeric:tabular-nums}
+.pill{border-radius:2px}
+.alert{border-radius:2px}
+
+</style>
+</head>
 <body><div class="w">
 
 <h1>Digital Partograph</h1>
