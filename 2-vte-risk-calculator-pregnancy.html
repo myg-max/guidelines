@@ -1,31 +1,32 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VTE Risk Calculator - Pregnancy, Puerperium and Gynaecology</title>
 <style>
-:root{--navy:#14284b;--teal:#0e8f86;--bg:#f3f6f8;--line:#dbe3e8}
+:root{--navy:#14284b;--teal:#0e8f86;--c:#0e8f86;--cd:#0b6a64;--bg:#f3f6f8;--line:#dbe3e8}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1b2a33;line-height:1.45}
 .w{max-width:900px;margin:0 auto;padding:0 14px 30px}
 h1{font-size:21px;margin:14px 0 4px;color:var(--navy)}h2{font-size:16px;color:var(--navy);margin:0 0 8px}
 .draft{background:#fde8e8;border:1px solid #e9a3a3;color:#8a1f1f;padding:6px 10px;border-radius:8px;font-size:13px;margin:8px 0}
 .note{background:#fff7e0;border:1px solid #ecd58a;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
 .ver{background:#e8f4f3;border:1px solid #b7dbd8;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
-.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;margin:0 -14px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar{position:sticky;top:0;z-index:20;background:var(--cd);transition:background .2s;color:#fff;margin:0 -14px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .bar .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
-.sc{font-size:26px;font-weight:800;min-width:54px;text-align:center;background:#fff;color:var(--navy);border-radius:10px;padding:2px 8px}
+.sc{font-size:26px;font-weight:800;min-width:54px;text-align:center;background:#fff;color:var(--cd);border-radius:10px;padding:2px 8px}
 .sc small{display:block;font-size:10px;font-weight:600;color:#667}
 .bt{flex:1;font-size:14px}.bt b{display:block;font-size:15px}
 .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
 .hi{background:#ffd9d9;color:#8a1111}.mid{background:#ffe9b8;color:#7a4b00}.lo{background:#d7f3e3;color:#0d5a31}
 .tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--navy);cursor:pointer}
-.tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab.on{background:var(--tc);color:#fff;border-color:var(--tc)}
+#t1{--tc:#0e8f86}#t2{--tc:#4f5fc4}#t3{--tc:#b5427f}.tab{border-bottom:4px solid var(--tc);color:var(--tc)}.tab.on{border-bottom-color:rgba(0,0,0,.22)}
 fieldset{border:1px solid var(--line);background:#fff;border-radius:12px;margin:12px 0;padding:6px 12px 10px}
-legend{font-weight:800;color:var(--teal);padding:0 6px;font-size:14px}
+legend{font-weight:800;color:var(--cd);padding:0 6px;font-size:14px}
 .r{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f4;cursor:pointer}
-.r:last-child{border-bottom:none}.r input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.r:last-child{border-bottom:none}.r input{margin-top:3px;width:18px;height:18px;accent-color:var(--c);flex:none}
 .r .t{flex:1;font-size:14.5px}.r .t small{display:block;color:#5d6d77;font-size:12.5px}
 .pt{font-weight:800;font-size:12px;background:#e4f3f1;color:#0a625b;border-radius:999px;padding:2px 9px;flex:none}
 .pt.x{background:#fdeacb;color:#7a4b00}
 .hint{font-size:12.5px;color:#5d6d77;margin:2px 0 4px}
-.res{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;margin:14px 0}
+.res{background:#fff;border:2px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0}
 .res ul{margin:6px 0 0 18px;padding:0;font-size:14px}.res li{margin:3px 0}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 button.b{font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
@@ -212,7 +213,7 @@ o.innerHTML='<table><tr><th>Weight band</th><th>Enoxaparin</th><th>Dalteparin</t
 document.getElementById('wt').oninput=()=>{dose();if(tab!=='gyn')calc()};
 const VER=document.getElementById('ver').innerHTML;const NT=document.getElementById('nt').innerHTML;const GNT='Clinician quick reference, not a substitute for the guideline, your judgement or local protocol. Balance each patient\'s thrombosis risk against bleeding risk and involve haematology for complex cases.';
 const GVER='<b>Version followed (gynae tab):</b> NICE guideline NG89, Venous thromboembolism in over 16s (published 21 March 2018, last updated 13 August 2019), with the Department of Health VTE risk assessment tool it reproduces. <b>This is NICE guidance, not RCOG:</b> there is no current RCOG guideline on VTE prophylaxis in gynaecological surgery (RCOG GTG 40 on hormonal contraception and GTG 19 on HRT are archived). Gynae context: Nambiar et al, TOG 2023;25:59-71. <b>Last reviewed: 2 December 2026.</b>';
-function setTab(t){tab=t;['t1','t2','t3'].forEach((id,n)=>document.getElementById(id).classList.toggle('on',['ante','post','gyn'][n]===t));const g=t==='gyn';['dose','tim','unsc'].forEach(id=>document.getElementById(id).style.display=g?'none':'');document.getElementById('ver').innerHTML=g?GVER:VER;document.getElementById('nt').innerHTML=g?GNT:NT;render();calc()}
+function setTab(t){tab=t;const CL={ante:['#0e8f86','#0b6a64'],post:['#4f5fc4','#3a4799'],gyn:['#b5427f','#8c2e60']}[t];document.documentElement.style.setProperty('--c',CL[0]);document.documentElement.style.setProperty('--cd',CL[1]);['t1','t2','t3'].forEach((id,n)=>document.getElementById(id).classList.toggle('on',['ante','post','gyn'][n]===t));const g=t==='gyn';['dose','tim','unsc'].forEach(id=>document.getElementById(id).style.display=g?'none':'');document.getElementById('ver').innerHTML=g?GVER:VER;document.getElementById('nt').innerHTML=g?GNT:NT;render();calc()}
 document.getElementById('t1').onclick=()=>setTab('ante');
 document.getElementById('t2').onclick=()=>setTab('post');
 document.getElementById('t3').onclick=()=>setTab('gyn');
