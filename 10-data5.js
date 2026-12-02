@@ -559,31 +559,107 @@ function splitSpeech(text){
   });
   return out;
 }
-function speakAs(text, force){
-  if(!("speechSynthesis" in window) || !text) return;
+var VOICE_FIX_HINT = 'Update or install "Speech Recognition and Synthesis from Google" from the Play Store, then in your device Settings search for "Text-to-speech", choose Google as the preferred engine, and reload this page.';
+var voicesPrimed = false;
+function speakAs(text, force, onstate){
+  if(!("speechSynthesis" in window) || !text){ if(onstate){ try{ onstate("unsupported", ""); }catch(e){} } return; }
   if(!force && !patientVoiceOn) return;
+  var gen = ++speakGen;
+  var state = function(s, extra){ if(gen === speakGen && onstate){ try{ onstate(s, extra); }catch(e){} } };
   try{
-    window.speechSynthesis.cancel();
-    var chunks = splitSpeech(text);
-    if(!chunks.length) return;
-    var gen = ++speakGen;
-    var v = pickVoice();
-    var i = 0;
-    var next = function(){
-      if(gen !== speakGen || i >= chunks.length) return;
-      var u = new SpeechSynthesisUtterance(chunks[i++]);
-      if(v) u.voice = v;
-      u.lang = (v && v.lang) ? v.lang : "en-GB";
-      u.rate = voiceSettings.rate; u.pitch = voiceSettings.pitch;
-      u.onend = function(){ setTimeout(next, 120); };
-      u.onerror = function(){ setTimeout(next, 120); };
-      window.speechSynthesis.speak(u);
-    };
-    next();
-  }catch(e){}
+    var synth = window.speechSynthesis;
+    /* Chrome on Android can silently drop an utterance queued in the same tick
+       as cancel(), and can leave the synthesiser stuck paused. Resume, cancel,
+       then speak on a short delay. */
+    try{ synth.resume(); }catch(e){}
+    try{ synth.cancel(); }catch(e){}
+    setTimeout(function(){
+      if(gen !== speakGen) return;
+      var chunks = splitSpeech(text);
+      if(!chunks.length){ state("error", "empty"); return; }
+      var v = pickVoice();
+      var i = 0;
+      var finished = false;
+      var retriedDefault = false;
+      var anyPlayed = false;
+      var errored = false;
+      var lastError = "";
+      var nudges = 0;
+      var resumePing = setInterval(function(){
+        if(gen !== speakGen || finished){ clearInterval(resumePing); return; }
+        try{ synth.resume(); }catch(e){}
+      }, 4000);
+      var finish = function(){
+        if(finished) return;
+        finished = true;
+        clearInterval(resumePing);
+        if(anyPlayed) state("done", "");
+        else if(errored) state("done-with-errors", lastError);
+        else state("error", "engine-stuck");
+      };
+      var watchdog = null;
+      var clearWatch = function(){ if(watchdog){ clearTimeout(watchdog); watchdog = null; } };
+      var next = function(){
+        if(gen !== speakGen) return;
+        if(i >= chunks.length){ finish(); return; }
+        var thisIdx = i;
+        var u = new SpeechSynthesisUtterance(chunks[thisIdx]);
+        if(v) u.voice = v;
+        u.lang = (v && v.lang) ? v.lang : "en-GB";
+        u.rate = voiceSettings.rate; u.pitch = voiceSettings.pitch;
+        var nudged = false;
+        u.onstart = function(){ clearWatch(); anyPlayed = true; state("playing"); };
+        u.onend = function(){ clearWatch(); if(gen !== speakGen) return; i++; setTimeout(next, 120); };
+        u.onerror = function(ev){
+          clearWatch();
+          if(gen !== speakGen) return;
+          errored = true;
+          lastError = (ev && ev.error) ? String(ev.error) : "unknown";
+          /* A voice object can go stale on Android Chrome and fail the whole
+             queue — retry this chunk once with the device default voice. */
+          if(!retriedDefault && v){ retriedDefault = true; v = null; setTimeout(next, 150); return; }
+          i++;
+          setTimeout(next, 120);
+        };
+        try{
+          synth.speak(u);
+          state("queued");
+          watchdog = setTimeout(function(){
+            if(gen !== speakGen || finished || nudged) return;
+            try{
+              if(!synth.speaking && !synth.pending){
+                /* The engine dropped the utterance without any callback
+                   (a known Android Chrome failure) — re-queue it, up to 3 times. */
+                if(nudges >= 3){ errored = true; lastError = "engine-stuck"; finish(); return; }
+                nudges++; nudged = true;
+                synth.cancel();
+                setTimeout(function(){ if(gen === speakGen && !finished) next(); }, 100);
+              } else {
+                synth.resume();
+              }
+            }catch(e){}
+          }, 900);
+        }catch(e){
+          errored = true; lastError = "speak-failed";
+          i++; setTimeout(next, 120);
+        }
+      };
+      next();
+    }, 60);
+  }catch(e){ state("error", "exception"); }
 }
 function speak(text){ speakAs(text, false); }
-function speakPreview(text){ speakAs(text, true); }
+function speakPreview(text){
+  var st = document.getElementById("voice-test-status");
+  var set = function(msg, cls){ if(!st) return; st.textContent = msg; st.className = "vp-test-note" + (cls ? " " + cls : ""); };
+  speakAs(text, true, function(s, extra){
+    if(s === "queued") set("Playing…", "ok");
+    else if(s === "playing") set("Playing… you should hear the patient now.", "ok");
+    else if(s === "done") set("Finished playing. If you heard nothing: check the phone is not on silent and the media volume is up, then tap Test voice again. Still silent? " + VOICE_FIX_HINT, "");
+    else if(s === "done-with-errors") set("Your device had trouble playing the voice (" + extra + "). " + VOICE_FIX_HINT, "warn");
+    else set("The voice could not play on this device. " + VOICE_FIX_HINT, "warn");
+  });
+}
 function stopSpeak(){ speakGen++; if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
 
 /* ================= VOICE SETTINGS PANEL ================= */
@@ -635,8 +711,13 @@ function refreshVoicePanel(){
   var anyUKF = false;
   for(var i=0;i<vs.length;i++){ if(isUKFemale(vs[i])){ anyUKF = true; break; } }
   if(!allVoices().length){
-    note.className = "vp-note";
-    note.textContent = "Loading the voices installed on your device… If the list stays empty, your browser may still be fetching them — wait a few seconds and reopen this page.";
+    if(voicesPrimed){
+      note.className = "vp-note warn";
+      note.textContent = "No text-to-speech voices were found on this device, so the patient cannot speak aloud here yet. " + VOICE_FIX_HINT;
+    } else {
+      note.className = "vp-note";
+      note.textContent = "Loading the voices installed on your device…";
+    }
   } else if(current && isUKFemale(current)){
     note.className = "vp-note ok";
     note.textContent = "Good — the patient will speak with a British female voice: " + current.name + " (" + current.lang + "). Use Test voice to hear her.";
@@ -682,7 +763,24 @@ function refreshVoicePanel(){
   if(test){ test.addEventListener("click", function(){ speakPreview(TEST_LINE); }); }
   refreshVoicePanel();
 })();
-if("speechSynthesis" in window){ try{ window.speechSynthesis.onvoiceschanged = function(){ refreshVoicePanel(); }; }catch(e){} }
+if("speechSynthesis" in window){
+  try{ window.speechSynthesis.onvoiceschanged = function(){ refreshVoicePanel(); }; }catch(e){}
+  /* Android Chrome often populates the voice list late and may never fire
+     voiceschanged — poll briefly so the picker and Test voice work. */
+  (function primeVoices(){
+    var tries = 0;
+    var t = setInterval(function(){
+      tries++;
+      var got = 0;
+      try{ got = (window.speechSynthesis.getVoices() || []).length; }catch(e){}
+      if(got || tries >= 16){
+        clearInterval(t);
+        voicesPrimed = true;
+        refreshVoicePanel();
+      }
+    }, 250);
+  })();
+}
 var SPEAKER_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg>';
 var PSLINES = {};
 document.addEventListener("click", function(ev){
