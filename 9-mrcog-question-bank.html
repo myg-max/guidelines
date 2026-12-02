@@ -1,0 +1,1160 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>MRCOG Question Bank — SBA &amp; EMQ | Dr. Mostafa ElGendy</title>
+<style>
+:root{--bg:#f5f1e8;--card:#fffdf7;--ink:#26211b;--muted:#6e6455;--line:#ded4c0;--teal:#92580a;--teal-d:#6f4209;--navy:#14324a;--green:#2f6b33;--green-bg:#e9f1e3;--red:#a4341d;--red-bg:#f8e9e3;--amber:#8a5a00;--amber-bg:#f6ecd3;--btn:#ece4d2}
+@media (prefers-color-scheme: dark){:root{--bg:#171310;--card:#211c17;--ink:#ece4d4;--muted:#ab9f8c;--line:#3c352a;--teal:#d29a3f;--teal-d:#e2b268;--navy:#9db8cc;--green:#8fc796;--green-bg:#25321f;--red:#e08a72;--red-bg:#3a2320;--amber:#e5bc66;--amber-bg:#38301b;--btn:#2c271f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.masthead{text-align:center;border-bottom:3px double var(--line);padding:8px 0 18px;margin-bottom:18px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-d);margin-bottom:8px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:31px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.byline{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:var(--muted);margin:0 0 12px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:640px}
+.note{background:var(--amber-bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:4px;padding:12px 14px;font-size:14px;margin-bottom:16px;text-align:left}
+.note strong{color:var(--amber)}
+.tabs{display:flex;gap:0;margin:0 0 18px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;min-height:50px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--muted);cursor:pointer;padding:10px}
+.tabs button.active{color:var(--teal-d);border-bottom-color:var(--teal)}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:3px;padding:10px;text-align:center}
+.chip b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:22px}
+.chip span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.progress{height:6px;background:var(--btn);border-radius:2px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.controls select{flex:1;min-width:170px;min-height:46px;font-size:15px;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.controls button{min-height:46px;padding:10px 16px;font-size:14px;font-weight:600;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.controls button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px 18px;box-shadow:0 1px 2px rgba(60,50,30,.06)}
+.topic{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-d);background:var(--btn);padding:4px 10px;border-left:3px solid var(--teal);border-radius:2px;margin-bottom:12px}
+.qnum{font-size:12.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+.stem{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;line-height:1.5;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--ink);font-size:15.5px;cursor:pointer;line-height:1.45}
+.opt:not(:disabled):hover{border-left-color:var(--teal)}
+.opt .letter{flex:0 0 28px;height:28px;border-radius:3px;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Georgia,'Times New Roman',serif;margin-top:1px}
+.opt.correct{border-color:var(--green);border-left-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);border-left-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{margin-top:16px;border-radius:4px;padding:14px 16px;display:none;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-left:4px solid var(--green)}
+.feedback.bad{background:var(--red-bg);border-left:4px solid var(--red)}
+.feedback h3{margin:0 0 6px;font-size:16px;font-family:Georgia,'Times New Roman',serif}
+.feedback p{margin:0 0 8px;font-size:15px}
+.source{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.navrow{display:flex;gap:8px;margin-top:16px}
+.navrow button{flex:1;min-height:50px;font-size:15px;font-weight:700;border-radius:4px;border:none;cursor:pointer;padding:12px}
+#nextBtn{background:var(--teal);color:#fff;display:none}
+#finishBtn{background:var(--navy);color:#fff;display:none}
+@media (prefers-color-scheme: dark){#finishBtn{background:var(--btn);color:var(--ink)}}
+.results{display:none}
+.results.show{display:block}
+.bigscore{font-family:Georgia,'Times New Roman',serif;font-size:44px;font-weight:700;text-align:center;margin:8px 0 2px;color:var(--teal-d)}
+.review-item{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:14px;margin-bottom:10px;background:var(--card)}
+.review-item .rq{font-weight:600;font-size:15px;margin:0 0 6px}
+.review-item p{font-size:14px;margin:4px 0}
+.yours{color:var(--red);font-weight:600}.right{color:var(--green);font-weight:600}
+.emq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.emq-theme-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:13px 14px;text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.emq-theme-card:hover{border-left-color:var(--teal)}
+.emq-theme-card .tt{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:15px;line-height:1.3}
+.emq-theme-card .mm{font-size:13px;color:var(--muted);margin-top:4px}
+.emq-theme-card .ss{font-size:12px;color:var(--teal-d);font-weight:600;margin-top:6px}
+.emq-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.emq-layout{grid-template-columns:1fr}}
+.emq-panel{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:16px}
+.emq-options{position:sticky;top:12px}
+@media (max-width:760px){.emq-options{position:static}}
+.emq-options h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.emq-optlist{list-style:none;margin:0;padding:0}
+.emq-optlist li{display:flex;gap:9px;padding:6px;border-radius:3px;font-size:14px;line-height:1.4}
+.emq-optlist li .letter{flex:0 0 26px;height:26px;border-radius:3px;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:Georgia,'Times New Roman',serif}
+.emq-optlist li.hl-correct{background:var(--green-bg)}
+.emq-optlist li.hl-wrong{background:var(--red-bg)}
+.emq-kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
+.emq-title{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 4px;line-height:1.25}
+.emq-instr{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+.emq-src{font-size:12.5px;font-weight:700;color:var(--teal-d);margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
+.emq-bigbtn{width:100%;min-height:52px;font-size:15px;font-weight:700;border-radius:4px;border:none;background:var(--teal);color:#fff;cursor:pointer;padding:14px}
+footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;border-top:3px double var(--line);padding-top:16px}
+.credit{font-size:15px;font-weight:700;color:#14324a}
+.credit::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:7px;vertical-align:1px}
+@media (prefers-color-scheme: dark){.credit{color:#e6d9be}}
+.revline{font-size:12.5px;margin-top:2px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">MRCOG Part 2 · Question Bank</div>
+<h1>MRCOG Question Bank</h1>
+<p class="byline">Dr. Mostafa ElGendy, MRCOG</p>
+<p class="sub">Part 2 revision in one place — 100 single-best-answer questions and 105 extended matching questions (21 themes × 5 stems) · Instant feedback, explanation &amp; guideline source for every question</p>
+</header>
+<div class="note"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. Questions reflect the latest currently published RCOG Green-top Guidelines and NICE guidelines at the time of writing — always check the current guideline before clinical decisions.</div>
+<div class="tabs" role="tablist" aria-label="Question bank">
+<button type="button" id="tabSba" class="active">SBA (MCQ) — 100 questions</button>
+<button type="button" id="tabEmq">EMQ — 105 questions</button>
+</div>
+<div id="sbaSection">
+
+<div class="scorebar">
+<div class="chip"><b id="scCorrect">0</b><span>Correct</span></div>
+<div class="chip"><b id="scAttempted">0</b><span>Attempted</span></div>
+<div class="chip"><b id="scPct">—</b><span>Score</span></div>
+</div>
+<div class="qnum" id="progressLabel">Question 1 of 100</div>
+<div class="progress"><i id="progressFill" style="width: 0%;"></i></div>
+
+<div class="controls">
+<select id="topicFilter" aria-label="Filter by topic"><option value="ALL">All topics (100 questions)</option><option value="Hypertension in pregnancy">Hypertension in pregnancy (6)</option><option value="Postpartum haemorrhage">Postpartum haemorrhage (6)</option><option value="Shoulder dystocia">Shoulder dystocia (4)</option><option value="Gestational diabetes">Gestational diabetes (6)</option><option value="VTE in pregnancy">VTE in pregnancy (6)</option><option value="CTG &amp; fetal monitoring">CTG &amp; fetal monitoring (6)</option><option value="Preterm labour &amp; PPROM">Preterm labour &amp; PPROM (6)</option><option value="Early pregnancy: ectopic &amp; miscarriage">Early pregnancy: ectopic &amp; miscarriage (6)</option><option value="Cervical screening &amp; cancer">Cervical screening &amp; cancer (4)</option><option value="Endometrial &amp; ovarian cancer">Endometrial &amp; ovarian cancer (6)</option><option value="Endometriosis">Endometriosis (4)</option><option value="PCOS">PCOS (4)</option><option value="Menopause &amp; HRT">Menopause &amp; HRT (5)</option><option value="Contraception">Contraception (6)</option><option value="Sepsis in pregnancy">Sepsis in pregnancy (5)</option><option value="Antenatal care, placenta &amp; growth">Antenatal care, placenta &amp; growth (8)</option><option value="Labour, birth &amp; general gynaecology">Labour, birth &amp; general gynaecology (12)</option></select>
+<button id="randomBtn" type="button">🎲 Random quiz</button>
+<button id="restartBtn" type="button">↺ Restart</button>
+</div>
+
+<div class="card" id="quizCard">
+<div><span class="topic" id="qTopic">Hypertension in pregnancy</span></div>
+<p class="stem" id="qStem">A woman at high risk of pre-eclampsia books at 10 weeks. What aspirin prophylaxis does NICE recommend?</p>
+<div class="opts" id="qOpts"><button type="button" class="opt"><span class="letter">A</span><span>No aspirin unless BP rises</span></button><button type="button" class="opt"><span class="letter">B</span><span>75–150 mg once daily from 12 weeks until birth</span></button><button type="button" class="opt"><span class="letter">C</span><span>300 mg once daily from 12 weeks</span></button><button type="button" class="opt"><span class="letter">D</span><span>75 mg twice daily from booking</span></button><button type="button" class="opt"><span class="letter">E</span><span>150 mg twice daily from 20 weeks</span></button></div>
+<div class="feedback" id="feedback"><h3 id="fbTitle"></h3><p id="fbExpl"></p><div class="source" id="fbSource"></div></div>
+<div class="navrow"><button id="nextBtn" type="button" style="display: none;">Next question →</button><button id="finishBtn" type="button" style="display: none;">See results</button></div>
+</div>
+
+<div class="card results" id="resultsCard">
+<h2 style="margin-top:0">Session complete</h2>
+<div class="bigscore" id="finalScore"></div>
+<p style="text-align:center;color:var(--muted)" id="finalDetail"></p>
+<h3>Review your wrong answers (<span id="wrongCount">0</span>)</h3>
+<div id="reviewList"></div>
+<p id="allCorrect" class="hidden" style="color:var(--green);font-weight:600">No wrong answers — excellent work.</p>
+<div class="navrow"><button id="againBtn" type="button" style="background:var(--teal);color:#fff">↺ Restart quiz</button></div>
+</div>
+
+</div>
+<div id="emqSection" class="hidden">
+<div class="scorebar">
+<div class="chip"><b id="emqScCorrect">0</b><span>EMQ Correct</span></div>
+<div class="chip"><b id="emqScAttempted">0</b><span>EMQ Attempted</span></div>
+<div class="chip"><b id="emqScPct">—</b><span>EMQ Score</span></div>
+<div class="chip"><b id="emqScTheme">–</b><span>Theme</span></div>
+</div>
+<div class="qnum" id="emqProgressLabel">Choose a theme or start the full session to begin.</div>
+<div class="progress"><i id="emqProgressFill" style="width: 0%;"></i></div>
+<div class="controls">
+<button id="emqRestartBtn" type="button">↺ Restart EMQ</button>
+<button id="emqHomeBtn" type="button">All EMQ themes</button>
+</div>
+
+<div id="emqStart">
+<button class="emq-bigbtn" id="emqFullBtn" type="button">Start full EMQ session — all 21 themes (105 stems)</button>
+<p class="sub" style="margin-top:12px">…or practise a single theme. Each theme keeps its option list on screen while you answer its 5 stems:</p>
+<div class="emq-grid" id="emqGrid"><button type="button" class="emq-theme-card"><div class="tt">1. Postpartum haemorrhage — management</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 52 — Prevention and Management of Postpartum Haemorrhage</div></button><button type="button" class="emq-theme-card"><div class="tt">2. Hypertensive disorders of pregnancy</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG133 — Hypertension in pregnancy: diagnosis and management</div></button><button type="button" class="emq-theme-card"><div class="tt">3. Venous thromboembolism — prophylaxis and treatment</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guidelines 37a (thromboprophylaxis) and 37b (acute VTE in pregnancy)</div></button><button type="button" class="emq-theme-card"><div class="tt">4. Diabetes in pregnancy</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG3 — Diabetes in pregnancy: management from preconception to the postnatal period</div></button><button type="button" class="emq-theme-card"><div class="tt">5. Antenatal screening — tests and timing</div><div class="mm">5 stems · 12 options</div><div class="ss">NHS Fetal Anomaly Screening Programme (FASP) and NICE NG201 — Antenatal care</div></button><button type="button" class="emq-theme-card"><div class="tt">6. Contraception — eligibility and choice (UKMEC)</div><div class="mm">5 stems · 12 options</div><div class="ss">FSRH UK Medical Eligibility Criteria (UKMEC) and FSRH contraception guidance</div></button><button type="button" class="emq-theme-card"><div class="tt">7. Secondary amenorrhoea — causes</div><div class="mm">5 stems · 12 options</div><div class="ss">Cited per stem: ESHRE Guideline on Premature Ovarian Insufficiency (2024); Endocrine Society Clinical Practice Guidelines on Functional Hypothalamic Amenorrhea (2017), Hyperprolactinemia (2011) and Hypopituitarism (2016); AAGL/ESGE Practice Report on Intrauterine Adhesions</div></button><button type="button" class="emq-theme-card"><div class="tt">8. Ectopic pregnancy — management</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 21 — Diagnosis and Management of Ectopic Pregnancy; NICE NG126 — Ectopic pregnancy and miscarriage</div></button><button type="button" class="emq-theme-card"><div class="tt">9. Cervical screening and colposcopy</div><div class="mm">5 stems · 12 options</div><div class="ss">NHS Cervical Screening Programme (NHSCSP) — HPV primary screening pathway and colposcopy management guidance</div></button><button type="button" class="emq-theme-card"><div class="tt">10. Ovarian masses — assessment and management</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 62 (ovarian cysts in postmenopausal women) and GTG 34 (ovarian cysts before the menopause)</div></button><button type="button" class="emq-theme-card"><div class="tt">11. Acute pelvic pain — differential diagnosis</div><div class="mm">5 stems · 12 options</div><div class="ss">Cited per stem: RCOG GTG 21 and NICE NG126 (ectopic pregnancy); RCOG GTG 34/62 (ovarian cyst accidents); BASHH UK National Guideline for Pelvic Inflammatory Disease; NICE NG118 (renal and ureteric stones)</div></button><button type="button" class="emq-theme-card"><div class="tt">12. Fetal monitoring — CTG classification (NICE NG229)</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG229 — Fetal monitoring in labour</div></button><button type="button" class="emq-theme-card"><div class="tt">13. Preterm labour and PPROM</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG25 — Preterm labour and birth</div></button><button type="button" class="emq-theme-card"><div class="tt">14. Sepsis in pregnancy and the puerperium</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 64 — Bacterial Sepsis in Pregnancy and following Childbirth</div></button><button type="button" class="emq-theme-card"><div class="tt">15. Placenta praevia, accreta and antepartum haemorrhage</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 27 (placenta praevia and accreta) and GTG 63 (antepartum haemorrhage)</div></button><button type="button" class="emq-theme-card"><div class="tt">16. Fetal growth restriction and the small fetus</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 31 — Investigation and Management of the Small-for-Gestational-Age Fetus</div></button><button type="button" class="emq-theme-card"><div class="tt">17. Multiple pregnancy — twins</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG137 — Twin and triplet pregnancy</div></button><button type="button" class="emq-theme-card"><div class="tt">18. Menopause and hormone replacement therapy</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG23 — Menopause: diagnosis and management</div></button><button type="button" class="emq-theme-card"><div class="tt">19. Heavy menstrual bleeding</div><div class="mm">5 stems · 12 options</div><div class="ss">NICE NG88 — Heavy menstrual bleeding: assessment and management</div></button><button type="button" class="emq-theme-card"><div class="tt">20. Recurrent miscarriage — investigation and treatment</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 17 — Recurrent Miscarriage (updated guideline)</div></button><button type="button" class="emq-theme-card"><div class="tt">21. Shoulder dystocia — manoeuvres</div><div class="mm">5 stems · 12 options</div><div class="ss">RCOG Green-top Guideline 42 — Shoulder Dystocia</div></button></div>
+</div>
+
+<div id="emqSession" class="hidden">
+<div class="emq-layout">
+<aside class="emq-panel emq-options" aria-label="Option list for this theme">
+<h2>Option list — <span id="emqOptThemeName"></span></h2>
+<ul class="emq-optlist" id="emqOptList"></ul>
+</aside>
+<div>
+<div class="emq-kicker" id="emqKicker"></div>
+<h2 class="emq-title" id="emqThemeTitle"></h2>
+<p class="emq-instr" id="emqThemeInstr"></p>
+<div class="emq-src" id="emqThemeSource"></div>
+<div class="card">
+<p class="qnum" id="emqStemMeta"></p>
+<p class="stem" id="emqStemQ"></p>
+<div class="opts" id="emqAnswers"></div>
+<div class="feedback" id="emqFeedback"><h3 id="emqFbTitle"></h3><p id="emqFbWhy"></p><div class="source" id="emqFbSource"></div></div>
+<div class="navrow"><button id="emqQuitBtn" type="button" style="background:var(--btn);color:var(--ink)">End EMQ session</button><button id="emqNextBtn" type="button" style="background:var(--teal);color:#fff;display:none">Next stem →</button></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card results" id="emqResults">
+<h2 style="margin-top:0">EMQ session complete</h2>
+<div class="bigscore" id="emqFinalScore"></div>
+<p style="text-align:center;color:var(--muted)" id="emqFinalDetail"></p>
+<h3>Review your wrong answers (<span id="emqWrongCount">0</span>)</h3>
+<div id="emqReviewList"></div>
+<p id="emqAllCorrect" class="hidden" style="color:var(--green);font-weight:600">No wrong answers — excellent work.</p>
+<div class="navrow"><button id="emqAgainBtn" type="button" style="background:var(--teal);color:#fff">↺ Back to EMQ themes</button></div>
+</div>
+</div>
+<footer><div class="credit">Made by Dr. Mostafa ElGendy</div><div class="revline">Last reviewed: December 2026 · CTG content verified against the current NICE NG229 classification.</div><div>MRCOG Question Bank · For revision only — not a substitute for current guidelines or clinical judgement.</div></footer>
+</div>
+<script>
+/*
+=====================================================================
+ DATA: SBA QUESTION BANK — how to add questions
+ Each entry: { t, q, o, a, e, s }
+   t: topic label (must match an existing topic or it becomes a new filter entry automatically)
+   q: question stem (single best answer)
+   o: array of exactly 5 option strings (A–E, in order)
+   a: index of the correct option in o (0–4)
+   e: explanation, citing the guideline and edition
+   s: source line, e.g. "Source: NICE NG229 Fetal monitoring in labour"
+ New questions are drafted with their guideline source and shown to
+ Dr. ElGendy for approval before going live. Append entries anywhere
+ inside the array; the topic filter and counts update automatically.
+=====================================================================
+*/
+var QUESTIONS=[
+{t:"Hypertension in pregnancy",q:"A woman at high risk of pre-eclampsia books at 10 weeks. What aspirin prophylaxis does NICE recommend?",o:["75–150 mg once daily from 12 weeks until birth","75 mg twice daily from booking","150 mg twice daily from 20 weeks","300 mg once daily from 12 weeks","No aspirin unless BP rises"],a:0,e:"Women at high risk (e.g. previous pre-eclampsia, chronic hypertension, diabetes, autoimmune disease) or with more than one moderate risk factor should take aspirin 75–150 mg daily from 12 weeks until birth.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Hypertension in pregnancy",q:"A woman at 36 weeks has BP 162/112 mmHg confirmed on repeat, with headache. What is the first-line oral antihypertensive in pregnancy (no asthma)?",o:["Labetalol","Methyldopa","Nifedipine modified-release","Hydralazine","Amlodipine"],a:0,e:"Severe hypertension is systolic ≥160 or diastolic ≥110 mmHg and needs treatment. Labetalol is first-line in pregnancy; nifedipine is used if labetalol is unsuitable (e.g. asthma), and methyldopa if both are unsuitable.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Hypertension in pregnancy",q:"A woman has an eclamptic seizure at 34 weeks. After ABCDE and calling for help, what is the correct magnesium sulfate regimen?",o:["4 g IV loading dose over 5–15 min, then 1 g/hour infusion for 24 hours","10 g IM only, no infusion","2 g IV bolus repeated hourly","4 g IV then 2 g/hour for 48 hours","Phenytoin loading dose"],a:0,e:"For eclampsia, give magnesium sulfate 4 g IV over 5–15 minutes, followed by 1 g/hour for 24 hours (or 24 hours after the last seizure). Recurrent seizures: further 2–4 g IV. Monitor reflexes, respiratory rate and urine output; calcium gluconate is the antidote for toxicity.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Hypertension in pregnancy",q:"A woman with pre-eclampsia has asthma. Which antihypertensive should be avoided and what is the preferred alternative?",o:["Avoid labetalol — use nifedipine","Avoid nifedipine — use labetalol","Avoid methyldopa — use hydralazine","Avoid labetalol — use atenolol","No drug needs avoiding"],a:0,e:"Labetalol (a beta-blocker) should be avoided in asthma. NICE recommends nifedipine as the alternative when labetalol is not suitable.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Hypertension in pregnancy",q:"A woman is seen at 28 weeks with BP 148/98 and no proteinuria or symptoms. She asks about placental growth factor (PlGF)-based testing. What is its NICE-endorsed role?",o:["To help rule out pre-eclampsia in women presenting with suspected preterm pre-eclampsia between 20 and 34+6 weeks","To confirm pre-eclampsia and mandate delivery","To replace BP and urine testing at every visit","Only for use after 37 weeks","It is not recommended at any gestation"],a:0,e:"NICE recommends PlGF-based testing (with clinical assessment) to help rule out pre-eclampsia in women with suspected preterm pre-eclampsia between 20+0 and 34+6 weeks. It does not replace clinical assessment.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Hypertension in pregnancy",q:"A woman took methyldopa for gestational hypertension. She delivers and remains on it postnatally. What does NICE advise?",o:["Stop methyldopa within 2 days of birth and switch if treatment is still needed","Continue methyldopa for 6 weeks","Stop all antihypertensives immediately after birth regardless of BP","Double the dose postnatally","Switch to an ACE inhibitor on day 1 while breastfeeding is prohibited"],a:0,e:"Stop methyldopa within 2 days after birth (depression / sedation risk) and change to an alternative if ongoing treatment is needed. Enalapril is the first-line postnatal agent, including when breastfeeding, with monitoring of maternal renal function and potassium.",s:"Source: NICE NG133 Hypertension in pregnancy"},
+{t:"Postpartum haemorrhage",q:"What blood loss defines a major postpartum haemorrhage in RCOG guidance?",o:["More than 1000 ml","More than 500 ml","More than 1500 ml","More than 2000 ml","Any loss with tachycardia"],a:0,e:"PPH is minor at 500–1000 ml and major at more than 1000 ml (further divided into moderate 1000–2000 ml and severe >2000 ml). Clinical signs of shock matter more than visual estimation, which underestimates loss.",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Postpartum haemorrhage",q:"A woman has an atonic PPH after vaginal birth. What is the first-line uterotonic and dose for treatment?",o:["Oxytocin 5 IU by slow IV injection","Ergometrine 500 micrograms IV first","Carboprost 250 micrograms IM first","Misoprostol 800 micrograms first","Oxytocin 40 IU bolus IV"],a:0,e:"Give oxytocin 5 IU by slow IV injection first-line for atonic PPH (may repeat once). Follow the escalation sequence — ergometrine, oxytocin infusion, carboprost, misoprostol — alongside resuscitation, catheterisation and calling for help.",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Postpartum haemorrhage",q:"Regarding tranexamic acid (TXA) in PPH, what does RCOG recommend?",o:["1 g IV as soon as possible and within 3 hours of birth","1 g IV at any time up to 24 hours","Only if fibrinogen is low","Oral TXA 1 g three times daily","TXA is contraindicated in PPH"],a:0,e:"Give TXA 1 g IV as soon as possible after onset of PPH and within 3 hours of birth (WOMAN trial evidence, adopted by RCOG). A second 1 g dose may be given if bleeding continues after 30 minutes or restarts within 24 hours.",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Postpartum haemorrhage",q:"Which uterotonic is contraindicated in a woman with pre-eclampsia / hypertension?",o:["Ergometrine","Oxytocin","Carboprost","Misoprostol","Tranexamic acid"],a:0,e:"Ergometrine causes vasoconstriction and hypertension, so it is contraindicated in hypertension, pre-eclampsia and cardiac disease. Carboprost (PGF2α) is instead contraindicated in asthma (bronchospasm).",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Postpartum haemorrhage",q:"Which uterotonic is contraindicated in a woman with asthma?",o:["Carboprost (15-methyl PGF2α)","Ergometrine","Oxytocin","Misoprostol","None of them"],a:0,e:"Carboprost 250 micrograms IM (repeatable at 15-minute intervals to a maximum of 8 doses) can provoke bronchospasm and is contraindicated in asthma. Ergometrine is the one contraindicated in hypertension.",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Postpartum haemorrhage",q:"A woman has ongoing atonic PPH despite oxytocin, ergometrine, carboprost and TXA, with 1800 ml loss. What is the appropriate next step?",o:["Escalate to mechanical / surgical measures — e.g. intrauterine balloon tamponade, then laparotomy with brace suture, artery ligation or hysterectomy as needed","Repeat oxytocin boluses indefinitely","Give oral misoprostol and observe for 2 hours","Start prophylactic antibiotics only","Discharge to postnatal ward with observations"],a:0,e:"When medical management fails, move promptly to mechanical and surgical measures: balloon tamponade, haemostatic brace suture (e.g. B-Lynch), bilateral uterine / internal iliac ligation, interventional radiology where available, and hysterectomy sooner rather than later if bleeding is uncontrolled — ideally by a consultant.",s:"Source: RCOG Green-top Guideline No. 52 Postpartum Haemorrhage"},
+{t:"Shoulder dystocia",q:"Shoulder dystocia is diagnosed and help has been called. What is the first manoeuvre?",o:["McRoberts manoeuvre — hyperflex the mother's thighs onto her abdomen","Fundal pressure","Delivery of the posterior arm first","Zavanelli manoeuvre","Immediate caesarean section"],a:0,e:"McRoberts (with a flat bed and buttocks at the edge) resolves a large proportion of cases and is first-line in the HELPERR sequence, usually combined with suprapubic pressure. Fundal pressure must never be used — it worsens impaction and risks uterine rupture.",s:"Source: RCOG Green-top Guideline No. 42 Shoulder Dystocia"},
+{t:"Shoulder dystocia",q:"Which action must NEVER be used in shoulder dystocia?",o:["Fundal pressure","Suprapubic pressure","McRoberts manoeuvre","Internal rotational manoeuvres","Delivery of the posterior arm"],a:0,e:"Fundal pressure is associated with uterine rupture and further impaction of the anterior shoulder and should never be applied. Use suprapubic (not fundal) pressure, McRoberts, episiotomy to gain room for internal manoeuvres, posterior arm delivery, and all-fours position as needed.",s:"Source: RCOG Green-top Guideline No. 42 Shoulder Dystocia"},
+{t:"Shoulder dystocia",q:"How is suprapubic pressure correctly applied in shoulder dystocia?",o:["From behind the fetus, directed downwards and laterally to adduct / rotate the anterior shoulder, ideally with McRoberts","Directly downwards on the fundus","Sustained pressure on the fetal head","Pressure over the bladder in the midline only","It is no longer recommended"],a:0,e:"An assistant applies suprapubic pressure from the side of the fetal back, pushing the anterior shoulder towards the fetal chest (adduction) to reduce the bisacromial diameter, combined with McRoberts and axial traction.",s:"Source: RCOG Green-top Guideline No. 42 Shoulder Dystocia"},
+{t:"Shoulder dystocia",q:"A woman whose previous birth was complicated by shoulder dystocia with neonatal brachial plexus injury asks about this pregnancy. What counselling is correct?",o:["Discuss recurrence risk and offer elective caesarean birth as an option","Reassure her recurrence is negligible","Mandate induction at 38 weeks for all","Shoulder dystocia never recurs","Recommend vaginal birth with fundal pressure available"],a:0,e:"After a previous shoulder dystocia, discuss the estimated recurrence risk (reported around 1–25%) and the woman's preferences; elective caesarean should be offered / discussed, particularly where there was neonatal or maternal injury, alongside assessment of fetal size and diabetes.",s:"Source: RCOG Green-top Guideline No. 42 Shoulder Dystocia"},
+{t:"Gestational diabetes",q:"On a 75 g OGTT at 26 weeks, which results diagnose gestational diabetes under NICE NG3?",o:["Fasting ≥5.6 mmol/L or 2-hour ≥7.8 mmol/L","Fasting ≥5.1 mmol/L or 2-hour ≥8.5 mmol/L","Fasting ≥7.0 mmol/L or 2-hour ≥11.1 mmol/L","Fasting ≥6.0 mmol/L or 1-hour ≥10.0 mmol/L","HbA1c ≥48 mmol/mol"],a:0,e:"NICE NG3 diagnostic thresholds are fasting plasma glucose 5.6 mmol/L or above, or 2-hour 7.8 mmol/L or above. (These differ from IADPSG/WHO 2013 thresholds — a classic SBA trap.)",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"Gestational diabetes",q:"What are the NICE NG3 capillary blood glucose targets in pregnancy?",o:["Fasting <5.3, 1 hour post-meal <7.8, 2 hours post-meal <6.4 mmol/L","Fasting <6.0, 1 hour <8.0, 2 hours <7.0 mmol/L","Fasting <4.5, 1 hour <6.5, 2 hours <5.5 mmol/L","Fasting <5.6, 2 hours <7.8 mmol/L only","No targets — treat symptoms only"],a:0,e:"Advise women to keep fasting below 5.3 mmol/L, 1-hour post-meal below 7.8 mmol/L, and 2-hour post-meal below 6.4 mmol/L, as tolerated without problematic hypoglycaemia.",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"Gestational diabetes",q:"A woman with previous gestational diabetes books at 9 weeks in a new pregnancy. What testing does NICE recommend?",o:["Offer early self-monitoring or an OGTT as soon as possible after booking; if normal, repeat OGTT at 24–28 weeks","No testing until 28 weeks","HbA1c at booking only","OGTT at 16 weeks only, no repeat needed","Fasting glucose at 36 weeks"],a:0,e:"After previous GDM, offer early glucose testing as soon as possible after booking, and if that is normal repeat the 75 g OGTT at 24–28 weeks, because GDM may still develop later.",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"Gestational diabetes",q:"Which of the following is a NICE NG3 risk factor that should prompt an OGTT at 24–28 weeks?",o:["BMI above 30 kg/m²","BMI above 25 kg/m²","Age over 35 alone","Previous baby weighing 4.0 kg","White European ethnicity"],a:0,e:"NG3 risk factors: BMI >30, previous macrosomic baby ≥4.5 kg, previous GDM, first-degree relative with diabetes, and ethnicity with a high prevalence of diabetes (e.g. South Asian, Black Caribbean, Middle Eastern). Age alone and BMI ≥25 are not NG3 criteria.",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"Gestational diabetes",q:"A woman is diagnosed with GDM and her fasting glucose at diagnosis is 7.2 mmol/L. What treatment does NICE advise?",o:["Offer insulin straight away (with or without metformin) rather than a trial of diet alone","Diet and exercise trial for 2 weeks first","Metformin only for 4 weeks","Glibenclamide first-line","No treatment until fasting exceeds 8 mmol/L"],a:0,e:"If fasting glucose is ≥7.0 mmol/L at diagnosis, offer immediate insulin (± metformin). If fasting is 6.0–6.9 with complications (macrosomia / polyhydramnios) also offer immediate insulin. Otherwise a diet/exercise trial, then metformin, then insulin if targets are missed.",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"Gestational diabetes",q:"Ultrasound at 36 weeks in a woman with GDM suggests an estimated fetal weight above 4.5 kg. What does NICE advise?",o:["Discuss the risks and benefits of vaginal birth, induction and caesarean birth with her","Mandate caesarean section","Mandate induction that day","Reassure and await spontaneous labour","Offer external cephalic version"],a:0,e:"For suspected fetal macrosomia (EFW >4.5 kg) in diabetes, discuss the options — vaginal birth, induction of labour and caesarean birth — including shoulder dystocia risk. Caesarean is not automatic.",s:"Source: NICE NG3 Diabetes in pregnancy"},
+{t:"VTE in pregnancy",q:"A woman had an unprovoked VTE before pregnancy. What thromboprophylaxis does RCOG recommend in this pregnancy?",o:["Antenatal LMWH throughout pregnancy plus 6 weeks postnatal LMWH","Postnatal LMWH for 10 days only","Aspirin alone","No prophylaxis unless she has symptoms","Warfarin throughout pregnancy"],a:0,e:"A previous unprovoked / oestrogen-related VTE is high risk: offer LMWH throughout pregnancy and for 6 weeks postnatally, with a haematology / multidisciplinary plan. A single previous VTE provoked by major surgery with no other risk factors may need a more individualised plan.",s:"Source: RCOG Green-top Guideline No. 37a Thromboprophylaxis in pregnancy"},
+{t:"VTE in pregnancy",q:"A pregnant woman at 24 weeks is diagnosed with a proximal DVT. What is the treatment of choice?",o:["Therapeutic-dose LMWH for the remainder of pregnancy and at least 6 weeks postnatally (minimum 3 months total)","Warfarin","A direct oral anticoagulant (DOAC)","Aspirin 150 mg","Thrombolysis routinely"],a:0,e:"Acute VTE in pregnancy is treated with therapeutic LMWH (twice-daily dosing is commonly used in pregnancy). Warfarin is teratogenic and DOACs are contraindicated in pregnancy. Treatment continues for the rest of pregnancy and at least 6 weeks postnatally, minimum 3 months total.",s:"Source: RCOG Green-top Guideline No. 37b Thromboembolism in pregnancy"},
+{t:"VTE in pregnancy",q:"A pregnant woman presents with massive pulmonary embolism, hypotension and haemodynamic instability. What additional treatment should be considered urgently with senior multidisciplinary input?",o:["Thrombolysis","IV heparin avoidance and observation","Inferior vena cava filter as first step","Emergency caesarean in all cases","Oral anticoagulation"],a:0,e:"In massive PE with haemodynamic compromise, thrombolysis should be considered (peripartum decisions need consultant / MDT input, weighing bleeding risk). Unfractionated IV heparin is preferred around delivery or when rapid reversal may be needed.",s:"Source: RCOG Green-top Guideline No. 37b Thromboembolism in pregnancy"},
+{t:"VTE in pregnancy",q:"A woman on therapeutic LMWH is booked for elective caesarean birth. When should the last therapeutic dose be given, and when can regional anaesthesia be sited?",o:["Stop therapeutic LMWH 24 hours before; regional anaesthesia no sooner than 24 hours after a therapeutic dose","Stop 6 hours before; regional after 6 hours","Continue LMWH on the morning of surgery","Stop 12 hours before for therapeutic doses","Regional anaesthesia is contraindicated for the whole pregnancy"],a:0,e:"Allow 24 hours between a therapeutic LMWH dose and regional anaesthesia / planned delivery; prophylactic doses need 12 hours. Restart timing after delivery balances bleeding vs clot risk (typically ≥4 hours after spinal / catheter removal for prophylactic doses).",s:"Source: RCOG Green-top Guideline No. 37a Thromboprophylaxis in pregnancy"},
+{t:"VTE in pregnancy",q:"After an emergency caesarean, an obese woman with reduced mobility has multiple postnatal VTE risk factors but no previous VTE. What is the usual minimum duration of postnatal prophylactic LMWH for intermediate-risk women?",o:["At least 10 days postnatally","24 hours only","6 weeks for everyone","No prophylaxis after caesarean","Until discharge only"],a:0,e:"Postnatal risk assessment: high-risk women (e.g. previous VTE) get 6 weeks; intermediate-risk women (e.g. emergency caesarean plus other factors) get prophylactic LMWH for at least 10 days, extended if risk factors persist. Dose is weight-based.",s:"Source: RCOG Green-top Guideline No. 37a Thromboprophylaxis in pregnancy"},
+{t:"VTE in pregnancy",q:"A breastfeeding woman needs anticoagulation after a postnatal PE. Which agents are compatible with breastfeeding?",o:["LMWH and warfarin are both compatible with breastfeeding","Only aspirin","Warfarin is contraindicated when breastfeeding","DOACs are first-line when breastfeeding","No anticoagulation is allowed when breastfeeding"],a:0,e:"Both heparin / LMWH and warfarin are compatible with breastfeeding. DOACs should be avoided in pregnancy and are not recommended when breastfeeding due to limited safety data.",s:"Source: RCOG Green-top Guideline No. 37b Thromboembolism in pregnancy"},
+{t:"CTG & fetal monitoring",q:"In NICE fetal monitoring classification, what is the normal (reassuring) range for fetal heart rate baseline?",o:["110–160 beats per minute","100–170 beats per minute","120–160 beats per minute","110–150 beats per minute","90–180 beats per minute"],a:0,e:"Reassuring baseline is 110–160 bpm. A baseline of 100–109 bpm, or a rise of 20 bpm or more from the start of labour, is non-reassuring, and below 100 or above 160 is abnormal (interpreted with the whole clinical picture and trend), per current NICE NG229.",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"CTG & fetal monitoring",q:"What baseline variability is classified as reassuring in NICE NG229?",o:["5–25 beats per minute","Less than 5 for 30 minutes","More than 25 beats per minute","Absent variability","5–10 beats per minute only"],a:0,e:"Variability of 5–25 bpm is reassuring. Variability <5 bpm for more than 50 minutes, or >25 bpm for more than 10 minutes, or a sinusoidal pattern, is abnormal and needs urgent senior review and action (NICE NG229).",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"CTG & fetal monitoring",q:"Late decelerations are present in over 50% of contractions for 30 minutes with reduced variability. How is this CTG regarded and what is required?",o:["Abnormal / pathological features — urgent senior review, intrauterine resuscitation and expedited birth if no improvement","Reassuring — continue routine care","Normal in the second stage — no action","Only concerning if meconium is present","Managed by stopping observations for 30 minutes"],a:0,e:"Late decelerations (nadir after the contraction peak) reflect uteroplacental insufficiency. With other abnormal features this is a pathological trace: call for senior help, correct reversible causes (stop oxytocin, reposition, treat hypotension / tachysystole), consider fetal blood sampling where appropriate, and expedite birth if it does not recover.",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"CTG & fetal monitoring",q:"A fetal bradycardia has lasted 4 minutes in labour. What does NICE advise?",o:["Urgent intervention: call for help, intrauterine resuscitation; if no recovery by 9 minutes, move to theatre / expedite birth aiming to deliver by 15 minutes","Wait 30 minutes before acting","Give the mother oxygen routinely and reassess in 1 hour","Stop monitoring and auscultate intermittently","Immediate fetal blood sampling before any other step"],a:0,e:"A prolonged deceleration / bradycardia beyond 3 minutes needs urgent action. If the heart rate has not recovered by 9 minutes, prepare for urgent birth (move to theatre) with the aim of delivering by 15 minutes, while continuing resuscitation measures.",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"CTG & fetal monitoring",q:"What does NICE mean by a 'fresh eyes' review of the CTG?",o:["An hourly systematic assessment of the CTG by another clinician (buddy system), in addition to the hourly review by the caring clinician","A review only at delivery","Review by the woman's partner","Checking the CTG once per shift","Review only when the trace is abnormal"],a:0,e:"NICE recommends hourly systematic CTG assessment by the responsible clinician plus an hourly 'fresh eyes' assessment by a second clinician, documented with the full clinical picture (contractions, cervix, maternal observations).",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"CTG & fetal monitoring",q:"A woman at low risk in established labour asks about monitoring. What does NICE recommend initially?",o:["Intermittent auscultation, switching to continuous CTG if risk factors develop (e.g. meconium, abnormal auscultation, oxytocin use)","Continuous CTG for everyone from admission","No monitoring in the first stage","CTG only in the second stage","Telemetry for all women"],a:0,e:"Offer intermittent auscultation to women at low risk of complications. Advise continuous CTG if there is meconium, abnormal intermittent auscultation, oxytocin augmentation, suspected infection / sepsis, fresh vaginal bleeding, or other developing risk factors.",s:"Source: NICE NG229 Fetal monitoring in labour"},
+{t:"Preterm labour & PPROM",q:"At what gestations does NICE recommend offering antenatal corticosteroids to women in suspected / established preterm labour?",o:["Offer between 24+0 and 33+6 weeks; consider at 34+0 to 35+6 weeks","Only below 28 weeks","Routine at 36–37 weeks","Only if caesarean is planned","Steroids are not recommended"],a:0,e:"Offer a course of corticosteroids at 24+0 to 33+6 weeks and consider at 34+0–35+6 weeks in women in suspected, diagnosed or established preterm labour or having a planned preterm birth. Do not routinely repeat courses.",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Preterm labour & PPROM",q:"For fetal neuroprotection, at what gestations should magnesium sulfate be offered / considered in preterm labour?",o:["Offer below 30+0 weeks; consider at 30+0 to 33+6 weeks","Only below 24 weeks","Routine at all gestations under 37 weeks","Only after delivery","Never in preterm labour"],a:0,e:"Offer IV magnesium sulfate for neuroprotection to women between 24+0 and 29+6 weeks and consider at 30+0–33+6 weeks in established preterm labour or planned preterm birth within 24 hours (4 g IV loading over 15 min, then 1 g/hour until birth or 24 hours).",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Preterm labour & PPROM",q:"What is the first-line tocolytic drug in NICE NG25 (no contraindication)?",o:["Nifedipine","Atosiban","Terbutaline","Indomethacin","Magnesium sulfate"],a:0,e:"Offer nifedipine first-line for tocolysis between 26+0 and 33+6 weeks when tocolysis is appropriate (to complete steroids / allow in-utero transfer). Offer atosiban if nifedipine is contraindicated. Do not use tocolysis with infection, abruption, or fetal compromise requiring delivery.",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Preterm labour & PPROM",q:"A woman has PPROM at 30 weeks with no infection. What antibiotic prophylaxis does NICE recommend?",o:["Erythromycin 250 mg four times daily for 10 days (or until labour if sooner)","Co-amoxiclav 10 days","Benzylpenicillin IV for 10 days","No antibiotics in PPROM","Metronidazole alone"],a:0,e:"Offer erythromycin 250 mg QDS for 10 days following PPROM diagnosis (oral penicillin if erythromycin is not tolerated). Co-amoxiclav must be avoided as prophylaxis in PPROM because of increased neonatal necrotising enterocolitis.",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Preterm labour & PPROM",q:"Why must co-amoxiclav be avoided for prophylaxis in PPROM?",o:["It increases the risk of neonatal necrotising enterocolitis","It causes fetal anaemia","It prolongs pregnancy excessively","It is ineffective against all organisms","It triggers preterm labour"],a:0,e:"The ORACLE trial showed co-amoxiclav prophylaxis in PPROM was associated with increased neonatal necrotising enterocolitis, so NICE advises against it; erythromycin is the recommended agent.",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Preterm labour & PPROM",q:"In suspected preterm labour with intact membranes, which test result supports a diagnosis of preterm labour in NICE NG25?",o:["Fetal fibronectin ≥50 ng/mL, or transvaginal cervical length ≤15 mm","Fetal fibronectin of 10 ng/mL","Cervical length of 30 mm","Positive nitrazine test alone","CRP above 10 alone"],a:0,e:"Where examination findings are uncertain, NICE uses transvaginal cervical length (≤15 mm = treat as diagnosed preterm labour) and, if cervical length is unavailable after 30 weeks, fetal fibronectin (≥50 ng/mL positive). A negative fFN / length >15 mm makes preterm birth unlikely and helps avoid unnecessary admission and treatment.",s:"Source: NICE NG25 Preterm labour and birth"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"A haemodynamically stable woman has an ectopic pregnancy: mass 30 mm, no fetal heartbeat, minimal pain, serum hCG 1200 IU/L, and she can attend follow-up. What management is suitable?",o:["Methotrexate (with strict follow-up and safety-netting)","Expectant management only","Immediate salpingectomy in all cases","Uterine evacuation","No follow-up needed"],a:0,e:"Offer methotrexate first-line when: no significant pain, unruptured ectopic with adnexal mass <35 mm, no visible fetal heartbeat, hCG <1500 IU/L, no intrauterine pregnancy, and the woman can return for follow-up. Surgery is first-line if hCG ≥5000, mass ≥35 mm, heartbeat present, or significant pain.",s:"Source: RCOG Green-top Guideline No. 21 Ectopic Pregnancy"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"A transvaginal scan shows a mean sac diameter of 27 mm with no embryo. What is the diagnosis?",o:["Miscarriage — an empty sac ≥25 mm with no embryo is diagnostic","Viable pregnancy — rescan in 7 days as the only option","Diagnosis uncertain — no conclusion possible","Ectopic pregnancy","Complete miscarriage"],a:0,e:"On TVUS, a mean gestational sac diameter ≥25 mm with no embryo, or a crown–rump length ≥7 mm with no fetal heartbeat, is diagnostic of miscarriage. Below these cut-offs, rescan (minimum 7 days later) rather than diagnosing.",s:"Source: NICE NG126 Ectopic pregnancy and miscarriage"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"What is the recommended drug regimen for medical management of a missed miscarriage in NICE NG126?",o:["Misoprostol 800 micrograms vaginally (mifepristone pre-treatment is also offered for missed miscarriage per NG126 update)","Misoprostol 200 micrograms orally once","Methotrexate 50 mg/m²","Oxytocin infusion","No medical option exists"],a:0,e:"Offer vaginal misoprostol 800 micrograms for missed / incomplete miscarriage (a second dose may be given if no effect after 24 hours). NICE NG126 also recommends mifepristone 200 mg orally 48 hours before misoprostol for missed miscarriage. Provide analgesia, antiemetic and clear safety-netting about bleeding.",s:"Source: NICE NG126 Ectopic pregnancy and miscarriage"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"Regarding anti-D in early pregnancy, which statement is correct?",o:["Offer anti-D to RhD-negative women having surgical management of ectopic pregnancy or miscarriage; do not offer for complete medical management / threatened or complete miscarriage","Give anti-D to every woman with any early pregnancy bleeding","Anti-D is never needed before 12 weeks for any management","Give anti-D only if the father is RhD-positive","Anti-D replaces the need for a Kleihauer at all gestations"],a:0,e:"Offer 250 IU anti-D to RhD-negative women undergoing surgical management of ectopic pregnancy or miscarriage (and consider for surgical molar management). Do not offer for threatened, complete or medically managed miscarriage, or medical management of ectopic pregnancy.",s:"Source: NICE NG126 / RCOG Green-top Guideline No. 22 Anti-D"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"A woman with a confirmed miscarriage chooses expectant management. What timeframe does NICE advise in the first instance?",o:["7–14 days, with a pregnancy test / review plan and safety-netting","24 hours only","6 weeks routinely","Expectant management is not offered","Until the next menstrual period with no review"],a:0,e:"Offer expectant management for 7–14 days as first-line for confirmed miscarriage (unless increased bleeding risk, infection, previous traumatic experience or other reasons favour intervention), with a urine pregnancy test after 3 weeks and clear return advice.",s:"Source: NICE NG126 Ectopic pregnancy and miscarriage"},
+{t:"Early pregnancy: ectopic & miscarriage",q:"A woman needs surgery for an ectopic pregnancy and the contralateral tube is healthy. Which operation is preferred and why?",o:["Salpingectomy — lower persistent trophoblast rate with no significant difference in subsequent intrauterine pregnancy rates","Salpingotomy in all cases","Milking of the tube","Partial salpingectomy","Oophorectomy"],a:0,e:"Offer salpingectomy as first-line when the contralateral tube is healthy. Offer salpingotomy where the other tube is damaged / absent (fertility-sparing), counselling about persistent trophoblast (~1 in 5) needing methotrexate or salpingectomy, and follow-up hCG.",s:"Source: RCOG Green-top Guideline No. 21 Ectopic Pregnancy"},
+{t:"Cervical screening & cancer",q:"What is the current NHS Cervical Screening Programme invitation range and primary test?",o:["Ages 25–64, with primary high-risk HPV testing","Ages 20–70, cytology only","Ages 25–49 only, HPV only if cytology abnormal","Ages 30–65, co-testing for all","No upper age limit"],a:0,e:"People with a cervix aged 25–64 are invited (25–49 every 3 years, 50–64 every 5 years). Primary HPV testing is used: HPV-negative samples need no cytology; HPV-positive samples get cytology triage and colposcopy referral if abnormal.",s:"Source: NHS Cervical Screening Programme / NICE NG12"},
+{t:"Cervical screening & cancer",q:"A screening sample is high-risk HPV positive with abnormal cytology. What is the next step?",o:["Referral to colposcopy","Repeat smear in 3 years","Repeat HPV test in 5 years","Reassurance and discharge from screening","Immediate hysterectomy"],a:0,e:"HPV-positive with abnormal cytology (any grade) requires colposcopy referral. HPV-positive with normal cytology is recalled for a repeat HPV test in 12 months; colposcopy follows if cytology becomes abnormal at a repeat test, or if HPV is still present at the 24-month repeat (NHSCSP).",s:"Source: NHS Cervical Screening Programme guidance"},
+{t:"Cervical screening & cancer",q:"Under FIGO 2018 cervical cancer staging, what does stage IB3 mean?",o:["Invasive carcinoma >4 cm limited to the cervix","Carcinoma in situ","Tumour ≤2 cm","Spread to pelvic lymph nodes","Parametrial invasion"],a:0,e:"FIGO 2018: IB1 is >5 mm depth and ≤2 cm, IB2 is >2–4 cm, IB3 is >4 cm, all confined to the cervix. Nodal spread is now stage IIIC (IIIC1 pelvic, IIIC2 para-aortic), a key 2018 change.",s:"Source: FIGO 2018 Cervical Cancer Staging"},
+{t:"Cervical screening & cancer",q:"A 30-year-old has biopsy-proven CIN 1 (low-grade) after colposcopy. What is standard management?",o:["Conservative management with surveillance (repeat HPV / cytology in 12 months), as most CIN 1 regresses","Immediate LLETZ for all CIN 1","Hysterectomy","Chemoradiation","Discharge with no follow-up"],a:0,e:"CIN 1 is usually managed conservatively with 12-month surveillance because of high spontaneous regression. Treatment (e.g. LLETZ) is standard for CIN 2/3; CIN 2 may be managed conservatively in selected young women under colposcopy guidance.",s:"Source: NHS Cervical Screening Programme — Colposcopy guidance"},
+{t:"Endometrial & ovarian cancer",q:"A 58-year-old woman has postmenopausal bleeding. What pathway does NICE NG12 require?",o:["Referral on the urgent suspected cancer (2-week-wait) pathway for women aged ≥55 with PMB","Routine referral within 18 weeks","Reassurance if it happened once","HRT and review in 6 months","Direct hysterectomy without investigation"],a:0,e:"Women aged 55 and over with postmenopausal bleeding should be referred on the urgent suspected cancer pathway. Investigation is typically transvaginal ultrasound for endometrial thickness plus endometrial sampling / hysteroscopy as indicated.",s:"Source: NICE NG12 Suspected cancer: recognition and referral"},
+{t:"Endometrial & ovarian cancer",q:"On transvaginal ultrasound in a woman with postmenopausal bleeding, what endometrial thickness makes endometrial cancer unlikely?",o:["≤4 mm","≤10 mm","≤15 mm","Thickness is irrelevant","≤2 mm only"],a:0,e:"An endometrial thickness of 4 mm or less on TVUS has a very high negative predictive value in PMB. Persistent / recurrent bleeding still needs hysteroscopy and biopsy even with a thin endometrium.",s:"Source: NICE NG12 / BGCS Endometrial Cancer Guidelines"},
+{t:"Endometrial & ovarian cancer",q:"A 52-year-old has bloating, early satiety and urinary urgency. CA125 is 52 IU/mL. What does NICE advise?",o:["Urgent pelvic ultrasound and suspected cancer pathway referral — CA125 ≥35 IU/mL with symptoms triggers investigation","Repeat CA125 in 6 months","Reassure — CA125 is normal","CT chest only","Trial of antacids for 3 months"],a:0,e:"In a woman (especially ≥50) with persistent symptoms suggestive of ovarian cancer, measure CA125; if ≥35 IU/mL arrange urgent pelvic / abdominal ultrasound and refer on the suspected cancer pathway if abnormal. CA125 can also be raised by benign conditions, so ultrasound correlation is essential.",s:"Source: NICE NG12 Suspected cancer: recognition and referral"},
+{t:"Endometrial & ovarian cancer",q:"How is the Risk of Malignancy Index (RMI I) for an adnexal mass calculated?",o:["RMI = ultrasound score × menopausal score × CA125 level; ≥200 prompts referral to the gynaecological oncology centre","RMI = CA125 ÷ ultrasound score","RMI = age × BMI × CA125","RMI uses HE4 only","RMI ≥25 is the oncology threshold"],a:0,e:"RMI I = U × M × CA125 (U 0/1/3, M 1 premenopausal / 3 postmenopausal). An RMI ≥200 indicates high risk and the woman should be managed by the specialist gynaecological oncology team.",s:"Source: RCOG Green-top Guideline No. 62 Ovarian Masses"},
+{t:"Endometrial & ovarian cancer",q:"A biopsy shows atypical endometrial hyperplasia. What is definitive management for a woman who has completed her family?",o:["Total hysterectomy (due to high risk of concurrent / progressing endometrial cancer)","Progestogen for 6 months then discharge","Repeat biopsy in 12 months only","Tamoxifen","No treatment needed"],a:0,e:"Atypical hyperplasia / endometrial intraepithelial neoplasia carries a high rate of concurrent carcinoma and progression, so total hysterectomy is recommended. Fertility-sparing high-dose progestogen with close surveillance is reserved for selected women who wish to preserve fertility or are unfit for surgery.",s:"Source: RCOG Green-top Guideline No. 67 Endometrial Hyperplasia"},
+{t:"Endometrial & ovarian cancer",q:"Which inherited syndrome most strongly predisposes to both endometrial and colorectal cancer?",o:["Lynch syndrome (mismatch repair gene mutation)","BRCA1 mutation","Li-Fraumeni syndrome","Peutz-Jeghers syndrome","Cowden syndrome only causes thyroid cancer"],a:0,e:"Lynch syndrome (MLH1, MSH2, MSH6, PMS2) markedly increases endometrial (often the sentinel cancer) and colorectal cancer risk. BRCA1/2 predominantly increase ovarian and breast cancer risk. All endometrial cancers are now tested for mismatch repair deficiency in the UK.",s:"Source: BGCS / NICE DG42 Lynch testing in endometrial cancer"},
+{t:"Endometriosis",q:"A woman has dysmenorrhoea, deep dyspareunia and dyschezia. Ultrasound is normal. What does NICE NG73 say?",o:["Normal imaging does not exclude endometriosis — consider referral and diagnostic laparoscopy if symptoms persist","Normal ultrasound excludes endometriosis","Discharge with reassurance","Only MRI can ever diagnose it","Symptoms are unrelated to endometriosis"],a:0,e:"Consider endometriosis with chronic pelvic pain, period-related pain affecting daily life, deep dyspareunia, GI / urinary cyclical symptoms or subfertility — even if examination and ultrasound are normal. Laparoscopy (with histology of lesions) remains part of diagnosis when imaging is negative but suspicion persists.",s:"Source: NICE NG73 Endometriosis: diagnosis and management"},
+{t:"Endometriosis",q:"What is first-line analgesia advice for endometriosis-related pain in NICE NG73?",o:["A trial of NSAIDs and/or paracetamol (with review if ineffective)","Opioids as first-line long-term","GnRH analogues before simple analgesia","No analgesia should be offered","Antibiotics"],a:0,e:"Offer a short trial (e.g. 3 months) of NSAIDs and/or paracetamol first-line. If inadequate, consider hormonal treatment (combined oral contraceptive or a progestogen) for women not trying to conceive, and refer if pain persists.",s:"Source: NICE NG73 Endometriosis: diagnosis and management"},
+{t:"Endometriosis",q:"A woman with suspected endometriosis is not trying to conceive. What hormonal options does NICE suggest to discuss?",o:["Combined oral contraceptive pill or a progestogen (e.g. medroxyprogesterone, norethisterone, LNG-IUS)","Testosterone","Tamoxifen","Clomifene","Danazol as routine first-line"],a:0,e:"Discuss hormonal treatment — the COC or a progestogen — explaining it may reduce pain but evidence for some options is extrapolated. GnRH analogues are a specialist option, usually with add-back therapy if used beyond 6 months.",s:"Source: NICE NG73 Endometriosis: diagnosis and management"},
+{t:"Endometriosis",q:"Imaging shows deep endometriosis involving the bowel / bladder. Where should surgery be planned?",o:["In a specialist endometriosis centre with multidisciplinary input","In any general list without planning","Surgery should never be offered","By hysterectomy in all cases","Only medical therapy is allowed"],a:0,e:"Women with suspected or confirmed deep endometriosis involving bowel, bladder or ureter should be referred to a specialist endometriosis centre (BSGE centre) where laparoscopic surgery is performed with colorectal / urology support as needed.",s:"Source: NICE NG73 Endometriosis: diagnosis and management"},
+{t:"PCOS",q:"What are the Rotterdam diagnostic criteria for PCOS?",o:["Any 2 of 3: oligo/anovulation, clinical or biochemical hyperandrogenism, polycystic ovarian morphology — after excluding other causes","All 3 must be present","Obesity plus hirsutism alone","Raised LH:FSH ratio alone","Insulin resistance alone"],a:0,e:"Rotterdam requires 2 of 3 features after exclusion of other causes (thyroid disease, hyperprolactinaemia, Cushing's, androgen-secreting tumours). The 2023 International Guideline allows AMH as an alternative to ultrasound for ovarian morphology in adults.",s:"Source: RCOG GTG No. 33 PCOS / International PCOS Guideline 2023"},
+{t:"PCOS",q:"What is now the first-line pharmacological agent for ovulation induction in anovulatory PCOS-related subfertility?",o:["Letrozole","Clomifene","Metformin alone","Gonadotropins first-line","Ovarian drilling first-line"],a:0,e:"Letrozole is first-line for ovulation induction in PCOS (higher live-birth rates than clomifene in trials), per the International PCOS Guideline. Clomifene (± metformin) is an alternative; gonadotropins and laparoscopic ovarian surgery are second-line specialist options.",s:"Source: International Evidence-based PCOS Guideline 2023"},
+{t:"PCOS",q:"What metabolic screening does RCOG / the International Guideline recommend in PCOS?",o:["Assess glycaemic status with a 75 g OGTT (HbA1c if OGTT not feasible), plus BP, lipids and weight at diagnosis and ongoing","No screening is needed","Fasting insulin levels routinely","OGTT only if BMI >40","Screen only after age 50"],a:0,e:"Women with PCOS have increased type 2 diabetes and cardiovascular risk: offer OGTT at diagnosis (and in pregnancy planning / early pregnancy), regular BP and lipid assessment, and weight / lifestyle support regardless of BMI.",s:"Source: RCOG GTG No. 33 PCOS / International PCOS Guideline 2023"},
+{t:"PCOS",q:"A woman with PCOS has prolonged amenorrhoea (no bleed for 5 months) and is not seeking pregnancy. Why is a withdrawal bleed / endometrial protection advised?",o:["Chronic anovulation causes unopposed oestrogen exposure, increasing endometrial hyperplasia / cancer risk — induce a bleed at least every 3–4 months","To improve hirsutism","To lower testosterone immediately","It is never advised","To diagnose pregnancy"],a:0,e:"With oligo/amenorrhoea beyond 3–4 months, offer endometrial protection: COC, cyclical progestogen to induce a withdrawal bleed, or an LNG-IUS, and consider ultrasound if prolonged amenorrhoea with other risk features. Unopposed oestrogen drives endometrial proliferation.",s:"Source: RCOG Green-top Guideline No. 33 Long-term Consequences of PCOS"},
+{t:"Menopause & HRT",q:"A 48-year-old with vasomotor symptoms has a uterus. What HRT principle applies?",o:["Oestrogen must be combined with a progestogen for endometrial protection","Oestrogen-only HRT is preferred with a uterus","Progestogen-only HRT treats flushes best","HRT is contraindicated under age 50","Testosterone is first-line"],a:0,e:"Women with a uterus need a progestogen alongside oestrogen (sequential if perimenopausal, continuous combined if postmenopausal) to prevent endometrial hyperplasia. Oestrogen-only HRT is for women after hysterectomy (with exceptions, e.g. residual endometriosis).",s:"Source: NICE NG23 Menopause: diagnosis and management"},
+{t:"Menopause & HRT",q:"A woman aged 38 has menopause confirmed (premature ovarian insufficiency). What does NICE advise about HRT?",o:["Offer HRT (or COC) until at least the average age of natural menopause (~51 years) unless contraindicated","HRT should be avoided under 40","HRT for a maximum of 1 year only","No treatment is needed if she feels well","HRT increases breast cancer risk markedly at this age and must be refused"],a:0,e:"In premature ovarian insufficiency, hormone replacement until at least ~51 years is recommended for bone and cardiovascular protection and symptom control; the usual age-related HRT risk counselling does not apply in the same way below the natural menopause age.",s:"Source: NICE NG23 Menopause: diagnosis and management"},
+{t:"Menopause & HRT",q:"A woman on HRT has a high VTE risk (BMI 38, previous superficial thrombosis). Which route of oestrogen is preferred?",o:["Transdermal oestrogen — it does not increase VTE risk above baseline, unlike oral oestrogen","Oral oestrogen at double dose","No HRT can ever be considered","Intramuscular oestrogen","Route makes no difference to VTE"],a:0,e:"Transdermal oestrogen avoids first-pass hepatic effects and is not associated with increased VTE risk, so it is preferred for women at higher VTE risk (including BMI >30). Micronised progesterone is also associated with a lower VTE / breast risk profile among progestogens.",s:"Source: NICE NG23 Menopause: diagnosis and management"},
+{t:"Menopause & HRT",q:"A postmenopausal woman has vaginal dryness and dyspareunia only, with no systemic symptoms. What is first-line treatment?",o:["Low-dose vaginal oestrogen, which can be used long-term and does not need added progestogen","Systemic combined HRT for all","Vaginal oestrogen for a maximum of 4 weeks only","Vaginal oestrogen plus mandatory progestogen","Testosterone gel"],a:0,e:"Offer vaginal oestrogen for genitourinary symptoms, continued for as long as needed to relieve symptoms, with annual review. Low-dose vaginal oestrogen does not require a progestogen and systemic absorption is minimal; non-hormonal moisturisers / lubricants are adjuncts.",s:"Source: NICE NG23 Menopause: diagnosis and management"},
+{t:"Menopause & HRT",q:"When should testosterone be considered in menopause care per NICE?",o:["Only for low sexual desire that persists after optimising HRT and excluding other causes — a specialist-initiated option","As first-line for hot flushes","For all women on HRT","For bone protection instead of oestrogen","Never — it is contraindicated"],a:0,e:"Consider testosterone supplementation only for menopausal women with low libido when HRT alone is not effective and other causes have been addressed, usually under specialist advice. It is not indicated for flushes, mood or bone health.",s:"Source: NICE NG23 Menopause: diagnosis and management"},
+{t:"Contraception",q:"A 29-year-old with migraine with aura requests the combined oral contraceptive pill. What is her UKMEC category?",o:["UKMEC 4 — unacceptable health risk; do not use combined hormonal contraception","UKMEC 1 — no restriction","UKMEC 2 — benefits outweigh risks","UKMEC 3 — specialist judgement","Category depends only on her BP"],a:0,e:"Migraine with aura at any age is UKMEC 4 for combined hormonal contraception because of ischaemic stroke risk. Offer progestogen-only methods, an IUD/IUS or barrier methods instead. Migraine without aura is lower category but aura developing on CHC means stop it.",s:"Source: FSRH UK Medical Eligibility Criteria (UKMEC)"},
+{t:"Contraception",q:"What is the most effective method of emergency contraception?",o:["Copper intrauterine device, inserted within 5 days of unprotected intercourse (or within 5 days of earliest estimated ovulation)","Levonorgestrel 1.5 mg","Ulipristal acetate 30 mg","Combined pill (Yuzpe)","All methods are equally effective"],a:0,e:"The copper IUD is the most effective emergency contraception (>99%) and provides ongoing contraception. Ulipristal is effective up to 120 hours; levonorgestrel up to 72 hours (efficacy falls with time and higher weight / enzyme inducers — discuss Cu-IUD / UPA).",s:"Source: FSRH Emergency Contraception Guideline"},
+{t:"Contraception",q:"What are the licensed time windows for oral emergency contraception?",o:["Ulipristal acetate up to 120 hours; levonorgestrel up to 72 hours","Both up to 72 hours","Ulipristal up to 72 hours; levonorgestrel up to 120 hours","Both up to 5 days with equal efficacy","Levonorgestrel up to 7 days"],a:0,e:"Ulipristal 30 mg is licensed up to 120 hours and is more effective than levonorgestrel in the 72–120 hour window (and close to ovulation). Levonorgestrel 1.5 mg is licensed up to 72 hours. After ulipristal, wait 5 days before starting progestogen-containing contraception.",s:"Source: FSRH Emergency Contraception Guideline"},
+{t:"Contraception",q:"A woman starting depot medroxyprogesterone acetate (DMPA) asks when fertility returns after stopping. What counselling is correct?",o:["Return of fertility can be delayed by up to about 1 year after the last injection","Fertility returns within 2 weeks","DMPA causes permanent infertility in 10%","Fertility is unaffected at any point","She will need ovulation induction routinely"],a:0,e:"DMPA is highly effective but return to fertility may be delayed up to 12 months after stopping — important for women planning pregnancy soon. It does not cause permanent infertility. Also counsel on reversible bone mineral density loss and weight gain.",s:"Source: FSRH Progestogen-only Injectable Contraception"},
+{t:"Contraception",q:"Which statement about long-acting reversible contraception (LARC) is correct?",o:["The implant, IUS and IUD are the most effective reversible methods (>99%), independent of user adherence","LARC is less effective than the pill","Implants must be removed after 1 year","The LNG-IUS cannot be used in nulliparous women","Copper IUDs worsen menstrual bleeding is false — they lighten periods"],a:0,e:"LARC methods are >99% effective because they do not depend on daily adherence. The implant lasts 3 years, LNG-IUS 5–8 years depending on product / indication, copper IUD 5–10 years. Copper IUDs typically make periods heavier (unlike the LNG-IUS, which lightens them).",s:"Source: NICE NG30 / FSRH LARC guidance"},
+{t:"Contraception",q:"A breastfeeding woman is 3 weeks postpartum and requests combined hormonal contraception. What is the UKMEC position?",o:["UKMEC 4 if breastfeeding and <6 weeks postpartum — avoid CHC","UKMEC 1 — start immediately","UKMEC 2 for all postpartum women","CHC improves milk supply","Category 4 only applies after caesarean"],a:0,e:"Combined hormonal contraception is UKMEC 4 when breastfeeding and <6 weeks postpartum (effects on milk volume / infant exposure plus VTE risk), and UKMEC 2 at ≥6 weeks if breastfeeding. Progestogen-only methods and IUD/IUS can be used from immediately postpartum within their criteria.",s:"Source: FSRH UKMEC / Postpartum Contraception Guideline"},
+{t:"Sepsis in pregnancy",q:"A pregnant woman has suspected sepsis from chorioamnionitis. Within what timeframe should IV antibiotics be given?",o:["Within 1 hour of recognition of sepsis (Sepsis Six)","Within 6 hours is acceptable","Within 24 hours","After culture results return","Antibiotics are withheld in pregnancy"],a:0,e:"Suspected sepsis is a time-critical emergency: take cultures and lactate, give broad-spectrum IV antibiotics within 1 hour, give oxygen if saturations are low, IV fluids, and monitor urine output — the Sepsis Six — with early senior and critical care involvement.",s:"Source: RCOG GTG No. 64 Bacterial Sepsis in Pregnancy / NICE NG51"},
+{t:"Sepsis in pregnancy",q:"What blood lactate level in suspected sepsis indicates increased risk and need for urgent escalation?",o:["≥2 mmol/L is abnormal; ≥4 mmol/L indicates high risk / septic shock physiology needing urgent critical care input","≥1 mmol/L","≥10 mmol/L only","Lactate is not useful in pregnancy","Lactate matters only postnatally"],a:0,e:"In pregnancy a lactate ≥2 mmol/L in suspected infection is concerning and ≥4 mmol/L signifies tissue hypoperfusion requiring immediate resuscitation and escalation (RCOG uses ≥4 as a red-flag / critical care trigger; NICE NG51 risk-stratifies at 2 and 4 mmol/L).",s:"Source: RCOG GTG No. 64 / NICE NG51 Sepsis"},
+{t:"Sepsis in pregnancy",q:"Which set is the correct 'Sepsis Six' approach in a pregnant woman with suspected sepsis?",o:["Blood cultures, serum lactate, urine output monitoring, oxygen, IV antibiotics, IV fluids — all within the first hour","Cultures only, then wait for results","Oral antibiotics, fluids by mouth, review next day","CT scan before any treatment","Antipyretics alone"],a:0,e:"Sepsis Six: give oxygen (target sats 94–98%), take blood cultures, give IV antibiotics, give IV fluid challenge, measure lactate, monitor urine output — completed within 1 hour, alongside MEOWS observations and identifying / controlling the source (e.g. delivery planning in chorioamnionitis with the MDT).",s:"Source: RCOG GTG No. 64 Bacterial Sepsis in Pregnancy"},
+{t:"Sepsis in pregnancy",q:"A woman at 28 weeks has pyelonephritis, temp 39.2°C, HR 125, RR 26 and lactate 3.1. Beyond Sepsis Six, what is essential?",o:["Escalate early: consultant obstetrician, anaesthetist / critical care and microbiology input; continuous maternal monitoring and fetal assessment once mother is stabilised","Discharge with oral antibiotics","Avoid IV fluids in pregnancy sepsis","Deliver immediately by caesarean before any antibiotics","Reassure — tachycardia is normal in pregnancy at this level"],a:0,e:"Pregnant women with sepsis deteriorate quickly and physiological reserve masks severity. Early involvement of consultant obstetric, anaesthetic / critical care and microbiology teams, HDU-level monitoring, and a clear source-control and birth plan are essential. Maternal resuscitation comes first; CTG abnormalities often improve as the mother is treated.",s:"Source: RCOG GTG No. 64 Bacterial Sepsis in Pregnancy"},
+{t:"Sepsis in pregnancy",q:"Which organism / source pairing is a classic cause of fulminant sepsis in pregnancy requiring specific vigilance?",o:["Group A Streptococcus from the genital tract — can cause rapidly progressive toxic shock, including postnatally","Candida from thrush","Asymptomatic bacteriuria never progresses","Group B Streptococcus causes maternal toxic shock in all carriers","Sepsis in pregnancy is almost always viral"],a:0,e:"Group A Streptococcus (Streptococcus pyogenes) is a leading cause of severe maternal sepsis and death, often with a sore throat / household contact history and pain out of proportion, progressing to toxic shock within hours. Early broad-spectrum cover (including clindamycin for toxin suppression per microbiology advice) and source control save lives.",s:"Source: RCOG GTG No. 64 Bacterial Sepsis in Pregnancy"},
+{t:"Antenatal care, placenta & growth",q:"By when should the antenatal booking appointment ideally take place (NICE NG201)?",o:["By 10+0 weeks of pregnancy","By 16 weeks","By 20 weeks","At 12 weeks exactly, never earlier","Timing does not matter"],a:0,e:"Arrange booking by 10+0 weeks so screening (infectious diseases, haemoglobinopathies, combined screening) can be offered in time. The dating / combined screening window and early risk assessment (VTE, pre-eclampsia, diabetes) all depend on timely booking.",s:"Source: NICE NG201 Antenatal care"},
+{t:"Antenatal care, placenta & growth",q:"At the 20-week scan the placenta is reported as low-lying, 10 mm from the internal os. What follow-up does RCOG advise?",o:["Rescan at 32 weeks to confirm placental position (the placenta is 'low-lying' if the edge is <20 mm from the os in the third trimester)","Diagnose placenta praevia and book caesarean now","No follow-up needed","Rescan at 24 weeks only","Offer amniocentesis"],a:0,e:"If the placental edge is <20 mm from the internal os at the anomaly scan, offer a follow-up scan at 32 weeks (with transvaginal scanning to confirm). Most low-lying placentae resolve; persistence <20 mm in the third trimester = low-lying / praevia and usually needs caesarean birth planning.",s:"Source: RCOG Green-top Guideline No. 27 Placenta Praevia and Accreta"},
+{t:"Antenatal care, placenta & growth",q:"Which combination carries the highest risk of placenta accreta spectrum?",o:["Placenta praevia in a woman with previous caesarean birth(s) — risk rises with each caesarean","First pregnancy with posterior placenta","Praevia with no uterine surgery is highest risk","Fibroids alone","Maternal age alone"],a:0,e:"Placenta accreta spectrum occurs most often with placenta praevia overlying a caesarean scar, and risk climbs steeply with the number of previous caesareans. Suspected accreta must be managed in a specialist centre with a planned MDT delivery.",s:"Source: RCOG Green-top Guideline No. 27 Placenta Praevia and Accreta"},
+{t:"Antenatal care, placenta & growth",q:"How does RCOG GTG 31 define a small-for-gestational-age (SGA) fetus, and severe SGA?",o:["SGA: estimated fetal weight or abdominal circumference <10th centile; severe SGA: <3rd centile","SGA: birthweight <2500 g at term only","SGA: AC <25th centile","Severe SGA: <10th centile","Definitions use fundal height alone"],a:0,e:"SGA is EFW or AC below the 10th centile; below the 3rd centile is severe SGA and more likely true fetal growth restriction. Management uses serial growth scans and umbilical artery Doppler — an abnormal / absent / reversed end-diastolic flow drives timing of birth.",s:"Source: RCOG Green-top Guideline No. 31 Small-for-Gestational-Age Fetus"},
+{t:"Antenatal care, placenta & growth",q:"A woman at 39 weeks reports reduced fetal movements (RFM). What assessment does RCOG advise?",o:["Prompt assessment including CTG (and ultrasound if indicated) — do NOT reassure on the basis of hearing the heartbeat with a handheld Doppler / Pinard alone","Listen with a handheld Doppler and send home if heard","Advise waiting 48 hours","Kick counting only, no attendance needed","Immediate caesarean for every episode of RFM"],a:0,e:"Women reporting RFM should be assessed the same day: history, examination, CTG for at least 20–30 minutes, and ultrasound for growth / liquor if RFM persists, it is recurrent, or there are risk factors. Auscultating a heartbeat does not assess fetal wellbeing.",s:"Source: RCOG Green-top Guideline No. 57 Reduced Fetal Movements"},
+{t:"Antenatal care, placenta & growth",q:"An RhD-negative woman has an antepartum haemorrhage at 30 weeks. What tests / prophylaxis are required?",o:["Kleihauer test to quantify feto-maternal haemorrhage and guide anti-D dose (at least 500 IU after 20 weeks, within 72 hours)","No anti-D after 20 weeks","Anti-D only if the baby is known RhD-positive","Kleihauer is only a postnatal test","Give 1500 IU routinely to everyone"],a:0,e:"After a sensitising event at ≥20 weeks, give at least 500 IU anti-D within 72 hours and perform a Kleihauer to identify large feto-maternal haemorrhage needing additional anti-D. Routine antenatal prophylaxis (RAADP) is separate, offered at 28 weeks.",s:"Source: RCOG Green-top Guideline No. 22 Anti-D Prophylaxis / GTG 63 APH"},
+{t:"Antenatal care, placenta & growth",q:"What timing of birth does NICE recommend for uncomplicated twin pregnancies?",o:["Dichorionic diamniotic: offer birth at 37 weeks; monochorionic diamniotic: offer birth at 36 weeks","Both types at 40 weeks","Dichorionic at 34 weeks routinely","Monochorionic monoamniotic at 38 weeks","Twins should always be induced at 39 weeks"],a:0,e:"Uncomplicated dichorionic twins: offer elective birth at 37+0 weeks. Uncomplicated monochorionic diamniotic twins: offer at 36+0 weeks (after steroids). Monoamniotic twins need planned caesarean at 32–33+6 weeks. Continuing beyond these gestations increases stillbirth risk.",s:"Source: NICE NG137 Twin and triplet pregnancy"},
+{t:"Antenatal care, placenta & growth",q:"A woman presents with painless vaginal bleeding at 34 weeks and an unengaged presenting part. A low-lying placenta has not been excluded. What must you NOT do?",o:["Do not perform a digital vaginal examination until placenta praevia is excluded","Do not take blood for group and save","Do not perform an abdominal examination","Do not give anti-D if RhD-negative","Do not arrange ultrasound"],a:0,e:"Never perform a digital vaginal examination when placenta praevia is possible — it can provoke catastrophic haemorrhage. Assess with speculum only if praevia is excluded, arrange ultrasound (transvaginal is safe and more accurate), IV access, bloods including group & save / crossmatch, and anti-D with Kleihauer if RhD-negative.",s:"Source: RCOG Green-top Guideline No. 63 Antepartum Haemorrhage"},
+{t:"Labour, birth & general gynaecology",q:"A nulliparous woman has a breech presentation at 36 weeks with no contraindication. What should be offered?",o:["External cephalic version from 36+0 weeks (from 37+0 weeks if multiparous)","Immediate caesarean without discussion","ECV only after 40 weeks","Moxibustion as the only option","Vaginal breech birth without counselling"],a:0,e:"Offer ECV to women with uncomplicated breech: from 36+0 weeks in nulliparous women and 37+0 weeks in multiparous women (success ~50%). Discuss planned vaginal breech birth vs planned caesarean where ECV fails or is declined, using RCOG counselling on risks.",s:"Source: RCOG Green-top Guideline No. 20b Management of Breech Presentation"},
+{t:"Labour, birth & general gynaecology",q:"What is the approximate risk of uterine rupture with one previous lower-segment caesarean in a planned VBAC in labour?",o:["About 0.5% (roughly 1 in 200 women)","About 5%","About 10%","Less than 1 in 10,000","About 25%"],a:0,e:"Planned VBAC after one previous lower-segment caesarean carries a uterine rupture risk of around 0.5% (1 in 200), with a successful vaginal birth rate of about 72–75% (higher after a previous vaginal birth). Continuous CTG in labour is recommended because an abnormal CTG is the commonest presenting sign of rupture.",s:"Source: RCOG Green-top Guideline No. 45 Birth After Previous Caesarean"},
+{t:"Labour, birth & general gynaecology",q:"The placenta has not delivered 35 minutes after an actively managed third stage. What is the diagnosis and action?",o:["Retained placenta (30 minutes with active management; 60 minutes with physiological management) — IV access, bladder catheter, senior help and plan manual removal in theatre","Normal — wait a further 2 hours","Give ergometrine and discharge","Attempt forceful cord traction repeatedly","Diagnose accreta in all cases"],a:0,e:"Retained placenta is diagnosed at 30 minutes with active management (60 minutes physiological). Resuscitate, catheterise, inform theatre / anaesthetist and arrange manual removal under adequate anaesthesia; suspect accreta if there is no plane of cleavage — stop and escalate to the accreta plan.",s:"Source: NICE NG235 Intrapartum care / RCOG GTG 52"},
+{t:"Labour, birth & general gynaecology",q:"A woman has a third-degree tear involving >50% of the external anal sphincter thickness (3b). What follow-up care does RCOG require?",o:["Repair in theatre by a trained clinician, broad-spectrum antibiotics, laxatives, physiotherapy and consultant-led follow-up with counselling about future births","Repair on the ward without anaesthesia","No antibiotics are needed","Advise elective caesarean is mandatory next time in all cases","No follow-up is required"],a:0,e:"OASI (3rd / 4th degree tears) should be repaired in theatre under regional / general anaesthesia by an appropriately trained clinician, with antibiotics, stool softeners, physiotherapy and follow-up (usually 6–12 weeks) to assess continence and discuss future mode of birth — caesarean is discussed, not mandated, unless symptomatic.",s:"Source: RCOG Green-top Guideline No. 29 Third- and Fourth-degree Tears"},
+{t:"Labour, birth & general gynaecology",q:"A pregnant woman collapses at 30 weeks. She is in a supine position. As part of resuscitation, what position / manoeuvre is essential?",o:["Manual uterine displacement to the left (or left lateral tilt 15°) to relieve aortocaval compression, with perimortem caesarean by 4–5 minutes if no response to CPR","Keep her flat supine throughout","Sit her upright","Trendelenburg position","Delay CPR until the fetus is assessed"],a:0,e:"From 20 weeks the gravid uterus compresses the aorta / IVC: displace the uterus manually to the left during CPR. If there is no return of circulation by 4 minutes, perform perimortem caesarean (resuscitative hysterotomy) aiming for delivery by 5 minutes — primarily to save the mother.",s:"Source: RCOG Green-top Guideline No. 56 Maternal Collapse in Pregnancy"},
+{t:"Labour, birth & general gynaecology",q:"Which women should be offered intrapartum antibiotic prophylaxis for Group B Streptococcus?",o:["Women with a previous baby with invasive GBS disease, or GBS bacteriuria / colonisation in this pregnancy (per RCOG criteria)","All women in labour","Only women having caesarean birth","Only women with a fever","GBS prophylaxis is never given in the UK"],a:0,e:"Offer IV benzylpenicillin (clindamycin if penicillin-allergic per local policy) in labour to women with previous affected baby, GBS bacteriuria in this pregnancy, or incidental vaginal / rectal colonisation in this pregnancy, and offer it where preterm labour occurs. The UK does not have universal antenatal GBS screening.",s:"Source: RCOG Green-top Guideline No. 36 Group B Streptococcal Disease"},
+{t:"Labour, birth & general gynaecology",q:"Cord prolapse is diagnosed at 6 cm dilatation with a live fetus. What are the immediate actions?",o:["Call for help, keep the presenting part elevated off the cord (manual elevation / bladder filling), knee-chest or Trendelenburg position, minimal cord handling, and expedite birth — usually category 1 caesarean","Push the cord back into the uterus","Apply fundal pressure","Await full dilatation in all cases","Give oxytocin to speed labour"],a:0,e:"Cord prolapse is an emergency: avoid palpating / replacing the cord (vasospasm), elevate the presenting part manually or by filling the bladder with ~500 ml saline, position knee-chest / exaggerated Trendelenburg, consider tocolysis, and deliver by the fastest safe route — usually category 1 caesarean unless vaginal birth is imminent.",s:"Source: RCOG Green-top Guideline No. 50 Umbilical Cord Prolapse"},
+{t:"Labour, birth & general gynaecology",q:"A couple has had regular unprotected intercourse for 13 months without conceiving. What does NICE advise?",o:["Offer clinical investigation of both partners — referral is appropriate after 12 months (earlier if age ≥36, known cause, or predisposing factors)","Wait 3 years before any tests","Investigate the woman only","Start IVF immediately without tests","Ovulation testing alone is sufficient"],a:0,e:"Offer investigation after 12 months of unsuccessful regular unprotected intercourse: semen analysis, ovulation assessment (mid-luteal progesterone), tubal patency testing and history / examination of both partners. Refer earlier if the woman is ≥36, there is amenorrhoea, previous pelvic surgery / PID, or abnormal semen / examination findings.",s:"Source: NICE NG156 Fertility problems (assessment and treatment)"},
+{t:"Labour, birth & general gynaecology",q:"A 45-year-old has heavy menstrual bleeding. Ultrasound shows a 4 cm submucosal fibroid distorting the cavity. Which investigation is key before planning treatment?",o:["Hysteroscopy / endometrial assessment as indicated, plus FBC and discussion of options (e.g. hysteroscopic resection, LNG-IUS suitability, UAE, myomectomy / hysterectomy per fertility wishes)","Immediate hysterectomy without assessment","Reassurance with no investigation","Endometrial ablation as first step without visualising the cavity","GnRH analogues for life"],a:0,e:"Heavy menstrual bleeding with structural lesions needs proper assessment (history, FBC, ultrasound, and hysteroscopy / biopsy when indicated by age, risk factors or failed treatment). Management follows NICE NG88, tailored to fibroid type, cavity distortion and fertility plans — an LNG-IUS is unsuitable if the cavity is significantly distorted.",s:"Source: NICE NG88 Heavy menstrual bleeding"},
+{t:"Labour, birth & general gynaecology",q:"A woman collapses 30 minutes after birth with dyspnoea, seizures and then DIC with heavy bleeding. What diagnosis must be considered?",o:["Amniotic fluid embolism — a diagnosis of exclusion presenting with sudden cardiorespiratory collapse and DIC","Simple faint (vasovagal)","Pulmonary embolism is impossible postnatally","Eclampsia is the only possible cause","Retained placenta alone explains seizures and DIC"],a:0,e:"Amniotic fluid embolism typically presents peripartum with acute hypoxia, hypotension / cardiac arrest, seizures and DIC with haemorrhage. Management is supportive ABCDE resuscitation with critical care, haematology (early fibrinogen / blood products) and senior MDT care; there is no specific confirmatory test.",s:"Source: RCOG Green-top Guideline No. 56 Maternal Collapse in Pregnancy"},
+{t:"Labour, birth & general gynaecology",q:"For induction of labour, what does NICE use to assess the cervix and decide the method?",o:["The Bishop score — a score of 6 or less usually needs cervical ripening (e.g. prostaglandin / balloon) before amniotomy and oxytocin","Maternal BMI","Fetal weight alone","The Bishop score is no longer used","CTG category alone"],a:0,e:"Assess and document the Bishop score before induction. With a score ≤6 the cervix is unfavourable and ripening is offered (vaginal prostaglandin E2, oral misoprostol per protocol, or mechanical balloon catheter); with a favourable cervix, amniotomy ± oxytocin is used. Membrane sweeping should be discussed / offered before formal induction.",s:"Source: NICE NG207 Inducing labour"},
+{t:"Labour, birth & general gynaecology",q:"A 52-year-old woman has stress urinary incontinence significantly affecting her quality of life. What is the first-line treatment in NICE guidance?",o:["A trial of supervised pelvic floor muscle training for at least 3 months","Immediate mid-urethral sling surgery","Duloxetine as first-line for everyone","Bladder training (that is first-line for urgency incontinence)","No treatment until urodynamics in all cases"],a:0,e:"Offer supervised pelvic floor muscle training for at least 3 months as first-line for stress or mixed urinary incontinence, plus weight loss advice if BMI >30. Bladder training is first-line for urgency / overactive bladder symptoms. Surgery is considered when conservative treatment fails, after MDT discussion and full counselling.",s:"Source: NICE NG123 Urinary incontinence and pelvic organ prolapse"}
+];
+var TOPICS=[];QUESTIONS.forEach(function(q){if(TOPICS.indexOf(q.t)<0)TOPICS.push(q.t);});
+var order=[],idx=0,answered=false,correctCount=0,attemptedCount=0,wrong=[],optMap={};
+function shuffledOptions(qi){var q=QUESTIONS[qi];var pairs=q.o.map(function(o,i){return{o:o,orig:i};});for(var i=pairs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pairs[i];pairs[i]=pairs[j];pairs[j]=t;}return pairs;}
+var filterSel=document.getElementById('topicFilter');
+function fillFilter(){filterSel.innerHTML='<option value="ALL">All topics ('+QUESTIONS.length+' questions)</option>';TOPICS.forEach(function(t){var n=QUESTIONS.filter(function(q){return q.t===t;}).length;var o=document.createElement('option');o.value=t;o.textContent=t+' ('+n+')';filterSel.appendChild(o);});}
+function buildOrder(shuffle){var pool=[];QUESTIONS.forEach(function(q,i){if(filterSel.value==='ALL'||q.t===filterSel.value)pool.push(i);});if(shuffle){for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}}return pool;}
+function startQuiz(shuffle){order=buildOrder(shuffle);optMap={};order.forEach(function(qi){optMap[qi]=shuffledOptions(qi);});idx=0;correctCount=0;attemptedCount=0;wrong=[];document.getElementById('resultsCard').classList.remove('show');document.getElementById('quizCard').classList.remove('hidden');updateScore();render();}
+function updateScore(){document.getElementById('scCorrect').textContent=correctCount;document.getElementById('scAttempted').textContent=attemptedCount;document.getElementById('scPct').textContent=attemptedCount?Math.round(correctCount/attemptedCount*100)+'%':'—';}
+function render(){if(!order.length){return;}answered=false;var q=QUESTIONS[order[idx]];document.getElementById('progressLabel').textContent='Question '+(idx+1)+' of '+order.length;document.getElementById('progressFill').style.width=((idx)/order.length*100)+'%';document.getElementById('qTopic').textContent=q.t;document.getElementById('qStem').textContent=q.q;var box=document.getElementById('qOpts');box.innerHTML='';var letters=['A','B','C','D','E'];var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});disp.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="letter">'+letters[i]+'</span><span></span>';b.querySelectorAll('span')[1].textContent=p.o;b.addEventListener('click',function(){answer(i);});box.appendChild(b);});document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').style.display='none';document.getElementById('finishBtn').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function answer(choice){if(answered)return;answered=true;var q=QUESTIONS[order[idx]];var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});attemptedCount++;var isRight=(disp[choice]&&disp[choice].orig===q.a);if(isRight){correctCount++;}else{wrong.push({q:q,yours:disp[choice]?disp[choice].o:''});}var btns=document.querySelectorAll('.opt');btns.forEach(function(b,i){b.disabled=true;if(disp[i]&&disp[i].orig===q.a)b.classList.add('correct');else if(i===choice)b.classList.add('wrong');});var fb=document.getElementById('feedback');fb.className='feedback show '+(isRight?'ok':'bad');document.getElementById('fbTitle').textContent=isRight?'✓ Correct':'✗ Not quite — the correct answer is highlighted in green';document.getElementById('fbExpl').textContent=q.e;document.getElementById('fbSource').textContent=q.s;document.getElementById('progressFill').style.width=((idx+1)/order.length*100)+'%';updateScore();if(idx<order.length-1){document.getElementById('nextBtn').style.display='block';}else{document.getElementById('finishBtn').style.display='block';}}
+function showResults(){document.getElementById('quizCard').classList.add('hidden');var rc=document.getElementById('resultsCard');rc.classList.add('show');var pct=attemptedCount?Math.round(correctCount/attemptedCount*100):0;document.getElementById('finalScore').textContent=pct+'%';document.getElementById('finalDetail').textContent=correctCount+' correct out of '+attemptedCount+' attempted ('+order.length+' questions in this set)';document.getElementById('wrongCount').textContent=wrong.length;var list=document.getElementById('reviewList');list.innerHTML='';document.getElementById('allCorrect').classList.toggle('hidden',wrong.length>0);wrong.forEach(function(w){var d=document.createElement('div');d.className='review-item';var p1=document.createElement('p');p1.className='rq';p1.textContent=w.q.q;var p2=document.createElement('p');p2.innerHTML='Your answer: <span class="yours"></span>';p2.querySelector('.yours').textContent=w.yours;var p3=document.createElement('p');p3.innerHTML='Correct answer: <span class="right"></span>';p3.querySelector('.right').textContent=w.q.o[w.q.a];var p4=document.createElement('p');p4.textContent=w.q.e;var p5=document.createElement('p');p5.className='source';p5.textContent=w.q.s;d.appendChild(p1);d.appendChild(p2);d.appendChild(p3);d.appendChild(p4);d.appendChild(p5);list.appendChild(d);});window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('nextBtn').addEventListener('click',function(){idx++;render();});
+document.getElementById('finishBtn').addEventListener('click',showResults);
+document.getElementById('randomBtn').addEventListener('click',function(){startQuiz(true);});
+document.getElementById('restartBtn').addEventListener('click',function(){startQuiz(false);});
+document.getElementById('againBtn').addEventListener('click',function(){startQuiz(false);});
+filterSel.addEventListener('change',function(){startQuiz(false);});
+fillFilter();startQuiz(false);
+</script>
+
+<script>
+/* ================= TABS ================= */
+function showBank(which){
+  var isSba = which === 'sba';
+  document.getElementById('sbaSection').classList.toggle('hidden', !isSba);
+  document.getElementById('emqSection').classList.toggle('hidden', isSba);
+  document.getElementById('tabSba').classList.toggle('active', isSba);
+  document.getElementById('tabEmq').classList.toggle('active', !isSba);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('tabSba').addEventListener('click', function(){ showBank('sba'); });
+document.getElementById('tabEmq').addEventListener('click', function(){ showBank('emq'); });
+</script>
+<script>
+"use strict";
+/*
+=====================================================================
+ DATA: EMQ THEMES — how to add a theme
+ Each theme: { title, instr, source, options, stems }
+   title:   theme name shown on the theme card
+   instr:   lead-in instruction for the whole theme
+   source:  guideline citation shown with the theme
+   options: array of up to 12 option strings (shown as A–L)
+   stems:   array of 5 stems, each { q, a, why }
+              q:   clinical scenario
+              a:   index of the correct option in options (0-based)
+              why: explanation citing the guideline
+ New themes are drafted with guideline sources and shown to
+ Dr. ElGendy for approval before going live. Append a theme object to
+ EMQ_THEMES; theme cards, counts and scoring update automatically.
+=====================================================================
+*/
+var EMQ_LETTERS = ["A","B","C","D","E","F","G","H","I","J","K","L"];
+var EMQ_THEMES = [
+/* ============ THEME 1 ============ */
+{ title:"Postpartum haemorrhage — management",
+  instr:"For each scenario, choose the single most appropriate management step from the option list.",
+  source:"RCOG Green-top Guideline 52 — Prevention and Management of Postpartum Haemorrhage",
+  options:[
+    "Oxytocin 5 IU by slow intravenous injection",
+    "Ergometrine 500 micrograms intramuscularly",
+    "Tranexamic acid 1 g intravenously",
+    "Carboprost 250 micrograms intramuscularly",
+    "Misoprostol 800 micrograms sublingually",
+    "Activate the major haemorrhage protocol and resuscitate with IV fluids and blood products",
+    "Intrauterine balloon tamponade",
+    "B-Lynch brace (compression) suture",
+    "Interventional radiology — uterine artery embolisation",
+    "Hysterectomy",
+    "Bimanual uterine compression while preparing treatment",
+    "Rectal misoprostol and observation only"
+  ],
+  stems:[
+    { q:"A woman has an atonic postpartum haemorrhage of 900 mL immediately after vaginal birth. She has already received prophylactic oxytocin. What is the recommended first-line therapeutic uterotonic?",
+      a:0, why:"RCOG GTG 52 recommends oxytocin 5 IU by slow IV injection as first-line treatment for atonic PPH (it may be repeated), followed by an oxytocin infusion. Ergometrine is avoided in hypertension and carboprost is a later-line agent." },
+    { q:"A woman with no history of asthma has ongoing atonic bleeding despite an oxytocin infusion and ergometrine-oxytocin. Which prostaglandin uterotonic is the appropriate next step?",
+      a:3, why:"Carboprost (15-methyl prostaglandin F2α) 250 micrograms IM, repeated at 15-minute intervals up to a maximum of 8 doses, is used for refractory uterine atony. Note it is contraindicated in women with asthma because it can provoke bronchospasm (RCOG GTG 52)." },
+    { q:"A woman is bleeding heavily 40 minutes after birth with an estimated loss of 1,200 mL. Alongside uterotonics and resuscitation, which adjunct should be given as soon as possible and within 3 hours of birth to reduce death due to bleeding?",
+      a:2, why:"Tranexamic acid 1 g IV should be given as soon as possible after birth and within 3 hours in women with clinical PPH; a second 1 g dose is given if bleeding continues after 30 minutes or restarts within 24 hours (RCOG GTG 52, based on the WOMAN trial)." },
+    { q:"Despite maximal uterotonic therapy, atonic bleeding continues. The woman is in theatre, the uterus is accessible vaginally, and she wishes to preserve fertility. Which mechanical measure is an appropriate next step before laparotomy?",
+      a:6, why:"Intrauterine balloon tamponade is an appropriate first-line surgical/mechanical intervention for atonic PPH where pharmacological measures fail, and can avoid or buy time before laparotomy (RCOG GTG 52)." },
+    { q:"At laparotomy for refractory atonic PPH, the uterus fails to contract despite a balloon test and uterotonics. The surgical team elects a fertility-sparing compression technique. Which is it?",
+      a:7, why:"The B-Lynch brace suture is a uterine compression suture used at laparotomy for atonic PPH when other measures fail; if compression sutures fail, stepwise devascularisation, embolisation or hysterectomy follow (RCOG GTG 52)." }
+  ]},
+/* ============ THEME 2 ============ */
+{ title:"Hypertensive disorders of pregnancy",
+  instr:"For each scenario, choose the single most appropriate treatment or action from the option list.",
+  source:"NICE NG133 — Hypertension in pregnancy: diagnosis and management",
+  options:[
+    "Aspirin 75–150 mg once daily from 12 weeks until birth",
+    "Labetalol orally",
+    "Modified-release nifedipine orally",
+    "Methyldopa orally",
+    "Magnesium sulfate — 4 g IV loading dose over 5–15 minutes, then 1 g/hour infusion",
+    "Intravenous hydralazine",
+    "Restrict total fluids to 80 mL/hour",
+    "Enalapril (postnatal antihypertensive)",
+    "No treatment — routine antenatal monitoring only",
+    "Immediate caesarean birth regardless of gestation",
+    "Oral furosemide as first-line antihypertensive",
+    "Atenolol orally"
+  ],
+  stems:[
+    { q:"A woman booking at 10 weeks has chronic hypertension and a previous pregnancy complicated by early-onset pre-eclampsia. Which prophylactic treatment should she take from 12 weeks?",
+      a:0, why:"NICE NG133 advises women at high risk of pre-eclampsia to take aspirin 75–150 mg daily from 12 weeks until birth. Previous hypertensive disease in pregnancy and chronic hypertension are high-risk factors." },
+    { q:"A woman at 34 weeks has a sustained blood pressure of 152/102 mmHg with no features of severe disease. Which is the first-line oral antihypertensive in pregnancy?",
+      a:1, why:"Labetalol is the first-line antihypertensive in pregnancy in NICE NG133; treatment is offered at a sustained BP of 140/90 mmHg or above, aiming for a target of 135/85 mmHg or less." },
+    { q:"A woman with asthma needs antihypertensive treatment in pregnancy, and labetalol is best avoided because of the risk of bronchospasm. Which alternative does NICE recommend?",
+      a:2, why:"Where labetalol is unsuitable (for example in asthma), NICE NG133 recommends nifedipine; methyldopa is the next alternative if neither labetalol nor nifedipine is suitable." },
+    { q:"A woman with severe pre-eclampsia has a generalised tonic-clonic seizure. Which drug is used to treat and prevent further eclamptic seizures?",
+      a:4, why:"Magnesium sulfate is the drug of choice for eclampsia: a 4 g IV loading dose over 5–15 minutes followed by 1 g/hour for 24 hours (or 24 hours after the last seizure). Benzodiazepines and phenytoin should not be first-line (NICE NG133)." },
+    { q:"A woman with severe pre-eclampsia is being managed on the labour ward. To reduce the risk of pulmonary oedema, what total fluid limit does NICE recommend (unless there are other ongoing losses)?",
+      a:6, why:"NICE NG133 recommends limiting total fluid intake to 80 mL/hour in severe pre-eclampsia to reduce the risk of pulmonary oedema; fluid balance must be charted carefully and pre-loading before regional anaesthesia avoided." }
+  ]},
+/* ============ THEME 3 ============ */
+{ title:"Venous thromboembolism — prophylaxis and treatment",
+  instr:"For each scenario, choose the single most appropriate option. Risk scores refer to the RCOG risk assessment tool (Appendix III).",
+  source:"RCOG Green-top Guidelines 37a (thromboprophylaxis) and 37b (acute VTE in pregnancy)",
+  options:[
+    "No pharmacological prophylaxis — mobilisation and avoidance of dehydration only",
+    "Prophylactic LMWH from 28 weeks of pregnancy",
+    "Prophylactic LMWH from the first trimester",
+    "Prophylactic LMWH for 10 days after birth",
+    "Prophylactic LMWH for 6 weeks after birth",
+    "Therapeutic-dose LMWH (twice-daily, weight-adjusted)",
+    "Warfarin",
+    "A direct oral anticoagulant (e.g. rivaroxaban)",
+    "Compression duplex ultrasound of the legs as the first investigation",
+    "CT pulmonary angiography as the first investigation",
+    "Inferior vena cava filter",
+    "Thrombolysis"
+  ],
+  stems:[
+    { q:"A woman books in pregnancy with a previous unprovoked pulmonary embolism. Her antenatal VTE risk score is 4. When should prophylaxis start?",
+      a:2, why:"With an antenatal risk score of 4 or more, RCOG GTG 37a recommends prophylactic LMWH from the first trimester and continuing for 6 weeks postpartum. A previous VTE scores 4 on its own (except a single event related to major surgery with no other risk factors, which scores 3)." },
+    { q:"A woman has an antenatal risk score of 3 (for example BMI over 30, parity 3 and smoking). From when does GTG 37a recommend prophylactic LMWH?",
+      a:1, why:"An antenatal score of 3 means LMWH should be considered/given from 28 weeks and continued for 10 days postpartum (RCOG GTG 37a, Appendix III)." },
+    { q:"A woman has an emergency caesarean birth and no other risk factors, giving a postnatal risk score of 2. What prophylaxis is recommended?",
+      a:3, why:"A postnatal score of 2 or more requires prophylactic LMWH for at least 10 days after birth; emergency caesarean birth scores 2 (RCOG GTG 37a). A score of 3 or more postnatally (or persisting risk factors) extends prophylaxis to 6 weeks." },
+    { q:"A pregnant woman presents with pleuritic chest pain and breathlessness but no leg symptoms. A chest X-ray is normal. What is the appropriate first imaging investigation for suspected pulmonary embolism?",
+      a:9, why:"RCOG GTG 37b: where there are no leg symptoms, investigation proceeds to chest X-ray and then CTPA (or V/Q scanning) — leg ultrasound is first-line only when there are symptoms and signs of DVT, in which case a positive scan means treatment without chest imaging." },
+    { q:"A pregnant woman has a confirmed pulmonary embolism and is haemodynamically stable. What is the treatment of choice for the remainder of the pregnancy?",
+      a:5, why:"Therapeutic-dose LMWH is the treatment of choice for acute VTE in pregnancy and should not be stopped in labour planning without specialist input; warfarin is teratogenic and DOACs are avoided in pregnancy (RCOG GTG 37b)." }
+  ]},
+/* ============ THEME 4 ============ */
+{ title:"Diabetes in pregnancy",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"NICE NG3 — Diabetes in pregnancy: management from preconception to the postnatal period",
+  options:[
+    "75-g oral glucose tolerance test as soon as possible after booking, repeated at 24–28 weeks if normal",
+    "75-g oral glucose tolerance test at 24–28 weeks",
+    "HbA1c measurement as the diagnostic test for gestational diabetes",
+    "Metformin",
+    "Insulin (with metformin, or alone if metformin is not tolerated or declined)",
+    "Diet, physical activity and glucose monitoring alone, as targets are being met",
+    "Aspirin 75–150 mg daily from 12 weeks",
+    "Retinal and renal assessment at booking",
+    "Glibenclamide as routine first-line therapy",
+    "Serial growth scans every 2 weeks from 20 weeks",
+    "Fasting glucose target of less than 7.0 mmol/L on treatment",
+    "Reassurance — no additional monitoring needed"
+  ],
+  stems:[
+    { q:"A woman with a BMI of 34 kg/m² and a first-degree relative with type 2 diabetes books at 11 weeks. She has not had gestational diabetes before. Which screening test, and when?",
+      a:1, why:"Women with risk factors for GDM (including BMI above 30 and a first-degree relative with diabetes) should be offered a 75-g OGTT at 24–28 weeks (NICE NG3). GDM is diagnosed if fasting glucose is 5.6 mmol/L or above, or 2-hour glucose is 7.8 mmol/L or above." },
+    { q:"A woman who had gestational diabetes in her previous pregnancy books at 9 weeks. What does NICE NG3 advise?",
+      a:0, why:"Women with previous GDM should be offered early self-monitoring of blood glucose or a 75-g OGTT as soon as possible after booking, and a further OGTT at 24–28 weeks if the early result is normal (NICE NG3)." },
+    { q:"A woman is diagnosed with gestational diabetes. After 2 weeks of diet and exercise changes her fasting glucose remains above target. What is the first-line pharmacological treatment if there are no contraindications?",
+      a:3, why:"NICE NG3: offer metformin if blood glucose targets are not met with diet and exercise within 1–2 weeks. Targets are fasting below 5.3 mmol/L, 1-hour post-meal below 7.8 mmol/L and 2-hour post-meal below 6.4 mmol/L." },
+    { q:"A woman is diagnosed with gestational diabetes and her fasting plasma glucose at diagnosis is 7.4 mmol/L. What treatment should be offered straight away?",
+      a:4, why:"NICE NG3 advises offering insulin (with or without metformin) immediately, alongside diet and exercise, when fasting glucose is 7.0 mmol/L or above at diagnosis of GDM." },
+    { q:"A woman with pre-existing type 1 diabetes attends booking at 9 weeks. Which assessments should be offered at booking in addition to routine care?",
+      a:7, why:"Women with pre-existing diabetes should be offered retinal assessment at booking (and again at 28 weeks if normal) and renal assessment at booking if not done in the previous 3 months (NICE NG3). They are also offered aspirin from 12 weeks and growth scans from 28 weeks." }
+  ]},
+/* ============ THEME 5 ============ */
+{ title:"Antenatal screening — tests and timing",
+  instr:"For each scenario, choose the single most appropriate screening or diagnostic test from the option list.",
+  source:"NHS Fetal Anomaly Screening Programme (FASP) and NICE NG201 — Antenatal care",
+  options:[
+    "Sickle cell and thalassaemia screening — ideally completed by 10+0 weeks",
+    "Infectious diseases screening (HIV, syphilis, hepatitis B) at booking",
+    "Combined test — nuchal translucency, PAPP-A and free beta-hCG (11+0 to 14+1 weeks)",
+    "Quadruple test (14+2 to 20+0 weeks)",
+    "Non-invasive prenatal testing (NIPT) after a higher-chance screening result",
+    "Chorionic villus sampling (from 11+0 weeks)",
+    "Amniocentesis (from 15+0 weeks)",
+    "Fetal anomaly ultrasound scan (18+0 to 20+6 weeks)",
+    "Dating ultrasound using crown–rump length (10+0 to 13+6 weeks)",
+    "Cell-free DNA as a primary screening test for all women in the NHS programme",
+    "Detailed fetal echocardiography for all women",
+    "Karyotyping of both parents"
+  ],
+  stems:[
+    { q:"A woman books at 8 weeks in an area of high prevalence of haemoglobinopathies. By when should sickle cell and thalassaemia screening ideally be completed?",
+      a:0, why:"NHS screening standards aim for sickle cell and thalassaemia screening to be offered and completed by 10+0 weeks, so that prenatal diagnosis can be offered in the first trimester where relevant." },
+    { q:"A woman has her first antenatal appointment at 12+3 weeks and wants screening for Down, Edwards and Patau syndromes. Which test should be offered now?",
+      a:2, why:"The combined test (nuchal translucency measurement with PAPP-A and free beta-hCG) is offered between 11+0 and 14+1 weeks. The quadruple test is only for women who book too late or where NT cannot be measured." },
+    { q:"A woman books for the first time at 16+2 weeks and requests trisomy screening. Which test can still be offered?",
+      a:3, why:"The quadruple test is offered between 14+2 and 20+0 weeks for women who missed, or could not have, the combined test. It screens for Down syndrome (and, with AFP interpretation, open neural tube defects historically); it is less accurate than the combined test." },
+    { q:"A woman's combined test returns a chance of 1 in 80 for Down syndrome. Within the NHS FASP pathway, which test is offered next before diagnostic testing?",
+      a:4, why:"A chance of 1 in 150 or higher is a 'higher chance' result; women are offered NIPT, a diagnostic test (CVS or amniocentesis), or no further testing. NIPT is a screening test, so a high-chance NIPT result still requires diagnostic confirmation." },
+    { q:"At what gestation is the NHS fetal anomaly screening scan performed?",
+      a:7, why:"The fetal anomaly scan is offered between 18+0 and 20+6 weeks and screens for 11 specified physical conditions (NHS FASP). The dating scan with crown–rump length measurement is performed earlier, at 10+0 to 13+6 weeks." }
+  ]},
+/* ============ THEME 6 ============ */
+{ title:"Contraception — eligibility and choice (UKMEC)",
+  instr:"For each scenario, choose the single most appropriate method from the option list. UKMEC categories refer to the UK Medical Eligibility Criteria for Contraceptive Use (FSRH).",
+  source:"FSRH UK Medical Eligibility Criteria (UKMEC) and FSRH contraception guidance",
+  options:[
+    "Combined hormonal contraception (pill, patch or ring)",
+    "Progestogen-only pill",
+    "Progestogen-only implant",
+    "Progestogen-only injectable (depot medroxyprogesterone acetate)",
+    "Levonorgestrel intrauterine system",
+    "Copper intrauterine device",
+    "Barrier methods (condoms)",
+    "Lactational amenorrhoea method",
+    "Female sterilisation",
+    "Vasectomy",
+    "Fertility awareness methods",
+    "No contraception required"
+  ],
+  stems:[
+    { q:"A 29-year-old woman has migraine with aura and asks for 'the pill'. Combined hormonal contraception is UKMEC category 4 (unacceptable health risk) for her. Which listed method is UKMEC category 1 for migraine with aura and is highly effective and reversible?",
+      a:5, why:"The copper IUD is UKMEC category 1 in migraine with or without aura and is unaffected by migraine status. Combined hormonal contraception is category 4 with migraine with aura because of ischaemic stroke risk; progestogen-only methods are category 2 in this situation (FSRH UKMEC)." },
+    { q:"A woman is 3 weeks postpartum and fully breastfeeding. She wants to start contraception now. Which listed oral method can be started immediately (UKMEC category 1 at under 6 weeks postpartum while breastfeeding)?",
+      a:1, why:"The progestogen-only pill is UKMEC category 1 for breastfeeding women less than 6 weeks postpartum and can be started immediately. Combined hormonal contraception is category 4 in breastfeeding women under 6 weeks postpartum (FSRH UKMEC)." },
+    { q:"A woman with heavy menstrual bleeding and no structural pathology wants contraception and a treatment for her bleeding in one method. Which is first-line?",
+      a:4, why:"The levonorgestrel intrauterine system is first-line treatment for heavy menstrual bleeding (NICE NG88) and provides highly effective contraception; it is UKMEC category 1 for heavy menstrual bleeding (FSRH UKMEC)." },
+    { q:"A woman taking carbamazepine (an enzyme-inducing drug) wants a hormonal method whose efficacy is NOT reduced by enzyme induction. Which listed method fits?",
+      a:3, why:"Depot medroxyprogesterone acetate is UKMEC category 1 with enzyme-inducing drugs — its efficacy is not reduced. By contrast, the implant is category 3 and combined and progestogen-only pills are category 3 with enzyme inducers; intrauterine methods are also unaffected (FSRH UKMEC)." },
+    { q:"A woman requests emergency contraception 4 days (96 hours) after unprotected sex and wants the most effective option. Which should be offered?",
+      a:5, why:"The copper IUD is the most effective method of emergency contraception and can be fitted up to 5 days after unprotected sex (or 5 days after the earliest estimated ovulation). Ulipristal acetate is an oral option up to 120 hours and levonorgestrel up to 72 hours (FSRH emergency contraception guidance)." }
+  ]},
+/* ============ THEME 7 ============ */
+{ title:"Secondary amenorrhoea — causes",
+  instr:"For each scenario, choose the single most likely cause from the option list.",
+  source:"Cited per stem: ESHRE Guideline on Premature Ovarian Insufficiency (2024); Endocrine Society Clinical Practice Guidelines on Functional Hypothalamic Amenorrhea (2017), Hyperprolactinemia (2011) and Hypopituitarism (2016); AAGL/ESGE Practice Report on Intrauterine Adhesions",
+  options:[
+    "Pregnancy",
+    "Polycystic ovary syndrome",
+    "Premature ovarian insufficiency",
+    "Hyperprolactinaemia (e.g. pituitary prolactinoma)",
+    "Functional hypothalamic amenorrhoea",
+    "Asherman syndrome (intrauterine adhesions)",
+    "Sheehan syndrome (pituitary necrosis)",
+    "Hypothyroidism",
+    "Cushing syndrome",
+    "Androgen-secreting tumour",
+    "Late-onset congenital adrenal hyperplasia",
+    "Perimenopause"
+  ],
+  stems:[
+    { q:"A woman develops amenorrhoea after a massive postpartum haemorrhage requiring transfusion. She was unable to lactate and has since had fatigue and loss of axillary hair.",
+      a:6, src:"Endocrine Society Clinical Practice Guideline — Hormonal Replacement in Hypopituitarism in Adults (2016)",
+      why:"Sheehan syndrome is pituitary necrosis following severe postpartum haemorrhage and hypotension; failure of lactation (prolactin deficiency) is often the earliest feature, followed by other pituitary hormone deficiencies." },
+    { q:"A woman has had no periods since surgical management of a miscarriage with vigorous uterine curettage. Hormone levels are normal and she does not respond to a progestogen challenge.",
+      a:5, src:"AAGL/ESGE Practice Report — Practice Guidelines on Intrauterine Adhesions (2017)",
+      why:"Asherman syndrome — intrauterine adhesions after instrumentation of the pregnant or recently pregnant uterus — causes amenorrhoea or hypomenorrhoea with normal ovarian function; hysteroscopy is the diagnostic test of choice." },
+    { q:"A woman presents with 8 months of amenorrhoea, galactorrhoea and a bitemporal hemianopia. Prolactin is markedly elevated.",
+      a:3, src:"Endocrine Society Clinical Practice Guideline — Diagnosis and Treatment of Hyperprolactinemia (2011)",
+      why:"A prolactin-secreting pituitary adenoma (prolactinoma) causes hyperprolactinaemia, which suppresses GnRH and produces amenorrhoea and galactorrhoea; a macroadenoma can compress the optic chiasm. Dopamine agonists such as cabergoline are first-line treatment." },
+    { q:"A 24-year-old competitive runner with a BMI of 17 kg/m² has amenorrhoea. LH and FSH are low and oestradiol is low.",
+      a:4, src:"Endocrine Society Clinical Practice Guideline — Functional Hypothalamic Amenorrhea (2017)",
+      why:"Functional hypothalamic amenorrhoea results from energy deficit, excessive exercise or stress suppressing hypothalamic GnRH, producing hypogonadotrophic hypogonadism (low LH, FSH and oestradiol). Pregnancy must always be excluded first in any secondary amenorrhoea." },
+    { q:"A 34-year-old woman has 10 months of amenorrhoea with hot flushes and night sweats. FSH is raised above 25 IU/L on two occasions 5 weeks apart, with low oestradiol.",
+      a:2, src:"ESHRE Guideline — Management of Women with Premature Ovarian Insufficiency (2024 update)",
+      why:"Premature ovarian insufficiency is diagnosed in a woman under 40 with amenorrhoea/oligomenorrhoea for at least 4 months and FSH above 25 IU/L on two occasions more than 4 weeks apart (ESHRE guideline on POI). HRT is recommended until at least the average age of natural menopause." }
+  ]},
+/* ============ THEME 8 ============ */
+{ title:"Ectopic pregnancy — management",
+  instr:"For each scenario, choose the single most appropriate management from the option list.",
+  source:"RCOG Green-top Guideline 21 — Diagnosis and Management of Ectopic Pregnancy; NICE NG126 — Ectopic pregnancy and miscarriage",
+  options:[
+    "Expectant management with serial serum hCG",
+    "Single-dose systemic methotrexate (50 mg/m²)",
+    "A second dose of methotrexate",
+    "Laparoscopic salpingectomy",
+    "Laparoscopic salpingotomy",
+    "Emergency laparotomy",
+    "Anti-D immunoglobulin for a RhD-negative woman after surgical management",
+    "Discharge home with no follow-up",
+    "Repeat ultrasound in 2 weeks only",
+    "Oral antibiotics",
+    "Uterine curettage",
+    "Hysteroscopy"
+  ],
+  stems:[
+    { q:"A woman with a tubal ectopic pregnancy is haemodynamically unstable with signs of rupture and a large haemoperitoneum. What is the appropriate surgical approach?",
+      a:5, why:"A ruptured ectopic pregnancy with haemodynamic instability requires emergency surgery, usually laparotomy, with resuscitation; laparoscopy is preferred only in the stable patient (RCOG GTG 21 / NICE NG126)." },
+    { q:"A pain-free, haemodynamically stable woman has a 30 mm tubal ectopic pregnancy with no fetal heartbeat, serum hCG of 1,200 IU/L, a normal contralateral tube and reliable access to follow-up. What is the recommended first-line management?",
+      a:1, why:"Systemic methotrexate is first-line for women who meet all criteria: no significant pain, unruptured ectopic under 35 mm with no fetal heartbeat, hCG below 1,500 IU/L, no intrauterine pregnancy, and ability to attend follow-up (NICE NG126 / RCOG GTG 21)." },
+    { q:"A stable woman has a tubal ectopic pregnancy with a fetal heartbeat and hCG of 6,200 IU/L. At laparoscopy the contralateral tube is healthy. What is the recommended operation?",
+      a:3, why:"Laparoscopic salpingectomy is the recommended operation when surgery is required and the contralateral tube is healthy; subsequent intrauterine pregnancy rates are no better after salpingotomy in this situation, and salpingotomy carries a risk of persistent trophoblast (RCOG GTG 21)." },
+    { q:"A woman with a tubal ectopic pregnancy previously had a contralateral salpingectomy for ectopic pregnancy, so tubal conservation matters for her fertility. She is stable and surgery is indicated. Which operation should be considered?",
+      a:4, why:"Salpingotomy should be considered where there are risk factors for infertility such as contralateral tube damage or previous salpingectomy, accepting a risk of persistent trophoblast requiring further treatment and the need for hCG follow-up (RCOG GTG 21)." },
+    { q:"A woman treated with single-dose methotrexate has a day 4 to day 7 fall in hCG of only 8%. What is the next step?",
+      a:2, why:"Serum hCG is measured on days 4 and 7 after methotrexate; a fall of less than 15% between day 4 and day 7 indicates inadequate response and a second dose of methotrexate (or surgery, depending on clinical features) is required (RCOG GTG 21 / NICE NG126)." }
+  ]},
+/* ============ THEME 9 ============ */
+{ title:"Cervical screening and colposcopy",
+  instr:"For each scenario, choose the single most appropriate next step in the NHS Cervical Screening Programme pathway.",
+  source:"NHS Cervical Screening Programme (NHSCSP) — HPV primary screening pathway and colposcopy management guidance",
+  options:[
+    "Return to routine recall — 3-yearly (age 25–49)",
+    "Return to routine recall — 5-yearly (age 50–64)",
+    "Repeat the sample in 3 months",
+    "Repeat HPV test in 12 months",
+    "Refer to colposcopy",
+    "Urgent referral on the suspected cancer pathway",
+    "HPV test of cure 6 months after treatment for CIN",
+    "Non-urgent gynaecology outpatient referral",
+    "Cease screening — no cervix after total hysterectomy for benign disease with no CIN history",
+    "Repeat HPV test in 3 years",
+    "Offer HPV vaccination as treatment",
+    "Endometrial biopsy"
+  ],
+  stems:[
+    { q:"A 52-year-old woman has a negative high-risk HPV result on primary screening. What is the appropriate management?",
+      a:1, why:"An HPV-negative result means return to routine recall; for women aged 50–64 the routine interval is 5-yearly (NHSCSP). HPV primary screening has a very high negative predictive value." },
+    { q:"A woman's screening sample is positive for high-risk HPV but cytology is negative. What is the next step?",
+      a:3, why:"In HPV primary screening, women who are HPV positive with negative cytology are recalled for a repeat HPV test in 12 months; persistent HPV positivity (at 12 and 24 months) leads to colposcopy referral even with negative cytology (NHSCSP)." },
+    { q:"A woman's sample shows high-risk HPV with high-grade dyskaryosis on cytology. What is the next step?",
+      a:4, why:"HPV-positive samples with abnormal cytology are referred directly to colposcopy; high-grade dyskaryosis warrants an urgent colposcopy appointment (NHSCSP colposcopy standards)." },
+    { q:"A screening sample is reported as inadequate. What should happen?",
+      a:2, why:"An inadequate sample should be repeated in 3 months; two consecutive inadequate samples lead to colposcopy referral (NHSCSP)." },
+    { q:"A 40-year-old woman reports postcoital bleeding and has a clinically suspicious, friable lesion visible on the cervix at examination. What is the appropriate referral?",
+      a:5, why:"A clinically suspicious cervix or symptoms suggestive of cervical cancer require urgent referral on the suspected cancer pathway — screening tests must not delay referral of a symptomatic woman with an abnormal-looking cervix (NHSCSP / NICE NG12)." }
+  ]},
+/* ============ THEME 10 ============ */
+{ title:"Ovarian masses — assessment and management",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"RCOG Green-top Guideline 62 (ovarian cysts in postmenopausal women) and GTG 34 (ovarian cysts before the menopause)",
+  options:[
+    "No follow-up needed — discharge with reassurance",
+    "Repeat ultrasound surveillance",
+    "Measure serum CA125",
+    "MRI pelvis for further characterisation",
+    "Routine referral to gynaecology",
+    "Urgent referral to gynaecological oncology / specialist MDT",
+    "Laparoscopic ovarian cystectomy",
+    "Laparotomy with full staging surgery",
+    "Ultrasound-guided aspiration of the cyst",
+    "Combined oral contraceptive to shrink the cyst",
+    "Measure serum AFP, hCG and LDH (germ cell tumour markers)",
+    "Biopsy of the mass percutaneously"
+  ],
+  stems:[
+    { q:"A 26-year-old woman has an incidental simple ovarian cyst of 3 cm found on ultrasound. She is asymptomatic. What is the appropriate management?",
+      a:0, why:"Simple ovarian cysts under 5 cm in premenopausal women almost always resolve spontaneously within a few menstrual cycles and need neither follow-up nor surgery (RCOG GTG 34)." },
+    { q:"A postmenopausal woman is found to have an ovarian cyst. Alongside clinical examination, which blood test does GTG 62 say should be performed in all postmenopausal women with an ovarian cyst?",
+      a:2, why:"Serum CA125 should be measured in all postmenopausal women presenting with an ovarian cyst, and the result combined with ultrasound features and menopausal status in the Risk of Malignancy Index (RMI) (RCOG GTG 62)." },
+    { q:"A postmenopausal woman has a multilocular solid ovarian mass with ascites and a markedly raised CA125, giving a high Risk of Malignancy Index. What is the appropriate referral?",
+      a:5, why:"A high Risk of Malignancy Index (calculated from the CA125 level, ultrasound score and menopausal status), ascites and solid/multilocular features all indicate high risk of malignancy, and the woman should be referred to the gynaecological oncology team and discussed at the specialist MDT (RCOG GTG 62)." },
+    { q:"A premenopausal woman has a symptomatic 6 cm mature cystic teratoma (dermoid cyst) and wishes to preserve fertility. What is the preferred surgical management?",
+      a:6, why:"Where surgery is needed in premenopausal women, laparoscopic ovarian cystectomy (rather than oophorectomy) is usually preferred to preserve ovarian tissue and fertility, with care to avoid spillage (RCOG GTG 34)." },
+    { q:"An ultrasound shows an adnexal mass that cannot be confidently characterised as benign or malignant. Which imaging modality is recommended for further characterisation?",
+      a:3, why:"MRI is the recommended second-line imaging for adnexal masses that remain indeterminate on ultrasound, helping to characterise the lesion and plan management (RCOG GTG 62 / GTG 34)." }
+  ]},
+/* ============ THEME 11 ============ */
+{ title:"Acute pelvic pain — differential diagnosis",
+  instr:"For each scenario, choose the single most likely diagnosis from the option list.",
+  source:"Cited per stem: RCOG GTG 21 and NICE NG126 (ectopic pregnancy); RCOG GTG 34/62 (ovarian cyst accidents); BASHH UK National Guideline for Pelvic Inflammatory Disease; NICE NG118 (renal and ureteric stones)",
+  options:[
+    "Ectopic pregnancy",
+    "Ovarian torsion",
+    "Ruptured ovarian cyst",
+    "Pelvic inflammatory disease",
+    "Acute appendicitis",
+    "Red degeneration of a fibroid",
+    "Renal (ureteric) colic",
+    "Urinary tract infection",
+    "Mittelschmerz (ovulation pain)",
+    "Endometriosis",
+    "Threatened miscarriage",
+    "Irritable bowel syndrome"
+  ],
+  stems:[
+    { q:"A 22-year-old woman presents with sudden-onset severe unilateral pelvic pain and vomiting. Ultrasound shows an enlarged ovary with a 6 cm cyst and a 'whirlpool' sign on Doppler.",
+      a:1, src:"RCOG Green-top Guidelines 34 and 62 — Ovarian Cysts (management of ovarian cyst accidents, including torsion)",
+      why:"Ovarian torsion classically causes sudden severe unilateral pain with nausea and vomiting, usually with an ovarian mass; the whirlpool sign reflects the twisted vascular pedicle. It is a surgical emergency — delayed diagnosis risks ovarian necrosis." },
+    { q:"A 24-year-old woman has bilateral lower abdominal pain, deep dyspareunia, abnormal discharge, a fever of 38.2°C and marked cervical motion tenderness. Her new partner has not been tested for sexually transmitted infections.",
+      a:3, src:"BASHH UK National Guideline for the Management of Pelvic Inflammatory Disease",
+      why:"Pelvic inflammatory disease presents with bilateral pain, cervical motion tenderness, abnormal discharge and fever; a low threshold for empirical treatment is recommended because delay in treatment increases the risk of tubal infertility." },
+    { q:"A 26-year-old woman has 6 weeks of amenorrhoea, right-sided pelvic pain and light vaginal spotting. Her pregnancy test is positive, and ultrasound shows an empty uterus with an adnexal mass and free fluid in the pouch of Douglas.",
+      a:0, src:"RCOG Green-top Guideline 21 and NICE NG126 — Ectopic pregnancy and miscarriage",
+      why:"Amenorrhoea, unilateral pelvic pain and spotting with a positive pregnancy test, an empty uterus and an adnexal mass with free fluid is an ectopic pregnancy until proven otherwise — the diagnosis that must never be missed in acute pelvic pain." },
+    { q:"A 21-year-old woman develops sudden right-sided pelvic pain in the middle of her cycle. Her pregnancy test is negative. Ultrasound shows a collapsed ovarian cyst with echogenic free fluid, and she has signs of a small haemoperitoneum.",
+      a:2, src:"RCOG Green-top Guideline 34 — Ovarian Cysts Before the Menopause (cyst accidents: rupture and haemorrhage)",
+      why:"Rupture of an ovarian (often corpus luteum) cyst causes sudden unilateral pain, typically mid-cycle or in the luteal phase, with free fluid from bleeding into the peritoneal cavity; a negative pregnancy test distinguishes it from a ruptured ectopic pregnancy." },
+    { q:"A woman presents with severe colicky pain radiating from the loin to the groin, restlessness and microscopic haematuria. Her pregnancy test is negative.",
+      a:6, src:"NICE NG118 — Renal and ureteric stones: assessment and management",
+      why:"Renal/ureteric colic causes severe loin-to-groin colicky pain with haematuria; patients are typically restless, in contrast to the stillness of peritonitis. CT KUB is the usual confirmatory imaging outside pregnancy." }
+  ]},
+/* ============ THEME 12 ============ */
+{ title:"Fetal monitoring — CTG classification (NICE NG229)",
+  instr:"Using the NICE NG229 classification of cardiotocograph features, choose the single correct classification or description for each stem.",
+  source:"NICE NG229 — Fetal monitoring in labour",
+  options:[
+    "Reassuring feature",
+    "Non-reassuring feature",
+    "Abnormal feature",
+    "Normal CTG — all features reassuring",
+    "Suspicious CTG — one non-reassuring feature, the rest reassuring",
+    "Pathological CTG — one abnormal feature, or two or more non-reassuring features",
+    "Baseline fetal heart rate of 100–109 beats/minute",
+    "Reduced variability for less than 30 minutes",
+    "Sinusoidal pattern",
+    "A single prolonged deceleration lasting 2 minutes",
+    "Early decelerations",
+    "Typical variable decelerations with over 50% of contractions for 20 minutes"
+  ],
+  stems:[
+    { q:"The baseline fetal heart rate is 170 beats/minute, with variability of 10 beats/minute and no decelerations. How is the baseline classified in NICE NG229?",
+      a:2, why:"In NICE NG229 a stable baseline of 110–160 beats/minute is reassuring (white); 100–109 beats/minute, or a rise of 20 beats/minute or more from the start of labour, is non-reassuring (amber); below 100 or above 160 beats/minute is abnormal (red). A baseline of 170 is therefore an abnormal (red) feature." },
+    { q:"Baseline variability has been less than 5 beats/minute for 55 minutes. How is this feature classified?",
+      a:2, why:"NICE NG229 classifies variability below 5 beats/minute for more than 50 minutes as an abnormal feature (30–50 minutes is non-reassuring; more than 25 beats/minute for more than 10 minutes is also abnormal (red), and a sinusoidal pattern is abnormal)." },
+    { q:"A CTG shows a baseline of 140 beats/minute, variability of 5–25 beats/minute, no decelerations and accelerations present. How is the CTG categorised overall?",
+      a:3, why:"A CTG in which all features are reassuring is categorised as normal in NICE NG229, and monitoring continues with routine care and hourly systematic review." },
+    { q:"A CTG has exactly one non-reassuring feature (baseline 105 beats/minute) with all other features reassuring. How is the CTG categorised overall?",
+      a:4, why:"NICE NG229: a CTG with one non-reassuring feature and the rest reassuring is 'suspicious' — continue monitoring, start conservative measures and correct reversible causes. One abnormal feature, or two or more non-reassuring features, makes it 'pathological', requiring urgent obstetric review and expedited planning." },
+    { q:"Late decelerations are present with more than 50% of contractions and have continued for 35 minutes. How is the decelerations feature classified?",
+      a:2, why:"In NICE NG229, late decelerations present for more than 30 minutes (or a single prolonged deceleration of more than 3 minutes) are an abnormal feature, making the CTG pathological and requiring urgent action." }
+  ]},
+/* ============ THEME 13 ============ */
+{ title:"Preterm labour and PPROM",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"NICE NG25 — Preterm labour and birth",
+  options:[
+    "Nifedipine for tocolysis",
+    "Atosiban as routine first-line tocolysis for all women",
+    "Antenatal corticosteroids",
+    "Magnesium sulfate for fetal neuroprotection",
+    "Erythromycin 250 mg four times daily for 10 days",
+    "Co-amoxiclav for prophylaxis after PPROM",
+    "Fetal fibronectin testing",
+    "Transvaginal ultrasound measurement of cervical length",
+    "Digital vaginal examination as the preferred diagnostic test",
+    "Immediate caesarean birth",
+    "Betamimetic (e.g. terbutaline infusion) as first-line tocolysis",
+    "Bed rest and hydration alone"
+  ],
+  stems:[
+    { q:"A woman at 29 weeks is in diagnosed preterm labour with intact membranes, and tocolysis is appropriate to allow steroid cover and in-utero transfer. Which drug is first-line?",
+      a:0, why:"NICE NG25 recommends nifedipine as the first-line tocolytic when tocolysis is appropriate (generally between 26+0 and 33+6 weeks, considering clinical circumstances); atosiban is an alternative if nifedipine is contraindicated." },
+    { q:"A woman at 28 weeks is in established preterm labour and birth is expected within 24 hours. Which treatment should be offered for fetal neuroprotection?",
+      a:3, why:"NICE NG25: offer magnesium sulfate for fetal neuroprotection to women at 23+0 to 29+6 weeks in established preterm labour or having a planned preterm birth within 24 hours, and consider it at 30+0 to 33+6 weeks. A 4 g IV bolus is followed by 1 g/hour until birth or for 24 hours." },
+    { q:"A woman has confirmed preterm prelabour rupture of membranes at 30 weeks and is not in labour. Which antibiotic prophylaxis does NICE recommend?",
+      a:4, why:"NICE NG25 recommends erythromycin 250 mg four times daily for 10 days (or until labour, if sooner) as prophylaxis after PPROM, as it prolongs latency and improves neonatal outcomes." },
+    { q:"Which antibiotic should be AVOIDED as prophylaxis after preterm prelabour rupture of membranes because of an association with neonatal necrotising enterocolitis?",
+      a:5, why:"Co-amoxiclav should be avoided for PPROM prophylaxis because the ORACLE trial showed an association with neonatal necrotising enterocolitis (NICE NG25)." },
+    { q:"A woman at 31 weeks presents with tightenings but the diagnosis of preterm labour is uncertain on clinical assessment. Which test does NICE use (between 26+0 and 33+6 weeks) to help decide on admission and treatment when the diagnosis is uncertain?",
+      a:7, why:"NICE NG25 recommends transvaginal ultrasound measurement of cervical length as the first diagnostic step when preterm labour is suspected at 26+0 to 33+6 weeks: a length of 15 mm or less supports the diagnosis. Fetal fibronectin is used if transvaginal ultrasound is not available or not acceptable." }
+  ]},
+/* ============ THEME 14 ============ */
+{ title:"Sepsis in pregnancy and the puerperium",
+  instr:"For each scenario, choose the single most appropriate action from the option list.",
+  source:"RCOG Green-top Guideline 64 — Bacterial Sepsis in Pregnancy and following Childbirth",
+  options:[
+    "Take blood cultures before starting antibiotics",
+    "Measure serum lactate",
+    "Give IV broad-spectrum antibiotics within 1 hour of recognition",
+    "Give high-flow oxygen and IV fluid resuscitation",
+    "Monitor hourly urine output with a catheter",
+    "Escalate to critical care",
+    "Source control — e.g. evacuation of retained products of conception",
+    "CT imaging to identify the source of infection",
+    "Discharge home with oral antibiotics and safety-netting advice",
+    "Delay antibiotics until culture results return",
+    "Give paracetamol and reassess in 24 hours",
+    "Start therapeutic anticoagulation"
+  ],
+  stems:[
+    { q:"A postpartum woman is recognised as having suspected sepsis. Before antibiotics are given (without delaying them), which investigation should be taken?",
+      a:0, why:"Blood cultures should be taken before antibiotic administration wherever possible, as part of the 'Sepsis Six', but must not delay antibiotics, which should be given within 1 hour of recognition of sepsis (RCOG GTG 64)." },
+    { q:"Which blood test is used in GTG 64 to assess tissue perfusion and stratify severity, with a level of 4 mmol/L or more indicating severe sepsis requiring urgent senior and critical care input?",
+      a:1, why:"Serum lactate is a key marker in sepsis: a lactate of 2 mmol/L or more is abnormal, and 4 mmol/L or more despite fluid resuscitation indicates severe sepsis/septic shock physiology needing escalation (RCOG GTG 64)." },
+    { q:"Within what timeframe should intravenous broad-spectrum antibiotics be administered once sepsis in pregnancy is recognised?",
+      a:2, why:"Antibiotics should be given within 1 hour of recognition of sepsis (the 'golden hour'), following local antimicrobial policy and microbiology advice; delays increase mortality (RCOG GTG 64)." },
+    { q:"A woman with postpartum sepsis remains hypotensive with a lactate of 5 mmol/L despite fluid resuscitation and antibiotics. What is the appropriate escalation?",
+      a:5, why:"Refractory hypotension and raised lactate despite resuscitation indicate septic shock; the woman needs urgent critical care involvement, vasopressor support and consultant-led care (RCOG GTG 64)." },
+    { q:"A woman 5 days after birth has sepsis, and ultrasound shows retained products of conception in the uterus. Alongside resuscitation and antibiotics, what definitive step addresses the cause?",
+      a:6, why:"Source control is a cornerstone of sepsis management: retained products of conception acting as the septic focus require evacuation (with senior involvement and antibiotic cover), just as an abscess requires drainage (RCOG GTG 64)." }
+  ]},
+/* ============ THEME 15 ============ */
+{ title:"Placenta praevia, accreta and antepartum haemorrhage",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"RCOG Green-top Guideline 27 (placenta praevia and accreta) and GTG 63 (antepartum haemorrhage)",
+  options:[
+    "Digital vaginal examination to confirm the diagnosis",
+    "Transvaginal ultrasound to localise the placenta",
+    "Anti-D immunoglobulin for a RhD-negative woman",
+    "Antenatal corticosteroids",
+    "Planned caesarean birth at 36+0 to 37+0 weeks",
+    "Planned caesarean birth at 39+0 weeks",
+    "MRI to assess suspected placenta accreta spectrum",
+    "Referral to a specialist placenta accreta spectrum centre",
+    "Tocolysis for ongoing heavy bleeding",
+    "Induction of labour at term for a low-lying placenta 25 mm from the os",
+    "Discharge with no follow-up imaging",
+    "Amniocentesis"
+  ],
+  stems:[
+    { q:"A woman at 32 weeks presents with painless vaginal bleeding and placenta praevia has not been excluded. Which examination must NOT be performed?",
+      a:0, why:"Digital vaginal examination must never be performed when placenta praevia is possible until the placental site is known, because it can provoke catastrophic haemorrhage. Placental localisation is by ultrasound, and transvaginal ultrasound is safe and more accurate than transabdominal scanning (RCOG GTG 27 / GTG 63)." },
+    { q:"A RhD-negative woman has an episode of antepartum haemorrhage at 30 weeks. Which prophylactic treatment should be given (within 72 hours of the sensitising event)?",
+      a:2, why:"Anti-D immunoglobulin should be offered to RhD-negative women after antepartum haemorrhage/sensitising events, with a Kleihauer test to guide the dose at gestations of 20 weeks or more (RCOG GTG 63 and anti-D prophylaxis guidance)." },
+    { q:"A woman has asymptomatic placenta praevia confirmed in the third trimester with no bleeding episodes and no other complications. When does GTG 27 recommend planned caesarean birth?",
+      a:4, why:"For uncomplicated placenta praevia, RCOG GTG 27 recommends planned caesarean birth between 36+0 and 37+0 weeks; earlier birth is planned if there are risk factors for preterm birth or bleeding, and accreta suspicion changes the plan entirely." },
+    { q:"A woman with two previous caesarean births has an anterior placenta praevia with ultrasound features suggesting placenta accreta spectrum. Where should her care and birth be planned?",
+      a:7, why:"Women with suspected placenta accreta spectrum should be referred to and deliver in a specialist centre with an experienced multidisciplinary team, blood products and critical care available, because of the very high risk of massive haemorrhage (RCOG GTG 27)." },
+    { q:"Where ultrasound suggests placenta accreta spectrum, which additional imaging is used selectively to assess the depth and topography of invasion and plan surgery?",
+      a:6, why:"MRI is used selectively (not routinely) in suspected placenta accreta spectrum to assess depth and lateral extent of invasion and to help plan surgery; ultrasound by an experienced operator remains the primary diagnostic tool (RCOG GTG 27)." }
+  ]},
+/* ============ THEME 16 ============ */
+{ title:"Fetal growth restriction and the small fetus",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"RCOG Green-top Guideline 31 — Investigation and Management of the Small-for-Gestational-Age Fetus",
+  options:[
+    "Umbilical artery Doppler as the primary surveillance tool",
+    "Cardiotocography as the sole method of surveillance",
+    "Middle cerebral artery Doppler",
+    "Ductus venosus Doppler",
+    "Uterine artery Doppler at 20–24 weeks",
+    "Aspirin 150 mg at night from 12 weeks",
+    "Serial symphysis–fundal height measurement plotted on a customised chart",
+    "Referral to fetal medicine for assessment, including infection and karyotype considerations",
+    "Amniocentesis for karyotyping in all SGA fetuses",
+    "Bed rest for the remainder of pregnancy",
+    "Delivery at 34 weeks for every SGA fetus",
+    "Reassurance with no surveillance"
+  ],
+  stems:[
+    { q:"A fetus is identified as small for gestational age at 34 weeks. Which investigation is the primary surveillance tool that reduces perinatal morbidity and mortality in the SGA fetus?",
+      a:0, why:"Umbilical artery Doppler is the primary surveillance investigation in the SGA fetus and reduces perinatal morbidity and mortality; its frequency depends on the Doppler pattern, and delivery timing is guided largely by it (RCOG GTG 31)." },
+    { q:"In early-onset fetal growth restriction (before 32 weeks) with absent end-diastolic flow in the umbilical artery, which Doppler is used to stage severity and time delivery at tertiary level?",
+      a:3, why:"Ductus venosus Doppler is used in early-onset FGR with umbilical artery abnormalities to assess fetal acid–base status and time delivery; absent or reversed a-wave is associated with acidaemia and stillbirth risk (RCOG GTG 31)." },
+    { q:"A woman at high risk of fetal growth restriction has screening at 20–24 weeks. Which Doppler study at this gestation predicts increased risk of early-onset FGR and pre-eclampsia?",
+      a:4, why:"Uterine artery Doppler at 20–24 weeks is used to stratify risk in women with major risk factors: an abnormal result (mean pulsatility index above the 95th centile and/or bilateral notching) identifies women needing serial growth surveillance (RCOG GTG 31)." },
+    { q:"A woman had a previous pregnancy complicated by severe early-onset pre-eclampsia and fetal growth restriction. Which prophylactic treatment should she take in this pregnancy?",
+      a:5, why:"Women at high risk of pre-eclampsia (a major risk factor for FGR) should take aspirin 150 mg at night from 12 weeks until birth, which reduces the incidence of preterm pre-eclampsia and associated FGR (RCOG GTG 31, consistent with NICE NG133 prophylaxis)." },
+    { q:"A fetus is severely small (estimated weight below the 3rd centile) with onset before 28 weeks and a normal umbilical artery Doppler. What referral is appropriate to look for underlying causes?",
+      a:7, why:"Severe early-onset SGA warrants referral to a fetal medicine specialist for detailed assessment, including consideration of fetal infection screening and karyotyping, particularly where structural anomalies coexist or the Doppler is normal (RCOG GTG 31)." }
+  ]},
+/* ============ THEME 17 ============ */
+{ title:"Multiple pregnancy — twins",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"NICE NG137 — Twin and triplet pregnancy",
+  options:[
+    "Determine chorionicity by ultrasound at 11+0 to 13+6 weeks (lambda and T signs)",
+    "Fortnightly ultrasound scans from 16 weeks until birth",
+    "Growth scans at 20, 24, 28, 32 and 36 weeks",
+    "Planned birth at 37+0 weeks",
+    "Planned birth at 36+0 weeks",
+    "Planned birth at 32+0 to 33+6 weeks by caesarean",
+    "Planned birth at 38+0 to 38+6 weeks",
+    "Screen for twin–twin transfusion syndrome at every scan from 16 weeks",
+    "Routine caesarean for all dichorionic twins",
+    "Cervical length screening for all twin pregnancies",
+    "Aspirin only if there are no other risk factors",
+    "Monthly scans from booking for dichorionic twins"
+  ],
+  stems:[
+    { q:"A woman has a twin pregnancy confirmed at her 12-week scan. What is the single most important determination to make at this scan, as it dictates the whole surveillance plan?",
+      a:0, why:"Chorionicity should be determined by ultrasound at 11+0 to 13+6 weeks using the lambda (dichorionic) and T (monochorionic) signs and membrane thickness; accuracy falls later in pregnancy, and chorionicity determines monitoring intensity and birth planning (NICE NG137)." },
+    { q:"A woman has an uncomplicated monochorionic diamniotic twin pregnancy. How often should ultrasound monitoring be performed from 16 weeks?",
+      a:1, why:"Monochorionic twins need fortnightly scans from 16 weeks until birth, including assessment for twin–twin transfusion syndrome (membrane folding, deepest vertical pools, bladder filling and Dopplers) (NICE NG137)." },
+    { q:"A woman has an uncomplicated dichorionic diamniotic twin pregnancy and both twins are growing normally. When should planned birth be offered?",
+      a:3, why:"NICE NG137 advises offering planned birth at 37+0 weeks for uncomplicated dichorionic diamniotic twins; continuing beyond 37+6 weeks increases perinatal risk." },
+    { q:"A woman has an uncomplicated monochorionic diamniotic twin pregnancy. When should planned birth be offered?",
+      a:4, why:"Planned birth is offered at 36+0 weeks for uncomplicated monochorionic diamniotic twins (after a course of corticosteroids has been considered), reflecting the higher risk of late stillbirth in monochorionic twins (NICE NG137)." },
+    { q:"A woman has an uncomplicated monochorionic monoamniotic twin pregnancy. When, and by what mode, should birth be planned?",
+      a:5, why:"Monochorionic monoamniotic twins should be offered planned caesarean birth at 32+0 to 33+6 weeks because of the risk of cord entanglement and acute transfusion events (NICE NG137)." }
+  ]},
+/* ============ THEME 18 ============ */
+{ title:"Menopause and hormone replacement therapy",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"NICE NG23 — Menopause: diagnosis and management",
+  options:[
+    "Diagnose clinically without laboratory tests (woman over 45 with typical symptoms)",
+    "Measure serum FSH",
+    "Combined HRT — oestrogen plus progestogen",
+    "Oestrogen-only HRT",
+    "Low-dose vaginal oestrogen",
+    "Testosterone supplementation for low sexual desire",
+    "An SSRI, SNRI or gabapentin for vasomotor symptoms when HRT is unsuitable",
+    "Urgent referral — unexplained bleeding on HRT requires endometrial assessment",
+    "Measure serum oestradiol to diagnose menopause",
+    "Stop all HRT at age 60 by rule",
+    "Progestogen-only HRT",
+    "Bone densitometry (DEXA) for every woman at menopause"
+  ],
+  stems:[
+    { q:"A 49-year-old woman has 8 months of irregular periods, hot flushes and night sweats. How should menopause/perimenopause be diagnosed?",
+      a:0, why:"NICE NG23: diagnose perimenopause/menopause clinically in women over 45 with typical symptoms and menstrual change — laboratory tests (including FSH) should not be used to diagnose menopause in this age group." },
+    { q:"A 53-year-old woman with an intact uterus wants HRT for vasomotor symptoms. Which systemic regimen protects the endometrium?",
+      a:2, why:"Women with a uterus must receive a progestogen alongside oestrogen for endometrial protection (combined HRT — sequential or continuous combined depending on menopausal status); unopposed oestrogen increases endometrial cancer risk (NICE NG23)." },
+    { q:"A 54-year-old woman who had a total hysterectomy for benign disease wants HRT. Which systemic regimen is appropriate?",
+      a:3, why:"After hysterectomy there is no endometrium to protect, so oestrogen-only HRT is appropriate (an exception is hysterectomy for endometriosis with residual disease, where combined HRT is usually advised) (NICE NG23)." },
+    { q:"A 57-year-old woman has troublesome vaginal dryness and dyspareunia but no vasomotor symptoms, and does not want systemic treatment. What is first-line?",
+      a:4, why:"Low-dose vaginal oestrogen is first-line for genitourinary symptoms of menopause, can be used long term, and does not require a progestogen; symptoms often recur when it is stopped (NICE NG23)." },
+    { q:"A 43-year-old woman has 6 months of amenorrhoea and vasomotor symptoms and premature ovarian insufficiency is suspected. Which test IS indicated here, unlike in women over 45?",
+      a:1, why:"In women under 45 with suspected menopause/POI, NICE NG23 advises considering an FSH level (and for POI, two raised FSH levels taken 4–6 weeks apart support the diagnosis); this contrasts with women over 45, in whom FSH should not be used diagnostically." }
+  ]},
+/* ============ THEME 19 ============ */
+{ title:"Heavy menstrual bleeding",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"NICE NG88 — Heavy menstrual bleeding: assessment and management",
+  options:[
+    "Levonorgestrel intrauterine system",
+    "Tranexamic acid",
+    "A non-steroidal anti-inflammatory drug (e.g. mefenamic acid)",
+    "Combined hormonal contraception",
+    "Oral norethisterone",
+    "Full blood count",
+    "Endometrial biopsy",
+    "Pelvic ultrasound as first-line imaging for a palpable uterus or pelvic mass",
+    "Endometrial ablation",
+    "Hysterectomy",
+    "Serum ferritin in every woman",
+    "Thyroid function tests in every woman"
+  ],
+  stems:[
+    { q:"A woman with heavy menstrual bleeding, a normal examination and no suspected structural pathology does not wish to conceive in the next year. What is the first-line treatment?",
+      a:0, why:"The levonorgestrel intrauterine system is first-line treatment for HMB where there is no significant pathology and the woman accepts it, reducing menstrual blood loss substantially (NICE NG88)." },
+    { q:"A woman with heavy menstrual bleeding declines all hormonal treatment and intrauterine methods but wants medical therapy for her bleeding days. Which non-hormonal option should be offered?",
+      a:1, why:"Tranexamic acid is a non-hormonal option taken during menstruation for women who decline hormonal treatment; NSAIDs are the alternative non-hormonal choice (and also help dysmenorrhoea) (NICE NG88)." },
+    { q:"Which blood test does NICE NG88 say should be carried out in ALL women presenting with heavy menstrual bleeding?",
+      a:5, why:"A full blood count should be performed in all women with HMB (in parallel with any treatment offered) to detect iron-deficiency anaemia; ferritin is not a routine test for every woman (NICE NG88)." },
+    { q:"A 47-year-old woman has heavy menstrual bleeding with intermenstrual bleeding and risk factors for endometrial pathology. Which investigation is indicated to exclude endometrial disease?",
+      a:6, why:"Endometrial biopsy should be considered/offered at initial assessment in women aged 45 and over, and in younger women with persistent intermenstrual bleeding or risk factors for endometrial pathology or failed treatment (NICE NG88)." },
+    { q:"A woman whose family is complete has heavy menstrual bleeding that has not responded to the levonorgestrel system and medical therapy, and she wishes to avoid hysterectomy. Which surgical option may be suitable if the uterus is not enlarged?",
+      a:8, why:"Endometrial ablation is an option for HMB when medical treatment fails or is declined and the woman does not wish to conceive again; it is generally suitable where the uterus is less than 10 weeks in size without significant fibroid distortion (NICE NG88)." }
+  ]},
+/* ============ THEME 20 ============ */
+{ title:"Recurrent miscarriage — investigation and treatment",
+  instr:"For each scenario, choose the single most appropriate option from the list.",
+  source:"RCOG Green-top Guideline 17 — Recurrent Miscarriage (updated guideline)",
+  options:[
+    "Antiphospholipid antibody screening (lupus anticoagulant, anticardiolipin and anti-beta-2 glycoprotein I antibodies)",
+    "Parental peripheral blood karyotyping",
+    "Pelvic ultrasound (including 3D) to assess the uterine cavity",
+    "Thyroid function tests and thyroid peroxidase antibodies",
+    "Low-dose aspirin plus heparin in pregnancy for antiphospholipid syndrome",
+    "Inherited thrombophilia screening for all women",
+    "Genetic testing of pregnancy tissue (products of conception)",
+    "Cervical cerclage for all women with recurrent miscarriage",
+    "Progesterone for all women with recurrent miscarriage regardless of bleeding",
+    "Hysteroscopic resection of any uterine septum found",
+    "Empirical corticosteroids",
+    "Reassurance with no investigations"
+  ],
+  stems:[
+    { q:"A woman has had three consecutive first-trimester miscarriages. Which blood test is central to the investigation because a positive result changes treatment in the next pregnancy?",
+      a:0, why:"Antiphospholipid syndrome is the treatable cause most strongly linked to recurrent miscarriage; screening comprises lupus anticoagulant, anticardiolipin and anti-β2 glycoprotein I antibodies, positive on two occasions at least 12 weeks apart (RCOG GTG 17)." },
+    { q:"A woman with confirmed antiphospholipid syndrome and recurrent miscarriage becomes pregnant again. What treatment improves live birth rates?",
+      a:4, why:"Women with antiphospholipid syndrome and recurrent miscarriage should be offered low-dose aspirin plus heparin (LMWH) from a positive pregnancy test through pregnancy, which improves live birth rates (RCOG GTG 17)." },
+    { q:"Which imaging is recommended to assess for congenital uterine anomalies (such as a septate uterus) in women with recurrent miscarriage?",
+      a:2, why:"All women with recurrent miscarriage should have assessment of the uterine cavity, with pelvic ultrasound (3D where available) used to diagnose congenital uterine anomalies; MRI/hysteroscopy clarify equivocal findings (RCOG GTG 17)." },
+    { q:"Which screening test is NOT routinely recommended in recurrent miscarriage because a positive result does not change management for most women?",
+      a:5, why:"Routine inherited thrombophilia screening is not recommended in recurrent miscarriage (it is reserved for women with a personal/family history suggesting thrombotic risk, mainly for VTE decisions); by contrast APS testing and uterine assessment are core investigations (RCOG GTG 17)." },
+    { q:"Genetic testing of pregnancy tissue from a woman's third miscarriage shows an unbalanced structural chromosomal rearrangement. Which test should now be offered to the couple?",
+      a:1, why:"Parental karyotyping is indicated when testing of pregnancy tissue shows an unbalanced structural rearrangement (or where tissue testing was not possible after recurrent losses), to identify a balanced translocation in either partner (RCOG GTG 17)." }
+  ]},
+/* ============ THEME 21 ============ */
+{ title:"Shoulder dystocia — manoeuvres",
+  instr:"For each stem, choose the single most appropriate manoeuvre or statement from the option list.",
+  source:"RCOG Green-top Guideline 42 — Shoulder Dystocia",
+  options:[
+    "McRoberts manoeuvre",
+    "Suprapubic pressure",
+    "Fundal pressure",
+    "Episiotomy to allow room for internal manoeuvres",
+    "Delivery of the posterior arm",
+    "Internal rotational manoeuvres (Rubin / Woods screw)",
+    "All-fours (Gaskin) position",
+    "Zavanelli manoeuvre",
+    "Deliberate clavicular fracture",
+    "Traction on the fetal head with a ventouse",
+    "Immediate caesarean birth",
+    "Symphysiotomy"
+  ],
+  stems:[
+    { q:"Shoulder dystocia is diagnosed after birth of the head. What is the first manoeuvre to perform (alongside calling for help and discouraging pushing)?",
+      a:0, why:"The McRoberts manoeuvre (hyperflexion and abduction of the maternal hips) is the first-line manoeuvre, with a success rate of up to around 90%; it flattens the sacral promontory and rotates the symphysis pubis (RCOG GTG 42)." },
+    { q:"Which external pressure is applied (ideally from the side of the fetal back, in a rocking/CPR-style motion) as an adjunct to McRoberts?",
+      a:1, why:"Suprapubic pressure aims to reduce the bisacromial diameter and dislodge the anterior shoulder from behind the symphysis pubis; it is used together with McRoberts and routine axial traction (RCOG GTG 42)." },
+    { q:"Which manoeuvre must NEVER be used in shoulder dystocia because it worsens impaction and is associated with uterine rupture and worse outcomes?",
+      a:2, why:"Fundal pressure is contraindicated in shoulder dystocia: it impacts the anterior shoulder further against the symphysis and is associated with uterine rupture and fetal injury (RCOG GTG 42)." },
+    { q:"McRoberts and suprapubic pressure have failed. The accoucheur performs an internal manoeuvre in which the posterior arm is swept across the chest and delivered. Which manoeuvre is this?",
+      a:4, why:"Delivery of the posterior arm reduces the presenting diameter (replacing the bisacromial diameter with the axillo-acromial diameter) and is one of the internal manoeuvres used when first-line measures fail (RCOG GTG 42, the 'HELPERR' sequence)." },
+    { q:"What is the purpose of an episiotomy in shoulder dystocia?",
+      a:3, why:"An episiotomy does not release the bony impaction itself, but may be needed to create room in the perineum for the operator's hand to perform internal manoeuvres such as delivery of the posterior arm (RCOG GTG 42)." }
+  ]}
+];
+var emq = { sessionThemes: [], themePos: 0, stemIdx: 0, answered: false, correct: 0, attempted: 0, wrong: [] };
+function emqEl(id){ return document.getElementById(id); }
+function emqTotalStems(){ return EMQ_THEMES.reduce(function(s,t){ return s + t.stems.length; }, 0); }
+function emqShow(name){
+  emqEl('emqStart').classList.toggle('hidden', name !== 'start');
+  emqEl('emqSession').classList.toggle('hidden', name !== 'session');
+  emqEl('emqResults').classList.toggle('show', name === 'results');
+}
+function emqUpdateScore(){
+  emqEl('emqScCorrect').textContent = emq.correct;
+  emqEl('emqScAttempted').textContent = emq.attempted;
+  emqEl('emqScPct').textContent = emq.attempted ? Math.round(emq.correct / emq.attempted * 100) + '%' : '—';
+  if (emq.sessionThemes.length){
+    emqEl('emqScTheme').textContent = (emq.themePos + 1) + ' / ' + emq.sessionThemes.length;
+    var total = emq.sessionThemes.reduce(function(s,ti){ return s + EMQ_THEMES[ti].stems.length; }, 0);
+    var done = 0;
+    for (var i = 0; i < emq.themePos; i++) done += EMQ_THEMES[emq.sessionThemes[i]].stems.length;
+    done += emq.stemIdx + (emq.answered ? 1 : 0);
+    emqEl('emqProgressFill').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    emqEl('emqProgressLabel').textContent = 'Theme ' + (emq.themePos + 1) + ' of ' + emq.sessionThemes.length + ' — ' + EMQ_THEMES[emq.sessionThemes[emq.themePos]].title + ' · ' + done + ' of ' + total + ' stems answered';
+  } else {
+    emqEl('emqScTheme').textContent = '–';
+    emqEl('emqProgressFill').style.width = '0%';
+    emqEl('emqProgressLabel').textContent = 'Choose a theme or start the full session to begin.';
+  }
+}
+function emqBuildStart(){
+  var grid = emqEl('emqGrid'); grid.innerHTML = '';
+  EMQ_THEMES.forEach(function(t, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'emq-theme-card';
+    var tt = document.createElement('div'); tt.className = 'tt'; tt.textContent = (i + 1) + '. ' + t.title;
+    var mm = document.createElement('div'); mm.className = 'mm'; mm.textContent = t.stems.length + ' stems · ' + t.options.length + ' options';
+    var ss = document.createElement('div'); ss.className = 'ss'; ss.textContent = t.source;
+    b.appendChild(tt); b.appendChild(mm); b.appendChild(ss);
+    b.addEventListener('click', function(){ emqStartSession([i]); });
+    grid.appendChild(b);
+  });
+  emqEl('emqFullBtn').textContent = 'Start full EMQ session — all ' + EMQ_THEMES.length + ' themes (' + emqTotalStems() + ' stems)';
+}
+function emqStartSession(themeIndices){
+  emq.sessionThemes = themeIndices.slice(); emq.themePos = 0; emq.stemIdx = 0;
+  emq.answered = false; emq.correct = 0; emq.attempted = 0; emq.wrong = [];
+  emqShow('session'); emqRenderTheme();
+}
+function emqCurrentTheme(){ return EMQ_THEMES[emq.sessionThemes[emq.themePos]]; }
+function emqRenderTheme(){
+  var t = emqCurrentTheme();
+  emqEl('emqOptThemeName').textContent = t.title;
+  emqEl('emqKicker').textContent = 'Theme ' + (emq.themePos + 1) + ' of ' + emq.sessionThemes.length;
+  emqEl('emqThemeTitle').textContent = t.title;
+  emqEl('emqThemeInstr').textContent = t.instr;
+  emqEl('emqThemeSource').textContent = t.source;
+  var list = emqEl('emqOptList'); list.innerHTML = '';
+  t.options.forEach(function(o, i){
+    var li = document.createElement('li');
+    var l = document.createElement('span'); l.className = 'letter'; l.textContent = EMQ_LETTERS[i];
+    var tx = document.createElement('span'); tx.textContent = o;
+    li.appendChild(l); li.appendChild(tx); list.appendChild(li);
+  });
+  emqRenderStem();
+}
+function emqRenderStem(){
+  emq.answered = false;
+  var t = emqCurrentTheme(); var stem = t.stems[emq.stemIdx];
+  emqEl('emqStemMeta').textContent = 'Stem ' + (emq.stemIdx + 1) + ' of ' + t.stems.length;
+  emqEl('emqStemQ').textContent = stem.q;
+  var box = emqEl('emqAnswers'); box.innerHTML = '';
+  t.options.forEach(function(o, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    var l = document.createElement('span'); l.className = 'letter'; l.textContent = EMQ_LETTERS[i];
+    var tx = document.createElement('span'); tx.textContent = o;
+    b.appendChild(l); b.appendChild(tx);
+    b.addEventListener('click', function(){ emqAnswer(i); });
+    box.appendChild(b);
+  });
+  var items = emqEl('emqOptList').children;
+  for (var k = 0; k < items.length; k++){ items[k].classList.remove('hl-correct'); items[k].classList.remove('hl-wrong'); }
+  emqEl('emqFeedback').className = 'feedback';
+  emqEl('emqNextBtn').style.display = 'none';
+  emqUpdateScore();
+}
+function emqAnswer(choice){
+  if (emq.answered) return; emq.answered = true;
+  var t = emqCurrentTheme(); var stem = t.stems[emq.stemIdx];
+  emq.attempted++;
+  var isRight = choice === stem.a;
+  if (isRight){ emq.correct++; } else {
+    emq.wrong.push({ themeTitle: t.title, source: t.source, q: stem.q, yours: t.options[choice], correctText: t.options[stem.a], why: stem.why });
+  }
+  var btns = emqEl('emqAnswers').querySelectorAll('.opt');
+  btns.forEach(function(b, i){ b.disabled = true; if (i === stem.a) b.classList.add('correct'); else if (i === choice) b.classList.add('wrong'); });
+  var items = emqEl('emqOptList').children;
+  if (items[stem.a]) items[stem.a].classList.add('hl-correct');
+  if (!isRight && items[choice]) items[choice].classList.add('hl-wrong');
+  var fb = emqEl('emqFeedback');
+  fb.className = 'feedback show ' + (isRight ? 'ok' : 'bad');
+  emqEl('emqFbTitle').textContent = isRight ? '✓ Correct' : '✗ Not quite — the correct answer is highlighted in green';
+  emqEl('emqFbWhy').textContent = stem.why;
+  emqEl('emqFbSource').textContent = 'Source: ' + t.source;
+  var isLastStem = emq.stemIdx >= t.stems.length - 1;
+  var isLastTheme = emq.themePos >= emq.sessionThemes.length - 1;
+  emqEl('emqNextBtn').textContent = isLastStem ? (isLastTheme ? 'See EMQ results' : 'Next theme →') : 'Next stem →';
+  emqEl('emqNextBtn').style.display = 'block';
+  emqUpdateScore();
+}
+function emqNext(){
+  var t = emqCurrentTheme();
+  if (emq.stemIdx < t.stems.length - 1){ emq.stemIdx++; emqRenderStem(); }
+  else if (emq.themePos < emq.sessionThemes.length - 1){ emq.themePos++; emq.stemIdx = 0; emqRenderTheme(); window.scrollTo({top:0, behavior:'smooth'}); }
+  else { emqShowResults(); }
+}
+function emqShowResults(){
+  emqShow('results');
+  var pct = emq.attempted ? Math.round(emq.correct / emq.attempted * 100) : 0;
+  var total = emq.sessionThemes.reduce(function(s,ti){ return s + EMQ_THEMES[ti].stems.length; }, 0);
+  emqEl('emqFinalScore').textContent = pct + '%';
+  emqEl('emqFinalDetail').textContent = emq.correct + ' correct out of ' + emq.attempted + ' attempted (' + total + ' stems in this session)';
+  emqEl('emqWrongCount').textContent = emq.wrong.length;
+  var list = emqEl('emqReviewList'); list.innerHTML = '';
+  emqEl('emqAllCorrect').classList.toggle('hidden', emq.wrong.length > 0);
+  emq.wrong.forEach(function(w){
+    var d = document.createElement('div'); d.className = 'review-item';
+    var p0 = document.createElement('p'); p0.className = 'source'; p0.textContent = w.themeTitle;
+    var p1 = document.createElement('p'); p1.className = 'rq'; p1.textContent = w.q;
+    var p2 = document.createElement('p'); p2.innerHTML = 'Your answer: <span class="yours"></span>'; p2.querySelector('.yours').textContent = w.yours;
+    var p3 = document.createElement('p'); p3.innerHTML = 'Correct answer: <span class="right"></span>'; p3.querySelector('.right').textContent = w.correctText;
+    var p4 = document.createElement('p'); p4.textContent = w.why;
+    var p5 = document.createElement('p'); p5.className = 'source'; p5.textContent = 'Source: ' + w.source;
+    d.appendChild(p0); d.appendChild(p1); d.appendChild(p2); d.appendChild(p3); d.appendChild(p4); d.appendChild(p5);
+    list.appendChild(d);
+  });
+  emqUpdateScore();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function emqReset(){
+  emq.sessionThemes = []; emq.themePos = 0; emq.stemIdx = 0; emq.answered = false;
+  emq.correct = 0; emq.attempted = 0; emq.wrong = [];
+  emqShow('start'); emqUpdateScore();
+}
+emqEl('emqFullBtn').addEventListener('click', function(){ emqStartSession(EMQ_THEMES.map(function(_, i){ return i; })); });
+emqEl('emqNextBtn').addEventListener('click', emqNext);
+emqEl('emqQuitBtn').addEventListener('click', emqShowResults);
+emqEl('emqRestartBtn').addEventListener('click', emqReset);
+emqEl('emqHomeBtn').addEventListener('click', emqReset);
+emqEl('emqAgainBtn').addEventListener('click', emqReset);
+emqBuildStart(); emqUpdateScore();
+</script>
+
+
+
+</body></html>
