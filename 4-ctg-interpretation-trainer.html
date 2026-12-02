@@ -106,7 +106,20 @@
       .src{ font-size:.85rem; color:var(--muted); }
       @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .scorebar .bar i{ transition:none; } }
     </style>
-  </head>
+  <style id="identity">
+/* Visual identity: monitor (accent palette unchanged; clinical content and logic untouched) */
+
+body{background:#f6f4fb}
+h1{display:block;background:linear-gradient(135deg,#2a1350,#5b2a86);color:#fff;padding:16px 20px;border-radius:14px;font-size:24px;line-height:1.25}
+section.card{border-radius:14px;box-shadow:0 6px 22px rgba(42,19,80,.08)}
+.btn{border-radius:10px}
+.opt{border-radius:12px;border-width:2px}
+.scorebar .stat{border-radius:12px}
+.trace-wrap{border-radius:12px;overflow:hidden}
+details.ref{border-radius:12px}
+
+</style>
+</head>
   <body>
     <div class="wrap">
       <div class="disclaimer" role="alert">
