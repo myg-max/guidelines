@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Fetal Growth Chart &amp; EDD Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3f4ea;
+        --surface: #ffffff;
+        --surface-2: #f5f8f6;
+        --ink: #16242a;
+        --muted: #57686e;
+        --line: #d7dfdb;
+        --teal: #566b0e;
+        --teal-dark: #3d4e08;
+        --teal-soft: #eaf0cf;
+        --red: #b02318;
+        --red-bg: #fbeae7;
+        --amber: #7c4a03;
+        --amber-bg: #fdf1dc;
+        --amber-line: #e3b34c;
+        --green: #17663a;
+        --green-bg: #e4f3e8;
+        --orange: #b3540a;
+        --shadow: 0 1px 3px rgba(16, 42, 38, .08), 0 4px 14px rgba(16, 42, 38, .05);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14170c;
+          --surface: #1e2314;
+          --surface-2: #272e1a;
+          --ink: #e8efec;
+          --muted: #9db0aa;
+          --line: #33444a;
+          --teal: #b7d15a;
+          --teal-dark: #d3e58f;
+          --teal-soft: #2c3512;
+          --red: #ff9d94;
+          --red-bg: #3d1f1b;
+          --amber: #f2c877;
+          --amber-bg: #3a2d12;
+          --amber-line: #8a6a25;
+          --green: #8fd6a4;
+          --green-bg: #1d3524;
+          --orange: #f0a35e;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 14px 14px 40px; }
+      .num { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+      /* Disclaimer */
+      .alert {
+        background: var(--amber-bg);
+        border: 1.5px solid var(--amber-line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        font-size: .94rem;
+      }
+      .alert strong { color: var(--amber); text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; display: block; margin-bottom: 2px; }
+
+      header.page { margin: 4px 2px 18px; }
+      header.page h1 { font-size: 1.55rem; line-height: 1.2; margin: 0 0 4px; font-weight: 700; letter-spacing: -.01em; }
+      header.page p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 16px 20px;
+        margin-bottom: 18px;
+      }
+      section.card > h2 { font-size: 1.13rem; margin: 0 0 2px; font-weight: 700; }
+      section.card > .sub { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }
+      h3.block { font-size: .98rem; margin: 18px 0 8px; font-weight: 600; }
+
+      /* Tabs */
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+      .tabs button {
+        appearance: none; border: 1px solid var(--line); background: var(--surface-2);
+        color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .9rem; font-weight: 500;
+        cursor: pointer; min-height: 2.4rem;
+      }
+      .tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .tabs button[aria-selected="true"] { color: #0b201c; } }
+
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid .full { grid-column: 1 / -1; }
+      @media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } .grid .span2 { grid-column: 1 / -1; } }
+      label.field { display: block; font-size: .86rem; font-weight: 500; }
+      label.field span.hint { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; margin-top: 1px; }
+      input[type="date"], input[type="number"], input[type="text"], select {
+        width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; font-size: 1rem;
+        border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+      }
+      input:focus, select:focus, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+      .btn {
+        appearance: none; border: 0; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 600;
+        background: var(--teal); color: #fff; padding: 10px 18px; min-height: 2.75rem; font-size: .98rem;
+      }
+      @media (prefers-color-scheme: dark) { .btn { color: #0b201c; } }
+      .btn.secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+      .btn.danger { background: transparent; color: var(--red); border: 1px solid var(--red); font-weight: 500; }
+      .btn.small { padding: 6px 12px; min-height: 2.25rem; font-size: .88rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+
+      /* EDD results */
+      .edd-results { display: none; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+      .edd-results.show { display: block; }
+      .edd-head { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; }
+      .edd-main .k { font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .edd-main .v { font-size: 1.7rem; font-weight: 700; line-height: 1.15; color: var(--teal-dark); }
+      .stat .k { font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      .stat .v { font-size: 1.15rem; font-weight: 600; }
+      .method-note { color: var(--muted); font-size: .86rem; margin-top: 8px; }
+      table.miles { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .93rem; }
+      table.miles th, table.miles td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.miles th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+      table.miles td.date { white-space: nowrap; font-weight: 500; }
+      .error { display: none; background: var(--red-bg); color: var(--red); border-radius: 8px; padding: 9px 12px; font-size: .9rem; margin-top: 12px; }
+      .error.show { display: block; }
+
+      /* Growth */
+      .mode-note { font-size: .88rem; color: var(--muted); margin: 6px 0 0; }
+      .efw-preview { display: none; margin-top: 12px; background: var(--teal-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
+      .efw-preview.show { display: block; }
+      .efw-preview .big { font-size: 1.25rem; font-weight: 700; }
+      .result-banner { display: none; margin-top: 16px; border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--line); }
+      .result-banner.show { display: block; }
+      .result-banner .centile-big { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+      .result-banner .cat { font-weight: 600; font-size: 1.02rem; }
+      .result-banner p.detail { margin: 4px 0 0; font-size: .92rem; }
+      .tone-red { background: var(--red-bg); border-color: var(--red); }
+      .tone-red .centile-big, .tone-red .cat { color: var(--red); }
+      .tone-amber { background: var(--amber-bg); border-color: var(--amber-line); }
+      .tone-amber .centile-big, .tone-amber .cat { color: var(--amber); }
+      .tone-green { background: var(--green-bg); border-color: var(--green); }
+      .tone-green .centile-big, .tone-green .cat { color: var(--green); }
+      .tone-orange { background: var(--amber-bg); border-color: var(--orange); }
+      .tone-orange .centile-big, .tone-orange .cat { color: var(--orange); }
+
+      .pointers { display: none; margin-top: 14px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 6px; background: var(--surface-2); }
+      .pointers.show { display: block; }
+      .pointers h3 { margin: 0 0 6px; font-size: .95rem; }
+      .pointers ul { margin: 0 0 8px; padding-left: 20px; }
+      .pointers li { margin-bottom: 5px; font-size: .92rem; }
+
+      .chart-box { margin-top: 18px; }
+      .chart-box svg { width: 100%; height: auto; display: block; }
+      .chart-empty { border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 26px 16px; text-align: center; color: var(--muted); font-size: .93rem; }
+      .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .82rem; color: var(--muted); margin-top: 8px; }
+      .legend b { color: var(--ink); font-weight: 600; }
+
+      table.series { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9rem; }
+      table.series th, table.series td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.series th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+      table.series td.r, table.series th.r { text-align: right; }
+      .chip { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+      .chip.red { background: var(--red-bg); color: var(--red); }
+      .chip.amber { background: var(--amber-bg); color: var(--amber); }
+      .chip.green { background: var(--green-bg); color: var(--green); }
+      .chip.orange { background: var(--amber-bg); color: var(--orange); }
+      .del-btn { appearance: none; background: none; border: 0; color: var(--red); font: inherit; font-size: .85rem; cursor: pointer; padding: 6px 8px; min-height: 2.25rem; }
+      @media (max-width: 560px) {
+        table.series thead { display: none; }
+        table.series, table.series tbody, table.series tr, table.series td { display: block; width: 100%; }
+        table.series tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+        table.series td { border: 0; padding: 2px 6px; text-align: left !important; }
+      }
+      .storage-note { font-size: .86rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin-top: 14px; }
+      .confirm-row { display: none; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; font-size: .92rem; }
+      .confirm-row.show { display: flex; }
+
+      /* Reference */
+      .ref-scroll { overflow-x: auto; }
+      table.ref { border-collapse: collapse; font-size: .85rem; width: 100%; }
+      table.ref th, table.ref td { padding: 5px 5px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+      table.ref th:first-child, table.ref td:first-child { text-align: left; }
+      table.ref th { font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; }
+      .links { list-style: none; padding: 0; margin: 8px 0 0; }
+      .links li { margin-bottom: 8px; font-size: .93rem; }
+      .links a { color: var(--teal); font-weight: 500; }
+      .fineprint { font-size: .85rem; color: var(--muted); }
+      .fineprint p { margin: 6px 0; }
+      footer.page { text-align: center; color: var(--muted); font-size: .9rem; padding: 10px 0 4px; }
+      footer.page .credit { font-weight: 600; color: var(--ink); }
+    
+      .byline{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+      .std-pick{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 14px}
+      .std-pick select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
+      .std-note{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="alert" role="note">
+        <strong>Clinician disclaimer</strong>
+        This tool is a clinical aid only. It does not replace clinical judgement, a formal ultrasound report, or your local protocol. Estimated fetal weight has an inherent error of roughly ±10–15%, and all dates and centiles must be verified against the clinical picture before any management decision.
+      </div>
+
+      <header class="page">
+        <h1>Fetal Growth Chart &amp; EDD Calculator</h1>
+        <p class="byline"><strong>By Dr. Mostafa ElGendy - MRCOG</strong> · Last reviewed: December 2026 · Growth centiles per Hadlock 1991; dating per NICE NG201; term definitions per NICE NG207; SGA pointers per RCOG GTG 31 (2024, corrected July 2026).</p>
+        <p>Dating by LMP, crown–rump length, conception / IVF, or known gestation — with serial estimated fetal weight plotted on Hadlock (default) or INTERGROWTH-21st centiles.</p>
+      </header>
+
+      <!-- ============ SECTION 1: EDD ============ -->
+      <section class="card" aria-labelledby="edd-h">
+        <h2 id="edd-h">1 · EDD &amp; gestation calculator</h2>
+        <p class="sub">Choose how the pregnancy is dated. Everything else — current gestation, trimester and milestone dates — follows from the EDD.</p>
+
+        <div class="tabs" role="tablist" aria-label="Dating method">
+          <button type="button" role="tab" id="tab-lmp" aria-selected="true" data-method="lmp">Last period (LMP)</button>
+          <button type="button" role="tab" id="tab-crl" aria-selected="false" data-method="crl">Dating scan (CRL)</button>
+          <button type="button" role="tab" id="tab-ivf" aria-selected="false" data-method="ivf">Conception / IVF</button>
+          <button type="button" role="tab" id="tab-ga" aria-selected="false" data-method="ga">Known gestation</button>
+        </div>
+
+        <div id="panel-lmp">
+          <div class="grid">
+            <label class="field span2">First day of last menstrual period
+              <span class="hint">Naegele's rule: EDD = LMP + 280 days (assumes a 28-day cycle).</span>
+              <input type="date" id="lmp-date" />
+            </label>
+          </div>
+        </div>
+
+        <div id="panel-crl" hidden>
+          <div class="grid">
+            <label class="field">Date of dating scan
+              <input type="date" id="crl-date" />
+            </label>
+            <label class="field">Crown–rump length (mm)
+              <span class="hint">INTERGROWTH-21st CRL dating equation (Papageorghiou 2014), CRL 15–95 mm. NICE NG201 uses CRL between 10+0 and 13+6, and head circumference if CRL is above 84 mm.</span>
+              <input type="number" id="crl-mm" inputmode="decimal" min="3" max="100" step="0.1" placeholder="e.g. 62" />
+            </label>
+          </div>
+        </div>
+
+        <div id="panel-ivf" hidden>
+          <div class="grid">
+            <label class="field">Event
+              <select id="ivf-type">
+                <option value="conception">Conception date (natural / IUI)</option>
+                <option value="et3">IVF — day-3 embryo transfer</option>
+                <option value="et5">IVF — day-5 blastocyst transfer</option>
+              </select>
+            </label>
+            <label class="field">Date of conception / transfer
+              <span class="hint">EDD = conception + 266 days; transfer dates are adjusted back by the embryo's age.</span>
+              <input type="date" id="ivf-date" />
+            </label>
+          </div>
+        </div>
+
+        <div id="panel-ga" hidden>
+          <div class="grid">
+            <label class="field">Gestation today — weeks
+              <input type="number" id="ga-weeks" inputmode="numeric" min="0" max="45" step="1" placeholder="e.g. 24" />
+            </label>
+            <label class="field">— and days
+              <input type="number" id="ga-days" inputmode="numeric" min="0" max="6" step="1" placeholder="0–6" />
+            </label>
+          </div>
+          <p class="mode-note">Use when the gestation is already established (e.g. from a previous scan report). EDD = today + (280 − gestation in days).</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="edd-calc">Calculate EDD</button>
+        </div>
+        <div class="error" id="edd-error" role="alert"></div>
+
+        <div class="edd-results" id="edd-results" aria-live="polite">
+          <div class="edd-head">
+            <div class="edd-main">
+              <div class="k">Estimated date of delivery</div>
+              <div class="v" id="edd-value">—</div>
+            </div>
+            <div class="stat"><div class="k">Gestation today</div><div class="v num" id="edd-ga">—</div></div>
+            <div class="stat"><div class="k">Trimester</div><div class="v" id="edd-trimester">—</div></div>
+            <div class="stat"><div class="k">Time to EDD</div><div class="v num" id="edd-remaining">—</div></div>
+          </div>
+          <p class="method-note" id="edd-method-note"></p>
+          <table class="miles">
+            <thead><tr><th>Milestone</th><th>Gestation</th><th>Date</th></tr></thead>
+            <tbody id="edd-milestones"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 2: GROWTH ============ -->
+      <section class="card" aria-labelledby="growth-h">
+        <h2 id="growth-h">2 · Fetal growth chart</h2>
+        <p class="sub">Add each growth scan below. Points are plotted against the selected estimated fetal weight centiles (3rd, 10th, 50th, 90th, 97th) so serial growth and velocity can be seen on one chart.</p>
+        <div class="std-pick"><label for="std-sel"><strong>Centile standard</strong></label>
+          <select id="std-sel"><option value="hadlock">Hadlock 1991 (default)</option><option value="ig21">INTERGROWTH-21st (not supported by NHS England since Dec 2025)</option></select>
+          <p class="std-note" id="std-note"></p></div>
+        
+
+        <div class="grid">
+          <label class="field span2">Pregnancy label (optional — initials or hospital number)
+            <input type="text" id="preg-label" placeholder="e.g. A.B. — G2P1" autocomplete="off" />
+          </label>
+          <label class="field">Date of scan
+            <input type="date" id="m-date" />
+          </label>
+          <label class="field">Gestation at scan
+            <span class="hint" id="ga-hint">Weeks + days on the scan date.</span>
+            <span style="display:flex; gap:6px;">
+              <input type="number" id="m-weeks" inputmode="numeric" min="14" max="42" step="1" placeholder="Weeks" aria-label="Gestation weeks" />
+              <input type="number" id="m-days" inputmode="numeric" min="0" max="6" step="1" placeholder="Days" aria-label="Gestation days" />
+            </span>
+          </label>
+        </div>
+        <div class="actions" style="margin-top:8px;">
+          <button type="button" class="btn secondary small" id="ga-from-edd">Fill gestation from EDD (Section 1)</button>
+        </div>
+
+        <h3 class="block">Estimated fetal weight</h3>
+        <div class="tabs" role="tablist" aria-label="EFW entry method">
+          <button type="button" role="tab" id="tab-efwdirect" aria-selected="true" data-efwmode="direct">Enter EFW directly</button>
+          <button type="button" role="tab" id="tab-efwbiom" aria-selected="false" data-efwmode="biometry">Calculate from biometry (Hadlock)</button>
+        </div>
+
+        <div id="efw-direct">
+          <div class="grid">
+            <label class="field span2">Estimated fetal weight (grams) — from the scan report
+              <input type="number" id="m-efw" inputmode="numeric" min="100" max="7000" step="1" placeholder="e.g. 1450" />
+            </label>
+          </div>
+        </div>
+
+        <div id="efw-biometry" hidden>
+          <div class="grid">
+            <label class="field">Abdominal circumference — AC (mm)
+              <input type="number" class="biom" id="b-ac" inputmode="decimal" min="50" max="450" step="0.1" placeholder="mm" />
+            </label>
+            <label class="field">Head circumference — HC (mm)
+              <input type="number" class="biom" id="b-hc" inputmode="decimal" min="60" max="400" step="0.1" placeholder="mm" />
+            </label>
+            <label class="field">Femur length — FL (mm)
+              <input type="number" class="biom" id="b-fl" inputmode="decimal" min="10" max="100" step="0.1" placeholder="mm" />
+            </label>
+            <label class="field">Biparietal diameter — BPD (mm)
+              <input type="number" class="biom" id="b-bpd" inputmode="decimal" min="15" max="120" step="0.1" placeholder="mm" />
+            </label>
+          </div>
+          <p class="mode-note">Hadlock formula (measurements converted to cm). With all four measurements the four-parameter Hadlock IV equation is used; with fewer, the matching Hadlock equation for the available combination. AC and FL are the minimum needed.</p>
+          <div class="efw-preview" id="efw-preview" aria-live="polite"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="add-point">Add measurement to chart</button>
+        </div>
+        <div class="error" id="growth-error" role="alert"></div>
+
+        <div class="result-banner" id="result-banner" aria-live="polite"></div>
+        <div class="pointers" id="pointers"></div>
+
+        <div class="chart-box" id="chart-box">
+          <div class="chart-empty" id="chart-empty">No measurements yet. Add the first growth scan above and the centile chart will appear here.</div>
+          <div id="chart-holder"></div>
+          <div class="legend" id="chart-legend" hidden>
+            <span><b>—</b> 50th centile</span>
+            <span><b>– –</b> 10th / 90th centiles</span>
+            <span><b>···</b> 3rd / 97th centiles</span>
+            <span>Shaded band = 10th–90th centile</span>
+            <span><b>●</b> this pregnancy's measurements</span>
+          </div>
+        </div>
+
+        <div id="series-wrap" hidden>
+          <h3 class="block">Serial measurements</h3>
+          <table class="series">
+            <thead><tr><th>Date</th><th>Gestation</th><th class="r">EFW</th><th>Centile</th><th>Growth velocity</th><th></th></tr></thead>
+            <tbody id="series-body"></tbody>
+          </table>
+        </div>
+
+        <div class="storage-note">
+          <strong>Stored on this device only.</strong> The measurement series and pregnancy label are saved in this browser's local storage on this device — nothing is sent to any server. Clearing the browser's site data, or using the button below, removes them permanently.
+        </div>
+        <div class="actions">
+          <button type="button" class="btn danger small" id="clear-series">Clear the whole series</button>
+        </div>
+        <div class="confirm-row" id="clear-confirm">
+          <span>Delete all saved measurements for this pregnancy? This cannot be undone.</span>
+          <button type="button" class="btn danger small" id="clear-yes">Yes, delete all</button>
+          <button type="button" class="btn secondary small" id="clear-no">Keep them</button>
+        </div>
+      </section>
+
+      <!-- ============ SECTION 3: REFERENCE ============ -->
+      <section class="card" aria-labelledby="ref-h">
+        <h2 id="ref-h">3 · Reference — EFW centiles: <span id="ref-std-name">Hadlock (1991)</span></h2>
+        <p class="sub" id="ref-sub"></p>
+        <div class="ref-scroll">
+          <table class="ref">
+            <thead><tr><th>Week</th><th>3rd</th><th>10th</th><th>50th</th><th>90th</th><th>97th</th></tr></thead>
+            <tbody id="ref-body"></tbody>
+          </table>
+        </div>
+
+        <h3 class="block">Sources &amp; official links</h3>
+        <ul class="links">
+          <li><a href="https://obgyn.utoronto.ca/sites/default/files/Hadlock%20Growth%20Chart-Radiology-1991.pdf" target="_blank" rel="noopener">Hadlock FP, Harrist RB, Martinez-Poyer J. In utero analysis of fetal growth: a sonographic weight standard. Radiology 1991;181:129-133</a> — source of the Hadlock centiles (Table 1) and the 50th centile equation.</li>
+          <li><a href="https://doi.org/10.1111/1471-0528.70291" target="_blank" rel="noopener">Correction to RCOG Green-top Guideline No. 31 (BJOG, July 2026)</a> — NHS England asked maternity units in England to stop using INTERGROWTH-21st EFW charts; Hadlock, WHO, FMF and GROW are the supported standards.</li>
+          <li><a href="https://www.rcog.org.uk/news/rcog-the-investigation-and-management-of-the-small-for-gestational-age-fetus-green-top-guideline-update/" target="_blank" rel="noopener">RCOG announcement of the GTG 31 update (21 July 2026)</a></li>
+          <li><a href="https://www.rcog.org.uk/gtg31" target="_blank" rel="noopener">RCOG Green-top Guideline No. 31 — Investigation and Care of a Small-for-Gestational-Age Fetus and a Growth Restricted Fetus</a> — source of the management pointers shown for measurements below the 10th centile.</li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5516164/" target="_blank" rel="noopener">Stirnemann J et al. INTERGROWTH-21st estimated fetal weight standards. Ultrasound Obstet Gynecol 2017;49:478-486</a> — optional standard, source of the lambda / mu / sigma equations.</li>
+          <li><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NICE NG201 — Antenatal care (dating scan: CRL 10+0 to 13+6; head circumference if CRL above 84 mm)</a></li>
+          <li><a href="https://www.nice.org.uk/guidance/ng207" target="_blank" rel="noopener">NICE NG207 — Inducing labour (induction from 41+0; post-term is 42+0 or over)</a></li>
+        </ul>
+        <div class="fineprint">
+          <p><strong>Methods.</strong> Dating: Naegele's rule (LMP + 280 days); INTERGROWTH-21st CRL equation, GA (days) = 40.9041 + 3.21585 x sqrt(CRL) + 0.348956 x CRL (Papageorghiou et al., 2014); conception + 266 days, with embryo-transfer dates adjusted for embryo age. EFW from biometry: Hadlock equations (Hadlock et al., 1985), measurements in cm. Hadlock centiles: 50th centile ln(weight) = 0.578 + 0.332 x MA - 0.00354 x MA squared; the 3rd, 10th, 90th and 97th centiles are 0.75, 0.83, 1.17 and 1.25 times the 50th, which reproduces the published Table 1 values. A centile for a measured EFW is interpolated between those lines. The Hadlock table is printed to 40 weeks; values from 40+1 to 40+6 are extrapolated from the same equation.</p>
+          <p><strong>Please note:</strong> Hadlock is the default because NHS England asked English maternity units to stop using INTERGROWTH-21st EFW charts (December 2025), and RCOG GTG 31 was corrected in July 2026 to list Hadlock, WHO, FMF and GROW as supported. RCOG does not recommend one over the others, so always follow your own unit's current chart and protocol. INTERGROWTH-21st remains selectable for comparison only.</p>
+        </div>
+      </section>
+
+      <footer class="page">
+        <div class="credit">Made by Dr. Mostafa ElGendy - MRCOG</div>
+        <div>Fetal Growth Chart &amp; EDD Calculator — a clinical aid for doctors. Verify all results before acting on them.</div>
+      </footer>
+    </div>
+
+    <script>
+    (function () {
+      "use strict";
+
+      /* ---------- date utilities (all UTC, day precision) ---------- */
+      var DAY = 86400000;
+      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      var MONTHS_L = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var WDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+      function parseDateInput(v) {
+        if (!v) return null;
+        var p = v.split("-");
+        if (p.length !== 3) return null;
+        var t = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+        return isNaN(t) ? null : t;
+      }
+      function toISODate(t) {
+        var d = new Date(t);
+        function z(n) { return (n < 10 ? "0" : "") + n; }
+        return d.getUTCFullYear() + "-" + z(d.getUTCMonth() + 1) + "-" + z(d.getUTCDate());
+      }
+      function todayUTC() {
+        var n = new Date();
+        return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+      }
+      function fmtDate(t) {
+        var d = new Date(t);
+        return WDAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS_L[d.getUTCMonth()] + " " + d.getUTCFullYear();
+      }
+      function fmtShort(t) {
+        var d = new Date(t);
+        return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()];
+      }
+      function gaString(days) {
+        days = Math.round(days);
+        var w = Math.floor(days / 7), d = days - w * 7;
+        return w + "+" + d + " weeks";
+      }
+      function gaShort(days) {
+        days = Math.round(days);
+        return Math.floor(days / 7) + "+" + (days % 7);
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function num(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? null : v;
+      }
+
+      /* ---------- INTERGROWTH-21st EFW standard (Stirnemann et al. 2017, Table 2) ---------- */
+      function igLambda(ga) { return -4.257629 - 2162.234 / (ga * ga) + 0.0002301829 * Math.pow(ga, 3); }
+      function igMu(ga) { return 4.956737 + 0.0005019687 * Math.pow(ga, 3) - 0.0001227065 * Math.pow(ga, 3) * Math.log(ga); }
+      function igSigma(ga) { return 0.0001 * (-6.997171 + 0.057559 * Math.pow(ga, 3) - 0.01493946 * Math.pow(ga, 3) * Math.log(ga)); }
+
+      var ZVAL = { 3: -1.8807936, 10: -1.2815516, 50: 0, 90: 1.2815516, 97: 1.8807936 };
+      function ig21Efw(gaWeeks, centile) {
+        var L = igLambda(gaWeeks), M = igMu(gaWeeks), S = igSigma(gaWeeks), z = ZVAL[centile];
+        if (z === 0) return Math.exp(M);
+        return Math.exp(M * Math.pow(1 + z * S * L, 1 / L));
+      }
+
+      /* ---------- Hadlock 1991 EFW standard (Radiology 1991;181:129-133) ---------- */
+      /* 50th: ln W = 0.578 + 0.332 MA - 0.00354 MA^2. Published percentile lines are fixed multiples of the 50th: 3rd 0.75, 10th 0.83, 90th 1.17, 97th 1.25 (reproduces Table 1 to the gram). */
+      var HAD_MULT = { 3: 0.75, 10: 0.83, 50: 1, 90: 1.17, 97: 1.25 };
+      function hadMedian(ga) { return Math.exp(0.578 + 0.332 * ga - 0.00354 * ga * ga); }
+      function hadEfw(ga, centile) { return hadMedian(ga) * HAD_MULT[centile]; }
+      var HAD_PTS = [[-1.8807936, 0.75], [-1.2815516, 0.83], [0, 1], [1.2815516, 1.17], [1.8807936, 1.25]];
+      function hadCentile(ga, efw) {
+        var r = efw / hadMedian(ga), z, i;
+        if (r <= HAD_PTS[0][1]) { z = HAD_PTS[0][0] + (r - HAD_PTS[0][1]) * (HAD_PTS[1][0] - HAD_PTS[0][0]) / (HAD_PTS[1][1] - HAD_PTS[0][1]); }
+        else if (r >= HAD_PTS[4][1]) { z = HAD_PTS[4][0] + (r - HAD_PTS[4][1]) * (HAD_PTS[4][0] - HAD_PTS[3][0]) / (HAD_PTS[4][1] - HAD_PTS[3][1]); }
+        else { for (i = 0; i < 4; i++) { if (r <= HAD_PTS[i + 1][1]) { z = HAD_PTS[i][0] + (r - HAD_PTS[i][1]) * (HAD_PTS[i + 1][0] - HAD_PTS[i][0]) / (HAD_PTS[i + 1][1] - HAD_PTS[i][1]); break; } } }
+        return { z: z, centile: normCdf(z) * 100 };
+      }
+      var STD = "hadlock";
+      try { var sv = localStorage.getItem("fgc-standard-v1"); if (sv === "ig21" || sv === "hadlock") STD = sv; } catch (e) {}
+      function stdName() { return STD === "ig21" ? "INTERGROWTH-21st" : "Hadlock (1991)"; }
+      function efwAtCentile(ga, c) { return STD === "ig21" ? ig21Efw(ga, c) : hadEfw(ga, c); }
+      function centileOf(ga, efw) { return STD === "ig21" ? ig21Centile(ga, efw) : hadCentile(ga, efw); }
+      function erf(x) {
+        var s = x < 0 ? -1 : 1; x = Math.abs(x);
+        var t = 1 / (1 + 0.3275911 * x);
+        var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+        return s * y;
+      }
+      function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+      function ig21Centile(gaWeeks, efw) {
+        var L = igLambda(gaWeeks), M = igMu(gaWeeks), S = igSigma(gaWeeks);
+        var Y = Math.log(efw);
+        var z = (Math.pow(Y / M, L) - 1) / (S * L);
+        return { z: z, centile: normCdf(z) * 100 };
+      }
+      function category(centile) {
+        if (centile < 3) return { key: "lt3", tone: "red", label: "Below the 3rd centile — severe SGA" };
+        if (centile < 10) return { key: "sga", tone: "amber", label: "3rd–10th centile — small for gestational age (SGA)" };
+        if (centile <= 90) return { key: "aga", tone: "green", label: "10th–90th centile — appropriate for gestational age" };
+        if (centile <= 97) return { key: "lga", tone: "amber", label: "90th–97th centile — large for gestational age (LGA)" };
+        return { key: "gt97", tone: "orange", label: "Above the 97th centile — large for gestational age (LGA)" };
+      }
+      function centileText(c) {
+        if (c < 0.1) return "<0.1th";
+        if (c > 99.9) return ">99.9th";
+        return (Math.round(c * 10) / 10).toFixed(1).replace(/\.0$/, "") + "th";
+      }
+
+      /* ---------- Hadlock EFW (cm in, grams out) ---------- */
+      function hadlockEFW(ac, hc, fl, bpd) {
+        var log10w, name;
+        if (ac && hc && fl && bpd) {
+          log10w = 1.3596 + 0.0064 * hc + 0.0424 * ac + 0.174 * fl + 0.00061 * bpd * ac - 0.00386 * ac * fl;
+          name = "Hadlock IV (BPD, HC, AC, FL)";
+        } else if (ac && hc && fl) {
+          log10w = 1.326 + 0.0107 * hc + 0.0438 * ac + 0.158 * fl - 0.00326 * ac * fl;
+          name = "Hadlock III (HC, AC, FL)";
+        } else if (ac && bpd && fl) {
+          log10w = 1.335 + 0.0316 * bpd + 0.0457 * ac + 0.1623 * fl - 0.0034 * ac * fl;
+          name = "Hadlock II (BPD, AC, FL)";
+        } else if (ac && fl) {
+          log10w = 1.304 + 0.05281 * ac + 0.1938 * fl - 0.004 * ac * fl;
+          name = "Hadlock I (AC, FL)";
+        } else {
+          return null;
+        }
+        return { efw: Math.pow(10, log10w), formula: name };
+      }
+
+      /* ================= Section 1: EDD ================= */
+      var currentEDD = null; // ms UTC
+      var method = "lmp";
+
+      function setMethod(m) {
+        method = m;
+        ["lmp", "crl", "ivf", "ga"].forEach(function (k) {
+          document.getElementById("tab-" + k).setAttribute("aria-selected", k === m ? "true" : "false");
+          document.getElementById("panel-" + k).hidden = k !== m;
+        });
+      }
+      ["lmp", "crl", "ivf", "ga"].forEach(function (k) {
+        document.getElementById("tab-" + k).addEventListener("click", function () { setMethod(k); });
+      });
+
+      function showEddError(msg) {
+        var e = document.getElementById("edd-error");
+        e.textContent = msg; e.classList.add("show");
+        document.getElementById("edd-results").classList.remove("show");
+      }
+      function clearEddError() { document.getElementById("edd-error").classList.remove("show"); }
+
+      function calcEDD() {
+        clearEddError();
+        var today = todayUTC();
+        var edd = null, note = "";
+        if (method === "lmp") {
+          var lmp = parseDateInput(document.getElementById("lmp-date").value);
+          if (lmp === null) { showEddError("Enter the first day of the last menstrual period."); return; }
+          if (lmp > today) { showEddError("The LMP date is in the future — check the date."); return; }
+          edd = lmp + 280 * DAY;
+          note = "Dated by LMP (Naegele's rule, LMP + 280 days). If the scan dating differs from LMP beyond your unit's threshold, re-date by scan; re-dating thresholds vary by source, so follow your local protocol (RCOG / ISUOG / FASP).";
+        } else if (method === "crl") {
+          var scan = parseDateInput(document.getElementById("crl-date").value);
+          var crl = num("crl-mm");
+          if (scan === null) { showEddError("Enter the date of the dating scan."); return; }
+          if (crl === null || crl < 15 || crl > 95) { showEddError("Enter a crown–rump length between 15 and 95 mm (the range of the INTERGROWTH-21st equation). Above 84 mm NICE advises head circumference for dating."); return; }
+          var gaDays = 40.9041 + 3.21585 * Math.sqrt(crl) + 0.348956 * crl; // INTERGROWTH-21st CRL equation
+          edd = scan + Math.round((280 - gaDays)) * DAY;
+          note = "Dated by CRL: " + crl + " mm = " + gaString(gaDays) + " on " + fmtDate(scan) + " (INTERGROWTH-21st CRL dating equation). EDD = scan date + remaining days to 40+0.";
+        } else if (method === "ivf") {
+          var ev = parseDateInput(document.getElementById("ivf-date").value);
+          var type = document.getElementById("ivf-type").value;
+          if (ev === null) { showEddError("Enter the date of conception or embryo transfer."); return; }
+          if (type === "conception") {
+            edd = ev + 266 * DAY;
+            note = "Dated by conception: EDD = conception date + 266 days.";
+          } else if (type === "et3") {
+            edd = ev + 263 * DAY;
+            note = "Day-3 embryo transfer: conception was 3 days before transfer, so EDD = transfer + 266 − 3 = transfer + 263 days.";
+          } else {
+            edd = ev + 261 * DAY;
+            note = "Day-5 blastocyst transfer: conception was 5 days before transfer, so EDD = transfer + 266 − 5 = transfer + 261 days.";
+          }
+        } else {
+          var w = num("ga-weeks"), d = num("ga-days");
+          if (w === null || w < 0 || w > 45) { showEddError("Enter the current gestation in weeks (0–45)."); return; }
+          if (d === null || d < 0 || d > 6) { showEddError("Enter the days part of the gestation (0–6)."); return; }
+          edd = today + (280 - (w * 7 + d)) * DAY;
+          note = "Dated from the stated gestation of " + gaString(w * 7 + d) + " today. EDD = today + " + (280 - (w * 7 + d)) + " days.";
+        }
+        currentEDD = edd;
+        renderEDD(edd, note);
+      }
+
+      function renderEDD(edd, note) {
+        var today = todayUTC();
+        var gaDays = 280 - Math.round((edd - today) / DAY);
+        document.getElementById("edd-value").textContent = fmtDate(edd);
+        var gaEl = document.getElementById("edd-ga");
+        var remEl = document.getElementById("edd-remaining");
+        var triEl = document.getElementById("edd-trimester");
+        if (gaDays < 0) {
+          gaEl.textContent = "Not yet conceived by these dates";
+          triEl.textContent = "—"; remEl.textContent = "—";
+        } else if (gaDays > 294) {
+          gaEl.textContent = gaString(gaDays);
+          triEl.textContent = "Third";
+          remEl.textContent = Math.round((today - edd) / DAY) + " days past EDD";
+        } else {
+          gaEl.textContent = gaString(gaDays);
+          triEl.textContent = gaDays < 98 ? "First" : (gaDays < 196 ? "Second" : "Third");
+          var rem = Math.round((edd - today) / DAY);
+          remEl.textContent = rem === 0 ? "Due today" : rem + " days";
+        }
+        document.getElementById("edd-method-note").textContent = note;
+        var lmpEq = edd - 280 * DAY;
+        var miles = [
+          ["Dating scan window", "11+0 – 13+6", lmpEq + 77 * DAY, lmpEq + 97 * DAY],
+          ["Anomaly (mid-pregnancy) scan window", "18+0 – 20+6", lmpEq + 126 * DAY, lmpEq + 146 * DAY],
+          ["Statutory abortion limit, Great Britain", "24+0", lmpEq + 168 * DAY, null],
+          ["Term begins", "37+0", lmpEq + 259 * DAY, null],
+          ["Estimated date of delivery", "40+0", edd, null],
+          ["Induction of labour may be offered (NICE NG207)", "41+0", edd + 7 * DAY, null],
+          ["Post-term", "42+0", edd + 14 * DAY, null]
+        ];
+        document.getElementById("edd-milestones").innerHTML = miles.map(function (m) {
+          var dateTxt = fmtDate(m[2]) + (m[3] ? " → " + fmtDate(m[3]) : "");
+          return "<tr><td>" + m[0] + "</td><td class='num'>" + m[1] + "</td><td class='date'>" + dateTxt + "</td></tr>";
+        }).join("");
+        document.getElementById("edd-results").classList.add("show");
+      }
+      document.getElementById("edd-calc").addEventListener("click", calcEDD);
+
+      /* ================= Section 2: growth ================= */
+      var STORE_KEY = "fgc-series-v1";
+      var series = [];
+      var efwMode = "direct";
+
+      function storeLoad() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) {
+            var obj = JSON.parse(raw);
+            if (obj && Object.prototype.toString.call(obj.series) === "[object Array]") series = obj.series;
+            if (obj && obj.label) document.getElementById("preg-label").value = obj.label;
+          }
+        } catch (e) { /* storage unavailable — run in-memory only */ }
+      }
+      function storeSave() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify({
+            label: document.getElementById("preg-label").value || "",
+            series: series
+          }));
+        } catch (e) { /* ignore */ }
+      }
+      document.getElementById("preg-label").addEventListener("input", storeSave);
+
+      function setEfwMode(m) {
+        efwMode = m;
+        document.getElementById("tab-efwdirect").setAttribute("aria-selected", m === "direct" ? "true" : "false");
+        document.getElementById("tab-efwbiom").setAttribute("aria-selected", m === "biometry" ? "true" : "false");
+        document.getElementById("efw-direct").hidden = m !== "direct";
+        document.getElementById("efw-biometry").hidden = m !== "biometry";
+      }
+      document.getElementById("tab-efwdirect").addEventListener("click", function () { setEfwMode("direct"); });
+      document.getElementById("tab-efwbiom").addEventListener("click", function () { setEfwMode("biometry"); });
+
+      function biometryEFW() {
+        var ac = num("b-ac"), hc = num("b-hc"), fl = num("b-fl"), bpd = num("b-bpd");
+        if (ac === null && hc === null && fl === null && bpd === null) return null;
+        return hadlockEFW(ac ? ac / 10 : null, hc ? hc / 10 : null, fl ? fl / 10 : null, bpd ? bpd / 10 : null);
+      }
+      function refreshBiometryPreview() {
+        var box = document.getElementById("efw-preview");
+        var any = ["b-ac", "b-hc", "b-fl", "b-bpd"].some(function (id) { return document.getElementById(id).value !== ""; });
+        if (!any) { box.classList.remove("show"); box.innerHTML = ""; return; }
+        var r = biometryEFW();
+        box.classList.add("show");
+        if (r) {
+          box.innerHTML = "Calculated EFW: <span class='big num'>" + Math.round(r.efw) + " g</span> <span style='color:var(--muted)'>(" + esc(r.formula) + ")</span>";
+        } else {
+          box.innerHTML = "Enter at least the <strong>AC</strong> and <strong>FL</strong> to calculate an EFW with the Hadlock formula.";
+        }
+      }
+      ["b-ac", "b-hc", "b-fl", "b-bpd"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", refreshBiometryPreview);
+      });
+
+      document.getElementById("ga-from-edd").addEventListener("click", function () {
+        var err = document.getElementById("growth-error");
+        if (currentEDD === null) {
+          err.textContent = "Calculate the EDD in Section 1 first, then this button can work out the gestation on the scan date.";
+          err.classList.add("show"); return;
+        }
+        var sd = parseDateInput(document.getElementById("m-date").value);
+        if (sd === null) {
+          err.textContent = "Enter the scan date first.";
+          err.classList.add("show"); return;
+        }
+        err.classList.remove("show");
+        var days = 280 - Math.round((currentEDD - sd) / DAY);
+        if (days < 0) { err.textContent = "That scan date gives a negative gestation from this EDD — check both dates."; err.classList.add("show"); return; }
+        document.getElementById("m-weeks").value = Math.floor(days / 7);
+        document.getElementById("m-days").value = days % 7;
+      });
+
+      function showGrowthError(msg) {
+        var e = document.getElementById("growth-error");
+        e.textContent = msg; e.classList.add("show");
+      }
+
+      var POINTERS = {
+        lt3: {
+          title: "Management pointers — EFW below the 3rd centile (RCOG GTG 31)",
+          items: [
+            "Treat as fetal growth restriction (FGR) until proven otherwise — EFW or AC below the 3rd centile is itself a diagnostic criterion for FGR. Refer to fetal medicine / tertiary care, particularly if before 32+0 weeks (early FGR).",
+            "Umbilical artery Doppler is the primary surveillance tool. In early FGR add ductus venosus Doppler and computerised CTG short-term variation to guide timing of birth; MCA Doppler and cerebroplacental ratio help in late FGR.",
+            "Serial biometry every 2 weeks (scanning more often does not measure growth better); Doppler at diagnosis and at least every 2 weeks, and more frequently if it becomes abnormal.",
+            "Look for a cause: review detailed anatomy, uterine artery Doppler, and in early or severe cases consider infection screening (e.g. CMV, toxoplasmosis) and counselling about diagnostic testing / chromosomal microarray.",
+            "If preterm birth is anticipated, give antenatal corticosteroids and magnesium sulfate for neuroprotection per local protocol, and plan birth where the right neonatal care is available.",
+            "Timing of birth is Doppler- and cCTG-led in early FGR (commonly by 32–34 weeks, earlier with reversed end-diastolic flow or ductus venosus / STV deterioration); late FGR (≥32+0) — birth at 37+0 to 37+6. A tertiary, case-by-case decision under GTG 31 and local protocol."
+          ]
+        },
+        sga: {
+          title: "Management pointers — SGA, 3rd–10th centile (RCOG GTG 31)",
+          items: [
+            "This fetus is small for gestational age (EFW or AC below the 10th centile). Umbilical artery Doppler at diagnosis and at least every 2 weeks is the primary surveillance tool; repeat biometry every 2 weeks.",
+            "FGR is diagnosed if Dopplers become abnormal, growth velocity falls, or there is other evidence of compromise — then manage on the FGR pathway (see the pointers for below the 3rd centile).",
+            "If FGR is excluded and Dopplers remain normal, offer birth or induction of labour at 39+0 weeks; birth should occur by 39+6 weeks.",
+            "Recommend birth before 39+0 only when additional features are present — a maternal medical condition, concerns about fetal movements, abnormal Doppler or CTG findings, or falling growth velocity.",
+            "Advise the woman to report reduced fetal movements promptly, document the surveillance plan, and keep risk assessment under review for the rest of the pregnancy."
+          ]
+        },
+        aga: {
+          title: "Within the normal range",
+          items: [
+            "EFW is between the 10th and 90th centiles — appropriate for gestational age on the selected (" + stdName() + ") standard.",
+            "Continue routine antenatal care and whatever surveillance the pregnancy's overall risk assessment requires; a single normal measurement does not exclude later growth problems, so keep plotting serial scans on this chart."
+          ]
+        },
+        lga: {
+          title: "Management pointers — large for gestational age (above the 90th centile)",
+          items: [
+            "Check glucose status: arrange an oral glucose tolerance test / review diabetes screening if not already done, and manage diabetes in pregnancy per NICE NG3 if present.",
+            "Continue serial growth scans (commonly every 2–4 weeks) with liquor volume assessment; consider causes of a large fetus, including polyhydramnios and an undiagnosed diabetic pregnancy.",
+            "Plan birth with the woman: discuss timing and mode of birth, including the risk of shoulder dystocia with a large baby. If she has diabetes and the EFW is above 4.5 kg, discuss caesarean birth (NICE NG3).",
+            "Follow your unit's LGA / macrosomia protocol — RCOG GTG 31 covers the small fetus, so these LGA pointers are general and do not replace local guidance."
+          ]
+        }
+      };
+
+      function renderResultBanner(p) {
+        var cat = category(p.centile);
+        var b = document.getElementById("result-banner");
+        b.className = "result-banner show tone-" + cat.tone;
+        b.innerHTML =
+          "<div class='centile-big num'>" + centileText(p.centile) + " centile</div>" +
+          "<div class='cat'>" + esc(cat.label) + "</div>" +
+          "<p class='detail'>EFW <strong class='num'>" + Math.round(p.efw) + " g</strong> at <strong class='num'>" + gaString(p.gaDays) + "</strong> on " + fmtDate(p.date) +
+          " · z-score <span class='num'>" + (p.z >= 0 ? "+" : "") + p.z.toFixed(2) + "</span>" +
+          " · " + stdName() + " 10th–90th centile at this gestation: <span class='num'>" + Math.round(efwAtCentile(p.gaDays / 7, 10)) + "–" + Math.round(efwAtCentile(p.gaDays / 7, 90)) + " g</span></p>";
+        var ptr = document.getElementById("pointers");
+        var data = POINTERS[cat.key === "gt97" ? "lga" : cat.key];
+        ptr.className = "pointers show";
+        ptr.innerHTML = "<h3>" + esc(data.title) + "</h3><ul>" + data.items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>";
+      }
+
+      /* ----- chart ----- */
+      function renderChart() {
+        var holder = document.getElementById("chart-holder");
+        var empty = document.getElementById("chart-empty");
+        var legend = document.getElementById("chart-legend");
+        if (!series.length) {
+          holder.innerHTML = ""; empty.style.display = "block"; legend.hidden = true;
+          return;
+        }
+        empty.style.display = "none"; legend.hidden = false;
+        var W = 720, H = 470, L = 56, R = 14, T = 16, B = 40;
+        var x0 = 22, x1 = 41, y0 = 0, y1 = 5000;
+        function X(ga) { return L + (ga - x0) / (x1 - x0) * (W - L - R); }
+        function Y(v) { return T + (y1 - v) / (y1 - y0) * (H - T - B); }
+        var s = "";
+        s += "<svg viewBox='0 0 " + W + " " + H + "' role='img' aria-label='Fetal growth chart: estimated fetal weight against the selected centile curves, with this pregnancy plotted'>";
+        // gridlines + y labels
+        for (var g = 0; g <= 5000; g += 500) {
+          s += "<line x1='" + L + "' y1='" + Y(g) + "' x2='" + (W - R) + "' y2='" + Y(g) + "' stroke='var(--line)' stroke-width='" + (g % 1000 === 0 ? 1 : 0.5) + "'/>";
+          s += "<text x='" + (L - 6) + "' y='" + (Y(g) + 4) + "' text-anchor='end' font-size='11' fill='var(--muted)'>" + (g === 0 ? "0" : (g / 1000) + "k") + "</text>";
+        }
+        s += "<text x='14' y='" + (H / 2) + "' font-size='11.5' fill='var(--muted)' transform='rotate(-90 14 " + (H / 2) + ")' text-anchor='middle'>Estimated fetal weight (g)</text>";
+        // x labels
+        for (var wk = 22; wk <= 40; wk += 2) {
+          s += "<line x1='" + X(wk) + "' y1='" + (H - B) + "' x2='" + X(wk) + "' y2='" + (H - B + 5) + "' stroke='var(--muted)'/>";
+          s += "<text x='" + X(wk) + "' y='" + (H - B + 20) + "' text-anchor='middle' font-size='11' fill='var(--muted)'>" + wk + "</text>";
+        }
+        s += "<text x='" + ((L + W - R) / 2) + "' y='" + (H - 4) + "' text-anchor='middle' font-size='11.5' fill='var(--muted)'>Gestational age (weeks)</text>";
+        // 10-90 band
+        function curvePath(centile) {
+          var d = "";
+          for (var ga = 22; ga <= 40.87; ga += 0.15) {
+            d += (d ? "L" : "M") + X(ga).toFixed(1) + " " + Y(efwAtCentile(ga, centile)).toFixed(1) + " ";
+          }
+          return d;
+        }
+        var band = "";
+        for (var ga1 = 22; ga1 <= 40.87; ga1 += 0.15) { band += (band ? "L" : "M") + X(ga1).toFixed(1) + " " + Y(efwAtCentile(ga1, 90)).toFixed(1) + " "; }
+        for (var ga2 = 40.87; ga2 >= 22; ga2 -= 0.15) { band += "L" + X(ga2).toFixed(1) + " " + Y(efwAtCentile(ga2, 10)).toFixed(1) + " "; }
+        s += "<path d='" + band + "Z' fill='var(--teal)' fill-opacity='0.08' stroke='none'/>";
+        // centile curves
+        s += "<path d='" + curvePath(3) + "' fill='none' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='1.5 3.5'/>";
+        s += "<path d='" + curvePath(97) + "' fill='none' stroke='var(--muted)' stroke-width='1.2' stroke-dasharray='1.5 3.5'/>";
+        s += "<path d='" + curvePath(10) + "' fill='none' stroke='var(--muted)' stroke-width='1.4' stroke-dasharray='6 4'/>";
+        s += "<path d='" + curvePath(90) + "' fill='none' stroke='var(--muted)' stroke-width='1.4' stroke-dasharray='6 4'/>";
+        s += "<path d='" + curvePath(50) + "' fill='none' stroke='var(--teal)' stroke-width='2.2'/>";
+        // curve labels at right edge
+        [[97, "97th"], [90, "90th"], [50, "50th"], [10, "10th"], [3, "3rd"]].forEach(function (pr) {
+          s += "<text x='" + (X(40.87) - 2) + "' y='" + (Y(efwAtCentile(40.87, pr[0])) - 5) + "' text-anchor='end' font-size='10.5' font-weight='600' fill='var(--muted)'>" + pr[1] + "</text>";
+        });
+        // serial line
+        var pts = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays; });
+        if (pts.length > 1) {
+          s += "<polyline fill='none' stroke='var(--teal-dark)' stroke-width='2' points='" + pts.map(function (p) { return X(p.gaDays / 7).toFixed(1) + "," + Y(p.efw).toFixed(1); }).join(" ") + "'/>";
+        }
+        // points + labels
+        pts.forEach(function (p, i) {
+          var cx = X(p.gaDays / 7), cy = Y(p.efw);
+          var cat = category(p.centile);
+          var col = cat.tone === "red" ? "var(--red)" : cat.tone === "green" ? "var(--green)" : cat.tone === "orange" ? "var(--orange)" : "var(--amber)";
+          s += "<circle cx='" + cx + "' cy='" + cy + "' r='6' fill='" + col + "' stroke='var(--surface)' stroke-width='2'/>";
+          var above = i % 2 === 0;
+          var ty = above ? cy - 12 : cy + 20;
+          var anchor = cx > W - 190 ? "end" : cx < 130 ? "start" : "middle";
+          s += "<text x='" + cx + "' y='" + ty + "' text-anchor='" + anchor + "' font-size='10.5' font-weight='600' fill='var(--ink)'>" + fmtShort(p.date) + " · " + gaShort(p.gaDays) + " · " + centileText(p.centile) + "</text>";
+        });
+        s += "</svg>";
+        holder.innerHTML = s;
+      }
+
+      function renderSeriesTable() {
+        var wrap = document.getElementById("series-wrap");
+        var body = document.getElementById("series-body");
+        if (!series.length) { wrap.hidden = true; body.innerHTML = ""; return; }
+        wrap.hidden = false;
+        var sorted = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays || a.date - b.date; });
+        body.innerHTML = sorted.map(function (p, i) {
+          var cat = category(p.centile);
+          var vel = "—";
+          if (i > 0) {
+            var prev = sorted[i - 1];
+            var dd = (p.date - prev.date) / DAY;
+            var dg = p.gaDays - prev.gaDays;
+            var span = dg > 0 ? dg : dd;
+            if (span > 0) {
+              var perWeek = (p.efw - prev.efw) / span * 7;
+              vel = (perWeek >= 0 ? "+" : "") + Math.round(perWeek) + " g/week";
+            }
+          }
+          var src = p.source === "hadlock" ? " <span style='color:var(--muted)'>(Hadlock)</span>" : "";
+          return "<tr><td>" + fmtDate(p.date) + "</td><td class='num'>" + gaString(p.gaDays) + "</td>" +
+            "<td class='r num'><strong>" + Math.round(p.efw) + " g</strong>" + src + "</td>" +
+            "<td><span class='chip " + cat.tone + "'>" + centileText(p.centile) + " centile</span></td>" +
+            "<td class='num'>" + vel + "</td>" +
+            "<td><button type='button' class='del-btn' data-del='" + p.id + "' aria-label='Remove measurement on " + fmtDate(p.date) + "'>Remove</button></td></tr>";
+        }).join("");
+        body.querySelectorAll("[data-del]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-del");
+            series = series.filter(function (p) { return String(p.id) !== id; });
+            storeSave(); renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        series.forEach(function (q) { var rr = centileOf(q.gaDays / 7, q.efw); q.centile = rr.centile; q.z = rr.z; });
+        renderChart();
+        renderSeriesTable();
+      }
+
+      document.getElementById("add-point").addEventListener("click", function () {
+        var err = document.getElementById("growth-error");
+        err.classList.remove("show");
+        var date = parseDateInput(document.getElementById("m-date").value);
+        if (date === null) { showGrowthError("Enter the date of the scan."); return; }
+        var w = num("m-weeks"), d = num("m-days");
+        if (w === null || d === null || d < 0 || d > 6) { showGrowthError("Enter the gestation at the scan as weeks + days (days 0–6). Tip: use the “Fill gestation from EDD” button."); return; }
+        var gaDays = w * 7 + d;
+        if (gaDays < 154 || gaDays > 286) {
+          showGrowthError("The " + stdName() + " EFW standard is used here from 22+0 to 40+6 weeks — this gestation (" + gaString(gaDays) + ") is outside that range, so no centile can be plotted.");
+          return;
+        }
+        var efw = null, source = "direct";
+        if (efwMode === "direct") {
+          efw = num("m-efw");
+          if (efw === null || efw < 50 || efw > 7000) { showGrowthError("Enter the estimated fetal weight in grams (50–7000 g)."); return; }
+        } else {
+          var r = biometryEFW();
+          if (!r) { showGrowthError("Enter at least the AC and FL measurements so the Hadlock formula can calculate an EFW."); return; }
+          efw = r.efw; source = "hadlock";
+        }
+        var res = centileOf(gaDays / 7, efw);
+        var p = { id: Date.now(), date: date, gaDays: gaDays, efw: Math.round(efw), centile: res.centile, z: res.z, source: source };
+        series.push(p);
+        storeSave();
+        renderAll();
+        renderResultBanner(p);
+        document.getElementById("result-banner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("clear-series").addEventListener("click", function () {
+        document.getElementById("clear-confirm").classList.add("show");
+      });
+      document.getElementById("clear-no").addEventListener("click", function () {
+        document.getElementById("clear-confirm").classList.remove("show");
+      });
+      document.getElementById("clear-yes").addEventListener("click", function () {
+        series = [];
+        storeSave();
+        renderAll();
+        document.getElementById("clear-confirm").classList.remove("show");
+        document.getElementById("result-banner").classList.remove("show");
+        document.getElementById("pointers").classList.remove("show");
+      });
+
+
+      function refreshStdUi() {
+        document.getElementById("std-sel").value = STD;
+        document.getElementById("ref-std-name").textContent = stdName();
+        document.getElementById("std-note").textContent = STD === "ig21"
+          ? "INTERGROWTH-21st EFW charts are no longer supported by NHS England (Dec 2025). Use for comparison only."
+          : "Hadlock 1991 is one of the four standards RCOG GTG 31 now supports (Hadlock, WHO, FMF, GROW).";
+        document.getElementById("ref-sub").textContent = STD === "ig21"
+          ? "Values in grams, calculated from the published INTERGROWTH-21st equations (Stirnemann et al., 2017). Valid range 22+0 to 40+6 weeks."
+          : "Values in grams from Hadlock et al. 1991 (Table 1: 3rd, 10th, 50th, 90th, 97th centiles by menstrual week). Same values drive the chart and centiles above.";
+        var rows = "";
+        for (var wk = 22; wk <= 40; wk++) {
+          rows += "<tr><td class='num'>" + wk + " weeks</td>" +
+            [3, 10, 50, 90, 97].map(function (c) {
+              return "<td class='num'>" + (c === 50 ? "<strong>" + Math.round(efwAtCentile(wk, c)) + "</strong>" : Math.round(efwAtCentile(wk, c))) + "</td>";
+            }).join("") + "</tr>";
+        }
+        document.getElementById("ref-body").innerHTML = rows;
+      }
+      document.getElementById("std-sel").addEventListener("change", function () {
+        STD = this.value;
+        try { localStorage.setItem("fgc-standard-v1", STD); } catch (e) {}
+        refreshStdUi(); renderAll();
+        if (series.length) { var so = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays; }); renderResultBanner(so[so.length - 1]); }
+      });
+
+      /* ----- init ----- */
+      (function init() {
+        var t = todayUTC();
+        document.getElementById("m-date").value = toISODate(t);
+        storeLoad();
+        refreshStdUi();
+        renderAll();
+        if (series.length) {
+          var sorted = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays; });
+          renderResultBanner(sorted[sorted.length - 1]);
+        }
+      })();
+    })();
+    </script>
+  </body>
+</html>
