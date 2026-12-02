@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VTE Risk Calculator - Pregnancy and the Puerperium</title>
+<style>
+:root{--navy:#14284b;--teal:#0e8f86;--bg:#f3f6f8;--line:#dbe3e8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1b2a33;line-height:1.45}
+.w{max-width:900px;margin:0 auto;padding:0 14px 30px}
+h1{font-size:21px;margin:14px 0 4px;color:var(--navy)}h2{font-size:16px;color:var(--navy);margin:0 0 8px}
+.draft{background:#fde8e8;border:1px solid #e9a3a3;color:#8a1f1f;padding:6px 10px;border-radius:8px;font-size:13px;margin:8px 0}
+.note{background:#fff7e0;border:1px solid #ecd58a;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+.ver{background:#e8f4f3;border:1px solid #b7dbd8;padding:9px 12px;border-radius:8px;font-size:13px;margin:8px 0}
+.bar{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;margin:0 -14px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.sc{font-size:26px;font-weight:800;min-width:54px;text-align:center;background:#fff;color:var(--navy);border-radius:10px;padding:2px 8px}
+.sc small{display:block;font-size:10px;font-weight:600;color:#667}
+.bt{flex:1;font-size:14px}.bt b{display:block;font-size:15px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+.hi{background:#ffd9d9;color:#8a1111}.mid{background:#ffe9b8;color:#7a4b00}.lo{background:#d7f3e3;color:#0d5a31}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;color:var(--navy);cursor:pointer}
+.tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+fieldset{border:1px solid var(--line);background:#fff;border-radius:12px;margin:12px 0;padding:6px 12px 10px}
+legend{font-weight:800;color:var(--teal);padding:0 6px;font-size:14px}
+.r{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f4;cursor:pointer}
+.r:last-child{border-bottom:none}.r input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.r .t{flex:1;font-size:14.5px}.r .t small{display:block;color:#5d6d77;font-size:12.5px}
+.pt{font-weight:800;font-size:12px;background:#e4f3f1;color:#0a625b;border-radius:999px;padding:2px 9px;flex:none}
+.pt.x{background:#fdeacb;color:#7a4b00}
+.hint{font-size:12.5px;color:#5d6d77;margin:2px 0 4px}
+.res{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;margin:14px 0}
+.res ul{margin:6px 0 0 18px;padding:0;font-size:14px}.res li{margin:3px 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button.b{font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button.b.p{background:var(--navy);color:#fff}
+input.n{font:inherit;padding:9px 10px;border:1px solid #c3ced5;border-radius:8px;width:120px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#eef3f6}
+tr.hl td{background:#e1f5f2;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.card p{margin:6px 0;font-size:14px}.card ul{margin:6px 0 6px 18px;padding:0;font-size:14px}
+.mi{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.mi label{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;background:#f8fafb}
+.mi input{accent-color:var(--teal)}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:#55656f}
+.cr{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:8px}.cr i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}.cr b{color:var(--navy)}
+@media print{.bar .btn,.tabs,.btns,.draft,input[type=checkbox]{display:none}.bar{position:static;box-shadow:none}}
+</style></head><body><div class="w">
+<div class="bar"><div class="in"><div class="sc" id="sc">0<small>SCORE</small></div><div class="bt" id="bt"></div></div></div>
+<h1>VTE Risk Calculator: Pregnancy and the Puerperium</h1>
+<div class="ver"><b>Version followed:</b> RCOG Green-top Guideline 37a (3rd edition, April 2015; amended 2023) <b>with the RCOG position statement of September 2026</b>, which replaces the 2015 risk table (Appendix I) and LMWH dosing table and adds the BMI 50+ rule. The RCOG is still updating 37a in full. <b>Last reviewed: 2 December 2026.</b></div>
+<div class="note">Clinician quick reference, not a substitute for the guideline, your judgement or local protocol. Where bleeding and thrombosis risk compete, discuss with a haematologist experienced in thrombosis and bleeding in pregnancy.</div>
+<div class="tabs"><button class="tab on" id="t1">Antenatal</button><button class="tab" id="t2">Postnatal</button></div>
+<div id="form"></div>
+<div class="res" id="res"></div>
+<div class="btns"><button class="b p" id="copy">Copy summary</button><button class="b" id="print">Print</button><button class="b" id="reset">Reset</button></div>
+<div class="card" id="dose"><h2>LMWH dose by weight</h2>
+<p>Prophylaxis: RCOG September 2026 position statement, Table 1 (replaces the 2015 table, which had a 20 mg band under 50 kg and bands at 50, 90, 130, 170 kg). Treatment: GTG 37b. Use booking weight antenatally; reweigh at 28 weeks and postnatally.</p>
+<label>Weight (kg) <input class="n" id="wt" type="number" inputmode="decimal" min="30" max="300" placeholder="e.g. 72"></label>
+<div id="doseout" style="margin-top:10px"></div></div>
+<div class="card"><h2>Timing around delivery and neuraxial anaesthesia (GTG 37a section 6)</h2><ul>
+<li>Antenatal LMWH: stop injecting at the start of labour or with any vaginal bleeding; reassess on admission.</li>
+<li>No spinal or epidural for at least 12 hours after a prophylactic dose, and at least 24 hours after a treatment dose.</li>
+<li>Do not give LMWH for 4 hours after a spinal or after epidural catheter removal. Do not remove the catheter within 12 hours of the last injection.</li>
+<li>Elective caesarean on LMWH: prophylactic dose the day before, omit the morning dose on the day, operate that morning.</li>
+<li>Restart as soon as practical after delivery, once there is no ongoing bleeding and the intervals above are met.</li></ul></div>
+<div class="card" id="unsc"><h2>Not scored, but important</h2><ul>
+<li><b>Bleeding risk or contraindications to LMWH:</b> known bleeding disorder, active antenatal or postpartum bleeding, risk of major haemorrhage (e.g. placenta praevia), platelets under 75 x 10<sup>9</sup>/L, acute stroke in the last 4 weeks, GFR under 30, severe liver disease, uncontrolled BP (over 200 systolic or 120 diastolic). Discuss with a haematologist.</li>
+<li><b>Previous VTE or antiphospholipid syndrome:</b> refer to the trust thrombosis-in-pregnancy expert or team; higher-than-standard prophylactic doses (50%, 75% or full treatment dose) are a specialist decision.</li>
+<li><b>Hospital admission antenatally, or readmission in the puerperium:</b> consider thromboprophylaxis.</li>
+<li><b>Long-distance travel (over 4 hours)</b> is a transient risk factor in the guideline figure but is not scored.</li>
+<li><b>First trimester, miscarriage or termination:</b> the RCOG asks clinicians to follow the NHS England Maternal Care Bundle for these, and for dosing before the first midwife booking.</li>
+<li><b>Obese women:</b> GTG 37a states there are no evidence-based doses for obesity; the table is a suggestion.</li>
+<li><b>Renal impairment:</b> reduce enoxaparin and dalteparin if CrCl under 30 mL/min, tinzaparin if under 20 mL/min, and seek haematology advice.</li></ul></div>
+<footer><div class="cr"><i></i><b>Made by Dr. Mostafa ElGendy</b></div>
+Sources: RCOG Green-top Guideline 37a (April 2015, amended 2023), Appendices I and III, sections 6 and 7; RCOG position statement on GTG 37a, September 2026 (Appendix I, Table 1); RCOG GTG 37b for treatment doses. Last reviewed 2 December 2026. This page is a summary: check the current guideline and local protocol before prescribing.</footer>
+</div>
+<script>
+const S={};let tab='ante';
+// type: c checkbox, r radio-group. a/p = shown antenatal/postnatal
+const G=[
+{t:'Previous VTE and thrombophilia',items:[
+ {id:'pv',k:'r',name:'pv',label:'No previous VTE',v:0,a:1,p:1,def:1},
+ {id:'pv4',k:'r',name:'pv',label:'Previous VTE (except a single event related to major surgery)',sub:'Includes unprovoked, oestrogen-related, pregnancy-related and recurrent VTE',v:4,a:1,p:1,flag:'vte'},
+ {id:'pv3',k:'r',name:'pv',label:'Previous VTE provoked by major surgery',sub:'A single event only',v:3,a:1,p:1,flag:'vte'},
+ {id:'th0',k:'r',name:'th',label:'No known thrombophilia',v:0,a:1,p:1,def:1},
+ {id:'thh',k:'r',name:'th',label:'Known high-risk thrombophilia',sub:'Antithrombin, protein C or protein S deficiency; antiphospholipid syndrome; homozygous or compound heterozygous low-risk thrombophilia (factor V Leiden or prothrombin G20210A)',v:3,a:1,p:1,flag:'hith'},
+ {id:'thl',k:'r',name:'th',label:'Known low-risk thrombophilia (no VTE)',sub:'Heterozygous factor V Leiden or prothrombin G20210A',v:1,a:1,p:1,flag:'lowth'}]},
+{t:'Medical comorbidities',items:[{id:'med',k:'m',label:'Any medical comorbidity (counts 3 once, however many are ticked)',v:3,a:1,p:1,opts:['Cancer','Heart failure','Active SLE','Inflammatory polyarthropathy or IBD','Nephrotic syndrome','Type 1 diabetes with nephropathy','Sickle cell disease','Current intravenous drug use']}]},
+{t:'Personal factors',items:[
+ {id:'fh',k:'c',label:'Family history of unprovoked or oestrogen-related VTE in a first-degree relative',v:1,a:1,p:1},
+ {id:'age',k:'c',label:'Age over 35 years',v:1,a:1,p:1},
+ {id:'b0',k:'r',name:'bmi',label:'BMI under 30',sub:'Based on booking weight',v:0,a:1,p:1,def:1},
+ {id:'b1',k:'r',name:'bmi',label:'BMI 30 to 39',v:1,a:1,p:1},
+ {id:'b2',k:'r',name:'bmi',label:'BMI 40 to 49',v:2,a:1,p:1},
+ {id:'b4',k:'r',name:'bmi',label:'BMI 50 or more',sub:'RCOG Sept 2026: offer LMWH during pregnancy and for 6 weeks postpartum',v:4,a:1,p:1,flag:'bmi50'},
+ {id:'par',k:'c',label:'Parity 3 or more',v:1,a:1,p:1},
+ {id:'smk',k:'c',label:'Smoker',v:1,a:1,p:1},
+ {id:'var',k:'c',label:'Gross varicose veins',sub:'Symptomatic, above the knee, or with phlebitis, oedema or skin changes',v:1,a:1,p:1}]},
+{t:'Obstetric factors',items:[
+ {id:'pe',k:'c',label:'Pre-eclampsia in the current pregnancy',v:1,a:1,p:1},
+ {id:'art',k:'c',label:'Assisted reproduction / IVF',sub:'Antenatal only',v:1,a:1,p:0},
+ {id:'mul',k:'c',label:'Multiple pregnancy',sub:'Scores antenatally and postnatally',v:1,a:1,p:1}]},
+{t:'Delivery factors',items:[
+ {id:'cs0',k:'r',name:'cs',label:'No caesarean section',v:0,a:0,p:1,def:1},
+ {id:'cs1',k:'r',name:'cs',label:'Elective caesarean section',v:1,a:0,p:1},
+ {id:'cs2',k:'r',name:'cs',label:'Caesarean section in labour',v:2,a:0,p:1},
+ {id:'op',k:'c',label:'Mid-cavity or rotational operative birth',v:1,a:0,p:1},
+ {id:'pl',k:'c',label:'Prolonged labour (over 24 hours)',v:1,a:0,p:1},
+ {id:'pph',k:'c',label:'PPH over 1 litre or blood transfusion',sub:'Counts 1 point once',v:1,a:0,p:1},
+ {id:'pt',k:'c',label:'Preterm birth before 37+0 weeks in this pregnancy',v:1,a:0,p:1},
+ {id:'sb',k:'c',label:'Stillbirth in this pregnancy',v:1,a:0,p:1}]},
+{t:'Transient factors',items:[
+ {id:'sur',k:'c',label:'Any surgical procedure in pregnancy or the puerperium',sub:'Except immediate repair of the perineum, e.g. appendicectomy, postpartum sterilisation',v:4,x:1,a:1,p:1},
+ {id:'hg',k:'c',label:'Hyperemesis',sub:'RCOG/NHS England: offer LMWH within 72 hours; if admitted, continue until resolved and for a further week',v:3,a:1,p:0,flag:'hg'},
+ {id:'ohss',k:'c',label:'Ovarian hyperstimulation syndrome',sub:'First trimester only',v:4,x:1,a:1,p:0},
+ {id:'inf',k:'c',label:'Current systemic infection',sub:'Requiring intravenous antibiotics or admission to hospital',v:4,x:1,a:1,p:1},
+ {id:'imm',k:'c',label:'Immobility or dehydration',sub:'Immobility is defined in GTG 37a as 3 days or more (e.g. paraplegia, pelvic girdle pain restricting mobility)',v:4,x:1,a:1,p:1}]},
+{t:'Admission flags (not scored)',items:[
+ {id:'adm',k:'c',label:'Admitted to hospital antenatally',sub:'Consider thromboprophylaxis during admission',v:0,flag:'adm',a:1,p:0},
+ {id:'rea',k:'c',label:'Readmission, or prolonged admission, in the puerperium',sub:'Intermediate risk: consider LMWH for at least 10 days',v:0,flag:'rea',a:0,p:1},
+ {id:'anl',k:'c',label:'Required antenatal LMWH',sub:'High-risk group postnatally: at least 6 weeks',v:0,flag:'anl',a:0,p:1}]}
+];
+function init(){G.forEach(g=>g.items.forEach(i=>{if(i.k==='r'&&i.def)S[i.name]=i.id;}));}
+init();
+function render(){const f=document.getElementById('form');f.innerHTML='';
+G.forEach(g=>{const its=g.items.filter(i=>tab==='ante'?i.a:i.p);if(!its.length)return;
+const fs=document.createElement('fieldset');fs.innerHTML='<legend>'+g.t+'</legend>'+(g.t.startsWith('Transient')?'<div class="hint">Scores marked with a star (4*): start LMWH when the factor is present, continue while it persists and for 7 days afterwards.</div>':'');
+its.forEach(i=>{const l=document.createElement('label');l.className='r';
+if(i.k==='r'){const on=S[i.name]===i.id;l.innerHTML='<input type="radio" name="'+i.name+'" '+(on?'checked':'')+'><span class="t">'+i.label+(i.sub?'<small>'+i.sub+'</small>':'')+'</span><span class="pt">+'+i.v+'</span>';l.querySelector('input').onchange=()=>{S[i.name]=i.id;calc()};}
+else if(i.k==='m'){const on=!!S.med&&S.med.length;l.innerHTML='<span class="t">'+i.label+'<div class="mi">'+i.opts.map((o,n)=>'<label><input type="checkbox" data-n="'+n+'" '+((S.med||[]).includes(n)?'checked':'')+'> '+o+'</label>').join('')+'</div></span><span class="pt">+3</span>';l.style.cursor='default';
+l.querySelectorAll('input').forEach(c=>c.onchange=()=>{S.med=[...l.querySelectorAll('input:checked')].map(x=>+x.dataset.n);calc()});}
+else{l.innerHTML='<input type="checkbox" '+(S[i.id]?'checked':'')+'><span class="t">'+i.label+(i.sub?'<small>'+i.sub+'</small>':'')+'</span>'+(i.flag&&!i.v?'<span class="pt x">flag</span>':'<span class="pt'+(i.x?' x':'')+'">+'+i.v+(i.x?'*':'')+'</span>');l.querySelector('input').onchange=e=>{S[i.id]=e.target.checked;calc()};}
+fs.appendChild(l)});f.appendChild(fs)});}
+const sel=i=>i.k==='r'?S[i.name]===i.id:i.k==='m'?(S.med||[]).length>0:!!S[i.id];
+function calc(){
+const act=[];G.forEach(g=>g.items.forEach(i=>{if((tab==='ante'?i.a:i.p)&&sel(i)&&i.id!=='pv'&&i.id!=='th0'&&i.id!=='b0'&&i.id!=='cs0')act.push(i)}));
+const score=act.reduce((s,i)=>s+i.v,0);const has=f=>act.some(i=>i.flag===f);const lab=[];
+let grp,rec=[];const ante=tab==='ante';
+const hrPost=has('vte')||has('hith')||(has('lowth')&&S.fh)||has('anl')||has('bmi50');
+if(ante){
+ if(has('vte')||has('bmi50')){grp='HIGH RISK';rec.push(has('vte')?'Previous VTE: antenatal LMWH is required in the guideline figure. Refer to the trust thrombosis-in-pregnancy expert or team.':'BMI 50 or more: offer LMWH during pregnancy and for 6 weeks postpartum (RCOG September 2026).');}
+ else if(score>=4){grp='HIGH RISK';}else if(score===3||has('hith')){grp='INTERMEDIATE RISK';}else grp='LOWER RISK';
+ if(score>=4)rec.push('Score 4 or more: consider thromboprophylaxis from the first trimester.');
+ else if(score===3)rec.push('Score 3: consider thromboprophylaxis from 28 weeks.');
+ else rec.push('Score under 3: mobilisation and avoidance of dehydration. Reassess at booking, on admission and if new problems develop.');
+ if(has('hith')&&score<4)rec.push('High-risk thrombophilia without VTE: consider antenatal prophylaxis (specialist input); APS needs specialist care.');
+ if(has('adm'))rec.push('Antenatal admission: consider thromboprophylaxis for the admission.');
+ if(has('hg'))rec.push('Hyperemesis: offer LMWH within 72 hours; if admitted, continue until resolved and for a further week.');
+}else{
+ if(hrPost){grp='HIGH RISK';rec.push('High-risk group (decided by the risk factor, not by the score): at least 6 weeks of postnatal LMWH.');
+  const why=[];if(has('vte'))why.push('previous VTE');if(has('hith'))why.push('high-risk thrombophilia');if(has('lowth')&&S.fh)why.push('low-risk thrombophilia with a family history');if(has('anl'))why.push('antenatal LMWH needed');if(has('bmi50'))why.push('BMI 50 or more');rec.push('Reason: '+why.join(', ')+'.');}
+ else if(score>=2||has('rea')){grp='INTERMEDIATE RISK';rec.push(score>=2?'Score 2 or more: consider thromboprophylaxis for at least 10 days.':'Readmission in the puerperium: consider LMWH for at least 10 days.');
+  rec.push('If risk factors persist beyond 10 days (e.g. prolonged admission, wound infection, surgery) or there are more than 3 risk factors, consider extending, up to 6 weeks or until the factor resolves.');}
+ else{grp='LOWER RISK';rec.push('Fewer than 2 risk factors: early mobilisation and avoidance of dehydration. Reassess before discharge, on readmission, or with new problems.');}
+}
+if(act.some(i=>i.x))rec.push('Transient factor(s) marked * : start LMWH when present, continue while it persists and for 7 days afterwards.');
+if(ante&&has('bmi50')===false&&S.b2)rec.push('BMI 40 to 49 scores 2.');
+let sh;if(ante){sh=(has('vte')||has('bmi50'))?'LMWH offered, specialist plan':score>=4?'LMWH from first trimester':(score===3||has('hith'))?'Consider LMWH from 28 weeks':'Mobilise, reassess'}else{sh=hrPost?'At least 6 weeks LMWH (high-risk group)':(score>=2||has('rea'))?'At least 10 days LMWH':'Mobilise, reassess'}
+const cls=grp==='HIGH RISK'?'hi':grp==='INTERMEDIATE RISK'?'mid':'lo';
+document.getElementById('sc').innerHTML=score+'<small>SCORE</small>';
+document.getElementById('bt').innerHTML='<span class="pill '+cls+'">'+grp+'</span><b>'+(ante?'Antenatal':'Postnatal')+': '+sh+'</b>';
+const sc=act.filter(i=>i.v>0).map(i=>i.label.replace(/\s*\(.*\)/,'')+' +'+i.v).join('; ')||'none';
+document.getElementById('res').innerHTML='<h2>'+(ante?'Antenatal':'Postnatal')+' result</h2><span class="pill '+cls+'">'+grp+'</span> <b>Appendix I score: '+score+'</b><ul>'+rec.map(r=>'<li>'+r+'</li>').join('')+'</ul><div class="hint" style="margin-top:8px">Scored factors: '+sc+'</div>';
+window._sum=(ante?'ANTENATAL':'POSTNATAL')+' VTE risk assessment (RCOG GTG 37a + Sept 2026 position statement)\nScore: '+score+' | '+grp+'\nScored factors: '+sc+'\n'+rec.map(r=>'- '+r).join('\n')+'\nWeight: '+(document.getElementById('wt').value||'not entered')+' kg\nAssessed: '+new Date().toLocaleString()+'\nCalculator reference only, not a substitute for clinical judgement.';
+}
+function dose(){const w=parseFloat(document.getElementById('wt').value),o=document.getElementById('doseout');if(!w||w<20||w>350){o.innerHTML='<div class="hint">Enter the weight to see the doses.</div>';return}
+let b=w<100?0:w<130?1:w<170?2:3;const rows=[['&lt; 100 kg','40 mg daily','5,000 units daily','4,500 units daily'],['100 to 129 kg','60 mg daily*','7,500 units daily','7,000 units daily*'],['130 to 169 kg','80 mg daily*','10,000 units daily','9,000 units daily*'],['170 kg or more','0.6 mg/kg/day*','75 units/kg/day','75 units/kg/day*']];
+const calc=b===3?['enoxaparin '+(0.6*w).toFixed(0)+' mg/day','dalteparin '+Math.round(75*w)+' units/day','tinzaparin '+Math.round(75*w)+' units/day']:null;
+const r=n=>Math.round(n/5)*5;
+o.innerHTML='<table><tr><th>Weight band</th><th>Enoxaparin</th><th>Dalteparin</th><th>Tinzaparin (75 u/kg/day)</th></tr>'+rows.map((x,n)=>'<tr class="'+(n===b?'hl':'')+'"><td>'+x.join('</td><td>')+'</td></tr>').join('')+'</table><div class="hint">* may be given in two divided doses. Highlighted row for '+w+' kg.'+(calc?' Calculated for '+w+' kg: '+calc.join('; ')+'.':'')+'</div>'+
+'<p><b>Treatment dose (confirmed VTE, GTG 37b), at '+w+' kg:</b> enoxaparin '+Math.round(w)+' mg 12-hourly or '+Math.round(1.5*w)+' mg once daily (1 mg/kg bd or 1.5 mg/kg od); dalteparin '+r(100*w)+' units 12-hourly or '+r(200*w)+' units once daily; tinzaparin '+r(175*w)+' units once daily. Round to a practical syringe size per local protocol, use early-pregnancy weight, and involve haematology.</p>';calc2=null;}
+document.getElementById('wt').oninput=()=>{dose();calc()};
+document.getElementById('t1').onclick=()=>{tab='ante';t1.classList.add('on');t2.classList.remove('on');render();calc()};
+document.getElementById('t2').onclick=()=>{tab='post';t2.classList.add('on');t1.classList.remove('on');render();calc()};
+document.getElementById('reset').onclick=()=>{for(const k in S)delete S[k];init();wt.value='';render();calc();dose()};
+document.getElementById('print').onclick=()=>window.print();
+document.getElementById('copy').onclick=async()=>{const b=document.getElementById('copy');try{await navigator.clipboard.writeText(window._sum)}catch(e){const t=document.createElement('textarea');t.value=window._sum;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}b.textContent='Copied';setTimeout(()=>b.textContent='Copy summary',1500)};
+render();calc();dose();
+</script></body></html>
