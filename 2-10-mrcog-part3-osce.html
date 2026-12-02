@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>MRCOG Part 3 OSCE Preparation | Dr. Mostafa ElGendy - MRCOG</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root{
+        --bg:#f7f4ef;
+        --surface:#ffffff;
+        --surface-2:#f0e9dd;
+        --ink:#2b2118;
+        --ink-2:#5d5045;
+        --line:#ddd2c2;
+        --teal:#8a5a2b;
+        --teal-dark:#6b4218;
+        --teal-soft:#f0e3d0;
+        --amber:#9a5b00;
+        --amber-bg:#fdf0d5;
+        --amber-line:#e3c07a;
+        --green:#1c6b34;
+        --green-bg:#e2f3e6;
+        --red:#a01d1d;
+        --red-bg:#fbe7e4;
+        --gold:#7a5b12;
+        --gold-bg:#f7ecc9;
+        --chip:#f2ece2;
+        --shadow:0 1px 3px rgba(43,33,24,.10), 0 4px 14px rgba(43,33,24,.06);
+        --radius:12px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171310;
+          --surface:#211a14;
+          --surface-2:#2a221a;
+          --ink:#f0e9df;
+          --ink-2:#b8aa99;
+          --line:#453729;
+          --teal:#d8a366;
+          --teal-dark:#e8c194;
+          --teal-soft:#3a2c1c;
+          --amber:#f0b95c;
+          --amber-bg:#3a2c10;
+          --amber-line:#6e5620;
+          --green:#6fd598;
+          --green-bg:#14351f;
+          --red:#ff9d8f;
+          --red-bg:#3d1a15;
+          --gold:#e8cd7d;
+          --gold-bg:#38300f;
+          --chip:#1f3033;
+          --shadow:0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      .byline{ font-size:.92rem; color:var(--ink-2); margin:2px 0 10px; }
+      .srclinks a{ color:var(--teal); text-decoration:none; white-space:nowrap; font-size:.85em; }
+      .srclinks a:hover{ text-decoration:underline; }
+      .byline b{ color:var(--ink); }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:16px; line-height:1.55;
+        -webkit-text-size-adjust:100%;
+      }
+      h1,h2,h3,h4{ font-family:Georgia,"Times New Roman",serif; line-height:1.25; margin:0; }
+      p{ margin:0; }
+      a{ color:var(--teal); }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 16px 56px; }
+
+      /* Disclaimer */
+      .disclaimer{
+        background:var(--amber-bg); border:1.5px solid var(--amber-line);
+        border-radius:var(--radius); padding:14px 16px; margin:16px 0 18px;
+        display:flex; gap:12px; align-items:flex-start;
+      }
+      .disclaimer .d-ico{ flex:0 0 auto; margin-top:1px; color:var(--amber); }
+      .disclaimer strong{ color:var(--amber); display:block; font-size:.95rem; letter-spacing:.01em; }
+      .disclaimer p{ font-size:.92rem; color:var(--ink); }
+
+      .intro{ margin:4px 0 18px; }
+      .intro h1{ font-size:1.65rem; margin-bottom:6px; }
+      .intro p{ color:var(--ink-2); max-width:62ch; }
+      .intro .format-line{ margin-top:10px; font-size:.9rem; color:var(--ink-2); }
+      .intro .format-line b{ color:var(--ink); }
+
+      /* Tabs */
+      .tabs{
+        position:sticky; top:0; z-index:40; background:var(--bg);
+        padding:10px 0 8px; margin:0 -2px;
+      }
+      .tabs-inner{
+        display:flex; flex-wrap:wrap; gap:6px;
+        background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:5px;
+        box-shadow:var(--shadow);
+      }
+      .tab-btn{
+        appearance:none; border:0; background:transparent; color:var(--ink-2);
+        font:inherit; font-weight:600; font-size:.92rem; cursor:pointer;
+        flex:1 1 6.6rem;
+        padding:11px 4px; border-radius:9px; min-height:48px;
+        display:flex; flex-direction:column; align-items:center; gap:2px;
+      }
+      .tab-btn .t-sub{ font-size:.68rem; font-weight:500; opacity:.85; }
+      @media (max-width:560px){ .tab-btn{ font-size:.78rem; padding:9px 2px; } .tab-btn .t-sub{ font-size:.6rem; } }
+      .tab-btn[aria-selected="true"]{ background:var(--teal); color:#fff; }
+      @media (prefers-color-scheme: dark){ .tab-btn[aria-selected="true"]{ color:#08211e; } }
+      .tab-btn:focus-visible, button:focus-visible, input:focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+
+      section.panel{ display:none; padding-top:14px; }
+      section.panel.active{ display:block; }
+      .panel-head h2{ font-size:1.35rem; margin-bottom:4px; }
+      .panel-head p{ color:var(--ink-2); max-width:66ch; margin-bottom:16px; }
+
+      /* Filters */
+      .filters{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+      .chip{
+        appearance:none; border:1.5px solid var(--line); background:var(--surface);
+        color:var(--ink-2); font:inherit; font-size:.85rem; font-weight:600;
+        padding:8px 14px; border-radius:999px; cursor:pointer; min-height:40px;
+      }
+      .chip[aria-pressed="true"]{ background:var(--teal); border-color:var(--teal); color:#fff; }
+      @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{ color:#08211e; } }
+      .search-row{ margin-bottom:14px; }
+      .search-row input{
+        width:100%; font:inherit; padding:12px 14px; border:1.5px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); min-height:48px;
+      }
+
+      /* Cards */
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden;
+      }
+      .card-head{ padding:16px 18px 12px; }
+      .card-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+      .tag{
+        font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+        padding:3px 9px; border-radius:999px; background:var(--teal-soft); color:var(--teal-dark);
+      }
+      .tag.time{ background:var(--chip); color:var(--ink-2); }
+      .tag.type{ background:var(--gold-bg); color:var(--gold); }
+      .card-head h3{ font-size:1.18rem; margin-bottom:4px; }
+      .card-head .scenario{ color:var(--ink-2); font-size:.95rem; }
+      .card-toggle{
+        width:100%; appearance:none; border:0; border-top:1px solid var(--line);
+        background:var(--surface-2); color:var(--teal-dark); font:inherit; font-weight:700;
+        padding:13px 18px; cursor:pointer; min-height:48px; text-align:left;
+        display:flex; justify-content:space-between; align-items:center; gap:8px;
+      }
+      .card-toggle .chev{ transition:transform .2s ease; font-size:.85rem; }
+      .card-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+      .card-body{ display:none; padding:6px 18px 18px; }
+      .card-body.open{ display:block; }
+      .card-body h4{
+        font-family:inherit; font-size:.8rem; font-weight:700; letter-spacing:.07em;
+        text-transform:uppercase; color:var(--teal-dark); margin:18px 0 6px;
+      }
+      .card-body h4:first-child{ margin-top:10px; }
+      .card-body ul, .card-body ol{ margin:0; padding-left:20px; }
+      .card-body li{ margin-bottom:5px; }
+      .card-body li::marker{ color:var(--teal); }
+      .instr{
+        background:var(--surface-2); border-radius:10px; padding:12px 14px; font-size:.95rem;
+      }
+      .marks{ width:100%; border-collapse:collapse; font-size:.92rem; margin-top:2px; }
+      .marks th, .marks td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+      .marks th{ width:34%; font-weight:700; color:var(--ink); }
+      .marks tr:last-child th, .marks tr:last-child td{ border-bottom:0; }
+      .tips{
+        background:var(--gold-bg); border-radius:10px; padding:12px 14px; font-size:.93rem;
+      }
+      .tips li::marker{ color:var(--gold); }
+      .src{ font-size:.82rem; color:var(--ink-2); margin-top:14px; }
+      .timer-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:16px; }
+      .timer-display{
+        font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem;
+        background:var(--surface-2); border-radius:8px; padding:6px 14px; min-width:96px; text-align:center;
+      }
+      .timer-display.overtime{ color:var(--red); }
+      .btn{
+        appearance:none; border:1.5px solid var(--teal); background:var(--teal); color:#fff;
+        font:inherit; font-weight:700; font-size:.92rem; padding:10px 18px; border-radius:10px;
+        cursor:pointer; min-height:46px;
+      }
+      @media (prefers-color-scheme: dark){ .btn{ color:#08211e; } }
+      .btn.ghost{ background:transparent; color:var(--teal-dark); }
+      .btn.small{ min-height:42px; padding:8px 14px; font-size:.88rem; }
+      .btn:disabled{ opacity:.45; cursor:default; }
+
+      /* Communication trainer */
+      .comm-group{ font-size:1.05rem; margin:22px 0 10px; color:var(--ink); }
+      .comm-group:first-of-type{ margin-top:4px; }
+      .framework{ counter-reset:step; list-style:none; padding-left:0 !important; }
+      .framework li{
+        position:relative; padding:8px 10px 8px 46px; margin-bottom:6px;
+        background:var(--surface-2); border-radius:10px;
+      }
+      .framework li::before{
+        counter-increment:step; content:counter(step);
+        position:absolute; left:10px; top:8px; width:26px; height:26px;
+        background:var(--teal); color:#fff; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:.85rem;
+      }
+      @media (prefers-color-scheme: dark){ .framework li::before{ color:#08211e; } }
+      .framework li b{ display:block; }
+      .phrases li{ font-style:italic; }
+      .pitfalls{ background:var(--red-bg); border-radius:10px; padding:12px 14px 12px 4px; }
+      .pitfalls ul{ padding-left:22px; }
+      .pitfalls li::marker{ color:var(--red); }
+
+      /* Simulator */
+      .sim-picker{ display:grid; gap:10px; margin-bottom:18px; }
+      @media (min-width:640px){ .sim-picker{ grid-template-columns:1fr 1fr; } }
+      .sim-pick{
+        appearance:none; text-align:left; font:inherit; cursor:pointer;
+        background:var(--surface); border:1.5px solid var(--line); border-radius:var(--radius);
+        padding:14px 16px; box-shadow:var(--shadow); min-height:64px; color:var(--ink);
+      }
+      .sim-pick b{ display:block; font-size:1.02rem; margin-bottom:2px; }
+      .sim-pick span{ color:var(--ink-2); font-size:.88rem; }
+      .sim-pick[aria-pressed="true"]{ border-color:var(--teal); background:var(--teal-soft); }
+      .sim-stage{ display:none; }
+      .sim-stage.on{ display:block; }
+      .sim-meta{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+      .sim-score{
+        margin-left:auto; font-weight:700; background:var(--surface-2);
+        padding:6px 14px; border-radius:999px; font-variant-numeric:tabular-nums;
+      }
+      .progress-track{ height:10px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-bottom:16px; }
+      .progress-fill{ height:100%; background:var(--teal); width:0%; transition:width .3s ease; }
+      .patient-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:14px;
+      }
+      .patient-name{ font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal-dark); margin-bottom:6px; }
+      .patient-says{ font-size:1.05rem; }
+      .doctor-line{ color:var(--ink-2); font-size:.95rem; margin-top:10px; }
+      .choices{ display:grid; gap:10px; }
+      .choice{
+        appearance:none; text-align:left; font:inherit; cursor:pointer; color:var(--ink);
+        background:var(--surface); border:1.5px solid var(--line); border-radius:10px;
+        padding:13px 15px; min-height:52px; box-shadow:var(--shadow);
+      }
+      .choice:hover{ border-color:var(--teal); }
+      .choice:disabled{ cursor:default; opacity:.75; }
+      .choice.picked-good{ border-color:var(--green); background:var(--green-bg); opacity:1; }
+      .choice.picked-mid{ border-color:var(--amber-line); background:var(--amber-bg); opacity:1; }
+      .choice.picked-bad{ border-color:var(--red); background:var(--red-bg); opacity:1; }
+      .feedback{ display:none; border-radius:10px; padding:13px 15px; margin-top:14px; font-size:.95rem; }
+      .feedback.show{ display:block; }
+      .feedback.good{ background:var(--green-bg); }
+      .feedback.mid{ background:var(--amber-bg); }
+      .feedback.bad{ background:var(--red-bg); }
+      .feedback b{ display:block; margin-bottom:3px; }
+      .feedback .pts{ font-variant-numeric:tabular-nums; }
+      .sim-next-row{ margin-top:14px; display:none; }
+      .sim-next-row.show{ display:block; }
+      .sim-result{ display:none; }
+      .sim-result.show{ display:block; }
+      .result-score{ font-size:2rem; font-weight:700; font-family:Georgia,serif; }
+      .model-path li{ margin-bottom:8px; }
+      .model-path .mp-q{ font-weight:700; display:block; }
+      .hidden{ display:none !important; }
+      .empty-note{ color:var(--ink-2); padding:18px 4px; }
+
+      /* Tracker */
+      .tracker-summary{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:16px;
+      }
+      .tracker-summary .big-pct{ font-size:1.9rem; font-weight:700; font-family:Georgia,serif; }
+      .tracker-summary p{ color:var(--ink-2); font-size:.92rem; }
+      .track-group{ margin-bottom:18px; }
+      .track-group h3{ font-size:1.05rem; margin-bottom:8px; }
+      .track-item{
+        display:flex; gap:12px; align-items:flex-start; background:var(--surface);
+        border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px;
+        cursor:pointer; min-height:52px;
+      }
+      .track-item input[type="checkbox"]{ width:24px; height:24px; flex:0 0 auto; margin-top:1px; accent-color:var(--teal); }
+      .track-item .ti-text b{ display:block; font-size:.97rem; }
+      .track-item .ti-text span{ color:var(--ink-2); font-size:.86rem; }
+      .track-item.done{ background:var(--teal-soft); border-color:var(--teal); }
+
+      /* Patient script */
+      .ps-box{ background:var(--teal-soft); border-radius:10px; padding:12px 14px; margin-top:4px; }
+      .ps-box p{ font-size:.93rem; margin-bottom:8px; }
+      .pline{ display:flex; gap:8px; align-items:flex-start; margin-bottom:8px; }
+      .pline .pline-text{ flex:1; font-size:.95rem; }
+      .pline .pline-text i{ color:var(--ink-2); }
+      .pline blockquote{ margin:0; font-size:.97rem; }
+      .listen-btn{
+        appearance:none; flex:0 0 auto; border:1.5px solid var(--teal); background:var(--surface);
+        color:var(--teal-dark); font:inherit; font-size:.78rem; font-weight:700;
+        border-radius:999px; padding:5px 11px; cursor:pointer; min-height:32px;
+        display:inline-flex; align-items:center; gap:5px;
+      }
+      .qa-list{ margin:0; padding-left:18px; }
+      .qa-list li{ margin-bottom:6px; font-size:.94rem; }
+      .qa-list .q{ font-weight:700; }
+      .ps-react{ font-size:.9rem; color:var(--ink-2); margin:-2px 0 10px; }
+      .ps-react b{ color:var(--ink); }
+
+      /* Guided voice practice */
+      .practice-stage{
+        display:none; background:var(--surface); border:2px solid var(--teal); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:18px;
+      }
+      .practice-stage.on{ display:block; }
+      .ps-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+      .ps-head h3{ font-size:1.1rem; flex:1 1 220px; }
+      .bubble{
+        background:var(--teal-soft); border-radius:12px; padding:14px 16px; margin-bottom:12px;
+      }
+      .bubble .patient-name{ margin-bottom:4px; }
+      .bubble .p-say{ font-size:1.06rem; }
+      .bubble .p-do{ color:var(--ink-2); font-size:.9rem; font-style:italic; margin-top:6px; }
+      .bubble .listen-btn{ margin-top:10px; }
+      .mic-zone{ background:var(--surface-2); border-radius:10px; padding:13px 15px; margin-bottom:12px; }
+      .mic-status{ font-size:.9rem; color:var(--ink-2); margin-bottom:8px; }
+      .mic-status.live{ color:var(--red); font-weight:700; }
+      .transcript-box{
+        background:var(--surface); border:1px solid var(--line); border-radius:8px;
+        padding:10px 12px; min-height:52px; font-size:.97rem; margin-bottom:10px;
+      }
+      .transcript-box .interim{ color:var(--ink-2); }
+      .mic-row{ display:flex; flex-wrap:wrap; gap:8px; }
+      .mic-btn{
+        appearance:none; border:1.5px solid var(--red); background:var(--red); color:#fff;
+        font:inherit; font-weight:700; padding:10px 18px; border-radius:999px; cursor:pointer; min-height:46px;
+        display:inline-flex; align-items:center; gap:8px;
+      }
+      .mic-btn.recording{ animation:pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+      @media (prefers-reduced-motion: reduce){ .mic-btn.recording{ animation:none; } }
+      .typed-row{ display:none; margin-top:10px; }
+      .typed-row.on{ display:block; }
+      .typed-row textarea{
+        width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--line);
+        border-radius:8px; background:var(--surface); color:var(--ink); min-height:74px;
+      }
+      .step-feedback{ display:none; border-radius:10px; padding:12px 14px; font-size:.94rem; margin-bottom:12px; }
+      .step-feedback.show{ display:block; }
+      .step-feedback .missed{ margin-top:6px; }
+      .eval-domains{ width:100%; border-collapse:collapse; font-size:.94rem; margin:6px 0 12px; }
+      .eval-domains th, .eval-domains td{ text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); }
+      .eval-domains td.score-cell{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .bar-track{ height:8px; background:var(--surface-2); border-radius:999px; overflow:hidden; min-width:90px; }
+      .bar-fill{ height:100%; background:var(--teal); }
+      .sess-item{
+        background:var(--surface); border:1px solid var(--line); border-radius:10px;
+        padding:12px 14px; margin-bottom:8px; box-shadow:var(--shadow);
+      }
+      .sess-item .sess-top{ display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; }
+      .sess-item .sess-top b{ font-size:1rem; }
+      .sess-item .sess-date{ color:var(--ink-2); font-size:.85rem; }
+      .sess-item .sess-score{ margin-left:auto; font-weight:700; font-size:1.05rem; }
+      .sess-item .sess-doms{ color:var(--ink-2); font-size:.85rem; margin-top:4px; }
+
+      /* Voice settings */
+      .voice-panel{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:18px;
+      }
+      .voice-panel h2{ font-size:1.2rem; margin-bottom:4px; }
+      .voice-panel .vp-sub{ color:var(--ink-2); font-size:.93rem; margin-bottom:12px; max-width:68ch; }
+      .vp-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; }
+      .vp-row label{ font-weight:700; font-size:.92rem; }
+      .voice-panel select{
+        flex:1 1 260px; font:inherit; padding:10px 12px; border:1.5px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); min-height:46px; max-width:100%;
+      }
+      .vp-note{ font-size:.9rem; border-radius:10px; padding:10px 12px; margin-bottom:12px; background:var(--surface-2); color:var(--ink); }
+      .vp-note.warn{ background:var(--amber-bg); }
+      .vp-note.ok{ background:var(--green-bg); }
+      .vp-test-note.ok{ color:#166534; font-weight:700; }
+      .vp-test-note.warn{ color:#92400e; font-weight:700; }
+      .vp-sliders{ display:grid; gap:12px; margin-bottom:12px; }
+      @media (min-width:640px){ .vp-sliders{ grid-template-columns:1fr 1fr; } }
+      .vp-slider label{ display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:.92rem; margin-bottom:2px; }
+      .vp-slider label span{ font-variant-numeric:tabular-nums; color:var(--teal-dark); }
+      .vp-slider input[type="range"]{ width:100%; accent-color:var(--teal); }
+      .vp-hint{ font-size:.82rem; color:var(--ink-2); }
+      .vp-test-note{ font-size:.88rem; color:var(--ink-2); }
+
+      /* Mock exam */
+      .setup-group{ margin-bottom:14px; }
+      .setup-group .sg-label{ font-weight:700; font-size:.92rem; margin-bottom:8px; }
+      .format-box{
+        background:var(--surface-2); border-radius:10px; padding:12px 14px; font-size:.93rem; margin-bottom:16px;
+      }
+      .format-box b{ color:var(--ink); }
+      .mock-stage{
+        background:var(--surface); border:2px solid var(--teal); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:18px;
+      }
+      .phase-banner{
+        display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;
+      }
+      .phase-name{ font-weight:700; font-size:1.05rem; }
+      .mock-clock{
+        font-variant-numeric:tabular-nums; font-weight:700; font-size:2.9rem; line-height:1.1;
+        font-family:Georgia,"Times New Roman",serif; text-align:center;
+        background:var(--surface-2); border-radius:10px; padding:10px 14px; margin-bottom:12px;
+      }
+      .mock-clock.low{ color:var(--red); }
+      .verdict{
+        display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.03em;
+        padding:3px 10px; border-radius:999px; white-space:nowrap;
+      }
+      .verdict.pass{ background:var(--green-bg); color:var(--green); }
+      .verdict.border{ background:var(--amber-bg); color:var(--amber); }
+      .verdict.fail{ background:var(--red-bg); color:var(--red); }
+      .report-table{ width:100%; border-collapse:collapse; font-size:.93rem; margin:4px 0 14px; }
+      .report-table th, .report-table td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+      .report-table td.score-cell{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+      .mark-list{ margin-bottom:6px; }
+      .mark-list .track-item{ margin-bottom:8px; }
+      .mark-list .ti-text span{ color:var(--ink); font-size:.9rem; }
+      .mark-list .ti-text b{ color:var(--teal-dark); font-size:.8rem; letter-spacing:.05em; text-transform:uppercase; }
+
+      /* Viva bank */
+      .viva-controls{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:16px;
+      }
+      .viva-controls select{
+        width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--line);
+        border-radius:10px; background:var(--surface); color:var(--ink); min-height:46px; margin-bottom:12px;
+      }
+      .viva-scorebar{
+        display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center;
+        background:var(--surface-2); border-radius:10px; padding:10px 14px; margin-bottom:14px;
+        font-size:.93rem; font-variant-numeric:tabular-nums;
+      }
+      .viva-scorebar b{ font-size:1.05rem; }
+      .viva-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:18px; margin-bottom:14px;
+      }
+      .viva-q{ font-size:1.22rem; font-family:Georgia,"Times New Roman",serif; line-height:1.4; margin:6px 0 14px; }
+      .viva-answer{ display:none; border-top:1px solid var(--line); padding-top:12px; margin-top:4px; }
+      .viva-answer.open{ display:block; }
+      .viva-answer h4{
+        font-family:inherit; font-size:.8rem; font-weight:700; letter-spacing:.07em;
+        text-transform:uppercase; color:var(--teal-dark); margin:12px 0 6px;
+      }
+      .viva-answer ul{ margin:0; padding-left:20px; }
+      .viva-answer li{ margin-bottom:5px; }
+      .viva-mark-row{ display:none; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .viva-mark-row.open{ display:flex; }
+      .btn.correct{ background:var(--green); border-color:var(--green); color:#fff; }
+      .btn.partial{ background:var(--amber-bg); border-color:var(--amber-line); color:var(--amber); }
+      .btn.incorrect{ background:var(--red); border-color:var(--red); color:#fff; }
+      @media (prefers-color-scheme: dark){
+        .btn.correct, .btn.incorrect{ color:#0d1a12; }
+      }
+
+      footer{
+        margin-top:34px; padding-top:18px; border-top:1px solid var(--line);
+        color:var(--ink-2); font-size:.88rem; display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-between;
+      }
+      footer .credit{ font-weight:700; color:var(--ink); }
+
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .progress-fill, .card-toggle .chev{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="disclaimer" role="note">
+        <span class="d-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <div>
+          <strong>Revision aid — please read</strong>
+          <p>This app is a revision aid for doctors preparing for the MRCOG Part 3 examination. It is <b>not affiliated with or endorsed by the RCOG</b>. Clinical content summarises published RCOG and NICE guidance at the time of writing — always check the current RCOG Part 3 curriculum and the latest guidelines before relying on any detail, and never use this app as a substitute for clinical judgement or local protocols.</p>
+        </div>
+      </div>
+
+      <div class="intro">
+        <h1>MRCOG Part 3 OSCE Preparation</h1>
+        <p class="byline">By <b>Dr. Mostafa ElGendy - MRCOG</b> · Last reviewed: December 2026 · Referenced to RCOG Green-top Guidelines, NICE guidelines (including NG229, NG133 and NG235) and recognised communication-skills frameworks.</p>
+        <p>Thirty practice stations with mark schemes, model approaches and full patient scripts you can hear spoken aloud — plus guided voice practice where the patient talks to you and scores your spoken replies — a communication skills trainer built on recognised frameworks, an interactive patient simulator with instant feedback, a curriculum tracker, and a record of your practice sessions saved on this device. It also includes a timed <b>mock OSCE exam</b> run to the real circuit format, and a <b>viva question bank</b> of 90 oral questions linked to the stations.</p>
+        <p class="format-line">Exam format reminder: Part 3 has <b>14 tasks</b> in a circuit, each <b>12 minutes</b> — <b>2 minutes</b> of reading time followed by <b>10 minutes</b> for the task — assessing applied clinical knowledge, communication, information gathering and giving, clinical reasoning, patient safety and professionalism across obstetrics and gynaecology.</p>
+      </div>
+
+      <div class="voice-panel" id="voice-panel">
+        <h2>Voice settings</h2>
+        <p class="vp-sub">The patient’s voice is generated by your device’s own text-to-speech, so its quality depends on the voice installed on your device. The patient is a woman living in the UK — for the clearest, most natural sound, use a <b>British (UK) female</b> voice, keep the speed a little slower, and test it before you practise. Your choices are remembered on this device.</p>
+        <div class="vp-row">
+          <label for="voice-select">Patient voice</label>
+          <select id="voice-select" aria-label="Choose the patient voice"></select>
+        </div>
+        <p class="vp-note" id="voice-note" role="status">Loading the voices installed on your device…</p>
+        <div class="vp-sliders">
+          <div class="vp-slider">
+            <label for="voice-rate">Speed <span id="voice-rate-val">0.95×</span></label>
+            <input type="range" id="voice-rate" min="0.5" max="1" step="0.05" value="0.95" aria-label="Patient voice speed" />
+            <p class="vp-hint">Slower is clearer — 0.8× is a good starting point.</p>
+          </div>
+          <div class="vp-slider">
+            <label for="voice-pitch">Pitch <span id="voice-pitch-val">1</span></label>
+            <input type="range" id="voice-pitch" min="0.5" max="1.5" step="0.05" value="1" aria-label="Patient voice pitch" />
+            <p class="vp-hint">Leave at 1 unless the voice sounds unnaturally high or low.</p>
+          </div>
+        </div>
+        <div class="vp-row" style="margin-bottom:0;">
+          <button class="btn small" type="button" id="voice-test">Test voice</button>
+          <span class="vp-test-note" id="voice-test-status">Hear one sample patient line with the voice and settings above.</span>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Sections">
+        <div class="tabs-inner" role="tablist">
+          <button class="tab-btn" role="tab" id="tab-stations" aria-selected="true" aria-controls="panel-stations" data-tab="stations">Station Bank<span class="t-sub">30 stations</span></button>
+          <button class="tab-btn" role="tab" id="tab-comm" aria-selected="false" aria-controls="panel-comm" data-tab="comm">Communication<span class="t-sub">20 scenarios</span></button>
+          <button class="tab-btn" role="tab" id="tab-sim" aria-selected="false" aria-controls="panel-sim" data-tab="sim">Simulator<span class="t-sub">19 patients</span></button>
+          <button class="tab-btn" role="tab" id="tab-mock" aria-selected="false" aria-controls="panel-mock" data-tab="mock">Mock exam<span class="t-sub">Timed circuit</span></button>
+          <button class="tab-btn" role="tab" id="tab-viva" aria-selected="false" aria-controls="panel-viva" data-tab="viva">Viva questions<span class="t-sub">90 questions</span></button>
+          <button class="tab-btn" role="tab" id="tab-tracker" aria-selected="false" aria-controls="panel-tracker" data-tab="tracker">Tracker<span class="t-sub">Session progress</span></button>
+          <button class="tab-btn" role="tab" id="tab-sessions" aria-selected="false" aria-controls="panel-sessions" data-tab="sessions">My sessions<span class="t-sub">Saved practice</span></button>
+        </div>
+      </nav>
+
+      <!-- SECTION 1 : STATION BANK -->
+      <section class="panel active" id="panel-stations" role="tabpanel" aria-labelledby="tab-stations">
+        <div class="panel-head">
+          <h2>OSCE station bank</h2>
+          <p>Each station follows the Part 3 format: read the candidate instructions, run the 10-minute timer, then mark yourself honestly against the domain mark scheme and compare with the model approach. Every station also has a <b>patient script</b> — exactly what the role-player says and does at each step — and a <b>guided voice practice</b>: the patient speaks to you out loud, you answer by speaking into the microphone, and your spoken replies are scored against the mark scheme.</p>
+        </div>
+        <div class="practice-stage" id="practice-stage" aria-live="polite"></div>
+        <div class="search-row">
+          <input type="search" id="station-search" placeholder="Search stations — try “sepsis”, “consent”, “CTG”…" aria-label="Search stations" />
+        </div>
+        <div class="filters" id="station-filters" aria-label="Filter stations by domain"></div>
+        <div id="station-list"></div>
+        <p class="empty-note hidden" id="station-empty">No stations match that search. Clear the search or choose a different domain.</p>
+      </section>
+
+      <!-- SECTION 2 : COMMUNICATION TRAINER -->
+      <section class="panel" id="panel-comm" role="tabpanel" aria-labelledby="tab-comm">
+        <div class="panel-head">
+          <h2>Communication skills trainer</h2>
+          <p>Structured frameworks, phrases that score, and the pitfalls that lose marks. Frameworks follow recognised models — SPIKES for breaking bad news, Calgary–Cambridge for consultations, and Montgomery/GMC standards for consent.</p>
+        </div>
+        <div id="comm-list"></div>
+      </section>
+
+      <!-- SECTION 3 : SIMULATOR -->
+      <section class="panel" id="panel-sim" role="tabpanel" aria-labelledby="tab-sim">
+        <div class="panel-head">
+          <h2>Interactive patient simulator</h2>
+          <p>Choose what to ask or say at each step. Every choice is scored immediately — <b>2 points</b> for the best response, <b>1</b> for acceptable, <b>0</b> for poor or unsafe — and the model path is shown at the end.</p>
+        </div>
+        <div class="sim-picker" id="sim-picker"></div>
+        <div class="sim-stage" id="sim-stage">
+          <div class="sim-meta">
+            <span class="tag" id="sim-step-label">Step 1</span>
+            <button class="listen-btn" id="sim-mute" aria-pressed="false" type="button">Patient voice: on</button>
+            <span class="sim-score" id="sim-score">Score: 0 / 0</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="sim-progress"></div></div>
+          <div class="patient-card">
+            <div class="patient-name" id="sim-patient-name"></div>
+            <p class="patient-says" id="sim-patient-says"></p>
+            <p class="doctor-line" id="sim-context"></p>
+          </div>
+          <div class="choices" id="sim-choices"></div>
+          <div class="feedback" id="sim-feedback" role="status"></div>
+          <div class="sim-next-row" id="sim-next-row">
+            <button class="btn" id="sim-next">Next step</button>
+          </div>
+          <div class="sim-result card" id="sim-result">
+            <div class="card-head">
+              <h3>Scenario complete</h3>
+              <p class="result-score" id="sim-final-score"></p>
+              <p class="scenario" id="sim-final-verdict"></p>
+            </div>
+            <div class="card-body open">
+              <h4>The model path</h4>
+              <ol class="model-path" id="sim-model-path"></ol>
+              <div class="timer-row">
+                <button class="btn" id="sim-restart">Restart this scenario</button>
+                <button class="btn ghost" id="sim-change">Choose another patient</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 : MOCK OSCE EXAM -->
+      <section class="panel" id="panel-mock" role="tabpanel" aria-labelledby="tab-mock">
+        <div class="panel-head">
+          <h2>Mock OSCE exam — full timed circuit</h2>
+          <p>Run a circuit exactly as the real MRCOG Part 3 is run, then mark yourself against each station’s mark scheme and get a full report. Ideal for course teaching: one candidate performs, the group marks.</p>
+        </div>
+        <div class="format-box">
+          <b>Real exam format (RCOG):</b> the Part 3 clinical assessment is a circuit of <b>14 tasks</b>, each <b>12 minutes</b> long including <b>2 minutes of reading time</b>, followed by <b>10 minutes</b> for the task. Every task is assessed against three or four of the five domains — patient safety, communication with patients and relatives, communication with colleagues, information gathering and applied clinical knowledge — with a clinical examiner on all 14 tasks and a lay examiner on four. Shorter circuits (8 or 10 stations) use the same timings per station.
+        </div>
+        <div id="mock-root"></div>
+      </section>
+
+      <!-- SECTION 5 : VIVA QUESTION BANK -->
+      <section class="panel" id="panel-viva" role="tabpanel" aria-labelledby="tab-viva">
+        <div class="panel-head">
+          <h2>Viva question bank</h2>
+          <p>Ninety quick oral questions — three linked to every station in the bank. Read the question, answer it <b>out loud</b> as you would to an examiner, then reveal the model answer, compare it with the key points the examiner is listening for, and mark yourself honestly. Filter by station or domain, or shuffle the deck.</p>
+        </div>
+        <div id="viva-root"></div>
+      </section>
+
+      <!-- SECTION 6 : TRACKER -->
+      <section class="panel" id="panel-tracker" role="tabpanel" aria-labelledby="tab-tracker">
+        <div class="panel-head">
+          <h2>Curriculum tracker</h2>
+          <p>Tick off each domain and station type as you practise it. The tracker covers this session only — it resets when you close the page, so use it to plan and complete one full revision round.</p>
+        </div>
+        <div class="tracker-summary">
+          <span class="big-pct" id="track-pct">0%</span>
+          <div class="progress-track" style="margin:10px 0 8px;"><div class="progress-fill" id="track-progress"></div></div>
+          <p id="track-count">0 of 0 areas practised this session</p>
+          <div class="timer-row">
+            <button class="btn ghost small" id="track-reset">Reset tracker</button>
+          </div>
+        </div>
+        <div id="track-groups"></div>
+      </section>
+
+      <!-- SECTION 7 : MY SESSIONS -->
+      <section class="panel" id="panel-sessions" role="tabpanel" aria-labelledby="tab-sessions">
+        <div class="panel-head">
+          <h2>My sessions</h2>
+          <p>Every guided voice practice you complete is recorded here — date, station and scores — so you can track your progress over time. Sessions are stored <b>only in this browser on this device</b> (local storage): nothing is sent to any server, and clearing the browser's site data will delete them.</p>
+        </div>
+        <div id="session-list"></div>
+        <p class="empty-note hidden" id="session-empty">No practice sessions saved yet. Open any station in the Station Bank and choose “Start guided voice practice”.</p>
+        <div class="timer-row">
+          <button class="btn ghost small" id="session-clear">Delete all saved sessions</button>
+        </div>
+      </section>
+
+      <footer>
+        <span class="credit">Made by Dr. Mostafa ElGendy - MRCOG</span>
+        <span>Revision aid only — not affiliated with or endorsed by the RCOG. Check the current curriculum and guidelines.</span>
+      </footer>
+    </div>
+
+<script src="10-data1.js"></script>
+<script src="10-data2.js"></script>
+<script src="10-data3.js"></script>
+<script src="10-data4.js"></script>
+<script src="10-data5.js"></script>
+<script src="10-data6.js"></script>
+  </body>
+</html>
