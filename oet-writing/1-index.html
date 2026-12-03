@@ -193,6 +193,7 @@ function renderPractice(app){
   });
   app.appendChild(planCard());
   app.appendChild(skillsCard());
+  app.appendChild(videosCard());
   app.appendChild(caseBankCard());
   app.appendChild(c);
   return;
@@ -204,6 +205,7 @@ function renderPractice(app){
  // case notes
  var nc=el('<div class="card"><h3>Case notes \u2014 '+esc(S.task.title)+'</h3><div class="notes">'+esc(S.task.notes)+'</div></div>');
  var db=el('<button class="btn sec" style="margin-top:8px">'+(S.drill?'Hide relevance drill':'Relevance drill: which notes matter?')+'</button>');db.onclick=function(){S.drill=S.drill?null:{picks:{},res:null};render()};nc.appendChild(db);
+ var pb=pairedBlock(S.task);if(pb)nc.appendChild(pb);
  app.appendChild(nc);
  if(S.drill)app.appendChild(drillCard());
  // input
@@ -604,17 +606,18 @@ function caseBankCard(){
 
 /* ================= PACK IMPORT (device only) ================= */
 var PK_TYPES=['referral','discharge','transfer','reply'];
+function pkTxt(x){return String(x).replace(/[\uE000-\uF8FF\uF0B7\u25A1\uFFFD]/g,'-').replace(/-\s*-/g,'-')}
 function pkClean(j){
  if(!j||j.app!=='oetw-pack'||!Array.isArray(j.cases||[]))throw new Error('This is not a case pack file.');
  var out={cases:[],examples:[]};
  (j.cases||[]).slice(0,300).forEach(function(c){
   if(!c||typeof c.notes!=='string'||c.notes.trim().length<20)return;
   var d=parseInt(c.day,10);
-  out.cases.push({title:String(c.title||'Course case').replace(/\s*\(nursing\)\s*$/i,'').slice(0,120),type:PK_TYPES.indexOf(c.type)>-1?c.type:'referral',day:(d>=0&&d<=99)?d:null,prof:/nurs/i.test(String(c.prof||c.profession||''))?'nursing':'',notes:c.notes.trim().slice(0,20000)});
+  out.cases.push({title:String(c.title||'Course case').replace(/\s*\(nursing\)\s*$/i,'').slice(0,120),type:PK_TYPES.indexOf(c.type)>-1?c.type:'referral',day:(d>=0&&d<=99)?d:null,prof:/nurs/i.test(String(c.prof||c.profession||''))?'nursing':'',notes:pkTxt(c.notes.trim()).slice(0,20000)});
  });
  (j.examples||[]).slice(0,300).forEach(function(e){
   if(!e||typeof e.text!=='string'||e.text.trim().length<40)return;
-  out.examples.push({prof:/nurs/i.test(String(e.prof||e.profession||''))?'nursing':'',t:String(e.title||'Course letter').slice(0,120),c:e.text.trim().slice(0,8000)});
+  out.examples.push({prof:/nurs/i.test(String(e.prof||e.profession||''))?'nursing':'',t:String(e.title||'Course letter').slice(0,120),c:pkTxt(e.text.trim()).slice(0,8000)});
  });
  if(!out.cases.length&&!out.examples.length)throw new Error('The pack has no usable cases or letters.');
  return out;
@@ -810,6 +813,7 @@ function renderExamples(app){
   var paras=exParse(x.c),tot=exWords(paras.join(' ')),chk=exChecks(paras);
   var col=wcStatus(tot).col;
   var d=el('<div class="exc"><span class="tagx">Course letter, not an official OET model</span><h4>'+esc(x.t)+(x.prof?' <span class=\"badge\" style=\"background:#0B2A4A;margin-left:4px\">Nursing</span>':'')+'</h4><small class="muted">Added '+esc(x.d)+'</small></div>');
+  var dwx=doseWarn(x.c);if(dwx)d.appendChild(dwx);
   d.appendChild(el('<div style="margin-top:8px"><b>Body length: '+tot+' words</b> <span class="muted">(target 180-200, up to 220 OK per your rule)</span><div class="bar"><i style="width:'+Math.min(100,Math.round(tot/260*100))+'%;background:'+col+'"></i></div></div>'));
   var pw='<div class="muted" style="font-size:13px;margin-bottom:6px">Words per paragraph: '+(paras.length?paras.map(function(p,i){return (i+1)+': '+exWords(p)}).join(' &middot; '):'not found (add a blank line between paragraphs and keep the Dear and Yours lines)')+'</div>';
   d.appendChild(el(pw));
@@ -939,6 +943,27 @@ function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+
 function planGet(){var p;try{p=JSON.parse(localStorage.oetw_plan||'{}')}catch(e){p={}}if(p.d!==today())p={d:today(),done:{}};return p}
 function planMark(k){var p=planGet();p.done[k]=1;localStorage.oetw_plan=JSON.stringify(p)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var DOSEMAX={risperidone:16,diazepam:40,lorazepam:10,digoxin:0.5,warfarin:15,metformin:3000,atorvastatin:80,simvastatin:80,lisinopril:80,furosemide:500,frusemide:500,metoprolol:400,prednisone:100,prednisolone:100,morphine:100,haloperidol:30,quetiapine:800,quentiapine:800,glipizide:40,glimepiride:8,venlafaxine:375,citalopram:40,celexa:40,carvedilol:50,bumetanide:10,montelukast:10,lorazepam:10,amlodipine:10,norvasc:10,diclofenac:150,voltarin:150,valproate:3000};
+function doseFlags(t){
+ var out=[],seen={},T=String(t).replace(/\s+/g,' ');
+ var re=/([A-Za-z][A-Za-z\-]{3,})\s+(\d+(?:[.,]\d+)?)\s?(mg|mcg|ug|g|gm|ml|units?)?\b/gi,m;
+ while((m=re.exec(T))){
+  var name=m[1].toLowerCase(),v=parseFloat(m[2].replace(',','.')),u=(m[3]||'').toLowerCase(),lim=DOSEMAX[name],msg='';
+  if(u==='g'||u==='gm'){if(lim&&lim<=500)msg='written in g; most drugs of this kind are dosed in mg';else if(v>=5)msg='more than 4 g in one dose is unusual'}
+  else if(u==='mg'&&lim&&v>lim)msg='above the usual daily maximum (about '+lim+' mg, my rough limit)';
+  else if(u==='mg'&&v>4000)msg='unusually large number of mg';
+  else if(!u&&lim&&v>0&&v<=1000&&/\b(nightly|daily|bd|tds|od|qid|at night|mane|nocte)\b/i.test(T.substr(m.index+m[0].length,25)))msg='no unit after the number';
+  if(msg){var key=m[0]+msg;if(!seen[key]){seen[key]=1;out.push(m[0].trim()+': '+msg)}}
+ }
+ return out.slice(0,6);
+}
+function doseWarn(t){var f=doseFlags(t);if(!f.length)return null;return el('<div class="flagbar" style="margin-top:8px"><b>Check doses (possible typo in the source):</b><br>'+f.map(function(x){return '\u2022 '+esc(x)}).join('<br>')+'<br><span class="muted" style="font-size:12.5px">Use this letter as a style model only. My limits are rough checks, not a prescribing reference.</span></div>')}
+function pairedBlock(task){
+ var ex=getEx().filter(function(x){return x.t===task.title});if(!ex.length)return null;
+ var w=el('<div style="margin-top:8px"></div>'),b=el('<button class="btn sec" style="width:100%">Show the course model letter for this case (style only)</button>');
+ b.onclick=function(){w.innerHTML='';var x=ex[0],dw=doseWarn(x.c);w.appendChild(el('<div><h4 style="margin:6px 0">Course model letter (style only, not an official OET model)</h4><div class="rewrite" style="white-space:pre-wrap">'+esc(x.c)+'</div><p class="muted" style="font-size:12.5px;margin:6px 0 0">Body length: about '+bodyWords(x.c)+' words. Private, stored on this device only. Write your own letter first, then compare.</p></div>'));if(dw)w.appendChild(dw)};
+ w.appendChild(b);return w;
+}
 function skCases(){return getCases().map(function(c){return {id:c.id,title:c.title,type:c.type,notes:c.notes,prof:c.prof}}).concat(TASKS.map(function(t){return {id:t.id,title:t.title,type:t.type,notes:t.notes}}))}
 function skBack(){return el('<button class="btn warn" style="background:#8fa0b3">Back</button>')}
 function skMsg(h){return el('<div class="flagbar" style="margin:8px 0">'+h+'</div>')}
@@ -1088,6 +1113,12 @@ function planCard(){
   var r=el('<div style="border:1px solid #e3eaf2;border-radius:10px;padding:10px;margin:6px 0;'+(d?'background:#e3f5ec;border-color:#2E9E63':'')+'"><div style="font-weight:700;font-size:14px">'+(d?'\u2713 ':'')+esc(it.t)+' <span class="muted" style="font-weight:400">(about '+it.m+' min)</span></div><div class="muted" style="font-size:12.5px;margin:2px 0 6px">'+esc(it.why)+'</div></div>');
   var b=el('<button class="btn sec" style="padding:6px 12px;font-size:13px">'+(d?'Do again':'Start')+'</button>');b.onclick=function(){openSk(it.go)};r.appendChild(b);c.appendChild(r)});
  c.appendChild(el('<p class="muted" style="font-size:12.5px;margin:6px 0 0">Total about '+tot+' minutes. Add one full timed letter when you have 45 minutes.</p>'));
+ return c;
+}
+function videosCard(){
+ var L=[['Speaking: Rahma playlist (18 videos, one per Speaking criterion)','https://www.youtube.com/playlist?list=PLzeyexxtTSLN-LN4rHhLHOrHSXFaljVEM'],['EduSkills OET channel: Listening, Reading and Writing playlists (Writing: Medicine - OET Writing for Doctors)','https://www.youtube.com/@eduskills/playlists']];
+ var c=el('<div class="card"><h3>Videos (external)</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Links to YouTube. They open in a new tab and belong to their creators. Quality not checked by this app.</p></div>');
+ L.forEach(function(x){c.appendChild(el('<div style="margin:6px 0"><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer" style="color:var(--teal);font-weight:600;font-size:14px">'+esc(x[0])+'</a></div>'))});
  return c;
 }
 function skillsCard(){
