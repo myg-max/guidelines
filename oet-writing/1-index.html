@@ -617,7 +617,7 @@ function pkClean(j){
  });
  (j.examples||[]).slice(0,300).forEach(function(e){
   if(!e||typeof e.text!=='string'||e.text.trim().length<40)return;
-  out.examples.push({prof:/nurs/i.test(String(e.prof||e.profession||''))?'nursing':'',t:String(e.title||'Course letter').slice(0,120),c:pkTxt(e.text.trim()).slice(0,8000)});
+  var ft=pkTxt(e.text.trim());out.examples.push({frag:(/^[a-z]/.test(ft)||!/\bDear\b/i.test(ft)||!/\b(Yours|Sincerely|Faithfully)\b/i.test(ft)),prof:/nurs/i.test(String(e.prof||e.profession||''))?'nursing':'',t:String(e.title||'Course letter').slice(0,120),c:pkTxt(e.text.trim()).slice(0,8000)});
  });
  if(!out.cases.length&&!out.examples.length)throw new Error('The pack has no usable cases or letters.');
  return out;
@@ -656,7 +656,7 @@ function packPreview(){
  var ul=el('<ul class="chk" style="padding-left:18px;margin:6px 0;font-size:13.5px"></ul>');
  k.cases.slice(0,8).forEach(function(x){ul.appendChild(el('<li>'+(x.day!=null&&!/^day\s*\d/i.test(x.title)?'Day '+esc(x.day)+': ':'')+esc(x.title)+(x.prof?' [Nursing]':'')+' <span class="muted">('+esc(x.type)+', '+x.notes.split(/\s+/).length+' words)</span></li>'))});
  if(k.cases.length>8)ul.appendChild(el('<li class="muted">and '+(k.cases.length-8)+' more</li>'));
- k.examples.slice(0,4).forEach(function(x){ul.appendChild(el('<li>Letter: '+esc(x.t)+(x.prof?' [Nursing]':'')+'</li>'))});
+ k.examples.slice(0,4).forEach(function(x){ul.appendChild(el('<li>Letter: '+esc(x.t)+(x.prof?' [Nursing]':'')+(x.frag?' [fragment]':'')+'</li>'))});
  c.appendChild(ul);
  var ok=el('<button class="btn">Confirm import</button>'),no=el('<button class="btn warn" style="background:#8fa0b3;margin-left:8px">Cancel</button>');
  ok.onclick=function(){
@@ -664,7 +664,7 @@ function packPreview(){
   var n=0,i=0;k.cases.forEach(function(x){var key=x.title+'|'+x.notes.length;if(have[key])return;have[key]=1;cs.unshift({id:'my-'+Date.now()+'-'+(i++),type:x.type,title:x.title,day:x.day,prof:x.prof,notes:x.notes,source:'mine'});n++});
   putCases(cs);
   var ex=getEx(),eh={};ex.forEach(function(x){eh[x.t+'|'+x.c.length]=1});var m=0;
-  k.examples.forEach(function(x){var key=x.t+'|'+x.c.length;if(eh[key])return;eh[key]=1;ex.unshift({id:Date.now()+i++,prof:x.prof,t:x.t,c:x.c,d:new Date().toISOString().slice(0,10)});m++});
+  k.examples.forEach(function(x){var key=x.t+'|'+x.c.length;if(eh[key])return;eh[key]=1;ex.unshift({id:Date.now()+i++,frag:x.frag,prof:x.prof,t:x.t,c:x.c,d:new Date().toISOString().slice(0,10)});m++});
   putEx(ex);
   S.pk=null;S.cbOpen=false;S.pkDone='Imported '+n+' new case'+(n===1?'':'s')+' and '+m+' letter'+(m===1?'':'s')+' on this device (duplicates skipped).';render();
  };
@@ -813,7 +813,7 @@ function renderExamples(app){
   var paras=exParse(x.c),tot=exWords(paras.join(' ')),chk=exChecks(paras);
   var col=wcStatus(tot).col;
   var d=el('<div class="exc"><span class="tagx">Course letter, not an official OET model</span><h4>'+esc(x.t)+(x.prof?' <span class=\"badge\" style=\"background:#0B2A4A;margin-left:4px\">Nursing</span>':'')+'</h4><small class="muted">Added '+esc(x.d)+'</small></div>');
-  var dwx=doseWarn(x.c);if(dwx)d.appendChild(dwx);
+  if(x.frag)d.appendChild(el('<div class="flagbar" style="margin-top:8px"><b>Fragment, not a style model.</b> This text starts mid-sentence or has no Dear line or sign-off, so the word count and paragraph split are unreliable.</div>'));var dwx=doseWarn(x.c);if(dwx)d.appendChild(dwx);
   d.appendChild(el('<div style="margin-top:8px"><b>Body length: '+tot+' words</b> <span class="muted">(target 180-200, up to 220 OK per your rule)</span><div class="bar"><i style="width:'+Math.min(100,Math.round(tot/260*100))+'%;background:'+col+'"></i></div></div>'));
   var pw='<div class="muted" style="font-size:13px;margin-bottom:6px">Words per paragraph: '+(paras.length?paras.map(function(p,i){return (i+1)+': '+exWords(p)}).join(' &middot; '):'not found (add a blank line between paragraphs and keep the Dear and Yours lines)')+'</div>';
   d.appendChild(el(pw));
@@ -959,7 +959,7 @@ function doseFlags(t){
 }
 function doseWarn(t){var f=doseFlags(t);if(!f.length)return null;return el('<div class="flagbar" style="margin-top:8px"><b>Check doses (possible typo in the source):</b><br>'+f.map(function(x){return '\u2022 '+esc(x)}).join('<br>')+'<br><span class="muted" style="font-size:12.5px">Use this letter as a style model only. My limits are rough checks, not a prescribing reference.</span></div>')}
 function pairedBlock(task){
- var ex=getEx().filter(function(x){return x.t===task.title});if(!ex.length)return null;
+ var ex=getEx().filter(function(x){return x.t===task.title&&!x.frag});if(!ex.length)return null;
  var w=el('<div style="margin-top:8px"></div>'),b=el('<button class="btn sec" style="width:100%">Show the course model letter for this case (style only)</button>');
  b.onclick=function(){w.innerHTML='';var x=ex[0],dw=doseWarn(x.c);w.appendChild(el('<div><h4 style="margin:6px 0">Course model letter (style only, not an official OET model)</h4><div class="rewrite" style="white-space:pre-wrap">'+esc(x.c)+'</div><p class="muted" style="font-size:12.5px;margin:6px 0 0">Body length: about '+bodyWords(x.c)+' words. Private, stored on this device only. Write your own letter first, then compare.</p></div>'));if(dw)w.appendChild(dw)};
  w.appendChild(b);return w;
