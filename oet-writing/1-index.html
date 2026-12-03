@@ -188,26 +188,27 @@ function renderPractice(app){
  var ic=el('<div class="card"><h3>Your letter</h3></div>');
  var ta=el('<textarea placeholder="Type your letter here\u2026 or photograph a handwritten one below.">'+esc(S.letter)+'</textarea>');
  ta.oninput=function(){S.letter=ta.value};
+ if(S.review)ic.appendChild(el('<div class="flagbar" style="margin-bottom:8px"><b>Check the text.</b> This is what was read from your photo. Fix any wrong words below, then tap "Assess this text".</div>'));
  ic.appendChild(ta);
  var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>');
  var cam=el('<label class="btn sec" style="padding:10px 14px;display:inline-block">\uD83D\uDCF7 Photo of handwritten letter<input type="file" accept="image/*" capture="environment" id="ph"></label>');
  row.appendChild(cam);
- var sub=el('<button class="btn">Finish &amp; assess</button>');
+ var sub=el('<button class="btn">'+(S.photo?'Read photo':(S.review?'Assess this text':'Finish &amp; assess'))+'</button>');
  sub.onclick=function(){if(S.busy)return; submitLetter()};
  row.appendChild(sub);
  var back=el('<button class="btn warn" style="background:#8fa0b3">Back</button>');
- back.onclick=function(){stopTimer();S.task=null;S.phase=null;S.eval=null;S.photo=null;render()};
+ back.onclick=function(){stopTimer();S.task=null;S.phase=null;S.eval=null;S.photo=null;S.review=false;render()};
  row.appendChild(back);
  ic.appendChild(row);
- if(S.photo)ic.appendChild(el('<p class="muted" style="margin-top:8px">\u2713 Handwritten photo attached ('+Math.round(S.photo.length/1024)+' KB). It will be read and assessed.</p>'));
+ if(S.photo)ic.appendChild(el('<p class="muted" style="margin-top:8px">\u2713 Handwritten photo attached ('+Math.round(S.photo.length/1024)+' KB). Tap "Read photo": the text will appear for you to check before assessment.</p>'));
  app.appendChild(ic);
  var inp=ic.querySelector('#ph');
  inp.onchange=function(){var f=inp.files[0];if(!f)return;shrink(f,function(b64){S.photo=b64;render()})};
  // result
  if(S.eval)app.appendChild(resultCard(S.eval));
- if(S.busy)app.appendChild(el('<div class="card"><span class="spin"></span>Reading and assessing your letter\u2026 (about 10\u201330 seconds)</div>'));
+ if(S.busy)app.appendChild(el('<div class="card"><span class="spin"></span>'+esc(S.busyMsg||'Working\u2026')+'</div>'));
 }
-function startTask(t){S.task=t;S.phase='read';S.eval=null;S.photo=null;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
+function startTask(t){S.task=t;S.phase='read';S.eval=null;S.photo=null;S.review=false;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
 function startTimer(){stopTimer();S.timer=setInterval(tick,1000)}
 function stopTimer(){if(S.timer)clearInterval(S.timer);S.timer=null}
 function tick(){var d=document.getElementById('tleft');if(!d||!S.task){return}
@@ -223,8 +224,19 @@ function shrink(file,cb){var r=new FileReader();r.onload=function(){var img=new 
 function submitLetter(){
  if(!S.letter.trim()&&!S.photo){alert('Write your letter or attach a photo first.');return}
  if(!CFG.PROXY&&!gkey()){alert('Add the AI key in Settings first (one-time setup).');show('settings',document.querySelectorAll('nav.tabs button')[3]);return}
- S.busy=true;S.eval=null;stopTimer();render();
- aiCall(PROMPT(S.task,!!S.photo),S.photo,function(err,txt){
+ if(S.photo){
+  S.busy=true;S.busyMsg='Reading your handwriting\u2026 (about 10\u201320 seconds)';S.eval=null;render();
+  aiCall('Transcribe the handwritten letter in this image exactly as written, keeping line breaks and paragraphs. Include spelling and grammar mistakes as written. Do not correct or add anything. If a word is unreadable write [?]. Return JSON only: {"text":"..."}',S.photo,function(err,txt){
+   S.busy=false;S.busyMsg='';
+   if(err){S.eval={error:(err.message==='NO_KEY'?'No AI key. Add it in Settings.':('Could not read the photo: '+err.message))};render();return}
+   try{var t=JSON.parse(txt.replace(/```json|```/g,'').trim()).text;if(!t)throw 0;S.letter=String(t);S.photo=null;S.review=true}catch(e){S.eval={error:'Could not read the photo. Try a clearer, well-lit picture.'}}
+   render();window.scrollTo(0,0);
+  });
+  return;
+ }
+ S.review=false;
+ S.busy=true;S.busyMsg='Assessing your letter\u2026 (about 10\u201330 seconds)';S.eval=null;stopTimer();render();
+ aiCall(PROMPT(S.task,false),null,function(err,txt){
   S.busy=false;
   if(err){S.eval={error:(err.message==='NO_KEY'?'No AI key. Add it in Settings.':('Error: '+err.message))}}
   else{try{var clean=txt.replace(/```json|```/g,'').trim();S.eval=JSON.parse(clean);saveHistory()}catch(e){S.eval={error:'Could not read the assessment. Please try again.'}}}
@@ -353,4 +365,4 @@ function renderSettings(app){
 render();
 </script>
 </body>
-</html>
+  </html>
