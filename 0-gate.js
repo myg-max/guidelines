@@ -47,7 +47,7 @@ function showSignIn(note){
  try{var pc=LS.gl_code,pt=+LS.gl_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.gl_code=code;LS.gl_codeT=Date.now()}}catch(e){}
  overlay(head('<p>This app is private. Sign in with your Gmail to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with Google</button>'
-  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens after Dr. Mostafa approves it.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
@@ -73,7 +73,7 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Dr. Mostafa approves each request himself. Your access opens here as soon as he approves it — usually within a day.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different Gmail</button>'));
+  overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically within a few minutes. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different Gmail</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
