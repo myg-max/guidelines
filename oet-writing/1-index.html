@@ -222,10 +222,11 @@ function renderPractice(app){
  var sub=el('<button class="btn">'+(S.photo?'Read photo':(S.review?'Assess this text':'Finish &amp; assess'))+'</button>');
  sub.onclick=function(){if(S.busy)return; submitLetter()};
  row.appendChild(sub);
+ var sc=el('<button class="btn sec">Quick self-check</button>');var scb=el('<div id="scout" style="margin-top:8px"></div>');sc.onclick=function(){scb.innerHTML=selfCheckHTML(S.letter)+'<p class="muted" style="font-size:12.5px;margin:8px 0 0">Simple pattern checks on your text, on this device. Not an assessment.</p>'};row.appendChild(sc);
  var back=el('<button class="btn warn" style="background:#8fa0b3">Back</button>');
  back.onclick=function(){stopTimer();S.task=null;S.phase=null;S.eval=null;S.photo=null;S.review=false;render()};
  row.appendChild(back);
- ic.appendChild(row);
+ ic.appendChild(row);ic.appendChild(scb);
  if(S.photo)ic.appendChild(el('<p class="muted" style="margin-top:8px">\u2713 Handwritten photo attached ('+Math.round(S.photo.length/1024)+' KB). Tap "Read photo": the text will appear for you to check before assessment.</p>'));
  app.appendChild(ic);
  var inp=ic.querySelector('#ph');
@@ -867,7 +868,7 @@ function renderNoteList(list){
 }
 function renderSettings(app){
  var c=el('<div class="card"><h3>Settings</h3></div>');
- if(CFG.PROXY){c.appendChild(el('<p class="muted">This copy assesses letters through a private server connection. No key needed here.</p>'));app.appendChild(c);return}
+ if(CFG.PROXY){c.appendChild(el('<p class="muted">This copy assesses letters through a private server connection. No key needed here.</p>'));app.appendChild(c);app.appendChild(backupCard());return}
  c.appendChild(el('<h4 style="margin:6px 0">Gemini key (needed for "Finish &amp; assess")</h4>'));
  c.appendChild(el('<p class="muted">The key is stored only on this device (in this browser) and is never uploaded or shown anywhere else.</p>'));
  c.appendChild(el('<p dir="rtl" style="text-align:right;line-height:1.7;background:#f2f6fb;border-radius:10px;padding:10px 12px;font-size:14.5px">\u0627\u0632\u0627\u064a \u062a\u062c\u064a\u0628 \u0627\u0644\u0645\u0641\u062a\u0627\u062d (\u0645\u062c\u0627\u0646\u064a): \u0627\u062f\u062e\u0644 \u0639\u0644\u0649 <b>Google AI Studio</b> \u0628\u062d\u0633\u0627\u0628 Gmail \u0628\u062a\u0627\u0639\u0643\u060c \u0627\u0636\u063a\u0637 <b>Get API key</b> \u062b\u0645 <b>Create API key</b>\u060c \u0627\u0646\u0633\u062e \u0627\u0644\u0645\u0641\u062a\u0627\u062d \u0648\u0627\u0644\u0635\u0642\u0647 \u0647\u0646\u0627. \u0645\u062a\u0634\u0627\u0631\u0643\u0647\u0648\u0634 \u0645\u0639 \u062d\u062f. <br><a href="https://ai.google.dev/gemini-api/docs/api-key" target="_blank" rel="noopener" style="color:var(--teal)">\u0634\u0631\u062d \u0631\u0633\u0645\u064a \u0645\u0646 Google \u0644\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0641\u062a\u0627\u062d</a></p>'));
@@ -898,6 +899,41 @@ function renderSettings(app){
  row.appendChild(save);row.appendChild(test);row.appendChild(del);
  c.appendChild(inp);c.appendChild(show);c.appendChild(row);c.appendChild(msg);
  app.appendChild(c);
+ app.appendChild(backupCard());
+}
+/* ================= SELF-CHECK + BACKUP ================= */
+function selfCheckHTML(txt){
+ var t=String(txt||'').trim();if(!t)return '<p class="muted">Write something first.</p>';
+ var r=[],dear=t.match(/^\s*Dear\s+([^\n,]*)/mi),sign=t.match(/^\s*Yours\s+(sincerely|faithfully)\b/mi);
+ r.push([!!dear,dear?'Has a "Dear ..." line':'No "Dear ..." line found']);
+ r.push([/^\s*Re:/mi.test(t),/^\s*Re:/mi.test(t)?'Has a "Re:" line':'No "Re:" line found (OET letters name the patient there)']);
+ r.push([/\b\d{1,2}(st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\b|\b\d{1,2}[\/.]\d{1,2}[\/.]\d{2,4}\b/i.test(t),'A date appears (the letter date)']);
+ r.push([!!sign,sign?'Has a sign-off (Yours '+sign[1].toLowerCase()+')':'No "Yours sincerely/faithfully" line found']);
+ if(dear&&sign){var gen=/^(doctor|sir|madam|sir\/madam|colleague|all)\b/i.test(dear[1].trim()),want=gen?'faithfully':'sincerely';
+  r.push([sign[1].toLowerCase()===want,'Sign-off matches the greeting: standard British convention is Yours '+want+' after "Dear '+dear[1].trim()+'"'])}
+ var h='<h4 style="margin:0 0 6px;font-size:14px">Format</h4><ul style="list-style:none;padding:0;margin:0">'+r.map(function(x){return '<li style="padding:2px 0;font-size:14px;color:'+(x[0]?'#2E9E63':'#E8734A')+'">'+(x[0]?'\u2713 ':'\u26A0 ')+esc(x[1])+'</li>'}).join('')+'</ul>';
+ h+='<h4 style="margin:10px 0 6px;font-size:14px">Body</h4><ul style="list-style:none;padding:0;margin:0">'+exChecks(exParse(t)).map(function(x){return '<li style="padding:2px 0;font-size:14px;color:'+(x[0]==='ok'?'#2E9E63':(x[0]==='info'?'#5a6b7d':'#E8734A'))+'">'+(x[0]==='ok'?'\u2713 ':(x[0]==='info'?'\u2022 ':'\u26A0 '))+esc(x[1])+'</li>'}).join('')+'</ul>';
+ return h;
+}
+function bkKeys(){var a=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('oetw_')===0&&k!=='oetw_key'&&k!=='oetw_tok')a.push(k)}return a}
+function backupCard(){
+ var c=el('<div class="card"><h3>Backup and restore</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Your cases, letters, history, notes and drill results live only in this browser. Save a backup file to keep them safe or to move to another device. The backup does not include your Gemini key. The file contains your private material (cases and letters): keep it private.</p></div>');
+ var msg=el('<p class="muted" style="font-size:13px;margin:8px 0 0"></p>');
+ var ex=el('<button class="btn">Save backup file</button>');
+ ex.onclick=function(){var o={app:'oetw-backup',v:1,saved:new Date().toISOString(),data:{}};bkKeys().forEach(function(k){o.data[k]=localStorage.getItem(k)});
+  var b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='oet-writing-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);msg.textContent='Saved '+Object.keys(o.data).length+' data groups to '+a.download+'.'};
+ var fi=el('<input type="file" accept=".json,application/json" style="display:none">');
+ var im=el('<button class="btn sec">Restore from backup file</button>');
+ im.onclick=function(){fi.click()};
+ fi.onchange=function(){var f=fi.files[0];if(!f)return;if(f.size>20*1024*1024){msg.textContent='That file is too large.';return}
+  var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||o.app!=='oetw-backup'||typeof o.data!=='object')throw new Error('x');
+   var ks=Object.keys(o.data).filter(function(k){return k.indexOf('oetw_')===0&&k!=='oetw_key'&&k!=='oetw_tok'&&typeof o.data[k]==='string'});
+   if(!ks.length){msg.textContent='The file has no data to restore.';return}
+   if(!confirm('Restore '+ks.length+' data groups from this backup? This replaces the matching data on this device.'))return;
+   ks.forEach(function(k){localStorage.setItem(k,o.data[k])});msg.textContent='Restored '+ks.length+' data groups.';
+  }catch(e){msg.textContent='That is not an OET Writing backup file.'}};r.readAsText(f)};
+ var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap"></div>');row.appendChild(ex);row.appendChild(im);row.appendChild(fi);c.appendChild(row);c.appendChild(msg);
+ return c;
 }
 /* ================= SKILLS: drills, plan, quick 5 (offline, authored, this device) ================= */
 var SETS=[
