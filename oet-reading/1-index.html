@@ -60,7 +60,7 @@ function vPractice(){
   d.appendChild(i);d.appendChild(el("span","badge p"+s.part,"Part "+s.part));d.onclick=function(){start(s)};c.appendChild(d)});
  app.appendChild(c);
  var pl=el("div","card");pl.appendChild(el("h3",0,"Today's plan"));plan().forEach(function(x){pl.appendChild(el("div",0,"• "+x))});
- var q5=el("button","btn","Quick 5 minutes");q5.onclick=quick5;var mk=el("button","btn alt","Full timed mock (15 + 45 min)");mk.onclick=function(){startMock(0)};pl.appendChild(q5);pl.appendChild(mk);app.appendChild(pl);
+ var q5=el("button","btn","Quick 5 minutes");q5.onclick=quick5;var mk=el("button","btn alt","Full timed mock (15 + 45 min)");mk.onclick=function(){startMock(0)};var rd=el("button","btn alt","Redo my open mistakes");rd.onclick=redoMist;pl.appendChild(q5);pl.appendChild(mk);pl.appendChild(rd);app.appendChild(pl);
  var c2=el("div","card");c2.appendChild(el("p","mut","Tip: Part A is 15 minutes, Parts B and C are 45 minutes together. Timed mode ends the set when the clock runs out."));app.appendChild(c2)}
 function plan(){var out=[],by={};S.results.forEach(function(r){by[r.part]=by[r.part]||{s:0,t:0};by[r.part].s+=r.score;by[r.part].t+=r.total});
  var w=null,wp=101;Object.keys(by).forEach(function(k){var p=100*by[k].s/by[k].t;if(p<wp){wp=p;w=k}});
@@ -68,6 +68,10 @@ function plan(){var out=[],by={};S.results.forEach(function(r){by[r.part]=by[r.p
  out.push(w?"Weakest so far: Part "+w+" ("+Math.round(wp)+"%). Do one timed Part "+w+" set.":"Do one timed set first so the plan can find your weak part.");
  out.push(op?"Review "+Math.min(op,10)+" open mistakes (Vocab tab, flashcards).":"No open mistakes. Do a Quick 5 minutes.");
  out.push("Skills tab: 5 paraphrase questions and 5 meaning-from-context questions.");return out}
+function redoMist(){var qs=[],pas="",seen={};S.mist.filter(function(m){return !m.fixed}).slice(-15).forEach(function(m){var st=sets().filter(function(x){return x.id==m.id})[0];if(!st)return;
+ var q=st.questions.filter(function(x){return x.q==m.q})[0];if(!q)return;if(!seen[st.id]){seen[st.id]=1;pas+="=== "+st.title+" ===\n"+st.passage+"\n\n"}qs.push(JSON.parse(JSON.stringify(q)))});
+ if(!qs.length){alert("No open mistakes to redo (mistakes from sets that were removed are skipped).");return}
+ start({id:"redo",title:"Redo my mistakes",part:"A",day:0,minutes:Math.max(5,qs.length),passage:pas,questions:qs})}
 function quick5(){var l=sets().filter(function(s){return s.questions.length});if(!l.length)return;var s=l[Math.floor(Math.random()*l.length)];
  start({id:s.id,title:"Quick 5: "+s.title,part:s.part,day:s.day,minutes:5,quick:true,passage:s.passage,questions:s.questions.slice(0,3)})}
 var MOCK=[{label:"Part A",parts:["A"],mins:15,n:1},{label:"Parts B and C",parts:["B","C"],mins:45,n:3}];
@@ -137,7 +141,10 @@ function vStats(){var c=el("div","card");c.appendChild(el("h3",0,"Progress"));
   c.appendChild(el("div",0,"Part "+p+": "+pc+"% ("+r.length+" sets, avg "+fmt(Math.round(sec/r.length))+" per set)"));var b=el("div","bar"),i=el("i");i.style.width=pc+"%";b.appendChild(i);c.appendChild(b)});
  var cv=document.createElement("canvas");cv.width=640;cv.height=240;cv.style.cssText="width:100%;border:1px solid #e3eaf2;border-radius:10px;margin:8px 0";c.appendChild(el("h3",0,"Score curve"));c.appendChild(cv);drawCurve(cv);
  var open=S.mist.filter(function(m){return !m.fixed}).length;c.appendChild(el("p","mut","Open mistakes: "+open+". Weakest part is the one with the lowest % above; redo its sets from the Mistakes tab."));
- var bk=el("button","btn alt","Export my data");bk.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="oet-reading-data.json";a.click()};c.appendChild(bk);
+ var days={};S.results.forEach(function(r){days[new Date(r.d).toDateString()]=1});var st=0,dd=new Date();if(!days[dd.toDateString()])dd.setDate(dd.getDate()-1);while(days[dd.toDateString()]){st++;dd.setDate(dd.getDate()-1)}
+ c.appendChild(el("p",0,"Practice streak: "+st+" day"+(st==1?"":"s")+" in a row ("+Object.keys(days).length+" days practised in total)."));
+ var rs=el("button","btn alt","Restore from backup file");var rf=document.createElement("input");rf.type="file";rf.accept=".json";rf.style.display="none";rf.onchange=function(){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.results)||!Array.isArray(o.mist)||!Array.isArray(o.vocab))throw 0;if(!confirm("Replace the data on this device with this backup?"))return;S={results:o.results,mist:o.mist,vocab:o.vocab,packs:Array.isArray(o.packs)?o.packs:[]};save();render()}catch(e){alert("Not a valid backup file.")}};r.readAsText(rf.files[0])};rs.onclick=function(){rf.click()};
+ var bk=el("button","btn alt","Export my data");bk.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="oet-reading-data.json";a.click()};c.appendChild(bk);c.appendChild(rs);c.appendChild(rf);
  app.appendChild(c)}
 function drawCurve(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,p=30,r=S.results,n=r.length;g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#e3eaf2";g.fillStyle="#75859a";g.font="12px sans-serif";
  for(var y=0;y<=100;y+=25){var yy=H-p-(H-2*p)*y/100;g.beginPath();g.moveTo(p,yy);g.lineTo(W-10,yy);g.stroke();g.fillText(y+"%",2,yy+4)}
