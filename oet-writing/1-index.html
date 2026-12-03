@@ -61,6 +61,7 @@ input[type=file]{display:none}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid #bfe3e2;border-top-color:var(--teal);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .flagbar{background:#FFF4E8;border:1px solid #F5C99B;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.rsec h4{margin:16px 0 6px;font-size:15px;color:var(--navy);border-bottom:2px solid #e3eaf2;padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -284,25 +285,94 @@ function renderHistory(app){
 }
 /* ================= REFERENCE ================= */
 function renderRef(app){
- var c=el('<div class="card ref"><h3>Quick reference</h3></div>');
- var h='<h4>Spelling traps</h4><table>'+REF.spelling.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td class="ok" style="color:var(--green);font-weight:600">'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
- h+='<h4>Abbreviations</h4><table>'+REF.abbrev.map(function(p){return '<tr><td style="color:var(--navy);font-weight:600">'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
- h+='<h4>Referral letter phrases</h4>';
- for(var sec in REF.phrases){h+='<p style="margin:8px 0 2px"><b>'+esc(sec)+'</b></p>'+REF.phrases[sec].map(function(p){return '<span class="chip">'+esc(p)+'</span>'}).join('')}
-
- h+='<h4>Model phrases by part of the letter</h4><p class="muted" style="font-size:13px">Green chips are taken from official OET guidance. Grey chips are common standard phrasing, not quoted from OET text. Replace [brackets] with the case facts.</p>';
- REF.tips.groups.forEach(function(g){h+='<p style="margin:10px 0 2px"><b>'+esc(g[0])+'</b></p>'+g[1].map(function(p){return '<span class="chip" style="background:#e3f5ec;border:1px solid #2E9E63">'+esc(p)+'</span>'}).join('')+g[2].map(function(p){return '<span class="chip">'+esc(p)+'</span>'}).join('')});
- h+='<p class="muted" style="font-size:12.5px;margin-top:8px">Official sources: '+REF.tips.src.map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--teal)">oet.com</a>'}).join(' \u00b7 ')+'</p>';
-
-
- h+='<div style="border:2px solid var(--teal);border-radius:12px;padding:10px 14px;margin:14px 0;background:#f2fbfb"><h4 style="margin:0 0 6px;color:var(--teal)">Salutation and sign-off</h4><table><tr><td style="font-weight:700">Dear Dr Smith,</td><td>Yours sincerely,</td></tr><tr><td style="font-weight:700">Dear Sir/Madam,</td><td>Yours faithfully,</td></tr></table><p style="margin:8px 0 0;font-size:14px">Name known = Yours sincerely. No name (Dear Sir/Madam) = Yours faithfully. Only the first word has a capital letter, and the sign-off ends with a comma.</p><p class="muted" style="font-size:12.5px;margin:6px 0 0">Source: OET letter layout guide (oet.com), whose sample letter uses Dear Dr Doe, with Yours sincerely,. In OET tasks the reader is normally named in the case notes, so use Dear + title and surname. I did not find OET text that says Dr should have no full stop, so either form is shown only as Dr Smith here, which is the common British style.</p></div>';
- h+='<h4>OET writing rules</h4><table>'+REF.rules.map(function(p){return '<tr><td style="color:var(--navy);font-weight:600;white-space:nowrap">'+esc(p[0])+'</td><td>'+esc(p[1])+' <small class="muted">['+esc(p[2])+']</small></td></tr>'}).join('')+'</table>';
- h+='<h4>Linking words: where they go</h4><table>'+REF.link.map(function(p){return '<tr><td style="color:var(--teal);font-weight:700;white-space:nowrap">'+esc(p[0])+'</td><td>'+esc(p[1])+' <small class="muted">['+esc(p[2])+']</small></td></tr>'}).join('')+'</table><p class="muted" style="font-size:12.5px">[OET] = from OET guidance pages (links above). [Standard English] = general grammar, not quoted from OET.</p>';
-
- h+='<h4>Commonly confused words and phrases</h4><table>'+REF.confused.map(function(p){return '<tr><td style="color:var(--rose);font-weight:700">'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>'}).join('')+'</table><p class="muted" style="font-size:12.5px">The first four rows combine OET connector guidance (links above) with standard grammar. The rest are standard English and medical usage, not quoted from OET.</p>';
- h+='<h4>Sound-alikes</h4><table>'+REF.sound.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
- h+='<h4>Lay \u2192 medical terms</h4><table>'+REF.lay.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td style="color:var(--green);font-weight:600">'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
- c.innerHTML+=h; app.appendChild(c);
+ var O='OET',SE='Standard English';
+ var c=el('<div class="card ref"><h3>Writing reference</h3></div>');
+ var q=el('<input class="nsearch" id="rq" placeholder="Search the reference (e.g. also, oedema, Yours)" style="margin:0 0 8px">');
+ c.appendChild(q);
+ var jump=el('<div style="margin-bottom:6px"></div>');c.appendChild(jump);
+ var body=el('<div></div>');c.appendChild(body);
+ function tbl(rows,f){return '<table>'+rows.map(function(p){return '<tr class="rrow">'+f(p)+'</tr>'}).join('')+'</table>'}
+ function tag(t){return ' <small class="muted">['+esc(t)+']</small>'}
+ function two(a,b,t,col){return '<td style="color:'+(col||'var(--navy)')+';font-weight:700">'+esc(a)+'</td><td>'+esc(b)+(t?tag(t):'')+'</td>'}
+ var S1=[
+  ['Purpose first','Make the reason for writing immediately apparent in the opening: why you are writing and why the reader should read it.',O],
+  ['Expand the purpose','Later (often the last paragraph) add the detail the reader needs: how often to see the patient, what to support, what you request.',O],
+  ['Choose the verb','Not every task is a referral. Other opening verbs: transfer, discharge, update, see, accept, request, provide, recommend.',O],
+  ['Think of the reader','Letter = the patient\u2019s story. Ask: which information would the reader want first, second, and so on?',O],
+  ['Chronological order','Use when the case is routine: start at the beginning and move to the present, often with a date at the start of each paragraph. In an emergency, the recent events and current situation matter most.',O],
+  ['Thematic order','Use when there are several aspects (current problem, co-morbidities, social situation). Put the most important theme first.',O],
+  ['Paragraphs','No set limit. One time period or one theme per paragraph. Split a very long paragraph. Blank line between paragraphs, no indent.',O],
+  ['Sentences','The most important sentence in a paragraph comes first, then the next most important.',O],
+  ['Length','Guided body length is 180 to 200 words, counted from the opening paragraph. Addresses and the closing sentence are not counted.',O],
+  ['Reference line','Re: patient full name, DOB (for example Re: Mr John Doe, DOB: 12/03/1975).',O],
+  ['Closing sentence','Offer contact or show appreciation (see Phrases).',O]
+ ];
+ var salut='<div class="rrow" style="border:2px solid var(--teal);border-radius:12px;padding:10px 14px;margin:8px 0;background:#f2fbfb"><h4 style="margin:0 0 6px;color:var(--teal)">Salutation and sign-off</h4><table><tr><td style="font-weight:700">Dear Dr Smith,</td><td>Yours sincerely,</td></tr><tr><td style="font-weight:700">Dear Sir/Madam,</td><td>Yours faithfully,</td></tr></table><p style="margin:8px 0 0;font-size:14px">Name known = Yours sincerely. No name (Dear Sir/Madam) = Yours faithfully. Capital only on the first word; the sign-off ends with a comma.</p><p class="muted" style="font-size:12.5px;margin:6px 0 0">Source: OET letter layout guide (oet.com); its sample letter uses Dear Dr Doe, ... Yours sincerely,. In OET tasks the reader is normally named in the task, so use Dear + title + surname. I found no OET text on whether Dr takes a full stop, so it is shown as Dr Smith (common British style).</p></div>';
+ var G=[
+  ['Full sentences','Expand the relevant notes into complete sentences. Do not use note form.',O],
+  ['No contractions','He is keen to return home (not He\u2019s). She did not follow the care plan (not didn\u2019t).',O],
+  ['Abbreviations','Abbreviate only if this reader would know it (NIDDM to an endocrinologist). For other readers write the condition in full.',O],
+  ['Brackets','Use them carefully; formal letters keep punctuation plain and sentences complete.',O],
+  ['Tense and time-frame','Do not change the time-frame of the case notes by changing the tense. Keep the meaning exactly (past event stays past, ongoing stays present).',O],
+  ['Dates','Use dates to anchor visits (On 12/01/19, \u2026). Keep one date style throughout.',SE],
+  ['Spelling','Use British spelling. Perfect spelling is not needed for a B, but some errors stand out more than others.',O],
+  ['Commas with connectors','A connector that starts a sentence is followed by a comma (However, \u2026). Do not join two sentences with only a comma.',SE]
+ ];
+ var CV=[
+  ['Include what the reader needs','Ask: does the reader already have a professional relationship with the patient, and what part of care will they handle? Include new information that supports that care.',O],
+  ['Leave out','Information the reader already knows or that is outside their role; too much history; details that no longer matter (for example the type of surgery for an occupational therapist).',O],
+  ['Group similar information','Put similar points together instead of repeating them for every visit (for example repeated non-compliance on several dates).',O],
+  ['Represent the notes accurately','Do not change the meaning when you paraphrase. Moving to live with a daughter is not the same as living near her.',O],
+  ['Facts, not judgements','Mr X smokes 30 cigarettes a day (not heavy smoker). Say how much or how often.',O],
+  ['Respectful names','Use the patient\u2019s full name in the introduction (Mrs Priya Sharma), not the first name only.',O],
+  ['Reader has no more questions','By the end the reader should understand the situation and have no further questions about care.',O],
+  ['Paper test','Pen or pencil is fine. Handwriting is not assessed but must be readable. Cross out mistakes rather than rubbing out. Only the lined answer sheet is marked.',O]
+ ];
+ var MS=[
+  ['Starting with also, so, and, but','Not recommended at the start of a sentence. Use Additionally, Therefore, However.',O],
+  ['Academic connectors','furthermore, moreover read as essay language. Prefer In addition, or Additionally,.',O],
+  ['Informal / outdated connectors','besides, meanwhile, apart from that, later on (informal); hence, thus, thereafter (outdated).',O],
+  ['Unneeded connectors','Considering the above / Given the above add nothing. Delete a connector if the sentence still makes sense.',O],
+  ['Note form','Telegram style such as Pt c/o chest pain is not allowed. Write full sentences.',O],
+  ['Missing final e','headache, therefore, separate (your recurring spots).','Your weak spots'],
+  ['Articles (a / the)','Check a first mention and the known item: a 50-year-old man; the patient.',SE+' / your weak spots'],
+  ['Position of also','Mid-sentence, after be or before the main verb: He is also taking aspirin.',SE+' / your weak spots'],
+  ['Wrong tense or time-frame','Changing the tense can change the meaning of the notes.',O],
+  ['Irrelevant detail','Including feelings or history the reader does not need.',O],
+  ['Judgemental words','heavy smoker, binge drinker. Use amounts instead.',O],
+  ['Opening with a pre-learned phrase','Write an opening personalised to the case, not a memorised one.',O]
+ ];
+ function sec(id,title,html){return '<div class="rsec" id="rs-'+id+'"><h4>'+esc(title)+'</h4>'+html+'</div>'}
+ var phr='';
+ for(var s in REF.phrases){phr+='<p class="rrow" style="margin:8px 0 2px"><b>'+esc(s)+'</b></p>'+REF.phrases[s].map(function(p){return '<span class="chip rrow">'+esc(p)+'</span>'}).join('')}
+ var tipsH='<p class="muted" style="font-size:13px">Green chips are taken from official OET guidance. Grey chips are common standard phrasing, not quoted from OET text. Replace [brackets] with the case facts.</p>';
+ REF.tips.groups.forEach(function(g){tipsH+='<p class="rrow" style="margin:10px 0 2px"><b>'+esc(g[0])+'</b></p>'+g[1].map(function(p){return '<span class="chip rrow" style="background:#e3f5ec;border:1px solid #2E9E63">'+esc(p)+'</span>'}).join('')+g[2].map(function(p){return '<span class="chip rrow">'+esc(p)+'</span>'}).join('')});
+ var secs=[
+  ['structure','Letter structure',tbl(S1,function(p){return two(p[0],p[1],p[2])})+salut],
+  ['phrases','Phrases',tipsH+'<p class="rrow" style="margin:12px 0 2px"><b>Quick phrases</b></p>'+phr],
+  ['linking','Linking words',tbl(REF.link,function(p){return two(p[0],p[1],p[2],'var(--teal)')})+'<p class="muted" style="font-size:12.5px">[OET] = from OET guidance. [Standard English] = general grammar, not quoted from OET.</p>'],
+  ['grammar','Grammar and punctuation',tbl(G,function(p){return two(p[0],p[1],p[2])})],
+  ['conventions','Conventions: what to include and omit',tbl(CV,function(p){return two(p[0],p[1],p[2])})],
+  ['spelling','Spelling traps',tbl(REF.spelling,function(p){return '<td>'+esc(p[0])+'</td><td class="ok" style="color:var(--green);font-weight:600">'+esc(p[1])+'</td>'})+'<p class="rrow" style="margin:10px 0 2px"><b>Abbreviations</b></p>'+tbl(REF.abbrev,function(p){return '<td style="color:var(--navy);font-weight:600">'+esc(p[0])+'</td><td>'+esc(p[1])+'</td>'})+'<p class="rrow" style="margin:10px 0 2px"><b>Lay to medical terms</b></p>'+tbl(REF.lay,function(p){return '<td>'+esc(p[0])+'</td><td style="color:var(--green);font-weight:600">'+esc(p[1])+'</td>'})],
+  ['confused','Commonly confused words',tbl(REF.confused,function(p){return two(p[0],p[1],'','var(--rose)')})+'<p class="muted" style="font-size:12.5px">The first four rows combine OET connector guidance with standard grammar. The rest are standard English and medical usage.</p><p class="rrow" style="margin:10px 0 2px"><b>Sound-alikes</b></p>'+tbl(REF.sound,function(p){return '<td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td>'})],
+  ['mistakes','Common mistakes',tbl(MS,function(p){return two(p[0],p[1],p[2],'var(--rose)')})]
+ ];
+ var src=REF.tips.src.map(function(u){return '<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--teal)">'+esc(u.replace('https://oet.com/post/','').replace('https://oet.com/en-us/post/',''))+'</a>'}).join('<br>');
+ secs.forEach(function(s){
+  var b=el('<span class="chip" style="cursor:pointer;background:#e3eef8;font-weight:600">'+esc(s[1])+'</span>');
+  b.onclick=function(){var t=document.getElementById('rs-'+s[0]);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
+  jump.appendChild(b);
+ });
+ body.innerHTML=secs.map(function(s){return sec(s[0],s[1],s[2])}).join('')+'<div class="rsec"><p class="muted" style="font-size:12.5px">Official OET sources used:<br>'+src+'</p></div>';
+ q.oninput=function(){
+  var t=q.value.trim().toLowerCase();
+  body.querySelectorAll('.rsec').forEach(function(sc){
+   var rows=sc.querySelectorAll('.rrow'),any=false;
+   rows.forEach(function(r){var m=!t||r.textContent.toLowerCase().indexOf(t)>-1;r.style.display=m?'':'none';if(m)any=true});
+   sc.style.display=(!t||any||!rows.length)?'':'none';
+  });
+ };
+ app.appendChild(c);
 }
 /* ================= SETTINGS ================= */
 
