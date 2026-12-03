@@ -218,7 +218,7 @@ function renderPractice(app){
  if(S.eval)app.appendChild(resultCard(S.eval));
  if(S.busy)app.appendChild(el('<div class="card"><span class="spin"></span>'+esc(S.busyMsg||'Working\u2026')+'</div>'));
 }
-function startTask(t){S.task=t;S.phase='read';S.eval=null;S.photo=null;S.review=false;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
+function startTask(t){S.task=t;S.phase='read';S.eval=null;S.model=null;S.photo=null;S.review=false;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
 function startTimer(){stopTimer();S.timer=setInterval(tick,1000)}
 function stopTimer(){if(S.timer)clearInterval(S.timer);S.timer=null}
 function tick(){var d=document.getElementById('tleft');if(!d||!S.task){return}
@@ -266,7 +266,42 @@ function resultCard(ev){
  if(ev.weak_spots&&ev.weak_spots.length){h+='<div class="flagbar"><b>Your recurring spots:</b><br>'+ev.weak_spots.map(function(w){return '\u2022 '+esc(w)}).join('<br>')+'</div>'}
  if(ev.model_rewrite)h+='<h4 style="margin:14px 0 6px">Your letter at Grade B/A level</h4><div class="rewrite">'+esc(ev.model_rewrite)+'</div>';
  h+='</div>';
- return el(h);
+ var card=el(h);
+ card.appendChild(modelBlock());
+ return card;
+}
+var MODEL_PROMPT=function(task){return "You are an experienced OET (Occupational English Test, Medicine) Writing assessor. Write a full MODEL ANSWER letter for this task, using ONLY facts in the case notes. Rules: formal British English, no contractions, full sentences (no note form), purpose clear in the first paragraph, include only information the reader needs, leave out irrelevant detail, group similar information, use facts not judgements, spell out abbreviations the reader may not know, use connectors such as In addition, Therefore, However; never start a sentence with Also, So, And, But, Furthermore or Moreover; British spelling only (generalised, haemoglobin, anaemia, oedema); write Dr and Mrs without full stops; keep the urgency exactly as the task states (do not change routine to urgent or the reverse); do not add any fact that is not in the notes; 3 to 5 paragraphs. Layout: reference line 'Re: full name, DOB: ...', then 'Dear ...,' (Yours sincerely if the reader is named, Yours faithfully for Dear Sir/Madam), body, a one-sentence polite closing line, then the sign-off. The BODY (from the opening paragraph to the last body paragraph, excluding addresses, salutation, closing sentence and sign-off) must be between 180 and 200 words.\n\nCase notes and task:\n"+task.notes+"\n\nReturn JSON only: {\"letter\":\"full letter text with line breaks\"}"};
+function usFix(t){return String(t).replace(/\b(general|local|organ|summar|stabil|minim|maxim|recogn|emphas|prioriti|hospital|immun|critic|categor|normal|mobil|catheter)ized?\b/gi,function(m){return m.replace(/z/g,'s').replace(/Z/g,'S')}).replace(/\b(generalis|localis)/g,'$1')}
+function bodyWords(t){var L=String(t).split(/\n/).map(function(x){return x.trim()}).filter(Boolean);var s=0,e=L.length;for(var i=0;i<L.length;i++){if(/^dear\b/i.test(L[i])){s=i+1;break}}for(var j=L.length-1;j>=s;j--){if(/^yours\b/i.test(L[j])){e=j;break}}var B=L.slice(s,e);if(B.length>1&&/please do not hesitate|if you require|thank you for your/i.test(B[B.length-1])&&B[B.length-1].split(/\s+/).length<30)B=B.slice(0,-1);return B.join(' ').split(/\s+/).filter(Boolean).length}
+function modelBlock(){
+ var wrap=el('<div style="margin-top:14px"></div>');
+ function show(){
+  wrap.innerHTML='';
+  if(S.model&&S.model.task===S.task.id&&S.model.text){
+   var n=bodyWords(S.model.text);
+   wrap.appendChild(el('<div><h4 style="margin:0 0 6px">Model answer for this case</h4><div class="rewrite" style="white-space:pre-wrap">'+esc(S.model.text)+'</div><p class="muted" style="font-size:12.5px;margin:6px 0 0">Body length: about '+n+' words (guide 180\u2013200). Written by AI from the case notes only; compare structure and wording with your own letter. Not an official OET model.</p></div>'));
+   return;
+  }
+  var b=el('<button class="btn" style="width:100%">Show model answer for this case</button>');
+  var msg=el('<p class="muted" style="font-size:13px;margin:8px 0 0"></p>');
+  b.onclick=function(){
+   if(!CFG.PROXY&&!gkey()){alert('Add the AI key in Settings first.');return}
+   b.disabled=true;msg.textContent='Writing the model answer\u2026 (about 15\u201330 seconds)';
+   var tries=0;
+   (function go(){
+    aiCall(MODEL_PROMPT(S.task),null,function(err,txt){
+     if(err){b.disabled=false;msg.textContent='Could not write it: '+err.message;return}
+     var t='';try{t=JSON.parse(txt.replace(/```json|```/g,'').trim()).letter}catch(e){}
+     if(!t){b.disabled=false;msg.textContent='Could not read the answer. Try again.';return}
+     t=usFix(t);var n=bodyWords(t);
+     if((n<170||n>215)&&tries<1){tries++;go();return}
+     S.model={task:S.task.id,text:t};show();
+    });
+   })();
+  };
+  wrap.appendChild(b);wrap.appendChild(msg);
+ }
+ show();return wrap;
 }
 /* ================= HISTORY ================= */
 function saveHistory(){
