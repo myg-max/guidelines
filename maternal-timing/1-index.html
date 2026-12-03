@@ -572,12 +572,36 @@ const D=[
  s:"VBAC contraindicated; no fixed week",
  t:"Planned VBAC is contraindicated. NICE and RCOG set no week for the repeat caesarean here",
  m:"Repeat caesarean. GTG 45: planned VBAC is contraindicated with previous uterine rupture (recurrence 5% or higher with labour) or classical caesarean scar. Previous inverted T, J or low vertical incision: senior obstetrician decides case by case.",
- d:"GTG 45 (2015) does not give a gestation for the repeat caesarean in these women. Previous myomectomy or other uterine surgery is outside GTG 45's scope. Plan the birth with a senior obstetrician.",
+ d:"GTG 45 (2015) does not give a gestation for the repeat caesarean in these women. A review (Landon and Lynch, 2011) says scheduled caesarean at 36 to 37 weeks optimises outcomes after a classical incision; this is a review's conclusion, not a guideline week. Previous myomectomy or other uterine surgery is outside GTG 45's scope. Plan the birth with a senior obstetrician.",
  e:["Not stated in GTG 45"],
  l:["Not stated in GTG 45"],
  src:"RCOG Green-top Guideline No. 45: Birth after previous caesarean birth (2015)",
  url:"https://www.rcog.org.uk/media/kpkjwd5h/gtg_45.pdf",
  c:"Verified: GTG 45 contraindication wording read. No week is given in what I read, so the timing is not guideline-fixed.",
+ v:"part"},
+{g:"Previous uterine surgery",
+ n:"Previous open (abdominal) myomectomy",
+ s:"Cavity entry decides; no fixed week",
+ t:"No guideline-fixed week or mode. Cavity entry raises rupture risk. A review suggests scheduled caesarean at 38 weeks if caesarean is chosen",
+ m:"Individualised, by shared decision. Cavity entered, or extensive intramural resection: elective caesarean is the usual recommendation (ACOG, as cited in a 2020 review). Cavity not entered: trial of labour may be reasonable after counselling.",
+ d:"RCOG GTG 45 (2015), outside its scope but stated: with uncertainty about rupture risk after myomectomy, particularly where the cavity was breached, treat delivery risks as at least equivalent to VBAC and manage similarly in labour. Review (Landon and Lynch, 2011): rupture risk after myomectomy about 0.5 to 0.7%, much lower than after a classical incision; scheduled delivery at 38 weeks is suggested for those having caesarean. Systematic review of 31 studies (2026): overall rupture 0.30%; cavity entry 6.82% versus 1.19% without (OR 6.07, small numbers); most ruptures happened before labour, so prelabour caesarean does not prevent all events. Historical advice was caesarean before 39 weeks. Rupture can occur before term, so counsel to attend early with pain or bleeding.",
+ e:["Cavity entered, deep or multiple incisions, other uterine scars, obstetric indications"],
+ l:["No cavity entry and uncomplicated: trial of labour or term planned birth after counselling"],
+ src:"RCOG GTG 45 (2015); Landon and Lynch, Semin Perinatol 2011; systematic review of pregnancy after myomectomy (2026)",
+ url:"https://pubmed.ncbi.nlm.nih.gov/21962624/",
+ c:"Partly verified: the GTG 45 sentence is quoted in substance. The 38-week figure is a review's suggestion, not an RCOG rule; no guideline fixes the week. The 'attend early' line is standard counselling, not a quoted recommendation.",
+ v:"part"},
+{g:"Previous uterine surgery",
+ n:"Previous laparoscopic myomectomy",
+ s:"Cavity entry and closure decide; no fixed week",
+ t:"No guideline-fixed week or mode. Laparoscopic route alone does not clearly change the rupture risk",
+ m:"Individualised, by shared decision after reviewing the operation note: cavity entry, number, size and depth of fibroids, and the repair. Cavity breached: elective caesarean is the usual recommendation (ACOG, as cited). Not breached: trial of labour may be reasonable.",
+ d:"RCOG GTG 45 (2015), outside its scope but stated: with uncertainty about rupture risk after myomectomy, particularly where the cavity was breached, treat delivery risks as at least equivalent to VBAC and manage similarly in labour. Review (2020): delivery options after open and laparoscopic myomectomy are controversial; the old advice of planned caesarean before 39 weeks persists. A review of 19 post-laparoscopic ruptures found no single risk factor, and a scar-integrity study found no ultrasound difference between laparoscopic and open scars. Systematic review (2026): the type of myomectomy (laparoscopic, open or robotic) did not significantly change rupture risk; cavity entry did (OR 6.07). Laparoscopic surgery is often used for large submucous fibroids, which means a planned cavity breach.",
+ e:["Cavity breached, extensive diathermy, multilayer repair concerns, other scars, obstetric indications"],
+ l:["No cavity entry and good repair: trial of labour may be reasonable after counselling"],
+ src:"RCOG GTG 45 (2015); Caesarean section after abdominal myomectomy: a choice or a need? (2020 review); systematic review of pregnancy after myomectomy (2026)",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7363247/",
+ c:"Partly verified: reviews and the GTG 45 note were read; there is no guideline giving a week or a mode for this group, so both are individual decisions.",
  v:"part"},
 {g:"Obesity",
  n:"Raised BMI (30 or more)",
@@ -698,7 +722,7 @@ const D=[
  v:"part"},
 
 ];
-const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d','Diabetes':'#0369a1','Placenta':'#b45309','Fetal growth':'#a16207','Multiple pregnancy':'#0891b2','Liver':'#4d7c0f','Membranes and onset':'#6d28d9','Previous pregnancy':'#9f1239','Obesity':'#475569','Fetal anomaly':'#4338ca','Other medical':'#57534e'};
+const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d','Diabetes':'#0369a1','Placenta':'#b45309','Fetal growth':'#a16207','Multiple pregnancy':'#0891b2','Liver':'#4d7c0f','Membranes and onset':'#6d28d9','Previous pregnancy':'#9f1239','Previous uterine surgery':'#be123c','Obesity':'#475569','Fetal anomaly':'#4338ca','Other medical':'#57534e'};
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem('tobFav')||'[]')}catch(e){}
 function saveFav(){try{localStorage.setItem('tobFav',JSON.stringify(FAV))}catch(e){}}
