@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Access manager</title>
+<style>body{font-family:sans-serif;background:#f3f6fa;color:#12355B;padding:14px;max-width:640px;margin:auto}.c{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px #0001;margin-bottom:14px}.r{border-top:1px solid #e2e8f0;padding:10px 0}button{font-size:14px;padding:8px 10px;border:0;border-radius:8px;background:#12355B;color:#fff;margin:4px 4px 0 0}button.g{background:#1F8A5B}button.x{background:#b91c1c}input,select{font-size:16px;padding:10px;border:1px solid #9db4c8;border-radius:10px;box-sizing:border-box}.s{font-size:12px;color:#64748b}#m{background:#E2F4EB;color:#1F8A5B;font-weight:700;border-radius:10px;padding:10px;display:none}</style></head><body>
+<h2>My Guidelines — access manager</h2><div id="m"></div><div id="o">Loading…</div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+var KEY=decodeURIComponent((location.hash||'').slice(1));
+function q(p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow'}).then(function(r){return r.json()})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fd(t){return t?new Date(t).toLocaleDateString():'never'}
+function act(p,msg){q(p).then(function(d){show(d,msg)}).catch(function(){alert('Error, try again')})}
+function show(d,msg){var m=document.getElementById('m');if(msg){m.style.display='block';m.textContent=msg}
+if(!d.ok){document.getElementById('o').textContent='Access denied (wrong key).';return}
+var a=d.accounts,now=Date.now(),em=Object.keys(a).sort(),h='',pend=em.filter(function(e){return a[e].state==='pending'}),rest=em.filter(function(e){return a[e].state!=='pending'});
+function b(t,cls,e,p){return '<button class="'+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'">'+t+'</button>'}
+h+='<div class="c"><b>Pending requests ('+pend.length+')</b>';if(!pend.length)h+='<p class="s">Nobody waiting.</p>';
+pend.forEach(function(e){h+='<div class="r"><b style="word-break:break-all">'+esc(e)+'</b><div class="s">asked '+fd(a[e].req)+'</div>'+b('7-day trial','',e,{days:7})+b('Full (paid)','g',e,{plan:'full'})+b('Decline','x',e,{decline:1})+'</div>'});
+h+='</div><div class="c"><b>Add someone yourself</b><br><br><input id="ne" type="email" placeholder="buyer@gmail.com" style="width:100%"><br><br><input id="nd" type="number" value="7" min="1" style="width:30%"> <select id="np"><option value="trial">Trial</option><option value="full">Full</option></select> <button id="add">Save account</button></div>';
+h+='<div class="c"><b>Accounts ('+rest.length+')</b>';
+rest.forEach(function(e){var c=a[e],n=Object.keys(c.devs||{}).length,ex=c.exp||0,left=ex?Math.ceil((ex-now)/86400000):null,st=c.state==='declined'?'declined':(c.plan==='full'?'Full access':(ex&&now>ex?'Trial ENDED':'Trial'));
+h+='<div class="r"><b style="word-break:break-all">'+esc(e)+(c.owner?' 👑':'')+'</b><div class="s">'+st+' · ends '+fd(ex)+(left!=null&&c.plan!=='full'?' ('+left+' days left)':'')+'<br>Devices: '+n+(c.owner?' (unlimited)':' of 2')+(Object.keys(c.extra||{}).length?' · blocked extra: '+Object.keys(c.extra).length:'')+'</div>';
+if(!c.owner)h+=b('+7 days','',e,{days:7})+b('Make full','g',e,{plan:'full'})+b('Reset devices','',e,{resetdev:1})+b('Remove','x',e,{remove:1});h+='</div>'});
+h+='</div>';var o=document.getElementById('o');o.innerHTML=h;
+o.querySelectorAll('button[data-e]').forEach(function(x){x.onclick=function(){var p=JSON.parse(x.dataset.p);p.email=x.dataset.e;act(p,'Done: '+x.textContent+' '+x.dataset.e)}});
+var ad=document.getElementById('add');if(ad)ad.onclick=function(){var e=document.getElementById('ne').value.trim();if(!e)return;act({email:e,days:document.getElementById('nd').value,plan:document.getElementById('np').value},'Saved '+e)}}
+q({}).then(show).catch(function(){document.getElementById('o').textContent='Could not load. Check connection.'});
+</script></body></html>
