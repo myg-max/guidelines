@@ -24,6 +24,7 @@ main p,main li{font-size:.92rem;line-height:1.45}main ul{margin:4px 0;padding-le
 .uv{margin:8px 0;padding:8px 10px;background:#fdecea;border:1px solid #e5a39c;border-radius:8px;font-size:.8rem;color:#8a1f1f;font-weight:600}
 .back{display:none;border:0;background:var(--c,#1d4ed8);color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:.85rem}
 footer{text-align:center;color:var(--mut);font-size:.75rem;padding:10px 10px 22px}
+@media(min-width:641px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}.wrap{flex:1;min-height:0;align-items:stretch;padding-bottom:0}nav{position:static;max-height:none;height:100%;overflow-y:auto}main{overflow-y:auto;height:100%}footer{padding:6px 10px 8px}}
 @media(max-width:640px){.wrap{display:block}nav{width:100%;max-width:none;position:static;max-height:none}
 body.detail nav{display:none}body:not(.detail) main{display:none}.back{display:inline-block}}
 </style></head><body>
@@ -55,6 +56,39 @@ const D=[
  src:"NICE NG133 (severe pre-eclampsia pathway) and ACG Clinical Guideline: Liver disease and pregnancy (Am J Gastroenterol 2016;111:176)",
  url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
  c:"Verified: NG133 rec 1.5.7 threshold wording and ACG prompt-delivery advice (especially after 34 weeks) with the platelet-transfusion threshold."},
+{g:"Hypertension",
+ n:"Chronic hypertension",
+ s:"Not before 37 wk if BP below 160/110",
+ t:"Do not offer planned early birth before 37 weeks if BP is below 160/110 mmHg, with or without treatment, unless there are other medical indications",
+ m:"NG133 gives no mode recommendation for this group. Mode follows the obstetric picture.",
+ d:"NG133 1.3.14: no planned early birth before 37 weeks when BP is below 160/110 mmHg, unless other medical indications. 1.3.15: after 37 weeks, timing of birth and maternal and fetal indications are agreed between the woman and the senior obstetrician. NG133 sets no fixed week after 37 weeks. If planned early birth is needed, offer antenatal corticosteroids and magnesium sulfate if indicated, per the NICE preterm labour and birth guideline (1.3.16).",
+ e:["BP of 160/110 mmHg or above that is not controlled", "Superimposed pre-eclampsia: use the pre-eclampsia thresholds (rec 1.5.7)", "Other medical or fetal indications"],
+ l:["BP below 160/110 mmHg, with or without treatment, and no other indication: continue to at least 37 weeks"],
+ src:"NICE NG133: Hypertension in pregnancy (recs 1.3.14 to 1.3.16)",
+ url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+ c:"Verified: wording read from the NICE NG133 page."},
+{g:"Hypertension",
+ n:"Gestational hypertension",
+ s:"Not before 37 wk if BP below 160/110",
+ t:"Do not offer planned early birth before 37 weeks if BP is below 160/110 mmHg, unless there are other medical indications",
+ m:"NG133 gives no mode recommendation for this group. Mode follows the obstetric picture.",
+ d:"NG133 1.4.7: no planned early birth before 37 weeks when BP is below 160/110 mmHg, unless other medical indications. 1.4.8: after 37 weeks, timing of birth and maternal and fetal indications are agreed between the woman and the senior obstetrician. NG133 sets no fixed week after 37 weeks. If planned early birth is needed, offer antenatal corticosteroids and magnesium sulfate if indicated (1.4.9). New proteinuria or severe features means it is pre-eclampsia: use that card.",
+ e:["Progression to pre-eclampsia", "BP of 160/110 mmHg or above that is not controlled", "Other medical or fetal indications"],
+ l:["BP below 160/110 mmHg and no other indication: continue to at least 37 weeks"],
+ src:"NICE NG133: Hypertension in pregnancy (recs 1.4.7 to 1.4.9)",
+ url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+ c:"Verified: wording read from the NICE NG133 page."},
+{g:"Hypertension",
+ n:"Pre-eclampsia without severe features",
+ s:"From 37+0: birth within 24 to 48 h",
+ t:"From 37+0 weeks initiate birth within 24 to 48 hours. Before 37+0 weeks continue surveillance unless there is an indication for planned early birth",
+ m:"NG133 gives no mode recommendation in the pre-eclampsia timing section. Mode follows the obstetric picture.",
+ d:"NG133 Table 3 (rec 1.5.12): before 34 weeks, continue surveillance unless there are rec 1.5.7 indications; offer intravenous magnesium sulfate and antenatal corticosteroids per the preterm guideline. 34+0 to 36+6: continue surveillance unless rec 1.5.7 indications; if considering planned early birth, take into account the woman's and baby's condition, risk factors (such as maternal comorbidities, multi-fetal pregnancy) and neonatal unit bed availability; consider corticosteroids. 37 weeks onwards: initiate birth within 24 to 48 hours. A senior obstetrician is involved in timing decisions (1.5.8).",
+ e:["Any rec 1.5.7 threshold: uncontrolled BP on 3 or more classes, oxygen saturation below 90%, progressive deterioration in liver, renal, haemolysis or platelets, neurological features, abruption, reversed end-diastolic flow, non-reassuring CTG or stillbirth"],
+ l:["Stable mother and baby before 37+0 weeks with no 1.5.7 threshold: surveillance rather than planned early birth"],
+ src:"NICE NG133: Hypertension in pregnancy (recs 1.5.7, 1.5.8, 1.5.12 and Table 3)",
+ url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
+ c:"Verified: Table 3 and rec 1.5.7 read from the NICE NG133 page."},
 {g:"Cardiac",n:"Maternal cardiac disease",s:"Not before 39 wk if stable",
  t:"Individualised. Routine induction before 39+0 weeks is not recommended in stable cardiac disease",
  m:"Vaginal birth is recommended for most women. Caesarean for obstetric reasons or cardiac indications set by the heart team.",
@@ -160,9 +194,31 @@ const D=[
  src:"ACG Clinical Guideline: Liver disease and pregnancy (Am J Gastroenterol 2016;111:176)",
  url:"https://journals.lww.com/ajg/fulltext/2016/02000/acg_clinical_guideline__liver_disease_and.15.aspx",
  c:"Verified: ACG 2016 prompt-delivery recommendation (strong recommendation, very low level of evidence), with the platelet-transfusion threshold."},
+{g:"Diabetes",
+ n:"Pre-existing type 1 or type 2 diabetes",
+ s:"Birth 37+0 to 38+6",
+ t:"Advise elective birth between 37+0 and 38+6 weeks if there are no other complications",
+ m:"Induction of labour, or elective caesarean if indicated. Diabetes is not a contraindication to vaginal birth after a previous caesarean (1.4.6). If ultrasound shows a macrosomic fetus, explain the risks and benefits of vaginal birth, induction and caesarean (1.4.7).",
+ d:"NG3 1.4.2: advise women with type 1 or 2 diabetes and no other complications to have elective birth by induction, or by caesarean if indicated, between 37+0 and 38+6 weeks. Table 1: at 36 weeks give information on timing, mode and management of birth; from 37+0 to 38+6 offer induction (or caesarean if indicated). Intrapartum glucose (NG3 1.4.10 to 1.4.12): check capillary plasma glucose every hour in labour and keep it between 4 and 7 mmol/litre; use intravenous dextrose and insulin if it is not maintained in that range. Consider intravenous dextrose and insulin from established labour in type 1 diabetes (1.4.11). Offer an anaesthetic assessment in the third trimester if there are comorbidities such as obesity or autonomic neuropathy (1.4.8).",
+ e:["Metabolic or any other maternal or fetal complication: consider elective birth before 37+0 weeks (1.4.3)"],
+ l:["NG3 gives no later option when there are no complications: the advice is birth by 38+6 weeks"],
+ src:"NICE NG3: Diabetes in pregnancy (recs 1.4.1 to 1.4.12 and Table 1)",
+ url:"https://www.nice.org.uk/guidance/ng3/chapter/Recommendations",
+ c:"Verified: wording read from the NICE NG3 page (last updated 16 December 2020)."},
+{g:"Diabetes",
+ n:"Gestational diabetes",
+ s:"Birth no later than 40+6",
+ t:"Advise birth no later than 40+6 weeks; offer elective birth to women who have not given birth by then",
+ m:"Elective birth is by induction of labour, or by caesarean if indicated. If ultrasound shows a macrosomic fetus, explain the risks and benefits of vaginal birth, induction and caesarean (1.4.7).",
+ d:"NG3 1.4.4: advise women with gestational diabetes to give birth no later than 40+6 weeks, and offer elective birth (induction, or caesarean if indicated) to those who have not given birth by then. Table 1 (39 weeks): offer tests of fetal wellbeing and advise women with uncomplicated gestational diabetes to give birth no later than 40+6. Intrapartum glucose (NG3 1.4.10 to 1.4.12): check capillary plasma glucose every hour in labour and keep it between 4 and 7 mmol/litre; use intravenous dextrose and insulin if it is not maintained in that range. Anaesthetic assessment applies if comorbidities such as obesity are present (1.4.8).",
+ e:["Maternal or fetal complications: consider elective birth before 40+6 weeks (1.4.5)"],
+ l:["Uncomplicated gestational diabetes can await spontaneous labour up to 40+6 weeks"],
+ src:"NICE NG3: Diabetes in pregnancy (recs 1.4.4, 1.4.5, 1.4.7 and Table 1)",
+ url:"https://www.nice.org.uk/guidance/ng3/chapter/Recommendations",
+ c:"Verified: wording read from the NICE NG3 page."},
 
 ];
-const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d'};
+const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d','Diabetes':'#0369a1'};
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 let last="";
 D.forEach((x,i)=>{if(x.g!==last){const h=document.createElement('h2');h.textContent=x.g;h.style.color=C[x.g]||'';nav.appendChild(h);last=x.g}
@@ -174,6 +230,7 @@ main.innerHTML='<button class="back" onclick="document.body.classList.remove(\'d
 '<div class="lbl">Mode of birth</div><p>'+x.m+'</p><div class="lbl">Details</div><p>'+x.d+'</p>'+
 '<div class="lbl">What brings it earlier</div>'+li(x.e)+'<div class="lbl">What allows it later</div>'+li(x.l)+
 '<div class="src"><b>Source:</b> '+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">'+x.src+'</a>':x.src)+'<div class="chk">Check: '+x.c+'</div></div>';
-document.body.classList.add('detail');window.scrollTo(0,0)}
+document.body.classList.add('detail');window.scrollTo(0,0);main.scrollTop=0}
 if(innerWidth>640)show(0);
 </script></body></html>
+
