@@ -5,29 +5,30 @@
 <style>
 :root{--blue:#1d4ed8;--bg:#f3f6fb;--ink:#14213d;--mut:#5b6b85}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;padding:14px 18px}
+header{background:linear-gradient(135deg,#1d4ed8,#6d28d9,#0e7490);color:#fff;padding:14px 18px}
 header h1{margin:0;font-size:1.15rem}header p{margin:4px 0 0;font-size:.8rem;opacity:.9}
 .note{margin:10px;padding:10px 12px;background:#fff7e6;border:1px solid #f5d28a;border-radius:10px;font-size:.78rem;color:#6b4a00}
 .wrap{display:flex;gap:10px;padding:0 10px 10px;align-items:flex-start}
 nav{width:34%;min-width:200px;max-width:320px;background:#fff;border-radius:12px;padding:6px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto;box-shadow:0 1px 4px #0001}
 nav h2{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:10px 8px 4px}
-nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 10px;border-radius:8px;font-size:.88rem;color:var(--ink);cursor:pointer;line-height:1.25}
+nav button{display:block;width:100%;text-align:left;border:0;border-left:5px solid var(--c,#cbd5e1);background:none;padding:10px 10px;border-radius:8px;font-size:.88rem;color:var(--ink);cursor:pointer;line-height:1.25}
 nav button small{display:block;color:var(--mut);font-size:.7rem;margin-top:2px}
-nav button.on{background:var(--blue);color:#fff}nav button.on small{color:#dbe7ff}
+nav button.on{background:var(--c,var(--blue));color:#fff}nav button.on small{color:#eef2ff}
 main{flex:1;background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px #0001;min-height:300px;min-width:0}
 main h2{margin:0 0 4px;font-size:1.25rem}
-.pill{display:inline-block;background:#e8f0ff;color:var(--blue);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.95rem;margin:6px 0}
+.pill{display:inline-block;background:var(--c,#1d4ed8);color:#fff;border-radius:999px;padding:4px 12px;font-weight:600;font-size:.95rem;margin:6px 0}
 .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 3px}
 main p,main li{font-size:.92rem;line-height:1.45}main ul{margin:4px 0;padding-left:20px}
-.src{margin-top:14px;padding:10px;background:#f3f6fb;border-radius:8px;font-size:.82rem}
+.src{margin-top:14px;padding:10px;background:#f3f6fb;border-radius:8px;border-left:5px solid var(--c,#cbd5e1);font-size:.82rem}
 .src a{color:var(--blue)}.chk{font-size:.75rem;color:#8a5a00;margin-top:6px}
-.back{display:none;border:0;background:#e8f0ff;color:var(--blue);padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:.85rem}
+.uv{margin:8px 0;padding:8px 10px;background:#fdecea;border:1px solid #e5a39c;border-radius:8px;font-size:.8rem;color:#8a1f1f;font-weight:600}
+.back{display:none;border:0;background:var(--c,#1d4ed8);color:#fff;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:.85rem}
 footer{text-align:center;color:var(--mut);font-size:.75rem;padding:10px 10px 22px}
 @media(max-width:640px){.wrap{display:block}nav{width:100%;max-width:none;position:static;max-height:none}
 body.detail nav{display:none}body:not(.detail) main{display:none}.back{display:inline-block}}
 </style></head><body>
-<header><h1>Timing of Birth: Maternal Illness</h1><p>Tap a condition to see the recommended timing of birth</p></header>
-<div class="note">Clinician reference aid, not a protocol. Timings are guideline defaults and must be individualised. Follow local protocol and senior judgement.</div>
+<header><h1>Timing of Birth: Maternal Illness</h1><p>Tap a condition to see timing-of-birth guidance and its source</p></header>
+<div class="note">Clinician reference aid, not a protocol. Timings must be individualised; follow local protocol and senior judgement. A red banner on a card means some points on it are not confirmed in the cited guideline.</div>
 <div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
 <footer>Made by Dr. Mostafa ElGendy, MRCOG</footer>
 <script>
@@ -35,25 +36,25 @@ const D=[
 {g:"Hypertension",
  n:"Severe pre-eclampsia (severe features, any gestation)",
  s:"Birth once stabilised",
- t:"Birth once the woman is stabilised, at any gestation, when a severe-feature threshold is met. From 37+0 weeks, initiate birth within 24 to 48 hours.",
+ t:"Birth once the woman is stabilised, at any gestation, when a severe feature is present. The surveillance windows below apply only when no severe feature is present.",
  m:"Mode by the clinical picture: induction if the cervix is favourable and the fetus is well; caesarean for maternal or fetal compromise. Pre-eclampsia alone is not an indication for caesarean.",
- d:"NICE NG133 (rec 1.5.7) thresholds for planned early birth before 37 weeks: BP not controlled despite 3 or more antihypertensive classes; oxygen saturation below 90%; progressive deterioration in liver function, renal function, haemolysis or platelet count; ongoing neurological features (severe intractable headache, repeated visual scotomata, or eclampsia); placental abruption; reversed end-diastolic flow, a non-reassuring CTG, or stillbirth. Stabilise first: BP control, intravenous magnesium sulfate, and corticosteroids if preterm. A senior obstetrician is involved in every timing decision (rec 1.5.8), with anaesthetic and neonatal teams informed when birth is planned.",
+ d:"Gestational-age timing when there are no severe features (NG133 Table 3): before 34+0 weeks continue surveillance; 34+0 to 36+6 weeks continue surveillance unless planned early birth is indicated; from 37+0 weeks initiate birth within 24 to 48 hours. Indications for earlier birth at any gestation (NG133 rec 1.5.7 thresholds): BP not controlled despite 3 or more antihypertensive classes; oxygen saturation below 90%; progressive deterioration in liver function, renal function, haemolysis or platelet count; ongoing neurological features (severe intractable headache, repeated visual scotomata, or eclampsia); placental abruption; reversed end-diastolic flow, non-reassuring CTG, or stillbirth. Stabilise first (BP control, intravenous magnesium sulfate, corticosteroids if preterm); a senior obstetrician decides timing (rec 1.5.8).",
  e:["Eclampsia, HELLP, abruption, pulmonary oedema, or refractory severe hypertension: birth as soon as the woman is stabilised, at any gestation"],
- l:["No severe feature, with a stable mother and baby before 34+0 weeks: expectant management in a unit able to escalate immediately"],
+ l:["Only with no severe feature and a stable mother and baby before 34+0 weeks: expectant management in a unit able to escalate immediately"],
  src:"NICE NG133: Hypertension in pregnancy (recs 1.5.7 to 1.5.12 and Table 3)",
  url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
- c:"Verified against NG133 Table 3 (initiate birth within 24 to 48 hours from 37+0 weeks) and the rec 1.5.7 threshold list, quoted from the guideline."},
+ c:"Verified against NG133 Table 3 and the rec 1.5.7 threshold list, quoted from the guideline."},
 {g:"Hypertension",
  n:"HELLP syndrome",
  s:"Prompt birth once stabilised",
- t:"Prompt birth once the woman is stabilised. Do not delay birth to complete a steroid course when birth is otherwise indicated. ACG advises prompt delivery, especially after 34 weeks.",
+ t:"Prompt birth once the woman is stabilised, at any gestation. ACG: prompt delivery especially after 34 weeks. Do not delay birth to complete a steroid course when birth is otherwise indicated.",
  m:"Mode by the clinical picture: induction if favourable and mother and fetus are stable; caesarean for deterioration, coagulopathy, or fetal compromise.",
- d:"HELLP (haemolysis, elevated liver enzymes, low platelets) is managed on the severe pre-eclampsia pathway: stabilise first with BP control, intravenous magnesium sulfate, and correction of coagulopathy, then birth. NICE NG133 lists progressive deterioration in haemolysis or platelet count among its thresholds for planned early birth. ACG suggests platelet transfusion to 40 to 50 x 10^9/L before delivery, especially if caesarean is planned.",
+ d:"HELLP (haemolysis, elevated liver enzymes, low platelets) sits on the severe pre-eclampsia pathway: progressive deterioration in haemolysis or platelet count is an NG133 rec 1.5.7 threshold for planned early birth at any gestation. Stabilise first (BP control, intravenous magnesium sulfate, correct coagulopathy). The Table 3 surveillance windows apply only while the woman is stable without severe features. ACG 2016 advises prompt delivery, especially after 34 weeks, and platelet transfusion to 40 to 50 x 10^9/L before delivery, especially if caesarean is planned.",
  e:["Before 34+0 weeks with worsening bloods, DIC, placental abruption, eclampsia, or fetal compromise: birth as soon as the woman is stabilised", "Pulmonary oedema or refractory severe hypertension"],
- l:["Before 34+0 weeks, fully stable with improving bloods in a tertiary unit: a short period of surveillance may be considered by the MDT while corticosteroids are given"],
+ l:["Before 34+0 weeks, fully stable with improving bloods in a tertiary unit: a short surveillance period may be considered by the MDT while corticosteroids are given"],
  src:"NICE NG133 (severe pre-eclampsia pathway) and ACG Clinical Guideline: Liver disease and pregnancy (Am J Gastroenterol 2016;111:176)",
  url:"https://www.nice.org.uk/guidance/ng133/chapter/Recommendations",
- c:"Verified: NG133 threshold wording (haemolysis and platelet deterioration) and ACG prompt-delivery advice, especially after 34 weeks, with the platelet-transfusion threshold."},
+ c:"Verified: NG133 rec 1.5.7 threshold wording and ACG prompt-delivery advice (especially after 34 weeks) with the platelet-transfusion threshold."},
 {g:"Cardiac",n:"Maternal cardiac disease",s:"Not before 39 wk if stable",
  t:"Individualised. Routine induction before 39+0 weeks is not recommended in stable cardiac disease",
  m:"Vaginal birth is recommended for most women. Caesarean for obstetric reasons or cardiac indications set by the heart team.",
@@ -62,30 +63,40 @@ const D=[
  l:["Stable low-risk disease can usually go to 39 to 40 weeks with surveillance"],
  src:"2025 ESC Guidelines, cardiovascular disease and pregnancy (Eur Heart J 2025;46:4462), section 4.5 and Recommendation Table 3",url:"https://doi.org/10.1093/eurheartj/ehaf193",
  c:"Verified against 2025 ESC (supersedes the 2018 'induce at 40+0' wording)."},
-{g:"Cardiac",n:"Mechanical heart valve",s:"Plan with heart team",
- t:"Planned birth by the pregnancy heart team. Anticoagulation plan around birth is fixed in advance",
- m:"Planned vaginal birth is usual once off vitamin K antagonist. Caesarean if labour starts while still on a VKA.",
- d:"In the 2025 ESC guideline, continuing VKA until week 36 should be considered in women at higher thrombosis risk, then switching to heparin so birth and neuraxial anaesthesia can be timed safely. Routine induction before 39 weeks is not recommended in stable cardiac disease.",
- e:["Valve thrombosis, heart failure, arrhythmia, major bleeding","Superimposed pre-eclampsia or fetal compromise"],
- l:["Stable on a documented anticoagulant plan: aim for 39 to 40 weeks"],
- src:"2025 ESC Guidelines, cardiovascular disease and pregnancy, Recommendation Tables 3 and 19",url:"https://doi.org/10.1093/eurheartj/ehaf193",
- c:"VKA-until-36-weeks wording verified in 2025 ESC Table 19. The exact birth week for valves is not fixed by the guideline. Confirm locally."},
-{g:"Cardiac",n:"Pulmonary hypertension",s:"Early planned birth, expert centre",
- t:"Early planned birth in an expert centre. Exact week individualised (often quoted 34 to 36 weeks)",
- m:"Caesarean is usual in severe pulmonary hypertension. Mode individualised in milder disease.",
- d:"Pulmonary hypertension is mWHO class IV: pregnancy is contraindicated and the pregnancy heart team should discuss the very high maternal risk. If pregnancy continues, early delivery is advisable and the timing is based on cardiac function and fetal health.",
- e:["Worsening right ventricular function, heart failure, syncope","Fetal growth restriction"],
- l:["Not usually beyond the planned early window in significant disease"],
- src:"2025 ESC Guidelines, cardiovascular disease and pregnancy, section on pulmonary arterial hypertension",url:"https://doi.org/10.1093/eurheartj/ehaf193",
- c:"'34 to 36 weeks' comes from the 2018 ESC and clinical reviews. The 2025 text says individualise. Confirm locally."},
-{g:"Cardiac",n:"Marfan syndrome (aortic dilatation)",s:"Mode set by aortic size",
- t:"No fixed week. Plan by aortic diameter. Not before 39+0 weeks without an indication",
- m:"Aortic diameter on serial imaging drives mode: vaginal birth is generally safe below 40 mm. At 40 to 45 mm vaginal birth with an expedited second stage and regional anaesthesia, caesarean may be considered. Above 45 mm caesarean should be considered.",
- d:"Beta-blockers are continued through pregnancy. The 2025 ESC guideline moved to a gene- and variant-based approach for heritable aortic disease, so use the current ESC aortopathy table with your heart team.",
- e:["Rapid aortic growth, chest pain, dissection (emergency)","Any other cardiac or obstetric deterioration"],
+{g:"Cardiac",
+ n:"Mechanical heart valve",
+ s:"Plan around 39 wk with heart team",
+ t:"Planned delivery should be considered at around 39 weeks in women on therapeutic-dose LMWH (ESC 2025, IIa). Timing is planned so peripartum anticoagulation stays safe (Class I).",
+ m:"Low risk on LMWH: vaginal birth with neuraxial anaesthesia 24 h after the last LMWH dose. High risk: convert LMWH to intravenous UFH at least 36 h before delivery and stop it 4 to 6 h before. Caesarean if labour starts on a VKA or within 2 weeks of stopping it (fetal protection).",
+ d:"Stop the VKA at the 36th week, or 2 weeks before the planned delivery, and start therapeutic-dose LMWH or adjusted-dose intravenous UFH (Class I). Continuing VKA until week 36 should be considered in women at higher thrombosis risk (IIa). All decisions with the Pregnancy Heart Team, documented in advance.",
+ e:["Valve thrombosis, heart failure, arrhythmia, major bleeding", "Superimposed pre-eclampsia or fetal compromise"],
+ l:["No benefit in going beyond the planned window around 39 weeks while fully anticoagulated"],
+ src:"2025 ESC Guidelines, CVD and pregnancy, Recommendation Tables 3 and 19",
+ url:"https://doi.org/10.1093/eurheartj/ehaf193",
+ c:"Verified in ESC 2025 Rec Table 3: around 39 weeks on therapeutic LMWH (IIa); VKA switch at 36 weeks or 2 weeks before delivery (I)."},
+{g:"Cardiac",
+ n:"Pulmonary hypertension",
+ s:"Early planned birth, expert centre",
+ t:"Early planned birth in a PH expert centre. ESC 2025 sets no fixed week; the Pregnancy Heart Team decides. Expert reviews commonly plan 34 to 36 weeks, but that figure is not from the guideline.",
+ m:"Caesarean may be preferred for a more controlled delivery (ESC 2025); vaginal birth is possible in mild, stable disease. Regional anaesthesia is favoured over general anaesthesia.",
+ d:"ESC 2025 (section 10.3): early delivery, with careful fetal growth tracking, is often required in progressive, decompensated heart failure not responding to PAH therapies, and to avoid an unplanned birth outside an expert centre. Stop therapeutic LMWH 24 h before delivery. Monitor in an ICU setting peripartum; most maternal deaths occur after delivery. PAH is mWHO 2.0 class IV: pregnancy is discouraged, with shared counselling recommended.",
+ e:["Worsening RV function, heart failure, syncope: expedite birth", "Fetal growth restriction"],
+ l:["Mild, stable PAH with preserved RV function: timing individualised by the MDT"],
+ src:"2025 ESC Guidelines, CVD and pregnancy, section 10.3 and Recommendation Table 10",
+ url:"https://doi.org/10.1093/eurheartj/ehaf193",
+ c:"Verified in ESC 2025 section 10.3: the guideline fixes no week; the 34 to 36 week window comes from expert reviews, not the guideline.",
+ v:"part"},
+{g:"Cardiac",
+ n:"Marfan syndrome (aortic dilatation)",
+ s:"Mode set by aortic size",
+ t:"No fixed week. Plan by aortic diameter. Not before 39+0 weeks without an indication (stable CVD rule).",
+ m:"Aorta below 40 mm: vaginal birth recommended (I). 40 to 45 mm: vaginal birth with epidural and an expedited second stage should be considered (IIa); caesarean may be considered (IIb). 45 mm or more: caesarean should be considered (IIa).",
+ d:"Thresholds are the 2025 ESC Recommendation Table 8 numbers. Beta-blockers throughout pregnancy and post-partum (Class I). Surgery before pregnancy is recommended when the root is above 45 mm in Marfan syndrome. Neuraxial catheter placement needs extra caution (dural ectasia) in an expert centre. Ergometrine is not recommended after delivery (Class III).",
+ e:["Rapid aortic growth, chest pain, dissection (emergency)", "Any other cardiac or obstetric deterioration"],
  l:["Stable aorta: term birth under heart team surveillance"],
- src:"2025 ESC Guidelines, cardiovascular disease and pregnancy, section 8 (aortopathies)",url:"https://doi.org/10.1093/eurheartj/ehaf193",
- c:"Diameter thresholds (40 and 45 mm) are from the 2018 ESC as quoted in the source page. Check against 2025 Table 8 before relying on them."},
+ src:"2025 ESC Guidelines, CVD and pregnancy, Recommendation Table 8 and section 8",
+ url:"https://doi.org/10.1093/eurheartj/ehaf193",
+ c:"Verified in ESC 2025 Rec Table 8: the 40 and 45 mm delivery-mode thresholds are confirmed."},
 {g:"Haematology",n:"Sickle cell disease",s:"Birth 38+0 to 40+0",
  t:"Offer elective birth between 38+0 and 40+0 weeks",
  m:"Vaginal birth is encouraged. Sickle cell disease alone is not an indication for caesarean.",
@@ -110,14 +121,18 @@ const D=[
  l:["Stable renal function, controlled BP and normal growth: continue towards term"],
  src:"UK Kidney Association: Clinical practice guideline, pregnancy and renal disease (2019)",url:"https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-Pregnancy-Guideline-September-2019.pdf",
  c:"Verified: timing by obstetric indications with renal factors."},
-{g:"Renal and autoimmune",n:"SLE and antiphospholipid syndrome",s:"Individualised, not post-term",
- t:"No fixed week. Individualised, and do not let the pregnancy run post-term",
- m:"Induction is usual. A planned date lets anticoagulation and neuraxial anaesthesia be timed.",
- d:"Birth date is agreed with the multidisciplinary team according to disease activity, antibody profile, fetal growth and BP. APS in pregnancy is treated with aspirin plus heparin (RCOG GTG 17). Low-dose aspirin is advised for pre-eclampsia prevention in high-risk women.",
- e:["Active lupus flare or lupus nephritis","Pre-eclampsia, fetal growth restriction","Previous late fetal loss or thrombosis, triple-positive APS"],
+{g:"Renal and autoimmune",
+ n:"SLE and antiphospholipid syndrome",
+ s:"No guideline-fixed week",
+ t:"No guideline-fixed week. EULAR 2024: mode and timing of delivery are set by maternal condition (hypertension, anticoagulation) and fetal condition. Individualise; avoid post-term.",
+ m:"Induction is usual. A planned date lets anticoagulation and neuraxial anaesthesia be timed safely.",
+ d:"EULAR 2024 recommends third-trimester biometric and Doppler surveillance to tailor delivery timing (placental insufficiency risk). APS in pregnancy is treated with aspirin plus heparin (RCOG GTG 17); low-dose aspirin for pre-eclampsia prevention in high-risk women (NICE NG133).",
+ e:["Active lupus flare or lupus nephritis", "Pre-eclampsia, fetal growth restriction", "Previous late fetal loss or thrombosis, triple-positive APS"],
  l:["Quiescent disease, normal growth and BP: may reach term under surveillance"],
- src:"RCOG Green-top Guideline No. 17 (APS treatment) and NICE NG133 (aspirin and surveillance)",url:"https://www.nice.org.uk/guidance/ng133",
- c:"NOT independently verified. I could not confirm a published week of birth for SLE or APS. Treat as general practice."},
+ src:"EULAR 2024 recommendations for women's health and family planning in SLE and APS (Ann Rheum Dis); RCOG GTG 17; NICE NG133",
+ url:"https://ard.eular.org/article/S0003-4967(24)02832-2/fulltext",
+ c:"Verified against EULAR 2024: no fixed week; timing by maternal and fetal condition. 'Avoid post-term' is standard practice, not a quoted guideline line.",
+ v:"part"},
 {g:"Age",n:"Advanced maternal age (40 or over)",s:"Discuss birth at 39+0 to 39+6",
  t:"Birth at 39+0 to 39+6 weeks (ACOG and SMFM). Discuss induction at 39 weeks",
  m:"Induction of labour if accepted. Vaginal birth is safe and appropriate if there are no other indications.",
@@ -134,22 +149,28 @@ const D=[
  l:["None. Never manage suspected intra-amniotic infection expectantly"],
  src:"RCOG Green-top Guideline No. 64: Identification and management of maternal sepsis during and following pregnancy (2024)",url:"https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64",
  c:"Verified: expedite delivery with signs of chorioamnionitis."},
-{g:"Acute illness",n:"Acute fatty liver of pregnancy",s:"Prompt birth once stabilised",
- t:"Prompt birth once stabilised, at any gestation",
- m:"Induction if birth can be achieved safely and quickly. Caesarean if deterioration, coagulopathy or an unfavourable cervix makes delay unsafe.",
- d:"A third-trimester liver failure, diagnosed clinically (Swansea criteria). Delivery is the definitive treatment and expectant management is not appropriate. Stabilise first: correct hypoglycaemia and coagulopathy, involve critical care and hepatology. Test mother and baby for LCHAD deficiency.",
+{g:"Acute illness",
+ n:"Acute fatty liver of pregnancy",
+ s:"Prompt birth once stabilised",
+ t:"Prompt birth once stabilised, at any gestation. Expectant management is not appropriate (ACG, strong recommendation).",
+ m:"Induction if birth can be achieved safely and quickly. Caesarean for maternal or fetal deterioration or coagulopathy.",
+ d:"A third-trimester liver failure, diagnosed clinically (Swansea criteria). Delivery is the definitive treatment: ACG 2016 recommends prompt delivery and advises against expectant management (strong recommendation, very low level of evidence). Stabilise first: correct hypoglycaemia and coagulopathy, involve critical care and hepatology. Platelet transfusion to 40 to 50 x 10^9/L before caesarean. Test mother and baby for LCHAD deficiency.",
  e:["Not applicable: birth follows stabilisation at any gestation"],
  l:["None. Expectant management is advised against"],
- src:"ACG Clinical Guideline: Liver disease and pregnancy (Am J Gastroenterol 2016)",url:"",
- c:"From the source page. Not re-checked against the ACG text."}
+ src:"ACG Clinical Guideline: Liver disease and pregnancy (Am J Gastroenterol 2016;111:176)",
+ url:"https://journals.lww.com/ajg/fulltext/2016/02000/acg_clinical_guideline__liver_disease_and.15.aspx",
+ c:"Verified: ACG 2016 prompt-delivery recommendation (strong recommendation, very low level of evidence), with the platelet-transfusion threshold."},
+
 ];
+const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d'};
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 let last="";
-D.forEach((x,i)=>{if(x.g!==last){const h=document.createElement('h2');h.textContent=x.g;nav.appendChild(h);last=x.g}
-const b=document.createElement('button');b.innerHTML=x.n+'<small>'+x.s+'</small>';b.onclick=()=>show(i);b.id='b'+i;nav.appendChild(b)});
+D.forEach((x,i)=>{if(x.g!==last){const h=document.createElement('h2');h.textContent=x.g;h.style.color=C[x.g]||'';nav.appendChild(h);last=x.g}
+const b=document.createElement('button');b.innerHTML=x.n+'<small>'+x.s+'</small>';b.onclick=()=>show(i);b.id='b'+i;b.style.setProperty('--c',C[x.g]||'#1d4ed8');nav.appendChild(b)});
 function li(a){return '<ul>'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
-function show(i){const x=D[i];document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));document.getElementById('b'+i).classList.add('on');
+function show(i){const x=D[i];main.style.setProperty('--c',C[x.g]||'#1d4ed8');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));document.getElementById('b'+i).classList.add('on');
 main.innerHTML='<button class="back" onclick="document.body.classList.remove(\'detail\')">&larr; All conditions</button><h2>'+x.n+'</h2><div class="pill">'+x.t+'</div>'+
+(x.v==='part'?'<div class="uv">Not fully verified against the cited guideline - see the Check note before relying on this card.</div>':'')+
 '<div class="lbl">Mode of birth</div><p>'+x.m+'</p><div class="lbl">Details</div><p>'+x.d+'</p>'+
 '<div class="lbl">What brings it earlier</div>'+li(x.e)+'<div class="lbl">What allows it later</div>'+li(x.l)+
 '<div class="src"><b>Source:</b> '+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">'+x.src+'</a>':x.src)+'<div class="chk">Check: '+x.c+'</div></div>';
