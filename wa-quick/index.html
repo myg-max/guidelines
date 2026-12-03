@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B6B3A">
+<title>رسالة واتساب سريعة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}
+.by{color:#0B6B3A;font-size:13px;margin:0 0 14px}
+.sub{color:#555;font-size:15px;margin:0 0 14px}
+label{display:block;font-weight:700;font-size:14px;color:#555;margin:14px 0 4px}
+input,textarea{width:100%;font:inherit;font-size:17px;padding:11px 10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.pick{display:flex;gap:8px}
+.pick button{flex:1;padding:12px 6px;border:2px solid #bbb;background:#e4e4e4;color:#111;border-radius:10px;font:inherit;font-size:15px;line-height:1.35;cursor:pointer}
+.pick button.on{background:#0B6B3A;border-color:#0B6B3A;color:#fff}
+.pick small{display:block;font-size:12px;opacity:.85}
+.go,.cp{display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.go{background:#25D366;color:#fff}
+.cp{background:#666;color:#fff;font-size:15px}
+#st{min-height:26px;margin:14px 0 0;font-weight:700;font-size:16px;color:#0B6B3A}
+#st.err{color:#B00020}
+.note{font-size:13px;color:#555;margin:6px 0}
+h2{font-size:15px;color:#555;margin:22px 0 6px}
+#rec button{display:block;width:100%;text-align:start;margin:4px 0;padding:10px;border:1px solid #ccc;background:#fff;border-radius:8px;font:inherit;font-size:16px;direction:ltr;cursor:pointer}
+details{margin-top:22px;font-size:14px}
+summary{cursor:pointer;color:#0B6B3A;font-weight:700}
+.row{margin:8px 0}
+select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:8px;background:#fff}
+.sv{margin-top:10px;padding:10px 14px;border:0;border-radius:8px;background:#0B6B3A;color:#fff;font:inherit;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>رسالة واتساب سريعة</h1>
+<p class="by">Made by Dr Mostafa El-Gendy</p>
+<p class="sub">ابعت رسالة واتساب لأي رقم من غير ما تحفظه في جهات الاتصال.</p>
+
+<label>الحساب</label>
+<div class="pick" id="pick"></div>
+
+<label for="cc">كود الدولة</label>
+<input id="cc" inputmode="tel" dir="ltr" value="965">
+<label for="ph">رقم المستلم</label>
+<input id="ph" inputmode="tel" dir="ltr" placeholder="رقم الموبايل">
+<label for="msg">الرسالة (اختياري)</label>
+<textarea id="msg" placeholder="اكتب الرسالة"></textarea>
+
+<button class="go" id="go" type="button">فتح واتساب</button>
+<button class="cp" id="cp" type="button">نسخ الرقم والرسالة (للواتساب المصري)</button>
+<p id="st" role="status"></p>
+<p class="note" id="note"></p>
+
+<h2>آخر الأرقام</h2>
+<div id="rec"></div>
+
+<details>
+<summary>تعديل الحسابات</summary>
+<div id="acc"></div>
+<button class="sv" id="sv" type="button">حفظ</button>
+</details>
+</main>
+<script>
+(function(){
+"use strict";
+var K_ACC="waqm.accounts.v2",K_REC="waqm.recents.v1",K_CC="waqm.cc.v1";
+var APPS=["واتساب","واتساب (نسخة Dual Messenger - الشارة الزرقا)"];
+function load(k,f){try{var r=localStorage.getItem(k);return r?JSON.parse(r):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var acc=load(K_ACC,null)||[{label:"الكويتي",app:0},{label:"المصري",app:1}];
+var rec=load(K_REC,[]);
+var sel=-1;
+var $=function(i){return document.getElementById(i)};
+$("cc").value=load(K_CC,"965");
+function say(t,ok){var s=$("st");s.textContent=t;s.className=ok?"":"err"}
+function digits(s){return String(s||"").replace(/\D/g,"")}
+function full(){var cc=digits($("cc").value),n=digits($("ph").value);
+ if(n.indexOf("00")===0)return n.slice(2);
+ if(cc&&n.indexOf(cc)===0&&n.length>cc.length+6)return n;
+ return cc+n}
+function check(){if(!digits($("ph").value))return"اكتب رقم المستلم الأول.";
+ var l=full().length;if(l<7||l>15)return"الرقم شكله مش مظبوط، راجع كود الدولة والرقم وحاول تاني.";return""}
+function paint(){var p=$("pick");p.innerHTML="";
+ acc.forEach(function(a,i){var b=document.createElement("button");b.type="button";
+  b.className=i===sel?"on":"";
+  b.innerHTML="";var t=document.createElement("span");t.textContent=a.label;
+  var s=document.createElement("small");s.textContent=a.app===1?"Dual Messenger":"واتساب";
+  b.appendChild(t);b.appendChild(s);
+  b.onclick=function(){sel=i;paint();note();say("اخترت: "+a.label,true)};p.appendChild(b)});
+ note()}
+function note(){var n=$("note");
+ if(sel<0){n.textContent="اختار حساب الواتساب الأول.";return}
+ n.textContent=acc[sel].app===1
+  ?"المتصفح مش بيقدر يفتح نسخة Dual Messenger لوحده. دوس «نسخ الرقم والرسالة» وبعدين افتح واتساب اللي عليه الشارة الزرقا من الشاشة الرئيسية والصق."
+  :"هيفتح واتساب والمحادثة جاهزة، دوس إرسال هناك.";}
+function addRec(f){rec=rec.filter(function(x){return x!==f});rec.unshift(f);rec=rec.slice(0,15);save(K_REC,rec);drawRec()}
+function drawRec(){var r=$("rec");r.innerHTML="";
+ if(!rec.length){r.textContent="لسه مفيش أرقام.";return}
+ rec.forEach(function(f){var b=document.createElement("button");b.type="button";b.textContent="+"+f;
+  b.onclick=function(){$("cc").value="";$("ph").value=f;say("اتحط الرقم +"+f,true)};r.appendChild(b)})}
+$("go").onclick=function(){
+ if(sel<0){say("اختار الحساب الأول (الكويتي أو المصري).",false);return}
+ var e=check();if(e){say(e,false);return}
+ save(K_CC,digits($("cc").value));var f=full();addRec(f);
+ var url="https://wa.me/"+f+"?text="+encodeURIComponent($("msg").value);
+ say(acc[sel].app===1?"فتحت اللينك. لو فتح الكويتي، دوس نسخ وافتح المصري بإيدك.":"بفتح واتساب...",true);
+ window.location.href=url};
+$("cp").onclick=function(){
+ var e=check();if(e){say(e,false);return}
+ var f=full(),txt="+"+f+"\n"+$("msg").value;addRec(f);
+ function ok(){say("اتنسخ: +"+f+". افتح واتساب المصري (الشارة الزرقا) والصق.",true)}
+ function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
+  try{document.execCommand("copy")?ok():say("مقدرتش أنسخ، انسخ الرقم بإيدك.",false)}catch(x){say("مقدرتش أنسخ، انسخ الرقم بإيدك.",false)}document.body.removeChild(t)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb)}else fb()};
+function drawAcc(){var d=$("acc");d.innerHTML="";
+ acc.forEach(function(a,i){var w=document.createElement("div");w.className="row";
+  w.innerHTML='<label>الحساب '+(i+1)+'</label><input id="al'+i+'"><select id="aa'+i+'"></select>';d.appendChild(w);
+  $("al"+i).value=a.label;var s=$("aa"+i);APPS.forEach(function(n,j){var o=document.createElement("option");o.value=j;o.textContent=n;s.appendChild(o)});s.value=a.app})}
+$("sv").onclick=function(){var n=[];for(var i=0;i<2;i++){var l=$("al"+i).value.trim();if(!l){say("اكتب اسم لكل حساب.",false);return}n.push({label:l,app:+$("aa"+i).value})}
+ acc=n;save(K_ACC,acc);sel=-1;paint();say("اتحفظ.",true)};
+drawAcc();drawRec();paint();
+})();
+</script>
+</body>
+</html>
