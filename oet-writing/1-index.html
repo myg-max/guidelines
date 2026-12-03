@@ -18,6 +18,8 @@ nav.tabs button.on.t1{border-color:var(--teal);color:var(--teal)}
 nav.tabs button.on.t2{border-color:var(--purple);color:var(--purple)}
 nav.tabs button.on.t3{border-color:var(--orange);color:var(--orange)}
 nav.tabs button.on.t4{border-color:var(--green);color:var(--green)}
+nav.tabs button.on.t5{border-color:var(--rose);color:var(--rose)}
+.note{border:1px solid #dbe5ee;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfdff}.note h4{margin:0 0 4px;font-size:15px}.note p{margin:0 0 8px;white-space:pre-wrap;font-size:14.5px;line-height:1.5}.note .acts{display:flex;gap:8px}.note .acts button{padding:6px 12px;font-size:13px}.note input.nt{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin-bottom:8px;box-sizing:border-box}.nsearch{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin:6px 0;box-sizing:border-box}
 main{padding:14px;max-width:860px;margin:0 auto}
 .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,42,74,.07)}
 .card h3{margin:0 0 10px;font-size:16px}
@@ -68,6 +70,7 @@ input[type=file]{display:none}
 <button class="t2" onclick="show('history',this)">My letters</button>
 <button class="t3" onclick="show('ref',this)">Reference</button>
 <button class="t4" onclick="show('settings',this)">Settings</button>
+<button class="t5" onclick="show('notes',this)">Notes</button>
 </nav>
 <main id="app"></main>
 <footer>Made by Dr. Mostafa ElGendy, MRCOG</footer>
@@ -122,7 +125,7 @@ var TASKS=[
 {id:"authored-6",type:"discharge",title:"Sepsis and Pneumonia",notes:"PATIENT DETAILS: Robert Sterling, 72. Date: 25 Nov 2026. \n\nADMISSION: Mr. Sterling was admitted on 10 Nov 2026 with severe community-acquired pneumonia, which rapidly progressed to sepsis and Stage 2 Acute Kidney Injury (AKI). His initial septic presentation included hypotension (BP 88/54 mmHg) and tachycardia (112 bpm). The infection was successfully managed with 7 days of IV Ceftriaxone 2g daily and aggressive fluid resuscitation. \n\nCOURSE: He required a 48-hour stay in the High Dependency Unit for close haemodynamic monitoring and supplemental oxygen support. His renal function has since returned to baseline (Creatinine 82 µmol/L; eGFR >90 mL/min/1.73m²). While he is now mobilizing independently with a walking frame, he reports significant lingering low mood, anxiety, and profound fatigue during his daily rehabilitation sessions. He expresses feeling 'a bit overwhelmed' by the slow pace of his physical recovery. \n\nINVESTIGATIONS: Discharge CXR showed significant clearance of previously noted consolidation with resolving infiltrates. Laboratory results upon discharge: Hb 11.5 g/dL (mild anaemia, likely inflammatory), WCC 7.2 x10⁹/L, and urea/electrolytes within normal limits. \n\nMEDICATIONS: Please note he is to complete a course of oral Amoxicillin 500mg TDS for 3 more days. Continue daily multivitamin supplementation. \n\nDISCHARGE PLAN: Please monitor his persistent mood symptoms and evaluate the need for psychological support if these do not improve. We have scheduled a respiratory review in 4 weeks. Advise the patient on a gradual, graded return to baseline activity. Please order follow-up bloods in 1 week to ensure continued renal stability. \n\nSOCIAL BACKGROUND: Retired architect. Lives in a single-story home with his spouse, who provides primary support. \n\nTASK: Write a discharge letter to Dr. Alan Grant, General Practitioner, Westside Medical, requesting follow-up and monitoring of mood and recovery.",source:"authored"}];
 /* ================= REFERENCE ================= */
 var REF={
- spelling:[["accomodate","accommodate"],["occured","occurred"],["refering","referring"],["headach","headache"],["therefor","therefore"],["seperate","separate"],["recieve","receive"],["definately","definitely"],["maintainance","maintenance"],["existance","existence"],["neccessary","necessary"],["begining","beginning"],["untill","until"],["wich","which"],["diahrrhea","diarrhoea"],["anemia (US)","anaemia (OET uses British spelling)"],["tumor (US)","tumour (British)"],["hemoglobin (US)","haemoglobin (British)"]],
+ spelling:[["accomodate", "accommodate"], ["occured", "occurred"], ["refering", "referring"], ["headach", "headache"], ["therefor", "therefore"], ["seperate", "separate"], ["recieve", "receive"], ["definately", "definitely"], ["maintainance", "maintenance"], ["existance", "existence"], ["neccessary", "necessary"], ["begining", "beginning"], ["untill", "until"], ["wich", "which"], ["diahrrhea", "diarrhoea"], ["anemia (US)", "anaemia (OET uses British spelling)"], ["tumor (US)", "tumour (British)"], ["hemoglobin (US)", "haemoglobin (British)"], ["parcetamol", "paracetamol"], ["paracetemol", "paracetamol"], ["heamoglobin", "haemoglobin"], ["haemaglobin", "haemoglobin"], ["edema (US)", "oedema (British)"], ["odema", "oedema"], ["hypertention", "hypertension"], ["hypotention", "hypotension"], ["palpatations", "palpitations"], ["palpitaions", "palpitations"], ["diarrhea (US)", "diarrhoea (British)"], ["dyspnea (US)", "dyspnoea (British)"], ["dispnoea", "dyspnoea"], ["abdomenal", "abdominal"], ["abdominl", "abdominal"], ["cathater", "catheter"], ["catheder", "catheter"], ["hemorrhage (US)", "haemorrhage (British)"], ["hematuria (US)", "haematuria (British)"], ["hemoptysis (US)", "haemoptysis (British)"], ["esophagus (US)", "oesophagus (British)"], ["gynecology (US)", "gynaecology (British)"], ["pediatric (US)", "paediatric (British)"], ["orthopedic (US)", "orthopaedic (British)"], ["anesthesia (US)", "anaesthesia (British)"], ["anesthetic (US)", "anaesthetic (British)"], ["leukemia (US)", "leukaemia (British)"], ["ischemia (US)", "ischaemia (British)"], ["ischemic (US)", "ischaemic (British)"], ["vomitting", "vomiting"], ["nausia", "nausea"], ["dizzyness", "dizziness"], ["diziness", "dizziness"], ["fatige", "fatigue"], ["lethergy", "lethargy"], ["fevor", "fever"], ["rigor (US)", "rigour (British)"], ["arrythmia", "arrhythmia"], ["pnemonia", "pneumonia"], ["pnuemonia", "pneumonia"], ["asthama", "asthma"], ["bronchitus", "bronchitis"], ["diabetis", "diabetes"], ["hypoglycemia (US)", "hypoglycaemia (British)"], ["hyperglycemia (US)", "hyperglycaemia (British)"], ["hyperlipidemia (US)", "hyperlipidaemia (British)"], ["cholestrol", "cholesterol"], ["arthiritis", "arthritis"], ["osteoperosis", "osteoporosis"], ["fractrue", "fracture"], ["lacertion", "laceration"], ["abcess", "abscess"], ["absess", "abscess"], ["infecton", "infection"], ["inflamation", "inflammation"], ["apendicitis", "appendicitis"], ["gastroenterologits", "gastroenterologist"], ["cardiolgist", "cardiologist"], ["hematologist (US)", "haematologist (British)"], ["endocronologist", "endocrinologist"], ["consultent", "consultant"], ["refferal", "referral"], ["referal", "referral"], ["referrel", "referral"], ["appointement", "appointment"], ["apointment", "appointment"], ["apointement", "appointment"], ["disscharge", "discharge"], ["dischage", "discharge"], ["admited", "admitted"], ["admision", "admission"], ["assesment", "assessment"], ["assessement", "assessment"], ["investigaton", "investigation"], ["investigtion", "investigation"], ["symptomes", "symptoms"], ["symtoms", "symptoms"], ["sympton", "symptom"], ["sypmtom", "symptom"], ["medecine", "medicine"], ["medicin", "medicine"], ["medicatoin", "medication"], ["medcation", "medication"], ["prescribtion", "prescription"], ["presribe", "prescribe"], ["dossage", "dosage"], ["alergic", "allergic"], ["alergy", "allergy"], ["penicilin", "penicillin"], ["pencillin", "penicillin"], ["amoxicilin", "amoxicillin"], ["amoxycillin", "amoxicillin"], ["ibuprofin", "ibuprofen"], ["asprin", "aspirin"], ["metformine", "metformin"], ["atorvastin", "atorvastatin"], ["ramapril", "ramipril"], ["amlodipin", "amlodipine"], ["omeprazol", "omeprazole"], ["salbutimol", "salbutamol"], ["warfrin", "warfarin"], ["predisolone", "prednisolone"], ["codiene", "codeine"], ["moprhine", "morphine"], ["occassional", "occasional"], ["occassionally", "occasionally"], ["ocassionally", "occasionally"], ["recomend", "recommend"], ["reccomend", "recommend"], ["recomendation", "recommendation"], ["sucessful", "successful"], ["succesful", "successful"], ["persistant", "persistent"], ["consistant", "consistent"], ["cronic", "chronic"], ["gradualy", "gradually"], ["sudenly", "suddenly"], ["immediatly", "immediately"], ["greatful", "grateful"], ["sincerly", "sincerely"], ["yours sincerly", "Yours sincerely"], ["yours faithfuly", "Yours faithfully"]],
  abbrev:[["BP","blood pressure - write in full first time"],["OD / BD / TDS","once daily / twice daily / three times daily"],["PRN","when required"],["HbA1c","glycated haemoglobin - standard, may be used"],["ECG","electrocardiogram - standard, may be used"],["SOB","avoid - write shortness of breath"],["NAD","avoid - write no abnormality detected"],["# NOF","avoid symbols - write fractured neck of femur"],["Dx / Rx","avoid - write diagnosis / treatment"],["iv / ivi","IV is acceptable"],["pt","avoid - write patient"],["MEDS","avoid - write medications"]],
  phrases:{Opening:["I am writing to refer Mr X, a 54-year-old teacher, who presented with\u2026","Thank you for seeing this patient, who\u2026","I would be grateful for your assessment of\u2026"],History:["He was diagnosed with hypertension in 2018.","His symptoms have progressively worsened over\u2026","She has a past medical history of asthma and eczema.","On examination, her blood pressure was 148/92 mmHg."],Request:["I would appreciate your evaluation and management.","Could you please assess the need for insulin therapy?","He requires urgent review given\u2026","Please arrange retinal screening and dietary advice."],Closing:["Thank you for your ongoing care of this patient.","Yours sincerely,","Should you require further information, please do not hesitate to contact me."]},
  sound:[["hyperthyroidism","hypothyroidism"],["hypertension","hypotension"],["hyperglycaemia","hypoglycaemia"],["abduction","adduction"],["effusion","fusion"],["dysphagia","dysphasia"],["ileum (bowel)","ilium (pelvis)"],["perineal","peroneal"],["15 vs 50","fifteen / fifty - always double-check numbers"]],
@@ -161,6 +164,7 @@ function render(){
  if(S.tab==='practice')renderPractice(app);
  else if(S.tab==='history')renderHistory(app);
  else if(S.tab==='ref')renderRef(app);
+ else if(S.tab==='notes')renderNotes(app);
  else renderSettings(app);
 }
 function renderPractice(app){
@@ -274,6 +278,44 @@ function renderRef(app){
  c.innerHTML+=h; app.appendChild(c);
 }
 /* ================= SETTINGS ================= */
+
+/* ================= NOTES ================= */
+function getNotes(){try{return JSON.parse(localStorage.oetw_notes||'[]')}catch(e){return[]}}
+function putNotes(n){localStorage.oetw_notes=JSON.stringify(n)}
+function renderNotes(app){
+ var q=(S.nq||'').toLowerCase(),all=getNotes();
+ var c=el('<div class="card"><h3>My notes ('+all.length+')</h3></div>');
+ var ed=S.nedit!=null?all.filter(function(x){return x.id===S.nedit})[0]:null;
+ var form=el('<div><input class="nt" id="nt" placeholder="Title"><textarea id="nb" style="min-height:120px" placeholder="Write your note..."></textarea><div style="margin-top:8px"><button class="btn" id="nsave">'+(ed?'Save changes':'Add note')+'</button> '+(ed?'<button class="btn sec" id="ncancel">Cancel</button>':'')+'</div></div>');
+ c.appendChild(form);
+ form.querySelector('#nt').value=ed?ed.t:'';form.querySelector('#nb').value=ed?ed.b:'';
+ form.querySelector('#nsave').onclick=function(){
+  var t=form.querySelector('#nt').value.trim(),b=form.querySelector('#nb').value.trim();
+  if(!t&&!b)return;
+  var n=getNotes();
+  if(ed){n.forEach(function(x){if(x.id===ed.id){x.t=t;x.b=b;x.d=new Date().toISOString().slice(0,16).replace('T',' ')}})}
+  else n.unshift({id:Date.now(),t:t,b:b,d:new Date().toISOString().slice(0,16).replace('T',' ')});
+  putNotes(n);S.nedit=null;render();
+ };
+ if(ed)form.querySelector('#ncancel').onclick=function(){S.nedit=null;render()};
+ var s=el('<input class="nsearch" id="nq" placeholder="Search notes">');s.value=S.nq||'';
+ s.oninput=function(){S.nq=s.value;renderNoteList(list)};
+ c.appendChild(s);
+ var list=el('<div></div>');c.appendChild(list);
+ app.appendChild(c);renderNoteList(list);
+}
+function renderNoteList(list){
+ var q=(S.nq||'').toLowerCase();list.innerHTML='';
+ var n=getNotes().filter(function(x){return !q||(x.t+' '+x.b).toLowerCase().indexOf(q)>-1});
+ if(!n.length){list.appendChild(el('<p class="muted">'+(q?'No matching notes.':'No notes yet. Add your first one above.')+'</p>'));return}
+ n.forEach(function(x){
+  var d=el('<div class="note"><h4>'+esc(x.t||'(untitled)')+'</h4><p>'+esc(x.b)+'</p><small class="muted">'+esc(x.d)+'</small><div class="acts" style="margin-top:8px"><button class="btn sec">Edit</button><button class="btn warn">Delete</button></div></div>');
+  var bs=d.querySelectorAll('button');
+  bs[0].onclick=function(){S.nedit=x.id;render();window.scrollTo(0,0)};
+  bs[1].onclick=function(){if(confirm('Delete this note?')){putNotes(getNotes().filter(function(y){return y.id!==x.id}));if(S.nedit===x.id)S.nedit=null;render()}};
+  list.appendChild(d);
+ });
+}
 function renderSettings(app){
  var c=el('<div class="card"><h3>Settings</h3></div>');
  if(CFG.PROXY){c.appendChild(el('<p class="muted">This copy assesses letters through a private server connection. No key needed here.</p>'))}
