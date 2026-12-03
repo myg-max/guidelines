@@ -35,7 +35,7 @@ textarea.t{min-height:120px}
 <header><h1>OET Reading Trainer</h1><p>Dr Mostafa ElGendy · private practice</p></header>
 <nav id="nav"></nav><main id="app"></main>
 <script>
-var TABS=[["practice","Practice"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"]];
+var TABS=[["practice","Practice"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"],["common","Common mistakes"]];
 var SAMPLE=[{id:"s1",title:"Sample: Part C style (hypertension review)",part:"C",day:0,minutes:15,
 passage:"A 2019 audit of 412 primary care patients with hypertension found that home blood pressure monitoring led to a mean reduction of 4.3 mmHg in systolic pressure at six months, compared with clinic-only monitoring. The authors caution that the benefit was largest in patients who also received a structured review of their readings by a nurse, and was not seen when readings were simply recorded and not discussed.\n\nThe audit's weakness is that patients were not randomised. Those who chose home monitoring were younger and more likely to be employed, so some of the difference may reflect better adherence in general rather than the monitoring itself.",
 questions:[{q:"What do the authors suggest about home monitoring?",options:["It works for every patient.","It helps most when readings are reviewed with a clinician.","It is no better than clinic readings.","It should replace nurse reviews."],answer:"B"},
@@ -48,7 +48,7 @@ var app=document.getElementById("app"),tab="practice",cur=null,tm=null;
 function sets(){return SAMPLE.concat(S.packs)}
 function nav(){var n=document.getElementById("nav");n.innerHTML="";TABS.forEach(function(t){var b=el("button",t[0]==tab?"on":"",t[1]);b.onclick=function(){stopT();cur=null;tab=t[0];render()};n.appendChild(b)})}
 function stopT(){if(tm){clearInterval(tm);tm=null}}
-function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats})[tab]()}
+function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats,common:vCommon})[tab]()}
 function vPractice(){
  if(cur)return vSet();
  var c=el("div","card");c.appendChild(el("h3",0,"Reading sets"));
@@ -106,9 +106,35 @@ function vStats(){var c=el("div","card");c.appendChild(el("h3",0,"Progress"));
  ["A","B","C"].forEach(function(p){var r=S.results.filter(function(x){return x.part==p});if(!r.length)return;
   var sc=0,tt=0,sec=0;r.forEach(function(x){sc+=x.score;tt+=x.total;sec+=x.secs});var pc=Math.round(100*sc/tt);
   c.appendChild(el("div",0,"Part "+p+": "+pc+"% ("+r.length+" sets, avg "+fmt(Math.round(sec/r.length))+" per set)"));var b=el("div","bar"),i=el("i");i.style.width=pc+"%";b.appendChild(i);c.appendChild(b)});
+ var cv=document.createElement("canvas");cv.width=640;cv.height=240;cv.style.cssText="width:100%;border:1px solid #e3eaf2;border-radius:10px;margin:8px 0";c.appendChild(el("h3",0,"Score curve"));c.appendChild(cv);drawCurve(cv);
  var open=S.mist.filter(function(m){return !m.fixed}).length;c.appendChild(el("p","mut","Open mistakes: "+open+". Weakest part is the one with the lowest % above; redo its sets from the Mistakes tab."));
  var bk=el("button","btn alt","Export my data");bk.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="oet-reading-data.json";a.click()};c.appendChild(bk);
  app.appendChild(c)}
+function drawCurve(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,p=30,r=S.results,n=r.length;g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#e3eaf2";g.fillStyle="#75859a";g.font="12px sans-serif";
+ for(var y=0;y<=100;y+=25){var yy=H-p-(H-2*p)*y/100;g.beginPath();g.moveTo(p,yy);g.lineTo(W-10,yy);g.stroke();g.fillText(y+"%",2,yy+4)}
+ var X=function(i){return n<2?W/2:p+(W-p-10)*i/(n-1)},Y=function(v){return H-p-(H-2*p)*v/100};
+ var pc=r.map(function(x){return 100*x.score/x.total});
+ g.strokeStyle="#0F8B8D";g.lineWidth=2;g.beginPath();pc.forEach(function(v,i){i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))});g.stroke();
+ pc.forEach(function(v,i){g.fillStyle="#0F8B8D";g.beginPath();g.arc(X(i),Y(v),4,0,7);g.fill()});
+ g.strokeStyle="#E8734A";g.setLineDash([6,4]);g.beginPath();pc.forEach(function(v,i){var a=pc.slice(Math.max(0,i-2),i+1),m=a.reduce(function(s,x){return s+x},0)/a.length;i?g.lineTo(X(i),Y(m)):g.moveTo(X(i),Y(m))});g.stroke();g.setLineDash([]);
+ g.fillStyle="#75859a";g.fillText("Teal: each attempt. Orange dashed: trend (average of last 3). Aim for a steady upward trend.",p,H-8)}
+var TIPS=[["A","Reading the question first and the texts second wastes time. Scan the text for the keyword family (synonyms, numbers, units) before reading in detail."],
+["A","Copying a word from the text that is close but not exact. Short answers must fit the sentence grammatically and be spelt as in the text."],
+["A","Spending more than 15 minutes. Part A is a hard stop: leave a blank-free guess and move on."],
+["B","Choosing the option that repeats words from the text. The right option usually paraphrases; the repeated-word option often changes one detail."],
+["B","Missing the purpose of the short text (to remind, to warn, to request) because you read only for facts."],
+["C","Picking an option that is true in the text but does not answer the question asked. Re-read the question stem word by word."],
+["C","Over-reading the writer's attitude. Look for hedging words (may, appears, suggests) before choosing a strong option."],
+["C","Reading the whole passage before the questions. Read the stem, find the paragraph, then decide."],
+["All","Time: Part A 15 min; Parts B and C 45 min together. Check the clock at the end of Part B."],
+["All","Leaving blanks. There is no penalty, so always answer."]];
+function vCommon(){var c=el("div","card");c.appendChild(el("h3",0,"Typical pitfalls"));
+ TIPS.forEach(function(t){var d=el("div","q");d.appendChild(el("span","badge "+(t[0]=="All"?"pB":"p"+t[0]),"Part "+t[0]));d.appendChild(el("div",0,t[1]));c.appendChild(d)});app.appendChild(c);
+ var m=el("div","card");m.appendChild(el("h3",0,"Your most-missed"));var by={};S.mist.forEach(function(x){by[x.part]=(by[x.part]||0)+1});
+ var ks=Object.keys(by);if(!ks.length)m.appendChild(el("p","mut","Nothing yet. Your mistakes from the tracker will be summarised here."));
+ ks.sort(function(a,b){return by[b]-by[a]}).forEach(function(k){m.appendChild(el("div",0,"Part "+k+": "+by[k]+" missed questions"))});
+ var rep={};S.mist.forEach(function(x){rep[x.q]=(rep[x.q]||0)+1});Object.keys(rep).filter(function(q){return rep[q]>1}).forEach(function(q){m.appendChild(el("div","mut","Missed "+rep[q]+" times: "+q))});
+ app.appendChild(m)}
 function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course sets"));
  c.appendChild(el("p","mut","Private: the file is read in your browser and stored only on this device. Nothing is uploaded."));
  var f=document.createElement("input");f.type="file";f.accept=".json,.txt";c.appendChild(f);
