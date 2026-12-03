@@ -1073,7 +1073,7 @@ function viewErr(box,st,done,n){
  var e=ERRS[st.q[st.i]];
  box.appendChild(el('<h3 style="margin:0 0 4px">Spot the error ('+(st.i+1)+' of '+st.q.length+')</h3>'));
  box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px">Fix the sentence. Edit the text, then tap Check. Authored sentences with common errors.</p>'));
- var ta=el('<textarea style="min-height:70px"></textarea>');ta.value=e[0];box.appendChild(ta);
+ var ta=el('<textarea style="min-height:70px"></textarea>');ta.value=e[0];ta.dataset.q=e[0];ta.dataset.id='err-'+st.q[st.i];box.appendChild(ta);
  var out=el('<div></div>');box.appendChild(out);
  var chk=el('<button class="btn" style="margin-top:8px">Check</button>');
  chk.onclick=function(){var t=ta.value.trim();var ok=e[2].test(t)&&!e[3].test(t);if(ok)st.ok++;skLog('err',e[4],ok?1:0,1);
@@ -1147,6 +1147,33 @@ function skillsCard(){
 }
 
 render();
+/* help button */
+(function(){
+ var b=document.createElement('button');b.id='helpfab';b.type='button';b.textContent='?';b.setAttribute('aria-label','Ask Dr Mostafa\'s assistant for help');
+ b.style.cssText='position:fixed;right:14px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#0F8B8D;color:#fff;font-size:28px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:9999;cursor:pointer';
+ var t=document.createElement('div');t.id='helptoast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:80px;background:#0B2A4A;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;z-index:9999;display:none';
+ function cut(x,n){x=(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n)+'...':x}
+ function ctx(){
+  var tab=document.querySelector('nav.tabs button.on'),app=document.getElementById('app'),L=['OET Writing help'];
+  L.push('Screen: '+cut(tab?tab.textContent:'',30));
+  var h=app&&app.querySelector('h1,h2,h3');if(h)L.push('Title: '+cut(h.textContent,80));
+  try{if(S&&S.task)L.push('Task: '+cut((S.task.id?S.task.id+' ':'')+(S.task.title||''),80))}catch(e){}
+  var ta=app?[].slice.call(app.querySelectorAll('textarea,input[type=text]')):[],n=0;
+  ta.forEach(function(x){if(n>=2||!(x.value||'').trim()||x.type==='password')return;n++;
+   if(x.dataset&&x.dataset.q){L.push('Question ('+x.dataset.id+'): '+cut(x.dataset.q,160));L.push('My answer: '+cut(x.value,240))}
+   else L.push('My text: '+cut(x.value,400))});
+  if(!n)L.push('(no answer typed yet)');
+  return L.join('\n');
+ }
+ b.onclick=function(){
+  var txt=ctx();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt)}catch(e){}
+  t.innerHTML='Opening Telegram. If the text is empty, paste it (copied). Then paste your screenshot and send.';t.style.display='block';
+  setTimeout(function(){t.style.display='none'},6000);
+  window.open('https://t.me/instinct_telegram_bot?text='+encodeURIComponent(txt),'_blank');
+ };
+ document.body.appendChild(b);document.body.appendChild(t);
+})();
 </script>
 </body>
- </html>
+                                                                                                                                                                                                                </html>
