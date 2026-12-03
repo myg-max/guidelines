@@ -19,6 +19,8 @@ nav.tabs button.on.t2{border-color:var(--purple);color:var(--purple)}
 nav.tabs button.on.t3{border-color:var(--orange);color:var(--orange)}
 nav.tabs button.on.t4{border-color:var(--green);color:var(--green)}
 nav.tabs button.on.t5{border-color:var(--rose);color:var(--rose)}
+nav.tabs button.on.t6{border-color:var(--navy);color:var(--navy)}
+.exc{border:1px solid #dbe5ee;border-radius:12px;padding:12px;margin:10px 0;background:#fbfdff}.exc h4{margin:0 0 2px;font-size:16px}.exc pre{white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid #e3eaf2;border-radius:8px;padding:10px;margin:8px 0}.bar{height:10px;border-radius:5px;background:#dbe5ee;margin:2px 0 8px}.bar i{display:block;height:10px;border-radius:5px}.chk li{margin:3px 0;font-size:14px}.tagx{display:inline-block;background:#FFF4E8;border:1px solid #F5C99B;border-radius:8px;padding:2px 8px;font-size:12px;margin-bottom:6px}
 .note{border:1px solid #dbe5ee;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfdff}.note h4{margin:0 0 4px;font-size:15px}.note p{margin:0 0 8px;white-space:pre-wrap;font-size:14.5px;line-height:1.5}.note .acts{display:flex;gap:8px}.note .acts button{padding:6px 12px;font-size:13px}input.nt{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin-bottom:8px;box-sizing:border-box}.nsearch{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin:6px 0;box-sizing:border-box}
 main{padding:14px;max-width:860px;margin:0 auto}
 .card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,42,74,.07)}
@@ -72,6 +74,7 @@ input[type=file]{display:none}
 <button class="t3" onclick="show('ref',this)">Reference</button>
 <button class="t4" onclick="show('settings',this)">Settings</button>
 <button class="t5" onclick="show('notes',this)">Notes</button>
+<button class="t6" onclick="show('examples',this)">Examples</button>
 </nav>
 <main id="app"></main>
 <footer>Made by Dr. Mostafa ElGendy, MRCOG</footer>
@@ -175,6 +178,7 @@ function render(){
  else if(S.tab==='history')renderHistory(app);
  else if(S.tab==='ref')renderRef(app);
  else if(S.tab==='notes')renderNotes(app);
+ else if(S.tab==='examples')renderExamples(app);
  else renderSettings(app);
 }
 function renderPractice(app){
@@ -366,6 +370,8 @@ function renderHistory(app){
  app.appendChild(c);
 }
 /* ================= REFERENCE ================= */
+var REF_COACH=[["History: only what matters","Put in the history that the reader needs for this referral. Leave out conditions that have no link to the reason for writing. The slide says to skip, for example, diabetes in a referral letter unless the letter is short (part of this note was hard to read)."],["History: order","The slide lists social, then medical, then family history, and marks this order as important for psychiatry letters. Check with your coach whether the same order is wanted for other specialties."],["Alcohol: give the amount","Write the amount instead of a label. Say: He is known to drink about 3 units a day. Do not write: heavy drinker."],["Family history: name the relatives","Say who is affected. Say: He has a family history of depression involving his mother, father and sister. Do not write: strong family history."],["Opening the medical history","The slide compares three ways to start the sentence: Regarding his medical history, / His medical records show that he has / Medically, he is known to be. It also corrects small wording points, for example use show rather than reveal. Ask your coach which form to use."],["Treatment wording","Two alternatives are shown: for which he has been on medication, and which has been managed accordingly."],["Weak openers to avoid","Be informed, / please note, / it is worth mentioning that. Start the fact itself instead: Her mother had depression."]];
+REF.coach=REF_COACH;
 function renderRef(app){
  var O='OET',SE='Standard English';
  var c=el('<div class="card ref"><h3>Writing reference</h3></div>');
@@ -439,6 +445,7 @@ function renderRef(app){
   ['countable','Countable and uncountable nouns',tbl(REF.unc,function(p){return two(p[0],p[1],p[2],'var(--orange)')})+'<p class="rrow" style="margin:10px 0 2px"><b>Quantifiers</b></p>'+tbl(REF.quant,function(p){return two(p[0],p[1],p[2],'var(--orange)')})+'<p class="muted" style="font-size:12.5px">Standard English; I did not find an OET page on this. Examples use medical-letter wording.</p>'],
   ['abbrev','Abbreviations: when to use and when to write in full',tbl(REF.abbr2,function(p){return two(p[0],p[1],p[2],'var(--green)')})+'<p class="muted" style="font-size:12.5px">Source: OET Writing Guide, genre and style (oet.com/post/writing-guide-genre-and-style). Rows marked Convention are common practice, not stated by OET.</p>'],
   ['conventions','Conventions: what to include and omit',tbl(CV,function(p){return two(p[0],p[1],p[2])})],
+  ['coach','Coach tips (from a course, not OET)',tbl(REF.coach,function(p){return two(p[0],p[1],'Course tip','var(--navy)')})+'<p class="muted" style="font-size:12.5px">These come from an annotated slide in a private study course, rewritten in my own words. They are not OET rules. Some handwriting on the slide was hard to read, so check unclear points with your coach.</p>'],
   ['spelling','Spelling traps',tbl(REF.spelling,function(p){return '<td>'+esc(p[0])+'</td><td class="ok" style="color:var(--green);font-weight:600">'+esc(p[1])+'</td>'})+'<p class="rrow" style="margin:10px 0 2px"><b>Abbreviations</b></p>'+tbl(REF.abbrev,function(p){return '<td style="color:var(--navy);font-weight:600">'+esc(p[0])+'</td><td>'+esc(p[1])+'</td>'})+'<p class="rrow" style="margin:10px 0 2px"><b>Lay to medical terms</b></p>'+tbl(REF.lay,function(p){return '<td>'+esc(p[0])+'</td><td style="color:var(--green);font-weight:600">'+esc(p[1])+'</td>'})],
   ['confused','Commonly confused words',tbl(REF.confused,function(p){return two(p[0],p[1],'','var(--rose)')})+'<p class="muted" style="font-size:12.5px">The first four rows combine OET connector guidance with standard grammar. The rest are standard English and medical usage.</p><p class="rrow" style="margin:10px 0 2px"><b>Sound-alikes</b></p>'+tbl(REF.sound,function(p){return '<td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td>'})],
   ['mistakes','Common mistakes',tbl(MS,function(p){return two(p[0],p[1],p[2],'var(--rose)')})]
@@ -459,6 +466,93 @@ function renderRef(app){
   });
  };
  app.appendChild(c);
+}
+
+/* ================= EXAMPLES (private, this device only) ================= */
+function getEx(){try{return JSON.parse(localStorage.oetw_ex||'[]')}catch(e){return[]}}
+function putEx(a){localStorage.oetw_ex=JSON.stringify(a)}
+function exParse(txt){
+ var L=String(txt).split(/\n/).map(function(x){return x.trim()}).filter(Boolean),s=0,e=L.length,i,j;
+ for(i=0;i<L.length;i++){if(/^dear\b/i.test(L[i])){s=i+1;break}}
+ for(j=L.length-1;j>=s;j--){if(/^yours\b/i.test(L[j])){e=j;break}}
+ var B=L.slice(s,e).filter(function(x){return !/^re\s*[:.\-]/i.test(x)});
+ var paras=[],cur=[];
+ String(txt).split(/\n\s*\n/).length>1?(function(){
+  var chunks=String(txt).split(/\n\s*\n/).map(function(c){return c.replace(/\n/g,' ').trim()}).filter(Boolean),started=s===0,out=[];
+  chunks.forEach(function(c){
+   if(/^dear\b/i.test(c.split(/\s{2,}|\. /)[0])&&c.length<80){started=true;return}
+   if(/^yours\b/i.test(c))return;
+   if(/^re\s*[:.\-]/i.test(c)&&c.length<90)return;
+   if(started||s===0)out.push(c)});
+  paras=out
+ })():(paras=B);
+ return paras;
+}
+function exWords(t){return String(t).split(/\s+/).filter(Boolean).length}
+function exChecks(paras){
+ var all=paras.join(' '),w=exWords(all),r=[];
+ if(w<180)r.push(['warn','Body is '+w+' words, below the 180-200 target.']);
+ else if(w>200)r.push(['warn','Body is '+w+' words, over the 180-200 target by '+(w-200)+'. A model should stay close to the limit.']);
+ else r.push(['ok','Body is '+w+' words, inside the 180-200 target.']);
+ var sc=(all.match(/;/g)||[]).length;
+ if(sc)r.push(['warn',sc+' semicolon'+(sc>1?'s':'')+'. Check each one: a full stop or a colon often reads better. Semicolons are for linked clauses or list items.']);
+ var weak=all.match(/\b(be informed|please note|it is worth mentioning|it should be noted)\b/gi);
+ if(weak)r.push(['warn','Weak opener'+(weak.length>1?'s':'')+': '+weak.map(function(x){return '"'+x+'"'}).join(', ')+'. Start with the fact itself.']);
+ var bad=[];all.split(/(?<=[.!?])\s+/).forEach(function(x){var m=x.match(/^(Also|So|And|But|Furthermore|Moreover)\b/);if(m)bad.push(m[1])});
+ if(bad.length)r.push(['warn','Sentence'+(bad.length>1?'s':'')+' starting with '+bad.join(', ')+'. OET guidance says not to start with these.']);
+ if(/\b\w+n't\b|\b(he|she|it|i|we|they)'(s|ll|d|ve|re|m)\b/i.test(all))r.push(['warn','Contraction found. Write the full form.']);
+ if(/\b(Dr|Mr|Mrs|Ms)\./.test(all))r.push(['warn','A title is written with a full stop (Dr., Mr.). In British style it has none.']);
+ if(paras.length&&paras.some(function(p){return exWords(p)>90}))r.push(['warn','One paragraph has more than 90 words. Consider splitting it by purpose.']);
+ if(paras.length>1&&paras.length<4)r.push(['warn','Only '+paras.length+' body paragraphs. A clear purpose, history, current status and request usually need 4 or 5.']);
+ r.push(['info','These are simple pattern checks, not an assessment. Irrelevant history cannot be detected automatically: read the letter against the case notes yourself.']);
+ return r;
+}
+function renderExamples(app){
+ var c=el('<div class="card"><h3>Model letters from your course</h3><p class="muted" style="margin:0 0 8px">Letters you add here are saved on this device only. They are not official OET models: they are examples from your own study material. Each one is checked against the 180-200 word target.</p></div>');
+ var form=el('<div><input class="nt" id="et" placeholder="Title (for example: Study 9 psychiatry referral)"><textarea id="eb" style="min-height:140px" placeholder="Paste the letter here, or photograph it below and tap Read photo."></textarea><div style="margin-top:8px"></div><p class="muted" id="emsg" style="margin:8px 0 0"></p></div>');
+ var row=form.children[2];
+ var fi=el('<input type="file" accept="image/*" capture="environment" style="display:none">');
+ var pb=el('<button class="btn sec">Photograph or choose letter</button>');
+ var rb=el('<button class="btn sec" style="display:none">Read photo</button>');
+ var sv=el('<button class="btn">Save example</button>');
+ row.appendChild(pb);row.appendChild(document.createTextNode(' '));row.appendChild(rb);row.appendChild(document.createTextNode(' '));row.appendChild(sv);row.appendChild(fi);
+ var photo=null,msg=form.querySelector('#emsg');
+ pb.onclick=function(){fi.click()};
+ fi.onchange=function(){var f=fi.files[0];if(!f)return;shrink(f,function(b){photo=b;rb.style.display='';msg.textContent='Photo attached. Tap Read photo.'})};
+ rb.onclick=function(){
+  if(!photo)return;
+  if(!CFG.PROXY&&!gkey()){msg.textContent='Add the AI key in Settings first.';return}
+  msg.innerHTML='<span class="spin"></span>Reading the handwriting (10-20 seconds)...';rb.disabled=true;
+  aiCall('Transcribe the handwritten letter in this image exactly as written, keeping line breaks and paragraph breaks (use a blank line between paragraphs). Do not correct or add anything. If a word is unreadable write [?]. Return JSON only: {"text":"..."}',photo,function(err,txt){
+   rb.disabled=false;
+   if(err){msg.textContent='Could not read the photo: '+(err.message==='NO_KEY'?'no AI key in Settings':err.message);return}
+   try{var t=JSON.parse(txt.replace(/```json|```/g,'').trim()).text;if(!t)throw 0;form.querySelector('#eb').value=String(t);photo=null;rb.style.display='none';msg.textContent='Check the text against your photo and fix any wrong words, then tap Save example.'}catch(e){msg.textContent='Could not read the photo. Try a clearer, well-lit picture.'}
+  });
+ };
+ sv.onclick=function(){
+  var t=form.querySelector('#et').value.trim(),b=form.querySelector('#eb').value.trim();
+  if(!b){msg.textContent='Add the letter text first.';return}
+  var a=getEx();a.unshift({id:Date.now(),t:t||'Untitled letter',c:b,d:new Date().toISOString().slice(0,10)});putEx(a);S.exOpen=a[0].id;render();
+ };
+ c.appendChild(form);app.appendChild(c);
+ var list=getEx();
+ var lc=el('<div class="card"><h3>My examples ('+list.length+')</h3></div>');
+ if(!list.length)lc.appendChild(el('<p class="muted">No letters yet. Add your first one above. Nothing is uploaded to any website: it stays in this browser.</p>'));
+ list.forEach(function(x){
+  var paras=exParse(x.c),tot=exWords(paras.join(' ')),chk=exChecks(paras);
+  var col=(tot>=180&&tot<=200)?'#2E9E63':(tot>=170&&tot<=215?'#E8A23A':'#D4506B');
+  var d=el('<div class="exc"><span class="tagx">Course letter, not an official OET model</span><h4>'+esc(x.t)+'</h4><small class="muted">Added '+esc(x.d)+'</small></div>');
+  d.appendChild(el('<div style="margin-top:8px"><b>Body length: '+tot+' words</b> <span class="muted">(target 180-200)</span><div class="bar"><i style="width:'+Math.min(100,Math.round(tot/250*100))+'%;background:'+col+'"></i></div></div>'));
+  var pw='<div class="muted" style="font-size:13px;margin-bottom:6px">Words per paragraph: '+(paras.length?paras.map(function(p,i){return (i+1)+': '+exWords(p)}).join(' &middot; '):'not found (add a blank line between paragraphs and keep the Dear and Yours lines)')+'</div>';
+  d.appendChild(el(pw));
+  var ul='<ul class="chk" style="padding-left:18px;margin:6px 0">'+chk.map(function(k){return '<li style="color:'+(k[0]==='ok'?'#2E9E63':k[0]==='warn'?'#B25E1C':'#5a6b7d')+'">'+(k[0]==='ok'?'\u2713 ':k[0]==='warn'?'\u26A0 ':'')+esc(k[1])+'</li>'}).join('')+'</ul>';
+  d.appendChild(el(ul));
+  var det=document.createElement('details');det.open=S.exOpen===x.id;var sm=document.createElement('summary');sm.textContent='Show letter text';sm.style.cssText='cursor:pointer;color:var(--teal);font-weight:600';det.appendChild(sm);
+  var pre=document.createElement('pre');pre.textContent=x.c;det.appendChild(pre);d.appendChild(det);
+  var del=el('<button class="btn warn" style="margin-top:8px">Delete</button>');del.onclick=function(){if(confirm('Delete this example from this device?')){putEx(getEx().filter(function(y){return y.id!==x.id}));render()}};
+  d.appendChild(del);lc.appendChild(d);
+ });
+ app.appendChild(lc);
 }
 /* ================= SETTINGS ================= */
 
@@ -536,4 +630,4 @@ function renderSettings(app){
 render();
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         </html>
+</html>
