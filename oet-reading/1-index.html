@@ -89,7 +89,7 @@ function vSet(){
   var m=prompt("Meaning / note for: "+t,"");if(m===null)return;S.vocab.push({w:t,m:m,from:s.title,d:Date.now()});save();alert("Saved")};c.appendChild(vb);w.appendChild(c);
  var q=el("div","card");q.appendChild(el("h3",0,"Questions"));
  s.questions.forEach(function(x,i){var d=el("div","q");d.appendChild(el("b",0,(i+1)+". "+x.q));
-  if(x.options){x.options.forEach(function(o,j){var L="ABCDEFGH"[j];var lab=el("label","opt"+(cur.ans[i]==L?" sel":""),L+". "+o.replace(/^[A-H][\.\)]\s*/,""));
+  if(x.options){x.options.forEach(function(o,j){var L="ABCDEFGH"[j];var lab=el("label","opt"+(cur.ans[i]==L?" sel":""),(o.length<=1?L:L+". "+o.replace(/^[A-H][\.\)]\s*/,"")));
    if(cur.done){if(L==x.answer)lab.className+=" ok";else if(cur.ans[i]==L)lab.className+=" bad"}
    lab.onclick=function(){if(cur.done)return;tq(i);cur.ans[i]=L;render()};d.appendChild(lab)})}
   else{var inp=el("input","t");inp.value=cur.ans[i]||"";inp.placeholder="Your answer";inp.disabled=cur.done;inp.oninput=function(){tq(i);cur.ans[i]=inp.value};d.appendChild(inp);
@@ -103,9 +103,11 @@ function vSet(){
   var bk=el("button","btn alt","Back");bk.onclick=function(){cur=null;render()};q.appendChild(bk);
   if(cur.mock&&cur.mock.next){var nx=el("button","btn","Next: "+cur.mock.next.label);nx.onclick=function(){startMock(cur.mock.next.i)};q.appendChild(nx)}}
  w.appendChild(q);app.appendChild(w)}
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
+function same(a,b){a=norm(a);b=norm(b);if(!a)return false;if(a==b)return true;return b.length>=6&&lev(a,b)<=2}
 function norm(x){return String(x||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim()}
 function finish(){if(cur.done)return;var s=cur.s;cur.done=true;stopT();cur.mark={};var sc=0;
- s.questions.forEach(function(x,i){var ok=x.options?cur.ans[i]==x.answer:norm(cur.ans[i])==norm(x.answer);cur.mark[i]=ok;if(ok)sc++;
+ s.questions.forEach(function(x,i){var ok=x.options?cur.ans[i]==x.answer:same(cur.ans[i],x.answer);cur.mark[i]=ok;if(ok)sc++;
   else{S.mist.push({id:s.id,title:s.title,part:s.part,q:x.q,mine:cur.ans[i]||"(blank)",key:x.answer,why:x.explain||"",d:Date.now(),fixed:false})}});
  cur.score=sc;S.results.push({mock:!!cur.mock,quick:!!s.quick,id:s.id,title:s.title,part:s.part,day:s.day||0,score:sc,total:s.questions.length,secs:Math.round((Date.now()-cur.t0)/1000),d:Date.now()});save();render()}
 function fixShort(i){var s=cur.s;cur.mark[i]=true;cur.score++;var r=S.results[S.results.length-1];r.score=cur.score;
@@ -171,7 +173,11 @@ var CTX=[["The rash was transient and had gone by the next morning.","lasting a 
 ["Adherence to the regimen has been poor, so the dose was simplified.","following instructions","cost","side effects",0],
 ["The wound showed no sign of exacerbation after dressing.","healing","infection","worsening",2],
 ["Her symptoms were insidious, developing so gradually that she ignored them.","sudden","painful","slow and hidden",2]];
-function vSkills(){var c=el("div","card");c.appendChild(el("h3",0,"Paraphrase: pick the sentence with the same meaning"));
+function vSkills(){var vd=el("div","card");vd.appendChild(el("h3",0,"Videos (external)"));
+ [["Rahma playlist: OET Speaking criteria, role-play demo, Listening/Reading Part B and C tips","https://www.youtube.com/playlist?list=PLzeyexxtTSLN-LN4rHhLHOrHSXFaljVEM"],["EduSkills OET: Reading Tips and Reading Mock Test playlists","https://www.youtube.com/@eduskills/playlists"]].forEach(function(v){var a=document.createElement("a");a.href=v[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=v[0];a.style.cssText="display:block;margin:6px 0";vd.appendChild(a)});
+ vd.appendChild(el("p","mut","Opens YouTube. Nothing is copied here."));app.appendChild(vd);var vd=el("div","card");vd.appendChild(el("h3",0,"Videos (external)"));
+ [["Rahma playlist: OET Speaking criteria, role-play demo, Listening/Reading Part B and C tips","https://www.youtube.com/playlist?list=PLzeyexxtTSLN-LN4rHhLHOrHSXFaljVEM"],["EduSkills OET: Reading Tips and Reading Mock Test playlists","https://www.youtube.com/@eduskills/playlists"]].forEach(function(v){var a=document.createElement("a");a.href=v[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=v[0];a.style.cssText="display:block;margin:6px 0";vd.appendChild(a)});
+ vd.appendChild(el("p","mut","Opens YouTube. Nothing is copied here."));app.appendChild(vd);var c=el("div","card");c.appendChild(el("h3",0,"Paraphrase: pick the sentence with the same meaning"));
  PARA.forEach(function(p){c.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(c);
  var d=el("div","card");d.appendChild(el("h3",0,"Meaning from context: what does the key word mean here?"));
  CTX.forEach(function(p){d.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(d)}
