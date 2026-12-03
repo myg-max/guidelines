@@ -1000,6 +1000,18 @@ function pairedBlock(task){
  b.onclick=function(){w.innerHTML='';var x=ex[0],dw=doseWarn(x.c);w.appendChild(el('<div><h4 style="margin:6px 0">Course model letter (style only, not an official OET model)</h4><div class="rewrite" style="white-space:pre-wrap">'+esc(x.c)+'</div><p class="muted" style="font-size:12.5px;margin:6px 0 0">Body length: about '+bodyWords(x.c)+' words. Private, stored on this device only. Write your own letter first, then compare.</p></div>'));if(dw)w.appendChild(dw)};
  w.appendChild(b);return w;
 }
+function seenPick(key,pool,n){
+ var all={};try{all=JSON.parse(localStorage.oetw_seen||'{}')}catch(e){all={}}
+ var seen=(all[key]||[]).filter(function(x){return pool.indexOf(x)>-1}),out=[];
+ for(var k=0;k<n;k++){
+  var fresh=pool.filter(function(x){return seen.indexOf(x)<0&&out.indexOf(x)<0});
+  if(!fresh.length){seen=seen.slice(-Math.max(0,Math.min(seen.length,Math.floor(pool.length/3))));fresh=pool.filter(function(x){return seen.indexOf(x)<0&&out.indexOf(x)<0})}
+  if(!fresh.length)fresh=pool.filter(function(x){return out.indexOf(x)<0});
+  var c=fresh[Math.floor(Math.random()*fresh.length)];out.push(c);seen.push(c);
+ }
+ all[key]=seen.slice(-pool.length);try{localStorage.oetw_seen=JSON.stringify(all)}catch(e){}
+ return out;
+}
 function skCases(){return getCases().map(function(c){return {id:c.id,title:c.title,type:c.type,notes:c.notes,prof:c.prof}}).concat(TASKS.map(function(t){return {id:t.id,title:t.title,type:t.type,notes:t.notes}}))}
 function skBack(){return el('<button class="btn warn" style="background:#8fa0b3">Back</button>')}
 function skMsg(h){return el('<div class="flagbar" style="margin:8px 0">'+h+'</div>')}
@@ -1022,7 +1034,7 @@ function chkClose(t){var w=exWords(t);return [
 function checklistHTML(r){return '<ul style="list-style:none;padding:0;margin:6px 0">'+r.map(function(x){return '<li style="padding:3px 0;font-size:14px;color:'+(x[0]?'#2E9E63':'#D4506B')+'">'+(x[0]?'\u2713 ':'\u2717 ')+esc(x[1])+'</li>'}).join('')+'</ul>'}
 function viewOpen(box,st,done){
  box.innerHTML='';
- if(!st.c){st.c=skCases();st.c=st.c[Math.floor(Math.random()*st.c.length)];st.mode=st.mode||'open'}
+ if(!st.c){var cl=skCases(),cid=seenPick('case',cl.map(function(c){return c.id}),1)[0];st.c=cl.filter(function(c){return c.id===cid})[0]||cl[0];st.mode=st.mode||'open'}
  var isO=st.mode==='open';
  box.appendChild(el('<h3 style="margin:0 0 4px">'+(isO?'Opening sentence':'Closing sentence')+'</h3>'));
  box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px">'+esc(st.c.title)+' ('+esc(st.c.type)+' letter)'+(st.c.prof?' <span class="badge" style="background:#0B2A4A">Nursing</span>':'')+'. Read the notes, then write only the '+(isO?'first one or two sentences after "Dear ...".':'last one or two sentences before the sign-off.')+'</p>'));
@@ -1047,7 +1059,7 @@ function viewOpen(box,st,done){
 }
 function viewAssign(box,st,done,leaveOnly){
  box.innerHTML='';
- if(st.si==null)st.si=Math.floor(Math.random()*SETS.length);
+ if(st.si==null)st.si=seenPick('seta',[0,1,2,3],1)[0];
  var set=SETS[st.si];st.order=st.order||shuf(set.pts.map(function(_,i){return i}));st.ans=st.ans||{};
  box.appendChild(el('<h3 style="margin:0 0 4px">'+(leaveOnly?'What to leave out':'Which paragraph?')+'</h3>'));
  box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px"><b>'+esc(set.title)+'.</b> '+esc(set.task)+' '+(leaveOnly?'For each note, choose Keep or Leave out. Leave out what the reader does not need.':'Put each note in the paragraph where it belongs, or Leave out. Authored practice set.')+'</p>'));
@@ -1070,7 +1082,7 @@ function viewAssign(box,st,done,leaveOnly){
 }
 function viewTimeline(box,st,done){
  box.innerHTML='';
- if(st.si==null)st.si=Math.floor(Math.random()*SETS.length);
+ if(st.si==null)st.si=seenPick('sett',[0,1,2,3],1)[0];
  var set=SETS[st.si];if(!st.cur){st.cur=shuf(set.tl);if(st.cur.join()===set.tl.join())st.cur.reverse()}
  box.appendChild(el('<h3 style="margin:0 0 4px">Put in time order</h3>'));
  box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px"><b>'+esc(set.title)+'.</b> Use the arrows to put the events in the order they happened (oldest first). Letters usually go in time order inside a paragraph.</p>'));
@@ -1087,7 +1099,7 @@ function viewTimeline(box,st,done){
 }
 function viewErr(box,st,done,n){
  box.innerHTML='';
- if(!st.q){st.q=shuf(ERRS.map(function(_,i){return i})).slice(0,n||5);st.i=0;st.ok=0}
+ if(!st.q){st.q=seenPick('err',ERRS.map(function(_,i){return i}),n||5);st.i=0;st.ok=0}
  if(st.i>=st.q.length){box.appendChild(el('<h3>Spot the error: finished</h3>'));box.appendChild(skMsg('<b>'+st.ok+' of '+st.q.length+' fixed correctly.</b> The answers are checked by simple patterns, so a different good fix can be marked wrong. Compare with the model fix.'));
   var row=el('<div style="display:flex;gap:8px;margin-top:8px"></div>');if(done){var nx=el('<button class="btn">Next</button>');nx.onclick=done;row.appendChild(nx)}else{var ag=el('<button class="btn sec">Another round</button>');ag.onclick=function(){st.q=null;viewErr(box,st,done,n)};row.appendChild(ag)}box.appendChild(row);planMark('err');return}
  var e=ERRS[st.q[st.i]];
@@ -1098,17 +1110,17 @@ function viewErr(box,st,done,n){
  var chk=el('<button class="btn" style="margin-top:8px">Check</button>');
  chk.onclick=function(){var t=ta.value.trim();var ok=e[2].test(t)&&!e[3].test(t);if(ok)st.ok++;skLog('err',e[4],ok?1:0,1);
   out.innerHTML='<div class="flagbar" style="background:'+(ok?'#e3f5ec':'#FFF4E8')+'"><b>'+(ok?'\u2713 Correct':'Not quite')+'.</b> Error type: '+esc(e[4])+'.<br>Model fix: '+esc(e[1])+'<br><span class="muted">'+esc(e[5])+'</span></div>';
-  chk.disabled=true;var nx=el('<button class="btn" style="margin-top:8px">'+(st.i+1>=st.q.length?'Finish':'Next sentence')+'</button>');nx.onclick=function(){st.i++;viewErr(box,st,done,n)};out.appendChild(nx)};
+  chk.disabled=true;var nx=el('<button class="btn" style="margin-top:8px">'+(st.i+1>=st.q.length?'Finish':'Next sentence')+'</button>');nx.onclick=function(){st.i++;if(st.i>=st.q.length&&done&&n===1){planMark('err');done();return}viewErr(box,st,done,n)};out.appendChild(nx)};
  box.appendChild(chk);
 }
 function quickView(box,st){
- var steps=['err','err','err','open','assign'];
- if(st.i==null){st.i=0;st.t0=Date.now();st.s=[{},{},{},{},{}];st.q=null}
+ if(st.i==null){st.steps=shuf(['err','err','err','open','assign']);st.i=0;st.t0=Date.now();st.s=[{},{},{},{},{}];st.q=null}
+ var steps=st.steps;
  if(st.i>=steps.length){box.innerHTML='<h3>Quick 5 minutes: done</h3><p>Nice. You used '+Math.max(1,Math.round((Date.now()-st.t0)/60000))+' minutes. Check the daily plan for what to do next.</p>';var b=skBack();b.onclick=exitSk;box.appendChild(b);planMark('quick');return}
  var host=el('<div></div>');var head=el('<p class="muted" style="margin:0 0 8px;font-size:13px">Quick 5 minutes: step '+(st.i+1)+' of '+steps.length+'. Works offline.</p>');
  box.innerHTML='';box.appendChild(head);box.appendChild(host);
  var nxt=function(){st.i++;quickView(box,st)};var k=steps[st.i];
- if(k==='err'){var sub=st.s[st.i];if(!sub.q){var used=(st.used=st.used||{});var pool=ERRS.map(function(_,x){return x}).filter(function(x){return !used[x]});var pick=shuf(pool)[0];used[pick]=1;sub.q=[pick];sub.i=0;sub.ok=0}viewErr(host,sub,nxt,1)}
+ if(k==='err'){var sub=st.s[st.i];if(!sub.q){var pick=seenPick('err',ERRS.map(function(_,x){return x}),1)[0];sub.q=[pick];sub.i=0;sub.ok=0}viewErr(host,sub,nxt,1)}
  else if(k==='open')viewOpen(host,st.s[st.i],nxt);
  else viewAssign(host,st.s[st.i],nxt,false);
 }
