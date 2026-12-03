@@ -26,6 +26,15 @@ main p,main li{font-size:.92rem;line-height:1.45}main ul{margin:4px 0;padding-le
 footer{text-align:center;color:var(--mut);font-size:.75rem;padding:10px 10px 22px}
 html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden;height:100vh;height:100dvh}.wrap{flex:1;min-height:0;align-items:stretch;padding-bottom:0}nav{position:static;max-height:none;height:100%;overflow-y:auto}main{overflow-y:auto;height:100%}footer{padding:6px 10px 8px}.back{display:none!important}
 @media(max-width:640px){header{padding:8px 12px}header h1{font-size:.95rem}header p{display:none}.note{margin:6px;padding:5px 8px;font-size:.62rem;line-height:1.3}.wrap{gap:6px;padding:0 6px}nav{width:36%;min-width:118px;padding:3px}nav h2{font-size:.56rem;margin:8px 4px 3px}nav button{padding:7px 6px;font-size:.74rem;border-left-width:4px}nav button small{font-size:.6rem}main{padding:10px}main h2{font-size:1.02rem}.pill{font-size:.78rem;padding:4px 9px}main p,main li{font-size:.82rem}.lbl{font-size:.6rem}.src{font-size:.74rem}footer{font-size:.65rem;padding:4px 6px 6px}}
+.tb{position:sticky;top:-6px;z-index:2;background:#fff;padding:6px 2px 6px;display:flex;gap:6px;align-items:center;border-bottom:1px solid #e5eaf3}
+.tb input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;font-size:.85rem;background:#f8fafc;color:var(--ink)}
+.fv{flex:none;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font-size:.78rem;cursor:pointer;background:#fff;color:var(--ink);user-select:none}
+.fv.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+nav button{position:relative;padding-right:30px}
+.st{position:absolute;right:4px;top:4px;padding:4px 6px;font-size:1.05rem;line-height:1;color:#94a3b8;cursor:pointer}
+.st.y{color:#f59e0b}nav button.on .st{color:#fff}nav button.on .st.y{color:#fde68a}
+.none{padding:12px 8px;font-size:.82rem;color:var(--mut)}
+@media(max-width:640px){.tb{padding:4px 1px;gap:3px;flex-wrap:wrap}.tb input{width:100%;flex:1 1 100%;padding:5px 6px;font-size:.75rem}.fv{font-size:.65rem;padding:4px 6px}.st{font-size:.95rem;padding:3px 4px;right:1px;top:2px}nav button{padding-right:22px}}
 </style></head><body>
 <header><h1>Timing of Birth: Maternal Illness</h1><p>Tap a condition to see timing-of-birth guidance and its source</p></header>
 <div class="note">Clinician reference aid, not a protocol. Timings must be individualised; follow local protocol and senior judgement. A red banner on a card means some points on it are not confirmed in the cited guideline.</div>
@@ -173,6 +182,29 @@ const D=[
  url:"https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/30389/iron-deficiency-anaemia-for-midwives.pdf",
  c:"Secondary source summarising the UK guideline, not the guideline itself. Check the BSH guideline before relying on it.",
  v:"part"},
+{g:"Haematology",
+ n:"Thrombophilia (inherited or antiphospholipid)",
+ s:"No fixed week; plan LMWH around birth",
+ t:"No guideline-fixed week for birth. Planned birth timing is set around LMWH, see the anticoagulation card",
+ m:"Mode by obstetric indications. For adjusted-dose LMWH with planned delivery, stop at least 24 h before induction, caesarean or neuraxial anaesthesia (CHEST 2012, grade 1B).",
+ d:"CHEST 2012: inherited thrombophilia with a history of pregnancy complications, no antithrombotic prophylaxis is suggested (2C). Homozygous factor V Leiden or prothrombin mutation with a positive family history: prophylactic or intermediate LMWH antenatally and 6 weeks postnatally (2B). Antiphospholipid syndrome is on the SLE/APS card. RCOG GTG 37a risk assessment applies.",
+ e:["Pre-eclampsia, FGR, placental insufficiency (use those cards)"],
+ l:["Uncomplicated pregnancy: usual obstetric timing"],
+ src:"ACCP (CHEST) 2012: VTE, thrombophilia, antithrombotic therapy and pregnancy",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC3278054/",
+ c:"CHEST 2012 is old and US-based; RCOG GTG 37a is the UK source and is under update. No week for birth is stated anywhere I read.",
+ v:"part"},
+{g:"Haematology",
+ n:"Red cell alloimmunisation (anti-D, anti-c, anti-K)",
+ s:"Deliver by 37 to 38 weeks at the latest",
+ t:"Fetuses at risk of haemolytic disease should be delivered no later than 37 to 38 weeks, unless earlier birth is needed",
+ m:"No mode recommendation. Send cord blood at delivery for DAT, FBC and bilirubin; the baby needs monitoring for jaundice and anaemia.",
+ d:"BSH 2025: for anti-D, anti-c and anti-K, fetuses at risk of HDFN should be delivered at not later than 37 to 38 weeks to limit exposure to maternal antibodies, unless earlier delivery is indicated by rising antibody levels or titres, or intrauterine transfusion was needed. Antibody levels are monitored every 2 weeks from 28 weeks. MCA peak systolic velocity above 1.5 MoM suggests fetal anaemia; intrauterine transfusion is done in a tertiary centre.",
+ e:["Rising antibody levels or titres", "Intrauterine transfusion needed, hydrops (individualised earlier planned birth)"],
+ l:["Not later than 37 to 38 weeks"],
+ src:"British Society for Haematology: investigation and management of red cell antibodies in pregnancy (2025)",
+ url:"https://onlinelibrary.wiley.com/doi/10.1111/tme.13098",
+ c:"Verified: BSH 2025 text read. It replaces RCOG GTG 65, now archived."},
 {g:"Infection",n:"HIV in pregnancy",s:"Depends on viral load at 36 wk",
  t:"Usual obstetric timing if viral load is suppressed (below 50 copies/mL). If planned caesarean for viral load above 50, consider from 38+0 weeks",
  m:"Viral load at 36 weeks decides: below 50 copies/mL, planned vaginal birth. 50 to 399 copies/mL, planned caesarean is recommended taking into account trajectory, adherence and preference. 400 or more, planned caesarean recommended.",
@@ -181,6 +213,41 @@ const D=[
  l:["Suppressed viral load and no obstetric indication: no HIV reason to deliver before term"],
  src:"BHIVA guidelines on the management of HIV in pregnancy and the postpartum period 2025",url:"https://www.bhiva.org/wp-content/uploads/2025/06/BHIVA-guidelines-on-the-management-of-HIV-in-pregnancy-and-the-postpartum-period.pdf",
  c:"Verified: viral load thresholds and caesarean from 38 weeks."},
+{g:"Infection",
+ n:"Hepatitis B",
+ s:"Not an indication for caesarean; no fixed week",
+ t:"Hepatitis B is not an indication for caesarean section (BVHG 2021, rec 8.11)",
+ m:"Mode by obstetric indications. Avoid fetal scalp electrode and fetal blood sampling where possible; neonatal vaccine with or without HBIG per the guideline.",
+ d:"British Viral Hepatitis Group 2021: HBV is not an indication for caesarean (8.11, expert opinion). The guideline sets no week for birth. Antiviral treatment in pregnancy and infant immunoprophylaxis are managed by hepatology and paediatrics.",
+ e:["Obstetric indications only"],
+ l:["No HBV-specific reason to bring birth forward or delay it"],
+ src:"British Viral Hepatitis Group: Management of hepatitis B in pregnancy and the exposed infant (2021)",
+ url:"https://www.basl.org.uk/uploads/BVHG%20Perinatal%20HBV%203.3.21.pdf",
+ c:"Verified: rec 8.11 read. No timing recommendation found in the text read."},
+{g:"Infection",
+ n:"Hepatitis C",
+ s:"Caesarean not recommended to cut transmission",
+ t:"Caesarean section is not recommended as a means of reducing perinatal transmission of hepatitis C",
+ m:"Mode by obstetric indications. Avoid fetal scalp electrodes and fetal scalp sampling where possible; transmission risk rises with high viral load, prolonged rupture of membranes and invasive procedures.",
+ d:"RANZCOG 2020 (consensus-based): caesarean is not recommended to reduce HCV transmission. No week for birth is given.",
+ e:["Obstetric indications only"],
+ l:["No HCV-specific reason to change timing"],
+ src:"RANZCOG: Management of hepatitis C in pregnancy (March 2020)",
+ url:"https://ranzcog.edu.au/wp-content/uploads/Management-Hepatitis-C-Pregnancy.pdf",
+ c:"Verified: RANZCOG text read. This is an Australian and New Zealand guideline, not UK; it is past its review date. Check the current UK guidance before relying on it.",
+ v:"part"},
+{g:"Infection",
+ n:"Genital herpes (HSV)",
+ s:"Primary HSV near term: caesarean",
+ t:"Caesarean is recommended for primary genital herpes lesions at delivery or within 6 weeks of the expected delivery date",
+ m:"Recurrent herpes: vaginal delivery should be anticipated unless there is another indication for caesarean (neonatal risk 0 to 3% with vaginal delivery). First episode in the third trimester: caesarean recommended, especially within 6 weeks of delivery. Primary HSV in the 1st or 2nd trimester: if delivery does not occur within 6 weeks, manage expectantly and anticipate vaginal delivery.",
+ d:"RCOG/BASHH guideline (replaces archived GTG 30): daily suppressive aciclovir 400 mg three times daily from 36 weeks reduces lesions at term and the need for caesarean. Benefit of caesarean lessens if membranes have been ruptured more than 4 hours, but may remain. IV aciclovir in labour may be considered for women choosing vaginal delivery with primary lesions; invasive procedures (scalp electrode, fetal blood sampling, ARM, instruments) should be avoided.",
+ e:["Primary episode in the last 6 weeks of pregnancy"],
+ l:["Recurrent herpes: usual obstetric timing, vaginal birth"],
+ src:"RCOG and BASHH: Management of genital herpes in pregnancy",
+ url:"https://www.rcog.org.uk/media/5t0nborx/management-genital-herpes.pdf",
+ c:"Verified: guideline text read. It sets no gestation for birth, only mode and aciclovir from 36 weeks. I did not confirm the publication year of the current version.",
+ v:"part"},
 {g:"Renal and autoimmune",n:"Chronic kidney disease",s:"No fixed week",
  t:"No fixed week. Timing set by obstetric indications and renal factors",
  m:"Mode by obstetric indications. Vaginal birth is usual.",
@@ -200,6 +267,18 @@ const D=[
  src:"EULAR 2024 recommendations for women's health and family planning in SLE and APS (Ann Rheum Dis); RCOG GTG 17; NICE NG133",
  url:"https://ard.eular.org/article/S0003-4967(24)02832-2/fulltext",
  c:"Verified against EULAR 2024: no fixed week; timing by maternal and fetal condition. 'Avoid post-term' is standard practice, not a quoted guideline line.",
+ v:"part"},
+{g:"Renal and autoimmune",
+ n:"Kidney transplant",
+ s:"Vaginal birth possible; induction around 38 wk suggested",
+ t:"Mode by obstetric indications. A 2026 review suggests induction at 38 weeks if no obstetric complications",
+ m:"Vaginal birth is not contraindicated by the pelvic graft. The caesarean rate is high mainly from pre-eclampsia and FGR. If caesarean is needed, check graft position by ultrasound and plan surgery to avoid trauma to the graft and ureter.",
+ d:"Review (2026): route of delivery by obstetric criteria; induction at 38 weeks suggested if no obstetric complications. Review (2022): decisions on delivery timing, mode and place should be discussed early; vaginal delivery recommended where feasible. High risk of preterm birth. Multidisciplinary care with the transplant team.",
+ e:["Pre-eclampsia, FGR, graft dysfunction, infection"],
+ l:["Stable graft, normal growth and BP: induction around 38 weeks as suggested"],
+ src:"Pregnancy and kidney transplantation: optimized clinical and obstetric management (review, 2026); Parenthood with kidney failure (AJKD, 2022)",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13076013/",
+ c:"Not a guideline: the 38-week figure is a narrative review's suggestion. Check a transplant or UK renal guideline before relying on it.",
  v:"part"},
 {g:"Age",n:"Advanced maternal age (40 or over)",s:"Discuss birth at 39+0 to 39+6",
  t:"Birth at 39+0 to 39+6 weeks (ACOG and SMFM). Discuss induction at 39 weeks",
@@ -488,6 +567,18 @@ const D=[
  url:"https://www.rcog.org.uk/for-the-public/browse-our-patient-information/when-your-baby-dies-before-birth",
  c:"Not a guideline recommendation: from RCOG patient information and a review article. GTG 55 (2024) text I read covers care after a stillbirth, not timing in the next pregnancy.",
  v:"part"},
+{g:"Previous pregnancy",
+ n:"Previous uterine rupture or classical caesarean scar",
+ s:"VBAC contraindicated; no fixed week",
+ t:"Planned VBAC is contraindicated. NICE and RCOG set no week for the repeat caesarean here",
+ m:"Repeat caesarean. GTG 45: planned VBAC is contraindicated with previous uterine rupture (recurrence 5% or higher with labour) or classical caesarean scar. Previous inverted T, J or low vertical incision: senior obstetrician decides case by case.",
+ d:"GTG 45 (2015) does not give a gestation for the repeat caesarean in these women. Previous myomectomy or other uterine surgery is outside GTG 45's scope. Plan the birth with a senior obstetrician.",
+ e:["Not stated in GTG 45"],
+ l:["Not stated in GTG 45"],
+ src:"RCOG Green-top Guideline No. 45: Birth after previous caesarean birth (2015)",
+ url:"https://www.rcog.org.uk/media/kpkjwd5h/gtg_45.pdf",
+ c:"Verified: GTG 45 contraindication wording read. No week is given in what I read, so the timing is not guideline-fixed.",
+ v:"part"},
 {g:"Obesity",
  n:"Raised BMI (30 or more)",
  s:"No fixed week; discuss induction at term",
@@ -558,13 +649,71 @@ const D=[
  url:"https://www.annalsofoncology.org/article/S0923-7534(19)31549-2/fulltext",
  c:"Verified: ESMO text read. It is the 2013 edition, so check for a newer ESMO guideline on cancer during pregnancy.",
  v:"part"},
+{g:"Other medical",
+ n:"Multiple sclerosis",
+ s:"MS alone does not change mode of delivery",
+ t:"MS should not influence mode of delivery or analgesia unless there is significant disability",
+ m:"The full range of delivery options is available, based on the individual situation and wider obstetric risk.",
+ d:"UK consensus update on pregnancy in MS (2026): no routine cord blood banking is recommended. The text I read gives no week for birth.",
+ e:["Significant disability or obstetric indications"],
+ l:["Stable MS: usual obstetric timing"],
+ src:"UK consensus on pregnancy in multiple sclerosis: update to ABN guidance (Mult Scler, 2026)",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13385569/",
+ c:"Verified: delivery section read. A consensus statement, not a NICE or RCOG guideline."},
+{g:"Other medical",
+ n:"Myasthenia gravis",
+ s:"Vaginal birth first; primary caesarean not indicated",
+ t:"Attempt vaginal birth; primary caesarean is not indicated. Caesarean for the usual obstetric indications",
+ m:"Caesarean may also be considered for severe maternal exhaustion. Exhaustion in the second stage may need operative vaginal delivery. Anaesthetist review before labour; regional for mild or moderate disease, general for severe or bulbar or respiratory impairment.",
+ d:"German AGG maternal disease section (2021): the first stage of labour is not affected because the uterus is smooth muscle. Stress and overexertion may rarely trigger a crisis. The text gives no week for birth.",
+ e:["Myasthenic crisis, respiratory or bulbar involvement"],
+ l:["Stable disease: usual obstetric timing"],
+ src:"AGG (German) recommendations for myasthenia gravis in pregnancy (Geburtshilfe Frauenheilkd 2021)",
+ url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8654508/",
+ c:"Verified: text read. German society recommendation, not UK; no timing is given.",
+ v:"part"},
+{g:"Other medical",
+ n:"Mental illness (bipolar disorder, psychosis, lithium)",
+ s:"No timing or mode in NICE CG192",
+ t:"NICE CG192 gives no gestation or mode of birth for mental illness. Women on lithium give birth in hospital",
+ m:"Mode by obstetric indications. Tokophobia: offer an opportunity to discuss fears, and follow the NICE caesarean birth guideline.",
+ d:"CG192: women on lithium give birth in hospital, the obstetric team monitors plasma lithium and fluid balance when labour starts, and lithium is stopped in labour with a level checked 12 hours after the last dose. Be alert to postpartum psychosis in the first 2 weeks after birth with past or present severe mental illness or a first-degree family history. Monitor for symptoms in the first weeks after childbirth.",
+ e:["Obstetric indications"],
+ l:["No mental-health reason to change timing"],
+ src:"NICE CG192: Antenatal and postnatal mental health",
+ url:"https://www.nice.org.uk/guidance/cg192/chapter/Recommendations",
+ c:"Verified: CG192 text searched; it has no timing or mode recommendation. Absence in a fetched page is not proof, so check the guideline directly.",
+ v:"part"},
+{g:"Fetal anomaly",
+ n:"Gastroschisis",
+ s:"Around 38 wk; vaginal birth; no UK week found",
+ t:"Hospital pathways suggest delivery at 38 weeks, or 37 weeks with growth restriction. I found no UK guideline week",
+ m:"Vaginal delivery is recommended with caesarean for obstetric indications only. Deliver in a centre with neonatal surgery.",
+ d:"UC Fetal Care Consortium (2025) and CHOC (2024) pathways: routine preterm delivery under 37 weeks or induction is not recommended; delivery at 38 weeks if uncomplicated; goal 37 weeks if growth restriction or suboptimal growth. These are US hospital pathways, not national guidelines.",
+ e:["Fetal growth restriction, bowel dilation or compromise, per fetal medicine"],
+ l:["Uncomplicated: around 38 weeks per the pathways"],
+ src:"UC Fetal Care Consortium Gastroschisis Clinical Pathway (2025); CHOC Gastroschisis Clinical Guideline (2024)",
+ url:"https://health.ucdavis.edu/media-resources/pediatrics/documents/pdfs/clinical-guidelines/pcg-ucfc-gastroschisis-pathway-updated-2025-06-26.pdf",
+ c:"Not a UK guideline. Check your fetal medicine or BAPM guidance. Other fetal anomalies (for example diaphragmatic hernia, heart disease) are not covered here.",
+ v:"part"},
 
 ];
-const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d','Diabetes':'#0369a1','Placenta':'#b45309','Fetal growth':'#a16207','Multiple pregnancy':'#0891b2','Liver':'#4d7c0f','Membranes and onset':'#6d28d9','Previous pregnancy':'#9f1239','Obesity':'#475569','Other medical':'#57534e'};
+const C={'Hypertension':'#dc2626','Cardiac':'#1d4ed8','Haematology':'#7c3aed','Infection':'#0f766e','Renal and autoimmune':'#15803d','Age':'#9a3412','Acute illness':'#be185d','Diabetes':'#0369a1','Placenta':'#b45309','Fetal growth':'#a16207','Multiple pregnancy':'#0891b2','Liver':'#4d7c0f','Membranes and onset':'#6d28d9','Previous pregnancy':'#9f1239','Obesity':'#475569','Fetal anomaly':'#4338ca','Other medical':'#57534e'};
 const nav=document.getElementById('nav'),main=document.getElementById('main');
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('tobFav')||'[]')}catch(e){}
+function saveFav(){try{localStorage.setItem('tobFav',JSON.stringify(FAV))}catch(e){}}
+let onlyFav=false;
+const tb=document.createElement('div');tb.className='tb';
+tb.innerHTML='<input id="q" type="search" placeholder="Search conditions" aria-label="Search conditions"><span class="fv" id="fv" role="button" tabindex="0">&#9733; Favourites</span>';
+nav.appendChild(tb);
+const none=document.createElement('div');none.className='none';none.style.display='none';
+function applyFilter(){const q=document.getElementById('q').value.trim().toLowerCase();let n=0;
+document.querySelectorAll('nav button[id^=b]').forEach(b=>{const x=D[+b.id.slice(1)];const hit=(!q||(x.n+' '+x.s+' '+x.g+' '+x.t).toLowerCase().includes(q))&&(!onlyFav||FAV.includes(x.n));b.style.display=hit?'':'none';if(hit)n++});
+document.querySelectorAll('nav h2').forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.tagName==='BUTTON'){if(e.style.display!=='none')any=true;e=e.nextElementSibling}h.style.display=any?'':'none'});
+none.style.display=n?'none':'block';none.textContent=onlyFav&&!q&&!FAV.length?'No favourites yet. Tap the star on a condition.':'No matching conditions.'}
 let last="";
 D.forEach((x,i)=>{if(x.g!==last){const h=document.createElement('h2');h.textContent=x.g;h.style.color=C[x.g]||'';nav.appendChild(h);last=x.g}
-const b=document.createElement('button');b.innerHTML=x.n+'<small>'+x.s+'</small>';b.onclick=()=>show(i);b.id='b'+i;b.style.setProperty('--c',C[x.g]||'#1d4ed8');nav.appendChild(b)});
+const b=document.createElement('button');b.innerHTML=x.n+'<small>'+x.s+'</small><span class="st'+(FAV.includes(x.n)?' y':'')+'" role="button" aria-label="Favourite">'+(FAV.includes(x.n)?'\u2605':'\u2606')+'</span>';b.querySelector('.st').onclick=ev=>{ev.stopPropagation();const k=FAV.indexOf(x.n);if(k<0)FAV.push(x.n);else FAV.splice(k,1);saveFav();const s=ev.currentTarget,on=FAV.includes(x.n);s.classList.toggle('y',on);s.textContent=on?'\u2605':'\u2606';applyFilter()};b.onclick=()=>show(i);b.id='b'+i;b.style.setProperty('--c',C[x.g]||'#1d4ed8');nav.appendChild(b)});
 function li(a){return '<ul>'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>'}
 function show(i){const x=D[i];main.style.setProperty('--c',C[x.g]||'#1d4ed8');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));document.getElementById('b'+i).classList.add('on');
 main.innerHTML='<button class="back" onclick="document.body.classList.remove(\'detail\')">&larr; All conditions</button><h2>'+x.n+'</h2><div class="pill">'+x.t+'</div>'+
@@ -573,6 +722,9 @@ main.innerHTML='<button class="back" onclick="document.body.classList.remove(\'d
 '<div class="lbl">What brings it earlier</div>'+li(x.e)+'<div class="lbl">What allows it later</div>'+li(x.l)+
 '<div class="src"><b>Source:</b> '+(x.url?'<a href="'+x.url+'" target="_blank" rel="noopener">'+x.src+'</a>':x.src)+'<div class="chk">Check: '+x.c+'</div></div>';
 document.body.classList.add('detail');window.scrollTo(0,0);main.scrollTop=0}
+nav.appendChild(none);
+document.getElementById('q').oninput=applyFilter;
+document.getElementById('fv').onclick=e=>{onlyFav=!onlyFav;e.currentTarget.classList.toggle('on',onlyFav);applyFilter()};
 show(0);
 </script></body></html>
 
