@@ -183,13 +183,16 @@ function render(){
  else renderSettings(app);
 }
 function renderPractice(app){
+ if(!S.task&&S.sk){app.appendChild(skillView());return}
  if(!S.task){ // task list
   var c=el('<div class="card"><h3>Choose a case</h3><p class="muted">39 built-in medicine tasks (3 official OET samples, 6 authored practice cases). Exam timing: 5 min reading + 40 min writing.</p></div>');
   TASKS.forEach(function(t){
-   var row=el('<div class="task-item"><div><b>'+esc(t.title)+'</b><small>'+t.type+' letter'+(t.source==='authored'?' \u00b7 authored practice case':(t.source?' \u00b7 official OET sample':''))+'</small></div><span class="badge b-'+t.type+'">'+t.type+'</span></div>');
+   var row=el('<div class="task-item"><div><b>'+esc(t.title)+'</b>'+(t.prof?' <span class=\"badge\" style=\"background:#0B2A4A;margin-left:4px\">Nursing</span>':'')+'<small>'+t.type+' letter'+(t.source==='authored'?' \u00b7 authored practice case':(t.source?' \u00b7 official OET sample':''))+'</small></div><span class="badge b-'+t.type+'">'+t.type+'</span></div>');
    row.onclick=function(){startTask(t)};
    c.appendChild(row);
   });
+  app.appendChild(planCard());
+  app.appendChild(skillsCard());
   app.appendChild(caseBankCard());
   app.appendChild(c);
   return;
@@ -288,6 +291,7 @@ function modelBlock(){
  var wrap=el('<div style="margin-top:14px"></div>');
  function show(){
   wrap.innerHTML='';
+  if(!(S.model&&S.model.task===S.task.id)){try{var mc=JSON.parse(localStorage.oetw_models||'{}');if(mc[S.task.id])S.model={task:S.task.id,text:mc[S.task.id]}}catch(e){}}
   if(S.model&&S.model.task===S.task.id&&S.model.text){
    var n=bodyWords(S.model.text);
    wrap.appendChild(el('<div><h4 style="margin:0 0 6px">Model answer for this case</h4><div class="rewrite" style="white-space:pre-wrap">'+esc(S.model.text)+'</div><p class="muted" style="font-size:12.5px;margin:6px 0 0">Body length: about '+n+' words (guide 180\u2013200). Written by AI from the case notes only; compare structure and wording with your own letter. Not an official OET model.</p></div>'));
@@ -306,7 +310,7 @@ function modelBlock(){
      if(!t){b.disabled=false;msg.textContent='Could not read the answer. Try again.';return}
      t=usFix(t);var n=bodyWords(t);
      if((n<170||n>220)&&tries<1){tries++;go();return}
-     S.model={task:S.task.id,text:t};show();
+     S.model={task:S.task.id,text:t};try{var mc2=JSON.parse(localStorage.oetw_models||'{}');mc2[S.task.id]=t;localStorage.oetw_models=JSON.stringify(mc2)}catch(e){}show();
     });
    })();
   };
@@ -589,7 +593,7 @@ function caseBankCard(){
  if(cq)list=list.filter(function(t){return (t.title+' day '+(t.day==null?'':t.day)).toLowerCase().indexOf(cq)>-1});
  if(getCases().length>1){var da=el('<button class="btn warn" style="background:#8fa0b3;margin:8px 0">Delete all my cases</button>');da.onclick=function(){if(confirm('Delete ALL your own case notes from this device?')){putCases([]);render()}};c.appendChild(da)}
  list.forEach(function(t){
-  var r=el('<div class="task-item"><div><b>'+esc(t.title)+'</b><small>'+(t.day!=null?'Day '+esc(t.day)+' \u00b7 ':'')+esc(t.type)+' letter \u00b7 my case (this device only)</small></div><span class="badge b-'+esc(t.type)+'">'+esc(t.type)+'</span></div>');
+  var r=el('<div class="task-item"><div><b>'+esc(t.title)+'</b>'+(t.prof?' <span class=\"badge\" style=\"background:#0B2A4A;margin-left:4px\">Nursing</span>':'')+'<small>'+(t.day!=null?'Day '+esc(t.day)+' \u00b7 ':'')+esc(t.type)+' letter \u00b7 my case (this device only)</small></div><span class="badge b-'+esc(t.type)+'">'+esc(t.type)+'</span></div>');
   r.onclick=function(){startTask(t)};
   var d=el('<button class="btn warn" style="padding:4px 10px;font-size:12px;margin-left:8px">Delete</button>');
   d.onclick=function(e){e.stopPropagation();if(confirm('Delete this case from this device?')){putCases(getCases().filter(function(y){return y.id!==t.id}));render()}};
@@ -606,11 +610,11 @@ function pkClean(j){
  (j.cases||[]).slice(0,300).forEach(function(c){
   if(!c||typeof c.notes!=='string'||c.notes.trim().length<20)return;
   var d=parseInt(c.day,10);
-  out.cases.push({title:String(c.title||'Course case').slice(0,120),type:PK_TYPES.indexOf(c.type)>-1?c.type:'referral',day:(d>=0&&d<=99)?d:null,notes:c.notes.trim().slice(0,20000)});
+  out.cases.push({title:String(c.title||'Course case').replace(/\s*\(nursing\)\s*$/i,'').slice(0,120),type:PK_TYPES.indexOf(c.type)>-1?c.type:'referral',day:(d>=0&&d<=99)?d:null,prof:/nurs/i.test(String(c.prof||c.profession||''))?'nursing':'',notes:c.notes.trim().slice(0,20000)});
  });
  (j.examples||[]).slice(0,300).forEach(function(e){
   if(!e||typeof e.text!=='string'||e.text.trim().length<40)return;
-  out.examples.push({t:String(e.title||'Course letter').slice(0,120),c:e.text.trim().slice(0,8000)});
+  out.examples.push({prof:/nurs/i.test(String(e.prof||e.profession||''))?'nursing':'',t:String(e.title||'Course letter').slice(0,120),c:e.text.trim().slice(0,8000)});
  });
  if(!out.cases.length&&!out.examples.length)throw new Error('The pack has no usable cases or letters.');
  return out;
@@ -647,17 +651,17 @@ function packBox(){
 function packPreview(){
  var k=S.pk,c=el('<div class="flagbar" style="margin:10px 0"><b>Preview: '+k.cases.length+' case'+(k.cases.length===1?'':'s')+' and '+k.examples.length+' letter'+(k.examples.length===1?'':'s')+'.</b> Nothing has been saved yet. They will be stored on this device only.</div>');
  var ul=el('<ul class="chk" style="padding-left:18px;margin:6px 0;font-size:13.5px"></ul>');
- k.cases.slice(0,8).forEach(function(x){ul.appendChild(el('<li>'+(x.day!=null&&!/^day\s*\d/i.test(x.title)?'Day '+esc(x.day)+': ':'')+esc(x.title)+' <span class="muted">('+esc(x.type)+', '+x.notes.split(/\s+/).length+' words)</span></li>'))});
+ k.cases.slice(0,8).forEach(function(x){ul.appendChild(el('<li>'+(x.day!=null&&!/^day\s*\d/i.test(x.title)?'Day '+esc(x.day)+': ':'')+esc(x.title)+(x.prof?' [Nursing]':'')+' <span class="muted">('+esc(x.type)+', '+x.notes.split(/\s+/).length+' words)</span></li>'))});
  if(k.cases.length>8)ul.appendChild(el('<li class="muted">and '+(k.cases.length-8)+' more</li>'));
- k.examples.slice(0,4).forEach(function(x){ul.appendChild(el('<li>Letter: '+esc(x.t)+'</li>'))});
+ k.examples.slice(0,4).forEach(function(x){ul.appendChild(el('<li>Letter: '+esc(x.t)+(x.prof?' [Nursing]':'')+'</li>'))});
  c.appendChild(ul);
  var ok=el('<button class="btn">Confirm import</button>'),no=el('<button class="btn warn" style="background:#8fa0b3;margin-left:8px">Cancel</button>');
  ok.onclick=function(){
   var cs=getCases(),have={};cs.forEach(function(x){have[x.title+'|'+x.notes.length]=1});
-  var n=0,i=0;k.cases.forEach(function(x){var key=x.title+'|'+x.notes.length;if(have[key])return;have[key]=1;cs.unshift({id:'my-'+Date.now()+'-'+(i++),type:x.type,title:x.title,day:x.day,notes:x.notes,source:'mine'});n++});
+  var n=0,i=0;k.cases.forEach(function(x){var key=x.title+'|'+x.notes.length;if(have[key])return;have[key]=1;cs.unshift({id:'my-'+Date.now()+'-'+(i++),type:x.type,title:x.title,day:x.day,prof:x.prof,notes:x.notes,source:'mine'});n++});
   putCases(cs);
   var ex=getEx(),eh={};ex.forEach(function(x){eh[x.t+'|'+x.c.length]=1});var m=0;
-  k.examples.forEach(function(x){var key=x.t+'|'+x.c.length;if(eh[key])return;eh[key]=1;ex.unshift({id:Date.now()+i++,t:x.t,c:x.c,d:new Date().toISOString().slice(0,10)});m++});
+  k.examples.forEach(function(x){var key=x.t+'|'+x.c.length;if(eh[key])return;eh[key]=1;ex.unshift({id:Date.now()+i++,prof:x.prof,t:x.t,c:x.c,d:new Date().toISOString().slice(0,10)});m++});
   putEx(ex);
   S.pk=null;S.cbOpen=false;S.pkDone='Imported '+n+' new case'+(n===1?'':'s')+' and '+m+' letter'+(m===1?'':'s')+' on this device (duplicates skipped).';render();
  };
@@ -805,7 +809,7 @@ function renderExamples(app){
  list.forEach(function(x){
   var paras=exParse(x.c),tot=exWords(paras.join(' ')),chk=exChecks(paras);
   var col=wcStatus(tot).col;
-  var d=el('<div class="exc"><span class="tagx">Course letter, not an official OET model</span><h4>'+esc(x.t)+'</h4><small class="muted">Added '+esc(x.d)+'</small></div>');
+  var d=el('<div class="exc"><span class="tagx">Course letter, not an official OET model</span><h4>'+esc(x.t)+(x.prof?' <span class=\"badge\" style=\"background:#0B2A4A;margin-left:4px\">Nursing</span>':'')+'</h4><small class="muted">Added '+esc(x.d)+'</small></div>');
   d.appendChild(el('<div style="margin-top:8px"><b>Body length: '+tot+' words</b> <span class="muted">(target 180-200, up to 220 OK per your rule)</span><div class="bar"><i style="width:'+Math.min(100,Math.round(tot/260*100))+'%;background:'+col+'"></i></div></div>'));
   var pw='<div class="muted" style="font-size:13px;margin-bottom:6px">Words per paragraph: '+(paras.length?paras.map(function(p,i){return (i+1)+': '+exWords(p)}).join(' &middot; '):'not found (add a blank line between paragraphs and keep the Dear and Yours lines)')+'</div>';
   d.appendChild(el(pw));
@@ -891,6 +895,209 @@ function renderSettings(app){
  c.appendChild(inp);c.appendChild(show);c.appendChild(row);c.appendChild(msg);
  app.appendChild(c);
 }
+/* ================= SKILLS: drills, plan, quick 5 (offline, authored, this device) ================= */
+var SETS=[
+{title:'Mr Daniel Hale, chest pain, to Cardiology',type:'referral',task:'Write a referral letter to a cardiologist about Mr Hale.',
+ pts:[['Reason for writing: chest pain on exertion for 6 weeks',0],['Hypertension for 12 years, on amlodipine',1],['Retired bus driver, lives with his wife, smokes 15 a day',1],['Father had a heart attack at 52',1],['Resting ECG normal and troponin negative',2],['Aspirin and GTN spray started 3 weeks ago, pain unchanged',2],['Request: assess for stress testing and advise on long-term treatment',3],['Enjoys fishing at weekends',4],['His wife works as a teacher',4]],
+ tl:['March 2012: hypertension diagnosed','1 October: chest pain began','14 November: ECG and blood tests at the GP','21 November: aspirin and GTN spray started','5 December: review, pain unchanged']},
+{title:'Mrs Fatima Noor, pneumonia, discharge to GP',type:'discharge',task:'Write a discharge letter to the GP about Mrs Noor.',
+ pts:[['Admitted on 5 December with community-acquired pneumonia',0],['Type 2 diabetes, on metformin',1],['Former smoker, stopped 10 years ago',1],['Lives alone, daughter visits every day',1],['IV antibiotics for 3 days, then oral amoxicillin for 4 more days',2],['Oxygen saturation 96% on air at discharge',2],['Request: review in 1 week and repeat chest X-ray in 6 weeks',3],['Her granddaughter is studying law',4],['She likes gardening',4]],
+ tl:['2015: type 2 diabetes diagnosed','2 December: cough and fever began','5 December: admitted, IV antibiotics started','8 December: changed to oral amoxicillin','9 December: discharged home']},
+{title:'Mr Ian Brooks, stroke, transfer to rehabilitation',type:'transfer',task:'Write a transfer letter to the rehabilitation unit about Mr Brooks.',
+ pts:[['Transfer for stroke rehabilitation after a left MCA infarct',0],['Atrial fibrillation, not on anticoagulant before admission',1],['Widower, was independent and walked daily',1],['Right arm weakness improving, walks 10 metres with a frame and one helper',2],['Apixaban started on day 5',2],['Swallow assessment: soft diet, thin fluids allowed',2],['Request: continue physiotherapy, occupational therapy and speech review, check BP weekly',3],['His son lives overseas',4],['Likes classical music',4]],
+ tl:['2019: atrial fibrillation diagnosed','12 November: stroke, CT scan confirmed infarct','17 November: apixaban started','20 November: swallow assessment','24 November: transferred to rehabilitation']},
+{title:'Reply to Dr Lee about Ms Chloe Grant, migraine',type:'reply',task:'Write a reply to Dr Lee about Ms Grant.',
+ pts:[['Thank you for your letter about Ms Grant, who has frequent migraines',0],['Migraine since age 22, aura with most attacks',1],['Works night shifts as a nurse',1],['MRI brain in April was normal',2],['Propranolol 40 mg twice daily started in March, attacks fell from 8 to 3 a month',2],['Request: continue propranolol and refer her back if attacks exceed 6 a month',3],['She has a dog called Max',4],['Her sister is a pilot',4]],
+ tl:['Age 22: migraine began','March: propranolol started','April: MRI brain normal','June: attacks down to 3 a month','July: clinic review']}
+];
+var PLACES=['1 Opening: who and why','2 Background','3 Current problem and treatment','4 Request and closing','Leave out'];
+var ERRS=[
+['Mr Hale has had chest pain since six weeks.','Mr Hale has had chest pain for six weeks.',/\bfor (six|6) weeks\b/i,/\bsince\b/i,'Preposition','Use for + a period of time, since + a starting point.'],
+['She take no regular medication.','She takes no regular medication.',/\btakes no regular medication/i,/\btake no\b/i,'Subject-verb agreement','Third person singular needs -s.'],
+['I would be grateful if you could advice on his treatment.','I would be grateful if you could advise on his treatment.',/\badvise\b/i,/\badvice\b/i,'Spelling','Advice is the noun, advise is the verb.'],
+['Be informed that Mrs Noor was admitted with pneumonia on 5 December.','Mrs Noor was admitted with pneumonia on 5 December.',/mrs noor was admitted with pneumonia on 5 december/i,/be informed/i,'Weak opener','Start with the fact. Delete filler openers.'],
+['He didn\'t tolerate the tablets, so I\'ve stopped them.','He did not tolerate the tablets, so I have stopped them.',/did not tolerate/i,/n't|'ve/i,'Contractions','No contractions in a formal letter.'],
+['Mrs Noor is a 72 years old woman with diabetes.','Mrs Noor is a 72-year-old woman with diabetes.',/72-year-old woman/i,/72 years old/i,'Hyphenated age','Before a noun, use 72-year-old (singular, with hyphens).'],
+['The pain has been improved since treatment started.','The pain has improved since treatment started.',/\bhas improved\b/i,/been improved/i,'Passive used wrongly','Improve is intransitive here. Use the active form.'],
+['She has been admitted on 5 December.','She was admitted on 5 December.',/\bwas admitted on 5 december/i,/has been admitted/i,'Tense','A finished time (5 December) needs the past simple.'],
+['He is suffering with diabetes and hypertension.','He has diabetes and hypertension.',/\b(has|suffers from|is suffering from)\b.*diabetes/i,/suffering with/i,'Collocation','Say suffer from, or simply has.'],
+['She lives alone, however her daughter visits daily.','She lives alone; however, her daughter visits daily.',/(;\s*however,|\.\s*however,|,\s*but|\bbut\b)/i,/alone,\s*however/i,'Punctuation','However needs a full stop or semicolon before it, or use but.'],
+['Please review him at your earliest convenience, thanking you in advance.','Please review him at your earliest convenience.',/please review/i,/thanking you in advance/i,'Closing phrase','Skip the old-fashioned thanking-in-advance line.'],
+['Mr Brooks was transfered to ward 4.','Mr Brooks was transferred to ward 4.',/transferred/i,/transfered/i,'Spelling','Double r in transferred.'],
+['He have a history of asthma.','He has a history of asthma.',/\bhas a history of asthma\b/i,/\bhave\b/i,'Subject-verb agreement','He has.'],
+['Her blood pressure were 150/90 on admission.','Her blood pressure was 150/90 on admission.',/blood pressure was/i,/pressure were/i,'Subject-verb agreement','Blood pressure is singular.'],
+['The scan showed a mass in the lung, which have been biopsied.','The scan showed a mass in the lung, which was biopsied.',/\bwhich (was|has been) biopsied\b/i,/which have/i,'Subject-verb agreement','Which refers to one mass, so use was or has been.'],
+['Mr Cruz is allergic from penicillin.','Mr Cruz is allergic to penicillin.',/allergic to penicillin/i,/allergic from/i,'Preposition','Allergic to.'],
+['He was prescribed with amoxicillin 500 mg.','He was prescribed amoxicillin 500 mg.',/prescribed amoxicillin/i,/prescribed with/i,'Collocation','Prescribe takes the drug directly.'],
+['I am writing in regards to Mrs Dyer.','I am writing regarding Mrs Dyer.',/(regarding|with regard to|about|to refer|concerning)/i,/in regards to/i,'Collocation','Use regarding or with regard to.'],
+['Her symptoms are controlled with medications.','Her symptoms are controlled with medication.',/with medication\b/i,/medications/i,'Uncountable noun','Medication is normally uncountable in letters.'],
+['She had a surgery last year.','She had surgery last year.',/(surgery|operation) last year/i,/\ba surgery\b/i,'Uncountable noun','Surgery is uncountable. Use an operation for one procedure.']
+];
+function skLog(k,y,s,m){var a=[];try{a=JSON.parse(localStorage.oetw_sk||'[]')}catch(e){}a.push({d:new Date().toISOString().slice(0,10),k:k,y:y||'',s:s,m:m});localStorage.oetw_sk=JSON.stringify(a.slice(-300))}
+function skGet(){try{return JSON.parse(localStorage.oetw_sk||'[]')}catch(e){return[]}}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function planGet(){var p;try{p=JSON.parse(localStorage.oetw_plan||'{}')}catch(e){p={}}if(p.d!==today())p={d:today(),done:{}};return p}
+function planMark(k){var p=planGet();p.done[k]=1;localStorage.oetw_plan=JSON.stringify(p)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function skCases(){return getCases().map(function(c){return {id:c.id,title:c.title,type:c.type,notes:c.notes,prof:c.prof}}).concat(TASKS.map(function(t){return {id:t.id,title:t.title,type:t.type,notes:t.notes}}))}
+function skBack(){return el('<button class="btn warn" style="background:#8fa0b3">Back</button>')}
+function skMsg(h){return el('<div class="flagbar" style="margin:8px 0">'+h+'</div>')}
+function exitSk(){S.sk=null;render()}
+function chkOpen(t){var w=exWords(t);return [
+ [w>=15&&w<=45,'Length 15 to 45 words (yours: '+w+')'],
+ [/\b(writing|refer|referring|update|inform|discharg|transfer|repl|respond|thank)\w*/i.test(t),'Says why you are writing (refer, update, discharge, transfer, reply)'],
+ [/\d/.test(t)||/\b(aged|year-old|years old)\b/i.test(t),'Gives the patient\'s age'],
+ [/\b(Mr|Mrs|Ms|Miss|Mx|Master)\b\.?\s+[A-Z]/.test(t),'Names the patient with a title (Mr, Mrs, Ms)'],
+ [!/\b(be informed|please note)\b/i.test(t),'No weak opener (Be informed, Please note)'],
+ [!/\b\w+n't\b|\b(he|she|it|i|we|they)'(s|ll|d|ve|re|m)\b/i.test(t),'No contractions'],
+ [(t.match(/[.!?](\s|$)/g)||[]).length<=2,'One or two sentences']]}
+function chkClose(t){var w=exWords(t);return [
+ [w>=8&&w<=40,'Length 8 to 40 words (yours: '+w+')'],
+ [/\b(please|grateful|appreciate|would you|could you|contact|review|arrange|assess|continue)\b/i.test(t),'States the request or offers contact'],
+ [!/\b(yours|regards|sincerely|faithfully)\b/i.test(t),'No sign-off inside the sentence (it goes after, on its own line)'],
+ [!/\b\w+n't\b|\b(he|she|it|i|we|they)'(s|ll|d|ve|re|m)\b/i.test(t),'No contractions'],
+ [!/thanking you in advance|looking forward to hear/i.test(t),'No old-fashioned stock phrases'],
+ [(t.match(/[.!?](\s|$)/g)||[]).length<=2,'One or two sentences']]}
+function checklistHTML(r){return '<ul style="list-style:none;padding:0;margin:6px 0">'+r.map(function(x){return '<li style="padding:3px 0;font-size:14px;color:'+(x[0]?'#2E9E63':'#D4506B')+'">'+(x[0]?'\u2713 ':'\u2717 ')+esc(x[1])+'</li>'}).join('')+'</ul>'}
+function viewOpen(box,st,done){
+ box.innerHTML='';
+ if(!st.c){st.c=skCases();st.c=st.c[Math.floor(Math.random()*st.c.length)];st.mode=st.mode||'open'}
+ var isO=st.mode==='open';
+ box.appendChild(el('<h3 style="margin:0 0 4px">'+(isO?'Opening sentence':'Closing sentence')+'</h3>'));
+ box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px">'+esc(st.c.title)+' ('+esc(st.c.type)+' letter)'+(st.c.prof?' <span class="badge" style="background:#0B2A4A">Nursing</span>':'')+'. Read the notes, then write only the '+(isO?'first one or two sentences after "Dear ...".':'last one or two sentences before the sign-off.')+'</p>'));
+ box.appendChild(el('<div class="notes" style="max-height:200px;overflow:auto">'+esc(String(st.c.notes).slice(0,2500))+'</div>'));
+ var ta=el('<textarea placeholder="Write it here" style="min-height:90px;margin-top:8px"></textarea>');ta.value=st.txt||'';ta.oninput=function(){st.txt=ta.value};box.appendChild(ta);
+ var out=el('<div></div>');box.appendChild(out);
+ var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
+ var chk=el('<button class="btn">Check</button>');
+ chk.onclick=function(){var t=ta.value.trim();if(!t){alert('Write something first.');return}st.txt=t;var r=(isO?chkOpen:chkClose)(t);var ok=r.filter(function(x){return x[0]}).length;skLog(isO?'open':'close','',ok,r.length);planMark('open');
+  out.innerHTML='<div style="margin-top:8px"><b>'+ok+' of '+r.length+' checks passed</b> <span class="muted" style="font-size:12.5px">(simple pattern checks, not a grade)</span>'+checklistHTML(r)+'</div>';
+  if(done)out.appendChild(el('<p class="muted" style="font-size:13px;margin:0">Tap Next when ready.</p>'));
+  var ai=el('<button class="btn sec" style="margin-top:4px">Ask AI for feedback and an example</button>');
+  ai.onclick=function(){if(!CFG.PROXY&&!gkey()){alert('Add the AI key in Settings first (needs internet).');return}ai.disabled=true;ai.textContent='Asking\u2026';
+   aiCall('You are an experienced OET Medicine Writing assessor. Case notes and task type below, then a learner\'s '+(isO?'opening':'closing')+' sentence(s) for the '+st.c.type+' letter. Give brief feedback (max 60 words, British English, no contractions) and then one possible improved version in the same length. Reply as JSON {"feedback":"...","example":"..."}.\n\nCASE NOTES:\n'+String(st.c.notes).slice(0,6000)+'\n\nLEARNER:\n'+t,null,function(err,txt){ai.disabled=false;ai.textContent='Ask AI for feedback and an example';
+    if(err){alert('Error: '+err.message);return}try{var j=JSON.parse(txt.replace(/```json|```/g,'').trim());out.appendChild(el('<div class="rewrite" style="margin-top:8px"><b>AI feedback (an estimate):</b> '+esc(j.feedback)+'<br><b>One possible version:</b> '+esc(usFix(j.example||''))+'</div>'))}catch(e){alert('Could not read the answer.')}});};
+  out.appendChild(ai)};
+ row.appendChild(chk);
+ var sw=el('<button class="btn sec">'+(isO?'Practise the closing instead':'Practise the opening instead')+'</button>');sw.onclick=function(){st.mode=isO?'close':'open';st.txt='';viewOpen(box,st,done)};if(!done)row.appendChild(sw);
+ var nw=el('<button class="btn sec">New case</button>');nw.onclick=function(){st.c=null;st.txt='';viewOpen(box,st,done)};if(!done)row.appendChild(nw);
+ if(done){var nx=el('<button class="btn">Next</button>');nx.onclick=done;row.appendChild(nx)}
+ box.appendChild(row);
+}
+function viewAssign(box,st,done,leaveOnly){
+ box.innerHTML='';
+ if(st.si==null)st.si=Math.floor(Math.random()*SETS.length);
+ var set=SETS[st.si];st.order=st.order||shuf(set.pts.map(function(_,i){return i}));st.ans=st.ans||{};
+ box.appendChild(el('<h3 style="margin:0 0 4px">'+(leaveOnly?'What to leave out':'Which paragraph?')+'</h3>'));
+ box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px"><b>'+esc(set.title)+'.</b> '+esc(set.task)+' '+(leaveOnly?'For each note, choose Keep or Leave out. Leave out what the reader does not need.':'Put each note in the paragraph where it belongs, or Leave out. Authored practice set.')+'</p>'));
+ var opts=leaveOnly?['Choose','Keep','Leave out']:['Choose'].concat(PLACES);
+ st.order.forEach(function(i){
+  var p=set.pts[i],a=st.ans[i];var correct=leaveOnly?(p[1]===4?2:1):p[1]+1;
+  var bg='';if(st.res){bg=(a==correct)?'background:#e3f5ec;border-color:#2E9E63':'background:#FFF4E8;border-color:#E8734A'}
+  var row=el('<div style="border:1px solid #e3eaf2;border-radius:8px;padding:8px;margin:6px 0;font-size:14px;'+bg+'"><div>'+esc(p[0])+'</div></div>');
+  var sel=el('<select style="margin-top:6px;width:100%;padding:8px;font-size:14px"></select>');
+  opts.forEach(function(o,k){var op=document.createElement('option');op.value=k;op.textContent=o;sel.appendChild(op)});
+  sel.value=a||0;sel.disabled=!!st.res;sel.onchange=function(){st.ans[i]=Number(sel.value)};row.appendChild(sel);
+  if(st.res&&a!=correct)row.appendChild(el('<div class="muted" style="font-size:12.5px;margin-top:4px"><b>Better place:</b> '+esc(leaveOnly?(correct===2?'Leave out':'Keep'):PLACES[p[1]])+'</div>'));
+  box.appendChild(row)});
+ var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
+ if(!st.res){var chk=el('<button class="btn">Check</button>');chk.onclick=function(){var ok=0;set.pts.forEach(function(p,i){var c=leaveOnly?(p[1]===4?2:1):p[1]+1;if(st.ans[i]==c)ok++});st.res={ok:ok};skLog(leaveOnly?'leave':'assign','',ok,set.pts.length);planMark(leaveOnly?'leave':'order');viewAssign(box,st,done,leaveOnly)};row.appendChild(chk)}
+ else{box.insertBefore(skMsg('<b>'+st.res.ok+' of '+set.pts.length+' correct.</b> Green is right, orange shows the better place. Authored set, my own judgement of a typical '+esc(set.type)+' letter.'),box.children[2]);
+  if(done){var nx=el('<button class="btn">Next</button>');nx.onclick=done;row.appendChild(nx)}
+  else{var ag=el('<button class="btn sec">Another set</button>');ag.onclick=function(){st.si=(st.si+1)%SETS.length;st.order=null;st.ans=null;st.res=null;viewAssign(box,st,done,leaveOnly)};row.appendChild(ag)}}
+ box.appendChild(row);
+}
+function viewTimeline(box,st,done){
+ box.innerHTML='';
+ if(st.si==null)st.si=Math.floor(Math.random()*SETS.length);
+ var set=SETS[st.si];if(!st.cur){st.cur=shuf(set.tl);if(st.cur.join()===set.tl.join())st.cur.reverse()}
+ box.appendChild(el('<h3 style="margin:0 0 4px">Put in time order</h3>'));
+ box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px"><b>'+esc(set.title)+'.</b> Use the arrows to put the events in the order they happened (oldest first). Letters usually go in time order inside a paragraph.</p>'));
+ st.cur.forEach(function(t,i){
+  var good=st.res&&set.tl[i]===t;var bg=st.res?(good?'background:#e3f5ec;border-color:#2E9E63':'background:#FFF4E8;border-color:#E8734A'):'';
+  var r=el('<div style="display:flex;align-items:center;gap:8px;border:1px solid #e3eaf2;border-radius:8px;padding:8px;margin:6px 0;font-size:14px;'+bg+'"><div style="flex:1">'+(i+1)+'. '+esc(t)+'</div></div>');
+  if(!st.res){[['\u25B2',-1],['\u25BC',1]].forEach(function(d){var b=el('<button class="btn sec" style="padding:4px 10px">'+d[0]+'</button>');b.onclick=function(){var j=i+d[1];if(j<0||j>=st.cur.length)return;var x=st.cur[i];st.cur[i]=st.cur[j];st.cur[j]=x;viewTimeline(box,st,done)};r.appendChild(b)})}
+  box.appendChild(r)});
+ var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>');
+ if(!st.res){var chk=el('<button class="btn">Check</button>');chk.onclick=function(){var ok=0;st.cur.forEach(function(t,i){if(set.tl[i]===t)ok++});st.res={ok:ok};skLog('time','',ok,set.tl.length);planMark('order');viewTimeline(box,st,done)};row.appendChild(chk)}
+ else{box.insertBefore(skMsg('<b>'+st.res.ok+' of '+set.tl.length+' in the right place.</b> Correct order: '+esc(set.tl.join(' > '))),box.children[2]);
+  var ag=el('<button class="btn sec">Another set</button>');ag.onclick=function(){st.si=(st.si+1)%SETS.length;st.cur=null;st.res=null;viewTimeline(box,st,done)};row.appendChild(ag)}
+ box.appendChild(row);
+}
+function viewErr(box,st,done,n){
+ box.innerHTML='';
+ if(!st.q){st.q=shuf(ERRS.map(function(_,i){return i})).slice(0,n||5);st.i=0;st.ok=0}
+ if(st.i>=st.q.length){box.appendChild(el('<h3>Spot the error: finished</h3>'));box.appendChild(skMsg('<b>'+st.ok+' of '+st.q.length+' fixed correctly.</b> The answers are checked by simple patterns, so a different good fix can be marked wrong. Compare with the model fix.'));
+  var row=el('<div style="display:flex;gap:8px;margin-top:8px"></div>');if(done){var nx=el('<button class="btn">Next</button>');nx.onclick=done;row.appendChild(nx)}else{var ag=el('<button class="btn sec">Another round</button>');ag.onclick=function(){st.q=null;viewErr(box,st,done,n)};row.appendChild(ag)}box.appendChild(row);planMark('err');return}
+ var e=ERRS[st.q[st.i]];
+ box.appendChild(el('<h3 style="margin:0 0 4px">Spot the error ('+(st.i+1)+' of '+st.q.length+')</h3>'));
+ box.appendChild(el('<p class="muted" style="margin:0 0 6px;font-size:13px">Fix the sentence. Edit the text, then tap Check. Authored sentences with common errors.</p>'));
+ var ta=el('<textarea style="min-height:70px"></textarea>');ta.value=e[0];box.appendChild(ta);
+ var out=el('<div></div>');box.appendChild(out);
+ var chk=el('<button class="btn" style="margin-top:8px">Check</button>');
+ chk.onclick=function(){var t=ta.value.trim();var ok=e[2].test(t)&&!e[3].test(t);if(ok)st.ok++;skLog('err',e[4],ok?1:0,1);
+  out.innerHTML='<div class="flagbar" style="background:'+(ok?'#e3f5ec':'#FFF4E8')+'"><b>'+(ok?'\u2713 Correct':'Not quite')+'.</b> Error type: '+esc(e[4])+'.<br>Model fix: '+esc(e[1])+'<br><span class="muted">'+esc(e[5])+'</span></div>';
+  chk.disabled=true;var nx=el('<button class="btn" style="margin-top:8px">'+(st.i+1>=st.q.length?'Finish':'Next sentence')+'</button>');nx.onclick=function(){st.i++;viewErr(box,st,done,n)};out.appendChild(nx)};
+ box.appendChild(chk);
+}
+function quickView(box,st){
+ var steps=['err','err','err','open','assign'];
+ if(st.i==null){st.i=0;st.t0=Date.now();st.s=[{},{},{},{},{}];st.q=null}
+ if(st.i>=steps.length){box.innerHTML='<h3>Quick 5 minutes: done</h3><p>Nice. You used '+Math.max(1,Math.round((Date.now()-st.t0)/60000))+' minutes. Check the daily plan for what to do next.</p>';var b=skBack();b.onclick=exitSk;box.appendChild(b);planMark('quick');return}
+ var host=el('<div></div>');var head=el('<p class="muted" style="margin:0 0 8px;font-size:13px">Quick 5 minutes: step '+(st.i+1)+' of '+steps.length+'. Works offline.</p>');
+ box.innerHTML='';box.appendChild(head);box.appendChild(host);
+ var nxt=function(){st.i++;quickView(box,st)};var k=steps[st.i];
+ if(k==='err'){var sub=st.s[st.i];if(!sub.q){var used=(st.used=st.used||{});var pool=ERRS.map(function(_,x){return x}).filter(function(x){return !used[x]});var pick=shuf(pool)[0];used[pick]=1;sub.q=[pick];sub.i=0;sub.ok=0}viewErr(host,sub,nxt,1)}
+ else if(k==='open')viewOpen(host,st.s[st.i],nxt);
+ else viewAssign(host,st.s[st.i],nxt,false);
+}
+function skillView(){
+ var c=el('<div class="card"></div>'),k=S.sk.k,st=S.sk.st;
+ var box=el('<div></div>');c.appendChild(box);
+ if(k==='open')viewOpen(box,st,null);else if(k==='order'){S.sk.sub=S.sk.sub||'assign';(S.sk.sub==='assign'?viewAssign:viewTimeline)(box,st,null,false)}
+ else if(k==='leave')viewAssign(box,st,null,true);else if(k==='err')viewErr(box,st,null,5);else if(k==='quick')quickView(box,st);
+ if(k!=='quick'){var b=skBack();b.style.marginTop='10px';b.onclick=exitSk;c.appendChild(b)}
+ return c;
+}
+function openSk(k,sub){S.sk={k:k,st:{},sub:sub};render()}
+function planBuild(){
+ var H=[];try{H=JSON.parse(localStorage.oetw_hist||'[]')}catch(e){}
+ var L=skGet(),items=[],seen={};
+ function add(k,t,why,go,mins){if(seen[k])return;seen[k]=1;items.push({k:k,t:t,why:why,go:go,m:mins})}
+ function rate(kk){var a=L.filter(function(x){return x.k===kk});if(a.length<2)return null;var s=0,m=0;a.slice(-10).forEach(function(x){s+=x.s;m+=x.m});return s/m}
+ var crit={};H.slice(0,6).forEach(function(x){Object.keys(x.scores||{}).forEach(function(k){var v=bandNum(x.scores[k]);if(v){crit[k]=crit[k]||[];crit[k].push(v)}})});
+ var ck=Object.keys(crit).map(function(k){var a=crit[k];return [k,a.reduce(function(s,v){return s+v},0)/a.length]}).sort(function(a,b){return a[1]-b[1]});
+ var over=0,under=0;H.slice(0,5).forEach(function(x){var n=exWords(exParse(String(x.letter||'')).join(' '));if(!n)return;if(n>220)over++;else if(n<180)under++});
+ var weak=ck.length?ck[0][0]:'';
+ var errs={};L.filter(function(x){return x.k==='err'&&x.s===0}).forEach(function(x){errs[x.y]=(errs[x.y]||0)+1});
+ var topErr=Object.keys(errs).sort(function(a,b){return errs[b]-errs[a]})[0];
+ if(/Purpose/i.test(weak)||(rate('open')!==null&&rate('open')<0.7))add('open','Write 2 opening and 2 closing sentences','Purpose is weakest in your recent letters, or the opening checks need work.','open',8);
+ if(/Content/i.test(weak)||(rate('assign')!==null&&rate('assign')<0.7)||(rate('time')!==null&&rate('time')<0.7))add('order','Do one "Which paragraph?" set and one time-order set','Content or ordering is your weakest area.','order',8);
+ if(under>0||(rate('leave')!==null&&rate('leave')<0.7)||/Conciseness/i.test(weak)||over>0)add('leave','Do one "What to leave out" set','Your recent letters were '+(over>under?'over':'under')+' the word range, or selecting notes needs practice.','leave',6);
+ if(/Language/i.test(weak)||topErr)add('err','Spot the error: one round of 5'+(topErr?' (you miss "'+topErr+'" most)':''),'Language and repeated mistakes.','err',6);
+ add('open','Write 2 opening and 2 closing sentences','Short daily habit.','open',8);
+ add('order','Do one "Which paragraph?" set','Short daily habit.','order',6);
+ add('err','Spot the error: one round of 5','Short daily habit.','err',6);
+ add('quick','Quick 5 minutes','A mixed warm-up that works offline.','quick',5);
+ return {items:items.slice(0,4),have:H.length,weak:weak};
+}
+function planCard(){
+ var P=planBuild(),pg=planGet(),c=el('<div class="card"><h3>Today\'s plan</h3><p class="muted" style="margin:0 0 8px;font-size:13px">'+(P.have?'Based on your saved letters and drills.':'No saved letters yet, so this is a starter plan. It adapts as you practise.')+' Plan items are suggestions, not an official study plan.</p></div>');
+ var tot=0;
+ P.items.forEach(function(it){tot+=it.m;var d=!!pg.done[it.k];
+  var r=el('<div style="border:1px solid #e3eaf2;border-radius:10px;padding:10px;margin:6px 0;'+(d?'background:#e3f5ec;border-color:#2E9E63':'')+'"><div style="font-weight:700;font-size:14px">'+(d?'\u2713 ':'')+esc(it.t)+' <span class="muted" style="font-weight:400">(about '+it.m+' min)</span></div><div class="muted" style="font-size:12.5px;margin:2px 0 6px">'+esc(it.why)+'</div></div>');
+  var b=el('<button class="btn sec" style="padding:6px 12px;font-size:13px">'+(d?'Do again':'Start')+'</button>');b.onclick=function(){openSk(it.go)};r.appendChild(b);c.appendChild(r)});
+ c.appendChild(el('<p class="muted" style="font-size:12.5px;margin:6px 0 0">Total about '+tot+' minutes. Add one full timed letter when you have 45 minutes.</p>'));
+ return c;
+}
+function skillsCard(){
+ var c=el('<div class="card"><h3>Skill drills (work offline)</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Short exercises. No internet needed, except the optional AI feedback.</p></div>');
+ [['quick','Quick 5 minutes','Mixed warm-up'],['open','Opening and closing sentences','Write, then check'],['order','Information order','Which paragraph, then time order'],['leave','What to leave out','Keep or leave out'],['err','Spot the error','Fix common errors']].forEach(function(x){
+  var r=el('<div class="task-item"><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div><span class="badge" style="background:#0F8B8D">Start</span></div>');r.onclick=function(){openSk(x[0])};c.appendChild(r)});
+ var ob=el('<div style="margin-top:8px"><button class="btn sec" style="padding:6px 12px;font-size:13px">Time order drill</button></div>');ob.firstChild.onclick=function(){openSk('order','time')};c.appendChild(ob);
+ return c;
+}
+
 render();
 </script>
 </body>
