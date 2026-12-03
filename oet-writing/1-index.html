@@ -150,8 +150,8 @@ var S={tab:'practice',task:null,phase:null,deadline:0,timer:null,letter:'',photo
 function show(tab,btn){S.tab=tab;document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');render()}
 /* ================= AI ================= */
 var PROMPT=function(task,hasImage){return "You are an experienced OET (Occupational English Test, Medicine) Writing assessor.\n\n"+(hasImage?"Step 1: Transcribe the handwritten letter in this image exactly as written, including any spelling/grammar errors. Do not correct anything.\nStep 2: ":"")+"Assess the letter against the official OET Writing criteria (Purpose, Content, Conciseness & Clarity, Genre & Style, Organisation & Layout, Language Resource), for this task:\n\""+task.notes.split('TASK:')[1]+"\"\nContext (case notes summary): "+task.notes.split('TASK:')[0].slice(0,700)+"\n\nAlso flag any of these recurring candidate weak spots if present: missing final 'e' (headache/therefore), article misuse (a/the), and wrong position of 'also'.\n\nIMPORTANT: every \"wrong\" value in corrections MUST be copied verbatim, character for character, from the candidate's letter (or its transcription). Never invent, paraphrase or correct the phrase inside \"wrong\". If you cannot find the exact phrase in the letter, skip that correction.\n\nReturn JSON only:\n{"+(hasImage?"\"transcription\":\"...full text...\",":"")+"\n\"scores\":{\"Purpose\":\"A|B|C+|C|D|E\",\"Content\":\"...\",\"Conciseness & Clarity\":\"...\",\"Genre & Style\":\"...\",\"Organisation & Layout\":\"...\",\"Language Resource\":\"...\"},\n\"overall_band\":\"A|B|C+|C|D|E\",\n\"corrections\":[{\"wrong\":\"exact phrase from the letter\",\"right\":\"corrected phrase\",\"why\":\"short reason\"}],\n\"weak_spots\":[\"...short note...\"],\n\"model_rewrite\":\"the candidate's own letter rewritten to Grade B/A standard, keeping their content\"}";};
-function aiCall(prompt,imageB64,cb){
- var parts=[]; if(imageB64)parts.push({inline_data:{mime_type:"image/jpeg",data:imageB64}}); parts.push({text:prompt});
+function aiCall(prompt,imageB64,cb,mime){
+ var parts=[]; if(imageB64)parts.push({inline_data:{mime_type:mime||"image/jpeg",data:imageB64}}); parts.push({text:prompt});
  var body={contents:[{parts:parts}],generationConfig:{responseMimeType:"application/json"}};
  if(CFG.PROXY){
   fetch(CFG.PROXY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'evaluate',tok:localStorage.oetw_tok||'',payload:body})})
@@ -578,14 +578,91 @@ function caseBankCard(){
   if(!n){msg.textContent='Add the case notes first.';return}
   var a=getCases();a.unshift({id:'my-'+Date.now(),type:f.querySelector('#cty').value,title:t||'My case',notes:n,source:'mine'});putCases(a);S.cbOpen=false;render();
  };
- det.appendChild(f);c.appendChild(det);
+ det.appendChild(f);
+ det.appendChild(packBox());
+ if(S.pkDone){c.appendChild(el('<div class="flagbar" style="margin:8px 0">'+esc(S.pkDone)+'</div>'));S.pkDone=null}
+ c.appendChild(det);
+ if(S.pk)c.appendChild(packPreview());
+ var cq=(S.cq||'').toLowerCase();
+ if(list.length>8){var si=el('<input class="nsearch" placeholder="Search my cases (title, day)">');si.value=S.cq||'';si.oninput=function(){S.cq=si.value;S.cqf=true;render()};c.appendChild(si);if(S.cqf){setTimeout(function(){si.focus();si.setSelectionRange(si.value.length,si.value.length);S.cqf=false},0)}}
+ list=list.slice().sort(function(a,b){var da=a.day==null?9999:a.day,db=b.day==null?9999:b.day;return da-db});
+ if(cq)list=list.filter(function(t){return (t.title+' day '+(t.day==null?'':t.day)).toLowerCase().indexOf(cq)>-1});
+ if(getCases().length>1){var da=el('<button class="btn warn" style="background:#8fa0b3;margin:8px 0">Delete all my cases</button>');da.onclick=function(){if(confirm('Delete ALL your own case notes from this device?')){putCases([]);render()}};c.appendChild(da)}
  list.forEach(function(t){
-  var r=el('<div class="task-item"><div><b>'+esc(t.title)+'</b><small>'+esc(t.type)+' letter \u00b7 my case (this device only)</small></div><span class="badge b-'+esc(t.type)+'">'+esc(t.type)+'</span></div>');
+  var r=el('<div class="task-item"><div><b>'+esc(t.title)+'</b><small>'+(t.day!=null?'Day '+esc(t.day)+' \u00b7 ':'')+esc(t.type)+' letter \u00b7 my case (this device only)</small></div><span class="badge b-'+esc(t.type)+'">'+esc(t.type)+'</span></div>');
   r.onclick=function(){startTask(t)};
   var d=el('<button class="btn warn" style="padding:4px 10px;font-size:12px;margin-left:8px">Delete</button>');
   d.onclick=function(e){e.stopPropagation();if(confirm('Delete this case from this device?')){putCases(getCases().filter(function(y){return y.id!==t.id}));render()}};
   r.appendChild(d);c.appendChild(r);
  });
+ return c;
+}
+
+/* ================= PACK IMPORT (device only) ================= */
+var PK_TYPES=['referral','discharge','transfer','reply'];
+function pkClean(j){
+ if(!j||j.app!=='oetw-pack'||!Array.isArray(j.cases||[]))throw new Error('This is not a case pack file.');
+ var out={cases:[],examples:[]};
+ (j.cases||[]).slice(0,300).forEach(function(c){
+  if(!c||typeof c.notes!=='string'||c.notes.trim().length<20)return;
+  var d=parseInt(c.day,10);
+  out.cases.push({title:String(c.title||'Course case').slice(0,120),type:PK_TYPES.indexOf(c.type)>-1?c.type:'referral',day:(d>=0&&d<=99)?d:null,notes:c.notes.trim().slice(0,20000)});
+ });
+ (j.examples||[]).slice(0,300).forEach(function(e){
+  if(!e||typeof e.text!=='string'||e.text.trim().length<40)return;
+  out.examples.push({t:String(e.title||'Course letter').slice(0,120),c:e.text.trim().slice(0,8000)});
+ });
+ if(!out.cases.length&&!out.examples.length)throw new Error('The pack has no usable cases or letters.');
+ return out;
+}
+function fileB64(file,cb){var r=new FileReader();r.onload=function(){cb(String(r.result).split(',')[1])};r.readAsDataURL(file)}
+function packBox(){
+ var b=el('<div style="margin-top:14px;padding-top:10px;border-top:1px solid #e3eaf2"><b style="font-size:14px">Import a pack from your course folder</b><p class="muted" style="margin:4px 0 8px;font-size:13px">Choose the pack file you were sent (.json or .txt), or paste its text. You see a preview first. Nothing is uploaded: it is stored in this browser only.</p><textarea id="pkt" style="min-height:70px" placeholder="Paste the pack text here (optional)"></textarea><div style="margin-top:8px"></div><p class="muted" id="pkm" style="margin:8px 0 0"></p></div>');
+ var row=b.children[2],msg=b.querySelector('#pkm');
+ var fi=el('<input type="file" accept=".json,.txt,application/json,text/plain" style="display:none">');
+ var fb=el('<button class="btn sec">Choose pack file</button>'),pv=el('<button class="btn">Preview pasted text</button>');
+ var fp=el('<input type="file" accept="application/pdf,image/*" style="display:none">'),pb=el('<button class="btn sec">Read a PDF or photo into cases</button>');
+ row.appendChild(fb);row.appendChild(document.createTextNode(' '));row.appendChild(pv);row.appendChild(document.createTextNode(' '));row.appendChild(pb);row.appendChild(fi);row.appendChild(fp);
+ function go(txt){try{S.pk=pkClean(JSON.parse(txt));S.cbOpen=true;render()}catch(e){msg.textContent='Could not read the pack: '+(e.message||'invalid file')}}
+ fb.onclick=function(){fi.click()};
+ fi.onchange=function(){var f=fi.files[0];if(!f)return;if(f.size>5*1024*1024){msg.textContent='File is too large for a pack (5 MB maximum).';return}var r=new FileReader();r.onload=function(){go(String(r.result))};r.readAsText(f)};
+ pv.onclick=function(){var t=b.querySelector('#pkt').value.trim();if(!t){msg.textContent='Paste the pack text first.';return}go(t)};
+ pb.onclick=function(){fp.click()};
+ fp.onchange=function(){
+  var f=fp.files[0];if(!f)return;
+  if(!CFG.PROXY&&!gkey()){msg.textContent='Add the AI key in Settings first.';return}
+  var pdf=f.type==='application/pdf';
+  if(f.size>(pdf?15:8)*1024*1024){msg.textContent='File is too large ('+(pdf?'15':'8')+' MB maximum). Send fewer pages.';return}
+  msg.innerHTML='<span class="spin"></span>Reading the file with AI (can take up to a minute)...';
+  var go2=function(b64){
+   aiCall('This file contains OET (Occupational English Test) Medicine Writing case notes and writing tasks. Extract EACH separate case. For every case copy the case notes and the writing task text exactly as written (keep headings and line breaks, a blank line between sections). Do not summarise, correct or add anything. If a word is unreadable write [?]. Decide the letter type from the task: referral, discharge, transfer or reply. Return JSON only: {"cases":[{"title":"short title with the patient name","type":"referral|discharge|transfer|reply","notes":"..."}]}',b64,function(err,txt){
+    if(err){msg.textContent='Could not read the file: '+(err.message==='NO_KEY'?'no AI key in Settings':err.message);return}
+    try{var j=JSON.parse(txt.replace(/```json|```/g,'').trim());j.app='oetw-pack';S.pk=pkClean(j);S.cbOpen=true;render()}catch(e){msg.textContent='Could not find cases in that file. Try fewer pages or a clearer photo.'}
+   },pdf?'application/pdf':(f.type||'image/jpeg'));
+  };
+  if(pdf)fileB64(f,go2);else shrink(f,go2);
+ };
+ return b;
+}
+function packPreview(){
+ var k=S.pk,c=el('<div class="flagbar" style="margin:10px 0"><b>Preview: '+k.cases.length+' case'+(k.cases.length===1?'':'s')+' and '+k.examples.length+' letter'+(k.examples.length===1?'':'s')+'.</b> Nothing has been saved yet. They will be stored on this device only.</div>');
+ var ul=el('<ul class="chk" style="padding-left:18px;margin:6px 0;font-size:13.5px"></ul>');
+ k.cases.slice(0,8).forEach(function(x){ul.appendChild(el('<li>'+(x.day!=null&&!/^day\s*\d/i.test(x.title)?'Day '+esc(x.day)+': ':'')+esc(x.title)+' <span class="muted">('+esc(x.type)+', '+x.notes.split(/\s+/).length+' words)</span></li>'))});
+ if(k.cases.length>8)ul.appendChild(el('<li class="muted">and '+(k.cases.length-8)+' more</li>'));
+ k.examples.slice(0,4).forEach(function(x){ul.appendChild(el('<li>Letter: '+esc(x.t)+'</li>'))});
+ c.appendChild(ul);
+ var ok=el('<button class="btn">Confirm import</button>'),no=el('<button class="btn warn" style="background:#8fa0b3;margin-left:8px">Cancel</button>');
+ ok.onclick=function(){
+  var cs=getCases(),have={};cs.forEach(function(x){have[x.title+'|'+x.notes.length]=1});
+  var n=0,i=0;k.cases.forEach(function(x){var key=x.title+'|'+x.notes.length;if(have[key])return;have[key]=1;cs.unshift({id:'my-'+Date.now()+'-'+(i++),type:x.type,title:x.title,day:x.day,notes:x.notes,source:'mine'});n++});
+  putCases(cs);
+  var ex=getEx(),eh={};ex.forEach(function(x){eh[x.t+'|'+x.c.length]=1});var m=0;
+  k.examples.forEach(function(x){var key=x.t+'|'+x.c.length;if(eh[key])return;eh[key]=1;ex.unshift({id:Date.now()+i++,t:x.t,c:x.c,d:new Date().toISOString().slice(0,10)});m++});
+  putEx(ex);
+  S.pk=null;S.cbOpen=false;S.pkDone='Imported '+n+' new case'+(n===1?'':'s')+' and '+m+' letter'+(m===1?'':'s')+' on this device (duplicates skipped).';render();
+ };
+ no.onclick=function(){S.pk=null;render()};
+ c.appendChild(ok);c.appendChild(no);
  return c;
 }
 /* ================= RELEVANCE DRILL ================= */
@@ -817,4 +894,4 @@ function renderSettings(app){
 render();
 </script>
 </body>
-</html>
+                                                                                                                                                                                                                </html>
