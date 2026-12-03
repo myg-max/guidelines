@@ -146,7 +146,7 @@ var REF={
 };
 /* ================= STATE ================= */
 var S={tab:'practice',task:null,phase:null,deadline:0,timer:null,letter:'',photo:null,eval:null,busy:false};
-function show(tab,btn){S.tab=tab;document.querySelectorAll('nav.tabs button').forEach(function(b){b.className=b.className.replace(' on','')});if(btn)btn.classList.add('on');render()}
+function show(tab,btn){S.tab=tab;document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');render()}
 /* ================= AI ================= */
 var PROMPT=function(task,hasImage){return "You are an experienced OET (Occupational English Test, Medicine) Writing assessor.\n\n"+(hasImage?"Step 1: Transcribe the handwritten letter in this image exactly as written, including any spelling/grammar errors. Do not correct anything.\nStep 2: ":"")+"Assess the letter against the official OET Writing criteria (Purpose, Content, Conciseness & Clarity, Genre & Style, Organisation & Layout, Language Resource), for this task:\n\""+task.notes.split('TASK:')[1]+"\"\nContext (case notes summary): "+task.notes.split('TASK:')[0].slice(0,700)+"\n\nAlso flag any of these recurring candidate weak spots if present: missing final 'e' (headache/therefore), article misuse (a/the), and wrong position of 'also'.\n\nIMPORTANT: every \"wrong\" value in corrections MUST be copied verbatim, character for character, from the candidate's letter (or its transcription). Never invent, paraphrase or correct the phrase inside \"wrong\". If you cannot find the exact phrase in the letter, skip that correction.\n\nReturn JSON only:\n{"+(hasImage?"\"transcription\":\"...full text...\",":"")+"\n\"scores\":{\"Purpose\":\"A|B|C+|C|D|E\",\"Content\":\"...\",\"Conciseness & Clarity\":\"...\",\"Genre & Style\":\"...\",\"Organisation & Layout\":\"...\",\"Language Resource\":\"...\"},\n\"overall_band\":\"A|B|C+|C|D|E\",\n\"corrections\":[{\"wrong\":\"exact phrase from the letter\",\"right\":\"corrected phrase\",\"why\":\"short reason\"}],\n\"weak_spots\":[\"...short note...\"],\n\"model_rewrite\":\"the candidate's own letter rewritten to Grade B/A standard, keeping their content\"}";};
 function aiCall(prompt,imageB64,cb){
@@ -630,4 +630,4 @@ function renderSettings(app){
 render();
 </script>
 </body>
-</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                   </html>
