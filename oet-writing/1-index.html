@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>OET Writing Trainer</title>
+<style>
+:root{--navy:#0B2A4A;--teal:#0F8B8D;--purple:#7C4DBE;--orange:#E8734A;--green:#2E9E63;--rose:#D4506B;--bg:#F2F6FB;--card:#fff;--ink:#1c2b3a}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#0B2A4A,#0F8B8D);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:22px;letter-spacing:.4px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+nav.tabs{display:flex;overflow-x:auto;background:#fff;border-bottom:2px solid #e3eaf2;position:sticky;top:0;z-index:5}
+nav.tabs button{flex:1;min-width:96px;padding:12px 6px;border:0;background:none;font-size:13.5px;font-weight:600;color:#5a6b7d;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--navy)}
+nav.tabs button.on.t1{border-color:var(--teal);color:var(--teal)}
+nav.tabs button.on.t2{border-color:var(--purple);color:var(--purple)}
+nav.tabs button.on.t3{border-color:var(--orange);color:var(--orange)}
+nav.tabs button.on.t4{border-color:var(--green);color:var(--green)}
+main{padding:14px;max-width:860px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,42,74,.07)}
+.card h3{margin:0 0 10px;font-size:16px}
+.task-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e3eaf2;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.task-item:hover{border-color:var(--teal)}
+.task-item .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;color:#fff;white-space:nowrap}
+.b-referral{background:var(--teal)}.b-discharge{background:var(--purple)}.b-transfer{background:var(--orange)}
+.task-item small{color:#75859a;display:block;margin-top:2px}
+button.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+button.btn.sec{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+button.btn.warn{background:var(--rose)}
+button.btn:disabled{opacity:.45;cursor:default}
+.timerbar{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:12px;padding:10px;margin-bottom:12px;font-size:18px;font-weight:700}
+.timerbar .phase{font-size:12px;font-weight:600;opacity:.8;display:block}
+textarea{width:100%;min-height:260px;border:2px solid #dbe5ee;border-radius:10px;padding:12px;font-size:15.5px;line-height:1.55;resize:vertical}
+textarea:focus{outline:none;border-color:var(--teal)}
+.notes{background:#FBF7EC;border:1px solid #EAD9A8;border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14.5px;line-height:1.6}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.score-cell{border-radius:10px;padding:10px;text-align:center;color:#fff}
+.score-cell .g{font-size:20px;font-weight:800}
+.score-cell .c{font-size:11.5px;opacity:.92;margin-top:2px}
+.overall{display:inline-block;background:var(--navy);color:#fff;border-radius:24px;padding:8px 20px;font-size:17px;font-weight:800;margin:6px 0}
+table.corr{width:100%;border-collapse:collapse;font-size:14px}
+table.corr td,table.corr th{border-bottom:1px solid #e8eef5;padding:8px 6px;text-align:left;vertical-align:top}
+table.corr td.w{color:var(--rose)}table.corr td.r{color:var(--green);font-weight:600}
+.rewrite{background:#F0FAF4;border:1px solid #BFE6CE;border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14.5px;line-height:1.6}
+.hist-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eef3f8;font-size:14px}
+.hist-row .band{font-weight:800;color:var(--navy)}
+.ref h4{margin:14px 0 6px;color:var(--navy);font-size:14.5px}
+.ref table{width:100%;border-collapse:collapse;font-size:13.5px}
+.ref td{border-bottom:1px solid #eef3f8;padding:6px 4px}
+.ref td:first-child{color:var(--rose);font-weight:600;width:46%}
+.ref td:first-child.ok{color:var(--green)}
+.chip{display:inline-block;background:#eef3f8;border-radius:16px;padding:4px 10px;font-size:12.5px;margin:2px}
+.muted{color:#75859a;font-size:13px}
+footer{text-align:center;color:#8fa0b3;font-size:12px;padding:18px 10px 26px}
+input[type=file]{display:none}
+.setup-key{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #bfe3e2;border-top-color:var(--teal);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.flagbar{background:#FFF4E8;border:1px solid #F5C99B;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>OET Writing Trainer</h1><p>Medicine &middot; referral &middot; discharge &middot; transfer letters</p></header>
+<nav class="tabs">
+<button class="on t1" onclick="show('practice',this)">Practice</button>
+<button class="t2" onclick="show('history',this)">My letters</button>
+<button class="t3" onclick="show('ref',this)">Reference</button>
+<button class="t4" onclick="show('settings',this)">Settings</button>
+</nav>
+<main id="app"></main>
+<footer>Made by Dr. Mostafa ElGendy, MRCOG</footer>
+<script>
+/* ================= CONFIG ================= */
+var CFG={
+ PROXY:"", /* set at deploy: Apps Script /exec URL. If empty, a Gemini key must be entered in Settings. */
+ MODELS:["gemini-3.1-flash-lite","gemini-3.5-flash"],
+ READ_MIN:5, WRITE_MIN:40
+};
+function gkey(){return localStorage.oetw_key||""}
+/* ================= TASK BANK ================= */
+var TASKS=[
+{id:"dm-refer",type:"referral",title:"Poorly controlled type 2 diabetes",notes:"PATIENT: Mr Khalid Hassan, DOB 14/05/1978, 48-year-old teacher\n\nPRESENTING: Type 2 diabetes mellitus, poor control\n\nHISTORY:\n- Diagnosed T2DM 2019\n- Metformin 1000 mg BD since diagnosis, adherent\n- Recent HbA1c 9.2% (target <7%)\n- 3-month history of headaches and blurred vision\n- No hypoglycaemic episodes\n\nEXAMINATION:\n- BMI 33, BP 148/92 mmHg\n- Fundoscopy: early background retinopathy\n- Feet: no ulcers, pulses present\n\nSOCIAL: Non-smoker; occasional alcohol; sedentary; family history T2DM and IHD (father MI at 58)\n\nTASK: You are his GP. Write a letter to Dr Sarah Ahmed, Consultant Endocrinologist, City Diabetes Centre, requesting review of medication, assessment for insulin therapy, dietary advice and retinal screening."},
+{id:"mi-disch",type:"discharge",title:"Discharge after STEMI",notes:"PATIENT: Mrs Fatma Al-Rashid, DOB 02/11/1963, 62-year-old retired nurse\n\nADMISSION: 5 days ago with anterior STEMI\n- Primary PCI to LAD, drug-eluting stent, uncomplicated\n- LVEF 45% on echo\n- New diagnosis: hypertension, hyperlipidaemia\n\nCURRENT MEDICATIONS:\n- Aspirin 75 mg OD, ticagrelor 90 mg BD\n- Atorvastatin 80 mg ON\n- Ramipril 2.5 mg OD, bisoprolol 2.5 mg OD\n\nPLAN:\n- Cardiac rehabilitation programme referral\n- Cardiology clinic follow-up 4 weeks\n- BP and renal function check 1 week (GP)\n\nSOCIAL: Lives with husband; independent; ex-smoker (quit 2010)\n\nTASK: You are the cardiology registrar. Write a discharge letter to her GP, Dr Omar Khalil, informing him of the admission, treatment, new medications and requested follow-up."},
+{id:"cp-refer",type:"referral",title:"Exertional chest pain",notes:"PATIENT: Mr Adel Nasser, DOB 23/07/1971, 54-year-old accountant\n\nPRESENTING: 2 months of exertional central chest tightness\n- Occurs climbing stairs, resolves with rest within 5 minutes\n- No pain at rest, no palpitations, no syncope\n\nRISK FACTORS:\n- Hypertension on amlodipine 5 mg OD\n- Smoker 20 pack-years\n- Total cholesterol 6.4 mmol/L\n- Father had CABG at 60\n\nEXAMINATION: BP 138/86, HR 76 regular, heart sounds normal, chest clear\n\nINVESTIGATIONS: ECG normal; troponin (today) negative\n\nTASK: You are his GP. Write a letter to Dr Laila Mansour, Consultant Cardiologist, Heart Centre, requesting assessment of suspected stable angina, including stress testing."},
+{id:"pe-trans",type:"transfer",title:"Transfer: suspected pulmonary embolism",notes:"PATIENT: Ms Huda Salem, DOB 17/03/1990, 36-year-old office worker\n\nPRESENTATION (today, your clinic):\n- Sudden onset right-sided pleuritic chest pain and breathlessness since this morning\n- Returned from long-haul flight (8 hours) 3 days ago\n- On combined oral contraceptive pill\n\nEXAMINATION: RR 24, SpO2 93% on air, HR 112, BP 118/74\n- Right calf tenderness and swelling, 3 cm larger than left\n\nWELLS SCORE: High probability PE\n\nACTION: Bloods sent (D-dimer pending); referred for same-day CT pulmonary angiogram\n\nTASK: You are the GP at an outpatient clinic. Write an urgent transfer letter to the Emergency Physician, City General Hospital, outlining the presentation, findings and your suspicion of pulmonary embolism."},
+{id:"htn-refer",type:"referral",title:"Resistant hypertension",notes:"PATIENT: Mr Youssef Ibrahim, DOB 05/09/1968, 57-year-old engineer\n\nPRESENTING: Persistently elevated BP despite triple therapy\n- Amlodipine 10 mg OD, ramipril 10 mg OD, indapamide 2.5 mg OD, adherent\n- Clinic BP today 172/104; home readings 160-170/95-105\n\nHISTORY: T2DM (metformin 850 mg BD), CKD stage 2 (eGFR 74)\n\nEXAMINATION: BMI 31; no renal bruits; fundoscopy grade 1 hypertensive changes\n\nINVESTIGATIONS: U&E normal apart from eGFR; urine ACR 8 mg/mmol\n\nSOCIAL: High salt diet; snores heavily, wife reports apnoeas\n\nTASK: You are his GP. Write a letter to Dr Hana Fahmy, Consultant Nephrologist, requesting evaluation of resistant hypertension and possible secondary causes including obstructive sleep apnoea."},
+{id:"asthma-disch",type:"discharge",title:"Discharge after acute asthma attack",notes:"PATIENT: Master Ali Mansour, DOB 30/06/2012, 13-year-old student\n\nADMISSION: 3 days ago with acute severe asthma\n- Treated with nebulised salbutamol/ipratropium, oral prednisolone 40 mg OD (5 days)\n- Trigger: viral URTI; poor inhaler technique noted\n\nDISCHARGE MEDICATIONS:\n- Salbutamol inhaler PRN\n- Beclometasone 200 mcg BD via spacer\n- Prednisolone to complete course\n\nPLAN:\n- GP review within 48 hours\n- Inhaler technique education (done today)\n- Asthma action plan given to parents\n- Respiratory clinic 6 weeks\n\nTASK: You are the paediatric SHO. Write a discharge letter to his GP, Dr Mona Aziz, detailing the admission, treatment, medication changes and follow-up needed."},
+{id:"anaemia-refer",type:"referral",title:"Iron deficiency anaemia",notes:"PATIENT: Mrs Nadia Farouk, DOB 11/04/1985, 40-year-old housewife\n\nPRESENTING: Fatigue and exertional dyspnoea for 4 months\n\nHISTORY:\n- Heavy menstrual periods for 1 year, flooding, clots, 8 days/month\n- No post-coital or intermenstrual bleeding\n- Diet poor in red meat\n\nEXAMINATION: Pale; BMI 24; abdomino-pelvic examination unremarkable\n\nINVESTIGATIONS: Hb 8.9 g/dL, MCV 71, ferritin 6; TSH normal\n\nTASK: You are her GP. Write a letter to Dr Reem Sabry, Consultant Gynaecologist, Women\u2019s Health Clinic, requesting assessment of menorrhagia causing iron deficiency anaemia, and consideration of imaging and treatment options."},
+{id:"pnd-refer",type:"referral",title:"Postnatal low mood",notes:"PATIENT: Mrs Sara Adel, DOB 25/12/1994, 31-year-old, 10 weeks postpartum (first baby, normal vaginal delivery)\n\nPRESENTING: Low mood, tearfulness and poor sleep for 4 weeks\n- Loss of interest, feelings of guilt, fatigue\n- Edinburgh Postnatal Depression Scale score 17\n- No suicidal ideation; bonding with baby intact; wants to keep breastfeeding\n\nSUPPORT: Husband supportive; mother lives abroad\n\nHISTORY: No previous psychiatric illness\n\nTASK: You are her GP. Write a letter to the Perinatal Mental Health Team, attn Dr Dina Samir, requesting assessment and management of postnatal depression, including psychological therapy options compatible with breastfeeding."},
+{id:"copd-refer",type:"referral",title:"Frequent COPD exacerbations",notes:"PATIENT: Mr Mahmoud Zaki, DOB 08/01/1956, 70-year-old retired driver\n\nPRESENTING: Third COPD exacerbation in 4 months\n- Increasing breathlessness limiting walking to 50 metres\n- Productive cough most mornings\n\nHISTORY: COPD diagnosed 2018; FEV1 48% predicted (last year)\n- Tiotropium OD + salbutamol PRN; ex-smoker 40 pack-years (quit 2 years ago)\n\nEXAMINATION: SpO2 92% on air; bilateral wheeze; no cor pulmonale signs\n\nSOCIAL: Lives alone, first floor, no lift; daughter visits weekly\n\nTASK: You are his GP. Write a letter to Dr Tarek Helmy, Consultant Respiratory Physician, requesting review of COPD management, consideration of pulmonary rehabilitation and home oxygen assessment."},
+{id:"uti-trans",type:"transfer",title:"Transfer: pyelonephritis, community failure",notes:"PATIENT: Mrs Layla Kamel, DOB 19/02/1977, 49-year-old teacher\n\nPRESENTATION:\n- 3 days fever, rigors, left loin pain, dysuria\n- On oral co-amoxiclav 48 hours from another clinic, no improvement\n\nEXAMINATION (today): Temp 39.1\u00B0C, HR 108, BP 104/66\n- Left renal angle tenderness\n\nHISTORY: T2DM on metformin; previous pyelonephritis 2023\n\nINVESTIGATIONS (clinic): Urine dipstick: leucocytes +++, nitrites +, blood +\n\nTASK: You are the GP at an urgent care clinic. Write an urgent transfer letter to the Emergency Physician, City General Hospital, for admission and intravenous antibiotics, outlining deterioration risk factors (diabetes, oral antibiotic failure)."}
+];
+/* ================= REFERENCE ================= */
+var REF={
+ spelling:[["accomodate","accommodate"],["occured","occurred"],["refering","referring"],["headach","headache"],["therefor","therefore"],["seperate","separate"],["recieve","receive"],["definately","definitely"],["maintainance","maintenance"],["existance","existence"],["neccessary","necessary"],["begining","beginning"],["untill","until"],["wich","which"],["diahrrhea","diarrhoea"],["anemia (US)","anaemia (OET uses British spelling)"],["tumor (US)","tumour (British)"],["hemoglobin (US)","haemoglobin (British)"]],
+ abbrev:[["BP","blood pressure - write in full first time"],["OD / BD / TDS","once daily / twice daily / three times daily"],["PRN","when required"],["HbA1c","glycated haemoglobin - standard, may be used"],["ECG","electrocardiogram - standard, may be used"],["SOB","avoid - write shortness of breath"],["NAD","avoid - write no abnormality detected"],["# NOF","avoid symbols - write fractured neck of femur"],["Dx / Rx","avoid - write diagnosis / treatment"],["iv / ivi","IV is acceptable"],["pt","avoid - write patient"],["MEDS","avoid - write medications"]],
+ phrases:{Opening:["I am writing to refer Mr X, a 54-year-old teacher, who presented with\u2026","Thank you for seeing this patient, who\u2026","I would be grateful for your assessment of\u2026"],History:["He was diagnosed with hypertension in 2018.","His symptoms have progressively worsened over\u2026","She has a past medical history of asthma and eczema.","On examination, her blood pressure was 148/92 mmHg."],Request:["I would appreciate your evaluation and management.","Could you please assess the need for insulin therapy?","He requires urgent review given\u2026","Please arrange retinal screening and dietary advice."],Closing:["Thank you for your ongoing care of this patient.","Yours sincerely,","Should you require further information, please do not hesitate to contact me."]},
+ sound:[["hyperthyroidism","hypothyroidism"],["hypertension","hypotension"],["hyperglycaemia","hypoglycaemia"],["abduction","adduction"],["effusion","fusion"],["dysphagia","dysphasia"],["ileum (bowel)","ilium (pelvis)"],["perineal","peroneal"],["15 vs 50","fifteen / fifty - always double-check numbers"]],
+ lay:[["heart attack","myocardial infarction"],["water tablets","diuretics"],["blood thinner","anticoagulant"],["fits / seizures","seizures"],["sugar","glucose"],["wind / gas","flatulence"],["can't breathe","dyspnoea"],["passing water","micturition"]]
+};
+/* ================= STATE ================= */
+var S={tab:'practice',task:null,phase:null,deadline:0,timer:null,letter:'',photo:null,eval:null,busy:false};
+function show(tab,btn){S.tab=tab;document.querySelectorAll('nav.tabs button').forEach(function(b){b.className=b.className.replace(' on','')});if(btn)btn.classList.add('on');render()}
+/* ================= AI ================= */
+var PROMPT=function(task,hasImage){return "You are an experienced OET (Occupational English Test, Medicine) Writing assessor.\n\n"+(hasImage?"Step 1: Transcribe the handwritten letter in this image exactly as written, including any spelling/grammar errors. Do not correct anything.\nStep 2: ":"")+"Assess the letter against the official OET Writing criteria (Purpose, Content, Conciseness & Clarity, Genre & Style, Organisation & Layout, Language Resource), for this task:\n\""+task.notes.split('TASK:')[1]+"\"\nContext (case notes summary): "+task.notes.split('TASK:')[0].slice(0,700)+"\n\nAlso flag any of these recurring candidate weak spots if present: missing final 'e' (headache/therefore), article misuse (a/the), and wrong position of 'also'.\n\nReturn JSON only:\n{"+(hasImage?"\"transcription\":\"...full text...\",":"")+"\n\"scores\":{\"Purpose\":\"A|B|C+|C|D|E\",\"Content\":\"...\",\"Conciseness & Clarity\":\"...\",\"Genre & Style\":\"...\",\"Organisation & Layout\":\"...\",\"Language Resource\":\"...\"},\n\"overall_band\":\"A|B|C+|C|D|E\",\n\"corrections\":[{\"wrong\":\"exact phrase from the letter\",\"right\":\"corrected phrase\",\"why\":\"short reason\"}],\n\"weak_spots\":[\"...short note...\"],\n\"model_rewrite\":\"the candidate's own letter rewritten to Grade B/A standard, keeping their content\"}";};
+function aiCall(prompt,imageB64,cb){
+ var parts=[]; if(imageB64)parts.push({inline_data:{mime_type:"image/jpeg",data:imageB64}}); parts.push({text:prompt});
+ var body={contents:[{parts:parts}],generationConfig:{responseMimeType:"application/json"}};
+ if(CFG.PROXY){
+  fetch(CFG.PROXY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'evaluate',tok:localStorage.oetw_tok||'',payload:body})})
+   .then(function(r){return r.json()}).then(function(d){
+     if(d&&d.ok){cb(null,d.result)}else cb(new Error((d&&d.error)||'Proxy error'))}).catch(function(e){cb(e)});
+  return;
+ }
+ var key=gkey(); if(!key){cb(new Error('NO_KEY'));return}
+ var mi=0;
+ function attempt(){
+  fetch("https://generativelanguage.googleapis.com/v1beta/models/"+CFG.MODELS[mi]+":generateContent?key="+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+   .then(function(r){return r.json()}).then(function(d){
+    if(d.error){if(mi<CFG.MODELS.length-1){mi++;attempt()}else cb(new Error(d.error.message||'API error'))}
+    else{var t=(d.candidates&&d.candidates[0]&&d.candidates[0].content.parts||[]).map(function(p){return p.text||''}).join('');cb(null,t)}})
+   .catch(function(e){if(mi<CFG.MODELS.length-1){mi++;attempt()}else cb(e)});
+ }
+ attempt();
+}
+/* ================= RENDER ================= */
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+ var app=document.getElementById('app'); app.innerHTML='';
+ if(S.tab==='practice')renderPractice(app);
+ else if(S.tab==='history')renderHistory(app);
+ else if(S.tab==='ref')renderRef(app);
+ else renderSettings(app);
+}
+function renderPractice(app){
+ if(!S.task){ // task list
+  var c=el('<div class="card"><h3>Choose a case</h3><p class="muted">10 medicine tasks. Exam timing: 5 min reading + 40 min writing.</p></div>');
+  TASKS.forEach(function(t){
+   var row=el('<div class="task-item"><div><b>'+esc(t.title)+'</b><small>'+t.type+' letter</small></div><span class="badge b-'+t.type+'">'+t.type+'</span></div>');
+   row.onclick=function(){startTask(t)};
+   c.appendChild(row);
+  });
+  app.appendChild(c);
+  return;
+ }
+ // timer bar
+ var tb=el('<div class="timerbar"><div id="tleft">--:--<span class="phase">'+(S.phase==='read'?'reading time':'writing time')+'</span></div></div>');
+ app.appendChild(tb); tick();
+ // case notes
+ var nc=el('<div class="card"><h3>Case notes \u2014 '+esc(S.task.title)+'</h3><div class="notes">'+esc(S.task.notes)+'</div></div>');
+ app.appendChild(nc);
+ // input
+ var ic=el('<div class="card"><h3>Your letter</h3></div>');
+ var ta=el('<textarea placeholder="Type your letter here\u2026 or photograph a handwritten one below.">'+esc(S.letter)+'</textarea>');
+ ta.oninput=function(){S.letter=ta.value};
+ ic.appendChild(ta);
+ var row=el('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>');
+ var cam=el('<label class="btn sec" style="padding:10px 14px;display:inline-block">\uD83D\uDCF7 Photo of handwritten letter<input type="file" accept="image/*" capture="environment" id="ph"></label>');
+ row.appendChild(cam);
+ var sub=el('<button class="btn">Finish &amp; assess</button>');
+ sub.onclick=function(){if(S.busy)return; submitLetter()};
+ row.appendChild(sub);
+ var back=el('<button class="btn warn" style="background:#8fa0b3">Back</button>');
+ back.onclick=function(){stopTimer();S.task=null;S.phase=null;S.eval=null;S.photo=null;render()};
+ row.appendChild(back);
+ ic.appendChild(row);
+ if(S.photo)ic.appendChild(el('<p class="muted" style="margin-top:8px">\u2713 Handwritten photo attached ('+Math.round(S.photo.length/1024)+' KB). It will be read and assessed.</p>'));
+ app.appendChild(ic);
+ var inp=ic.querySelector('#ph');
+ inp.onchange=function(){var f=inp.files[0];if(!f)return;shrink(f,function(b64){S.photo=b64;render()})};
+ // result
+ if(S.eval)app.appendChild(resultCard(S.eval));
+ if(S.busy)app.appendChild(el('<div class="card"><span class="spin"></span>Reading and assessing your letter\u2026 (about 10\u201330 seconds)</div>'));
+}
+function startTask(t){S.task=t;S.phase='read';S.eval=null;S.photo=null;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
+function startTimer(){stopTimer();S.timer=setInterval(tick,1000)}
+function stopTimer(){if(S.timer)clearInterval(S.timer);S.timer=null}
+function tick(){var d=document.getElementById('tleft');if(!d||!S.task){return}
+ var left=S.deadline-Date.now();
+ if(left<=0){
+  if(S.phase==='read'){S.phase='write';S.deadline=Date.now()+CFG.WRITE_MIN*60000;beep();render();return}
+  stopTimer();d.innerHTML='00:00<span class="phase">time is up - you can still submit</span>';beep();return}
+ var m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+ d.innerHTML=(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'<span class="phase">'+(S.phase==='read'?'reading time':'writing time')+'</span>';
+}
+function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop()},400)}catch(e){} if(navigator.vibrate)navigator.vibrate(200)}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var cv=document.createElement('canvas');var sc=Math.min(1,1600/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.82).split(',')[1])};img.src=r.result};r.readAsDataURL(file)}
+function submitLetter(){
+ if(!S.letter.trim()&&!S.photo){alert('Write your letter or attach a photo first.');return}
+ if(!CFG.PROXY&&!gkey()){alert('Add the AI key in Settings first (one-time setup).');show('settings',document.querySelectorAll('nav.tabs button')[3]);return}
+ S.busy=true;S.eval=null;stopTimer();render();
+ aiCall(PROMPT(S.task,!!S.photo),S.photo,function(err,txt){
+  S.busy=false;
+  if(err){S.eval={error:(err.message==='NO_KEY'?'No AI key. Add it in Settings.':('Error: '+err.message))}}
+  else{try{var clean=txt.replace(/```json|```/g,'').trim();S.eval=JSON.parse(clean);saveHistory()}catch(e){S.eval={error:'Could not read the assessment. Please try again.'}}}
+  render();
+  var rc=document.querySelector('.result-anchor');if(rc)rc.scrollIntoView({behavior:'smooth'});
+ });
+}
+function gradeColor(g){g=(g||'').replace('+','p');return{A:'#2E9E63',B:'#0F8B8D',Cp:'#E8734A',C:'#E8734A',D:'#D4506B',E:'#B71C1C'}[g]||'#5a6b7d'}
+function resultCard(ev){
+ if(ev.error)return el('<div class="card result-anchor"><h3>Assessment</h3><p>'+esc(ev.error)+'</p></div>');
+ var h='<div class="card result-anchor"><h3>Your assessment</h3><div class="overall">Overall estimate: '+esc(ev.overall_band||'-')+'</div><div class="score-grid">';
+ for(var k in (ev.scores||{})){var g=ev.scores[k];h+='<div class="score-cell" style="background:'+gradeColor(g)+'"><div class="g">'+esc(g)+'</div><div class="c">'+esc(k)+'</div></div>'}
+ h+='</div>';
+ if(ev.transcription)h+='<h4 style="margin:12px 0 4px">Transcription of your handwriting</h4><div class="notes" style="background:#F7F4FF;border-color:#D9CBF5">'+esc(ev.transcription)+'</div>';
+ if(ev.corrections&&ev.corrections.length){h+='<h4 style="margin:14px 0 6px">Corrections</h4><table class="corr"><tr><th>In your letter</th><th>Better</th><th>Why</th></tr>';
+  ev.corrections.forEach(function(c){h+='<tr><td class="w">'+esc(c.wrong)+'</td><td class="r">'+esc(c.right)+'</td><td>'+esc(c.why)+'</td></tr>'});h+='</table>'}
+ if(ev.weak_spots&&ev.weak_spots.length){h+='<div class="flagbar"><b>Your recurring spots:</b><br>'+ev.weak_spots.map(function(w){return '\u2022 '+esc(w)}).join('<br>')+'</div>'}
+ if(ev.model_rewrite)h+='<h4 style="margin:14px 0 6px">Your letter at Grade B/A level</h4><div class="rewrite">'+esc(ev.model_rewrite)+'</div>';
+ h+='</div>';
+ return el(h);
+}
+/* ================= HISTORY ================= */
+function saveHistory(){
+ var H=JSON.parse(localStorage.oetw_hist||'[]');
+ H.unshift({d:new Date().toISOString().slice(0,16).replace('T',' '),task:S.task.title,band:S.eval.overall_band||'-',scores:S.eval.scores,letter:(S.eval.transcription||S.letter).slice(0,4000)});
+ localStorage.oetw_hist=JSON.stringify(H.slice(0,50));
+}
+function renderHistory(app){
+ var H=JSON.parse(localStorage.oetw_hist||'[]');
+ var c=el('<div class="card"><h3>My letters ('+H.length+')</h3></div>');
+ if(!H.length){c.appendChild(el('<p class="muted">No assessed letters yet. Finish one in Practice.</p>'))}
+ H.forEach(function(x){
+  c.appendChild(el('<div class="hist-row"><div><b>'+esc(x.task)+'</b><br><small class="muted">'+esc(x.d)+'</small></div><span class="band">'+esc(x.band)+'</span></div>'));
+ });
+ if(H.length){
+  var clr=el('<button class="btn sec" style="margin-top:10px">Clear history</button>');
+  clr.onclick=function(){if(confirm('Delete all history on this device?')){localStorage.oetw_hist='[]';render()}};
+  c.appendChild(clr);
+ }
+ app.appendChild(c);
+}
+/* ================= REFERENCE ================= */
+function renderRef(app){
+ var c=el('<div class="card ref"><h3>Quick reference</h3></div>');
+ var h='<h4>Spelling traps</h4><table>'+REF.spelling.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td class="ok" style="color:var(--green);font-weight:600">'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
+ h+='<h4>Abbreviations</h4><table>'+REF.abbrev.map(function(p){return '<tr><td style="color:var(--navy);font-weight:600">'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
+ h+='<h4>Referral letter phrases</h4>';
+ for(var sec in REF.phrases){h+='<p style="margin:8px 0 2px"><b>'+esc(sec)+'</b></p>'+REF.phrases[sec].map(function(p){return '<span class="chip">'+esc(p)+'</span>'}).join('')}
+ h+='<h4>Sound-alikes</h4><table>'+REF.sound.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
+ h+='<h4>Lay \u2192 medical terms</h4><table>'+REF.lay.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td style="color:var(--green);font-weight:600">'+esc(p[1])+'</td></tr>'}).join('')+'</table>';
+ c.innerHTML+=h; app.appendChild(c);
+}
+/* ================= SETTINGS ================= */
+function renderSettings(app){
+ var c=el('<div class="card"><h3>Settings</h3></div>');
+ if(CFG.PROXY){c.appendChild(el('<p class="muted">This copy assesses letters through a private server connection. No key needed here.</p>'))}
+ else{
+  c.appendChild(el('<p class="muted">One-time setup: paste the AI key (kept on this device only, never uploaded anywhere else).</p>'));
+  var inp=el('<input class="setup-key" placeholder="Paste key here" value="'+esc(gkey())+'">');
+  var save=el('<button class="btn" style="margin-top:10px">Save key</button>');
+  save.onclick=function(){localStorage.oetw_key=inp.value.trim();alert('Saved on this device.');};
+  c.appendChild(inp);c.appendChild(save);
+ }
+ app.appendChild(c);
+}
+render();
+</script>
+</body>
+</html>
