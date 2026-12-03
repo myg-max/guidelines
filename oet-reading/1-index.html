@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OET Reading Trainer</title>
+<style>
+:root{--navy:#0B2A4A;--teal:#0F8B8D;--purple:#7C4DBE;--orange:#E8734A;--green:#2E9E63;--rose:#D4506B;--bg:#F2F6FB}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:#1c2b3a}
+header{background:linear-gradient(135deg,#0B2A4A,#0F8B8D);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+nav{display:flex;background:#fff;border-bottom:2px solid #e3eaf2;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:64px;padding:12px 4px;border:0;background:none;font-size:13px;font-weight:600;color:#5a6b7d;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--teal);border-color:var(--teal)}
+main{padding:14px;max-width:860px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,42,74,.07)}
+.card h3{margin:0 0 10px;font-size:16px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e3eaf2;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.item:hover{border-color:var(--teal)}.item small{color:#75859a;display:block;margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;color:#fff;white-space:nowrap}
+.pA{background:var(--teal)}.pB{background:var(--purple)}.pC{background:var(--orange)}
+button.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+button.btn.alt{background:#fff;color:var(--navy);border:2px solid #dbe5ee}button.btn.red{background:var(--rose)}
+.passage{white-space:pre-wrap;line-height:1.6;font-size:15px;background:#fbfdff;border:1px solid #e3eaf2;border-radius:10px;padding:12px;max-height:46vh;overflow:auto}
+.q{border-top:1px solid #e3eaf2;padding:10px 0}.q b{display:block;margin-bottom:6px}
+.opt{display:block;padding:8px 10px;border:1px solid #dbe5ee;border-radius:8px;margin:4px 0;cursor:pointer;font-size:14.5px}
+.opt.sel{border-color:var(--teal);background:#e8f6f6}.opt.ok{border-color:var(--green);background:#e6f5ec}.opt.bad{border-color:var(--rose);background:#fbe9ed}
+input.t,textarea.t{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin:4px 0}
+textarea.t{min-height:120px}
+#timer{position:sticky;top:46px;z-index:4;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;font-weight:700}
+#timer.low{background:var(--rose)}
+.bar{height:10px;border-radius:5px;background:#dbe5ee;margin:2px 0 8px}.bar i{display:block;height:10px;border-radius:5px;background:var(--teal)}
+.mut{color:#75859a;font-size:13px}
+</style></head><body>
+<header><h1>OET Reading Trainer</h1><p>Dr Mostafa ElGendy · private practice</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+var TABS=[["practice","Practice"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"]];
+var SAMPLE=[{id:"s1",title:"Sample: Part C style (hypertension review)",part:"C",day:0,minutes:15,
+passage:"A 2019 audit of 412 primary care patients with hypertension found that home blood pressure monitoring led to a mean reduction of 4.3 mmHg in systolic pressure at six months, compared with clinic-only monitoring. The authors caution that the benefit was largest in patients who also received a structured review of their readings by a nurse, and was not seen when readings were simply recorded and not discussed.\n\nThe audit's weakness is that patients were not randomised. Those who chose home monitoring were younger and more likely to be employed, so some of the difference may reflect better adherence in general rather than the monitoring itself.",
+questions:[{q:"What do the authors suggest about home monitoring?",options:["It works for every patient.","It helps most when readings are reviewed with a clinician.","It is no better than clinic readings.","It should replace nurse reviews."],answer:"B"},
+{q:"The writer's comment on the audit design is that",options:["the sample was too small.","the results were not statistically significant.","the groups may not be comparable.","the follow-up was too short."],answer:"C"}]}];
+var S=load("oetr_state",{results:[],mist:[],vocab:[],packs:[]});
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(){localStorage.setItem("oetr_state",JSON.stringify(S))}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var app=document.getElementById("app"),tab="practice",cur=null,tm=null;
+function sets(){return SAMPLE.concat(S.packs)}
+function nav(){var n=document.getElementById("nav");n.innerHTML="";TABS.forEach(function(t){var b=el("button",t[0]==tab?"on":"",t[1]);b.onclick=function(){stopT();cur=null;tab=t[0];render()};n.appendChild(b)})}
+function stopT(){if(tm){clearInterval(tm);tm=null}}
+function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats})[tab]()}
+function vPractice(){
+ if(cur)return vSet();
+ var c=el("div","card");c.appendChild(el("h3",0,"Reading sets"));
+ var l=sets().slice().sort(function(a,b){return (a.day||0)-(b.day||0)});
+ if(!l.length)c.appendChild(el("p","mut","No sets yet."));
+ l.forEach(function(s){var d=el("div","item"),i=el("div");i.appendChild(el("b",0,s.title));
+  var done=S.results.filter(function(r){return r.id==s.id}).slice(-1)[0];
+  i.appendChild(el("small",0,(s.day?"Day "+s.day+" · ":"")+s.minutes+" min"+(done?" · last: "+done.score+"/"+done.total:"")));
+  d.appendChild(i);d.appendChild(el("span","badge p"+s.part,"Part "+s.part));d.onclick=function(){start(s)};c.appendChild(d)});
+ app.appendChild(c);
+ var c2=el("div","card");c2.appendChild(el("p","mut","Tip: Part A is 15 minutes, Parts B and C are 45 minutes together. Timed mode ends the set when the clock runs out."));app.appendChild(c2)}
+function start(s){cur={s:s,ans:{},done:false,left:s.minutes*60,t0:Date.now(),timed:true};render();
+ tm=setInterval(function(){if(cur.done){stopT();return}cur.left--;var t=document.getElementById("tv");if(t)t.textContent=fmt(cur.left);var b=document.getElementById("timer");if(b&&cur.left<=120)b.className="low";if(cur.left<=0)finish()},1000)}
+function fmt(n){n=Math.max(0,n);return Math.floor(n/60)+":"+("0"+n%60).slice(-2)}
+function vSet(){
+ var s=cur.s,w=el("div");
+ var tb=el("div");tb.id="timer";tb.className="";var a=el("span",0,"Part "+s.part+" · "+s.title.slice(0,30));var b=el("span",0,cur.done?"Done":fmt(cur.left));b.id="tv";tb.appendChild(a);tb.appendChild(b);w.appendChild(tb);
+ var c=el("div","card");c.appendChild(el("h3",0,"Text"));var p=el("div","passage",s.passage);p.id="pass";c.appendChild(p);
+ var vb=el("button","btn alt","Save selected word to Vocab");vb.onclick=function(){var t=String(window.getSelection()).trim();if(!t||t.length>60){alert("Select a word or short phrase in the text first.");return}
+  var m=prompt("Meaning / note for: "+t,"");if(m===null)return;S.vocab.push({w:t,m:m,from:s.title,d:Date.now()});save();alert("Saved")};c.appendChild(vb);w.appendChild(c);
+ var q=el("div","card");q.appendChild(el("h3",0,"Questions"));
+ s.questions.forEach(function(x,i){var d=el("div","q");d.appendChild(el("b",0,(i+1)+". "+x.q));
+  if(x.options){x.options.forEach(function(o,j){var L="ABCDEFGH"[j];var lab=el("label","opt"+(cur.ans[i]==L?" sel":""),L+". "+o.replace(/^[A-H][\.\)]\s*/,""));
+   if(cur.done){if(L==x.answer)lab.className+=" ok";else if(cur.ans[i]==L)lab.className+=" bad"}
+   lab.onclick=function(){if(cur.done)return;cur.ans[i]=L;render()};d.appendChild(lab)})}
+  else{var inp=el("input","t");inp.value=cur.ans[i]||"";inp.placeholder="Your answer";inp.disabled=cur.done;inp.oninput=function(){cur.ans[i]=inp.value};d.appendChild(inp);
+   if(cur.done){d.appendChild(el("div","mut","Key: "+x.answer));}}
+  if(cur.done&&x.explain)d.appendChild(el("div","mut","Why: "+x.explain));
+  q.appendChild(d)});
+ if(!cur.done){var f=el("button","btn","Finish and mark");f.onclick=finish;q.appendChild(f)}
+ else{q.appendChild(el("p",0,"Score: "+cur.score+" / "+s.questions.length));
+  s.questions.forEach(function(x,i){if(!x.options&&!cur.mark[i]){var b=el("button","btn alt","Q"+(i+1)+": my answer was correct");b.onclick=function(){fixShort(i)};q.appendChild(b)}});
+  var bk=el("button","btn alt","Back");bk.onclick=function(){cur=null;render()};q.appendChild(bk)}
+ w.appendChild(q);app.appendChild(w)}
+function norm(x){return String(x||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim()}
+function finish(){if(cur.done)return;var s=cur.s;cur.done=true;stopT();cur.mark={};var sc=0;
+ s.questions.forEach(function(x,i){var ok=x.options?cur.ans[i]==x.answer:norm(cur.ans[i])==norm(x.answer);cur.mark[i]=ok;if(ok)sc++;
+  else{S.mist.push({id:s.id,title:s.title,part:s.part,q:x.q,mine:cur.ans[i]||"(blank)",key:x.answer,why:x.explain||"",d:Date.now(),fixed:false})}});
+ cur.score=sc;S.results.push({id:s.id,title:s.title,part:s.part,day:s.day||0,score:sc,total:s.questions.length,secs:Math.round((Date.now()-cur.t0)/1000),d:Date.now()});save();render()}
+function fixShort(i){var s=cur.s;cur.mark[i]=true;cur.score++;var r=S.results[S.results.length-1];r.score=cur.score;
+ for(var k=S.mist.length-1;k>=0;k--){if(S.mist[k].id==s.id&&S.mist[k].q==s.questions[i].q){S.mist.splice(k,1);break}}save();render()}
+function vMist(){var c=el("div","card");c.appendChild(el("h3",0,"Mistake tracker ("+S.mist.filter(function(m){return !m.fixed}).length+" open)"));
+ if(!S.mist.length)c.appendChild(el("p","mut","No mistakes yet."));
+ S.mist.slice().reverse().forEach(function(m){var d=el("div","q");d.appendChild(el("b",0,"Part "+m.part+" · "+m.title));d.appendChild(el("div",0,m.q));
+  d.appendChild(el("div","mut","You: "+m.mine+" · Key: "+m.key+(m.why?" · "+m.why:"")));
+  var b=el("button","btn alt",m.fixed?"Mark open":"Mark understood");b.onclick=function(){m.fixed=!m.fixed;save();render()};d.appendChild(b);c.appendChild(d)});
+ app.appendChild(c)}
+function vVocab(){var c=el("div","card");c.appendChild(el("h3",0,"Vocabulary ("+S.vocab.length+")"));
+ c.appendChild(el("p","mut","While reading, select a word in the text and press Save selected word."));
+ S.vocab.slice().reverse().forEach(function(v,i){var d=el("div","q");d.appendChild(el("b",0,v.w));d.appendChild(el("div",0,v.m||""));d.appendChild(el("div","mut","From: "+v.from));
+  var b=el("button","btn alt","Delete");b.onclick=function(){S.vocab.splice(S.vocab.length-1-i,1);save();render()};d.appendChild(b);c.appendChild(d)});
+ app.appendChild(c)}
+function vStats(){var c=el("div","card");c.appendChild(el("h3",0,"Progress"));
+ if(!S.results.length){c.appendChild(el("p","mut","Finish a set to see stats."));app.appendChild(c);return}
+ ["A","B","C"].forEach(function(p){var r=S.results.filter(function(x){return x.part==p});if(!r.length)return;
+  var sc=0,tt=0,sec=0;r.forEach(function(x){sc+=x.score;tt+=x.total;sec+=x.secs});var pc=Math.round(100*sc/tt);
+  c.appendChild(el("div",0,"Part "+p+": "+pc+"% ("+r.length+" sets, avg "+fmt(Math.round(sec/r.length))+" per set)"));var b=el("div","bar"),i=el("i");i.style.width=pc+"%";b.appendChild(i);c.appendChild(b)});
+ var open=S.mist.filter(function(m){return !m.fixed}).length;c.appendChild(el("p","mut","Open mistakes: "+open+". Weakest part is the one with the lowest % above; redo its sets from the Mistakes tab."));
+ var bk=el("button","btn alt","Export my data");bk.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="oet-reading-data.json";a.click()};c.appendChild(bk);
+ app.appendChild(c)}
+function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course sets"));
+ c.appendChild(el("p","mut","Private: the file is read in your browser and stored only on this device. Nothing is uploaded."));
+ var f=document.createElement("input");f.type="file";f.accept=".json,.txt";c.appendChild(f);
+ var ta=el("textarea","t");ta.placeholder="or paste the pack text here";c.appendChild(ta);
+ var pv=el("div","mut");c.appendChild(pv);var pend=null;
+ function parse(t){pend=null;try{var o=JSON.parse(t);if(o.app!="oetr-pack"||!Array.isArray(o.sets))throw 0;
+  var ok=o.sets.filter(function(s){return s&&typeof s.title=="string"&&typeof s.passage=="string"&&Array.isArray(s.questions)});
+  ok=ok.map(function(s,i){return {id:"p"+Date.now()+"_"+i,title:String(s.title).slice(0,120),part:"ABC".indexOf(s.part)>=0?s.part:"C",day:+s.day||0,minutes:+s.minutes||(s.part=="A"?15:20),passage:String(s.passage),
+   questions:s.questions.map(function(q){return {q:String(q.q||""),options:Array.isArray(q.options)?q.options.map(String):null,answer:String(q.answer||""),explain:String(q.explain||"")}})}});
+  pend=ok;pv.textContent=ok.length+" sets, "+ok.reduce(function(a,s){return a+s.questions.length},0)+" questions. Nothing uploaded."}catch(e){pv.textContent="Not a valid pack."}}
+ f.onchange=function(){var r=new FileReader();r.onload=function(){ta.value=r.result;parse(r.result)};r.readAsText(f.files[0])};
+ ta.oninput=function(){parse(ta.value)};
+ var b=el("button","btn","Confirm import");b.onclick=function(){if(!pend||!pend.length){alert("Nothing to import");return}S.packs=S.packs.concat(pend);save();tab="practice";render()};c.appendChild(b);
+ var d=el("button","btn alt red","Remove all imported sets");d.onclick=function(){if(confirm("Remove imported sets?")){S.packs=[];save();render()}};c.appendChild(d);
+ app.appendChild(c)}
+render();
+</script></body></html>
