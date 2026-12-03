@@ -207,5 +207,27 @@ function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course
  var d=el("button","btn alt red","Remove all imported sets");d.onclick=function(){if(confirm("Remove imported sets?")){S.packs=[];save();render()}};c.appendChild(d);
  app.appendChild(c)}
 render();
+/* help button */
+(function(){
+ var b=document.createElement("button");b.id="helpfab";b.type="button";b.textContent="?";b.setAttribute("aria-label","Ask for help");
+ b.style.cssText="position:fixed;right:14px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#0F8B8D;color:#fff;font-size:28px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:9999;cursor:pointer";
+ var t=document.createElement("div");t.id="helptoast";t.style.cssText="position:fixed;left:12px;right:12px;bottom:80px;background:#0B2A4A;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;z-index:9999;display:none";
+ function cut(x,n){x=String(x||"").replace(/\s+/g," ").trim();return x.length>n?x.slice(0,n)+"...":x}
+ function ctx(){var L=["OET Reading help"],nb=document.querySelector("nav button.on");L.push("Screen: "+cut(nb?nb.textContent:"",30));
+  try{if(cur&&cur.s){var s=cur.s;L.push("Set: "+cut(s.title,70)+" (Part "+s.part+")");
+   var a=[],un=null;s.questions.forEach(function(q,i){var v=cur.ans[i];if(v)a.push((i+1)+"="+cut(v,40));else if(un===null)un=i});
+   if(cur.done)L.push("Finished: score "+cur.score+"/"+s.questions.length);
+   if(a.length)L.push("My answers: "+a.join(", "));else L.push("(no answers yet)");
+   if(!cur.done&&un!==null)L.push("Next unanswered: Q"+(un+1)+" "+cut(s.questions[un].q,140))}
+   else if(tab=="mist"&&S.mist.length){var m=S.mist[S.mist.length-1];L.push("Latest mistake: "+cut(m.q,140));L.push("My answer: "+cut(m.mine,60)+" | key: "+cut(m.key,60))}}catch(e){}
+  return L.join("\n")}
+ b.onclick=function(){var txt=ctx();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt)}catch(e){}
+  t.textContent="Opening Telegram. If the text is empty, paste it (copied). Then paste your screenshot and send.";t.style.display="block";setTimeout(function(){t.style.display="none"},6000);
+  window.open("https://t.me/instinct_telegram_bot?text="+encodeURIComponent(txt),"_blank")};
+ document.body.appendChild(b);document.body.appendChild(t);
+ window.__helpCtx=ctx;
+})();
+
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></body></html>
