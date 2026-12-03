@@ -35,7 +35,7 @@ textarea.t{min-height:120px}
 <header><h1>OET Reading Trainer</h1><p>Dr Mostafa ElGendy · private practice</p></header>
 <nav id="nav"></nav><main id="app"></main>
 <script>
-var TABS=[["practice","Practice"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"],["common","Common mistakes"]];
+var TABS=[["practice","Practice"],["skills","Skills"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"],["common","Common mistakes"]];
 var SAMPLE=[{id:"s1",title:"Sample: Part C style (hypertension review)",part:"C",day:0,minutes:15,
 passage:"A 2019 audit of 412 primary care patients with hypertension found that home blood pressure monitoring led to a mean reduction of 4.3 mmHg in systolic pressure at six months, compared with clinic-only monitoring. The authors caution that the benefit was largest in patients who also received a structured review of their readings by a nurse, and was not seen when readings were simply recorded and not discussed.\n\nThe audit's weakness is that patients were not randomised. Those who chose home monitoring were younger and more likely to be employed, so some of the difference may reflect better adherence in general rather than the monitoring itself.",
 questions:[{q:"What do the authors suggest about home monitoring?",options:["It works for every patient.","It helps most when readings are reviewed with a clinician.","It is no better than clinic readings.","It should replace nurse reviews."],answer:"B"},
@@ -48,7 +48,7 @@ var app=document.getElementById("app"),tab="practice",cur=null,tm=null;
 function sets(){return SAMPLE.concat(S.packs)}
 function nav(){var n=document.getElementById("nav");n.innerHTML="";TABS.forEach(function(t){var b=el("button",t[0]==tab?"on":"",t[1]);b.onclick=function(){stopT();cur=null;tab=t[0];render()};n.appendChild(b)})}
 function stopT(){if(tm){clearInterval(tm);tm=null}}
-function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats,common:vCommon})[tab]()}
+function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats,common:vCommon,skills:vSkills})[tab]()}
 function vPractice(){
  if(cur)return vSet();
  var c=el("div","card");c.appendChild(el("h3",0,"Reading sets"));
@@ -59,9 +59,27 @@ function vPractice(){
   i.appendChild(el("small",0,(s.day?"Day "+s.day+" · ":"")+s.minutes+" min"+(done?" · last: "+done.score+"/"+done.total:"")));
   d.appendChild(i);d.appendChild(el("span","badge p"+s.part,"Part "+s.part));d.onclick=function(){start(s)};c.appendChild(d)});
  app.appendChild(c);
+ var pl=el("div","card");pl.appendChild(el("h3",0,"Today's plan"));plan().forEach(function(x){pl.appendChild(el("div",0,"• "+x))});
+ var q5=el("button","btn","Quick 5 minutes");q5.onclick=quick5;var mk=el("button","btn alt","Full timed mock (15 + 45 min)");mk.onclick=function(){startMock(0)};pl.appendChild(q5);pl.appendChild(mk);app.appendChild(pl);
  var c2=el("div","card");c2.appendChild(el("p","mut","Tip: Part A is 15 minutes, Parts B and C are 45 minutes together. Timed mode ends the set when the clock runs out."));app.appendChild(c2)}
-function start(s){cur={s:s,ans:{},done:false,left:s.minutes*60,t0:Date.now(),timed:true};render();
+function plan(){var out=[],by={};S.results.forEach(function(r){by[r.part]=by[r.part]||{s:0,t:0};by[r.part].s+=r.score;by[r.part].t+=r.total});
+ var w=null,wp=101;Object.keys(by).forEach(function(k){var p=100*by[k].s/by[k].t;if(p<wp){wp=p;w=k}});
+ var op=S.mist.filter(function(m){return !m.fixed}).length;
+ out.push(w?"Weakest so far: Part "+w+" ("+Math.round(wp)+"%). Do one timed Part "+w+" set.":"Do one timed set first so the plan can find your weak part.");
+ out.push(op?"Review "+Math.min(op,10)+" open mistakes (Vocab tab, flashcards).":"No open mistakes. Do a Quick 5 minutes.");
+ out.push("Skills tab: 5 paraphrase questions and 5 meaning-from-context questions.");return out}
+function quick5(){var l=sets().filter(function(s){return s.questions.length});if(!l.length)return;var s=l[Math.floor(Math.random()*l.length)];
+ start({id:s.id,title:"Quick 5: "+s.title,part:s.part,day:s.day,minutes:5,quick:true,passage:s.passage,questions:s.questions.slice(0,3)})}
+var MOCK=[{label:"Part A",parts:["A"],mins:15,n:1},{label:"Parts B and C",parts:["B","C"],mins:45,n:3}];
+function startMock(i){var m=MOCK[i],l=sets().filter(function(s){return m.parts.indexOf(s.part)>=0&&s.questions.length});
+ if(!l.length){alert("No "+m.label+" sets yet. Import the course pack first.");return}
+ l=l.sort(function(){return Math.random()-.5}).slice(0,m.n);var pas="",qs=[];
+ l.forEach(function(s){pas+="=== "+s.title+" ===\n"+s.passage+"\n\n";s.questions.forEach(function(q){var c=JSON.parse(JSON.stringify(q));c.q="["+s.title.slice(0,24)+"] "+q.q;qs.push(c)})});
+ start({id:"mock"+i,title:"Mock: "+m.label,part:m.parts[0],day:0,minutes:m.mins,passage:pas,questions:qs});
+ cur.mock={next:MOCK[i+1]?{i:i+1,label:MOCK[i+1].label}:null}}
+function start(s){cur={s:s,ans:{},qt:{},last:Date.now(),done:false,left:s.minutes*60,t0:Date.now(),timed:true};render();
  tm=setInterval(function(){if(cur.done){stopT();return}cur.left--;var t=document.getElementById("tv");if(t)t.textContent=fmt(cur.left);var b=document.getElementById("timer");if(b&&cur.left<=120)b.className="low";if(cur.left<=0)finish()},1000)}
+function tq(i){var n=Date.now();cur.qt[i]=(cur.qt[i]||0)+Math.round((n-cur.last)/1000);cur.last=n}
 function fmt(n){n=Math.max(0,n);return Math.floor(n/60)+":"+("0"+n%60).slice(-2)}
 function vSet(){
  var s=cur.s,w=el("div");
@@ -73,30 +91,38 @@ function vSet(){
  s.questions.forEach(function(x,i){var d=el("div","q");d.appendChild(el("b",0,(i+1)+". "+x.q));
   if(x.options){x.options.forEach(function(o,j){var L="ABCDEFGH"[j];var lab=el("label","opt"+(cur.ans[i]==L?" sel":""),L+". "+o.replace(/^[A-H][\.\)]\s*/,""));
    if(cur.done){if(L==x.answer)lab.className+=" ok";else if(cur.ans[i]==L)lab.className+=" bad"}
-   lab.onclick=function(){if(cur.done)return;cur.ans[i]=L;render()};d.appendChild(lab)})}
-  else{var inp=el("input","t");inp.value=cur.ans[i]||"";inp.placeholder="Your answer";inp.disabled=cur.done;inp.oninput=function(){cur.ans[i]=inp.value};d.appendChild(inp);
+   lab.onclick=function(){if(cur.done)return;tq(i);cur.ans[i]=L;render()};d.appendChild(lab)})}
+  else{var inp=el("input","t");inp.value=cur.ans[i]||"";inp.placeholder="Your answer";inp.disabled=cur.done;inp.oninput=function(){tq(i);cur.ans[i]=inp.value};d.appendChild(inp);
    if(cur.done){d.appendChild(el("div","mut","Key: "+x.answer));}}
+  if(cur.done)d.appendChild(el("div","mut","Time on this question: "+(cur.qt[i]||0)+"s"+(s.part=="A"&&(cur.qt[i]||0)>90?" (too slow for Part A: aim under 60s)":"")));
   if(cur.done&&x.explain)d.appendChild(el("div","mut","Why: "+x.explain));
   q.appendChild(d)});
  if(!cur.done){var f=el("button","btn","Finish and mark");f.onclick=finish;q.appendChild(f)}
  else{q.appendChild(el("p",0,"Score: "+cur.score+" / "+s.questions.length));
   s.questions.forEach(function(x,i){if(!x.options&&!cur.mark[i]){var b=el("button","btn alt","Q"+(i+1)+": my answer was correct");b.onclick=function(){fixShort(i)};q.appendChild(b)}});
-  var bk=el("button","btn alt","Back");bk.onclick=function(){cur=null;render()};q.appendChild(bk)}
+  var bk=el("button","btn alt","Back");bk.onclick=function(){cur=null;render()};q.appendChild(bk);
+  if(cur.mock&&cur.mock.next){var nx=el("button","btn","Next: "+cur.mock.next.label);nx.onclick=function(){startMock(cur.mock.next.i)};q.appendChild(nx)}}
  w.appendChild(q);app.appendChild(w)}
 function norm(x){return String(x||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim()}
 function finish(){if(cur.done)return;var s=cur.s;cur.done=true;stopT();cur.mark={};var sc=0;
  s.questions.forEach(function(x,i){var ok=x.options?cur.ans[i]==x.answer:norm(cur.ans[i])==norm(x.answer);cur.mark[i]=ok;if(ok)sc++;
   else{S.mist.push({id:s.id,title:s.title,part:s.part,q:x.q,mine:cur.ans[i]||"(blank)",key:x.answer,why:x.explain||"",d:Date.now(),fixed:false})}});
- cur.score=sc;S.results.push({id:s.id,title:s.title,part:s.part,day:s.day||0,score:sc,total:s.questions.length,secs:Math.round((Date.now()-cur.t0)/1000),d:Date.now()});save();render()}
+ cur.score=sc;S.results.push({mock:!!cur.mock,quick:!!s.quick,id:s.id,title:s.title,part:s.part,day:s.day||0,score:sc,total:s.questions.length,secs:Math.round((Date.now()-cur.t0)/1000),d:Date.now()});save();render()}
 function fixShort(i){var s=cur.s;cur.mark[i]=true;cur.score++;var r=S.results[S.results.length-1];r.score=cur.score;
  for(var k=S.mist.length-1;k>=0;k--){if(S.mist[k].id==s.id&&S.mist[k].q==s.questions[i].q){S.mist.splice(k,1);break}}save();render()}
+function cards(){var a=S.vocab.map(function(v){return {f:v.w,b:v.m||"(no note)"}});S.mist.filter(function(m){return !m.fixed}).forEach(function(m){a.push({f:m.q,b:"Key: "+m.key+(m.why?" - "+m.why:"")})});return a}
+function vFlash(){var c=el("div","card");var x=fc.l[fc.i];if(!x){c.appendChild(el("p",0,"Done."));var b=el("button","btn","Finish");b.onclick=function(){fc=null;render()};c.appendChild(b);app.appendChild(c);return}
+ c.appendChild(el("p","mut","Card "+(fc.i+1)+" of "+fc.l.length));c.appendChild(el("h3",0,x.f));if(fc.show)c.appendChild(el("p",0,x.b));
+ var f=el("button","btn alt",fc.show?"Hide":"Show answer");f.onclick=function(){fc.show=!fc.show;render()};c.appendChild(f);
+ var n=el("button","btn","Next");n.onclick=function(){fc.i++;fc.show=false;render()};c.appendChild(n);var e=el("button","btn alt","Stop");e.onclick=function(){fc=null;render()};c.appendChild(e);app.appendChild(c)}
 function vMist(){var c=el("div","card");c.appendChild(el("h3",0,"Mistake tracker ("+S.mist.filter(function(m){return !m.fixed}).length+" open)"));
  if(!S.mist.length)c.appendChild(el("p","mut","No mistakes yet."));
  S.mist.slice().reverse().forEach(function(m){var d=el("div","q");d.appendChild(el("b",0,"Part "+m.part+" · "+m.title));d.appendChild(el("div",0,m.q));
   d.appendChild(el("div","mut","You: "+m.mine+" · Key: "+m.key+(m.why?" · "+m.why:"")));
   var b=el("button","btn alt",m.fixed?"Mark open":"Mark understood");b.onclick=function(){m.fixed=!m.fixed;save();render()};d.appendChild(b);c.appendChild(d)});
  app.appendChild(c)}
-function vVocab(){var c=el("div","card");c.appendChild(el("h3",0,"Vocabulary ("+S.vocab.length+")"));
+var fc=null;
+function vVocab(){if(fc)return vFlash();var c=el("div","card");var fb=el("button","btn","Flashcards ("+cards().length+")");fb.onclick=function(){fc={l:cards().sort(function(){return Math.random()-.5}),i:0,show:false};render()};c.appendChild(fb);c.appendChild(el("p","mut","Cards come from your saved words and your open mistakes."));app.appendChild(c);c=el("div","card");c.appendChild(el("h3",0,"Vocabulary ("+S.vocab.length+")"));
  c.appendChild(el("p","mut","While reading, select a word in the text and press Save selected word."));
  S.vocab.slice().reverse().forEach(function(v,i){var d=el("div","q");d.appendChild(el("b",0,v.w));d.appendChild(el("div",0,v.m||""));d.appendChild(el("div","mut","From: "+v.from));
   var b=el("button","btn alt","Delete");b.onclick=function(){S.vocab.splice(S.vocab.length-1-i,1);save();render()};d.appendChild(b);c.appendChild(d)});
@@ -135,6 +161,22 @@ function vCommon(){var c=el("div","card");c.appendChild(el("h3",0,"Typical pitfa
  ks.sort(function(a,b){return by[b]-by[a]}).forEach(function(k){m.appendChild(el("div",0,"Part "+k+": "+by[k]+" missed questions"))});
  var rep={};S.mist.forEach(function(x){rep[x.q]=(rep[x.q]||0)+1});Object.keys(rep).filter(function(q){return rep[q]>1}).forEach(function(q){m.appendChild(el("div","mut","Missed "+rep[q]+" times: "+q))});
  app.appendChild(m)}
+var PARA=[["The patient was reluctant to start the new medication.","The patient was unwilling to begin the new drug.","The patient was eager to begin the new drug.","The patient forgot the new drug.",0],
+["Symptoms subsided within two days.","Symptoms got worse in two days.","Symptoms eased within two days.","Symptoms appeared after two days.",1],
+["The clinic has a backlog of referrals.","The clinic has stopped taking referrals.","The clinic has a pile of referrals not yet dealt with.","The clinic sends many referrals.",1],
+["Her blood pressure has remained stable.","Her blood pressure has not changed much.","Her blood pressure has dropped.","Her blood pressure is hard to measure.",0],
+["He was advised to refrain from driving.","He was told to avoid driving.","He was told to drive carefully.","He was told to learn driving.",0]];
+var CTX=[["The rash was transient and had gone by the next morning.","lasting a short time","severe","itchy",0],
+["The surgeon was meticulous, checking every suture twice.","careless","very careful and exact","slow",1],
+["Adherence to the regimen has been poor, so the dose was simplified.","following instructions","cost","side effects",0],
+["The wound showed no sign of exacerbation after dressing.","healing","infection","worsening",2],
+["Her symptoms were insidious, developing so gradually that she ignored them.","sudden","painful","slow and hidden",2]];
+function vSkills(){var c=el("div","card");c.appendChild(el("h3",0,"Paraphrase: pick the sentence with the same meaning"));
+ PARA.forEach(function(p){c.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(c);
+ var d=el("div","card");d.appendChild(el("h3",0,"Meaning from context: what does the key word mean here?"));
+ CTX.forEach(function(p){d.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(d)}
+function quiz(q,opts,ans){var d=el("div","q");d.appendChild(el("b",0,q));var ok=opts[ans];
+ opts.map(function(o){return [Math.random(),o]}).sort(function(x,y){return x[0]-y[0]}).forEach(function(t){var l=el("label","opt",t[1]);l.onclick=function(){l.className="opt "+(t[1]==ok?"ok":"bad")};d.appendChild(l)});return d}
 function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course sets"));
  c.appendChild(el("p","mut","Private: the file is read in your browser and stored only on this device. Nothing is uploaded."));
  var f=document.createElement("input");f.type="file";f.accept=".json,.txt";c.appendChild(f);
@@ -151,4 +193,5 @@ function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course
  var d=el("button","btn alt red","Remove all imported sets");d.onclick=function(){if(confirm("Remove imported sets?")){S.packs=[];save();render()}};c.appendChild(d);
  app.appendChild(c)}
 render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script></body></html>
