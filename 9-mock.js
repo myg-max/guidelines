@@ -205,7 +205,7 @@ function submit(auto){
     else{var t=EMQ_THEMES[it.ti],s=t.stems[it.si];corr=s.a;opts=t.options;why=s.why;src=t.source;title=t.title;txt=s.q;}
     ok=(c!=null&&c===corr);
     if(it.type==='sba'){if(c!=null)sAns++;if(ok)sOk++;}else{if(c!=null)eAns++;if(ok)eOk++;}
-    rows.push({p:p,type:it.type,ok:ok,c:c,corr:corr,opts:opts,why:why,src:src,title:title,txt:txt});
+    rows.push({fk:qKey(it.type==='sba'?QUESTIONS[it.qi]:EMQ_THEMES[it.ti].stems[it.si]),p:p,type:it.type,ok:ok,c:c,corr:corr,opts:opts,why:why,src:src,title:title,txt:txt});
   }
   var sp=sOk/M.sba.length*100, ep=eOk/M.emq.length*100, w=0.4*sp+0.6*ep;
   M={mode:'results',label:M.label,rows:rows,sOk:sOk,eOk:eOk,sN:M.sba.length,eN:M.emq.length,sp:sp,ep:ep,w:w,used:used,auto:auto,unans:rows.filter(function(r){return r.c==null}).length};
@@ -222,7 +222,7 @@ function renderResults(filter){
   var shown=0;
   R.rows.forEach(function(r){
     if(filter==='wrong'&&r.ok)return; shown++;
-    h+='<div class="mk-rev"><div class="tag">'+(r.type==='sba'?'SBA':'EMQ')+' · Q'+(r.p+1)+' · '+esc(r.title)+'</div><p style="margin:6px 0">'+esc(r.txt)+'</p>'
+    h+='<div class="mk-rev" data-fk="'+r.fk+'"><div class="tag">'+(r.type==='sba'?'SBA':'EMQ')+' · Q'+(r.p+1)+' · '+esc(r.title)+'</div><p style="margin:6px 0">'+esc(r.txt)+'</p>'
      +'<div class="'+(r.ok?'yes':'no')+'">'+(r.c==null?'Not answered':'Your answer: '+(r.type==='sba'?'ABCDE':'ABCDEFGHIJKL')[r.c]+'. '+esc(r.opts[r.c]))+'</div>'
      +(r.ok?'':'<div class="yes">Correct: '+(r.type==='sba'?'ABCDE':'ABCDEFGHIJKL')[r.corr]+'. '+esc(r.opts[r.corr])+'</div>')
      +'<p class="mk-sub" style="margin-top:6px">'+lin(r.why)+'</p><div class="mk-meta">Source: '+linSrc(r.src)+'</div></div>';
