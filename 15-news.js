@@ -3,7 +3,7 @@ window.QB_NEWS={
   id:'p1-launch-1',
   title:"What's new",
   lines:[
-    'MRCOG Part 1 Question Bank is live: 582 single-best-answer questions across the basic and applied sciences, with more added over time.',
+    'MRCOG Part 1 Question Bank is live: 744 single-best-answer questions across the basic and applied sciences, with more added over time.',
     'Full-length mock papers: 100 SBA in 2.5 hours, like the real Part 1 (full plan; free plan gets one free trial of Mock Paper 1).',
     'Study notes: short original summaries of the Part 1 syllabus topics, each with its source.',
     'Star your favourite questions and practise only the starred ones. A study plan helps you pace the bank to your exam date.'
