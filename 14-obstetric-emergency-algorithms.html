@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0B2A4A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="OB Emergency" />
+    <link rel="icon" href="data:," />
+    <script>
+      (function () {
+        var manifest = { name: 'Obstetric Emergency Algorithms', short_name: 'OB Emergency', display: 'standalone', background_color: '#f4f4f2', theme_color: '#0B2A4A', start_url: '.', icons: [] };
+        var l = document.createElement('link');
+        l.rel = 'manifest';
+        l.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+        document.head.appendChild(l);
+      })();
+    </script>
+    <title>Obstetric Emergency Algorithms</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f4f2;
+        --surface: #ffffff;
+        --surface-2: #ececea;
+        --ink: #16181d;
+        --ink-2: #454a54;
+        --line: #d8d8d2;
+        --red: #b91c1c;
+        --red-dark: #7f1d1d;
+        --red-soft: #fdecec;
+        --amber: #b45309;
+        --amber-soft: #fdf3e3;
+        --teal: #0f766e;
+        --teal-soft: #e6f4f1;
+        --navy: #0B2A4A;
+        --blue: #1d4ed8;
+        --blue-soft: #e8eefc;
+        --purple: #6d28d9;
+        --purple-soft: #f0eafd;
+        --rose: #be123c;
+        --rose-soft: #fdeef1;
+        --ok: #15803d;
+        --focus: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #1a1d23;
+          --surface-2: #23262e;
+          --ink: #f2f3f5;
+          --ink-2: #b6bcc7;
+          --line: #33373f;
+          --red: #f87171;
+          --red-dark: #fca5a5;
+          --red-soft: #3a1d1d;
+          --amber: #fbbf24;
+          --amber-soft: #3a2d14;
+          --teal: #2dd4bf;
+          --teal-soft: #14332f;
+          --navy: #9fc3e8;
+          --blue: #93c5fd;
+          --blue-soft: #1c2a4a;
+          --purple: #c4b5fd;
+          --purple-soft: #2c2145;
+          --rose: #fda4af;
+          --rose-soft: #3d1a24;
+          --ok: #4ade80;
+          --focus: #93c5fd;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      button { font: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible, label.step:focus-within {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- Home ---------- */
+      .home-head { padding: 10px 2px 18px; }
+      .home-head h1 {
+        font-size: clamp(1.7rem, 6vw, 2.4rem);
+        line-height: 1.12;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+      }
+      .home-head .ar {
+        font-size: 1.15rem;
+        color: var(--ink-2);
+        margin: 0 0 10px;
+      }
+      .home-head p.lede { margin: 0; color: var(--ink-2); max-width: 34rem; }
+      .home-head p.lede strong { color: var(--ink); }
+
+      .em-list { display: grid; gap: 14px; margin-top: 6px; }
+      @media (min-width: 640px) { .em-list { grid-template-columns: 1fr 1fr; } }
+      .em-card {
+        display: block; width: 100%; text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-top: 8px solid var(--c, var(--red));
+        border-radius: 10px;
+        padding: 18px 18px 16px;
+        color: var(--ink);
+        min-height: 44px;
+      }
+      .em-card:active { background: var(--surface-2); }
+      .em-card .tag {
+        display: inline-block;
+        font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--c, var(--red));
+        margin-bottom: 6px;
+      }
+      .em-card h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; }
+      .em-card .ar-name { margin: 2px 0 0; font-size: 1.05rem; color: var(--ink-2); }
+      .em-card .first { margin: 12px 0 0; font-size: 0.95rem; color: var(--ink-2); }
+      .em-card .first strong { color: var(--ink); }
+      .em-card .meta {
+        margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        font-size: 0.85rem; color: var(--ink-2);
+      }
+      .em-card .go { font-weight: 800; color: var(--c, var(--red)); font-size: 1rem; white-space: nowrap; }
+
+      .home-note {
+        margin-top: 22px; font-size: 0.9rem; color: var(--ink-2);
+        border-top: 1px solid var(--line); padding-top: 14px;
+      }
+
+      /* ---------- Algorithm view ---------- */
+      .algo-bar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        margin: 0 -16px; padding: 10px 16px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .algo-bar .row { display: flex; align-items: center; gap: 10px; }
+      .back-btn {
+        flex: 0 0 auto;
+        min-height: 44px; min-width: 44px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .algo-title { flex: 1 1 auto; min-width: 0; }
+      .algo-title h2 { margin: 0; font-size: 1.25rem; line-height: 1.15; }
+      .algo-title .ref { font-size: 0.8rem; color: var(--ink-2); }
+      .timer {
+        flex: 0 0 auto; text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .timer .t {
+        font-size: 1.5rem; font-weight: 800; line-height: 1;
+        color: var(--c, var(--red));
+      }
+      .timer .lbl { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+      .progress-track {
+        height: 8px; border-radius: 99px; background: var(--surface-2);
+        margin-top: 10px; overflow: hidden;
+      }
+      .progress-fill { height: 100%; width: 0%; background: var(--c, var(--red)); transition: width 0.25s ease; }
+      .progress-meta {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: 6px; font-size: 0.85rem; color: var(--ink-2);
+      }
+      .timer-btns { display: flex; gap: 6px; }
+      .timer-btns button {
+        min-height: 36px; padding: 4px 12px;
+        border-radius: 7px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600;
+      }
+
+      .recognise {
+        margin-top: 16px;
+        background: var(--soft, var(--red-soft));
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .recognise h3 { margin: 0 0 4px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c, var(--red)); }
+      .recognise p { margin: 0; font-size: 1rem; }
+
+      .call-strip {
+        margin-top: 12px;
+        border: 2px solid var(--c, var(--red));
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: var(--surface);
+        font-size: 1rem;
+      }
+      .call-strip strong { color: var(--c, var(--red)); }
+
+      .phase { margin-top: 26px; }
+      .phase > h3 {
+        margin: 0 0 10px;
+        font-size: 0.85rem; font-weight: 800;
+        letter-spacing: 0.07em; text-transform: uppercase;
+        color: var(--ink-2);
+        display: flex; align-items: baseline; gap: 8px;
+      }
+      .phase > h3 .n {
+        background: var(--c, var(--red)); color: #fff;
+        border-radius: 6px; padding: 1px 8px; font-size: 0.85rem; letter-spacing: 0;
+      }
+      @media (prefers-color-scheme: dark) { .phase > h3 .n { color: #101216; } }
+
+      .steps { display: grid; gap: 8px; }
+      label.step {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        min-height: 56px;
+        cursor: pointer;
+      }
+      label.step input {
+        flex: 0 0 auto;
+        width: 28px; height: 28px; margin: 1px 0 0;
+        accent-color: var(--c, var(--red));
+        cursor: pointer;
+      }
+      label.step .txt { flex: 1 1 auto; font-size: 1.02rem; }
+      label.step .txt .dose {
+        display: inline-block;
+        background: var(--soft, var(--red-soft));
+        color: var(--c, var(--red));
+        font-weight: 800;
+        border-radius: 6px;
+        padding: 0 7px;
+        margin: 0 1px;
+        white-space: nowrap;
+      }
+      label.step .txt .sub { display: block; margin-top: 3px; font-size: 0.9rem; color: var(--ink-2); }
+      label.step.done { opacity: 0.62; }
+      label.step.done .txt .main { text-decoration: line-through; }
+
+      .warn {
+        margin-top: 22px;
+        border: 2px solid var(--red);
+        background: var(--red-soft);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .warn h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--red-dark); text-transform: uppercase; letter-spacing: 0.06em; }
+      .warn ul { margin: 0; padding-left: 20px; }
+      .warn li { margin: 4px 0; }
+
+      .keynums { margin-top: 22px; }
+      .keynums h3 { margin: 0 0 10px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+      .keynums .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (min-width: 560px) { .keynums .grid { grid-template-columns: repeat(4, 1fr); } }
+      .knum { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+      .knum .v { font-size: 1.3rem; font-weight: 800; color: var(--c, var(--red)); line-height: 1.1; }
+      .knum .k { font-size: 0.82rem; color: var(--ink-2); margin-top: 2px; }
+
+      .algo-actions { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+      .algo-actions button, .algo-actions a {
+        min-height: 48px; padding: 10px 18px; border-radius: 9px;
+        font-weight: 700; font-size: 1rem; text-decoration: none;
+        display: inline-flex; align-items: center;
+      }
+      .btn-reset { background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+      .btn-src { background: var(--c, var(--red)); border: 1px solid var(--c, var(--red)); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-src { color: #101216; } }
+      .done-banner {
+        display: none; margin-top: 20px; padding: 14px 16px; border-radius: 10px;
+        background: var(--surface); border: 2px solid var(--ok); color: var(--ink);
+        font-weight: 700;
+      }
+      .done-banner.show { display: block; }
+
+      footer {
+        margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
+        font-size: 0.85rem; color: var(--ink-2);
+      }
+      footer .wm { font-weight: 700; color: var(--ink); }
+      footer a { color: inherit; }
+      .prov { display: block; margin-top: 3px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; color: var(--ink-2); opacity: 0.8; }
+      .alerts-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+      .alerts-row:empty { display: none; }
+      .alert-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; min-height: 36px; }
+      .alert-btn.running { border-color: var(--c, var(--red)); color: var(--c, var(--red)); font-weight: 700; }
+      .calc-box, .log-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
+      .calc-box h3, .log-panel h3 { margin: 0 0 8px; font-size: 1rem; }
+      .calc-box input { width: 90px; font: inherit; padding: 4px 6px; margin-left: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--ink); }
+      .calc-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+      .calc-row b { color: var(--c, var(--red)); white-space: nowrap; }
+      #log-list { margin: 0 0 10px; padding-left: 20px; font-size: 0.85rem; color: var(--ink-2); max-height: 180px; overflow-y: auto; }
+      #log-list:empty::before { content: 'Tick steps to build a timestamped record.'; }
+      .credit { text-align: center; margin: 18px 12px 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; letter-spacing: 0.2px; }
+      .credit b { color: var(--navy); font-weight: 700; }
+      .credit .dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--teal); margin-right: 7px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ HOME ============ -->
+      <main id="home-view">
+        <div class="home-head">
+          <h1>Obstetric Emergency Algorithms</h1>
+          <p class="ar" lang="ar" dir="rtl">خوارزميات طوارئ التوليد — خطوات عملية وقت الطارئ</p>
+          <p class="lede">Tap an emergency and work down the checklist, ticking each step as you do it. <strong>The timer starts the moment you open an algorithm.</strong> Steps follow RCOG Green-top Guidelines and NICE guidance.</p>
+        </div>
+
+        <div class="em-list" id="em-list"></div>
+
+        <p class="home-note">An aide-memoire for trained labour-ward teams. It summarises the guidelines linked on each page — your local protocol and senior clinical judgement always take precedence.</p>
+      </main>
+
+      <!-- ============ ALGORITHM ============ -->
+      <main id="algo-view" hidden>
+        <div class="algo-bar">
+          <div class="row">
+            <button class="back-btn" id="back-btn" type="button" aria-label="Back to all emergencies">← All</button>
+            <div class="algo-title">
+              <h2 id="algo-name"></h2>
+              <div class="ref" id="algo-ref"></div>
+            </div>
+            <div class="timer">
+              <div class="t" id="timer-display">00:00</div>
+              <div class="lbl">elapsed</div>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-meta">
+            <span id="progress-text">0 of 0 steps done</span>
+            <span class="timer-btns">
+              <button type="button" id="timer-toggle">Pause timer</button>
+              <button type="button" id="reset-btn">Reset checks</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="recognise" id="recognise-box">
+          <h3>Recognise it</h3>
+          <p id="recognise-text"></p>
+        </div>
+
+        <div class="call-strip" id="call-strip"></div>
+
+        <div class="alerts-row" id="alerts-row"></div>
+
+        <div id="phases"></div>
+
+        <div class="done-banner" id="done-banner">✓ Every step ticked. Keep monitoring, document times and doses, and hand over clearly.</div>
+
+        <div class="warn" id="warn-box">
+          <h3>Never do this</h3>
+          <ul id="warn-list"></ul>
+        </div>
+
+        <div class="keynums">
+          <h3>Key numbers</h3>
+          <div class="grid" id="keynums-grid"></div>
+        </div>
+
+        <div class="calc-box" id="calc-box" hidden>
+          <h3>Weight-based doses (GTG 37b)</h3>
+          <label>Mother’s weight (kg):<input type="number" id="calc-wt" min="30" max="250" step="1" inputmode="numeric" /></label>
+          <div id="calc-out"></div>
+        </div>
+
+        <div class="log-panel" id="log-panel">
+          <h3>Step log</h3>
+          <ol id="log-list"></ol>
+          <button class="btn-reset" type="button" id="export-btn">Export log as text</button>
+        </div>
+
+        <div class="algo-actions">
+          <a class="btn-src" id="src-link" href="#" target="_blank" rel="noopener">Open the full guideline ↗</a>
+          <button class="btn-reset" type="button" id="reset-btn-2">Reset checklist</button>
+        </div>
+      </main>
+
+      <footer>
+        <p>Sources: RCOG Green-top Guidelines No. 52 (postpartum haemorrhage, 2016), No. 42 (shoulder dystocia, 3rd ed. 2026), No. 50 (umbilical cord prolapse, 2014), No. 56 (maternal collapse, including amniotic fluid embolism and anaphylaxis, 2019), No. 63 (antepartum haemorrhage and abruption, 2011), No. 64 (maternal sepsis, 2nd ed. 2024), No. 45 (birth after previous caesarean birth, for uterine rupture, 2015), No. 20b (breech presentation, 2017), No. 21 (ectopic pregnancy, 2016), No. 27a (placenta praevia and accreta spectrum, 5th ed. 2026) and No. 27b (vasa praevia, 2018); NICE Guidelines NG133 (hypertension in pregnancy), NG25 (preterm labour and birth), NG137 (twin and triplet pregnancy), NG126 (ectopic pregnancy and miscarriage), NG229 (fetal monitoring in labour), NG235 (intrapartum care, including retained placenta) and NG255 (sepsis, 2025); Resuscitation Council UK anaphylaxis guideline (2021). Uterine inversion, obstructed labour and total spinal block have no dedicated RCOG/NICE guideline; items without a guideline source are tagged standard practice on the card. Every step shows its source tag.</p>
+        <p class="credit"><span class="dot"></span>Made by <b>Dr. Mostafa ElGendy</b></p>
+      </footer>
+    </div>
+
+    <script>
+      var DOSE = function (t) { return '<span class="dose">' + t + '</span>'; };
+
+      var ALGOS = [
+        {
+          id: 'pph',
+          prov: 'GTG 52 · 2016',
+          alerts: [{ label: '15 min carboprost interval', secs: 900 }],
+          tag: 'Bleeding',
+          name: 'Postpartum Haemorrhage',
+          ar: 'نزيف ما بعد الولادة',
+          ref: 'RCOG Green-top Guideline No. 52',
+          color: 'var(--red)', soft: 'var(--red-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/',
+          first: 'Call for help, rub up a contraction, oxytocin 5 IU IV.',
+          recognise: 'Blood loss of 500 ml or more after birth. Minor PPH is 500–1,000 ml; major PPH is over 1,000 ml. Visual estimation underestimates loss — weigh swabs and use a calibrated drape, and act on clinical signs, not numbers alone.',
+          call: 'Call for help now: senior midwife, senior obstetrician, anaesthetist. If major PPH — alert the haematologist, blood bank and theatre team.',
+          phases: [
+            { title: 'Resuscitate — ABCDE', steps: [
+              { t: 'Airway, breathing, circulation: assess ABCDE; give high-flow oxygen ' + DOSE('10–15 L/min') + ' by facemask if major PPH; continuous pulse, BP, respiratory rate and SpO₂ monitoring' },
+              { t: 'Two large-bore IV cannulae ' + DOSE('14 G') + '; take 20 ml blood for FBC, coagulation screen, U&E and crossmatch ' + DOSE('4 units') + ' (group & save if minor)' },
+              { t: 'Start warmed IV crystalloid, up to ' + DOSE('2 L') + ' initially, then blood; keep the woman warm; measure and record all blood loss' },
+              { t: 'Catheterise and monitor urine output hourly' }
+            ]},
+            { title: 'Stop the bleeding — uterotonics', steps: [
+              { t: 'Rub up a uterine contraction; make sure the bladder is empty' },
+              { t: 'Oxytocin ' + DOSE('5 IU') + ' by slow IV injection, may be repeated' },
+              { t: 'Ergometrine ' + DOSE('500 micrograms IM') + ' (or slow IV), avoid if hypertensive' },
+              { t: 'Oxytocin infusion ' + DOSE('40 IU in 500 ml saline at 125 ml/h') },
+              { t: 'Carboprost ' + DOSE('250 micrograms IM') + ' repeated at intervals of not less than 15 minutes, up to 8 doses; avoid in asthma. If bleeding continues after the third dose (30 minutes or more from the first), go to theatre for EUA' },
+              { t: 'Misoprostol ' + DOSE('800 micrograms sublingual') },
+              { t: 'Tranexamic acid ' + DOSE('1 g IV over 10 min') + ' in addition to uterotonics (GTG 52 suggests 0.5–1 g); a second 1 g dose if bleeding continues after 30 minutes or restarts (WOMAN trial)' }
+            ]},
+            { title: 'Find the cause — the 4 Ts', steps: [
+              { t: 'Tone: is the uterus contracted? Keep uterotonics going if atonic' },
+              { t: 'Tissue: check the placenta and membranes are complete; retained tissue → examination under anaesthesia in theatre' },
+              { t: 'Trauma: inspect cervix, vagina and perineum for tears and repair; exclude uterine inversion or rupture' },
+              { t: 'Thrombin: check coagulation results; correct coagulopathy early' }
+            ]},
+            { title: 'Escalate if bleeding continues', steps: [
+              { t: 'Bimanual uterine compression while preparing theatre; move to theatre for examination under anaesthesia' },
+              { t: 'Activate the major haemorrhage protocol: red cells and blood products. Targets (GTG 52): Hb above ' + DOSE('80 g/L') + ', fibrinogen at or above ' + DOSE('2 g/L') + ' (cryoprecipitate or fibrinogen concentrate), platelets above ' + DOSE('50 × 10⁹/L') + '; transfuse platelets while bleeding if the count is below ' + DOSE('75 × 10⁹/L') },
+              { t: 'Intrauterine balloon tamponade if atony persists' },
+              { t: 'Surgery: brace (B-Lynch) suture → stepwise uterine devascularisation / internal iliac ligation → hysterectomy. Do not delay hysterectomy if bleeding is life-threatening — involve a second consultant' },
+              { t: 'Consider uterine artery embolisation (interventional radiology) if the woman is stable enough' },
+              { t: 'After control: HDU/ICU care, document total loss, drugs, timings and the escalation timeline' }
+            ]}
+          ],
+          never: [
+            'Rely on visual estimation of blood loss — it consistently underestimates.',
+            'Delay escalation or transfusion while repeating a uterotonic that is not working.',
+            'Leave a woman with ongoing major PPH without a named senior clinician leading.'
+          ],
+          keynums: [
+            { v: '500 ml', k: 'PPH threshold — vaginal birth' },
+            { v: '>1,000 ml', k: 'Major PPH — full protocol' },
+            { v: '5 IU IV', k: 'Oxytocin bolus (slow IV)' },
+            { v: '1 g IV', k: 'Tranexamic acid; 2nd dose after 30 min if bleeding continues' }
+          ]
+        },
+        {
+          id: 'eclampsia',
+          prov: 'NG133 · 2019',
+          alerts: [],
+          tag: 'Seizure / BP',
+          name: 'Eclampsia & Severe Pre-eclampsia',
+          ar: 'تسمم الحمل والتشنجات',
+          ref: 'NICE Guideline NG133',
+          color: 'var(--amber)', soft: 'var(--amber-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng133/chapter/recommendations',
+          first: 'Protect the airway, left lateral, magnesium sulfate 4 g IV.',
+          recognise: 'A tonic-clonic seizure in a woman with pre-eclampsia — during pregnancy, labour, or after birth. Most fits are self-limiting and stop within 1–2 minutes. Severe hypertension is BP 160/110 mmHg or higher.',
+          call: 'Call for help now: senior obstetrician, anaesthetist, senior midwife and the neonatal team. Note the time the fit started.',
+          phases: [
+            { title: 'During the fit', steps: [
+              { t: 'Protect her: left lateral / recovery position, protect the airway, do not restrain her and put nothing in her mouth' },
+              { t: 'High-flow oxygen; suction available; most fits stop on their own within 1–2 minutes' },
+              { t: 'ABCDE assessment; secure IV access; continuous monitoring of BP, SpO₂, ECG and urine output' }
+            ]},
+            { title: 'Magnesium sulfate — the anticonvulsant', steps: [
+              { t: 'Loading dose: magnesium sulfate ' + DOSE('4 g IV over 5–15 min') },
+              { t: 'Maintenance infusion ' + DOSE('1 g/hour') + ' for 24 hours — or 24 hours after the last fit' },
+              { t: 'Recurrent fit: further magnesium sulfate ' + DOSE('2–4 g IV over 5–15 min') },
+              { t: 'Fits continuing despite magnesium: senior anaesthetic help — consider intubation and ventilation, ICU, and brain imaging' }
+            ]},
+            { title: 'Control severe hypertension', steps: [
+              { t: 'If BP is 160/110 or higher, treat immediately and recheck every 15–30 minutes until it falls below 160/110; the ongoing target is ' + DOSE('135/85 mmHg or less') },
+              { t: 'Labetalol first line, oral or IV (avoid in asthma); alternatives are oral nifedipine or IV hydralazine. NG133 names these drugs but not their doses, so follow local protocol' },
+              { t: 'Consider up to ' + DOSE('500 ml') + ' crystalloid before or with the first dose of IV hydralazine; otherwise no volume expansion in severe pre-eclampsia' }
+            ]},
+            { title: 'Assess, monitor, plan birth', steps: [
+              { t: 'Bloods: FBC, U&E, LFTs, coagulation — look for HELLP and DIC; group & save' },
+              { t: 'Do NOT use dexamethasone or betamethasone to treat HELLP syndrome' },
+              { t: 'Restrict fluids: total ' + DOSE('80 ml/hour') + ' including all infusions, unless there are other losses — pulmonary oedema kills' },
+              { t: 'On magnesium, monitor hourly: respiratory rate, SpO₂, patellar reflexes, urine output' },
+              { t: 'CTG once the mother is stabilised — transient fetal bradycardia during a fit usually recovers; do not rush to caesarean during the fit' },
+              { t: 'Plan birth once the mother is stabilised. Eclampsia itself is not an indication for caesarean — mode of birth by the usual obstetric indications' },
+              { t: 'Continue magnesium for 24 hours after birth or the last fit; HDU-level care and a clear fluid-balance chart' }
+            ]}
+          ],
+          never: [
+            'Use diazepam or phenytoin as an alternative to magnesium sulfate — NICE NG133 is explicit: magnesium is the drug of choice.',
+            'Give ergometrine for the third stage in a hypertensive woman.',
+            'Overload fluids — restrict to 80 ml/hour total unless there are ongoing losses.',
+            'Rush to caesarean section during the fit before the mother is stabilised.'
+          ],
+          keynums: [
+            { v: '4 g IV', k: 'Magnesium loading dose' },
+            { v: '1 g/h × 24 h', k: 'Magnesium maintenance' },
+            { v: '160/110', k: 'Severe hypertension — treat' },
+            { v: '80 ml/h', k: 'Total fluid restriction' },
+            { v: '1 g IV', k: 'Calcium gluconate 10% (10 ml over 10 min) — antidote for magnesium toxicity: stop the infusion first' }
+          ]
+        },
+        {
+          id: 'shoulder',
+          prov: 'GTG 42 · 3rd ed. 2026',
+          alerts: [{ label: '5 min head-to-body risk marker', secs: 300 }],
+          tag: 'Birth blocked',
+          name: 'Shoulder Dystocia',
+          ar: 'عسر ولادة الكتف',
+          ref: 'RCOG Green-top Guideline No. 42 (3rd ed. 2026)',
+          color: 'var(--teal)', soft: 'var(--teal-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/shoulder-dystocia-green-top-guideline-no-42/',
+          first: 'Call for help, note the time, stop pushing, stop oxytocin.',
+          recognise: 'The head has delivered but the shoulders do not follow with routine axial traction: difficulty birthing the face and chin, the head stays tightly applied to the vulva or retracts (“turtle sign”), restitution fails, the shoulders do not descend. The timer above tracks the head-to-body interval: hypoxic injury is rare under 5 minutes and rises sharply after it, so work efficiently, but 5 minutes is a risk marker, not a target.',
+          call: 'Emergency buzzer now: senior obstetrician, senior midwife help, anaesthetist and the neonatal resuscitation team. Announce clearly: “This is shoulder dystocia.” Note the time the head delivered; someone calls out the time each minute.',
+          phases: [
+            { title: 'First actions', steps: [
+              { t: 'Tell her to stop pushing; stop any oxytocin infusion (both worsen impaction)' },
+              { t: 'Flatten the bed, remove pillows from under her back, remove the bottom half of a delivery bed' },
+              { t: 'Episiotomy only if needed for vaginal access for internal manoeuvres; it does not release the shoulder and does not reduce nerve injury' }
+            ]},
+            { title: 'First-line: external manoeuvres', steps: [
+              { t: 'McRoberts: hyperflex both thighs onto her abdomen, one assistant each side, buttocks lifted off the bed. Historical success up to 90%; recent series lower, about 48–56% combined with suprapubic pressure' },
+              { t: 'Suprapubic pressure by a separate assistant from the side of the baby’s back, downward and lateral, using CPR-style hands. There is no published evidence for a rocking movement' },
+              { t: 'Assess after each manoeuvre with routine axial traction only. Do NOT wait 30 seconds per manoeuvre: if one fails, move straight to the next (2026 third edition)' }
+            ]},
+            { title: 'Second-line: internal manoeuvres', steps: [
+              { t: 'Go internal early if McRoberts and suprapubic pressure fail. Enter the whole hand posteriorly into the sacral hollow' },
+              { t: 'Internal rotation (Rubin, Woods screw): rotate the shoulders about 20 degrees into the wider oblique diameter. Reported success about 62%' },
+              { t: 'Deliver the posterior arm: grasp the baby’s wrist and withdraw the arm gently in a straight line. Reported success about 86%; humeral fracture in 2–12%' }
+            ]},
+            { title: 'All fours and third line', steps: [
+              { t: 'All fours (Gaskin): 83% success in one series; use before or after internal manoeuvres depending on her mobility, epidural and staffing' },
+              { t: 'Digital axillary traction on the posterior arm can be considered if standard manoeuvres fail' },
+              { t: 'Last resorts, senior clinician only: Zavanelli (replace the head, then caesarean; 89% in one 110-case review), cleidotomy, symphysiotomy or abdominal rescue' }
+            ]},
+            { title: 'After the birth', steps: [
+              { t: 'Neonatal team examines the baby: brachial plexus injury complicates 2.3–16% (fewer than 10% permanent); also humeral and clavicle fractures. Cord gases can look falsely reassuring, do not be reassured by normal gases' },
+              { t: 'Watch for postpartum haemorrhage (11%) and obstetric anal sphincter injury (3.8%); active third-stage management and careful perineal inspection' },
+              { t: 'Document comprehensively: times of head and body birth, every manoeuvre in order, who was present, traction used, cord gases' },
+              { t: 'Explain what happened to the parents and offer a debrief; refer any brachial plexus injury to paediatric physiotherapy before discharge' }
+            ]}
+          ],
+          never: [
+            'Apply fundal pressure: it impacts the shoulder further and risks uterine rupture.',
+            'Use any traction beyond routine axial traction; lateral or downward traction causes nerve avulsion.',
+            'Let her keep pushing or leave an oxytocin infusion running while the shoulder is impacted.',
+            'Wait 30 seconds on each manoeuvre before moving to the next (removed in the 2026 third edition).'
+          ],
+          keynums: [
+            { v: '0.6–0.7%', k: 'Incidence in large series' },
+            { v: '56 / 62 / 86%', k: 'Success: McRoberts ± suprapubic / rotation / posterior arm' },
+            { v: '5 min', k: 'Head-to-body interval: hypoxic injury rare below; risk marker, not a target' },
+            { v: '11%', k: 'PPH rate after shoulder dystocia' }
+          ]
+        },
+        {
+          id: 'cord',
+          prov: 'GTG 50 · 2014',
+          alerts: [{ label: '30 min decision-to-delivery aim', secs: 1800 }],
+          tag: 'Fetal emergency',
+          name: 'Umbilical Cord Prolapse',
+          ar: 'هبوط الحبل السري',
+          ref: 'RCOG Green-top Guideline No. 50',
+          color: 'var(--blue)', soft: 'var(--blue-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/',
+          first: 'Push the presenting part up and keep it there. Call for help.',
+          recognise: 'The cord is felt below — or beside — the presenting part after the membranes have ruptured. Suspect it whenever the fetal heart rate turns abnormal (bradycardia, variable decelerations) soon after membrane rupture, and confirm with a vaginal or speculum examination.',
+          call: 'Call for help now: senior obstetrician, anaesthetist, neonatal team and theatre. Note the time of diagnosis.',
+          phases: [
+            { title: 'Relieve compression on the cord', steps: [
+              { t: 'Keep a gloved hand in the vagina and push the presenting part up off the cord — keep it elevated continuously until birth' },
+              { t: 'Position her: knee-chest (face down), or exaggerated Sims — left lateral with head-down tilt and a pillow under the left hip' },
+              { t: 'Stop the oxytocin infusion if one is running' },
+              { t: 'Handle the cord as little as possible; handling, cold and drying provoke vasospasm. Do NOT try to replace a cord that is outside the vagina' }
+            ]},
+            { title: 'Buy time if birth will be delayed', steps: [
+              { t: 'Fill the bladder to elevate the presenting part: Foley catheter, instil ' + DOSE('500–750 ml saline') + ', then clamp — empty it immediately before birth' },
+              { t: 'Consider tocolysis while preparing for caesarean, e.g. terbutaline ' + DOSE('250 micrograms SC') + ', if the fetal heart rate remains abnormal' },
+              { t: 'Continuous fetal heart monitoring. If the fetus has died or is too preterm to survive, delivery should not be expedited (GTG 50)' }
+            ]},
+            { title: 'Deliver', steps: [
+              { t: 'Fully dilated and birth imminent? Expedite vaginal birth — assisted vaginal delivery if all criteria are met' },
+              { t: 'Otherwise: category 1 caesarean section if the fetal heart is abnormal, aiming for decision-to-delivery within ' + DOSE('30 min') + '; a category 2 caesarean may be appropriate if the fetal heart rate is normal. Keep the presenting part elevated until the baby is delivered' },
+              { t: 'Neonatal team present at the birth, prepared to resuscitate' },
+              { t: 'Document: time of diagnosis, fetal heart findings, manoeuvres used, decision-to-delivery interval; debrief the parents' }
+            ]}
+          ],
+          never: [
+            'Attempt to push the cord back above the presenting part (funic reduction).',
+            'Delay delivery to repeat examinations or transfer within the hospital without the presenting part elevated.',
+            'Handle or squeeze the cord repeatedly — it causes vasospasm and worsens fetal hypoxia.'
+          ],
+          keynums: [
+            { v: '30 min', k: 'Target decision-to-delivery interval' },
+            { v: '500–750 ml', k: 'Bladder filling volume' },
+            { v: '250 mcg SC', k: 'Terbutaline if tocolysis needed' },
+            { v: '0.1–0.6%', k: 'Of all deliveries (about 1% in breech)' }
+          ]
+        },
+        {
+          id: 'collapse',
+          prov: 'GTG 56 · 2019',
+          alerts: [{ label: '4 min: start perimortem caesarean', secs: 240 }, { label: '5 min: aim to deliver by', secs: 300 }],
+          tag: 'Cardiac arrest',
+          name: 'Maternal Collapse',
+          ar: 'انهيار الأم',
+          ref: 'RCOG Green-top Guideline No. 56',
+          color: 'var(--red)', soft: 'var(--red-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
+          first: 'Start CPR 30:2, displace the uterus to the left, call the arrest team.',
+          recognise: 'Sudden loss of consciousness with absent or abnormal breathing or no pulse, at any stage of pregnancy or up to 6 weeks after birth. The commonest causes are haemorrhage, thromboembolism, amniotic fluid embolism, sepsis and eclampsia — plus the standard reversible causes below.',
+          call: 'Call the obstetric cardiac arrest team now: senior obstetrician, anaesthetist, resuscitation team and the neonatal team. Note the time of collapse.',
+          phases: [
+            { title: 'CPR now', steps: [
+              { t: 'Start high-quality CPR ' + DOSE('30:2') + ' with compressions in the standard position; remove fetal monitoring before defibrillation' },
+              { t: 'Continuous manual left uterine displacement from ' + DOSE('20 weeks') + ' gestation (uterus at or above the umbilicus) — or a 15–30° left lateral tilt if displacement is not possible' },
+              { t: 'Defibrillate exactly as in a non-pregnant woman — same energies, same pad positions' },
+              { t: 'Adrenaline ' + DOSE('1 mg IV') + ' every 3–5 minutes, as per standard ALS' },
+              { t: 'IV or IO access above the diaphragm — drugs and fluids given below it may never reach the heart' },
+              { t: 'Early expert airway help: intubation by a skilled operator; anticipate a difficult airway and aspiration' }
+            ]},
+            { title: 'Find the reversible cause — 4 Hs and 4 Ts', steps: [
+              { t: 'Hypoxia — secure the airway and oxygenate; Hypovolaemia — this is usually haemorrhage: give blood and stop the bleeding' },
+              { t: 'Hypo/hyperkalaemia and other metabolic causes — check blood gas and electrolytes' },
+              { t: 'Hypothermia — warm her and keep her warm' },
+              { t: 'Thrombosis — pulmonary embolism: consider thrombolysis or transfer for intervention; coronary thrombosis' },
+              { t: 'Tension pneumothorax — decompress; Tamponade — pericardiocentesis (rare)' },
+              { t: 'Toxins — including local anaesthetic toxicity (give intravenous lipid emulsion) and magnesium overdose (stop the infusion, give calcium gluconate)' },
+              { t: 'Obstetric causes to hunt in parallel: haemorrhage, amniotic fluid embolism, eclampsia (and intracranial haemorrhage), sepsis, anaphylaxis' }
+            ]},
+            { title: 'Perimortem caesarean — do not wait', steps: [
+              { t: 'If there is no return of circulation by ' + DOSE('4 minutes') + ' at 20 weeks or more, start the perimortem caesarean where she lies — do NOT move her to theatre' },
+              { t: 'Aim to deliver the baby and placenta by ' + DOSE('5 minutes') + ' from collapse — emptying the uterus is done to save the mother, and improves CPR' },
+              { t: 'No anaesthetic is needed while there is no circulation; a scalpel is the only essential equipment — keep one on the resuscitation trolley' },
+              { t: 'Continue CPR throughout; use the incision that gives the fastest access' },
+              { t: 'Call the neonatal team early if birth is likely at over 22+0 weeks' },
+              { t: 'If resuscitation succeeds: transfer to theatre or ICU, give anaesthesia and sedation, control bleeding and complete the operation' }
+            ]}
+          ],
+          never: [
+            'Delay the perimortem caesarean to move her to theatre — it is done where she collapsed.',
+            'Waste time checking the fetal heart before or during resuscitation — the mother comes first.',
+            'Give IV drugs or fluids below the diaphragm during arrest.'
+          ],
+          keynums: [
+            { v: '4 min', k: 'No circulation → start perimortem caesarean' },
+            { v: '5 min', k: 'Aim to deliver by this point' },
+            { v: '≥20 wks', k: 'Uterus big enough to obstruct CPR' },
+            { v: '1 mg IV', k: 'Adrenaline every 3–5 min' }
+          ]
+        },
+        {
+          id: 'aph',
+          prov: 'GTG 63 · 2011 + GTG 52 · 2016',
+          alerts: [],
+          tag: 'Bleeding before birth',
+          name: 'Antepartum Haemorrhage',
+          ar: 'نزيف قبل الولادة',
+          ref: 'RCOG Green-top Guideline No. 63',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/',
+          first: 'Resuscitate the mother first — ABCDE, two 14 G cannulae, crossmatch 4 units.',
+          recognise: 'Bleeding from the genital tract from 24+0 weeks until birth. Placenta praevia bleeds painlessly; placental abruption is painful with a tense, “woody” uterus; vasa praevia bleeds fetal blood and presents with fetal distress. Visible loss always underestimates the true loss — abruption can be largely concealed.',
+          call: 'Call for help now: consultant obstetrician, anaesthetist and haematologist. Activate the major obstetric haemorrhage protocol if loss is over 1,000 ml or there is clinical shock.',
+          phases: [
+            { title: 'Resuscitate the mother first', steps: [
+              { t: 'ABCDE assessment; high-flow oxygen ' + DOSE('10–15 L/min') + ' by facemask' },
+              { t: 'Two large-bore IV cannulae ' + DOSE('14 G') + '; left lateral tilt; keep her warm; continuous pulse, BP and oxygen saturation monitoring' },
+              { t: 'Grade the bleed: spotting · minor ' + DOSE('<50 ml') + ' and settled · major ' + DOSE('50–1,000 ml') + ' without shock · massive ' + DOSE('>1,000 ml') + ' and/or clinical shock' },
+              { t: 'Weigh all blood loss; start warmed fluid resuscitation and move early to blood products if she is shocked' }
+            ]},
+            { title: 'Bloods and transfusion targets', steps: [
+              { t: 'Take 20 ml of blood: FBC, coagulation screen including fibrinogen, U&E, LFTs; group and crossmatch ' + DOSE('4 units') },
+              { t: 'Kleihauer test if she is RhD-negative, to size the fetomaternal haemorrhage' },
+              { t: 'Repeat FBC and coagulation through the bleed — an early normal result does not reassure' },
+              { t: 'Fresh frozen plasma ' + DOSE('12–15 ml/kg') + ' (typically 4 units if no clotting results yet) when clotting is abnormal and bleeding continues, then guided by results (GTG 52)' },
+              { t: 'Give cryoprecipitate early in abruption — keep fibrinogen at or above ' + DOSE('2 g/L') + ' per GTG 52. Pregnancy levels are normally 3.5–6.5 g/L, so a “normal” 2 g/L is already low' },
+              { t: 'Keep platelets above ' + DOSE('50 × 10⁹/L') + ' while bleeding — the transfusion trigger is ' + DOSE('75 × 10⁹/L') }
+            ]},
+            { title: 'Find the cause', steps: [
+              { t: 'Abdominal examination: uterine tone and tenderness, scar pain, lie and presentation' },
+              { t: 'Speculum examination to see the cervix and lower genital tract' },
+              { t: 'NO digital vaginal examination until ultrasound has excluded placenta praevia — it can provoke catastrophic bleeding' },
+              { t: 'Ultrasound for placental site (a normal scan does not exclude abruption)' },
+              { t: 'CTG once the mother is stable, from ' + DOSE('26 weeks') + ' — resuscitating the mother is the first fetal resuscitation' }
+            ]},
+            { title: 'Protect the fetus and plan birth', steps: [
+              { t: 'Antenatal corticosteroids if birth is likely at ' + DOSE('24+0–34+6 weeks') + '; consider at 35+0–35+6 weeks' },
+              { t: 'Magnesium sulfate for fetal neuroprotection if preterm birth is anticipated, per local protocol' },
+              { t: 'Anti-D immunoglobulin ' + DOSE('500 IU IM') + ' within ' + DOSE('72 hours') + ' if RhD-negative — more if the Kleihauer shows a fetomaternal haemorrhage over 4 ml' },
+              { t: 'Expedite birth if there is abruption with fetal distress, massive bleeding, or maternal instability — mode by placental site and clinical picture' }
+            ]}
+          ],
+          never: [
+            'Perform a digital vaginal examination before ultrasound has excluded placenta praevia.',
+            'Give tocolysis in abruption, major haemorrhage, maternal instability or fetal compromise — it is contraindicated.',
+            'Be reassured by a normal CTG (abnormal in only about 69% of abruptions) or a normal ultrasound (sensitivity for abruption only about 24%).'
+          ],
+          keynums: [
+            { v: '≥2 g/L', k: 'Keep fibrinogen at or above this (GTG 52)' },
+            { v: '12–15 ml/kg', k: 'FFP per 6 units of red cells' },
+            { v: '>50 × 10⁹/L', k: 'Platelets while bleeding (trigger 75)' },
+            { v: '500 IU IM', k: 'Anti-D within 72 h if RhD-negative' }
+          ]
+        },
+        {
+          id: 'sepsis',
+          prov: 'GTG 64 · 2nd ed. 2024 + NG255 · 2025',
+          alerts: [{ label: '1 hour Sepsis Six deadline', secs: 3600 }],
+          tag: 'Infection',
+          name: 'Sepsis in Pregnancy',
+          ar: 'الإنتان في الحمل',
+          ref: 'RCOG Green-top Guideline No. 64 (2nd ed. 2024) · NICE NG255',
+          color: 'var(--purple)', soft: 'var(--purple-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/',
+          first: 'Think sepsis — Sepsis Six within 1 hour, antibiotics within 1 hour.',
+          recognise: 'Infection plus organ dysfunction, in pregnancy or up to 6 weeks after birth. High-risk (red) signs (NG255): heart rate over 130, respiratory rate 25 or more, systolic BP 90 mmHg or less, SpO₂ below 94%, lactate 4 mmol/L or more, non-blanching rash, new confusion. Amber signs: heart rate 100–130, respiratory rate 21–24, systolic BP 91–100 mmHg, temperature below 36 °C or above 38 °C. Oliguria and severe abdominal pain also warn. Absence of fever does NOT exclude sepsis.',
+          call: 'Escalate now: senior obstetrician, anaesthetist, microbiology and critical care. Use a maternity early warning score and keep scoring her.',
+          phases: [
+            { title: 'Sepsis Six — all within 1 hour', steps: [
+              { t: '1 · Oxygen to keep SpO₂ at ' + DOSE('94–98%') },
+              { t: '2 · Blood cultures BEFORE antibiotics — but never let them delay the antibiotics' },
+              { t: '3 · IV broad-spectrum antibiotics within ' + DOSE('1 hour') + ', per local policy' },
+              { t: '4 · IV fluids: ' + DOSE('500 ml') + ' crystalloid bolus over less than 15 minutes if hypotensive or lactate is 4 mmol/L or more; reassess, repeat once if needed, and call the consultant if there is no improvement (GTG 64 also cites the Surviving Sepsis 30 ml/kg approach for septic shock)' },
+              { t: '5 · Lactate: measure now; if over 2 mmol/L remeasure to judge response; 4 mmol/L or more means escalate' },
+              { t: '6 · Urine output: catheterise and measure hourly, target ' + DOSE('0.5 ml/kg/hour') }
+            ]},
+            { title: 'Find and control the source', steps: [
+              { t: 'Cultures and swabs: urine, high vaginal, wound and throat swabs (and sputum if chest signs); FBC, CRP, U&E, LFTs, coagulation, glucose' },
+              { t: 'Examine for the source: uterus (chorioamnionitis, endometritis, retained products), wound, breasts, chest, urinary tract' },
+              { t: 'Imaging promptly as indicated — do not let it delay antibiotics' },
+              { t: 'Source control: drain any abscess, remove infected tissue, evacuate retained products; in a critically ill woman, expedite birth if it would benefit mother or baby' },
+              { t: 'Continuous fetal monitoring during labour; stabilising the mother is the best fetal treatment' }
+            ]},
+            { title: 'Escalate', steps: [
+              { t: 'Add clindamycin if group A streptococcus or toxic shock is suspected — it switches off toxin production; discuss intravenous immunoglobulin for severe invasive GAS with specialists' },
+              { t: 'Vasopressors if she stays hypotensive after fluids — target MAP ' + DOSE('≥65 mmHg') },
+              { t: 'HDU / ICU care; senior anaesthetist to plan any anaesthesia and invasive monitoring' },
+              { t: 'Reassess after every intervention; babies of mothers treated for sepsis around birth need neonatal assessment for infection' }
+            ]}
+          ],
+          never: [
+            'Wait for culture results before giving antibiotics — give them within the hour.',
+            'Delay antibiotics for imaging or transfer within the hospital.',
+            'Pour in fluids blindly — reassess each bolus; pulmonary oedema is a real risk in pregnancy.'
+          ],
+          keynums: [
+            { v: '1 hour', k: 'Sepsis Six and antibiotics within this' },
+            { v: '≥4 mmol/L', k: 'Lactate: escalate. Over 2: remeasure' },
+            { v: '500 ml', k: 'Crystalloid bolus under 15 min; repeat once, then consultant' },
+            { v: '0.5 ml/kg/h', k: 'Urine output target' }
+          ]
+        },
+        {
+          id: 'inversion',
+          prov: 'Standard practice (no RCOG/NICE guideline)',
+          alerts: [],
+          tag: 'Uterus turned out',
+          name: 'Uterine Inversion',
+          ar: 'انقلاب الرحم',
+          ref: 'No dedicated RCOG guideline — closest reference: GTG 52',
+          color: 'var(--amber)', soft: 'var(--amber-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/',
+          first: 'Stop the oxytocin, call for help, replace the uterus now — leave the placenta on.',
+          recognise: 'After birth the uterine fundus is not palpable at the umbilicus, with shock out of proportion to the visible blood loss — or a smooth mass is felt in the vagina or protrudes through the cervix or vulva. Risk factors: cord traction before placental separation, fundal pressure, uterine atony, placenta accreta, precipitate labour.',
+          call: 'Call for help now: senior obstetrician, anaesthetist and theatre team. Tell them it is an inversion — replacement gets harder with every minute of delay.',
+          phases: [
+            { title: 'Stop and resuscitate', steps: [
+              { t: 'STOP the oxytocin infusion immediately — a contracting uterus traps the inversion' },
+              { t: 'Two large-bore IV lines; fluids; crossmatch ' + DOSE('4–6 units') + '; oxygen; catheterise' },
+              { t: 'Do NOT remove a placenta that is still attached — it worsens bleeding and shock' },
+              { t: 'Do NOT massage the fundus and give no uterotonics until the uterus is replaced' }
+            ]},
+            { title: 'Replace it now — Johnson manoeuvre', steps: [
+              { t: 'Hand into the vagina, palm cupping the fundus, fingers around its edge' },
+              { t: 'Steady upward pressure through the cervix, pushing the fundus back towards the umbilicus — what went down last comes back first: cervix first, fundus last' },
+              { t: 'Once replaced, keep the hand inside for a few minutes while the uterus regains tone' },
+              { t: 'Attempt replacement immediately, in the room — do not wait for full stabilisation; delay causes oedema and a tighter cervical ring' }
+            ]},
+            { title: 'If it will not go back — relax the uterus', steps: [
+              { t: 'Terbutaline ' + DOSE('0.25 mg SC') + ' (subcutaneous)' },
+              { t: 'Or glyceryl trinitrate ' + DOSE('50–200 micrograms IV') },
+              { t: 'Note: drug doses on this card (terbutaline, GTN) are standard practice from MOET and local NHS protocols; no RCOG or NICE guideline covers uterine inversion', p: 'Standard practice' },
+              { t: 'Or transfer to theatre for halogenated general anaesthesia, which relaxes the uterus' },
+              { t: 'Hydrostatic reduction (O’Sullivan technique): run about ' + DOSE('2 litres') + ' of warm saline into the vagina with the hand or a ventouse cup sealing the introitus' },
+              { t: 'Repeat the Johnson manoeuvre once the uterus is relaxed' }
+            ]},
+            { title: 'Once replaced — and if surgery is needed', steps: [
+              { t: 'Only now give uterotonics: oxytocin ' + DOSE('5–10 IU IV') + ' then an infusion, while the hand is still inside, so the uterus contracts down onto it' },
+              { t: 'Remove the placenta once the uterus is replaced and contracted; check it is complete' },
+              { t: 'Watch for postpartum haemorrhage and treat per the PPH algorithm' },
+              { t: 'If all else fails: laparotomy — Huntington procedure (gentle traction on the cup of the inversion) or Haultain procedure (incise the cervical ring); hysterectomy only as a last resort' }
+            ]}
+          ],
+          never: [
+            'Remove the placenta before the uterus is replaced.',
+            'Give uterotonics or massage the fundus before replacement — they clamp the cervical ring onto the fundus.',
+            'Delay replacement while “stabilising” her — oedema makes a reducible inversion irreducible.'
+          ],
+          keynums: [
+            { v: '43–88%', k: 'Johnson manoeuvre success if done early' },
+            { v: '0.25 mg SC', k: 'Terbutaline to relax the uterus' },
+            { v: '50–200 mcg', k: 'GTN IV if relaxation needed' },
+            { v: '~2 L', k: 'Warm saline for hydrostatic reduction' }
+          ]
+        },
+        {
+          id: 'afe',
+          prov: 'GTG 56 · 2019 (+ standard practice items noted)',
+          alerts: [],
+          tag: 'Collapse in labour',
+          name: 'Amniotic Fluid Embolism',
+          ar: 'انسداد السائل الأمنيوسي',
+          ref: 'Covered in RCOG Green-top Guideline No. 56',
+          color: 'var(--teal)', soft: 'var(--teal-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
+          first: 'ABCDE, high-flow oxygen, early intubation — activate massive transfusion early.',
+          recognise: 'Sudden collapse during labour or shortly after birth: breathlessness and hypoxia, hypotension, sometimes seizures — then DIC and major haemorrhage. It is a clinical diagnosis; there is no test that confirms it at the bedside. It complicates roughly 1 in 20,000–40,000 deliveries and carries a high fatality rate.',
+          call: 'Call everyone now: senior obstetrician, anaesthetist, haematologist, ICU and the neonatal team. Activate the major haemorrhage protocol early.',
+          phases: [
+            { title: 'Resuscitate', steps: [
+              { t: 'ABCDE; high-flow oxygen; call for early intubation — hypoxia develops fast' },
+              { t: 'If she arrests: start CPR with left uterine displacement and follow the Maternal Collapse algorithm, including perimortem caesarean timing' },
+              { t: 'Two large-bore IV lines; bloods for FBC, coagulation and fibrinogen, crossmatch; continuous monitoring' },
+              { t: 'Treat seizures and agitation as they arise; keep her warm' }
+            ]},
+            { title: 'Massive transfusion — do not wait for results', steps: [
+              { t: 'Give blood products in a ' + DOSE('1:1:1') + ' ratio — red cells : fresh frozen plasma : platelets' },
+              { t: 'Replace fibrinogen early: cryoprecipitate or fibrinogen concentrate — keep fibrinogen at ' + DOSE('≥2 g/L') },
+              { t: 'Tranexamic acid ' + DOSE('1 g IV over 10 min') + ' as early as possible; a second 1 g dose if bleeding continues' },
+              { t: 'Keep platelets above ' + DOSE('50 × 10⁹/L') + ' and haemoglobin above ' + DOSE('70 g/L') },
+              { t: 'Point-of-care coagulation testing (e.g. ROTEM/TEG) if available, with early haematology advice' },
+              { t: 'Recombinant factor VIIa only if coagulopathy cannot be corrected by massive transfusion; outcomes were worse in AFE treated with it (GTG 56)' },
+              { t: 'Note: the 1:1:1 ratio, fibrinogen, platelet and haemoglobin targets, ECMO and the incidence figure on this card are standard practice from the obstetric literature (e.g. SMFM 2016); GTG 56 does not specify them', p: 'Standard practice' }
+            ]},
+            { title: 'Support and deliver', steps: [
+              { t: 'Vasopressors and inotropes for cardiovascular collapse and right ventricular failure; echocardiography helps guide this' },
+              { t: 'Consider ECMO early if she is refractory — discuss with the regional centre before she is too unstable to transfer' },
+              { t: 'If undelivered and in arrest at 20 weeks or more, follow the perimortem caesarean rules in the Maternal Collapse algorithm; delivery aids maternal resuscitation' },
+              { t: 'ICU care after stabilisation; document timings and products given; arrange debrief for family and team' }
+            ]}
+          ],
+          never: [
+            'Treat shock with repeated large crystalloid boluses when what she needs is blood.',
+            'Wait for coagulation results before starting transfusion — DIC in AFE moves faster than the lab.',
+            'Assume collapse in labour is “just” haemorrhage or eclampsia — AFE needs the transfusion protocol running in parallel.'
+          ],
+          keynums: [
+            { v: '≥2 g/L', k: 'Keep fibrinogen at or above this' },
+            { v: '1 g IV', k: 'Tranexamic acid over 10 min, early' },
+            { v: '>50 × 10⁹/L', k: 'Keep platelets above this' },
+            { v: '1 in 20–40k', k: 'Deliveries affected (approx.)' }
+          ]
+        },
+        {
+          id: 'rupture',
+          prov: 'GTG 45 · 2015',
+          alerts: [{ label: '18 min non-hypoxic delivery limit (1 study)', secs: 1080 }],
+          tag: 'Scar / labour',
+          name: 'Uterine Rupture',
+          ar: 'تمزق الرحم',
+          ref: 'RCOG Green-top Guideline No. 45',
+          color: 'var(--blue)', soft: 'var(--blue-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/birth-after-previous-caesarean-birth-green-top-guideline-no-45/',
+          first: 'Stop the oxytocin, call the consultant — straight to laparotomy.',
+          recognise: 'The earliest and commonest sign is a sudden prolonged fetal bradycardia. Also: constant severe abdominal pain that persists between contractions, contractions suddenly stopping, recession or loss of station of the presenting part, fetal parts easily palpable through the abdomen, vaginal bleeding, haematuria, maternal tachycardia or shock. A Bandl’s ring is a late warning of impending rupture. Risk is highest with a previous caesarean scar (VBAC), obstructed labour, and excessive oxytocin or prostaglandins. Peak incidence in labour is at 4–5 cm dilatation; one study put an upper limit of 18 minutes from suspected rupture to delivery for a non-hypoxic baby.',
+          call: 'Call for help now: consultant obstetrician, anaesthetist, theatre and the neonatal team. This is a category 1 emergency — minutes matter for the baby.',
+          phases: [
+            { title: 'Call and resuscitate', steps: [
+              { t: 'STOP the oxytocin infusion immediately' },
+              { t: 'ABCDE; two large-bore IV lines; FBC, coagulation, group and crossmatch; catheterise (blood-stained urine supports the diagnosis)' },
+              { t: 'Fluids and blood products as needed; keep her warm; continuous monitoring' },
+              { t: 'Do not be talked out of it by a recovering CTG — if rupture is suspected, act' }
+            ]},
+            { title: 'Immediate laparotomy', steps: [
+              { t: 'Emergency laparotomy / caesarean without delay — deliver the baby and placenta; the baby may be in the abdominal cavity' },
+              { t: 'Repair the uterus if the rupture is limited and repair is feasible' },
+              { t: 'Hysterectomy if the rupture is extensive, involves major vessels, or bleeding cannot be controlled' },
+              { t: 'Check bladder integrity carefully — rupture often extends into it; leave a catheter in after repair' },
+              { t: 'Broad-spectrum antibiotics per local protocol; cell salvage if available' }
+            ]},
+            { title: 'After surgery', steps: [
+              { t: 'Blood products guided by losses and results; HDU or ICU care' },
+              { t: 'Document the site and extent of rupture, repair performed, blood loss and timings' },
+              { t: 'Debrief the parents; counsel that any future pregnancy needs consultant-led care and a planned caesarean — rupture changes the plan permanently' }
+            ]}
+          ],
+          never: [
+            'Induce with prostaglandins casually in VBAC: they raise rupture risk (87 vs 29 per 10,000 in one study), so GTG 45 advises careful consideration and limiting total prostaglandin exposure.',
+            'Continue or restart oxytocin augmentation once rupture is suspected.',
+            'Delay surgery for imaging — rupture is a clinical diagnosis and the treatment is a laparotomy.'
+          ],
+          keynums: [
+            { v: '0.5%', k: 'Rupture risk in planned VBAC (1 in 200)' },
+            { v: '66–76%', k: 'Of ruptures have an abnormal CTG (GTG 45)' },
+            { v: '2–3×', k: 'Rupture risk rises with induced/augmented labour' },
+            { v: 'Cat 1', k: 'Straight to theatre — no imaging first' }
+          ]
+        },
+        {
+          id: 'obstructed',
+          prov: 'Standard teaching + NG235 · 2023',
+          alerts: [],
+          tag: 'Labour blocked',
+          name: 'Obstructed Labour',
+          ar: 'الولادة المتعسرة',
+          ref: 'No dedicated RCOG guideline. Second-stage figures from NICE NG235; other details are standard obstetric teaching',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
+          first: 'STOP the oxytocin, resuscitate — then relieve the obstruction by caesarean.',
+          recognise: 'No progress in dilatation or descent despite adequate, strong contractions — the partograph has crossed the action line. Causes: cephalopelvic disproportion, malposition or malpresentation, or soft-tissue obstruction. Signs: a tonically contracted, tender uterus; Bandl’s ring — a pathological retraction ring where the thin, stretched lower segment separates from the thick, contracted upper segment, warning of impending uterine rupture; severe caput and moulding (2+ or more); an oedematous cervix; a hot, dry vagina; maternal exhaustion, dehydration, ketosis and tachycardia; haematuria; fetal distress or meconium.',
+          call: 'Call for help now: consultant obstetrician and anaesthetist. This uterus can rupture — senior help at the bedside and theatre on standby.',
+          phases: [
+            { title: 'Resuscitate — stop the oxytocin first', steps: [
+              { t: 'STOP any oxytocin infusion immediately — augmenting an obstructed labour ruptures the uterus' },
+              { t: 'IV access; IV fluids ' + DOSE('1–3 L crystalloid over 6 h') + ' to correct dehydration and ketosis' },
+              { t: 'Pass an indwelling bladder catheter — record urine output and any haematuria' },
+              { t: 'Broad-spectrum antibiotics if labour or rupture of membranes has been prolonged' },
+              { t: 'Analgesia; continuous CTG; bloods including group & save or crossmatch' }
+            ]},
+            { title: 'Relieve the obstruction', steps: [
+              { t: 'Live fetus: caesarean section. Beware an impacted head — use disimpaction techniques: a fetal pillow, or push-up / pull methods, with an assistant’s hand from below' },
+              { t: 'Fetus has died and conditions allow: a destructive procedure only by a skilled, experienced provider — otherwise caesarean section' },
+              { t: 'Uterus has ruptured: emergency laparotomy — follow the Uterine Rupture algorithm' }
+            ]},
+            { title: 'After delivery — protect the bladder', steps: [
+              { t: 'Keep the indwelling catheter in for ' + DOSE('7–14 days') + ' on continuous free drainage — this is what prevents a vesicovaginal fistula' },
+              { t: 'Continue antibiotics; watch for postpartum haemorrhage and sepsis' },
+              { t: 'Watch for vesicovaginal or rectovaginal fistula — leaking urine or stool per vaginam — in the days after birth' },
+              { t: 'Debrief and counsel her, including planning for any future pregnancy' }
+            ]}
+          ],
+          never: [
+            'Augment with oxytocin once obstruction is confirmed — it ruptures the uterus.',
+            'Apply fundal pressure.',
+            'Attempt instrumental vaginal delivery when the head is unengaged and obstruction is present.'
+          ],
+          keynums: [
+            { v: '18–24 h', k: 'Total labour beyond this is prolonged (teaching figure, not NG235); act when the partograph action line is crossed' },
+            { v: '3 h / 2 h', k: 'Birth expected within this from the active second stage — nulliparous / multiparous (NG235)' },
+            { v: '7–14 days', k: 'Continuous bladder drainage after delivery, to prevent fistula' },
+            { v: 'Bandl’s ring', k: 'Pathological retraction ring = impending uterine rupture' }
+          ]
+        },
+        {
+          id: 'retained',
+          prov: 'NG235 · 2023',
+          alerts: [{ label: '30 min third stage (active management)', secs: 1800 }],
+          tag: 'Third stage',
+          name: 'Retained Placenta',
+          ar: 'المشيمة المحتبسة',
+          ref: 'NICE Guideline NG235 (intrapartum care)',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
+          first: 'Empty the bladder, secure IV access; theatre for manual removal if it stays.',
+          recognise: 'The placenta has not delivered within 30 minutes of the birth with active management of the third stage, or within 60 minutes with physiological management. The uterus cannot contract fully until the third stage is complete, so a retained placenta is an important cause of postpartum haemorrhage. Types: trapped placenta (separated, but the cervix is closing on it), placenta adherens (adherent but separable) and placenta accreta spectrum (invading the myometrium — see that algorithm).',
+          call: 'Call for help now: senior midwife, senior obstetrician and anaesthetist — and theatre if bleeding is significant.',
+          phases: [
+            { title: 'Initial measures', steps: [
+              { t: 'Assess vital signs and blood loss; resuscitate if she is shocked — run the Postpartum Haemorrhage algorithm in parallel' },
+              { t: 'Empty the bladder — catheterise if needed; a full bladder blocks separation and delivery of the placenta' },
+              { t: 'Secure IV access. Do NOT use umbilical vein agents, and do NOT give IV oxytocics routinely for retention; give IV oxytocics only if she is bleeding excessively (NG235)' },
+              { t: 'If she is on physiological management, change to active management if there is bleeding or the placenta is undelivered at 1 hour (NG235)' },
+              { t: 'Attempt controlled cord traction ONLY if signs of separation are present and the uterus is contracted' }
+            ]},
+            { title: 'Theatre — manual removal', steps: [
+              { t: 'If the placenta remains retained, or bleeding is significant, transfer to theatre for manual removal under regional or general anaesthesia; never explore the uterus without anaesthetic (NG235)' },
+              { t: 'One hand on the fundus to support the uterus; the other follows the cord up to the placenta, finds its edge and peels it away in one plane' },
+              { t: 'Do not dig into the myometrium — if there is no plane of cleavage, stop and think placenta accreta spectrum' },
+              { t: 'After removal, give an oxytocin infusion ' + DOSE('20–40 IU in 1 L crystalloid') + ' to maintain uterine tone (per local protocol)' },
+              { t: 'Give antibiotics per local protocol' }
+            ]},
+            { title: 'After removal', steps: [
+              { t: 'Check the placenta and membranes are complete; explore the cavity if in any doubt' },
+              { t: 'Watch for retained products, further haemorrhage and infection in the days after birth' }
+            ]}
+          ],
+          never: [
+            'Pull on the cord without signs of separation — it risks uterine inversion and a snapped cord.',
+            'Explore the uterus without anaesthesia in theatre.',
+            'Delay theatre if bleeding is heavy — resuscitate and go.'
+          ],
+          keynums: [
+            { v: '30 min', k: 'Retained — active management of third stage' },
+            { v: '60 min', k: 'Retained — physiological management' },
+            { v: '2–3%', k: 'Of vaginal births' },
+            { v: 'No routine oxytocics', k: 'IV oxytocics only if bleeding excessively (NG235)' }
+          ]
+        },
+        {
+          id: 'breech',
+          prov: 'GTG 20b · 2017',
+          alerts: [{ label: '5 min buttocks-to-head', secs: 300 }, { label: '3 min umbilicus-to-head', secs: 180 }],
+          tag: 'Breech birth',
+          name: 'Emergency Vaginal Breech Birth',
+          ar: 'ولادة المقعدة المهبلية الطارئة',
+          ref: 'RCOG Green-top Guideline No. 20b',
+          color: 'var(--teal)', soft: 'var(--teal-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-breech-presentation-green-top-guideline-no-20b/',
+          first: 'Hands off the breech — let it birth spontaneously; call the consultant.',
+          recognise: 'Breech presentation — buttocks or feet first — in labour; 3–4% of babies are breech at term. Vaginal breech birth is only for carefully selected cases with a skilled operator: consultant present, anaesthetist and neonatal team in the room, and facilities for immediate caesarean section. Higher-risk features where caesarean is usually advised instead: footling presentation, hyperextended neck, estimated fetal weight above 3.8 kg or below the 10th centile (GTG 20b).',
+          call: 'Call for help now: consultant obstetrician skilled in breech birth, anaesthetist and the neonatal team.',
+          phases: [
+            { title: 'Hands off the breech', steps: [
+              { t: 'The golden rule: hands off — allow spontaneous birth of the buttocks, then the legs, then the body until the lower border of the scapulae is visible' },
+              { t: 'If the legs do not deliver spontaneously, flex the knees by pressure in the popliteal fossae (Pinard manoeuvre)' },
+              { t: 'Keep the sacrum anterior throughout' },
+              { t: 'Never pull on the baby — traction deflexes and extends the head and traps it' }
+            ]},
+            { title: 'The arms', steps: [
+              { t: 'Allow the arms to birth spontaneously if they come' },
+              { t: 'If they need help, use Løvset’s manoeuvre: hold the baby by the bony prominences of the pelvis — never squeeze the abdomen — rotate the trunk 180° and sweep each arm down across the chest' }
+            ]},
+            { title: 'The aftercoming head', steps: [
+              { t: 'Let the baby hang so the shoulders and neck descend until the nape of the neck is visible — this encourages flexion of the head' },
+              { t: 'Mauriceau–Smellie–Veit manoeuvre: fingers on the maxilla (never in the mouth) to flex the head, the other hand over the shoulders pressing down on the occiput' },
+              { t: 'Alternatives: forceps applied to the aftercoming head, or the Bracht manoeuvre. Do NOT use the Burns–Marshall technique (risk of neck hyperextension, GTG 20b)' },
+              { t: 'Intervene to expedite birth if there is poor fetal condition, a delay of more than 5 minutes from buttocks to head, or more than 3 minutes from umbilicus to head (GTG 20b)' }
+            ]}
+          ],
+          never: [
+            'Pull on the breech — traction extends the head and arms and traps them.',
+            'Put fingers in the baby’s mouth — pressure belongs on the maxilla.',
+            'Squeeze the soft abdomen of the baby; hold the baby by the bony pelvis only.'
+          ],
+          keynums: [
+            { v: '3–4%', k: 'Breech presentation at term' },
+            { v: '2.0 / 1000', k: 'Perinatal mortality — planned vaginal breech birth' },
+            { v: '0.5 / 1000', k: 'Perinatal mortality — caesarean after 39 weeks' },
+            { v: '3.8 kg', k: 'Upper estimated fetal weight limit (GTG 20b)' },
+            { v: '5 / 3 min', k: 'Buttocks-to-head / umbilicus-to-head delay: intervene' }
+          ]
+        },
+        {
+          id: 'pe',
+          calc: true,
+          prov: 'GTG 37b · 2015',
+          alerts: [],
+          tag: 'Clot / VTE',
+          name: 'Acute Pulmonary Embolism',
+          ar: 'الجلطة الرئوية الحادة في الحمل',
+          ref: 'RCOG Green-top Guideline No. 37b',
+          color: 'var(--purple)', soft: 'var(--purple-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/thrombosis-and-embolism-during-pregnancy-and-the-puerperium-acute-management-green-top-guideline-no-37b/',
+          first: 'Start therapeutic LMWH on suspicion — do not wait for imaging.',
+          recognise: 'Sudden breathlessness, pleuritic chest pain, tachycardia, tachypnoea, hypoxia, haemoptysis or collapse, in pregnancy or the puerperium. Leg swelling or pain points to a deep vein thrombosis as the source. Treatment starts on clinical suspicion — imaging confirms, it does not gate-keep.',
+          call: 'Call for help now: consultant obstetrician, anaesthetist, haematologist and physician. Massive PE is a multidisciplinary emergency.',
+          phases: [
+            { title: 'Resuscitate and start treatment', steps: [
+              { t: 'ABCDE; high-flow oxygen; continuous monitoring' },
+              { t: 'Start low-molecular-weight heparin immediately on clinical suspicion — do not wait for imaging, unless treatment is strongly contraindicated' },
+              { t: 'Investigations: ECG and chest X-ray; arterial blood gas; FBC, coagulation screen, U&E and LFTs before anticoagulation' },
+              { t: 'If there are leg symptoms, compression duplex ultrasound first — a confirmed DVT means no further imaging is needed to treat' },
+              { t: 'Otherwise CT pulmonary angiography or a V/Q scan — CTPA in preference if the chest X-ray is abnormal' }
+            ]},
+            { title: 'Therapeutic LMWH — by booking weight', steps: [
+              { t: 'Enoxaparin ' + DOSE('1 mg/kg twice daily') + ' (or ' + DOSE('1.5 mg/kg once daily') + ')' },
+              { t: 'Dalteparin ' + DOSE('100 units/kg twice daily') + ' · tinzaparin ' + DOSE('175 units/kg once daily') },
+              { t: 'Continue treatment for the rest of the pregnancy, at least ' + DOSE('6 weeks postnatally') + ', and at least ' + DOSE('3 months') + ' in total' },
+              { t: 'Check anti-Xa levels only at extremes of body weight (under 50 kg, or 90 kg or more), in renal impairment, or if VTE recurs on treatment' }
+            ]},
+            { title: 'Massive, life-threatening PE', steps: [
+              { t: 'Intravenous unfractionated heparin is preferred — rapid onset, and readily adjustable if thrombolysis follows' },
+              { t: 'Arrange urgent echocardiography or CTPA within 1 hour of presentation; if massive PE with haemodynamic instability is confirmed (or in extreme circumstances), consider immediate thrombolysis as a senior multidisciplinary decision (GTG 37b)' },
+              { t: 'A temporary IVC filter can be considered peripartum for iliac vein VTE, or proven DVT with recurrent PE despite adequate anticoagulation (GTG 37b)' }
+            ]}
+          ],
+          never: [
+            'Use warfarin or a direct oral anticoagulant in pregnancy.',
+            'Delay LMWH while waiting for imaging — treat on suspicion.',
+            'Give thrombolysis for a haemodynamically stable PE.'
+          ],
+          keynums: [
+            { v: '1 mg/kg BD', k: 'Enoxaparin treatment dose' },
+            { v: '≥3 months', k: 'Minimum total treatment duration' },
+            { v: '≥6 weeks', k: 'Continue at least this long postnatally' },
+            { v: '<50 / ≥90 kg', k: 'Anti-Xa check only at weight extremes' }
+          ]
+        },
+        {
+          id: 'preterm',
+          prov: 'NG25 · 2015',
+          alerts: [],
+          tag: 'Preterm',
+          name: 'Preterm Labour & PPROM',
+          ar: 'الولادة المبكرة وانفجار الأغشية المبكر',
+          ref: 'NICE Guideline NG25',
+          color: 'var(--blue)', soft: 'var(--blue-soft)',
+          src: 'http://www.nice.org.uk/Guidance/NG25',
+          first: 'Nifedipine to buy 48 hours, steroids, magnesium — and arrange transfer.',
+          recognise: 'Regular contractions with cervical change before 37+0 weeks (preterm labour), or rupture of the membranes before 37 weeks with pooling of fluid on speculum examination (PPROM). From 30+0 weeks, assess with transvaginal cervical length (15 mm cutoff) OR fetal fibronectin (50 ng/ml cutoff), not both in combination (NG25).',
+          call: 'Call for help: senior obstetrician and the neonatal team — and start arranging in-utero transfer early if your unit cannot care for the baby.',
+          phases: [
+            { title: 'Tocolysis — buy 48 hours', steps: [
+              { t: 'Offer nifedipine at 26+0–33+6 weeks (consider at 24+0–25+6) with intact membranes when preterm labour is suspected or diagnosed, to delay birth so corticosteroids can work and in-utero transfer can happen' },
+              { t: 'Nifedipine first line: ' + DOSE('20 mg orally') + ', then ' + DOSE('10–20 mg three to four times daily') + ' (dose per standard practice; NG25 does not specify one)' },
+              { t: 'If nifedipine is contraindicated, an oxytocin receptor antagonist (atosiban): ' + DOSE('6.75 mg IV bolus') + ', then an infusion' }
+            ]},
+            { title: 'Steroids and neuroprotection', steps: [
+              { t: 'Betamethasone ' + DOSE('12 mg IM') + ' — two doses (offer at 24+0–33+6 weeks; consider at 34+0–35+6; discuss at 22+0–23+6)' },
+              { t: 'Magnesium sulfate for fetal neuroprotection: offer at 24+0–29+6 weeks, consider at 30+0–33+6, discuss at 23+0–23+6. Regimen: ' + DOSE('4 g IV bolus over 15 min') + ', then ' + DOSE('1 g/hour') + ' until birth or for 24 hours at most' }
+            ]},
+            { title: 'PPROM — antibiotics and transfer', steps: [
+              { t: 'Erythromycin ' + DOSE('250 mg orally four times daily') + ' for a maximum of 10 days, or until established labour; oral penicillin if erythromycin is not tolerated' },
+              { t: 'Arrange in-utero transfer to a unit with the right level of neonatal care' }
+            ]}
+          ],
+          never: [
+            'Give co-amoxiclav in PPROM — it is associated with neonatal necrotising enterocolitis.',
+            'Use betamimetics for tocolysis.',
+            'Delay steroids or transfer while “waiting to see”.'
+          ],
+          keynums: [
+            { v: '20 mg', k: 'Nifedipine loading dose, then 10–20 mg' },
+            { v: '12 mg IM ×2', k: 'Betamethasone course' },
+            { v: '4 g + 1 g/h', k: 'Magnesium sulfate for neuroprotection' },
+            { v: '250 mg QDS', k: 'Erythromycin in PPROM, up to 10 days' }
+          ]
+        },
+        {
+          id: 'twins',
+          prov: 'NG137 · 2019',
+          alerts: [],
+          tag: 'Twins',
+          name: 'Twin Delivery',
+          ar: 'ولادة التوائم',
+          ref: 'NICE Guideline NG137',
+          color: 'var(--amber)', soft: 'var(--amber-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng137/chapter/Recommendations',
+          first: 'Senior team, CTG on both twins, epidural offered — twin 2 is the risk.',
+          recognise: 'A twin pregnancy in labour. Know the chorionicity and the planned timing: dichorionic diamniotic (DCDA) birth from 37+0 weeks, monochorionic diamniotic (MCDA) from 36+0 weeks after corticosteroids, monochorionic monoamniotic (MCMA) at 32+0–33+6 weeks by caesarean. Vaginal birth is an option beyond 32 weeks if the pregnancy is uncomplicated, twin 1 is cephalic and there is no significant size discordance; offer caesarean if twin 1 is not cephalic (NG137).',
+          call: 'Call for help: senior obstetrician, anaesthetist and the neonatal team — two babies need two resuscitation teams.',
+          phases: [
+            { title: 'Prepare', steps: [
+              { t: 'IV access; bloods including group & save' },
+              { t: 'Continuous CTG monitoring of BOTH twins in established labour from 26+0 weeks (no intermittent auscultation)' },
+              { t: 'Offer an epidural — it makes internal manoeuvres for twin 2 far easier if they are needed' }
+            ]},
+            { title: 'Twin 1', steps: [
+              { t: 'Deliver twin 1 vaginally if cephalic' },
+              { t: 'Clamp and cut the cord — but do NOT deliver the placenta yet' },
+              { t: 'Immediately check the lie and presentation of twin 2 by palpation and ultrasound, and keep monitoring its heart' }
+            ]},
+            { title: 'Twin 2', steps: [
+              { t: 'Aim for an inter-twin interval under ' + DOSE('30 minutes') },
+              { t: 'Twin 2 cephalic: maternal effort, oxytocin and artificial rupture of membranes' },
+              { t: 'Twin 2 non-cephalic: internal podalic version with total breech extraction is preferred over caesarean when an experienced operator is available; external cephalic version is an alternative' },
+              { t: 'Watch for cord prolapse and placental abruption after twin 1 is born' }
+            ]},
+            { title: 'Third stage', steps: [
+              { t: 'Active management only, no physiological third stage: oxytocin ' + DOSE('10 IU IM') + ' (vaginal) or ' + DOSE('5 IU IV') + ' (caesarean) immediately after the last baby, before cord clamping; PPH risk is high (NG137)' },
+              { t: 'Deliver the placenta(s); take cord gases from each twin; label the cords; send the placenta(s) for histology' }
+            ]}
+          ],
+          never: [
+            'Deliver the placenta after twin 1 — twin 2 still needs it.',
+            'Leave twin 2 unmonitored between the births.',
+            'Attempt vaginal birth if twin 1 is non-cephalic.'
+          ],
+          keynums: [
+            { v: '37+0', k: 'Planned birth — DCDA twins' },
+            { v: '36+0', k: 'Planned birth — MCDA twins (after steroids)' },
+            { v: '32+0–33+6', k: 'MCMA twins — by caesarean' },
+            { v: '<30 min', k: 'Aim: inter-twin interval' }
+          ]
+        },
+        {
+          id: 'ectopic',
+          prov: 'GTG 21 · 2016 + NG126',
+          alerts: [],
+          tag: 'Early pregnancy',
+          name: 'Ruptured Ectopic Pregnancy',
+          ar: 'الحمل خارج الرحم المنفجر',
+          ref: 'RCOG Green-top Guideline No. 21 · NICE NG126',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/',
+          first: 'Two large-bore lines, crossmatch 4 units — straight to theatre, no waiting.',
+          recognise: 'A woman of reproductive age with amenorrhoea, lower abdominal pain, vaginal bleeding, shoulder-tip pain, dizziness or collapse, a positive pregnancy test and no intrauterine pregnancy on transvaginal scan. Rupture means intraperitoneal haemorrhage — it can be rapidly fatal.',
+          call: 'Call for help now: senior gynaecologist, anaesthetist, theatre and the blood bank.',
+          phases: [
+            { title: 'Resuscitate', steps: [
+              { t: 'ABCDE; high-flow oxygen; urinary catheter; nil by mouth' },
+              { t: 'Two large-bore IV lines; crystalloid first, then blood products as needed' },
+              { t: 'Bloods: FBC, coagulation screen, group and crossmatch ' + DOSE('4 units') + ', beta-hCG' }
+            ]},
+            { title: 'Theatre without delay', steps: [
+              { t: 'Do NOT wait for ultrasound, or for the blood pressure and pulse to normalise, if the diagnosis is clinically clear and she is unstable' },
+              { t: 'Laparoscopy if she is stable or moderately unstable and the expertise is available; laparotomy if she is profoundly shocked' },
+              { t: 'Salpingectomy in preference to salpingotomy when the contralateral tube is healthy (GTG 21)' },
+              { t: 'Consider salpingotomy if there are fertility-reducing factors (previous ectopic, contralateral tubal damage, previous pelvic infection or abdominal surgery); afterwards serum beta-hCG on day 7, then weekly until negative' },
+              { t: 'Always inspect the opposite tube and ovary' }
+            ]},
+            { title: 'After', steps: [
+              { t: 'Anti-D immunoglobulin for RhD-negative women having surgical management, per national protocol' },
+              { t: 'Bereavement support — she has lost a pregnancy as well as nearly bleeding to death' }
+            ]}
+          ],
+          never: [
+            'Give methotrexate for a ruptured or unstable ectopic — it is only for carefully selected stable, unruptured cases.',
+            'Delay theatre for imaging in an unstable woman.'
+          ],
+          keynums: [
+            { v: '4 units', k: 'Group and crossmatch' },
+            { v: 'Per protocol', k: 'Anti-D for RhD-negative surgical management' },
+            { v: '50 mg/m² IM', k: 'Methotrexate — stable, unruptured cases only' },
+            { v: 'Day 7, weekly', k: 'Beta-hCG after salpingotomy until negative' }
+          ]
+        },
+        {
+          id: 'accreta',
+          prov: 'GTG 27a · 5th ed. 2026',
+          alerts: [],
+          tag: 'Placenta',
+          name: 'Placenta Accreta Spectrum',
+          ar: 'المشيمة الملتصقة',
+          ref: 'RCOG Green-top Guideline No. 27a (5th ed. 2026)',
+          color: 'var(--red)', soft: 'var(--red-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a',
+          first: 'Plan in a centre of excellence — and never try to remove the placenta.',
+          recognise: 'The placenta is abnormally adherent to, or invading, the myometrium: accreta (adherent to it), increta (into it), percreta (through the serosa, possibly into bladder or bowel). Risk factors: previous caesarean birth with placenta praevia, previous uterine surgery, high parity. Suspect it antenatally on ultrasound when a low anterior placenta overlies a previous scar.',
+          call: 'This is planned multidisciplinary care: maternal-fetal medicine, senior obstetrician and anaesthetist, urology, interventional radiology, blood bank with a massive transfusion protocol, and ICU/NICU — in a centre of excellence.',
+          phases: [
+            { title: 'Plan before birth', steps: [
+              { t: 'Care in a Level III/IV centre of excellence, with maternal-fetal medicine, anaesthesia, urology, interventional radiology, a blood bank with a massive transfusion protocol, and ICU/NICU' },
+              { t: 'Planned birth at ' + DOSE('36+1–37+0 weeks') + ' after corticosteroids if she is stable (summary recommendation, GTG 27a 5th ed. 2026); earlier if bleeding or labour starts' },
+              { t: 'Counsel her explicitly: massive haemorrhage, transfusion, urinary tract injury and hysterectomy' }
+            ]},
+            { title: 'At delivery', steps: [
+              { t: 'Deliver the baby through a uterine incision distant from the placenta' },
+              { t: 'Then caesarean hysterectomy with the placenta left IN SITU — do NOT attempt to remove the placenta' },
+              { t: 'Have cell salvage and urology available; routine interventional radiology is not recommended (insufficient evidence, GTG 27a)' }
+            ]},
+            { title: 'Alternatives — specialist decision only', steps: [
+              { t: 'Leaving the placenta in situ with delayed hysterectomy' },
+              { t: 'Partial uterine resection, or uterine devascularisation — only in a specialist centre' }
+            ]}
+          ],
+          never: [
+            'Attempt to pull out an accreta placenta — removal causes catastrophic haemorrhage.',
+            'Deliver in a unit without a blood bank and senior multidisciplinary cover.'
+          ],
+          keynums: [
+            { v: '36+1–37+0', k: 'Planned birth, accreta spectrum (GTG 27a 2026 summary)' },
+            { v: 'By 37+6', k: 'Praevia without accreta: planned birth no later than (2026)' },
+            { v: 'In situ', k: 'Placenta left in place at caesarean hysterectomy' },
+            { v: 'Level III/IV', k: 'Centre of excellence with massive transfusion' }
+          ]
+        },
+        {
+          id: 'fetal',
+          prov: 'NG229 · 2022',
+          alerts: [{ label: '9 min prolonged deceleration', secs: 540 }],
+          tag: 'Fetal emergency',
+          name: 'Fetal Distress — Intrauterine Resuscitation',
+          ar: 'ضيق الجنين — الإنعاش داخل الرحم',
+          ref: 'NICE Guideline NG235 · NG229 (CTG interpretation)',
+          color: 'var(--blue)', soft: 'var(--blue-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
+          first: 'Stop the oxytocin, left lateral, check it is not the maternal pulse.',
+          recognise: 'A pathological CTG — persistent late decelerations, a prolonged bradycardia, or reduced variability — meaning the fetus is hypoxic. First check the trace is the fetal heart and not the maternal pulse. Acute bradycardia or a prolonged deceleration of 3 minutes or more: urgent obstetric review, start conservative measures and prepare for urgent birth; expedite birth if it persists 9 minutes (less if risk factors); if it recovers within 9 minutes, reassess and document all times (NG229).',
+          call: 'Call for help now: senior obstetrician, senior midwife, anaesthetist and the neonatal team — and alert theatre.',
+          phases: [
+            { title: 'Intrauterine resuscitation — while you assess', steps: [
+              { t: 'Reduce or STOP the oxytocin infusion (NG229)' },
+              { t: 'Change her position, avoiding supine (left lateral)' },
+              { t: 'Check maternal pulse, blood pressure and temperature' },
+              { t: 'Give IV fluids only if she is hypotensive or septic; for epidural-related hypotension, give fluids, turn left lateral and call the anaesthetist (NG229)' },
+              { t: 'Do NOT offer maternal facial oxygen as a conservative measure; only for maternal hypoxia or preoxygenation before anaesthesia (NG229)' }
+            ]},
+            { title: 'Acute tocolysis if needed', steps: [
+              { t: 'Terbutaline ' + DOSE('250 micrograms (0.25 mg) SC') + ' as a single dose — relaxes the uterus and relieves cord compression while theatre is prepared' }
+            ]},
+            { title: 'Decide the birth', steps: [
+              { t: 'Trace not recovering: expedite birth — category 1 caesarean (immediate threat to life), aiming for birth within ' + DOSE('30 minutes') },
+              { t: 'Verbal consent is sufficient — do not delay theatre chasing a signature' },
+              { t: 'Trace recovers: re-categorise, continue continuous monitoring, and keep reviewing' }
+            ]}
+          ],
+          never: [
+            'Continue or increase oxytocin with a pathological CTG.',
+            'Give oxygen for the fetus alone when the mother is not hypoxaemic.',
+            'Delay a category 1 caesarean for paperwork.',
+            'Offer amnioinfusion for intrauterine resuscitation (NG229).'
+          ],
+          keynums: [
+            { v: '9 min', k: 'Prolonged deceleration: expedite birth if it persists this long' },
+            { v: '250 mcg SC', k: 'Terbutaline, single dose' },
+            { v: '30 min', k: 'Category 1 caesarean — aim for birth within' },
+            { v: 'IV fluids', k: 'Only if hypotensive or septic (NG229)' }
+          ]
+        }
+        ,{
+          id: 'abruption',
+          tag: 'Bleeding before birth',
+          name: 'Placental Abruption',
+          ar: 'انفصال المشيمة',
+          prov: 'GTG 63 · 2011 + GTG 52 · 2016',
+          alerts: [],
+          ref: 'RCOG Green-top Guideline No. 63',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/',
+          first: 'Resuscitate the mother first; crossmatch early; no tocolysis.',
+          recognise: 'Painful bleeding with a tense, tender, “woody” uterus, often with contractions and an abnormal CTG. Bleeding can be largely concealed, so shock can be out of proportion to the visible loss. Risk factors: previous abruption (the strongest), pre-eclampsia, growth restriction, non-vertex presentation, trauma, smoking and cocaine. About 70% of cases occur in low-risk pregnancies.',
+          call: 'Call for help now: consultant obstetrician, anaesthetist, haematologist and the neonatal team. Activate the major obstetric haemorrhage protocol for major bleeding or shock.',
+          phases: [
+            { title: 'Resuscitate the mother first', steps: [
+              { t: 'ABCDE; high-flow oxygen; left lateral tilt; keep her warm; continuous monitoring' },
+              { t: 'Two large-bore IV cannulae ' + DOSE('14 G') + '; bloods for FBC, coagulation including fibrinogen, U&E, LFTs; crossmatch ' + DOSE('4–6 units') },
+              { t: 'Kleihauer test if she is RhD-negative' },
+              { t: 'Start warmed fluids and move early to blood products if she is shocked; watch for DIC, which abruption triggers early' }
+            ]},
+            { title: 'Assess the fetus and the bleed', steps: [
+              { t: 'CTG once the mother is stable; the CTG is abnormal in about 69% of abruptions, so a normal trace does not exclude it' },
+              { t: 'Ultrasound does NOT exclude abruption (sensitivity only about 24%); use it for placental site' },
+              { t: 'Grade the bleed and repeat FBC and coagulation; an early normal result does not reassure' },
+              { t: 'Correct coagulopathy per GTG 52: fibrinogen at or above ' + DOSE('2 g/L') + ' (cryoprecipitate early), platelets above ' + DOSE('50 × 10⁹/L') + ', FFP ' + DOSE('12–15 ml/kg') + ' guided by results' }
+            ]},
+            { title: 'Decide the birth', steps: [
+              { t: 'Expedite birth if there is fetal compromise or maternal instability; mode by gestation, presentation and clinical picture' },
+              { t: 'Vaginal birth is reasonable if the fetus has died or mother and fetus are stable and labour is advancing' },
+              { t: 'Antenatal corticosteroids if birth is likely at ' + DOSE('24+0–34+6 weeks') },
+              { t: 'No tocolysis in abruption: it is contraindicated in major haemorrhage, maternal instability or fetal compromise' }
+            ]},
+            { title: 'After the birth', steps: [
+              { t: 'Expect postpartum haemorrhage from atony and DIC; run the PPH algorithm with uterotonics ready' },
+              { t: 'HDU care, strict fluid balance, repeat bloods; debrief and document' }
+            ]}
+          ],
+          never: [
+            'Give tocolysis in abruption with major haemorrhage, maternal instability or fetal compromise.',
+            'Be reassured by a normal ultrasound or a single normal CTG.',
+            'Delay birth for imaging when there is fetal compromise or maternal instability.'
+          ],
+          keynums: [
+            { v: '~69%', k: 'Of abruptions have an abnormal CTG' },
+            { v: '~24%', k: 'Ultrasound sensitivity for abruption' },
+            { v: '≥2 g/L', k: 'Fibrinogen target (GTG 52)' },
+            { v: '70%', k: 'Of abruptions occur in low-risk pregnancies' }
+          ]
+        },
+        {
+          id: 'vasa',
+          tag: 'Bleeding before birth',
+          name: 'Vasa Praevia',
+          ar: 'الأوعية المقدمة',
+          prov: 'GTG 27b · 2018 + GTG 63 · 2011',
+          alerts: [],
+          ref: 'RCOG Green-top Guideline No. 27b',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/vasa-praevia-diagnosis-and-management-green-top-guideline-27b/',
+          first: 'Bleeding at membrane rupture plus fetal distress: category 1 caesarean now.',
+          recognise: 'Fetal vessels cross or run near the internal os, unprotected by placenta or cord (type I with velamentous cord insertion; type II between placental lobes). It bleeds FETAL blood when the membranes rupture: vaginal bleeding plus immediate fetal distress, a sinusoidal CTG or bradycardia. Prevalence about 1 in 1,200–5,000. Risk factors: low-lying placenta or praevia, bilobed or succenturiate placenta, velamentous cord insertion, assisted conception, multiple pregnancy.',
+          call: 'Call for help now: senior obstetrician, anaesthetist, theatre and the neonatal team; the baby may need an urgent transfusion.',
+          phases: [
+            { title: 'Ruptured vasa praevia: deliver now', steps: [
+              { t: 'Category 1 caesarean section without delay; every minute costs fetal blood volume' },
+              { t: 'Experienced neonatologist at the birth: the main problem is neonatal anaemia, so arrange early neonatal blood transfusion if needed (GTG 63)' },
+              { t: 'Clamp the cord as soon as possible after birth, leaving a long segment on the baby to allow umbilical arterial catheterisation (GTG 63)' },
+              { t: 'Resuscitate the mother in parallel (APH algorithm); send the placenta for pathology to confirm the diagnosis' }
+            ]},
+            { title: 'If diagnosed antenatally', steps: [
+              { t: 'Confirm persistence by transvaginal colour Doppler in the third trimester before acting on it' },
+              { t: 'Corticosteroids from ' + DOSE('32 weeks') + ' because preterm birth is likely' },
+              { t: 'Individualise hospital admission from 30–32 weeks by risk (multiple pregnancy, bleeding, threatened preterm labour); outpatient care suits asymptomatic women with a stable cervix' },
+              { t: 'Planned caesarean at ' + DOSE('34–36 weeks') + ' in asymptomatic women; caesarean without delay if membranes rupture or labour starts at a viable gestation' }
+            ]}
+          ],
+          never: [
+            'Rupture the membranes or aim for vaginal birth with a known vasa praevia.',
+            'Wait for fetal-versus-maternal blood tests when the fetus is compromised; deliver on the CTG.',
+            'Attempt tocolysis to prolong a bleeding pregnancy with ruptured vasa praevia.'
+          ],
+          keynums: [
+            { v: '34–36 wks', k: 'Planned caesarean if diagnosed (GTG 27b)' },
+            { v: '32 wks', k: 'Corticosteroids from' },
+            { v: '1/1,200–5,000', k: 'Prevalence' },
+            { v: 'Cat 1', k: 'If ruptured: immediate caesarean' }
+          ]
+        },
+        {
+          id: 'anaphylaxis',
+          tag: 'Collapse',
+          name: 'Anaphylaxis in Pregnancy',
+          ar: 'صدمة الحساسية في الحمل',
+          prov: 'GTG 56 · 2019 + Resus Council UK · 2021',
+          alerts: [{ label: '5 min: repeat IM adrenaline if no response', secs: 300 }],
+          ref: 'GTG 56 · Resuscitation Council UK 2021',
+          color: 'var(--red)', soft: 'var(--red-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
+          first: 'Adrenaline 500 micrograms IM into the thigh, left lateral, call the arrest team.',
+          recognise: 'Sudden onset and rapid progression of life-threatening airway, breathing or circulation problems, usually with skin or mucosal changes (flushing, urticaria, angioedema), after a trigger such as antibiotics, latex or anaesthetic drugs. Perioperative obstetric incidence about 1–3.5 per 100,000. No prior allergy history is needed.',
+          call: 'Call the obstetric arrest team now: anaesthetist, senior obstetrician, resuscitation team and neonatal team if undelivered.',
+          phases: [
+            { title: 'Immediate', steps: [
+              { t: 'Remove the trigger (stop the infusion or drug); lie her flat in left lateral with legs raised' },
+              { t: 'Adrenaline ' + DOSE('500 micrograms IM') + ' (0.5 ml of 1:1000) into the anterolateral thigh; IM route only' },
+              { t: 'High-flow oxygen; secure the airway early (angioedema makes it harder with time); monitoring: SpO₂, ECG, BP' },
+              { t: 'If no response after 5 minutes: repeat IM adrenaline ' + DOSE('500 micrograms') + ' and give an IV crystalloid bolus ' + DOSE('500–1000 ml') }
+            ]},
+            { title: 'Refractory or arrest', steps: [
+              { t: 'Still no improvement after two IM doses: refractory anaphylaxis, expert help, IV adrenaline infusion by specialists only' },
+              { t: 'Cardiac arrest: CPR with left uterine displacement; at 20 weeks or more follow the perimortem caesarean rules in Maternal Collapse' },
+              { t: 'Continuous fetal monitoring once the mother is stabilised; stabilising the mother is the best fetal treatment' }
+            ]},
+            { title: 'Afterwards', steps: [
+              { t: 'Mast cell tryptase: as soon as resuscitation allows, again at 1–2 hours after symptoms start, and at 24 hours' },
+              { t: 'Observe for a biphasic reaction; document the trigger and timings; arrange allergy follow-up before discharge' }
+            ]}
+          ],
+          never: [
+            'Give IV adrenaline boluses outside specialist hands; the treatment is IM adrenaline.',
+            'Delay adrenaline for antihistamines or steroids; they are not lifesaving treatment.',
+            'Let her sit or stand up suddenly; it can trigger cardiac arrest.'
+          ],
+          keynums: [
+            { v: '500 mcg IM', k: 'Adrenaline 1:1000, anterolateral thigh' },
+            { v: '5 min', k: 'Repeat IM adrenaline if no response' },
+            { v: '500–1000 ml', k: 'IV crystalloid bolus' },
+            { v: '1–3.5/100k', k: 'Perioperative obstetric incidence' }
+          ]
+        },
+        {
+          id: 'totalspinal',
+          tag: 'Anaesthetic',
+          name: 'Total / High Spinal Block',
+          ar: 'التخدير النخاعي الكامل',
+          prov: 'Standard anaesthetic practice (no RCOG/NICE guideline)',
+          alerts: [],
+          ref: 'Standard anaesthetic practice; no dedicated RCOG guideline',
+          color: 'var(--purple)', soft: 'var(--purple-soft)',
+          src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
+          first: 'Stop the infusion, 100% oxygen, left lateral tilt, call the anaesthetist.',
+          recognise: 'A rapidly rising block after spinal or epidural anaesthesia (including an accidental intrathecal epidural dose or catheter migration): tingling or weak hands and arms, difficulty breathing, a weak voice, nausea, hypotension and bradycardia, progressing to unresponsiveness and apnoea.',
+          call: 'Call for help now: anaesthetist immediately, senior obstetrician, theatre team and the neonatal team if birth is imminent.',
+          phases: [
+            { title: 'Support airway, breathing, circulation', steps: [
+              { t: 'STOP the epidural or spinal infusion' },
+              { t: '100% oxygen; full left lateral tilt; assess the airway: if compromised, apnoeic or unconscious, intubate and ventilate' },
+              { t: 'Treat hypotension: IV fluids and vasopressor boluses, phenylephrine ' + DOSE('50–100 micrograms IV') + ' or ephedrine ' + DOSE('6–9 mg IV') + ', titrated to response' },
+              { t: 'Treat bradycardia: atropine ' + DOSE('600 micrograms IV') + '; adrenaline ' + DOSE('10–100 micrograms IV') + ' in escalating boluses if severe' },
+              { t: 'Once she is intubated and stable, give sedation so she is not awake and paralysed' }
+            ]},
+            { title: 'Then', steps: [
+              { t: 'The block recedes over about 1–4 hours; keep ventilating and monitoring until it does' },
+              { t: 'Continuous fetal monitoring; delay birth unless there is fetal compromise or maternal arrest' },
+              { t: 'Cardiac arrest: CPR with left uterine displacement; at 20 weeks or more follow the perimortem caesarean rules in Maternal Collapse' },
+              { t: 'Document the drugs and doses given, block height and timings; debrief her afterwards; report the incident' }
+            ]}
+          ],
+          never: [
+            'Leave her flat on her back; aortocaval compression worsens the hypotension.',
+            'Delay intubation in an apnoeic or unconscious woman.',
+            'Rush to caesarean for a stable high block; support the mother and reassess the fetus.'
+          ],
+          keynums: [
+            { v: '1–4 h', k: 'Typical time for the block to recede' },
+            { v: '50–100 mcg', k: 'Phenylephrine IV boluses' },
+            { v: '600 mcg IV', k: 'Atropine for bradycardia' },
+            { v: '100% O₂', k: 'From the first moment' }
+          ]
+        }
+      ];
+
+      var homeView = document.getElementById('home-view');
+      var algoView = document.getElementById('algo-view');
+      var emList = document.getElementById('em-list');
+      var current = null;
+      var timerId = null, timerStart = 0, timerElapsed = 0, timerRunning = false;
+
+      ALGOS.forEach(function (a) {
+        var total = a.phases.reduce(function (n, p) { return n + p.steps.length; }, 0);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'em-card';
+        b.style.setProperty('--c', a.color);
+        b.innerHTML =
+          '<span class="tag">' + a.tag + '</span>' +
+          '<h2>' + a.name + '</h2>' +
+          '<p class="ar-name" lang="ar">' + a.ar + '</p>' +
+          '<p class="first">First move: <strong>' + a.first + '</strong></p>' +
+          '<div class="meta"><span>' + a.ref + ' · ' + total + ' steps</span><span class="go">Open →</span></div>';
+        b.addEventListener('click', function () { openAlgo(a); });
+        emList.appendChild(b);
+      });
+
+      function fmt(ms) {
+        var s = Math.floor(ms / 1000);
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+      function renderTimer() {
+        var ms = timerElapsed + (timerRunning ? (Date.now() - timerStart) : 0);
+        document.getElementById('timer-display').textContent = fmt(ms);
+      }
+      function startTimer() {
+        timerElapsed = 0; timerStart = Date.now(); timerRunning = true;
+        document.getElementById('timer-toggle').textContent = 'Pause timer';
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(renderTimer, 250);
+        renderTimer();
+      }
+      function stopTimer() {
+        timerRunning = false;
+        if (timerId) clearInterval(timerId);
+        timerId = null;
+      }
+
+      document.getElementById('timer-toggle').addEventListener('click', function () {
+        if (timerRunning) {
+          timerElapsed += Date.now() - timerStart;
+          timerRunning = false;
+          this.textContent = 'Resume timer';
+        } else {
+          timerStart = Date.now();
+          timerRunning = true;
+          this.textContent = 'Pause timer';
+        }
+        renderTimer();
+      });
+
+      function updateProgress() {
+        var boxes = algoView.querySelectorAll('label.step input[type="checkbox"]');
+        var done = 0;
+        boxes.forEach(function (b) {
+          b.closest('label.step').classList.toggle('done', b.checked);
+          if (b.checked) done++;
+        });
+        document.getElementById('progress-fill').style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + '%';
+        document.getElementById('progress-text').textContent = done + ' of ' + boxes.length + ' steps done';
+        document.getElementById('done-banner').classList.toggle('show', boxes.length > 0 && done === boxes.length);
+      }
+
+      function resetChecks() {
+        algoView.querySelectorAll('label.step input[type="checkbox"]').forEach(function (b) { b.checked = false; });
+        updateProgress();
+      }
+      document.getElementById('reset-btn').addEventListener('click', resetChecks);
+      document.getElementById('reset-btn-2').addEventListener('click', resetChecks);
+
+      function openAlgo(a) {
+        current = a;
+        stepLog = [];
+        document.getElementById('log-list').innerHTML = '';
+        algoView.style.setProperty('--c', a.color);
+        algoView.style.setProperty('--soft', a.soft);
+        document.getElementById('algo-name').textContent = a.name;
+        document.getElementById('algo-ref').textContent = a.ref + ' · ' + a.ar;
+        document.getElementById('recognise-text').textContent = a.recognise;
+        document.getElementById('call-strip').innerHTML = '<strong>☎ Call for help:</strong> ' + a.call;
+
+        var phasesEl = document.getElementById('phases');
+        phasesEl.innerHTML = '';
+        a.phases.forEach(function (p, pi) {
+          var sec = document.createElement('section');
+          sec.className = 'phase';
+          var h = document.createElement('h3');
+          h.innerHTML = '<span class="n">' + (pi + 1) + '</span> ' + p.title;
+          sec.appendChild(h);
+          var list = document.createElement('div');
+          list.className = 'steps';
+          p.steps.forEach(function (s) {
+            var lab = document.createElement('label');
+            lab.className = 'step';
+            lab.innerHTML = '<input type="checkbox" />' +
+              '<span class="txt"><span class="main">' + s.t + '</span>' +
+              (s.sub ? '<span class="sub">' + s.sub + '</span>' : '') +
+              '<span class="prov">' + (s.p || a.prov || '') + '</span></span>';
+            var cb = lab.querySelector('input');
+            cb.setAttribute('aria-label', s.t.replace(/<[^>]*>/g, ''));
+            cb.addEventListener('change', function () {
+                logStep(a, s.t, cb.checked);
+                updateProgress();
+              });
+            list.appendChild(lab);
+          });
+          sec.appendChild(list);
+          phasesEl.appendChild(sec);
+        });
+
+        var warnList = document.getElementById('warn-list');
+        warnList.innerHTML = '';
+        a.never.forEach(function (n) {
+          var li = document.createElement('li');
+          li.textContent = n;
+          warnList.appendChild(li);
+        });
+
+        var kg = document.getElementById('keynums-grid');
+        kg.innerHTML = '';
+        a.keynums.forEach(function (k) {
+          var d = document.createElement('div');
+          d.className = 'knum';
+          d.innerHTML = '<div class="v">' + k.v + '</div><div class="k">' + k.k + '</div>';
+          kg.appendChild(d);
+        });
+
+        document.getElementById('src-link').href = a.src;
+
+        document.getElementById('calc-box').hidden = !a.calc;
+
+        var ar = document.getElementById('alerts-row');
+        ar.innerHTML = '';
+        (a.alerts || []).forEach(function (al) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'alert-btn';
+          btn.textContent = '▶ ' + al.label;
+          btn.addEventListener('click', function () { startCountdown(btn, al); });
+          ar.appendChild(btn);
+        });
+
+        homeView.hidden = true;
+        algoView.hidden = false;
+        window.scrollTo(0, 0);
+        updateProgress();
+        startTimer();
+      }
+
+      var stepLog = [];
+      function logStep(card, text, done) {
+        var clean = text.replace(/<[^>]*>/g, '');
+        var now = new Date();
+        stepLog.push({ t: now, text: clean, done: done });
+        var li = document.createElement('li');
+        li.textContent = now.toLocaleTimeString() + '  ' + (done ? 'DONE: ' : 'unticked: ') + clean;
+        if (!done) li.style.textDecoration = 'line-through';
+        document.getElementById('log-list').appendChild(li);
+      }
+      document.getElementById('export-btn').addEventListener('click', function () {
+        if (!current) return;
+        var lines = ['Obstetric Emergency Algorithms - step log', current.name + ' (' + current.ref + ')', 'Exported ' + new Date().toLocaleString(), ''];
+        stepLog.forEach(function (e) { lines.push(e.t.toLocaleTimeString() + '  ' + (e.done ? '[x] ' : '[ ] ') + e.text); });
+        var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+        var fname = 'log-' + current.id + '.txt';
+        var file = new File([blob], fname, { type: 'text/plain' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: current.name + ' step log' }).catch(function () {});
+        } else {
+          var url = URL.createObjectURL(blob);
+          var dl = document.createElement('a');
+          dl.href = url; dl.download = fname; dl.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        }
+      });
+
+      var cdTimer = null;
+      function beep() {
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          for (var i = 0; i < 3; i++) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.frequency.value = 880;
+            var t0 = ctx.currentTime + i * 0.35;
+            g.gain.setValueAtTime(0.25, t0);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+            o.start(t0); o.stop(t0 + 0.3);
+          }
+        } catch (e) {}
+        if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 300]);
+      }
+      function startCountdown(btn, al) {
+        if (cdTimer) {
+          clearInterval(cdTimer); cdTimer = null;
+          document.querySelectorAll('.alert-btn.running').forEach(function (b) {
+            b.classList.remove('running'); b.dataset.end = ''; b.textContent = '▶ ' + b.dataset.label;
+          });
+        }
+        var end = Date.now() + al.secs * 1000;
+        btn.dataset.end = end;
+        btn.dataset.label = al.label;
+        btn.classList.add('running');
+        cdTimer = setInterval(function () {
+          var left = Math.round((+btn.dataset.end - Date.now()) / 1000);
+          if (left <= 0) {
+            clearInterval(cdTimer); cdTimer = null;
+            btn.classList.remove('running');
+            btn.dataset.end = '';
+            btn.textContent = '⏰ ' + al.label;
+            beep();
+            return;
+          }
+          var m = Math.floor(left / 60), r = left % 60;
+          btn.textContent = (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r + ' · ' + al.label;
+        }, 250);
+      }
+
+      document.getElementById('calc-wt').addEventListener('input', function () {
+        var w = parseFloat(this.value);
+        var out = document.getElementById('calc-out');
+        if (!w || w <= 0) { out.innerHTML = ''; return; }
+        function r1(x) { return Math.round(x * 10) / 10; }
+        out.innerHTML =
+          '<div class="calc-row"><span>Enoxaparin 1 mg/kg twice daily</span><b>' + r1(w) + ' mg BD</b></div>' +
+          '<div class="calc-row"><span>Enoxaparin 1.5 mg/kg once daily</span><b>' + r1(w * 1.5) + ' mg OD</b></div>' +
+          '<div class="calc-row"><span>Dalteparin 100 units/kg twice daily</span><b>' + Math.round(w * 100) + ' units BD</b></div>' +
+          '<div class="calc-row"><span>Tinzaparin 175 units/kg once daily</span><b>' + Math.round(w * 175) + ' units OD</b></div>' +
+          '<div class="calc-row"><span>Anti-Xa monitoring (GTG 37b)</span><b>' + (w < 50 || w >= 90 ? 'Check level (weight extreme)' : 'Not routinely needed') + '</b></div>';
+      });
+
+      document.getElementById('back-btn').addEventListener('click', function () {
+        stopTimer();
+        algoView.hidden = true;
+        homeView.hidden = false;
+        window.scrollTo(0, 0);
+      });
+    </script>
+  </body>
+</html>
