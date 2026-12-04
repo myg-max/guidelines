@@ -180,7 +180,7 @@ footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px;line-
 <div class="kicker">MRCOG Part 2 · Question Bank</div>
 <h1>MRCOG Question Bank</h1>
 <p class="byline">Dr. Mostafa ElGendy - MRCOG</p>
-<p class="sub">Part 2 revision in one place — 600 single-best-answer questions and 500 extended matching questions (100 themes × 5 stems) · Instant feedback, explanation &amp; guideline source for every question</p>
+<p class="sub">Part 2 revision in one place — 1,000+ questions that keep growing: 600 single-best-answer questions and 500 extended matching questions (100 themes × 5 stems), with new questions added over time · Instant feedback, explanation &amp; guideline source for every question · Full-length mock papers built like the real exam: two papers, each 3 hours with 50 SBA + 50 EMQ (full plan)</p>
 </header>
 <div class="note"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. Questions reflect the latest currently published RCOG Green-top Guidelines and NICE guidelines at the time of writing — always check the current guideline before clinical decisions.</div>
 <div class="tabs" role="tablist" aria-label="Question bank">
@@ -430,14 +430,28 @@ function emqBuildStart(){
   });
   emqEl('emqFullBtn').textContent = 'Start full EMQ session — all ' + EMQ_THEMES.length + ' themes (' + emqTotalStems() + ' stems)';
 }
+function emqSO(ti, i){ var o = emq.so && emq.so[ti]; return o ? o[i] : i; }
+var EMQ_SEEN_KEY = 'mrcogEmqSeenV1';
+function emqTKey(t){ var x = String(t.title||''), h = 5381; for (var i=0;i<x.length;i++){ h = ((h<<5)+h+x.charCodeAt(i))|0; } return 't'+(h>>>0).toString(36); }
+function emqShuf(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function emqSeenLoad(){ try{ return JSON.parse(localStorage.getItem(EMQ_SEEN_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function emqSeenMark(ti){ try{ var m=emqSeenLoad(); m[emqTKey(EMQ_THEMES[ti])]=1; localStorage.setItem(EMQ_SEEN_KEY, JSON.stringify(m)); }catch(e){} }
+function emqOrderThemes(idx){
+  var m = emqSeenLoad();
+  var un = idx.filter(function(i){ return !m[emqTKey(EMQ_THEMES[i])]; });
+  if (!un.length && idx.length){ try{ idx.forEach(function(i){ delete m[emqTKey(EMQ_THEMES[i])]; }); localStorage.setItem(EMQ_SEEN_KEY, JSON.stringify(m)); }catch(e){} un = idx.slice(); }
+  var seen = idx.filter(function(i){ return un.indexOf(i) < 0; });
+  return emqShuf(un).concat(emqShuf(seen));
+}
 function emqStartSession(themeIndices){
-  emq.sessionThemes = themeIndices.slice(); emq.themePos = 0; emq.stemIdx = 0;
+  emq.sessionThemes = emqOrderThemes(themeIndices.slice()); emq.themePos = 0; emq.stemIdx = 0;
+  emq.so = {}; emq.sessionThemes.forEach(function(ti){ var a=[]; for (var k=0;k<EMQ_THEMES[ti].stems.length;k++) a.push(k); emq.so[ti] = emqShuf(a); });
   emq.answered = false; emq.correct = 0; emq.attempted = 0; emq.wrong = [];
   emqShow('session'); emqRenderTheme();
 }
 function emqCurrentTheme(){ return EMQ_THEMES[emq.sessionThemes[emq.themePos]]; }
 function emqRenderTheme(){
-  var t = emqCurrentTheme();
+  var t = emqCurrentTheme(); emqSeenMark(emq.sessionThemes[emq.themePos]);
   emqEl('emqOptThemeName').textContent = t.title;
   emqEl('emqKicker').textContent = 'Theme ' + (emq.themePos + 1) + ' of ' + emq.sessionThemes.length;
   emqEl('emqThemeTitle').textContent = t.title;
@@ -454,7 +468,7 @@ function emqRenderTheme(){
 }
 function emqRenderStem(){
   emq.answered = false;
-  var t = emqCurrentTheme(); var stem = t.stems[emq.stemIdx];
+  var t = emqCurrentTheme(); var stem = t.stems[emqSO(emq.sessionThemes[emq.themePos], emq.stemIdx)];
   emqEl('emqStemMeta').textContent = 'Stem ' + (emq.stemIdx + 1) + ' of ' + t.stems.length;
   emqEl('emqStemQ').textContent = stem.q;
   var box = emqEl('emqAnswers'); box.innerHTML = '';
@@ -474,7 +488,7 @@ function emqRenderStem(){
 }
 function emqAnswer(choice){
   if (emq.answered) return; emq.answered = true;
-  var t = emqCurrentTheme(); var stem = t.stems[emq.stemIdx];
+  var t = emqCurrentTheme(); var stem = t.stems[emqSO(emq.sessionThemes[emq.themePos], emq.stemIdx)];
   emq.attempted++;
   var isRight = choice === stem.a;
   if (isRight){ emq.correct++; } else {
@@ -541,6 +555,7 @@ emqBuildStart(); emqUpdateScore();
 
 
 
+<script src="9-mock.js"></script>
 <script>
 /* Open external reference links in a new tab (requested by Dr. ElGendy, 2 Dec 2026) */
 (function(){function fix(a){if(a&&!a.target){a.target="_blank";a.rel="noopener";}}
