@@ -45,19 +45,26 @@
   }catch(e){}
 })();
 
-/* Counts shown in labels always follow the real bank size */
+/* Headline counts show the FULL bank size (captured before the gate trims it) */
 (function(){
+  function full(){try{return localStorage.p1_plan==='full'}catch(e){return false}}
   function fix(){
     try{
-      var n=QUESTIONS.length;
+      var n=window.P1_TOTAL||QUESTIONS.length;
       var t=document.getElementById('tabSba');
       if(t) t.textContent=t.textContent.replace(/\d+(\s+questions)/,n+'$1');
-      var o=document.querySelector('#topicSel option[value="ALL"],select option[value="ALL"]');
-      if(o) o.textContent=o.textContent.replace(/\d+(\s+questions)/,n+'$1');
+      var sel=document.getElementById('topicFilter');
+      var o=sel&&sel.querySelector('option[value="ALL"]');
+      if(o) o.textContent='All topics ('+n+' questions)';
       var s=document.querySelector('.sub');
-      if(s) s.innerHTML=s.innerHTML.replace(/\d+(\s+single-best-answer)/,n+'$1');
+      if(s) s.innerHTML=s.innerHTML.replace(/\d+ single-best-answer questions( \(first 50 free\))?/,n+' single-best-answer questions'+(full()?'':' (first 50 free)'));
     }catch(e){}
   }
+  try{
+    if(typeof fillFilter==='function'){var f0=fillFilter;fillFilter=function(){var r=f0.apply(this,arguments);fix();return r;};}
+  }catch(e){}
   fix();
   document.addEventListener('DOMContentLoaded',fix);
+  window.addEventListener('load',fix);
+  [300,1200,3000].forEach(function(ms){setTimeout(fix,ms)});
 })();
