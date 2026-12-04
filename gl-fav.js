@@ -80,7 +80,7 @@ function addFavTab(){
  var c=document.createElement('button');c.type='button';c.className='tab ap-tab'+(appsMode?' on':'');c.id='apTab';
  c.innerHTML='More Tools<small>'+APPS.length+'</small>';
  c.addEventListener('click',function(){appsMode=true;favMode=false;qEl.value='';render();window.scrollTo(0,0)});
- tabsEl.appendChild(c);
+ tabsEl.insertBefore(c,tabsEl.firstChild);
  tabsEl.querySelectorAll('.tab:not(.fv-tab):not(.ap-tab)').forEach(function(t){
   if(t.getAttribute('data-fv'))return;t.setAttribute('data-fv','1');
   t.addEventListener('click',function(){if(favMode||appsMode){favMode=false;appsMode=false;render()}})})}
