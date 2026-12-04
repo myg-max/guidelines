@@ -24,6 +24,13 @@ if(f){
   setHref();a.addEventListener('click',setHref);
   f.parentNode.insertBefore(a,f);
 }
+/* ---- My Guidelines cross-link ---- */
+if(f){
+  var g=document.createElement('a');g.className='x-wa';g.style.background='#12355B';
+  g.textContent='\ud83d\udccb My Guidelines: every O&G guideline in one tap';
+  g.href='index.html';
+  f.parentNode.insertBefore(g,f);
+}
 /* ---- one-week feedback prompt ---- */
 try{
   var now=Date.now(),first=+LS[FIRST]||0;
