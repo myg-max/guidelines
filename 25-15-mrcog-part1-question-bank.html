@@ -1,0 +1,581 @@
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#4338ca">
+<link rel="icon" href="data:,">
+<title>MRCOG Part 1 Question Bank | Dr. Mostafa ElGendy</title>
+<style>
+:root{--bg:#f4f6f8;--card:#ffffff;--ink:#16202a;--muted:#5a6b7a;--line:#d9e1e8;--teal:#0e6b6e;--teal-d:#0a4f51;--navy:#14324a;--green:#137333;--green-bg:#e6f4ea;--red:#b3261e;--red-bg:#fce8e6;--amber:#7a4d00;--amber-bg:#fef7e0;--btn:#eef2f5}
+@media (prefers-color-scheme: dark){:root{--bg:#10161c;--card:#1a232d;--ink:#e8eef3;--muted:#9db0bf;--line:#2e3d4a;--teal:#2ea3a6;--teal-d:#5ec2c4;--green:#7bc98a;--green-bg:#1d3325;--red:#f28b82;--red-bg:#3a2321;--amber:#f5c86b;--amber-bg:#38301c;--btn:#232f3b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:6px 0 4px;color:var(--navy)}
+@media (prefers-color-scheme: dark){h1{color:var(--ink)}}
+.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.note{background:var(--amber-bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.note strong{color:var(--amber)}
+.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.chip b{display:block;font-size:20px}
+.chip span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.progress{height:10px;background:var(--btn);border-radius:99px;overflow:hidden;margin:6px 0 14px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.controls select{flex:1;min-width:170px;min-height:48px;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.controls button{min-height:48px;padding:10px 16px;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.controls button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+.topic{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--teal-d);background:var(--btn);padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.qnum{font-size:13px;color:var(--muted);margin-bottom:4px}
+.stem{font-size:17px;font-weight:600;line-height:1.55;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer;line-height:1.45}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:1px}
+.opt.correct{border-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{margin-top:16px;border-radius:12px;padding:14px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border:1px solid var(--green)}
+.feedback.bad{background:var(--red-bg);border:1px solid var(--red)}
+.feedback h3{margin:0 0 6px;font-size:16px}
+.feedback p{margin:0 0 8px;font-size:15px}
+.source{font-size:13px;font-weight:700;color:var(--muted)}
+.navrow{display:flex;gap:8px;margin-top:16px}
+.navrow button{flex:1;min-height:52px;font-size:16px;font-weight:700;border-radius:12px;border:none;cursor:pointer;padding:12px}
+#nextBtn{background:var(--teal);color:#fff;display:none}
+#finishBtn{background:var(--navy);color:#fff;display:none}
+@media (prefers-color-scheme: dark){#finishBtn{background:var(--btn);color:var(--ink)}}
+.results{display:none}
+.results.show{display:block}
+.bigscore{font-size:40px;font-weight:800;text-align:center;margin:8px 0 2px}
+.review-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--card)}
+.review-item .rq{font-weight:600;font-size:15px;margin:0 0 6px}
+.review-item p{font-size:14px;margin:4px 0}
+.yours{color:var(--red);font-weight:600}.right{color:var(--green);font-weight:600}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;min-height:52px;font-size:16px;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:12px}
+.tabs button.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.emq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.emq-theme-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.emq-theme-card:hover{border-color:var(--teal)}
+.emq-theme-card .tt{font-weight:700;font-size:15px;line-height:1.3}
+.emq-theme-card .mm{font-size:13px;color:var(--muted);margin-top:4px}
+.emq-theme-card .ss{font-size:12px;color:var(--teal-d);font-weight:600;margin-top:6px}
+.emq-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.emq-layout{grid-template-columns:1fr}}
+.emq-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.emq-options{position:sticky;top:12px}
+@media (max-width:760px){.emq-options{position:static}}
+.emq-options h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.emq-optlist{list-style:none;margin:0;padding:0}
+.emq-optlist li{display:flex;gap:9px;padding:6px;border-radius:8px;font-size:14px;line-height:1.4}
+.emq-optlist li .letter{flex:0 0 26px;height:26px;border-radius:50%;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.emq-optlist li.hl-correct{background:var(--green-bg)}
+.emq-optlist li.hl-wrong{background:var(--red-bg)}
+.emq-kicker{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
+.emq-title{font-size:20px;margin:0 0 4px;line-height:1.3}
+.emq-instr{color:var(--muted);font-size:15px;margin:0 0 6px}
+.emq-src{font-size:13px;font-weight:700;color:var(--teal-d);margin-bottom:14px}
+.emq-bigbtn{width:100%;min-height:54px;font-size:16px;font-weight:700;border-radius:12px;border:none;background:var(--teal);color:#fff;cursor:pointer;padding:14px}
+.source a,.ss a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#fbExpl a,#emqFbWhy a,.review-item p a{color:var(--teal-d);text-decoration:underline;text-underline-offset:2px}
+/* identity */
+:root{--bg:#f5f1e8;--card:#fffdf7;--ink:#26211b;--muted:#6e6455;--line:#ded4c0;--teal:#92580a;--teal-d:#6f4209;--navy:#14324a;--green:#2f6b33;--green-bg:#e9f1e3;--red:#a4341d;--red-bg:#f8e9e3;--amber:#8a5a00;--amber-bg:#f6ecd3;--btn:#ece4d2}
+@media (prefers-color-scheme: dark){:root{--bg:#171310;--card:#211c17;--ink:#ece4d4;--muted:#ab9f8c;--line:#3c352a;--teal:#d29a3f;--teal-d:#e2b268;--navy:#9db8cc;--green:#8fc796;--green-bg:#25321f;--red:#e08a72;--red-bg:#3a2320;--amber:#e5bc66;--amber-bg:#38301b;--btn:#2c271f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.masthead{text-align:center;border-bottom:3px double var(--line);padding:8px 0 18px;margin-bottom:18px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-d);margin-bottom:8px}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:31px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
+.byline{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:var(--muted);margin:0 0 12px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:640px}
+.note{background:var(--amber-bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:4px;padding:12px 14px;font-size:14px;margin-bottom:16px;text-align:left}
+.note strong{color:var(--amber)}
+.tabs{display:flex;gap:0;margin:0 0 18px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1;min-height:50px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:700;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;background:transparent;color:var(--muted);cursor:pointer;padding:10px}
+.tabs button.active{color:var(--teal-d);border-bottom-color:var(--teal)}
+.scorebar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{flex:1;min-width:100px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:3px;padding:10px;text-align:center}
+.chip b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:22px}
+.chip span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.progress{height:6px;background:var(--btn);border-radius:2px;overflow:hidden;margin:6px 0 16px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.controls select{flex:1;min-width:170px;min-height:46px;font-size:15px;padding:10px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.controls button{min-height:46px;padding:10px 16px;font-size:14px;font-weight:600;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.controls button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:20px 18px;box-shadow:0 1px 2px rgba(60,50,30,.06)}
+.topic{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-d);background:var(--btn);padding:4px 10px;border-left:3px solid var(--teal);border-radius:2px;margin-bottom:12px}
+.qnum{font-size:12.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+.stem{font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:700;line-height:1.5;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:4px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--card);color:var(--ink);font-size:15.5px;cursor:pointer;line-height:1.45}
+.opt:not(:disabled):hover{border-left-color:var(--teal)}
+.opt .letter{flex:0 0 28px;height:28px;border-radius:3px;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Georgia,'Times New Roman',serif;margin-top:1px}
+.opt.correct{border-color:var(--green);border-left-color:var(--green);background:var(--green-bg)}
+.opt.correct .letter{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);border-left-color:var(--red);background:var(--red-bg)}
+.opt.wrong .letter{background:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{margin-top:16px;border-radius:4px;padding:14px 16px;display:none;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.ok{background:var(--green-bg);border-left:4px solid var(--green)}
+.feedback.bad{background:var(--red-bg);border-left:4px solid var(--red)}
+.feedback h3{margin:0 0 6px;font-size:16px;font-family:Georgia,'Times New Roman',serif}
+.feedback p{margin:0 0 8px;font-size:15px}
+.source{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.navrow{display:flex;gap:8px;margin-top:16px}
+.navrow button{flex:1;min-height:50px;font-size:15px;font-weight:700;border-radius:4px;border:none;cursor:pointer;padding:12px}
+#nextBtn{background:var(--teal);color:#fff;display:none}
+#finishBtn{background:var(--navy);color:#fff;display:none}
+@media (prefers-color-scheme: dark){#finishBtn{background:var(--btn);color:var(--ink)}}
+.results{display:none}
+.results.show{display:block}
+.bigscore{font-family:Georgia,'Times New Roman',serif;font-size:44px;font-weight:700;text-align:center;margin:8px 0 2px;color:var(--teal-d)}
+.review-item{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:14px;margin-bottom:10px;background:var(--card)}
+.review-item .rq{font-weight:600;font-size:15px;margin:0 0 6px}
+.review-item p{font-size:14px;margin:4px 0}
+.yours{color:var(--red);font-weight:600}.right{color:var(--green);font-weight:600}
+.emq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.emq-theme-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:13px 14px;text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.emq-theme-card:hover{border-left-color:var(--teal)}
+.emq-theme-card .tt{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:15px;line-height:1.3}
+.emq-theme-card .mm{font-size:13px;color:var(--muted);margin-top:4px}
+.emq-theme-card .ss{font-size:12px;color:var(--teal-d);font-weight:600;margin-top:6px}
+.emq-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+@media (max-width:760px){.emq-layout{grid-template-columns:1fr}}
+.emq-panel{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:16px}
+.emq-options{position:sticky;top:12px}
+@media (max-width:760px){.emq-options{position:static}}
+.emq-options h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.emq-optlist{list-style:none;margin:0;padding:0}
+.emq-optlist li{display:flex;gap:9px;padding:6px;border-radius:3px;font-size:14px;line-height:1.4}
+.emq-optlist li .letter{flex:0 0 26px;height:26px;border-radius:3px;background:var(--btn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:Georgia,'Times New Roman',serif}
+.emq-optlist li.hl-correct{background:var(--green-bg)}
+.emq-optlist li.hl-wrong{background:var(--red-bg)}
+.emq-kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
+.emq-title{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 4px;line-height:1.25}
+.emq-instr{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+.emq-src{font-size:12.5px;font-weight:700;color:var(--teal-d);margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
+.emq-bigbtn{width:100%;min-height:52px;font-size:15px;font-weight:700;border-radius:4px;border:none;background:var(--teal);color:#fff;cursor:pointer;padding:14px}
+footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;border-top:3px double var(--line);padding-top:16px}
+.credit{font-size:15px;font-weight:700;color:#14324a}
+.credit::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:7px;vertical-align:1px}
+@media (prefers-color-scheme: dark){.credit{color:#e6d9be}}
+.revline{font-size:12.5px;margin-top:2px}
+.hidden{display:none!important}
+:root{--bg:#eef1fb;--card:#ffffff;--ink:#14193a;--muted:#5a6384;--line:#cfd6ee;--teal:#4338ca;--teal-d:#3730a3;--navy:#1e1b4b;--green:#15803d;--green-bg:#e3f4ea;--red:#be123c;--red-bg:#fde7ec;--amber:#8a5a00;--amber-bg:#eef0ff;--btn:#e4e8fa}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1224;--card:#191d38;--ink:#e8eaf8;--muted:#a3abd0;--line:#2f3566;--teal:#8b8cf5;--teal-d:#b3b5fb;--navy:#c7c9fb;--green:#6ee7a0;--green-bg:#16301f;--red:#fb7a98;--red-bg:#3a1a25;--amber:#c7c9fb;--amber-bg:#1e2347;--btn:#232850}}
+h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-title{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+.byline{font-style:normal!important;font-weight:600}
+.card,.chip,.emq-panel{border-radius:16px!important;box-shadow:0 2px 10px rgba(30,27,75,.08)!important}
+.opt,.controls button,.controls select,.navrow button{border-radius:12px!important}
+.opt .letter{border-radius:50%!important}
+.note{border-radius:12px!important;border-left-color:var(--teal)!important}
+.note strong{color:var(--teal-d)!important}
+.topic{border-radius:99px!important;border-left:0!important}
+.credit{color:var(--navy)}
+@media (prefers-color-scheme: dark){.credit{color:#c7c9fb}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+<div class="kicker">MRCOG Part 1 · Question Bank</div>
+<h1>MRCOG Part 1 Question Bank</h1>
+<p class="byline">Dr. Mostafa ElGendy - MRCOG</p>
+<p class="sub">Part 1 revision in one place: 311 single-best-answer questions across the basic and applied sciences, growing over time · Instant feedback, explanation &amp; source for every question · Full-length mock papers built like the real exam: two papers, each 2.5 hours with 100 SBA (full plan)</p>
+</header>
+<div class="note"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. The questions are original and follow the topics of the RCOG MRCOG Part 1 syllabus (basic and applied sciences). Each answer cites a standard textbook or guideline. Always check current guidelines before clinical decisions.</div>
+<div class="tabs" role="tablist" aria-label="Question bank">
+<button type="button" id="tabSba" class="active">SBA (MCQ) — 311 questions</button>
+<button type="button" id="tabEmq" class="hidden" style="display:none">EMQ</button>
+</div>
+<div id="sbaSection">
+
+<div class="scorebar">
+<div class="chip"><b id="scCorrect">0</b><span>Correct</span></div>
+<div class="chip"><b id="scAttempted">0</b><span>Attempted</span></div>
+<div class="chip"><b id="scPct">—</b><span>Score</span></div>
+</div>
+<div class="qnum" id="progressLabel">Question 1 of 311</div>
+<div class="progress"><i id="progressFill" style="width: 0%;"></i></div>
+
+<div class="controls">
+<select id="topicFilter" aria-label="Filter by topic"><option value="ALL">All topics (311 questions)</option><option value="Anatomy">Anatomy (52)</option><option value="Statistics &amp; Epidemiology">Statistics &amp; Epidemiology (38)</option><option value="Embryology">Embryology (31)</option><option value="Genetics">Genetics (20)</option><option value="Reproductive Endocrinology">Reproductive Endocrinology (22)</option><option value="Physiology of Pregnancy">Physiology of Pregnancy (17)</option><option value="Pharmacology">Pharmacology (23)</option><option value="Microbiology &amp; Immunology">Microbiology &amp; Immunology (22)</option><option value="Biophysics &amp; Imaging">Biophysics &amp; Imaging (12)</option><option value="Biochemistry">Biochemistry (12)</option><option value="Pathology">Pathology (16)</option><option value="Labour &amp; Fetal Physiology">Labour &amp; Fetal Physiology (17)</option><option value="Bone, Menopause &amp; General Physiology">Bone, Menopause &amp; General Physiology (12)</option><option value="Ethics, Consent &amp; Governance">Ethics, Consent &amp; Governance (7)</option><option value="Physiology">Physiology (10)</option></select>
+<button id="randomBtn" type="button">🎲 Random quiz</button>
+<button id="restartBtn" type="button">↺ Restart</button>
+<button id="resetSeenBtn" type="button">Reset seen</button>
+</div>
+
+<div id="seenInfo" style="font-size:12px;opacity:.7;margin:6px 2px;"></div>
+<div class="card" id="quizCard">
+<div><span class="topic" id="qTopic">Hypertension in pregnancy</span></div>
+<p class="stem" id="qStem">A woman at high risk of pre-eclampsia books at 10 weeks. What aspirin prophylaxis does NICE recommend?</p>
+<div class="opts" id="qOpts"><button type="button" class="opt"><span class="letter">A</span><span>150 mg twice daily from 20 weeks</span></button><button type="button" class="opt"><span class="letter">B</span><span>300 mg once daily from 12 weeks</span></button><button type="button" class="opt"><span class="letter">C</span><span>75 mg twice daily from booking</span></button><button type="button" class="opt"><span class="letter">D</span><span>75–150 mg once daily from 12 weeks until birth</span></button><button type="button" class="opt"><span class="letter">E</span><span>No aspirin unless BP rises</span></button></div>
+<div class="feedback" id="feedback"><h3 id="fbTitle"></h3><p id="fbExpl"></p><div class="source" id="fbSource"></div></div>
+<div class="navrow"><button id="nextBtn" type="button" style="display: none;">Next question →</button><button id="finishBtn" type="button" style="display: none;">See results</button></div>
+</div>
+
+<div class="card results" id="resultsCard">
+<h2 style="margin-top:0">Session complete</h2>
+<div class="bigscore" id="finalScore"></div>
+<p style="text-align:center;color:var(--muted)" id="finalDetail"></p>
+<h3>Review your wrong answers (<span id="wrongCount">0</span>)</h3>
+<div id="reviewList"></div>
+<p id="allCorrect" class="hidden" style="color:var(--green);font-weight:600">No wrong answers — excellent work.</p>
+<div class="navrow"><button id="againBtn" type="button" style="background:var(--teal);color:#fff">↺ Restart quiz</button></div>
+</div>
+
+</div>
+<div id="emqSection" class="hidden">
+<div class="scorebar">
+<div class="chip"><b id="emqScCorrect">0</b><span>EMQ Correct</span></div>
+<div class="chip"><b id="emqScAttempted">0</b><span>EMQ Attempted</span></div>
+<div class="chip"><b id="emqScPct">—</b><span>EMQ Score</span></div>
+<div class="chip"><b id="emqScTheme">–</b><span>Theme</span></div>
+</div>
+<div class="qnum" id="emqProgressLabel">Choose a theme or start the full session to begin.</div>
+<div class="progress"><i id="emqProgressFill" style="width: 0%;"></i></div>
+<div class="controls">
+<button id="emqRestartBtn" type="button">↺ Restart EMQ</button>
+<button id="emqHomeBtn" type="button">All EMQ themes</button>
+</div>
+
+<div id="emqStart">
+<button class="emq-bigbtn" id="emqFullBtn" type="button">Start full EMQ session — all 100 themes (500 stems)</button>
+<p class="sub" style="margin-top:12px">…or practise a single theme. Each theme keeps its option list on screen while you answer its 5 stems:</p>
+<div class="emq-grid" id="emqGrid"><button type="button" class="emq-theme-card"><div class="tt">1. Postpartum haemorrhage — management</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 52 — Prevention and Management of Postpartum Haemorrhage</a></div></button><button type="button" class="emq-theme-card"><div class="tt">2. Hypertensive disorders of pregnancy</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng133" target="_blank" rel="noopener">NICE NG133 — Hypertension in pregnancy: diagnosis and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">3. Venous thromboembolism — prophylaxis and treatment</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 37a (thromboprophylaxis) and 37b (acute VTE in pregnancy)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">4. Diabetes in pregnancy</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng3" target="_blank" rel="noopener">NICE NG3 — Diabetes in pregnancy: management from preconception to the postnatal period</a></div></button><button type="button" class="emq-theme-card"><div class="tt">5. Antenatal screening — tests and timing</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NHS Fetal Anomaly Screening Programme (FASP) and NICE NG201 — Antenatal care</a></div></button><button type="button" class="emq-theme-card"><div class="tt">6. Contraception — eligibility and choice (UKMEC)</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.fsrh.org" target="_blank" rel="noopener">FSRH UK Medical Eligibility Criteria (UKMEC) and FSRH contraception guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">7. Secondary amenorrhoea — causes</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.eshre.eu/Guidelines-and-Legal" target="_blank" rel="noopener">Cited per stem: ESHRE Guideline on Premature Ovarian Insufficiency (2024); Endocrine Society Clinical Practice Guidelines on Functional Hypothalamic Amenorrhea (2017), Hyperprolactinemia (2011) and Hypopituitarism (2016); AAGL/ESGE Practice Report on Intrauterine Adhesions</a></div></button><button type="button" class="emq-theme-card"><div class="tt">8. Ectopic pregnancy — management</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">RCOG Green-top Guideline 21 — Diagnosis and Management of Ectopic Pregnancy; NICE NG126 — Ectopic pregnancy and miscarriage</a></div></button><button type="button" class="emq-theme-card"><div class="tt">9. Cervical screening and colposcopy</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.gov.uk/government/publications/cervical-screening-programme-and-colposcopy-management/2-providing-a-quality-colposcopy-clinic" target="_blank" rel="noopener">NHS Cervical Screening Programme (NHSCSP) — HPV primary screening pathway and colposcopy management guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">10. Ovarian masses — assessment and management</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 62 (ovarian cysts in postmenopausal women) and GTG 34 (ovarian cysts before the menopause)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">11. Acute pelvic pain — differential diagnosis</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">Cited per stem: RCOG GTG 21 and NICE NG126 (ectopic pregnancy); RCOG GTG 34/62 (ovarian cyst accidents); BASHH UK National Guideline for Pelvic Inflammatory Disease; NICE NG118 (renal and ureteric stones)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">12. Fetal monitoring — CTG classification (NICE NG229)</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng229" target="_blank" rel="noopener">NICE NG229 — Fetal monitoring in labour</a></div></button><button type="button" class="emq-theme-card"><div class="tt">13. Preterm labour and PPROM</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng25" target="_blank" rel="noopener">NICE NG25 — Preterm labour and birth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">14. Sepsis in pregnancy and the puerperium</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 64 — Bacterial Sepsis in Pregnancy and following Childbirth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">15. Placenta praevia, accreta and antepartum haemorrhage</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 27 (placenta praevia and accreta) and GTG 63 (antepartum haemorrhage)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">16. Fetal growth restriction and the small fetus</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 31 — Investigation and Management of the Small-for-Gestational-Age Fetus</a></div></button><button type="button" class="emq-theme-card"><div class="tt">17. Multiple pregnancy — twins</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng137" target="_blank" rel="noopener">NICE NG137 — Twin and triplet pregnancy</a></div></button><button type="button" class="emq-theme-card"><div class="tt">18. Menopause and hormone replacement therapy</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng23" target="_blank" rel="noopener">NICE NG23 — Menopause: diagnosis and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">19. Heavy menstrual bleeding</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng88" target="_blank" rel="noopener">NICE NG88 — Heavy menstrual bleeding: assessment and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">20. Recurrent miscarriage — investigation and treatment</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 17 — Recurrent Miscarriage (updated guideline)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">21. Shoulder dystocia — manoeuvres</div><div class="mm">5 stems · 12 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 42 — Shoulder Dystocia</a></div></button><button type="button" class="emq-theme-card"><div class="tt">22. Fetal medicine and antenatal diagnosis</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">RCOG Green-top Guidelines 31 &amp; 65; RCOG Scientific Impact Paper 56; NICE NG201 &amp; DG25</a></div></button><button type="button" class="emq-theme-card"><div class="tt">23. Urogynaecology — diagnosis</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng123" target="_blank" rel="noopener">NICE NG123 — Urinary incontinence and pelvic organ prolapse in women</a></div></button><button type="button" class="emq-theme-card"><div class="tt">24. Subfertility — treatment selection</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng156" target="_blank" rel="noopener">NICE CG156 — Fertility problems: assessment and treatment; International PCOS Guideline 2023</a></div></button><button type="button" class="emq-theme-card"><div class="tt">25. Gynaecological oncology — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng12" target="_blank" rel="noopener">FIGO staging; BGCS cervical and ovarian cancer guidelines; NICE NG12 &amp; DG42</a></div></button><button type="button" class="emq-theme-card"><div class="tt">26. Early pregnancy — unusual implantation and molar disease</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">NICE NG126 — Ectopic pregnancy and miscarriage; RCOG Green-top Guidelines 21 &amp; 38</a></div></button><button type="button" class="emq-theme-card"><div class="tt">27. Intrapartum interventions</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng207" target="_blank" rel="noopener">NICE NG207 (inducing labour), NG229 (fetal monitoring) &amp; NG235 (intrapartum care); RCOG Green-top Guidelines 26 &amp; 45</a></div></button><button type="button" class="emq-theme-card"><div class="tt">28. Postnatal complications — diagnosis</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng194" target="_blank" rel="noopener">NICE NG194 (postnatal care) &amp; CG192 (mental health); RCOG Green-top Guidelines 29, 52 &amp; 64</a></div></button><button type="button" class="emq-theme-card"><div class="tt">29. Medical disorders in pregnancy — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng145" target="_blank" rel="noopener">NICE NG145 &amp; NG133; RCOG Green-top Guideline 68; BTS/SIGN asthma guideline; UK Kidney Association pregnancy guideline</a></div></button><button type="button" class="emq-theme-card"><div class="tt">30. Gynaecological emergencies — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">RCOG Green-top Guideline 62; BASHH pelvic inflammatory disease guideline; NICE NG126</a></div></button><button type="button" class="emq-theme-card"><div class="tt">31. Antenatal diagnosis and fetal therapy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 8, 51 and 65; NHS Fetal Anomaly Screening Programme</a></div></button><button type="button" class="emq-theme-card"><div class="tt">32. Abnormal uterine bleeding — causes</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng88" target="_blank" rel="noopener">NICE NG88 Heavy menstrual bleeding; FIGO PALM-COEIN classification</a></div></button><button type="button" class="emq-theme-card"><div class="tt">33. Endometriosis and pelvic pain — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng73" target="_blank" rel="noopener">NICE NG73 Endometriosis; ESHRE Guideline on Endometriosis (2022)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">34. Vulval disease and cervical screening — next steps</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">NHS Cervical Screening Programme; RCOG Green-top Guideline 58 Vulval Skin Disorders</a></div></button><button type="button" class="emq-theme-card"><div class="tt">35. Gynaecological cancer — treatment selection</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.bgcs.org.uk/professionals/guidelines-for-recent-publications/" target="_blank" rel="noopener">BGCS guidelines for cervical, endometrial, ovarian and vulval cancer; FIGO staging</a></div></button><button type="button" class="emq-theme-card"><div class="tt">36. Pelvic organ prolapse — surgical management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng123" target="_blank" rel="noopener">NICE NG123 Urinary incontinence and pelvic organ prolapse in women</a></div></button><button type="button" class="emq-theme-card"><div class="tt">37. Urinary incontinence — surgery and refractory overactive bladder</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng123" target="_blank" rel="noopener">NICE NG123 Urinary incontinence and pelvic organ prolapse in women</a></div></button><button type="button" class="emq-theme-card"><div class="tt">38. Menopause and HRT — prescribing scenarios</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng23" target="_blank" rel="noopener">NICE NG23 Menopause: diagnosis and management; British Menopause Society guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">39. Subfertility — investigations</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng156" target="_blank" rel="noopener">NICE CG156 Fertility problems: assessment and treatment</a></div></button><button type="button" class="emq-theme-card"><div class="tt">40. Assisted reproduction — treatment selection</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng156" target="_blank" rel="noopener">NICE CG156 Fertility problems; RCOG Green-top Guideline 5 (OHSS)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">41. Multiple pregnancy — complications</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng137" target="_blank" rel="noopener">NICE NG137 Twin and triplet pregnancy; RCOG Green-top Guideline 51 Monochorionic Twin Pregnancy</a></div></button><button type="button" class="emq-theme-card"><div class="tt">42. Postpartum complications — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng192" target="_blank" rel="noopener">RCOG Green-top Guidelines 52 and 64; NICE CG192 Antenatal and postnatal mental health</a></div></button><button type="button" class="emq-theme-card"><div class="tt">43. Postnatal mental health — diagnosis</div><div class="mm">5 stems · 8 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng192" target="_blank" rel="noopener">NICE CG192 Antenatal and postnatal mental health</a></div></button><button type="button" class="emq-theme-card"><div class="tt">44. Neonatal resuscitation and stabilisation</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines" target="_blank" rel="noopener">Resuscitation Council UK — Newborn resuscitation and support of transition of babies at birth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">45. Hypertension — postnatal management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng133" target="_blank" rel="noopener">NICE NG133 Hypertension in pregnancy: diagnosis and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">46. Severe pre-eclampsia — management decisions</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng133" target="_blank" rel="noopener">NICE NG133 Hypertension in pregnancy</a></div></button><button type="button" class="emq-theme-card"><div class="tt">47. Pre-existing diabetes in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng3" target="_blank" rel="noopener">NICE NG3 Diabetes in pregnancy</a></div></button><button type="button" class="emq-theme-card"><div class="tt">48. Thyroid disease in pregnancy — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng145" target="_blank" rel="noopener">NICE NG145 Thyroid disease: assessment and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">49. Cardiac and respiratory disease in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">ESC Guidelines on cardiovascular diseases during pregnancy; RCOG Green-top Guideline 68 (principles)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">50. Epilepsy and neurological disease in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 68 Epilepsy in Pregnancy</a></div></button><button type="button" class="emq-theme-card"><div class="tt">51. Liver and renal disease in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 43 Intrahepatic Cholestasis of Pregnancy; RCOG GTG 61 Sickle Cell Disease principles; UK renal in pregnancy guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">52. HIV and viral infections in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng45" target="_blank" rel="noopener">BHIVA Guidelines for HIV in pregnancy; UK Health Security Agency Green Book; NICE NG45</a></div></button><button type="button" class="emq-theme-card"><div class="tt">53. Bacterial infections and group B Streptococcus</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 36 (GBS) and 64 (Bacterial Sepsis in Pregnancy)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">54. Intrapartum emergencies — immediate actions</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 42, 45, 50, 52 and 56</a></div></button><button type="button" class="emq-theme-card"><div class="tt">55. Malpresentation and malposition — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng235" target="_blank" rel="noopener">RCOG Green-top Guidelines 20a/20b (Breech) and 26 (Operative Vaginal Birth); NICE NG235</a></div></button><button type="button" class="emq-theme-card"><div class="tt">56. Induction of labour — methods and problems</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng207" target="_blank" rel="noopener">NICE NG207 Inducing labour</a></div></button><button type="button" class="emq-theme-card"><div class="tt">57. Caesarean birth — decisions and complications</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng192" target="_blank" rel="noopener">NICE NG192 Caesarean birth; RCOG Green-top Guideline 45</a></div></button><button type="button" class="emq-theme-card"><div class="tt">58. Third stage and perineal trauma</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng235" target="_blank" rel="noopener">RCOG Green-top Guidelines 29 (Perineal Tears) and 52 (PPH); NICE NG235</a></div></button><button type="button" class="emq-theme-card"><div class="tt">59. Antepartum haemorrhage — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 27 (Placenta Praevia/Accreta) and 63 (Antepartum Haemorrhage)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">60. Reduced fetal movements and stillbirth — assessment</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline 57 Reduced Fetal Movements; MBRRACE-UK recommendations</a></div></button><button type="button" class="emq-theme-card"><div class="tt">61. Fetal growth restriction — surveillance and timing of birth</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 31 Small-for-Gestational-Age Fetus</a></div></button><button type="button" class="emq-theme-card"><div class="tt">62. Prevention of preterm birth</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng25" target="_blank" rel="noopener">NICE NG25 Preterm labour and birth; RCOG Green-top Guideline 75 Cervical Cerclage</a></div></button><button type="button" class="emq-theme-card"><div class="tt">63. PPROM — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng25" target="_blank" rel="noopener">NICE NG25 Preterm labour and birth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">64. Miscarriage — management choices</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng126" target="_blank" rel="noopener">NICE NG126 Ectopic pregnancy and miscarriage</a></div></button><button type="button" class="emq-theme-card"><div class="tt">65. Molar pregnancy and gestational trophoblastic neoplasia</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 38 The Management of Gestational Trophoblastic Disease</a></div></button><button type="button" class="emq-theme-card"><div class="tt">66. Ovarian cyst accidents and masses in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 62 Management of Suspected Ovarian Masses in Premenopausal Women</a></div></button><button type="button" class="emq-theme-card"><div class="tt">67. Uterine fibroids — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng88" target="_blank" rel="noopener">NICE NG88 Heavy menstrual bleeding: assessment and management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">68. Chronic pelvic pain — causes and management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng193" target="_blank" rel="noopener">RCOG Green-top Guideline No. 41 The Initial Management of Chronic Pelvic Pain; NICE NG193 Chronic pain</a></div></button><button type="button" class="emq-theme-card"><div class="tt">69. Vaginal discharge and vulval symptoms — diagnosis</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.bashh.org/resources/guidelines" target="_blank" rel="noopener">BASHH guidelines on bacterial vaginosis, candidiasis, trichomoniasis and genital herpes</a></div></button><button type="button" class="emq-theme-card"><div class="tt">70. Sexually transmitted infections — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.bashh.org/resources/guidelines" target="_blank" rel="noopener">BASHH UK national guidelines (chlamydia, gonorrhoea, syphilis, Mycoplasma genitalium, herpes)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">71. Contraception — problem solving</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.fsrh.org" target="_blank" rel="noopener">FSRH guidelines (combined hormonal contraception, emergency contraception, drug interactions, intrauterine contraception)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">72. Contraception — special groups</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.fsrh.org" target="_blank" rel="noopener">FSRH UK Medical Eligibility Criteria (UKMEC) and Contraception After Pregnancy guideline</a></div></button><button type="button" class="emq-theme-card"><div class="tt">73. Primary amenorrhoea — causes</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.eshre.eu/Guidelines-and-Legal" target="_blank" rel="noopener">Reproductive endocrinology practice; ESHRE and Endocrine Society guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">74. Hirsutism and hyperandrogenism — assessment</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.endocrine.org/clinical-practice-guidelines" target="_blank" rel="noopener">Endocrine Society Guideline on Hirsutism; International PCOS Guideline (2023)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">75. Adolescent gynaecology</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng88" target="_blank" rel="noopener">NICE NG88 Heavy menstrual bleeding; RCOG guidance on adolescent gynaecology; BASHH/FSRH young people's contraception</a></div></button><button type="button" class="emq-theme-card"><div class="tt">76. Menopause — special situations</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng23" target="_blank" rel="noopener">NICE NG23 Menopause; British Menopause Society guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">77. Recurrent miscarriage — management scenarios</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 17 Recurrent Miscarriage (3rd edition)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">78. Antiphospholipid syndrome and thrombophilia in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guidelines 17 (Recurrent Miscarriage) and 37a (Thromboprophylaxis)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">79. Venous thromboembolism — diagnosis in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 37b Thromboembolism in Pregnancy and the Puerperium</a></div></button><button type="button" class="emq-theme-card"><div class="tt">80. Anaemia in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">British Society for Haematology UK guideline on iron deficiency in pregnancy; NICE NG201</a></div></button><button type="button" class="emq-theme-card"><div class="tt">81. Obesity in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">RCOG Green-top Guideline No. 72 Care of Women with Obesity in Pregnancy; NICE NG201</a></div></button><button type="button" class="emq-theme-card"><div class="tt">82. Lifestyle, screening and public health in pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NICE NG201 Antenatal care; UK Chief Medical Officers' guidance; UKHSA Green Book</a></div></button><button type="button" class="emq-theme-card"><div class="tt">83. Consent and capacity — clinical scenarios</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent/the-seven-principles-of-decision-making-and-consent" target="_blank" rel="noopener">Montgomery v Lanarkshire (2015); Mental Capacity Act 2005; GMC guidance on consent</a></div></button><button type="button" class="emq-theme-card"><div class="tt">84. Ethics and law in obstetrics and gynaecology</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent/the-seven-principles-of-decision-making-and-consent" target="_blank" rel="noopener">Abortion Act 1967; Human Fertilisation and Embryology Act; Female Genital Mutilation Act 2003; GMC confidentiality guidance</a></div></button><button type="button" class="emq-theme-card"><div class="tt">85. Clinical governance, audit and safety</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent/the-seven-principles-of-decision-making-and-consent" target="_blank" rel="noopener">Health and Social Care Act 2008 (Regulated Activities) Regulations 2014 (duty of candour); GMC guidance; NHS patient safety framework</a></div></button><button type="button" class="emq-theme-card"><div class="tt">86. Postoperative and surgical complications</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng51" target="_blank" rel="noopener">Surgical safety and postoperative care principles; NICE NG51 Sepsis; WHO Surgical Safety Checklist</a></div></button><button type="button" class="emq-theme-card"><div class="tt">87. Laparoscopy and hysteroscopy — entry and complications</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 2 Preventing Entry-Related Gynaecological Laparoscopic Injury</a></div></button><button type="button" class="emq-theme-card"><div class="tt">88. Endometrial ablation and operative hysteroscopy — safety</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng88" target="_blank" rel="noopener">NICE NG88 Heavy menstrual bleeding; BSGE/ESGE guidance on hysteroscopic fluid management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">89. Postmenopausal bleeding — investigation pathway</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng12" target="_blank" rel="noopener">NICE NG12 Suspected cancer: recognition and referral; RCOG Green-top Guideline No. 67 Endometrial Hyperplasia</a></div></button><button type="button" class="emq-theme-card"><div class="tt">90. Urinary tract problems in gynaecology</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng112" target="_blank" rel="noopener">NICE NG112 Urinary incontinence and pelvic organ prolapse in women: management; NICE NG109 Urinary tract infection (lower): antimicrobial prescribing</a></div></button><button type="button" class="emq-theme-card"><div class="tt">91. Pelvic organ prolapse — conservative management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng123" target="_blank" rel="noopener">NICE NG123 Urinary incontinence and pelvic organ prolapse in women: management</a></div></button><button type="button" class="emq-theme-card"><div class="tt">92. Fertility preservation and reproductive oncology decisions</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng156" target="_blank" rel="noopener">NICE CG156 Fertility problems; ESHRE fertility preservation guideline; BGCS guidelines</a></div></button><button type="button" class="emq-theme-card"><div class="tt">93. Termination of pregnancy — care and complications</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng140" target="_blank" rel="noopener">NICE NG140 Abortion care; RCOG guidance on abortion care</a></div></button><button type="button" class="emq-theme-card"><div class="tt">94. VBAC and caesarean scar pregnancy</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 45 Birth After Previous Caesarean Birth; RCOG Green-top Guideline No. 27 (scar pregnancy pathway)</a></div></button><button type="button" class="emq-theme-card"><div class="tt">95. Placenta accreta spectrum — management</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 27 Placenta Praevia and Placenta Accreta</a></div></button><button type="button" class="emq-theme-card"><div class="tt">96. Maternal collapse and resuscitation</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 56 Maternal Collapse in Pregnancy and the Puerperium; Resuscitation Council UK</a></div></button><button type="button" class="emq-theme-card"><div class="tt">97. Intrauterine resuscitation — actions for a pathological CTG</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng229" target="_blank" rel="noopener">NICE NG229 Fetal monitoring in labour; NICE NG235 Intrapartum care</a></div></button><button type="button" class="emq-theme-card"><div class="tt">98. Operative vaginal birth — selection and conduct</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 26 Assisted Vaginal Birth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">99. Preterm labour — management in labour</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.nice.org.uk/guidance/ng25" target="_blank" rel="noopener">NICE NG25 Preterm labour and birth</a></div></button><button type="button" class="emq-theme-card"><div class="tt">100. Major obstetric haemorrhage — transfusion and escalation</div><div class="mm">5 stems · 10 options</div><div class="ss"><a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/" target="_blank" rel="noopener">RCOG Green-top Guideline No. 52 Postpartum Haemorrhage</a></div></button></div>
+</div>
+
+<div id="emqSession" class="hidden">
+<div class="emq-layout">
+<aside class="emq-panel emq-options" aria-label="Option list for this theme">
+<h2>Option list — <span id="emqOptThemeName"></span></h2>
+<ul class="emq-optlist" id="emqOptList"></ul>
+</aside>
+<div>
+<div class="emq-kicker" id="emqKicker"></div>
+<h2 class="emq-title" id="emqThemeTitle"></h2>
+<p class="emq-instr" id="emqThemeInstr"></p>
+<div class="emq-src" id="emqThemeSource"></div>
+<div class="card">
+<p class="qnum" id="emqStemMeta"></p>
+<p class="stem" id="emqStemQ"></p>
+<div class="opts" id="emqAnswers"></div>
+<div class="feedback" id="emqFeedback"><h3 id="emqFbTitle"></h3><p id="emqFbWhy"></p><div class="source" id="emqFbSource"></div></div>
+<div class="navrow"><button id="emqQuitBtn" type="button" style="background:var(--btn);color:var(--ink)">End EMQ session</button><button id="emqNextBtn" type="button" style="background:var(--teal);color:#fff;display:none">Next stem →</button></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card results" id="emqResults">
+<h2 style="margin-top:0">EMQ session complete</h2>
+<div class="bigscore" id="emqFinalScore"></div>
+<p style="text-align:center;color:var(--muted)" id="emqFinalDetail"></p>
+<h3>Review your wrong answers (<span id="emqWrongCount">0</span>)</h3>
+<div id="emqReviewList"></div>
+<p id="emqAllCorrect" class="hidden" style="color:var(--green);font-weight:600">No wrong answers — excellent work.</p>
+<div class="navrow"><button id="emqAgainBtn" type="button" style="background:var(--teal);color:#fff">↺ Back to EMQ themes</button></div>
+</div>
+</div>
+<footer><div class="credit">Made by Dr. Mostafa ElGendy - MRCOG</div><div class="revline">Last reviewed: December 2026 · CTG content verified against NICE NG229 (2022, amended 2025) · Reference links open in a new tab.</div><div>MRCOG Question Bank · For revision only — not a substitute for current guidelines or clinical judgement.</div></footer>
+</div>
+<script src="15-sba-1.js"></script>
+<script src="15-sba-2.js"></script>
+<script src="15-sba-3.js"></script>
+<script src="15-sba-4.js"></script>
+<script>var EMQ_THEMES=[];</script>
+<script src="15-gate.js"></script>
+<script>
+
+var TOPICS=[];QUESTIONS.forEach(function(q){if(TOPICS.indexOf(q.t)<0)TOPICS.push(q.t);});
+var SEEN_KEY='mrcogP1SeenV1';
+function qKey(q){var t=String(q.q||''),h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0;}return 'q'+(h>>>0).toString(36);}
+function loadSeen(){try{return JSON.parse(localStorage.getItem(SEEN_KEY)||'{}')||{};}catch(e){return {};}}
+function saveSeen(m){try{localStorage.setItem(SEEN_KEY,JSON.stringify(m));}catch(e){}}
+function markSeen(q){var m=loadSeen();m[qKey(q)]=1;saveSeen(m);updateSeenInfo();}
+function updateSeenInfo(){var el=document.getElementById('seenInfo');if(!el)return;var m=loadSeen(),n=0;QUESTIONS.forEach(function(q){if(m[qKey(q)])n++;});el.textContent='Seen '+n+' of '+QUESTIONS.length+' questions on this device';}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var order=[],idx=0,answered=false,correctCount=0,attemptedCount=0,wrong=[],optMap={};
+function shuffledOptions(qi){var q=QUESTIONS[qi];var pairs=q.o.map(function(o,i){return{o:o,orig:i};});for(var i=pairs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pairs[i];pairs[i]=pairs[j];pairs[j]=t;}return pairs;}
+var filterSel=document.getElementById('topicFilter');
+function fillFilter(){filterSel.innerHTML='<option value="ALL">All topics ('+QUESTIONS.length+' questions)</option>';TOPICS.forEach(function(t){var n=QUESTIONS.filter(function(q){return q.t===t;}).length;var o=document.createElement('option');o.value=t;o.textContent=t+' ('+n+')';filterSel.appendChild(o);});}
+function buildOrder(shuffle){var pool=[];QUESTIONS.forEach(function(q,i){if(filterSel.value==='ALL'||q.t===filterSel.value)pool.push(i);});var m=loadSeen();var unseen=pool.filter(function(i){return !m[qKey(QUESTIONS[i])];});if(!unseen.length&&pool.length){pool.forEach(function(i){delete m[qKey(QUESTIONS[i])];});saveSeen(m);unseen=pool.slice();}var seen=pool.filter(function(i){return unseen.indexOf(i)<0;});return shuf(unseen).concat(shuf(seen));}
+function startQuiz(shuffle){order=buildOrder(shuffle);optMap={};order.forEach(function(qi){optMap[qi]=shuffledOptions(qi);});idx=0;correctCount=0;attemptedCount=0;wrong=[];document.getElementById('resultsCard').classList.remove('show');document.getElementById('quizCard').classList.remove('hidden');updateScore();render();}
+function updateScore(){document.getElementById('scCorrect').textContent=correctCount;document.getElementById('scAttempted').textContent=attemptedCount;document.getElementById('scPct').textContent=attemptedCount?Math.round(correctCount/attemptedCount*100)+'%':'—';}
+function render(){if(!order.length){return;}answered=false;var q=QUESTIONS[order[idx]];document.getElementById('progressLabel').textContent='Question '+(idx+1)+' of '+order.length;document.getElementById('progressFill').style.width=((idx)/order.length*100)+'%';document.getElementById('qTopic').textContent=q.t;document.getElementById('qStem').textContent=q.q;var box=document.getElementById('qOpts');box.innerHTML='';var letters=['A','B','C','D','E'];var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});disp.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='opt';b.innerHTML='<span class="letter">'+letters[i]+'</span><span></span>';b.querySelectorAll('span')[1].textContent=p.o;b.addEventListener('click',function(){answer(i);});box.appendChild(b);});document.getElementById('feedback').className='feedback';document.getElementById('nextBtn').style.display='none';document.getElementById('finishBtn').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+/* ===== Clickable guideline sources ===== */
+var GTG_URL = 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/';
+var SRC_BODY = [
+ [/BASHH/i, 'https://www.bashh.org/resources/guidelines'],
+ [/BHIVA/i, 'https://bhiva.org/clinical-guideline/pregnancy-guidelines/'],
+ [/BGCS/i, 'https://www.bgcs.org.uk/professionals/guidelines-for-recent-publications/'],
+ [/ESHRE/i, 'https://www.eshre.eu/Guidelines-and-Legal'],
+ [/Endocrine Society/i, 'https://www.endocrine.org/clinical-practice-guidelines'],
+ [/FSRH/i, 'https://www.fsrh.org'],
+ [/Menopause Society|\bBMS\b/i, 'https://thebms.org.uk'],
+ [/Haematology/i, 'https://b-s-h.org.uk/media/2891/uk_guidelines_iron_deficiency_in_pregnancy.pdf'],
+ [/Kidney Association/i, 'https://guidelines.ukkidney.org/wp-content/uploads/2026/06/FINAL-Pregnancy-Guideline-September-2019.pdf'],
+ [/GMC|General Medical Council/i, 'https://www.gmc-uk.org/professional-standards/the-professional-standards/decision-making-and-consent/the-seven-principles-of-decision-making-and-consent'],
+ [/HFEA/i, 'https://portal.hfea.gov.uk/media/yrkn55xa/2024-10-01-hfea-code-of-practice-v9-4.pdf'],
+ [/Resuscitation Council/i, 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines'],
+ [/Green Book|UK Health Security Agency|UKHSA/i, 'https://www.gov.uk/government/collections/immunisation-against-infectious-disease-the-green-book'],
+ [/Cervical Screening Programme/i, 'https://www.gov.uk/government/publications/cervical-screening-programme-and-colposcopy-management/2-providing-a-quality-colposcopy-clinic'],
+ [/Fetal Anomaly Screening|FASP/i, 'https://www.gov.uk/government/publications/fetal-anomaly-screening-programme-handbook/overview'],
+ [/National Screening Committee|UK NSC/i, 'https://view-health-screening-recommendations.service.gov.uk/?page=5'],
+ [/MBRRACE/i, 'https://www.npeu.ox.ac.uk/mbrrace-uk'],
+ [/Mental Capacity Act/i, 'https://www.legislation.gov.uk/ukpga/2005/9/2019-12-02'],
+ [/Abortion Act/i, 'https://www.legislation.gov.uk/ukpga/1967/87'],
+ [/FIGO/i, 'https://www.figo.org'],
+ [/ISUOG/i, 'https://www.isuog.org/static/uploaded/4daa1ea7-bc64-4c24-b81b17df5a684a38.pdf'],
+ [/European Society of Cardiology|ESC Guidelines/i, 'https://www.escardio.org/static-file/Escardio/Guidelines/publications/PREGNEssential-Messages-CVD-Pregnancy.pdf'],
+ [/Gastroenterology/i, 'https://eprints.whiterose.ac.uk/id/eprint/241929/'],
+ [/PCOS|Polycystic Ovary/i, 'https://www.monash.edu/medicine/mchri/pcos/guideline'],
+ [/Maternal-Fetal Medicine|\bSMFM\b/i, 'https://publications.smfm.org/publications/'],
+ [/Obstetric Anaesthetists/i, 'https://www.oaa-anaes.ac.uk'],
+ [/BTS\/SIGN/i, 'https://www.nice.org.uk/guidance/ng80'],
+ [/AAGL|\bESGE\b/i, 'https://www.jmig.org/article/S1553-4650(16)31170-0/pdf']
+];
+function escHTML(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function sourceURL(text){
+  text = String(text || '');
+  var m = text.match(/\b(NG|CG|TA|DG|QS|IPG)\s?(\d{1,3})\b/i);
+  if (m) return 'https://www.nice.org.uk/guidance/' + (m[1] + m[2]).toLowerCase();
+  if (/British Association of Dermatologists/i.test(text)) return 'https://www.bad.org.uk/guidelines-and-standards';
+  if (/parvovirus/i.test(text) && /Maternal-Fetal Medicine|\bSMFM\b/i.test(text)) return 'https://www.smfm.org/parvovirus-b19';
+  if (/polyhydramnios/i.test(text) && /Maternal-Fetal Medicine|\bSMFM\b/i.test(text)) return 'https://publications.smfm.org/publications/263-society-for-maternal-fetal-medicine-consult-series-46/';
+  if (/RCOG|Green-top|GTG|Scientific Impact Paper/i.test(text)) return GTG_URL;
+  for (var i = 0; i < SRC_BODY.length; i++){ if (SRC_BODY[i][0].test(text)) return SRC_BODY[i][1]; }
+  if (/NICE/i.test(text)) return 'https://www.nice.org.uk/guidance';
+  return null;
+}
+function linkifySource(text){
+  var url = sourceURL(text);
+  var esc = escHTML(text || '');
+  if (!url) return esc;
+  return '<a href="' + url + '" target="_blank" rel="noopener">' + esc + '</a>';
+}
+function linkifyExpl(s){
+  var h = escHTML(s || '');
+  h = h.replace(/\b(NG|CG|TA|DG|QS|IPG)\s?(\d{1,3})\b/g, function(m, p1, p2){ return '<a href="https://www.nice.org.uk/guidance/' + (p1 + p2).toLowerCase() + '" target="_blank" rel="noopener">' + m + '</a>'; });
+  h = h.replace(/\b(Green-top Guidelines?|GTG)\s?(No\.?\s?)?(\d{1,2}[a-z]?)\b/g, function(m){ return '<a href="' + GTG_URL + '" target="_blank" rel="noopener">' + m + '</a>'; });
+  h = h.replace(/\bRCOG\b/g, '<a href="' + GTG_URL + '" target="_blank" rel="noopener">RCOG</a>');
+  return h;
+}
+function answer(choice){if(answered)return;answered=true;var q=QUESTIONS[order[idx]];markSeen(q);var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});attemptedCount++;var isRight=(disp[choice]&&disp[choice].orig===q.a);if(isRight){correctCount++;}else{wrong.push({q:q,yours:disp[choice]?disp[choice].o:''});}var btns=document.querySelectorAll('.opt');btns.forEach(function(b,i){b.disabled=true;if(disp[i]&&disp[i].orig===q.a)b.classList.add('correct');else if(i===choice)b.classList.add('wrong');});var fb=document.getElementById('feedback');fb.className='feedback show '+(isRight?'ok':'bad');document.getElementById('fbTitle').textContent=isRight?'✓ Correct':'✗ Not quite — the correct answer is highlighted in green';document.getElementById('fbExpl').innerHTML=linkifyExpl(q.e);document.getElementById('fbSource').innerHTML=linkifySource(q.s);document.getElementById('progressFill').style.width=((idx+1)/order.length*100)+'%';updateScore();if(idx<order.length-1){document.getElementById('nextBtn').style.display='block';}else{document.getElementById('finishBtn').style.display='block';}}
+function showResults(){document.getElementById('quizCard').classList.add('hidden');var rc=document.getElementById('resultsCard');rc.classList.add('show');var pct=attemptedCount?Math.round(correctCount/attemptedCount*100):0;document.getElementById('finalScore').textContent=pct+'%';document.getElementById('finalDetail').textContent=correctCount+' correct out of '+attemptedCount+' attempted ('+order.length+' questions in this set)';document.getElementById('wrongCount').textContent=wrong.length;var list=document.getElementById('reviewList');list.innerHTML='';document.getElementById('allCorrect').classList.toggle('hidden',wrong.length>0);wrong.forEach(function(w){var d=document.createElement('div');d.className='review-item';var p1=document.createElement('p');p1.className='rq';p1.textContent=w.q.q;var p2=document.createElement('p');p2.innerHTML='Your answer: <span class="yours"></span>';p2.querySelector('.yours').textContent=w.yours;var p3=document.createElement('p');p3.innerHTML='Correct answer: <span class="right"></span>';p3.querySelector('.right').textContent=w.q.o[w.q.a];var p4=document.createElement('p');p4.innerHTML=linkifyExpl(w.q.e);var p5=document.createElement('p');p5.className='source';p5.innerHTML=linkifySource(w.q.s);d.appendChild(p1);d.appendChild(p2);d.appendChild(p3);d.appendChild(p4);d.appendChild(p5);list.appendChild(d);});window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('nextBtn').addEventListener('click',function(){idx++;render();});
+document.getElementById('finishBtn').addEventListener('click',showResults);
+document.getElementById('randomBtn').addEventListener('click',function(){startQuiz(true);});
+document.getElementById('restartBtn').addEventListener('click',function(){startQuiz(true);});
+document.getElementById('againBtn').addEventListener('click',function(){startQuiz(true);});
+filterSel.addEventListener('change',function(){startQuiz(true);});
+fillFilter();startQuiz(true);updateSeenInfo();
+var rsb=document.getElementById('resetSeenBtn');if(rsb)rsb.addEventListener('click',function(){saveSeen({});updateSeenInfo();startQuiz(true);});
+</script>
+
+<script>
+/* ================= TABS ================= */
+function showBank(which){
+  var isSba = which === 'sba';
+  document.getElementById('sbaSection').classList.toggle('hidden', !isSba);
+  document.getElementById('emqSection').classList.toggle('hidden', isSba);
+  document.getElementById('tabSba').classList.toggle('active', isSba);
+  document.getElementById('tabEmq').classList.toggle('active', !isSba);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('tabSba').addEventListener('click', function(){ showBank('sba'); });
+document.getElementById('tabEmq').addEventListener('click', function(){ showBank('emq'); });
+</script>
+<script>
+"use strict";
+var EMQ_LETTERS = ["A","B","C","D","E","F","G","H","I","J","K","L"];
+
+var emq = { sessionThemes: [], themePos: 0, stemIdx: 0, answered: false, correct: 0, attempted: 0, wrong: [] };
+function emqEl(id){ return document.getElementById(id); }
+function emqTotalStems(){ return EMQ_THEMES.reduce(function(s,t){ return s + t.stems.length; }, 0); }
+function emqShow(name){
+  emqEl('emqStart').classList.toggle('hidden', name !== 'start');
+  emqEl('emqSession').classList.toggle('hidden', name !== 'session');
+  emqEl('emqResults').classList.toggle('show', name === 'results');
+}
+function emqUpdateScore(){
+  emqEl('emqScCorrect').textContent = emq.correct;
+  emqEl('emqScAttempted').textContent = emq.attempted;
+  emqEl('emqScPct').textContent = emq.attempted ? Math.round(emq.correct / emq.attempted * 100) + '%' : '—';
+  if (emq.sessionThemes.length){
+    emqEl('emqScTheme').textContent = (emq.themePos + 1) + ' / ' + emq.sessionThemes.length;
+    var total = emq.sessionThemes.reduce(function(s,ti){ return s + EMQ_THEMES[ti].stems.length; }, 0);
+    var done = 0;
+    for (var i = 0; i < emq.themePos; i++) done += EMQ_THEMES[emq.sessionThemes[i]].stems.length;
+    done += emq.stemIdx + (emq.answered ? 1 : 0);
+    emqEl('emqProgressFill').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    emqEl('emqProgressLabel').textContent = 'Theme ' + (emq.themePos + 1) + ' of ' + emq.sessionThemes.length + ' — ' + EMQ_THEMES[emq.sessionThemes[emq.themePos]].title + ' · ' + done + ' of ' + total + ' stems answered';
+  } else {
+    emqEl('emqScTheme').textContent = '–';
+    emqEl('emqProgressFill').style.width = '0%';
+    emqEl('emqProgressLabel').textContent = 'Choose a theme or start the full session to begin.';
+  }
+}
+function emqBuildStart(){
+  var grid = emqEl('emqGrid'); grid.innerHTML = '';
+  EMQ_THEMES.forEach(function(t, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'emq-theme-card';
+    var tt = document.createElement('div'); tt.className = 'tt'; tt.textContent = (i + 1) + '. ' + t.title;
+    var mm = document.createElement('div'); mm.className = 'mm'; mm.textContent = t.stems.length + ' stems · ' + t.options.length + ' options';
+    var ss = document.createElement('div'); ss.className = 'ss'; ss.innerHTML = linkifySource(t.source);
+    b.appendChild(tt); b.appendChild(mm); b.appendChild(ss);
+    b.addEventListener('click', function(){ emqStartSession([i]); });
+    grid.appendChild(b);
+  });
+  emqEl('emqFullBtn').textContent = 'Start full EMQ session — all ' + EMQ_THEMES.length + ' themes (' + emqTotalStems() + ' stems)';
+}
+function emqSO(ti, i){ var o = emq.so && emq.so[ti]; return o ? o[i] : i; }
+var EMQ_SEEN_KEY = 'mrcogP1EmqSeenV1';
+function emqTKey(t){ var x = String(t.title||''), h = 5381; for (var i=0;i<x.length;i++){ h = ((h<<5)+h+x.charCodeAt(i))|0; } return 't'+(h>>>0).toString(36); }
+function emqShuf(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function emqSeenLoad(){ try{ return JSON.parse(localStorage.getItem(EMQ_SEEN_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function emqSeenMark(ti){ try{ var m=emqSeenLoad(); m[emqTKey(EMQ_THEMES[ti])]=1; localStorage.setItem(EMQ_SEEN_KEY, JSON.stringify(m)); }catch(e){} }
+function emqOrderThemes(idx){
+  var m = emqSeenLoad();
+  var un = idx.filter(function(i){ return !m[emqTKey(EMQ_THEMES[i])]; });
+  if (!un.length && idx.length){ try{ idx.forEach(function(i){ delete m[emqTKey(EMQ_THEMES[i])]; }); localStorage.setItem(EMQ_SEEN_KEY, JSON.stringify(m)); }catch(e){} un = idx.slice(); }
+  var seen = idx.filter(function(i){ return un.indexOf(i) < 0; });
+  return emqShuf(un).concat(emqShuf(seen));
+}
+function emqStartSession(themeIndices){
+  emq.sessionThemes = emqOrderThemes(themeIndices.slice()); emq.themePos = 0; emq.stemIdx = 0;
+  emq.so = {}; emq.sessionThemes.forEach(function(ti){ var a=[]; for (var k=0;k<EMQ_THEMES[ti].stems.length;k++) a.push(k); emq.so[ti] = emqShuf(a); });
+  emq.answered = false; emq.correct = 0; emq.attempted = 0; emq.wrong = [];
+  emqShow('session'); emqRenderTheme();
+}
+function emqCurrentTheme(){ return EMQ_THEMES[emq.sessionThemes[emq.themePos]]; }
+function emqRenderTheme(){
+  var t = emqCurrentTheme(); emqSeenMark(emq.sessionThemes[emq.themePos]);
+  emqEl('emqOptThemeName').textContent = t.title;
+  emqEl('emqKicker').textContent = 'Theme ' + (emq.themePos + 1) + ' of ' + emq.sessionThemes.length;
+  emqEl('emqThemeTitle').textContent = t.title;
+  emqEl('emqThemeInstr').textContent = t.instr;
+  emqEl('emqThemeSource').innerHTML = linkifySource(t.source);
+  var list = emqEl('emqOptList'); list.innerHTML = '';
+  t.options.forEach(function(o, i){
+    var li = document.createElement('li');
+    var l = document.createElement('span'); l.className = 'letter'; l.textContent = EMQ_LETTERS[i];
+    var tx = document.createElement('span'); tx.textContent = o;
+    li.appendChild(l); li.appendChild(tx); list.appendChild(li);
+  });
+  emqRenderStem();
+}
+function emqRenderStem(){
+  emq.answered = false;
+  var t = emqCurrentTheme(); var stem = t.stems[emqSO(emq.sessionThemes[emq.themePos], emq.stemIdx)];
+  emqEl('emqStemMeta').textContent = 'Stem ' + (emq.stemIdx + 1) + ' of ' + t.stems.length;
+  emqEl('emqStemQ').textContent = stem.q;
+  var box = emqEl('emqAnswers'); box.innerHTML = '';
+  t.options.forEach(function(o, i){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    var l = document.createElement('span'); l.className = 'letter'; l.textContent = EMQ_LETTERS[i];
+    var tx = document.createElement('span'); tx.textContent = o;
+    b.appendChild(l); b.appendChild(tx);
+    b.addEventListener('click', function(){ emqAnswer(i); });
+    box.appendChild(b);
+  });
+  var items = emqEl('emqOptList').children;
+  for (var k = 0; k < items.length; k++){ items[k].classList.remove('hl-correct'); items[k].classList.remove('hl-wrong'); }
+  emqEl('emqFeedback').className = 'feedback';
+  emqEl('emqNextBtn').style.display = 'none';
+  emqUpdateScore();
+}
+function emqAnswer(choice){
+  if (emq.answered) return; emq.answered = true;
+  var t = emqCurrentTheme(); var stem = t.stems[emqSO(emq.sessionThemes[emq.themePos], emq.stemIdx)];
+  emq.attempted++;
+  var isRight = choice === stem.a;
+  if (isRight){ emq.correct++; } else {
+    emq.wrong.push({ themeTitle: t.title, source: t.source, q: stem.q, yours: t.options[choice], correctText: t.options[stem.a], why: stem.why });
+  }
+  var btns = emqEl('emqAnswers').querySelectorAll('.opt');
+  btns.forEach(function(b, i){ b.disabled = true; if (i === stem.a) b.classList.add('correct'); else if (i === choice) b.classList.add('wrong'); });
+  var items = emqEl('emqOptList').children;
+  if (items[stem.a]) items[stem.a].classList.add('hl-correct');
+  if (!isRight && items[choice]) items[choice].classList.add('hl-wrong');
+  var fb = emqEl('emqFeedback');
+  fb.className = 'feedback show ' + (isRight ? 'ok' : 'bad');
+  emqEl('emqFbTitle').textContent = isRight ? '✓ Correct' : '✗ Not quite — the correct answer is highlighted in green';
+  emqEl('emqFbWhy').innerHTML = linkifyExpl(stem.why);
+  emqEl('emqFbSource').innerHTML = linkifySource('Source: ' + t.source);
+  var isLastStem = emq.stemIdx >= t.stems.length - 1;
+  var isLastTheme = emq.themePos >= emq.sessionThemes.length - 1;
+  emqEl('emqNextBtn').textContent = isLastStem ? (isLastTheme ? 'See EMQ results' : 'Next theme →') : 'Next stem →';
+  emqEl('emqNextBtn').style.display = 'block';
+  emqUpdateScore();
+}
+function emqNext(){
+  var t = emqCurrentTheme();
+  if (emq.stemIdx < t.stems.length - 1){ emq.stemIdx++; emqRenderStem(); }
+  else if (emq.themePos < emq.sessionThemes.length - 1){ emq.themePos++; emq.stemIdx = 0; emqRenderTheme(); window.scrollTo({top:0, behavior:'smooth'}); }
+  else { emqShowResults(); }
+}
+function emqShowResults(){
+  emqShow('results');
+  var pct = emq.attempted ? Math.round(emq.correct / emq.attempted * 100) : 0;
+  var total = emq.sessionThemes.reduce(function(s,ti){ return s + EMQ_THEMES[ti].stems.length; }, 0);
+  emqEl('emqFinalScore').textContent = pct + '%';
+  emqEl('emqFinalDetail').textContent = emq.correct + ' correct out of ' + emq.attempted + ' attempted (' + total + ' stems in this session)';
+  emqEl('emqWrongCount').textContent = emq.wrong.length;
+  var list = emqEl('emqReviewList'); list.innerHTML = '';
+  emqEl('emqAllCorrect').classList.toggle('hidden', emq.wrong.length > 0);
+  emq.wrong.forEach(function(w){
+    var d = document.createElement('div'); d.className = 'review-item';
+    var p0 = document.createElement('p'); p0.className = 'source'; p0.textContent = w.themeTitle;
+    var p1 = document.createElement('p'); p1.className = 'rq'; p1.textContent = w.q;
+    var p2 = document.createElement('p'); p2.innerHTML = 'Your answer: <span class="yours"></span>'; p2.querySelector('.yours').textContent = w.yours;
+    var p3 = document.createElement('p'); p3.innerHTML = 'Correct answer: <span class="right"></span>'; p3.querySelector('.right').textContent = w.correctText;
+    var p4 = document.createElement('p'); p4.innerHTML = linkifyExpl(w.why);
+    var p5 = document.createElement('p'); p5.className = 'source'; p5.innerHTML = linkifySource('Source: ' + w.source);
+    d.appendChild(p0); d.appendChild(p1); d.appendChild(p2); d.appendChild(p3); d.appendChild(p4); d.appendChild(p5);
+    list.appendChild(d);
+  });
+  emqUpdateScore();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function emqReset(){
+  emq.sessionThemes = []; emq.themePos = 0; emq.stemIdx = 0; emq.answered = false;
+  emq.correct = 0; emq.attempted = 0; emq.wrong = [];
+  emqShow('start'); emqUpdateScore();
+}
+emqEl('emqFullBtn').addEventListener('click', function(){ emqStartSession(EMQ_THEMES.map(function(_, i){ return i; })); });
+emqEl('emqNextBtn').addEventListener('click', emqNext);
+emqEl('emqQuitBtn').addEventListener('click', emqShowResults);
+emqEl('emqRestartBtn').addEventListener('click', emqReset);
+emqEl('emqHomeBtn').addEventListener('click', emqReset);
+emqEl('emqAgainBtn').addEventListener('click', emqReset);
+emqBuildStart(); emqUpdateScore();
+</script>
+
+
+
+<script src="15-notes-data.js"></script>
+<script src="15-mock.js"></script>
+<script src="15-fav.js"></script>
+<script src="15-notes.js"></script>
+<script src="15-extras.js"></script>
+<script src="15-news.js"></script>
+<script src="15-plan.js"></script>
+<script>
+/* Open external reference links in a new tab (requested by Dr. ElGendy, 2 Dec 2026) */
+(function(){function fix(a){if(a&&!a.target){a.target="_blank";a.rel="noopener";}}
+document.querySelectorAll('a[href^="http"]').forEach(fix);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
+</script>
+</body></html>

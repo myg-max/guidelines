@@ -1,0 +1,117 @@
+/* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
+(function(){
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd4VzAZa36LzEHYLpAPvA6oXjqiEWbPfb2RBMv7RImGcvqPzA/viewform?usp=pp_url&entry.618512315=CODEXCODEXCODEXCODEXCODE";
+var GRACE=7*864e5,FREE_SBA=50,FREE_EMQ_THEMES=0,NS='&ns=p1';
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function devId(){try{if(!LS.gl_dev){LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}}catch(e){}return LS.gl_dev||'d0'}
+function tok(){return LS.p1_tok||(LS.p1_out?'':LS.p1_gl_unused)||''}
+function rnd(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
+function fmtExam(t){if(!t)return '';var d=new Date(t+3*36e5),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function api(qs){return fetch(API_A+'?'+qs+NS,{redirect:'follow'}).then(function(r){return r.json()})}
+/* ---------- limit the bank unless the account is Full ---------- */
+var limited=false;
+function limitBank(){
+ if(limited)return;limited=true;
+ try{var f=QUESTIONS.slice(),keep=[];for(var i=0;i<FREE_SBA;i++)keep.push(f[Math.floor(i*f.length/FREE_SBA)]);QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}catch(e){}
+ try{EMQ_THEMES=EMQ_THEMES.slice(0,FREE_EMQ_THEMES);}catch(e){}
+}
+if(!(LS.p1_plan==='full'&&tok()))limitBank();
+function reloadOnce(){var n=+sessionStorage.p1_rl||0;if(n>=2)return false;sessionStorage.p1_rl=n+1;location.reload();return true}
+/* ---------- overlay ---------- */
+var st=document.createElement('style');
+st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#eef1fb;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}'
++'#glgate .box{background:#fff;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;box-shadow:0 2px 14px rgba(18,53,91,.15);text-align:center}'
++'#glgate h1{margin:0 0 2px;font-size:22px;color:#1e1b4b}'
++'#glgate .by{font-size:12px;color:#6b7886;margin-bottom:14px}'
++'#glgate p{font-size:15px;line-height:1.5;margin:8px 0}'
++'#glgate .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}'
++'#glgate button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#4338ca;color:#fff;cursor:pointer}'
++'#glgate button.sec{background:#e2e8f0;color:#1e1b4b;font-weight:600;font-size:14px;padding:11px 14px}'
++'#qbacct{font-size:12px;color:#5d6b7a;background:#e4e8fa;border-radius:10px;padding:6px 10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}'
++'#qbacct b{color:#1e1b4b}#qbacct a{color:#4338ca;text-decoration:none;font-weight:700}'
++'#qblock{background:#eef0ff;border:1px solid #cfd6ee;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#1e1b4b}#qblock b{color:#3730a3}';
+document.head.appendChild(st);
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
+function unoverlay(){var g=$('#glgate');if(g)g.remove()}
+function head(t){return '<h1>MRCOG Part 1 Question Bank</h1><div class="by">SBA · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
+/* ---------- account bar + free-plan note ---------- */
+function acctBar(info){
+ ['#qbacct','#qblock'].forEach(function(s){var o=$(s);if(o)o.remove()});
+ var full=info.plan==='full';
+ var d=document.createElement('div');d.id='qbacct';
+ d.innerHTML='<span><b>'+esc(info.email)+'</b> · '+(full?'Full access'+(info.exam?' until '+fmtExam(info.exam):''):'Free plan')+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="qbso">Sign out</a></span>';
+ var tabs=$('.tabs');
+ if(tabs&&tabs.parentNode){tabs.parentNode.insertBefore(d,tabs);
+  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), contact Dr. Mostafa ElGendy.';tabs.parentNode.insertBefore(n,tabs)}}
+ $('#qbso').onclick=function(e){e.preventDefault();['p1_tok','p1_email','p1_plan','p1_okts','p1_code','p1_codeT'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;try{sessionStorage.removeItem('p1_rl')}catch(x){}location.reload()};
+ if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
+}
+function relabel(){
+ var a=$('#tabSba'),b=$('#tabEmq'),s=$('.sub'),f=$('#emqFullBtn');
+ if(a)a.textContent='SBA (MCQ) — '+FREE_SBA+' free questions';
+  if(s)s.textContent='Free sample of the MRCOG Part 1 bank. Instant feedback, explanation and guideline source for every question.';
+}
+/* ---------- states ---------- */
+var pollT=null,done=false;
+function showChecking(){overlay(head('<p>Checking access…</p>'))}
+function showSignIn(note){
+ done=false;var code=rnd();
+ try{var pc=LS.p1_code,pt=+LS.p1_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.p1_code=code;LS.p1_codeT=Date.now()}}catch(e){}
+ overlay(head('<p>Sign in with your Gmail to start. The free plan includes '+FREE_SBA+' SBA questions.</p>'
+  +'<button id="gs">🔑 Sign in with Google</button>'
+  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
+  +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
+ var go=function(u){window.open(u,'_blank')};
+ var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
+ $('#gs').onclick=openF;
+ $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code))};
+ var tries=0;
+ var poll=function(){
+  if(done)return;tries++;
+  api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())).then(function(r){
+   if(done)return;
+   if(r&&r.ok){done=true;try{LS.removeItem('p1_code')}catch(e){}handle(r);return}
+  }).catch(function(){});
+  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the Google page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
+ };
+ pollT=setTimeout(poll,3000);
+ openF();
+}
+function handle(r){
+ if(r.token){LS.p1_tok=r.token;LS.p1_email=r.email||LS.p1_email;delete LS.p1_out}
+ clearTimeout(pollT);
+ if(r.status==='active'){
+  var plan=r.plan==='full'?'full':'free';
+  LS.p1_okts=Date.now();LS.p1_plan=plan;LS.p1_exam=r.exam||LS.p1_exam||0;
+  if(plan==='full'&&limited){if(reloadOnce())return}
+  if(plan!=='full'&&!limited){if(reloadOnce())return}
+  unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});return;
+ }
+ if(r.status==='expired'){
+  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>Contact Dr. Mostafa ElGendy to renew for the next exam session.</p><button class="sec" id="gx">Use a different Gmail</button>'));
+  $('#gx').onclick=function(){['p1_tok','p1_email','p1_plan'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
+ }
+ if(r.status==='declined'){
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>Contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different Gmail</button>'));
+  $('#gd').onclick=function(){['p1_tok','p1_email'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
+ }
+ showSignIn('Something went wrong. Try again.');
+}
+function checkMe(){
+ if(!tok()){showSignIn();return}
+ api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
+  if(r&&r.ok){handle(r)}
+  else{['p1_tok','p1_email','p1_plan'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn('Your sign-in session ended. Sign in again.')}
+ }).catch(function(){
+  var okts=+LS.p1_okts||0;
+  if(tok()&&Date.now()-okts<GRACE&&!(LS.p1_plan==='full'&&+LS.p1_exam&&Date.now()>+LS.p1_exam)){unoverlay();acctBar({email:LS.p1_email||'',plan:LS.p1_plan==='full'?'full':'free',exam:+LS.p1_exam});return}
+  overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};
+ });
+}
+/* ---------- go ---------- */
+if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
+else{showChecking();checkMe()}
+})();

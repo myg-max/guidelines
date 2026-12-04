@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Question bank access</title>
+<style>body{font-family:sans-serif;background:#f3f6fa;color:#12355B;padding:14px;max-width:640px;margin:auto}.c{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px #0001;margin-bottom:14px}.r{border-top:1px solid #e2e8f0;padding:10px 0}button{font-size:14px;padding:8px 10px;border:0;border-radius:8px;background:#12355B;color:#fff;margin:4px 4px 0 0}button.g{background:#1F8A5B}button.x{background:#b91c1c}input,select{font-size:16px;padding:10px;border:1px solid #9db4c8;border-radius:10px;box-sizing:border-box}.s{font-size:12px;color:#64748b}#m{background:#E2F4EB;color:#1F8A5B;font-weight:700;border-radius:10px;padding:10px;display:none}</style></head><body>
+<h2>MRCOG Part 1 Question Bank — access manager</h2><div id="m"></div><div id="o">Loading…</div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+var KEY=decodeURIComponent((location.hash||'').slice(1));
+function q(p){var s='a=admin&ns=p1&view=json&key='+encodeURIComponent(KEY);for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow'}).then(function(r){return r.json()})}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fd(t){return t?new Date(t).toLocaleDateString():'never'}
+function act(p,msg){q(p).then(function(d){show(d,msg)}).catch(function(){alert('Error, try again')})}
+function show(d,msg){var m=document.getElementById('m');if(msg){m.style.display='block';m.textContent=msg}
+if(!d.ok){document.getElementById('o').textContent='Access denied (wrong key).';return}
+var a=d.accounts,em=Object.keys(a).sort(function(x,y){var px=a[x].plan==='full'?0:1,py=a[y].plan==='full'?0:1;return px-py||(a[y].req||0)-(a[x].req||0)}),h='';
+var nf=em.filter(function(e){return a[e].plan==='full'&&!a[e].owner}).length,nfree=em.filter(function(e){return a[e].plan!=='full'&&!a[e].owner}).length;
+function b(t,cls,e,p){return '<button class="'+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'">'+t+'</button>'}
+h+='<div class="c"><b>Subscribers: '+nf+' full · '+nfree+' free</b><p class="s">Anyone who signs in with Gmail gets the free plan (50 SBA + 10 EMQ stems, no time limit). Tap Make Full after payment to open the whole bank.</p></div>';
+if(d.fb)h+='<div class="c"><b>Feedback</b><p class="s">Responses from app users appear here.</p><a href="'+esc(d.fb)+'" target="_blank">Open feedback responses</a></div>';
+h+='<div class="c"><b>Exam date: '+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'?')+'</b><p class="s">Full accounts stay open until the end of this day, then lock until you renew. Change it for each exam session.</p><input id="ed" type="date" value="'+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'')+'"> <button id="sed">Save exam date</button></div>';
+h+='<div class="c"><b>Add or upgrade by Gmail</b><br><br><input id="ne" type="email" placeholder="buyer@gmail.com" style="width:100%"><br><br><select id="np"><option value="full">Full</option><option value="free">Free</option></select> <button id="add">Save account</button></div>';
+h+='<div class="c"><b>Accounts ('+em.length+')</b>';
+em.forEach(function(e){var c=a[e],n=Object.keys(c.devs||{}).length,full=c.plan==='full';
+h+='<div class="r"><b style="word-break:break-all">'+esc(e)+(c.owner?' 👑':'')+'</b><div class="s"><b style="color:'+(full?'#1F8A5B':'#D9791A')+'">'+(full?'FULL':'Free')+'</b> · joined '+fd(c.req)+' · devices: '+n+'</div>';
+if(!c.owner)h+=(full?b('Make Free','',e,{plan:'free'}):b('Make Full','g',e,{plan:'full'}))+b('Reset devices','',e,{resetdev:1})+b('Remove','x',e,{remove:1});h+='</div>'});
+h+='</div>';var o=document.getElementById('o');o.innerHTML=h;
+o.querySelectorAll('button[data-e]').forEach(function(x){x.onclick=function(){var p=JSON.parse(x.dataset.p);p.email=x.dataset.e;act(p,'Done: '+x.textContent+' '+x.dataset.e)}});
+var se=document.getElementById('sed');if(se)se.onclick=function(){var v=document.getElementById('ed').value;if(v)act({exam:v},'Exam date saved: '+v)};
+var ad=document.getElementById('add');if(ad)ad.onclick=function(){var e=document.getElementById('ne').value.trim();if(!e)return;act({email:e,plan:document.getElementById('np').value},'Saved '+e)}}
+q({}).then(show).catch(function(){document.getElementById('o').textContent='Could not load. Check connection.'});
+</script></body></html>
