@@ -27,7 +27,7 @@ if(f){
 /* ---- question bank cross-link ---- */
 if(f){
   var q=document.createElement('a');q.className='x-wa';q.style.background='#12355B';
-  q.textContent='\ud83d\uddd2\ufe0f MRCOG Part 2 Question Bank: practise SBA and EMQ questions';
+  q.textContent='📝 MRCOG Part 2 Question Bank: practise SBA and EMQ questions';
   q.href='9-mrcog-question-bank.html';
   f.parentNode.insertBefore(q,f);
 }
