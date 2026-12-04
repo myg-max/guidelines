@@ -1,0 +1,110 @@
+/* Shared per-tool access gate. Loads before the tool; covers it until access is confirmed.
+   Per page config: set window.TG_NS and window.TG_NAME in an inline script before this file.
+   Manual approval: new sign-ins stay pending until approved by the owner. */
+(function(){
+if(!window.TG_NS)return;
+var NS=window.TG_NS, P='tg_'+NS+'_';
+var NAME=window.TG_NAME||'This tool';
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd4VzAZa36LzEHYLpAPvA6oXjqiEWbPfb2RBMv7RImGcvqPzA/viewform?usp=pp_url&entry.618512315=CODEXCODEXCODEXCODEXCODE";
+var WA='https://wa.me/96560604394';
+var GRACE=7*864e5;
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function devId(){try{if(!LS.gl_dev){var a=new Uint8Array(12);crypto.getRandomValues(a);LS.gl_dev='d'+btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}}catch(e){if(!LS.gl_dev)LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}return LS.gl_dev}
+function tok(){return LS[P+'tok']||''}
+function rnd(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function api(qs){return fetch(API_A+'?'+qs+'&ns='+encodeURIComponent(NS),{redirect:'follow'}).then(function(r){return r.json()})}
+/* ---------- overlay ---------- */
+var st=document.createElement('style');
+st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}'
++'#glgate .box{background:#fff;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;box-shadow:0 2px 14px rgba(18,53,91,.15);text-align:center}'
++'#glgate h1{margin:0 0 2px;font-size:22px;color:#12355B}'
++'#glgate .by{font-size:12px;color:#6b7886;margin-bottom:14px}'
++'#glgate p{font-size:15px;line-height:1.5;margin:8px 0}'
++'#glgate .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}'
++'#glgate button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}'
++'#glgate button.sec{background:#e2e8f0;color:#12355B;font-weight:600;font-size:14px;padding:11px 14px}'
++'#glgate a.wa{color:#1f8f4e;font-weight:700;text-decoration:none}';
+document.head.appendChild(st);
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
+function unoverlay(){var g=$('#glgate');if(g)g.remove()}
+function head(t){return '<h1>'+esc(NAME)+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
+function waLink(t){return '<a class="wa" href="'+WA+'" target="_blank" rel="noopener">'+t+'</a>'}
+/* ---------- account bar inside the app ---------- */
+function acctBar(info){
+ var old=$('#glacct');if(old)old.remove();
+ var d=document.createElement('div');d.id='glacct';
+ d.style.cssText='font-size:12px;color:#5d6b7a;background:#eef3f8;border-radius:10px;padding:6px 10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center';
+ d.innerHTML='<span><b>'+esc(info.email)+'</b></span><span><a href="#" id="glso" style="color:#1B6F8A;text-decoration:none;font-weight:700">Sign out</a></span>';
+ document.body.insertBefore(d,document.body.firstChild);
+ d.querySelector('#glso').onclick=function(e){e.preventDefault();[P+'tok',P+'email',P+'plan',P+'exp',P+'okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
+}
+/* ---------- states ---------- */
+var pollT=null,done=false;
+function showChecking(){overlay(head('<p>Checking access…</p>'))}
+function showSignIn(note){
+ done=false;var code=rnd();
+ try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
+ overlay(head('<p>This tool is private. Sign in with your Gmail to ask for access or to open your account.</p>'
+  +'<button id="gs">🔑 Sign in with Google</button>'
+  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. New sign-ins are approved by Dr. Mostafa before access opens.')+'</div>'
+  +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
+ var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
+ var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
+ $('#gs').onclick=openF;
+ $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code))};
+ var tries=0;
+ var poll=function(){
+  if(done)return;tries++;
+  api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())).then(function(r){
+   if(done)return;
+   if(r&&r.ok){done=true;try{LS.removeItem(P+'code')}catch(e){}handle(r);return}
+  }).catch(function(){});
+  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the Google page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
+ };
+ pollT=setTimeout(poll,3000);
+ openF();
+}
+function handle(r){
+ if(r.token){LS[P+'tok']=r.token;LS[P+'email']=r.email||LS[P+'email'];LS[P+'plan']=r.plan||'pending';LS[P+'exp']=r.exp||0}
+ clearTimeout(pollT);
+ if(r.status==='active'){
+  LS[P+'okts']=Date.now();
+  unoverlay();acctBar(r);return;
+ }
+ if(r.status==='pending'){
+  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Waiting for approval by Dr. Mostafa ElGendy. Access opens here after approval - tap Check again.</p><p>Questions? '+waLink('WhatsApp +965 6060 4394')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different Gmail</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};
+  $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
+ }
+ if(r.status==='declined'){
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact Dr. Mostafa ElGendy: '+waLink('WhatsApp +965 6060 4394')+'</p><button class="sec" id="gd">Use a different Gmail</button>'));
+  $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
+ }
+ if(r.status==='expired'){
+  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact Dr. Mostafa ElGendy: '+waLink('WhatsApp +965 6060 4394')+'. After he extends it, tap Check again.</p><button id="gc">Check again</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};return;
+ }
+ if(r.status==='device_limit'){
+  overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask Dr. Mostafa ElGendy to reset the devices for this account ('+waLink('WhatsApp')+'), then tap Check again.</p><button id="gc">Check again</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};return;
+ }
+ showSignIn('Something went wrong. Try again.');
+}
+function checkMe(){
+ if(!tok()){showSignIn();return}
+ api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
+  if(r&&r.ok){handle(r)}
+  else{[P+'tok',P+'email',P+'plan',P+'exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.')}
+ }).catch(function(){
+  var okts=+LS[P+'okts']||0;
+  if(tok()&&Date.now()-okts<GRACE){unoverlay();acctBar({email:LS[P+'email']||''});return}
+  overlay(head('<p>No internet connection.</p><p>The app needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};
+ });
+}
+/* ---------- go ---------- */
+if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
+else{showChecking();checkMe()}
+})();
