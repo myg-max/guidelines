@@ -24,6 +24,13 @@ if(f){
   setHref();a.addEventListener('click',setHref);
   f.parentNode.insertBefore(a,f);
 }
+/* ---- question bank cross-link ---- */
+if(f){
+  var q=document.createElement('a');q.className='x-wa';q.style.background='#12355B';
+  q.textContent='\ud83d\uddd2\ufe0f MRCOG Part 2 Question Bank: practise SBA and EMQ questions';
+  q.href='9-mrcog-question-bank.html';
+  f.parentNode.insertBefore(q,f);
+}
 /* ---- one-week feedback prompt ---- */
 try{
   var now=Date.now(),first=+LS[FIRST]||0;
