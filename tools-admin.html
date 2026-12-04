@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tools admin</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6fa;color:#1c2733}
+.w{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;color:#12355B;margin:4px 0 12px}
+.card{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 6px rgba(18,53,91,.12)}
+.card h2{font-size:15px;margin:0 0 6px;color:#12355B;display:flex;justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #e6ecf2;font-size:14px;word-break:break-all}
+.row .b{display:flex;gap:6px;flex-shrink:0}
+button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;background:#12355B;color:#fff}
+button.d{background:#e2e8f0;color:#8a1f1f}button:disabled{opacity:.45}
+.m{color:#6b7886;font-size:13px}.top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+</style></head><body><div class="w">
+<div class="top"><h1>Tools admin: pending requests</h1><button id="rf">Refresh</button></div>
+<div class="m" id="msg">Loading...</div><div id="out"></div>
+<p class="m">Approve gives 7 days of access to that one tool. Each tap is one action; the buttons lock after you tap.</p>
+</div>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+var KEY=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+var NAMES={osce:'MRCOG Part 3 OSCE',drugs:'Drugs in Pregnancy',vte:'VTE Risk',parto:'Partograph',ctg:'CTG Trainer',shock:'Shock Index',dose:'Drug Dose Calculator',tests:'Tests by Week',stage:'Cancer Staging',lab:'Lab Trainer',growth:'Fetal Growth/EDD',us:'Ultrasound Trainer',obem:'Obstetric Emergencies',p1:'MRCOG Part 1 Bank',qb:'Question Bank',mt:'Timing of Birth'};
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function call(ns,email,extra){return fetch(API+'?a=admin&key='+encodeURIComponent(KEY)+'&ns='+encodeURIComponent(ns)+'&email='+encodeURIComponent(email)+extra+'&view=json',{redirect:'follow'}).then(function(r){return r.json()})}
+function load(){
+ if(!KEY){$('#msg').textContent='Open this page with the admin key after # in the link.';return}
+ $('#msg').textContent='Loading...';
+ fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.ok){$('#msg').textContent='Not allowed. Check the key.';$('#out').innerHTML='';return}
+  var p=r.pending||{},ks=Object.keys(p).filter(function(k){return p[k]&&p[k].length});
+  $('#msg').textContent=ks.length?(r.total+' pending request'+(r.total==1?'':'s')):'No pending requests.';
+  var h='';
+  ks.forEach(function(ns){
+   h+='<div class="card"><h2><span>'+esc(NAMES[ns]||ns)+'</span><span class="m">'+esc(ns)+'</span></h2>';
+   p[ns].forEach(function(x){
+    h+='<div class="row" data-ns="'+esc(ns)+'" data-em="'+esc(x.email)+'"><span>'+esc(x.email)+'</span><span class="b"><button class="ap">Approve 7d</button><button class="d dc">Decline</button></span></div>';
+   });
+   h+='</div>';
+  });
+  $('#out').innerHTML=h;
+ }).catch(function(){$('#msg').textContent='Could not load. Check your connection.'});
+}
+$('#out').addEventListener('click',function(e){
+ var b=e.target;if(b.tagName!=='BUTTON')return;
+ var row=b.closest('.row');if(!row)return;
+ var btns=row.querySelectorAll('button');btns.forEach(function(x){x.disabled=true});
+ var extra=b.classList.contains('ap')?'&days=7':'&decline=1';
+ call(row.getAttribute('data-ns'),row.getAttribute('data-em'),extra).then(function(r){
+  row.querySelector('.b').innerHTML='<span class="m">'+(r&&r.ok?(b.classList.contains('ap')?'Approved':'Declined'):'Failed, refresh')+'</span>';
+ }).catch(function(){row.querySelector('.b').innerHTML='<span class="m">Failed, refresh</span>'});
+});
+$('#rf').onclick=load;load();
+})();
+</script></body></html>
