@@ -134,4 +134,5 @@ function install(){
   return oldBack?oldBack():false};
  try{render()}catch(e){}}
 install();
+if(location.hash==='#tools'){setTimeout(function(){var b=document.getElementById('apBtn');if(b)b.click()},400)}
 })();
