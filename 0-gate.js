@@ -34,7 +34,7 @@ function acctBar(info){
  if(info.plan==='full'&&!info.exp)left+='Full access';
  else if(info.daysLeft!=null)left+='Trial: <b>'+info.daysLeft+' day'+(info.daysLeft===1?'':'s')+' left</b>';
  else left+='Full access';
- d.innerHTML='<span>'+left+'</span><a href="#" id="glso">Sign out</a>';
+ d.innerHTML='<span>'+left+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="glso">Sign out</a></span>';
  if(info.daysLeft!=null&&info.daysLeft<=2)d.className='warn';
  var list=$('#list');if(list&&list.parentNode)list.parentNode.insertBefore(d,list);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();['gl_tok','gl_email','gl_plan','gl_exp','gl_okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
