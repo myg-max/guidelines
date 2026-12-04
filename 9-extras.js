@@ -68,3 +68,41 @@ try{
     f.parentNode.insertBefore(d,f);
   });
 })();
+/* ---- More Tools: links to the other apps (same list as My Guidelines) ---- */
+(function(){
+var APPS=[
+ ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','OSCE stations with audio'],
+ ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition'],
+ ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference'],
+ ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Pregnancy, puerperium and gynaecology'],
+ ['Digital Partograph','3-digital-partograph.html','Labour progress chart'],
+ ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','NICE NG229 cases'],
+ ['Shock Index and Blood Loss Calculator','5-shock-index-blood-loss-calculator.html',''],
+ ['Obstetric Drug Dose Calculator','6-obstetric-drug-dose-calculator.html',''],
+ ['Pregnancy Tests by Week','7-pregnancy-tests-by-week.html',''],
+ ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html',''],
+ ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html',''],
+ ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
+ ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
+ ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management'],
+ ['My Guidelines: every O&G guideline in one tap','index.html','Green-top, NICE, TOG, SIPs and leaflets']
+];
+var st=document.createElement('style');
+st.textContent='.x-mtbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.15)}'
++'.x-mtpanel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px}'
++'.x-mtpanel h3{margin:2px 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}'
++'.x-ap{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:11px 12px;margin:0 0 7px;text-decoration:none;color:var(--ink)}'
++'.x-ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
++'.x-ap .s{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}'
++'.x-ap .go{flex:none;color:var(--teal);font-size:20px;font-weight:700}';
+document.head.appendChild(st);
+var head=document.querySelector('header.masthead');if(!head)return;
+var btn=document.createElement('button');btn.type='button';btn.className='x-mtbtn';btn.id='xMtBtn';
+btn.textContent='🧰 More Tools by Dr. Mostafa ElGendy';
+var panel=document.createElement('div');panel.className='x-mtpanel';panel.id='xMtPanel';panel.style.display='none';
+panel.innerHTML='<h3>More tools by Dr. Mostafa ElGendy</h3>'+APPS.map(function(a){
+  return '<a class="x-ap" href="'+a[1]+'"><span class="t">'+a[0]+(a[2]?'<span class="s">'+a[2]+'</span>':'')+'</span><span class="go">›</span></a>'}).join('');
+btn.addEventListener('click',function(){var p=document.getElementById('xMtPanel');var open=p.style.display!=='none';p.style.display=open?'none':'block';if(!open)p.scrollIntoView({block:'nearest'})});
+head.parentNode.insertBefore(panel,head.nextSibling);
+head.parentNode.insertBefore(btn,panel);
+})();
