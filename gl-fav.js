@@ -136,3 +136,35 @@ function install(){
 install();
 if(location.hash==='#tools'){setTimeout(function(){var b=document.getElementById('apBtn');if(b)b.click()},400)}
 })();
+
+/* Archived-card note: replaces "Summary coming soon" for archived RCOG guidelines. Text taken from the RCOG archive notices. */
+(function(){
+var R={
+"10a":"NICE guideline on hypertension in pregnancy (see NG133 in the NICE tab)",
+"65":"BSH guideline: investigation and management of red cell antibodies in pregnancy",
+"22":"BCSH guideline on anti-D administration in pregnancy",
+"30":"Joint RCOG and BASHH guideline: Management of Genital Herpes in Pregnancy",
+"39":"BHIVA guideline on the management of HIV in pregnant women",
+"1b":"NICE NG25: Preterm labour and birth",
+"66":"BSH guideline: Management of Conception and Pregnancy in Thalassaemia Syndromes",
+"61":"BSH guideline: Management of sickle cell disease in pregnancy",
+"7":"GTG 74: Antenatal corticosteroids to reduce neonatal morbidity and mortality, and NICE NG25",
+"60":"GTG 75: Cervical cerclage, and NICE NG25",
+"44":"GTG 73: Care of women presenting with suspected preterm prelabour rupture of membranes from 24+0 weeks",
+"40":"FSRH CEU statement: response to new study by Meaidi et al (2023)",
+"25":"NICE guideline on ectopic pregnancy and miscarriage (NG126 in the NICE tab)",
+"24":"ESHRE guideline on the management of women with endometriosis, and NICE quality standard QS172",
+"19":"NICE NG23: Menopause, diagnosis and management",
+"33":"International evidence-based guideline for the assessment and management of PCOS",
+"32":"BASHH UK national guideline for the management of pelvic inflammatory disease",
+"35":"NICE CG171: Urinary incontinence in women",
+"58":"BASHH guideline on the management of vulval conditions"};
+var oldRow=window.row;
+window.row=function(i){
+ if(i.k=="gtg"&&i.s=="Archived"){var n=i.b.replace("GTG ","");var r=R[n];
+  if(r){var h=row0(i),at=altype(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
+   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+esc(r)+'</div></div>'}}
+ return oldRow(i)};
+var st=document.createElement("style");st.textContent=".card .sum.arch{padding:8px 12px;font-size:13px;line-height:1.4;color:#5b3a00;background:#fff4dc;border-top:1px solid #f0d9a8}.card .sum.arch b{color:#8a4b00}";document.head.appendChild(st);
+if(window.render)render();
+})();
