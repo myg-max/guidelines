@@ -1,4 +1,4 @@
-/* My Guidelines: favourites (star any guideline, find them under the Favourites tab). Saved on this device only (localStorage). */
+/* My Guidelines: favourites (star any guideline, find them under the Favourites tab) + More apps tab. Saved on this device only (localStorage). */
 (function(){
 var KEY='glFavV1';
 var tabsEl=document.getElementById('tabs'),listEl=document.getElementById('list'),qEl=document.getElementById('q'),subEl=document.getElementById('sub');
@@ -8,13 +8,35 @@ function put(m){try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}}
 function isFav(u){return !!load()[u]}
 function countFav(){var m=load(),n=0;for(var k in m)if(m.hasOwnProperty(k))n++;return n}
 function toggle(u){var m=load();if(m[u])delete m[u];else m[u]=1;put(m);return !!m[u]}
-var favMode=false;
+var favMode=false,appsMode=false;
+var APPS=[
+ ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','SBA and EMQ practice with explained answers'],
+ ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','OSCE stations with audio'],
+ ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition'],
+ ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference'],
+ ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Pregnancy, puerperium and gynaecology'],
+ ['Digital Partograph','3-digital-partograph.html','Labour progress chart'],
+ ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','NICE NG229 cases'],
+ ['Shock Index and Blood Loss Calculator','5-shock-index-blood-loss-calculator.html',''],
+ ['Obstetric Drug Dose Calculator','6-obstetric-drug-dose-calculator.html',''],
+ ['Pregnancy Tests by Week','7-pregnancy-tests-by-week.html',''],
+ ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html',''],
+ ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html',''],
+ ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
+ ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html','']
+];
 var st=document.createElement('style');
 st.textContent='.fv-wrap{display:flex;align-items:stretch}'
 +'.fv-wrap>a.r{flex:1;min-width:0}'
 +'.fv-star{flex:none;align-self:center;min-width:44px;min-height:44px;border:0;background:transparent;color:#b8c2cc;font-size:26px;line-height:1;cursor:pointer;padding:0 2px 0 6px;font-family:inherit}'
 +'.fv-star.on{color:#E8A317}'
-+'.fv-tab{--c:#B97F10}';
++'.fv-tab{--c:#B97F10}'
++'.ap-tab{--c:#0e7490}'
++'.ap{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;border-left:4px solid #0e7490;padding:13px 14px;margin:0 0 7px;text-decoration:none;color:#1c2733;box-shadow:0 1px 3px rgba(18,53,91,.10)}'
++'.ap:active{background:#e6f3f5}'
++'.ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
++'.ap .s{display:block;font-size:12px;font-weight:400;color:#6b7886;margin-top:2px}'
++'.ap .go{flex:none;color:#0e7490;font-size:20px;font-weight:700}';
 document.head.appendChild(st);
 function syncCount(){var b=document.getElementById('fvTab');if(b){var s=b.querySelector('small');if(s)s.textContent=countFav()}}
 function starBtn(u){
@@ -39,25 +61,40 @@ function paintFavList(){
  listEl.innerHTML=out;
  var n=countFav();
  subEl.textContent=(q?tot+' matches · ':'')+n+' favourite'+(n==1?'':'s')+' · saved on this device only'}
+function paintAppsList(){
+ var q=qEl.value.trim().toLowerCase(),out='',tot=0;
+ APPS.forEach(function(a){
+  if(q&&(a[0]+' '+a[2]).toLowerCase().indexOf(q)<0)return;
+  tot++;
+  out+='<a class="ap" href="'+a[1]+'"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></a>'});
+ if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
+ listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
+ subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
 function addFavTab(){
  var old=document.getElementById('fvTab');if(old)old.remove();
+ var old2=document.getElementById('apTab');if(old2)old2.remove();
  var b=document.createElement('button');b.type='button';b.className='tab fv-tab'+(favMode?' on':'');b.id='fvTab';
  b.innerHTML='★ Favourites<small>'+countFav()+'</small>';
- b.addEventListener('click',function(){favMode=true;qEl.value='';render();window.scrollTo(0,0)});
+ b.addEventListener('click',function(){favMode=true;appsMode=false;qEl.value='';render();window.scrollTo(0,0)});
  tabsEl.appendChild(b);
- tabsEl.querySelectorAll('.tab:not(.fv-tab)').forEach(function(t){
+ var c=document.createElement('button');c.type='button';c.className='tab ap-tab'+(appsMode?' on':'');c.id='apTab';
+ c.innerHTML='More Tools<small>'+APPS.length+'</small>';
+ c.addEventListener('click',function(){appsMode=true;favMode=false;qEl.value='';render();window.scrollTo(0,0)});
+ tabsEl.appendChild(c);
+ tabsEl.querySelectorAll('.tab:not(.fv-tab):not(.ap-tab)').forEach(function(t){
   if(t.getAttribute('data-fv'))return;t.setAttribute('data-fv','1');
-  t.addEventListener('click',function(){if(favMode){favMode=false;render()}})})}
+  t.addEventListener('click',function(){if(favMode||appsMode){favMode=false;appsMode=false;render()}})})}
 var origRender=window.render;
 window.render=function(){
  origRender();
  addFavTab();
  if(favMode)paintFavList();
- decorate()};
+ else if(appsMode)paintAppsList();
+ if(!appsMode)decorate()};
 qEl.oninput=function(){window.render()};
 var oldBack=window.appBack;
 window.appBack=function(){
- if(favMode){favMode=false;render();return true}
+ if(favMode||appsMode){favMode=false;appsMode=false;render();return true}
  return oldBack?oldBack():false};
 render();
 })();
