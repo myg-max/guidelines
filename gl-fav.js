@@ -10,22 +10,22 @@ function countFav(){var m=load(),n=0;for(var k in m)if(m.hasOwnProperty(k))n++;r
 function toggle(u){var m=load();if(m[u])delete m[u];else m[u]=1;put(m);return !!m[u]}
 var favMode=false,appsMode=false;
 var APPS=[
- ['MRCOG Part 1 Question Bank','15-mrcog-part1-question-bank.html','Basic sciences SBA, notes, mocks'],
- ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','SBA and EMQ practice with explained answers'],
- ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','OSCE stations with audio'],
- ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition'],
- ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference'],
- ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Pregnancy, puerperium and gynaecology'],
- ['Digital Partograph','3-digital-partograph.html','Labour progress chart'],
- ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','NICE NG229 cases'],
- ['Shock Index and Blood Loss Calculator','5-shock-index-blood-loss-calculator.html',''],
- ['Obstetric Drug Dose Calculator','6-obstetric-drug-dose-calculator.html',''],
- ['Pregnancy Tests by Week','7-pregnancy-tests-by-week.html',''],
- ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html',''],
- ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html',''],
- ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
- ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
- ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management'],
+ ['MRCOG Part 1 Question Bank','15-mrcog-part1-question-bank.html','582 single-best-answer questions on the basic and applied sciences, with study notes and full-length mock papers.'],
+ ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','Over 1,000 SBA and EMQ questions with explained answers and timed mock papers.'],
+ ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','Practice OSCE stations with mark schemes and pre-recorded audio for the patient role.'],
+ ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition, with the source guideline for each.'],
+ ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference for 119 medicines in pregnancy and breastfeeding.'],
+ ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Venous thromboembolism risk score for antenatal, postnatal and gynaecology patients, following the RCOG guideline.'],
+ ['Digital Partograph','3-digital-partograph.html','Labour progress chart with alert and action lines, aligned to WHO and NICE guidance.'],
+ ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','Practise classifying CTG traces using NICE NG229, with simulated cases.'],
+ ['Shock Index and Blood Loss Calculator','5-shock-index-blood-loss-calculator.html','Calculates shock index and estimated blood loss and grades severity for obstetric haemorrhage.'],
+ ['Obstetric Drug Dose Calculator','6-obstetric-drug-dose-calculator.html','Weight-based doses, dilutions and pump rates for common obstetric drugs.'],
+ ['Pregnancy Tests by Week','7-pregnancy-tests-by-week.html','Which screening tests, scans and blood tests are due at each week of pregnancy.'],
+ ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html','FIGO staging and key points for cervical, endometrial, ovarian, vulval and vaginal cancer.'],
+ ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html','Case-based practice in reading antenatal laboratory results.'],
+ ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html','Calculates EDD and plots fetal growth on centile charts.'],
+ ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html','Obstetric and gynaecological scan cases to practise interpretation.'],
+ ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency checklists with a timer, including postpartum haemorrhage and eclampsia.'],
  ['OET Study Hub','','OET preparation','lock']
 ];
 var st=document.createElement('style');
@@ -43,7 +43,15 @@ st.textContent='.fv-wrap{display:flex;align-items:stretch}'
 +'.ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
 +'.ap .s{display:block;font-size:12px;font-weight:400;color:#6b7886;margin-top:2px}'
 +'.ap .go{flex:none;color:#0e7490;font-size:20px;font-weight:700}'
-+'.ap.lock{opacity:.55;cursor:default}';
++'.ap.lock{opacity:.55;cursor:default}'
++'.ap.has{display:block;padding:0;overflow:hidden}'
++'.ap.has img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid #e3e9f0;background:#eef2f6}'
++'.ap.has .bd{display:flex;align-items:center;gap:10px;padding:10px 14px}'
++'.ct{background:#fff;border-radius:12px;padding:14px;margin:14px 0 8px;box-shadow:0 1px 3px rgba(18,53,91,.10)}'
++'.ct h3{margin:0 0 4px;font-size:17px;color:#1c2733}'
++'.ct p{margin:0 0 10px;font-size:12.5px;color:#6b7886}'
++'.ct a{display:block;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:14px;margin-top:8px;color:#fff;text-decoration:none;word-break:break-word}'
++'.ct a.em{background:#0e7490}.ct a.tg{background:#2a8fd0}';
 document.head.appendChild(st);
 function syncCount(){var b=document.getElementById('fvTab');if(b){var s=b.querySelector('small');if(s)s.textContent=countFav()}}
 function starBtn(u){
@@ -74,8 +82,11 @@ function paintAppsList(){
  APPS.forEach(function(a){
   if(q&&(a[0]+' '+a[2]).toLowerCase().indexOf(q)<0)return;
   tot++;
-  out+=a[3]==='lock'?'<div class="ap lock"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="ap" href="'+a[1]+'"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></a>'});
+  var sh=window.GL_SHOTS&&window.GL_SHOTS[a[1]];
+  out+=a[3]==='lock'?'<div class="ap lock"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="ap has" href="'+a[1]+'">'+(sh?'<img src="'+sh+'" alt="" loading="lazy">':'')+'<span class="bd"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></span></a>'});
+ if(!window.GL_SHOTS&&!window.GL_SHOTS_LOADING){window.GL_SHOTS_LOADING=1;var sc=document.createElement('script');sc.src='gl-shots.js';sc.onload=function(){if(appsMode)paintAppsList()};document.head.appendChild(sc)}
  if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
+ if(!q)out+='<div class="ct"><h3>Contact us</h3><p>Questions, feedback or access requests? Get in touch.</p><a class="em" href="mailto:mostafa.elgendy.obgyn@gmail.com">Email: mostafa.elgendy.obgyn@gmail.com</a><a class="tg" href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener">Telegram channel: t.me/MRCOGToolsDrMostafa</a></div>';
  listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
  if(subEl)subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
 function placeAppsBtn(){
