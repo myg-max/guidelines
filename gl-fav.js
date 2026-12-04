@@ -24,7 +24,8 @@ var APPS=[
  ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html',''],
  ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
  ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
- ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management']
+ ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management'],
+ ['OET Study Hub','','OET preparation','lock']
 ];
 var st=document.createElement('style');
 st.textContent='.fv-wrap{display:flex;align-items:stretch}'
@@ -40,7 +41,8 @@ st.textContent='.fv-wrap{display:flex;align-items:stretch}'
 +'.ap:active{background:#e6f3f5}'
 +'.ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
 +'.ap .s{display:block;font-size:12px;font-weight:400;color:#6b7886;margin-top:2px}'
-+'.ap .go{flex:none;color:#0e7490;font-size:20px;font-weight:700}';
++'.ap .go{flex:none;color:#0e7490;font-size:20px;font-weight:700}'
++'.ap.lock{opacity:.55;cursor:default}';
 document.head.appendChild(st);
 function syncCount(){var b=document.getElementById('fvTab');if(b){var s=b.querySelector('small');if(s)s.textContent=countFav()}}
 function starBtn(u){
@@ -70,7 +72,7 @@ function paintAppsList(){
  APPS.forEach(function(a){
   if(q&&(a[0]+' '+a[2]).toLowerCase().indexOf(q)<0)return;
   tot++;
-  out+='<a class="ap" href="'+a[1]+'"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></a>'});
+  out+=a[3]==='lock'?'<div class="ap lock"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="ap" href="'+a[1]+'"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></a>'});
  if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
  listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
  subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
