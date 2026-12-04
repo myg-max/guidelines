@@ -149,7 +149,7 @@ function renderHome(){
    +'<p class="mk-sub" style="font-size:12px">Source for the format: <a href="https://www.rcog.org.uk/careers-and-training/exams/mrcog-our-specialty-training-exam/mrcog-part-1/mrcog-part-1-exam-format/" target="_blank" rel="noopener">RCOG, MRCOG Part 1 exam format</a>. This is a revision aid, not affiliated with the RCOG; the real pass mark is set for each sitting.</p></div>';
   if(!full){
     h+='<div class="mk-lock"><b>Full plan:</b> all mock papers are included with the full bank. Free plan: one free trial of Mock Paper 1, one time only. To unlock everything, contact Dr. Mostafa ElGendy.</div>';
-    if(ts==='done')h+='<div class="mk-card"><b>Free trial used.</b><p class="mk-sub">Unlock Mock Papers 1 and 2 and the Random paper with the full plan. Full access runs until the exam after your next one.</p></div>';
+    if(ts==='done')h+='<div class="mk-card"><b>Free trial used.</b><p class="mk-sub">Unlock Mock Papers 1 and 2 and the Random paper with the full plan. Full access runs until the July 2027 exam.</p></div>';
     else if(!saved)h+='<div class="mk-card"><b>🎁 Free trial: Mock Paper 1</b><p class="mk-sub">The complete paper (100 SBA, 150 minutes) once, free. After you start it, it counts as used.</p><div class="mk-row"><button class="mk-btn pri" id="mkTrial">Start free trial</button></div></div>';
   }
   if(saved){
@@ -254,7 +254,7 @@ function renderResults(filter){
   h+='<div class="mk-card"><h2>'+esc(R.label)+' results</h2>'+(R.auto?'<p class="mk-sub"><b>Time ran out</b> and the paper was submitted automatically.</p>':'')
    +'<div class="mk-big">'+Math.round(R.w)+'%</div><p class="mk-sub" style="text-align:center">Score (all questions are SBAs). The real pass mark is set for each sitting by standard setting, so treat this as a guide.</p>'
    +'<div class="mk-two"><div><b>'+R.sOk+' / '+R.sN+'</b>SBA · '+Math.round(R.sp)+'%</div><div><b>'+fmt(R.used)+'</b>time used of '+fmt((R.min||MIN)*60000)+'</div></div>'
-   +'<p class="mk-sub">Unanswered: '+R.unans+'. Unanswered questions score zero.</p>'+(R.trial?'<p class="mk-sub"><b>Free trial used.</b> Unlock Mock Papers 1 and 2 and the Random paper with the full plan: contact Dr. Mostafa ElGendy. Full access runs until the exam after your next one.</p>':'')
+   +'<p class="mk-sub">Unanswered: '+R.unans+'. Unanswered questions score zero.</p>'+(R.trial?'<p class="mk-sub"><b>Free trial used.</b> Unlock Mock Papers 1 and 2 and the Random paper with the full plan: contact Dr. Mostafa ElGendy. Full access runs until the July 2027 exam.</p>':'')
    +'<div class="mk-row"><button class="mk-btn pri" id="mkHome">Back to mock papers</button></div></div>';
   h+='<div class="mk-row" style="margin:0 0 10px"><button class="mk-btn'+(filter==='wrong'?' pri':'')+'" id="mkFw">Wrong or unanswered</button><button class="mk-btn'+(filter==='all'?' pri':'')+'" id="mkFa">All questions</button></div>';
   var shown=0;
