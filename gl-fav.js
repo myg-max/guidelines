@@ -51,11 +51,12 @@ function starBtn(u){
  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle(u);paint();syncCount();if(favMode)render()});
  paint();return b}
 function decorate(){
- listEl.querySelectorAll('a.r').forEach(function(a){
+ var rows=listEl.querySelectorAll('a.r');
+ for(var ri=0;ri<rows.length;ri++){(function(a){
   if(a.parentNode&&a.parentNode.classList&&a.parentNode.classList.contains('fv-wrap'))return;
   var u=a.getAttribute('href');if(!u)return;
   var w=document.createElement('div');w.className='fv-wrap';
-  a.parentNode.insertBefore(w,a);w.appendChild(a);w.appendChild(starBtn(u))})}
+  a.parentNode.insertBefore(w,a);w.appendChild(a);w.appendChild(starBtn(u))})(rows[ri])}}
 function paintFavList(){
  var m=load(),q=qEl.value.trim().toLowerCase(),out='',tot=0;
  TABS.forEach(function(t){
@@ -66,7 +67,7 @@ function paintFavList(){
  if(!tot)out='<div class="none">'+(q?'No favourite matches &quot;'+esc(q)+'&quot;.':'No favourites yet.<br>Tap the star next to any guideline to keep it here.')+'</div>';
  listEl.innerHTML=out;
  var n=countFav();
- subEl.textContent=(q?tot+' matches · ':'')+n+' favourite'+(n==1?'':'s')+' · saved on this device only'}
+ if(subEl)subEl.textContent=(q?tot+' matches · ':'')+n+' favourite'+(n==1?'':'s')+' · saved on this device only'}
 function paintAppsList(){
  var q=qEl.value.trim().toLowerCase(),out='',tot=0;
  APPS.forEach(function(a){
@@ -75,10 +76,11 @@ function paintAppsList(){
   out+=a[3]==='lock'?'<div class="ap lock"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="ap" href="'+a[1]+'"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></a>'});
  if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
  listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
- subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
+ if(subEl)subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
 function placeAppsBtn(){
  if(document.getElementById('apBtn'))return;
- var det=Array.from(document.querySelectorAll('details')).find(function(e){return e.textContent.indexOf('Pregnancy calculator')>=0});
+ var dets=document.querySelectorAll('details'),det=null,di;
+ for(di=0;di<dets.length;di++){if(dets[di].textContent.indexOf('Pregnancy calculator')>=0){det=dets[di];break}}
  if(!det||!det.parentNode)return;
  var wrap=document.createElement('div');wrap.className='ap-row';wrap.id='apRow';
  det.parentNode.insertBefore(wrap,det);wrap.appendChild(det);
@@ -94,20 +96,29 @@ function addFavTab(){
  b.innerHTML='★ Favourites<small>'+countFav()+'</small>';
  b.addEventListener('click',function(){favMode=true;appsMode=false;qEl.value='';render();window.scrollTo(0,0)});
  tabsEl.appendChild(b);
- tabsEl.querySelectorAll('.tab:not(.fv-tab)').forEach(function(t){
+ var tbs=tabsEl.querySelectorAll('.tab:not(.fv-tab)');
+ for(var ti=0;ti<tbs.length;ti++){(function(t){
   if(t.getAttribute('data-fv'))return;t.setAttribute('data-fv','1');
-  t.addEventListener('click',function(){if(favMode||appsMode){favMode=false;appsMode=false;render()}})})}
-var origRender=window.render;
-window.render=function(){
- origRender();
- addFavTab();
- if(favMode)paintFavList();
- else if(appsMode)paintAppsList();
- if(!appsMode)decorate()};
-qEl.oninput=function(){window.render()};
-var oldBack=window.appBack;
-window.appBack=function(){
- if(favMode||appsMode){favMode=false;appsMode=false;render();return true}
- return oldBack?oldBack():false};
-render();
+  t.addEventListener('click',function(){if(favMode||appsMode){favMode=false;appsMode=false;render()}})})(tbs[ti])}}
+var tries=0;
+function install(){
+ var origRender=window.render;
+ if(typeof origRender!=='function'){
+  if(++tries<30){setTimeout(install,300)}
+  return}
+ window.render=function(){
+  origRender();
+  try{
+   addFavTab();
+   if(favMode)paintFavList();
+   else if(appsMode)paintAppsList();
+   if(!appsMode)decorate();
+  }catch(e){}};
+ qEl.oninput=function(){window.render()};
+ var oldBack=window.appBack;
+ window.appBack=function(){
+  if(favMode||appsMode){favMode=false;appsMode=false;render();return true}
+  return oldBack?oldBack():false};
+ try{render()}catch(e){}}
+install();
 })();
