@@ -16,7 +16,7 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#glgate h1{margin:0 0 2px;font-size:22px;color:#12355B}'
 +'#glgate .by{font-size:12px;color:#6b7886;margin-bottom:14px}'
 +'#glgate p{font-size:15px;line-height:1.5;margin:8px 0}'
-+'#glgate .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}'
++'#glgate .gst{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}'
 +'#glgate button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}'
 +'#glgate button.sec{background:#e2e8f0;color:#12355B;font-weight:600;font-size:14px;padding:11px 14px}'
 +'#glgate .days{display:inline-block;background:#E2F4EB;color:#1F8A5B;font-weight:700;border-radius:9px;padding:2px 10px;font-size:13px;margin-top:6px}'
@@ -34,9 +34,9 @@ function acctBar(info){
  if(info.plan==='full'&&!info.exp)left+='Full access';
  else if(info.daysLeft!=null)left+='Trial: <b>'+info.daysLeft+' day'+(info.daysLeft===1?'':'s')+' left</b>';
  else left+='Full access';
- d.innerHTML='<span>'+left+'</span><a href="#" id="glso">Sign out</a>';
+ d.innerHTML='<span>'+left+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="glso">Sign out</a></span>';
  if(info.daysLeft!=null&&info.daysLeft<=2)d.className='warn';
- var list=$('#list');if(list&&list.parentNode)list.parentNode.insertBefore(d,list);
+ var list=$('.wrap');if(list&&list.parentNode)list.parentNode.insertBefore(d,list);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();['mt_tok','mt_email','mt_plan','mt_exp','mt_okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
 }
 /* ---------- states ---------- */
@@ -47,7 +47,7 @@ function showSignIn(note){
  try{var pc=LS.mt_code,pt=+LS.mt_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.mt_code=code;LS.mt_codeT=Date.now()}}catch(e){}
  overlay(head('<p>This app is private. Sign in with your Gmail to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with Google</button>'
-  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
+  +'<div class="gst" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
