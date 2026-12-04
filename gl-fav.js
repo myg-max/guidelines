@@ -32,7 +32,10 @@ st.textContent='.fv-wrap{display:flex;align-items:stretch}'
 +'.fv-star{flex:none;align-self:center;min-width:44px;min-height:44px;border:0;background:transparent;color:#b8c2cc;font-size:26px;line-height:1;cursor:pointer;padding:0 2px 0 6px;font-family:inherit}'
 +'.fv-star.on{color:#E8A317}'
 +'.fv-tab{--c:#B97F10}'
-+'.ap-tab{--c:#0e7490}'
++'.ap-row{display:flex;align-items:stretch;gap:6px;margin:0 0 8px}'
++'.ap-row>details{flex:1;min-width:0;margin:0}'
++'.ap-btn{flex:none;display:flex;align-items:center;background:#0e7490;color:#fff;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:0 14px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(14,116,144,.35);white-space:nowrap}'
++'.ap-btn.on{background:#12355B}'
 +'.ap{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;border-left:4px solid #0e7490;padding:13px 14px;margin:0 0 7px;text-decoration:none;color:#1c2733;box-shadow:0 1px 3px rgba(18,53,91,.10)}'
 +'.ap:active{background:#e6f3f5}'
 +'.ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
@@ -71,18 +74,25 @@ function paintAppsList(){
  if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
  listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
  subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
+function placeAppsBtn(){
+ if(document.getElementById('apBtn'))return;
+ var det=Array.from(document.querySelectorAll('details')).find(function(e){return e.textContent.indexOf('Pregnancy calculator')>=0});
+ if(!det||!det.parentNode)return;
+ var wrap=document.createElement('div');wrap.className='ap-row';wrap.id='apRow';
+ det.parentNode.insertBefore(wrap,det);wrap.appendChild(det);
+ var c=document.createElement('button');c.type='button';c.className='ap-btn';c.id='apBtn';
+ c.textContent='🧰 More Tools';
+ c.addEventListener('click',function(){appsMode=true;favMode=false;qEl.value='';render();window.scrollTo(0,0)});
+ wrap.appendChild(c)}
 function addFavTab(){
+ placeAppsBtn();
+ var ab=document.getElementById('apBtn');if(ab)ab.className='ap-btn'+(appsMode?' on':'');
  var old=document.getElementById('fvTab');if(old)old.remove();
- var old2=document.getElementById('apTab');if(old2)old2.remove();
  var b=document.createElement('button');b.type='button';b.className='tab fv-tab'+(favMode?' on':'');b.id='fvTab';
  b.innerHTML='★ Favourites<small>'+countFav()+'</small>';
  b.addEventListener('click',function(){favMode=true;appsMode=false;qEl.value='';render();window.scrollTo(0,0)});
  tabsEl.appendChild(b);
- var c=document.createElement('button');c.type='button';c.className='tab ap-tab'+(appsMode?' on':'');c.id='apTab';
- c.innerHTML='More Tools<small>'+APPS.length+'</small>';
- c.addEventListener('click',function(){appsMode=true;favMode=false;qEl.value='';render();window.scrollTo(0,0)});
- tabsEl.insertBefore(c,tabsEl.firstChild);
- tabsEl.querySelectorAll('.tab:not(.fv-tab):not(.ap-tab)').forEach(function(t){
+ tabsEl.querySelectorAll('.tab:not(.fv-tab)').forEach(function(t){
   if(t.getAttribute('data-fv'))return;t.setAttribute('data-fv','1');
   t.addEventListener('click',function(){if(favMode||appsMode){favMode=false;appsMode=false;render()}})})}
 var origRender=window.render;
