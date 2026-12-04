@@ -48,14 +48,14 @@ try{
   }
 }catch(e){}
 })();
-/* ---- doctor count (public count route, numbers only; shown at 10 or more) ---- */
+/* ---- doctor count (public count route, numbers only; shown at 20 or more) ---- */
 (function(){
   var API='https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec';
   var f=document.querySelector('footer');if(!f||!window.fetch)return;
   function get(ns){return fetch(API+'?a=count'+ns,{redirect:'follow'}).then(function(r){return r.json()}).then(function(j){return (j&&j.ok&&j.counts&&+j.counts.total)||0}).catch(function(){return 0})}
   Promise.all([get(''),get('&ns=qb'),get('&ns=mt')]).then(function(a){
     var n=a[0]+a[1]+a[2];
-    if(n<10)return;
+    if(n<20)return;
     var d=document.createElement('div');d.id='xCount';d.style.cssText='text-align:center;font-size:14px;color:#5b6b85;margin:8px 0';
     d.textContent='Used by '+n+' users across Dr. Mostafa ElGendy - MRCOG apps';
     f.parentNode.insertBefore(d,f);
