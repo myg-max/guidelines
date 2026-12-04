@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<script>var TG_NS="oetlisten",TG_NAME="OET Listening Words";</script>
+<script src="/guidelines/t-gate.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OET Listening: confusing words</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#1f2d3d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+.wrap{max-width:760px;margin:0 auto;padding:10px 8px 28px}
+.card{overflow:hidden;background:#fff;border-radius:18px;padding:18px 12px;box-shadow:0 1px 8px rgba(30,58,138,.08)}
+h1{margin:0 0 4px;font-size:26px;color:#1e3a8a}
+.sub{color:#5b6b80;font-size:14px;margin:0 0 12px}
+.intro{font-size:15px;margin:0 0 14px}
+.search{width:100%;border:2px solid #c9d6f2;border-radius:12px;padding:12px;font-size:16px;margin:4px 0 8px}
+.seg{display:flex;gap:4px;background:#e6ecfb;border-radius:14px;padding:4px;margin:10px 0;overflow-x:auto}
+.segbtn{flex:1 0 auto;border:0;background:transparent;border-radius:10px;padding:10px 12px;min-height:44px;font-size:14px;font-weight:700;color:#3b4a5c;white-space:nowrap;cursor:pointer}
+.segbtn:hover,.segbtn:active{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.layout{min-width:0;display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.rail::-webkit-scrollbar{display:none}
+.rail{scrollbar-width:none;flex:0 0 42px;display:flex;flex-direction:column;gap:6px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;padding-right:2px}
+.main-area{flex:1;min-width:0}
+.cell{flex:0 0 auto;border:0;background:#eef2fd;border-radius:10px;width:42px;height:40px;font-size:15px;font-weight:700;color:#1e3a8a;cursor:pointer}
+.cell.on,.segbtn.on{background:#1e3a8a;color:#fff}
+.cell:hover,.cell:active{background:#c9d6f2}
+h2{font-size:20px;margin:0 0 2px;color:#1e3a8a;scroll-margin-top:10px}
+.count{color:#75859a;font-size:13px;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 2px;border-bottom:1px solid #eef3f8}
+.main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.w{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.ipa{color:#5b6b80;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.n{font-size:13.5px;font-weight:600}
+.trap{color:#B42318}.brit{color:#1D4ED8}.cap{color:#047857}.note{color:#B45309}
+.side{display:flex;align-items:center;gap:6px;max-width:48%}
+.ar{font-size:15px;color:#1e3a8a;text-align:right;line-height:1.5}
+.say{border:0;background:#e6ecfb;border-radius:50%;width:40px;height:40px;min-width:40px;font-size:18px;cursor:pointer}
+.say:hover{background:#c9d6f2}
+.empty{color:#75859a}
+footer{margin-top:22px;text-align:center;color:#5b6b80;font-size:13px}
+
+.conf{font-size:12.5px;color:#5b6b80;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.confbtn{border:0;background:#fff3d6;color:#B45309;border-radius:10px;padding:3px 8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.sec{font-size:16px;color:#1e3a8a;margin:14px 0 6px}
+.pair{border:1.5px solid #c9d6f2;border-radius:14px;padding:8px 10px;margin:0 0 10px;background:#fbfcff}
+.hit{border-color:#B45309;background:#fffaf0}
+.pt{font-weight:800;font-size:16px;color:#1e3a8a}
+.ph{font-size:13px;color:#5b6b80;margin-bottom:2px}
+.wl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.marks{display:inline-flex;gap:4px}
+.mk{border:1.5px solid #c9d6f2;background:#fff;color:#8a97a8;border-radius:50%;width:26px;height:26px;min-width:26px;padding:0;font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mk-k{background:#047857;border-color:#047857;color:#fff}.mk-s{background:#fff;border-color:#B45309;color:#B45309}
+.mk-b{background:#fff;border-color:#7C3AED;color:#7C3AED}.mk.bm:not(.mk-b){opacity:.6}.mk.bm svg{display:block}.mk.bm.mk-b{background:#7C3AED;color:#fff}.cont svg{vertical-align:-2px}.bmrow{box-shadow:inset 4px 0 0 #7C3AED}.cont{display:block;width:100%;margin:6px 0;padding:9px 12px;border:1.5px solid #7C3AED;background:#F5F0FF;color:#5B21B6;border-radius:10px;font-size:14px;text-align:left;cursor:pointer}
+.flt{display:flex;gap:4px;background:#f1f5f9;border-radius:14px;padding:4px;margin:6px 0}
+.fbtn{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:10px;padding:8px 4px;font-size:13px;font-weight:700;color:#3b4a5c;line-height:1.15;cursor:pointer}
+.fbtn.on{background:#1e3a8a;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<h1>OET Listening: confusing words</h1>
+<p class="sub" id="count"></p>
+<p class="intro">Words from the Listening recalls (updated 27 Nov 2026), sorted A to Z. Each word has its Arabic meaning, IPA pronunciation and a button to hear it. Spelling notes from the recalls are kept. The Confusing pairs tab puts look-alike and sound-alike words side by side.</p>
+<input class="search" id="q" type="search" placeholder="Search a word, a meaning or a note" autocomplete="off">
+<div class="flt" id="flt"></div>
+<div id="cont"></div>
+<div id="body"></div>
+<footer>&copy; 2026 Dr Mostafa ElGendy, MRCOG. Private study list. Wording and notes come from the recalls file, not from OET.</footer>
+</div></div>
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script>
+const DATA=window.LWDATA;
+const G=DATA.gloss;
+const clean=w=>w.replace(/^-\s*/,"");
+function say(w){try{const u=new SpeechSynthesisUtterance(clean(w).replace(/\(.*?\)/g,"").replace(/[=\/–].*$/,"").replace(/[“”"]/g,""));u.lang="en-GB";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const CONF=DATA.conf,PAIRS=DATA.pairs;
+let M={};try{M=JSON.parse(localStorage.getItem("lw.marks.v1")||"{}")||{}}catch(e){}
+let flt="all";
+function saveM(){try{localStorage.setItem("lw.marks.v1",JSON.stringify(M))}catch(e){}}
+const bmW=()=>Object.keys(M).find(k=>(M[k]||0)&4)||"";
+const isK=w=>!!((M[w]||0)&1),isS=w=>!!((M[w]||0)&2);
+const pass=r=>flt==="all"||(flt==="new"?!isK(r[0]):isS(r[0]));
+function goPair(t){q.value="";view={t:"P",k:t};render();const e=document.getElementById("pair-"+t);if(e)e.scrollIntoView()}
+function row(r,link){const g=G[r[0]];const el=document.createElement("div");el.className="row";
+el.innerHTML='<div class="main"><span class="w">'+esc(clean(r[0]))+'</span>'+(g?'<span class="ipa">'+esc(g[0])+'</span>':'')+(r[1]?'<span class="n '+r[2]+'">'+esc(r[1])+'</span>':'')+'</div><div class="side">'+(g?'<span class="ar" dir="rtl" lang="ar">'+esc(g[1])+'</span>':'')+'<button type="button" class="say" aria-label="Hear '+esc(clean(r[0]))+'">&#128266;</button></div>';
+el.querySelector(".say").onclick=()=>say(r[0]);
+const mk=document.createElement("span");mk.className="marks";
+function paint(){el.classList.toggle("known",isK(r[0]));kb.className="mk"+(isK(r[0])?" mk-k":"");kb.textContent="\u2713";sb.className="mk"+(isS(r[0])?" mk-s":"");sb.textContent=isS(r[0])?"\u2605":"\u2606";bb.className="mk bm"+((M[r[0]]||0)&4?" mk-b":"");bb.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></svg>';el.classList.toggle("bmrow",!!((M[r[0]]||0)&4))}
+const kb=document.createElement("button"),sb=document.createElement("button"),bb=document.createElement("button");kb.type=sb.type=bb.type="button";el.id="row-"+r[0];
+kb.onclick=()=>{M[r[0]]=(M[r[0]]||0)^1;if(!M[r[0]])delete M[r[0]];saveM();paint();updFlt()};
+sb.onclick=()=>{M[r[0]]=(M[r[0]]||0)^2;if(!M[r[0]])delete M[r[0]];saveM();paint();updFlt()};
+bb.setAttribute("aria-label","Bookmark: continue from here");bb.onclick=()=>{const w=r[0];if(!((M[w]||0)&4)){for(const k of Object.keys(M)){if(M[k]&4){M[k]&=~4;if(!M[k])delete M[k]}}}M[w]=(M[w]||0)^4;if(!M[w])delete M[w];saveM();render();updCont()};kb.setAttribute("aria-label","Known");sb.setAttribute("aria-label","Star");mk.appendChild(kb);mk.appendChild(sb);mk.appendChild(bb);const wl=document.createElement("div");wl.className="wl";const ww=el.querySelector(".w");ww.parentNode.insertBefore(wl,ww);wl.appendChild(ww);wl.appendChild(mk);paint();
+if(link&&CONF[r[0]]){const c=document.createElement("span");c.className="conf";c.textContent="confused with: ";CONF[r[0]].forEach(x=>{const b=document.createElement("button");b.type="button";b.className="confbtn";b.textContent=x[1].map(clean).join(", ");b.onclick=()=>goPair(x[0]);c.appendChild(b)});el.querySelector(".main").appendChild(c)}
+return el}
+const body=document.getElementById("body"),q=document.getElementById("q");
+document.getElementById("count").textContent=DATA.terms.length+" words";
+const letters={};DATA.terms.forEach(r=>{const c=/[a-z]/i.test(clean(r[0])[0]||"")?clean(r[0])[0].toUpperCase():"#";(letters[c]=letters[c]||[]).push(r)});
+const keys=Object.keys(letters).sort();
+let view={t:"L",k:keys[0]};
+function render(){body.innerHTML="";const t=q.value.trim().toLowerCase();
+if(t){const f=DATA.terms.filter(pass).filter(r=>(r[0]+" "+r[1]+" "+((G[r[0]]||[])[1]||"")).toLowerCase().includes(t));const h=document.createElement("div");h.innerHTML='<div class="count">'+f.length+' results</div>';f.slice(0,300).forEach(r=>h.appendChild(row(r,1)));if(!f.length)h.innerHTML+='<p class="empty">No match.</p>';body.appendChild(h);return}
+const seg=document.createElement("div");seg.className="seg";DATA.sections.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="segbtn"+(view.t==="S"&&view.k===s[1]?" on":"");b.textContent=s[0];b.onclick=()=>{view={t:"S",k:s[1]};render();window.scrollTo({top:0})};seg.appendChild(b)});const pb=document.createElement("button");pb.type="button";pb.className="segbtn"+(view.t==="P"?" on":"");pb.textContent="Confusing pairs";pb.onclick=()=>{view={t:"P",k:""};render();window.scrollTo({top:0})};seg.appendChild(pb);body.appendChild(seg);
+const lay=document.createElement("div");lay.className="layout";
+const rail=document.createElement("div");rail.className="rail";keys.forEach(k=>{const b=document.createElement("button");b.type="button";b.className="cell"+(view.t==="L"&&view.k===k?" on":"");b.textContent=k;b.onclick=()=>{view={t:"L",k:k};render();window.scrollTo({top:0})};rail.appendChild(b)});
+const main=document.createElement("div");main.className="main-area";
+if(view.t==="P"){PAIRS.forEach(sc=>{const h3=document.createElement("h3");h3.className="sec";h3.textContent=sc[0];main.appendChild(h3);sc[1].forEach(p=>{const d=document.createElement("div");d.id="pair-"+p[0];d.className="pair"+(view.k===p[0]?" hit":"");d.innerHTML='<div class="pt">'+esc(p[0])+'</div><div class="ph">'+esc(p[1])+'</div>';p[2].forEach(w=>d.appendChild(row([w,"","w"])));main.appendChild(d)})})}else if(view.t==="S"){const s=DATA.sections.find(x=>x[1]===view.k);main.appendChild(section("m",s[0],s[2]))}else{main.appendChild(section("m",view.k,letters[view.k]))}
+lay.appendChild(rail);lay.appendChild(main);body.appendChild(lay)}
+function section(id,title,rows0){const rows=rows0.filter(pass);const h=document.createElement("div");h.id=id;h.innerHTML='<h2>'+esc(title)+'</h2><div class="count">'+rows.length+' words'+(flt!=="all"?" shown":"")+'</div>';rows.forEach(r=>h.appendChild(row(r,1)));return h}
+function updFlt(){const f=document.getElementById("flt");f.innerHTML="";const nk=DATA.terms.length-Object.values(M).filter(v=>v&1).length,ns=Object.values(M).filter(v=>v&2).length;[["all","All"],["new","Not known ("+nk+")"],["star","Starred ("+ns+")"]].forEach(x=>{const b=document.createElement("button");b.type="button";b.className="fbtn"+(flt===x[0]?" on":"");b.textContent=x[1];b.onclick=()=>{flt=x[0];updFlt();render()};f.appendChild(b)})}
+function updCont(){const c=document.getElementById("cont");c.innerHTML="";const w=bmW();if(!w)return;const b=document.createElement("button");b.type="button";b.className="cont";b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></svg> '+"Continue from bookmark: <strong></strong>";b.querySelector("strong").textContent=clean(w);b.onclick=()=>{q.value="";flt="all";updFlt();const ch=/[a-z]/i.test(clean(w)[0]||"")?clean(w)[0].toUpperCase():"#";view={t:"L",k:ch};render();setTimeout(()=>{const e=document.getElementById("row-"+w);if(e)e.scrollIntoView({block:"center"})},60)};c.appendChild(b)}
+q.addEventListener("input",render);updCont();updFlt();render();
+</script>
+</body>
+</html>
