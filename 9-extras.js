@@ -108,3 +108,5 @@ btn.addEventListener('click',function(){var p=document.getElementById('xMtPanel'
 head.parentNode.insertBefore(panel,head.nextSibling);
 head.parentNode.insertBefore(btn,panel);
 })();
+/* title fix: some phone browsers keep the previous page's title when this page is restored from the back/forward cache */
+(function(){var T=document.title;window.addEventListener('pageshow',function(e){if(e.persisted&&document.title!==T)document.title=T;else if(e.persisted)document.title=T})})();
