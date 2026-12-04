@@ -16,7 +16,18 @@ function go(){
    var a=document.createElement('a');a.id='glMore';a.href='/guidelines/#tools';
    a.textContent='\uD83E\uDDF0 More Tools by Dr. Mostafa ElGendy';
    a.style.cssText='display:block;box-sizing:border-box;max-width:560px;margin:8px auto;padding:10px 14px;border-radius:10px;background:#0e7490;color:#fff;font:700 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;text-decoration:none;box-shadow:0 2px 6px rgba(14,116,144,.3)';
-   document.body.insertBefore(a,document.body.firstChild)}}
+   document.body.insertBefore(a,document.body.firstChild)}
+  if(!document.getElementById('glContactBtn')){
+   var fs='font:700 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+   var b=document.createElement('button');b.type='button';b.id='glContactBtn';b.textContent='\u2709 Contact us';
+   b.style.cssText='display:block;box-sizing:border-box;width:100%;max-width:560px;margin:8px auto;padding:10px 14px;border:0;border-radius:10px;background:#12355B;color:#fff;cursor:pointer;text-align:center;'+fs;
+   var c=document.createElement('div');c.id='glContactBox';
+   c.style.cssText='display:none;box-sizing:border-box;max-width:560px;margin:0 auto 8px;padding:12px;border-radius:10px;background:#fff;color:#1c2733;box-shadow:0 1px 4px rgba(0,0,0,.15);text-align:center;'+fs;
+   c.innerHTML='<div style="font-weight:400;font-size:12.5px;color:#6b7886;margin-bottom:6px">Questions, feedback or access requests? Get in touch.</div><a href="mailto:mostafa.elgendy.obgyn@gmail.com" style="display:block;margin-top:6px;padding:10px;border-radius:8px;background:#0e7490;color:#fff;text-decoration:none;word-break:break-word">Email: mostafa.elgendy.obgyn@gmail.com</a><a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="display:block;margin-top:6px;padding:10px;border-radius:8px;background:#2a8fd0;color:#fff;text-decoration:none;word-break:break-word">Telegram channel: t.me/MRCOGToolsDrMostafa</a>';
+   b.onclick=function(){c.style.display=c.style.display==='none'?'block':'none'};
+   var m=document.getElementById('glMore');
+   if(m&&m.nextSibling){document.body.insertBefore(b,m.nextSibling);document.body.insertBefore(c,b.nextSibling)}
+   else{var anchor=document.getElementById('glCopy');document.body.insertBefore(b,anchor);document.body.insertBefore(c,anchor)}}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
