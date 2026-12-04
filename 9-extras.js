@@ -85,6 +85,7 @@ var APPS=[
  ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
  ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
  ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management'],
+ ['OET Study Hub','','OET preparation','lock'],
  ['My Guidelines: every O&G guideline in one tap','index.html','Green-top, NICE, TOG, SIPs and leaflets']
 ];
 var st=document.createElement('style');
@@ -94,14 +95,15 @@ st.textContent='.x-mtbtn{display:flex;align-items:center;justify-content:center;
 +'.x-ap{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:11px 12px;margin:0 0 7px;text-decoration:none;color:var(--ink)}'
 +'.x-ap .t{flex:1;font-size:15px;font-weight:600;line-height:1.35}'
 +'.x-ap .s{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}'
-+'.x-ap .go{flex:none;color:var(--teal);font-size:20px;font-weight:700}';
++'.x-ap .go{flex:none;color:var(--teal);font-size:20px;font-weight:700}'
++'.x-ap.lock{opacity:.55;cursor:default}';
 document.head.appendChild(st);
 var head=document.querySelector('header.masthead');if(!head)return;
 var btn=document.createElement('button');btn.type='button';btn.className='x-mtbtn';btn.id='xMtBtn';
 btn.textContent='🧰 More Tools by Dr. Mostafa ElGendy';
 var panel=document.createElement('div');panel.className='x-mtpanel';panel.id='xMtPanel';panel.style.display='none';
 panel.innerHTML='<h3>More tools by Dr. Mostafa ElGendy</h3>'+APPS.map(function(a){
-  return '<a class="x-ap" href="'+a[1]+'"><span class="t">'+a[0]+(a[2]?'<span class="s">'+a[2]+'</span>':'')+'</span><span class="go">›</span></a>'}).join('');
+  return a[3]==='lock'?'<div class="x-ap lock"><span class="t">'+a[0]+(a[2]?'<span class="s">'+a[2]+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="x-ap" href="'+a[1]+'"><span class="t">'+a[0]+(a[2]?'<span class="s">'+a[2]+'</span>':'')+'</span><span class="go">›</span></a>'}).join('');
 btn.addEventListener('click',function(){var p=document.getElementById('xMtPanel');var open=p.style.display!=='none';p.style.display=open?'none':'block';if(!open)p.scrollIntoView({block:'nearest'})});
 head.parentNode.insertBefore(panel,head.nextSibling);
 head.parentNode.insertBefore(btn,panel);
