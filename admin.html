@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Access manager</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My Guidelines</title>
 <style>body{font-family:sans-serif;background:#f3f6fa;color:#12355B;padding:14px;max-width:640px;margin:auto}.c{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px #0001;margin-bottom:14px}.r{border-top:1px solid #e2e8f0;padding:10px 0}button{font-size:14px;padding:8px 10px;border:0;border-radius:8px;background:#12355B;color:#fff;margin:4px 4px 0 0}button.g{background:#1F8A5B}button.x{background:#b91c1c}input,select{font-size:16px;padding:10px;border:1px solid #9db4c8;border-radius:10px;box-sizing:border-box}.s{font-size:12px;color:#64748b}#m{background:#E2F4EB;color:#1F8A5B;font-weight:700;border-radius:10px;padding:10px;display:none}</style></head><body>
-<h2>My Guidelines — access manager</h2><div id="m"></div><div id="o">Loading…</div>
+<h2>My Guidelines — access manager</h2><div id="m"></div><div id="fbl"></div><div id="o">Loading…</div>
 <script>
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
 var KEY=decodeURIComponent((location.hash||'').slice(1));
@@ -8,7 +8,7 @@ function q(p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);for(var k i
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fd(t){return t?new Date(t).toLocaleDateString():'never'}
 function act(p,msg){q(p).then(function(d){show(d,msg)}).catch(function(){alert('Error, try again')})}
-function show(d,msg){var m=document.getElementById('m');if(msg){m.style.display='block';m.textContent=msg}
+function show(d,msg){if(d&&d.fb){var fl=document.getElementById('fbl');if(fl)fl.innerHTML='<div class="c"><b>Feedback</b><br><a href="'+esc(d.fb)+'" target="_blank">Open feedback responses</a></div>'}var m=document.getElementById('m');if(msg){m.style.display='block';m.textContent=msg}
 if(!d.ok){document.getElementById('o').textContent='Access denied (wrong key).';return}
 var a=d.accounts,now=Date.now(),em=Object.keys(a).sort(),h='',pend=em.filter(function(e){return a[e].state==='pending'}),rest=em.filter(function(e){return a[e].state!=='pending'});
 function b(t,cls,e,p){return '<button class="'+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'">'+t+'</button>'}
