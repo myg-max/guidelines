@@ -44,7 +44,7 @@ function acctBar(info){
  d.innerHTML='<span><b>'+esc(info.email)+'</b> · '+(full?'Full access'+(info.exam?' until '+fmtExam(info.exam):''):'Free plan')+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="qbso">Sign out</a></span>';
  var tabs=$('.tabs');
  if(tabs&&tabs.parentNode){tabs.parentNode.insertBefore(d,tabs);
-  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), contact Dr. Mostafa ElGendy.';tabs.parentNode.insertBefore(n,tabs)}}
+  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), contact Dr. Mostafa ElGendy. Full access runs until the exam after your next one.';tabs.parentNode.insertBefore(n,tabs)}}
  $('#qbso').onclick=function(e){e.preventDefault();['p1_tok','p1_email','p1_plan','p1_okts','p1_code','p1_codeT'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;try{sessionStorage.removeItem('p1_rl')}catch(x){}location.reload()};
  if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
 }
