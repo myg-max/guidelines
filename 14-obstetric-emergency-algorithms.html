@@ -7,18 +7,18 @@
     <meta name="theme-color" content="#0B2A4A" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="OB Emergency" />
+    <meta name="apple-mobile-web-app-title" content="OB/GYN Emergencies" />
     <link rel="icon" href="data:," />
     <script>
       (function () {
-        var manifest = { name: 'Obstetric Emergency Algorithms', short_name: 'OB Emergency', display: 'standalone', background_color: '#f4f4f2', theme_color: '#0B2A4A', start_url: '.', icons: [] };
+        var manifest = { name: 'Obstetric and Gynaecological Emergencies', short_name: 'OB/GYN Emergencies', display: 'standalone', background_color: '#f4f4f2', theme_color: '#0B2A4A', start_url: '.', icons: [] };
         var l = document.createElement('link');
         l.rel = 'manifest';
         l.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
         document.head.appendChild(l);
       })();
     </script>
-    <title>Obstetric Emergency Algorithms</title>
+    <title>Obstetric and Gynaecological Emergencies</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -95,14 +95,12 @@
         margin: 0 0 4px;
         letter-spacing: -0.01em;
       }
-      .home-head .ar {
-        font-size: 1.15rem;
-        color: var(--ink-2);
-        margin: 0 0 10px;
-      }
       .home-head p.lede { margin: 0; color: var(--ink-2); max-width: 34rem; }
       .home-head p.lede strong { color: var(--ink); }
 
+      .tabs { display: flex; gap: 8px; margin: 4px 0 14px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 0; }
+      .tabs button { flex: 1; font: inherit; font-weight: 700; font-size: 1rem; padding: 12px 8px; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+      .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
       .em-list { display: grid; gap: 14px; margin-top: 6px; }
       @media (min-width: 640px) { .em-list { grid-template-columns: 1fr 1fr; } }
       .em-card {
@@ -123,7 +121,6 @@
         margin-bottom: 6px;
       }
       .em-card h2 { margin: 0; font-size: 1.45rem; line-height: 1.15; }
-      .em-card .ar-name { margin: 2px 0 0; font-size: 1.05rem; color: var(--ink-2); }
       .em-card .first { margin: 12px 0 0; font-size: 0.95rem; color: var(--ink-2); }
       .em-card .first strong { color: var(--ink); }
       .em-card .meta {
@@ -301,12 +298,14 @@
       .calc-row b { color: var(--c, var(--red)); white-space: nowrap; }
       #log-list { margin: 0 0 10px; padding-left: 20px; font-size: 0.85rem; color: var(--ink-2); max-height: 180px; overflow-y: auto; }
       #log-list:empty::before { content: 'Tick steps to build a timestamped record.'; }
+      .src-line { margin: 14px 2px 4px; padding: 10px 12px; border-left: 4px solid var(--c, var(--navy)); background: var(--surface); border-radius: 6px; font-size: 0.85rem; color: var(--ink-2); }
+      .src-line b { color: var(--ink); }
       .credit { text-align: center; margin: 18px 12px 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; letter-spacing: 0.2px; }
       .credit b { color: var(--navy); font-weight: 700; }
       .credit .dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--teal); margin-right: 7px; }
       [hidden] { display: none !important; }
     </style>
-  <script>var TG_NS="obem",TG_NAME="Obstetric Emergency Algorithms";</script>
+  <script>var TG_NS="obem",TG_NAME="Obstetric and Gynaecological Emergencies";</script>
 <script src="t-gate.js"></script>
 </head>
   <body>
@@ -315,11 +314,11 @@
       <!-- ============ HOME ============ -->
       <main id="home-view">
         <div class="home-head">
-          <h1>Obstetric Emergency Algorithms</h1>
-          <p class="ar" lang="ar" dir="rtl">خوارزميات طوارئ التوليد — خطوات عملية وقت الطارئ</p>
+          <h1>Obstetric and Gynaecological Emergencies</h1>
           <p class="lede">Tap an emergency and work down the checklist, ticking each step as you do it. <strong>The timer starts the moment you open an algorithm.</strong> Steps follow RCOG Green-top Guidelines and NICE guidance.</p>
         </div>
 
+        <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-cat="obs">Obstetric</button><button type="button" role="tab" data-cat="gyn">Gynaecological</button></div>
         <div class="em-list" id="em-list"></div>
 
         <p class="home-note">An aide-memoire for trained labour-ward teams. It summarises the guidelines linked on each page — your local protocol and senior clinical judgement always take precedence.</p>
@@ -384,6 +383,7 @@
           <button class="btn-reset" type="button" id="export-btn">Export log as text</button>
         </div>
 
+        <p class="src-line" id="algo-srcline"></p>
         <div class="algo-actions">
           <a class="btn-src" id="src-link" href="#" target="_blank" rel="noopener">Open the full guideline ↗</a>
           <button class="btn-reset" type="button" id="reset-btn-2">Reset checklist</button>
@@ -391,7 +391,7 @@
       </main>
 
       <footer>
-        <p>Sources: RCOG Green-top Guidelines No. 52 (postpartum haemorrhage, 2016), No. 42 (shoulder dystocia, 3rd ed. 2026), No. 50 (umbilical cord prolapse, 2014), No. 56 (maternal collapse, including amniotic fluid embolism and anaphylaxis, 2019), No. 63 (antepartum haemorrhage and abruption, 2011), No. 64 (maternal sepsis, 2nd ed. 2024), No. 45 (birth after previous caesarean birth, for uterine rupture, 2015), No. 20b (breech presentation, 2017), No. 21 (ectopic pregnancy, 2016), No. 27a (placenta praevia and accreta spectrum, 5th ed. 2026) and No. 27b (vasa praevia, 2018); NICE Guidelines NG133 (hypertension in pregnancy), NG25 (preterm labour and birth), NG137 (twin and triplet pregnancy), NG126 (ectopic pregnancy and miscarriage), NG229 (fetal monitoring in labour), NG235 (intrapartum care, including retained placenta) and NG255 (sepsis, 2025); Resuscitation Council UK anaphylaxis guideline (2021). Uterine inversion, obstructed labour and total spinal block have no dedicated RCOG/NICE guideline; items without a guideline source are tagged standard practice on the card. Every step shows its source tag.</p>
+        <p>Sources: RCOG Green-top Guidelines No. 52 (postpartum haemorrhage, 2016), No. 42 (shoulder dystocia, 3rd ed. 2026), No. 50 (umbilical cord prolapse, 2014), No. 56 (maternal collapse, including amniotic fluid embolism and anaphylaxis, 2019), No. 63 (antepartum haemorrhage and abruption, 2011), No. 64 (maternal sepsis, 2nd ed. 2024), No. 45 (birth after previous caesarean birth, for uterine rupture, 2015), No. 20b (breech presentation, 2017), No. 21 (ectopic pregnancy, 2016), No. 27a (placenta praevia and accreta spectrum, 5th ed. 2026), No. 27b (vasa praevia, 2018), No. 69 (nausea and vomiting in pregnancy and hyperemesis gravidarum, 2nd ed. 2024) and No. 5 (ovarian hyperstimulation syndrome, 4th ed. 2026); NICE Guidelines NG133 (hypertension in pregnancy), NG25 (preterm labour and birth), NG137 (twin and triplet pregnancy), NG126 (ectopic pregnancy and miscarriage, 2019, updated 2026), NG229 (fetal monitoring in labour), NG235 (intrapartum care, including retained placenta) and NG255 (sepsis, 2025); Resuscitation Council UK anaphylaxis guideline (2021); FSRH Emergency Contraception guideline (Dec 2020, amended Jul 2023). Uterine inversion, obstructed labour and total spinal block have no dedicated RCOG/NICE guideline; items without a guideline source are tagged standard practice on the card. Every step shows its source tag.</p>
         <p class="credit"><span class="dot"></span>Made by <b>Dr. Mostafa ElGendy</b></p>
       </footer>
     </div>
@@ -402,11 +402,11 @@
       var ALGOS = [
         {
           id: 'pph',
+          cat: 'obs',
           prov: 'GTG 52 · 2016',
           alerts: [{ label: '15 min carboprost interval', secs: 900 }],
           tag: 'Bleeding',
           name: 'Postpartum Haemorrhage',
-          ar: 'نزيف ما بعد الولادة',
           ref: 'RCOG Green-top Guideline No. 52',
           color: 'var(--red)', soft: 'var(--red-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/',
@@ -458,11 +458,11 @@
         },
         {
           id: 'eclampsia',
+          cat: 'obs',
           prov: 'NG133 · 2019',
           alerts: [],
           tag: 'Seizure / BP',
           name: 'Eclampsia & Severe Pre-eclampsia',
-          ar: 'تسمم الحمل والتشنجات',
           ref: 'NICE Guideline NG133',
           color: 'var(--amber)', soft: 'var(--amber-soft)',
           src: 'https://www.nice.org.uk/guidance/ng133/chapter/recommendations',
@@ -512,11 +512,11 @@
         },
         {
           id: 'shoulder',
+          cat: 'obs',
           prov: 'GTG 42 · 3rd ed. 2026',
           alerts: [{ label: '5 min head-to-body risk marker', secs: 300 }],
           tag: 'Birth blocked',
           name: 'Shoulder Dystocia',
-          ar: 'عسر ولادة الكتف',
           ref: 'RCOG Green-top Guideline No. 42 (3rd ed. 2026)',
           color: 'var(--teal)', soft: 'var(--teal-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/shoulder-dystocia-green-top-guideline-no-42/',
@@ -566,11 +566,11 @@
         },
         {
           id: 'cord',
+          cat: 'obs',
           prov: 'GTG 50 · 2014',
           alerts: [{ label: '30 min decision-to-delivery aim', secs: 1800 }],
           tag: 'Fetal emergency',
           name: 'Umbilical Cord Prolapse',
-          ar: 'هبوط الحبل السري',
           ref: 'RCOG Green-top Guideline No. 50',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/',
@@ -610,11 +610,11 @@
         },
         {
           id: 'collapse',
+          cat: 'obs',
           prov: 'GTG 56 · 2019',
           alerts: [{ label: '4 min: start perimortem caesarean', secs: 240 }, { label: '5 min: aim to deliver by', secs: 300 }],
           tag: 'Cardiac arrest',
           name: 'Maternal Collapse',
-          ar: 'انهيار الأم',
           ref: 'RCOG Green-top Guideline No. 56',
           color: 'var(--red)', soft: 'var(--red-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
@@ -662,11 +662,11 @@
         },
         {
           id: 'aph',
+          cat: 'obs',
           prov: 'GTG 63 · 2011 + GTG 52 · 2016',
           alerts: [],
           tag: 'Bleeding before birth',
           name: 'Antepartum Haemorrhage',
-          ar: 'نزيف قبل الولادة',
           ref: 'RCOG Green-top Guideline No. 63',
           color: 'var(--rose)', soft: 'var(--rose-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/',
@@ -716,11 +716,11 @@
         },
         {
           id: 'sepsis',
+          cat: 'obs',
           prov: 'GTG 64 · 2nd ed. 2024 + NG255 · 2025',
           alerts: [{ label: '1 hour Sepsis Six deadline', secs: 3600 }],
           tag: 'Infection',
           name: 'Sepsis in Pregnancy',
-          ar: 'الإنتان في الحمل',
           ref: 'RCOG Green-top Guideline No. 64 (2nd ed. 2024) · NICE NG255',
           color: 'var(--purple)', soft: 'var(--purple-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/',
@@ -764,11 +764,11 @@
         },
         {
           id: 'inversion',
+          cat: 'obs',
           prov: 'Standard practice (no RCOG/NICE guideline)',
           alerts: [],
           tag: 'Uterus turned out',
           name: 'Uterine Inversion',
-          ar: 'انقلاب الرحم',
           ref: 'No dedicated RCOG guideline — closest reference: GTG 52',
           color: 'var(--amber)', soft: 'var(--amber-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/',
@@ -817,11 +817,11 @@
         },
         {
           id: 'afe',
+          cat: 'obs',
           prov: 'GTG 56 · 2019 (+ standard practice items noted)',
           alerts: [],
           tag: 'Collapse in labour',
           name: 'Amniotic Fluid Embolism',
-          ar: 'انسداد السائل الأمنيوسي',
           ref: 'Covered in RCOG Green-top Guideline No. 56',
           color: 'var(--teal)', soft: 'var(--teal-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
@@ -865,11 +865,11 @@
         },
         {
           id: 'rupture',
+          cat: 'obs',
           prov: 'GTG 45 · 2015',
           alerts: [{ label: '18 min non-hypoxic delivery limit (1 study)', secs: 1080 }],
           tag: 'Scar / labour',
           name: 'Uterine Rupture',
-          ar: 'تمزق الرحم',
           ref: 'RCOG Green-top Guideline No. 45',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/birth-after-previous-caesarean-birth-green-top-guideline-no-45/',
@@ -910,11 +910,11 @@
         },
         {
           id: 'obstructed',
+          cat: 'obs',
           prov: 'Standard teaching + NG235 · 2023',
           alerts: [],
           tag: 'Labour blocked',
           name: 'Obstructed Labour',
-          ar: 'الولادة المتعسرة',
           ref: 'No dedicated RCOG guideline. Second-stage figures from NICE NG235; other details are standard obstetric teaching',
           color: 'var(--rose)', soft: 'var(--rose-soft)',
           src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
@@ -955,11 +955,11 @@
         },
         {
           id: 'retained',
+          cat: 'obs',
           prov: 'NG235 · 2023',
           alerts: [{ label: '30 min third stage (active management)', secs: 1800 }],
           tag: 'Third stage',
           name: 'Retained Placenta',
-          ar: 'المشيمة المحتبسة',
           ref: 'NICE Guideline NG235 (intrapartum care)',
           color: 'var(--rose)', soft: 'var(--rose-soft)',
           src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
@@ -1000,11 +1000,11 @@
         },
         {
           id: 'breech',
+          cat: 'obs',
           prov: 'GTG 20b · 2017',
           alerts: [{ label: '5 min buttocks-to-head', secs: 300 }, { label: '3 min umbilicus-to-head', secs: 180 }],
           tag: 'Breech birth',
           name: 'Emergency Vaginal Breech Birth',
-          ar: 'ولادة المقعدة المهبلية الطارئة',
           ref: 'RCOG Green-top Guideline No. 20b',
           color: 'var(--teal)', soft: 'var(--teal-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-breech-presentation-green-top-guideline-no-20b/',
@@ -1044,12 +1044,12 @@
         },
         {
           id: 'pe',
+          cat: 'obs',
           calc: true,
           prov: 'GTG 37b · 2015',
           alerts: [],
           tag: 'Clot / VTE',
           name: 'Acute Pulmonary Embolism',
-          ar: 'الجلطة الرئوية الحادة في الحمل',
           ref: 'RCOG Green-top Guideline No. 37b',
           color: 'var(--purple)', soft: 'var(--purple-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/thrombosis-and-embolism-during-pregnancy-and-the-puerperium-acute-management-green-top-guideline-no-37b/',
@@ -1090,11 +1090,11 @@
         },
         {
           id: 'preterm',
+          cat: 'obs',
           prov: 'NG25 · 2015',
           alerts: [],
           tag: 'Preterm',
           name: 'Preterm Labour & PPROM',
-          ar: 'الولادة المبكرة وانفجار الأغشية المبكر',
           ref: 'NICE Guideline NG25',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'http://www.nice.org.uk/Guidance/NG25',
@@ -1130,11 +1130,11 @@
         },
         {
           id: 'twins',
+          cat: 'obs',
           prov: 'NG137 · 2019',
           alerts: [],
           tag: 'Twins',
           name: 'Twin Delivery',
-          ar: 'ولادة التوائم',
           ref: 'NICE Guideline NG137',
           color: 'var(--amber)', soft: 'var(--amber-soft)',
           src: 'https://www.nice.org.uk/guidance/ng137/chapter/Recommendations',
@@ -1177,11 +1177,11 @@
         },
         {
           id: 'ectopic',
-          prov: 'GTG 21 · 2016 + NG126',
+          cat: 'gyn',
+          prov: 'GTG 21 · 2016; NICE NG126 · 2019, updated 2026',
           alerts: [],
           tag: 'Early pregnancy',
           name: 'Ruptured Ectopic Pregnancy',
-          ar: 'الحمل خارج الرحم المنفجر',
           ref: 'RCOG Green-top Guideline No. 21 · NICE NG126',
           color: 'var(--rose)', soft: 'var(--rose-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/',
@@ -1202,7 +1202,7 @@
               { t: 'Always inspect the opposite tube and ovary' }
             ]},
             { title: 'After', steps: [
-              { t: 'Anti-D immunoglobulin for RhD-negative women having surgical management, per national protocol' },
+              { t: 'Anti-D (NG126, 2026): none up to and including ' + DOSE('11+6 weeks') + '. RhD-negative at ' + DOSE('12+0 to 12+6 weeks') + ' having medical or surgical management: at least ' + DOSE('250 IU (50 micrograms)') },
               { t: 'Bereavement support — she has lost a pregnancy as well as nearly bleeding to death' }
             ]}
           ],
@@ -1212,18 +1212,218 @@
           ],
           keynums: [
             { v: '4 units', k: 'Group and crossmatch' },
-            { v: 'Per protocol', k: 'Anti-D for RhD-negative surgical management' },
+            { v: '≥250 IU', k: 'Anti-D, RhD-negative, from 12+0 weeks (none up to 11+6)' },
             { v: '50 mg/m² IM', k: 'Methotrexate — stable, unruptured cases only' },
             { v: 'Day 7, weekly', k: 'Beta-hCG after salpingotomy until negative' }
           ]
         },
         {
+          id: 'miscarriage',
+          cat: 'gyn',
+          prov: 'NG126 · 2019, updated 2026',
+          alerts: [],
+          tag: 'Early pregnancy',
+          name: 'Miscarriage',
+          ref: 'NICE Guideline NG126',
+          color: 'var(--rose)', soft: 'var(--rose-soft)',
+          src: 'https://www.nice.org.uk/guidance/ng126/chapter/Management-of-miscarriage',
+          first: 'Check she is stable. Expectant management for 7–14 days is first line unless a risk factor applies.',
+          recognise: 'A confirmed diagnosis of miscarriage (missed or incomplete) on scan. Heavy bleeding with shock needs resuscitation first, as for any haemorrhage (standard practice item, not a NG126 step).',
+          call: 'Call for help now if she is bleeding heavily or shocked: senior gynaecologist and anaesthetist. Otherwise early pregnancy assessment unit.',
+          phases: [
+            { title: 'Choose the management', steps: [
+              { t: 'Expectant management for ' + DOSE('7–14 days') + ' is first line for a confirmed miscarriage' },
+              { t: 'Explore other options if: higher risk of haemorrhage (for example late first trimester); previous adverse or traumatic pregnancy experience; higher risk from haemorrhage (coagulopathy, cannot have a transfusion); or evidence of infection' },
+              { t: 'Offer medical management if expectant management is not acceptable to her' },
+              { t: 'Where clinically appropriate offer a choice: manual vacuum aspiration under local anaesthetic (outpatient) or surgery in theatre under general anaesthetic' },
+              { t: 'Repeat the scan if, after expectant management, bleeding and pain have not started, or are persisting or increasing' }
+            ]},
+            { title: 'Medical management — missed miscarriage', steps: [
+              { t: 'Mifepristone ' + DOSE('200 mg') + ' orally' },
+              { t: DOSE('48 hours') + ' later: misoprostol ' + DOSE('800 micrograms') + ' (vaginal, oral or sublingual), unless the sac has already passed' },
+              { t: 'Advise her to contact the team if bleeding has not started within ' + DOSE('48 hours') + ' of the misoprostol' },
+              { t: 'Offer pain relief and anti-emetics as needed; tell her about bleeding, pain, diarrhoea and vomiting and when to seek help' }
+            ]},
+            { title: 'Medical management — incomplete miscarriage', steps: [
+              { t: 'Single dose of misoprostol ' + DOSE('600 micrograms') + ' (vaginal, oral or sublingual); ' + DOSE('800 micrograms') + ' can be used instead to align protocols with missed miscarriage' },
+              { t: 'Do NOT give mifepristone for an incomplete miscarriage' }
+            ]},
+            { title: 'Anti-D and follow-up', steps: [
+              { t: 'No anti-D for ectopic pregnancy, miscarriage or threatened miscarriage up to and including ' + DOSE('11+6 weeks') },
+              { t: 'RhD-negative at ' + DOSE('12+0 to 12+6 weeks') + ' having medical or surgical management: anti-D at least ' + DOSE('250 IU (50 micrograms)') },
+              { t: 'Threatened miscarriage with heavy or recurrent bleeding at 12+0 to 12+6 weeks and RhD-negative: consider anti-D, at least ' + DOSE('250 IU (50 micrograms)') },
+              { t: 'Home urine pregnancy test ' + DOSE('3 weeks') + ' after the miscarriage; if positive, review to exclude retained pregnancy, molar or ectopic pregnancy' }
+            ]}
+          ],
+          never: [
+            'Give mifepristone for an incomplete miscarriage.',
+            'Give anti-D for miscarriage at up to and including 11+6 weeks.',
+            'Leave bleeding unchecked at 48 hours after misoprostol: she must be reviewed.'
+          ],
+          keynums: [
+            { v: '7–14 days', k: 'Expectant management, first line' },
+            { v: '200 mg + 800 micrograms', k: 'Missed: mifepristone, then misoprostol 48 h later' },
+            { v: '600 micrograms', k: 'Incomplete: misoprostol single dose (800 alternative)' },
+            { v: '≥250 IU', k: 'Anti-D, RhD-negative at 12+0 to 12+6 weeks' }
+          ]
+        },
+        {
+          id: 'ec',
+          cat: 'gyn',
+          prov: 'FSRH Emergency Contraception · Dec 2020, amended Jul 2023',
+          alerts: [],
+          tag: 'Contraception',
+          name: 'Emergency Contraception',
+          ref: 'FSRH Clinical Guideline: Emergency Contraception',
+          color: 'var(--teal)', soft: 'var(--teal-soft)',
+          src: 'https://www.cosrh.org/Common/Uploaded%20files/documents/fsrh-guideline-emergency-contraception03dec2020-amendedjuly2023-11jul.pdf',
+          first: 'Offer a copper IUD if suitable. If not, oral EC as soon as possible.',
+          recognise: 'Unprotected sexual intercourse (UPSI) in a woman who does not wish to conceive. Oral EC works by delaying ovulation and is ineffective after ovulation.',
+          call: 'No emergency call needed. Refer for a copper IUD if you cannot fit one the same day, within the time limit below.',
+          phases: [
+            { title: 'First choice: copper IUD', steps: [
+              { t: 'Offer a copper IUD to every woman if appropriate: it is the most effective method' },
+              { t: 'Fit up to ' + DOSE('5 days') + ' after the first UPSI in a cycle, or up to ' + DOSE('5 days') + ' after the earliest likely ovulation, whichever is later' },
+              { t: 'It is not affected by enzyme-inducing drugs' }
+            ]},
+            { title: 'Oral EC — choose', steps: [
+              { t: 'Take as soon as possible; oral EC can be used up to ' + DOSE('120 hours') + ' (5 days) after UPSI' },
+              { t: 'Ulipristal acetate ' + DOSE('30 mg') + ' single dose: effective up to ' + DOSE('120 hours') + '. First-line oral EC if UPSI was ' + DOSE('96–120 hours') + ' ago, or likely in the 5 days before ovulation' },
+              { t: 'Levonorgestrel ' + DOSE('1.5 mg') + ' single dose: licensed within ' + DOSE('72 hours') + ' (later use is off-licence); ineffective after ' + DOSE('96 hours') },
+              { t: 'BMI over ' + DOSE('26 kg/m²') + ' or weight over ' + DOSE('70 kg') + ': give ulipristal 30 mg, or levonorgestrel ' + DOSE('3 mg') + ' (double dose)' },
+              { t: 'Enzyme-inducing drugs (during use and for 28 days after): copper IUD preferred; or levonorgestrel ' + DOSE('3 mg') + ' off-licence. Double-dose ulipristal is not recommended' },
+              { t: 'Repeat the dose if she vomits within ' + DOSE('3 hours') + ' of taking it' }
+            ]},
+            { title: 'Afterwards', steps: [
+              { t: 'After ulipristal, do not start hormonal contraception for ' + DOSE('5 days') + '; after levonorgestrel it can start straight away' },
+              { t: 'If she has taken ulipristal, do not take levonorgestrel in the next ' + DOSE('5 days') },
+              { t: 'Oral EC is not ongoing contraception: arrange a method and follow-up' },
+              { t: 'Pregnancy test if her next period is more than ' + DOSE('7 days') + ' late' },
+              { t: 'Assess STI risk and offer testing' },
+              { t: 'No need to interrupt breastfeeding after a single dose of ulipristal' }
+            ]}
+          ],
+          never: [
+            'Give oral EC after ovulation and expect it to work: it delays ovulation only.',
+            'Give levonorgestrel more than 96 hours after UPSI: it is ineffective then.',
+            'Give a double dose of ulipristal.'
+          ],
+          keynums: [
+            { v: '5 days', k: 'Copper IUD: after first UPSI or earliest ovulation' },
+            { v: '30 mg', k: 'Ulipristal, up to 120 h' },
+            { v: '1.5 mg (3 mg)', k: 'Levonorgestrel; 3 mg if BMI >26, weight >70 kg or enzyme inducer' },
+            { v: '3 hours', k: 'Vomiting within this time: repeat the dose' }
+          ]
+        },
+        {
+          id: 'hg',
+          cat: 'gyn',
+          prov: 'GTG 69 · 2nd edition, 2024',
+          alerts: [],
+          tag: 'Early pregnancy',
+          name: 'Hyperemesis Gravidarum',
+          ref: 'RCOG Green-top Guideline No. 69',
+          color: 'var(--amber)', soft: 'var(--amber-soft)',
+          src: 'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.17739',
+          first: 'IV normal saline with potassium, thiamine, and a regular antiemetic. Avoid dextrose.',
+          recognise: 'Nausea and vomiting starting in early pregnancy, severe enough that she cannot eat and drink normally and daily life is strongly limited, with signs of dehydration. Grade it with PUQE or HELP. Ketonuria can mislead and should not be used to judge hydration or severity. Admit if she cannot keep down oral antiemetics; has dehydration or weight loss over 5% despite oral antiemetics; or has a comorbidity (for example UTI and cannot take oral antibiotics).',
+          call: 'Call the obstetric registrar for admission. Arrange an ultrasound scan to confirm viability and gestation and to look for multiple or trophoblastic disease.',
+          phases: [
+            { title: 'Rehydrate', steps: [
+              { t: 'Normal saline (0.9% NaCl) with potassium chloride in each bag, guided by daily electrolytes' },
+              { t: 'Avoid dextrose-containing fluids: they can precipitate Wernicke encephalopathy in thiamine-deficient women. If dextrose is given, give high-dose parenteral thiamine (e.g. ' + DOSE('100 mg') + ') with it. Dextrose is appropriate for nausea and vomiting in the third trimester' }
+            ]},
+            { title: 'Thiamine', steps: [
+              { t: 'Give to every woman admitted with vomiting or very low intake, especially before dextrose or parenteral nutrition: ' + DOSE('100 mg three times daily') + ' orally, or IV as vitamin B complex (Pabrinex)' }
+            ]},
+            { title: 'Antiemetics — first line', steps: [
+              { t: 'Doxylamine + pyridoxine ' + DOSE('20/20 mg') + ' PO at night; add ' + DOSE('10/10 mg') + ' in the morning and at lunchtime if required' },
+              { t: 'Cyclizine ' + DOSE('50 mg') + ' PO, IM or IV 8-hourly' },
+              { t: 'Prochlorperazine ' + DOSE('5–10 mg') + ' 6–8-hourly PO (or ' + DOSE('3 mg') + ' buccal); ' + DOSE('12.5 mg') + ' 8-hourly IM/IV; ' + DOSE('25 mg') + ' PR daily' },
+              { t: 'Promethazine ' + DOSE('12.5–25 mg') + ' 4–8-hourly PO, IM or IV' },
+              { t: 'Chlorpromazine ' + DOSE('10–25 mg') + ' 4–6-hourly PO, IM or IV' },
+              { t: 'Use a different class if the first drug fails; combine drugs if one is not enough. Ask about previous adverse reactions' }
+            ]},
+            { title: 'Antiemetics — second and third line', steps: [
+              { t: 'Metoclopramide ' + DOSE('5–10 mg') + ' 8-hourly PO, IV, IM or SC. Short-term only: maximum ' + DOSE('30 mg in 24 h') + ' or ' + DOSE('0.5 mg/kg in 24 h') + ' (whichever is lower), maximum ' + DOSE('5 days') + '. Give IV by slow bolus over at least ' + DOSE('3 minutes') },
+              { t: 'Domperidone ' + DOSE('10 mg') + ' 8-hourly PO; ' + DOSE('30 mg') + ' 12-hourly PR' },
+              { t: 'Ondansetron ' + DOSE('4 mg') + ' 8-hourly or ' + DOSE('8 mg') + ' 12-hourly PO; ' + DOSE('8 mg') + ' IV over 15 minutes 12-hourly; ' + DOSE('16 mg') + ' PR daily. Laxatives may be needed' },
+              { t: 'Stop at once if extrapyramidal symptoms or an oculogyric crisis occur' },
+              { t: 'Third line, only when standard therapy has failed: hydrocortisone ' + DOSE('100 mg') + ' IV twice daily; once improving, prednisolone ' + DOSE('40–50 mg') + ' PO daily, tapered by ' + DOSE('5–10 mg per week') + ' to the lowest dose that controls symptoms. Keep the effective antiemetics; monitor blood pressure and screen for diabetes' }
+            ]},
+            { title: 'Clots', steps: [
+              { t: 'Offer low-molecular-weight heparin to every woman admitted with HG. Use graduated compression stockings if LMWH is contraindicated (dose per GTG 37a)' },
+              { t: 'It can stop at discharge if there is no other reason to continue' }
+            ]}
+          ],
+          never: [
+            'Give dextrose to a thiamine-deficient woman without high-dose thiamine.',
+            'Continue a phenothiazine or metoclopramide after extrapyramidal symptoms.',
+            'Judge hydration by ketonuria.'
+          ],
+          keynums: [
+            { v: '100 mg tds', k: 'Oral thiamine in admitted women' },
+            { v: '50 mg 8-hourly', k: 'Cyclizine' },
+            { v: '30 mg / 24 h', k: 'Metoclopramide maximum (or 0.5 mg/kg), 5 days' },
+            { v: '100 mg bd IV', k: 'Hydrocortisone, third line' }
+          ]
+        },
+        {
+          id: 'ohss',
+          cat: 'gyn',
+          prov: 'GTG 5 · 4th edition, 2026 (accepted 12 Feb 2026)',
+          alerts: [],
+          tag: 'Fertility treatment',
+          name: 'Ovarian Hyperstimulation Syndrome (OHSS)',
+          ref: 'RCOG Green-top Guideline No. 5',
+          color: 'var(--blue)', soft: 'var(--blue-soft)',
+          src: 'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.70195',
+          first: 'Grade it. Drink to thirst, paracetamol not NSAIDs, stockings and LMWH if severe, admit if she cannot cope.',
+          recognise: 'Bloating, abdominal pain, nausea, breathlessness or reduced urine after ovarian stimulation. Severe: clinical ascites, ovarian size usually over 12 cm, haematocrit over 0.45, sodium under 135 mmol/L, osmolality under 282 mOsm/kg, potassium over 5.0 mmol/L, albumin under 35 g/L, oliguria under 300 mL/day or 30 mL/h. Critical: tense ascites or pleural effusions, haematocrit over 0.55, white cells over 25,000/mL, anuria, thrombosis, ARDS.',
+          call: 'Inform the treating fertility clinic. For critical OHSS, or severe OHSS with persistent haemoconcentration despite fluids, involve anaesthetic and intensive care: it is likely to be needed in critical OHSS.',
+          phases: [
+            { title: 'Assess', steps: [
+              { t: 'FBC with haematocrit, U&E, osmolality, LFT, albumin, coagulation, pelvic ultrasound; weight, girth, urine output' },
+              { t: 'Severe pain needs medical review for other causes: ovarian torsion, bleeding from a ruptured cyst, ectopic pregnancy, pelvic infection' }
+            ]},
+            { title: 'Outpatient care (mild, moderate, selected severe)', steps: [
+              { t: 'Moderate: anti-embolism stockings and consider LMWH. Severe at home: stockings and LMWH; duration individualised' },
+              { t: 'Pain: paracetamol and oral opiates (including codeine). Avoid NSAIDs: they may compromise renal function' },
+              { t: 'Review every ' + DOSE('2–3 days') + ', urgently if worse. Repeat FBC, LFT and renal function if worsening' },
+              { t: 'Worsening signs: more distension or pain, breathlessness, tachycardia or hypotension, urine under ' + DOSE('1,000 mL/24 h') + ', weight gain, haematocrit over ' + DOSE('0.45') + '. Urine under ' + DOSE('300 mL/24 h') + ' or balance over ' + DOSE('+1,000 mL/24 h') + ' means suspect severe OHSS' }
+            ]},
+            { title: 'Admit if', steps: [
+              { t: 'She cannot attend regular follow-up; pain is not controlled; she cannot keep up fluid intake because of nausea or vomiting; or she is worse despite outpatient care' },
+              { t: 'Assess at least daily; more often if critical or complicated. Admitted: stockings and LMWH prophylaxis (dose per local protocol, not given in GTG 5)' },
+              { t: 'Pregnant with OHSS: LMWH for the first trimester' }
+            ]},
+            { title: 'Fluids, ascites and effusions', steps: [
+              { t: 'Oral fluids guided by thirst is the most physiological. Acute dehydration: IV crystalloid first, then oral fluids' },
+              { t: 'Persistent haemoconcentration despite crystalloid: human albumin 20% may be used, ' + DOSE('50–100 g') + ' infused over ' + DOSE('4 h') + ', repeated 4–12-hourly (as written in GTG 5, which also states "100 mL"; check against local albumin protocol)' },
+              { t: 'Diuretics only in a multidisciplinary setting with central venous monitoring, if oliguria persists despite fluids and drainage' },
+              { t: 'Keep strict fluid balance records' },
+              { t: 'Paracentesis (ultrasound guided, abdominal or vaginal) for severe distension and pain, breathlessness, or oliguria despite volume replacement; consider IV colloid after large-volume drainage' }
+            ]}
+          ],
+          never: [
+            'Give NSAIDs.',
+            'Use diuretics without multidisciplinary input and central venous monitoring.',
+            'Assume severe pain is OHSS before excluding torsion, ruptured cyst, ectopic pregnancy and infection.'
+          ],
+          keynums: [
+            { v: '>0.45 / >0.55', k: 'Haematocrit: severe / critical' },
+            { v: '<300 mL/day', k: 'Oliguria in severe OHSS' },
+            { v: '+1,000 mL/24 h', k: 'Positive balance: suspect severe OHSS' },
+            { v: 'Every 2–3 days', k: 'Outpatient review if stable' }
+          ]
+        },
+        {
           id: 'accreta',
+          cat: 'obs',
           prov: 'GTG 27a · 5th ed. 2026',
           alerts: [],
           tag: 'Placenta',
           name: 'Placenta Accreta Spectrum',
-          ar: 'المشيمة الملتصقة',
           ref: 'RCOG Green-top Guideline No. 27a (5th ed. 2026)',
           color: 'var(--red)', soft: 'var(--red-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a',
@@ -1259,11 +1459,11 @@
         },
         {
           id: 'fetal',
+          cat: 'obs',
           prov: 'NG229 · 2022',
           alerts: [{ label: '9 min prolonged deceleration', secs: 540 }],
           tag: 'Fetal emergency',
           name: 'Fetal Distress — Intrauterine Resuscitation',
-          ar: 'ضيق الجنين — الإنعاش داخل الرحم',
           ref: 'NICE Guideline NG235 · NG229 (CTG interpretation)',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
@@ -1302,9 +1502,9 @@
         }
         ,{
           id: 'abruption',
+          cat: 'obs',
           tag: 'Bleeding before birth',
           name: 'Placental Abruption',
-          ar: 'انفصال المشيمة',
           prov: 'GTG 63 · 2011 + GTG 52 · 2016',
           alerts: [],
           ref: 'RCOG Green-top Guideline No. 63',
@@ -1351,9 +1551,9 @@
         },
         {
           id: 'vasa',
+          cat: 'obs',
           tag: 'Bleeding before birth',
           name: 'Vasa Praevia',
-          ar: 'الأوعية المقدمة',
           prov: 'GTG 27b · 2018 + GTG 63 · 2011',
           alerts: [],
           ref: 'RCOG Green-top Guideline No. 27b',
@@ -1390,9 +1590,9 @@
         },
         {
           id: 'anaphylaxis',
+          cat: 'obs',
           tag: 'Collapse',
           name: 'Anaphylaxis in Pregnancy',
-          ar: 'صدمة الحساسية في الحمل',
           prov: 'GTG 56 · 2019 + Resus Council UK · 2021',
           alerts: [{ label: '5 min: repeat IM adrenaline if no response', secs: 300 }],
           ref: 'GTG 56 · Resuscitation Council UK 2021',
@@ -1432,9 +1632,9 @@
         },
         {
           id: 'totalspinal',
+          cat: 'obs',
           tag: 'Anaesthetic',
           name: 'Total / High Spinal Block',
-          ar: 'التخدير النخاعي الكامل',
           prov: 'Standard anaesthetic practice (no RCOG/NICE guideline)',
           alerts: [],
           ref: 'Standard anaesthetic practice; no dedicated RCOG guideline',
@@ -1478,7 +1678,14 @@
       var current = null;
       var timerId = null, timerStart = 0, timerElapsed = 0, timerRunning = false;
 
-      ALGOS.forEach(function (a) {
+      function renderList(cat) {
+      emList.innerHTML = '';
+      document.querySelectorAll('#tabs button').forEach(function (t) {
+        var n = ALGOS.filter(function (x) { return x.cat === t.dataset.cat; }).length;
+        t.textContent = (t.dataset.cat === 'obs' ? 'Obstetric' : 'Gynaecological') + ' (' + n + ')';
+        t.setAttribute('aria-selected', t.dataset.cat === cat ? 'true' : 'false');
+      });
+      ALGOS.filter(function (a) { return a.cat === cat; }).forEach(function (a) {
         var total = a.phases.reduce(function (n, p) { return n + p.steps.length; }, 0);
         var b = document.createElement('button');
         b.type = 'button';
@@ -1487,12 +1694,20 @@
         b.innerHTML =
           '<span class="tag">' + a.tag + '</span>' +
           '<h2>' + a.name + '</h2>' +
-          '<p class="ar-name" lang="ar">' + a.ar + '</p>' +
           '<p class="first">First move: <strong>' + a.first + '</strong></p>' +
           '<div class="meta"><span>' + a.ref + ' · ' + total + ' steps</span><span class="go">Open →</span></div>';
         b.addEventListener('click', function () { openAlgo(a); });
         emList.appendChild(b);
       });
+      }
+      var curCat = 'obs';
+      try { if (sessionStorage.getItem('obgyn_tab') === 'gyn') curCat = 'gyn'; } catch (e) {}
+      document.getElementById('tabs').addEventListener('click', function (e) {
+        var t = e.target.closest('button'); if (!t) return;
+        curCat = t.dataset.cat; try { sessionStorage.setItem('obgyn_tab', curCat); } catch (x) {}
+        renderList(curCat);
+      });
+      renderList(curCat);
 
       function fmt(ms) {
         var s = Math.floor(ms / 1000);
@@ -1556,7 +1771,7 @@
         algoView.style.setProperty('--c', a.color);
         algoView.style.setProperty('--soft', a.soft);
         document.getElementById('algo-name').textContent = a.name;
-        document.getElementById('algo-ref').textContent = a.ref + ' · ' + a.ar;
+        document.getElementById('algo-ref').textContent = a.ref;
         document.getElementById('recognise-text').textContent = a.recognise;
         document.getElementById('call-strip').innerHTML = '<strong>☎ Call for help:</strong> ' + a.call;
 
@@ -1607,6 +1822,7 @@
         });
 
         document.getElementById('src-link').href = a.src;
+        document.getElementById('algo-srcline').innerHTML = '<b>Source:</b> ' + a.ref + ' &middot; <b>Edition:</b> ' + a.prov;
 
         document.getElementById('calc-box').hidden = !a.calc;
 
@@ -1640,7 +1856,7 @@
       }
       document.getElementById('export-btn').addEventListener('click', function () {
         if (!current) return;
-        var lines = ['Obstetric Emergency Algorithms - step log', current.name + ' (' + current.ref + ')', 'Exported ' + new Date().toLocaleString(), ''];
+        var lines = ['Obstetric and Gynaecological Emergencies - step log', current.name + ' (' + current.ref + ')', 'Exported ' + new Date().toLocaleString(), ''];
         stepLog.forEach(function (e) { lines.push(e.t.toLocaleTimeString() + '  ' + (e.done ? '[x] ' : '[ ] ') + e.text); });
         var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
         var fname = 'log-' + current.id + '.txt';
@@ -1718,4 +1934,4 @@
       });
     </script>
   </body>
-    </html>
+</html>
