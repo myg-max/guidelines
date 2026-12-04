@@ -23,7 +23,8 @@ var APPS=[
  ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html',''],
  ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html',''],
  ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html',''],
- ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html','']
+ ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
+ ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management']
 ];
 var st=document.createElement('style');
 st.textContent='.fv-wrap{display:flex;align-items:stretch}'
