@@ -52,7 +52,7 @@ function showSignIn(note){
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
  $('#gs').onclick=openF;
- $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+'&app='+encodeURIComponent('My Guidelines'))};
+ $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+'&app='+encodeURIComponent('My Guidelines')))};
  var tries=0;
  var poll=function(){
   if(done)return;tries++;
