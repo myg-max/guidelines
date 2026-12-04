@@ -15,6 +15,30 @@ function linSrc(t){ return (typeof linkifySource==='function')?linkifySource(t):
 function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function perm(n,rand){var a=[];for(var i=0;i<n;i++)a.push(i);for(var j=n-1;j>0;j--){var k=Math.floor(rand()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
 
+/* ---------- one-time free trial of Mock Paper 1 (free plan) ---------- */
+var TRIAL_KEY='qbMockTrialV1', FULLB=null, TRIM=null;
+function trialState(){try{return LS[TRIAL_KEY]||''}catch(e){return ''}}
+function loadFull(){
+  if(FULLB)return Promise.resolve(FULLB);
+  var srcs=[].slice.call(document.scripts).map(function(x){return x.getAttribute('src')||''});
+  var all=srcs.filter(function(u){return /9-sba-\d+\.js/.test(u)}).concat(srcs.filter(function(u){return /9-emq-\d+\.js/.test(u)}));
+  return Promise.all(all.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()})})).then(function(t){
+    var r=(new Function(t.join('\n;')+';return [QUESTIONS,EMQ_THEMES]'))();FULLB={q:r[0],t:r[1]};return FULLB;
+  });
+}
+function swapFull(){
+  if(!FULLB||TRIM||QUESTIONS.length>=FULLB.q.length)return;
+  TRIM={q:QUESTIONS.slice(),t:EMQ_THEMES.slice()};
+  QUESTIONS.length=0;FULLB.q.forEach(function(x){QUESTIONS.push(x)});
+  EMQ_THEMES.length=0;FULLB.t.forEach(function(x){EMQ_THEMES.push(x)});
+}
+function restoreTrim(){
+  if(!TRIM)return;
+  QUESTIONS.length=0;TRIM.q.forEach(function(x){QUESTIONS.push(x)});
+  EMQ_THEMES.length=0;TRIM.t.forEach(function(x){EMQ_THEMES.push(x)});
+  TRIM=null;
+}
+
 /* ---------- styles ---------- */
 var st=document.createElement('style');
 st.textContent='.tabs button.active{background:transparent!important;color:var(--teal-d)!important}'
@@ -74,17 +98,18 @@ tabBtn.addEventListener('click',function(){
   $('#sbaSection').classList.add('hidden');$('#emqSection').classList.add('hidden');
   sec.classList.remove('hidden');
   $('#tabSba').classList.remove('active');$('#tabEmq').classList.remove('active');tabBtn.classList.add('active');
-  if(!M||M.mode==='home')renderHome();
+  if(M&&M.mode==='exam'&&M.trial){swapFull();renderExam();}
+  else if(!M||M.mode==='home')renderHome();
   window.scrollTo({top:0});
 });
 ['tabSba','tabEmq'].forEach(function(id){
-  $('#'+id).addEventListener('click',function(){sec.classList.add('hidden');tabBtn.classList.remove('active');},true);
+  $('#'+id).addEventListener('click',function(){restoreTrim();sec.classList.add('hidden');tabBtn.classList.remove('active');},true);
 });
 
 /* ---------- state ---------- */
 var M=null,tick=null;
-function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,nS:QUESTIONS.length,nT:EMQ_THEMES.length})}catch(e){} }
-function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(s.nS!==QUESTIONS.length||s.nT!==EMQ_THEMES.length)return null;return s}catch(e){return null} }
+function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,nS:QUESTIONS.length,nT:EMQ_THEMES.length})}catch(e){} }
+function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(!s.trial&&(s.nS!==QUESTIONS.length||s.nT!==EMQ_THEMES.length))return null;return s}catch(e){return null} }
 function clearSaved(){ try{LS.removeItem(STATE_KEY)}catch(e){} }
 
 function buildPaper(n){ /* n = 1..4 fixed papers (non-overlapping), 0 = random */
@@ -96,26 +121,35 @@ function buildPaper(n){ /* n = 1..4 fixed papers (non-overlapping), 0 = random *
   var emq=[];themes.forEach(function(ti){EMQ_THEMES[ti].stems.forEach(function(_,si){emq.push([ti,si])})});
   return{sba:sba,emq:emq};
 }
-function startPaper(n){
+function startPaper(n,trial){
   var p=buildPaper(n);
   var now=Date.now();
-  M={mode:'exam',id:n,label:n?('Mock Paper '+n):'Random Mock Paper',sba:p.sba,emq:p.emq,ans:{},flag:{},start:now,end:now+MIN*60000,pos:0};
+  M={mode:'exam',id:n,label:n?('Mock Paper '+n):'Random Mock Paper',sba:p.sba,emq:p.emq,ans:{},flag:{},start:now,end:now+MIN*60000,pos:0,trial:!!trial};
   save();runExam();
 }
-function resume(s){ M={mode:'exam',id:s.id,label:s.label,sba:s.sba,emq:s.emq,ans:s.ans||{},flag:s.flag||{},start:s.start,end:s.end,pos:s.pos||0}; runExam(); }
+function resume(s){
+  function go(){ M={mode:'exam',id:s.id,label:s.label,sba:s.sba,emq:s.emq,ans:s.ans||{},flag:s.flag||{},start:s.start,end:s.end,pos:s.pos||0,trial:!!s.trial}; runExam(); }
+  if(!s.trial){go();return}
+  loadFull().then(function(){ if(FULLB.q.length!==s.nS||FULLB.t.length!==s.nT){clearSaved();renderHome();return} swapFull(); go(); }).catch(function(){ alert('Could not load the trial paper. Check your connection and try again.') });
+}
+function startTrial(){
+  loadFull().then(function(){ swapFull(); try{LS[TRIAL_KEY]='started'}catch(e){} startPaper(1,true); }).catch(function(){ alert('Could not load the trial paper. Check your connection and try again.') });
+}
 function total(){return M.sba.length+M.emq.length}
 function fmt(ms){ if(ms<0)ms=0;var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x }
 
 /* ---------- home ---------- */
 function renderHome(){
-  M={mode:'home'};clearInterval(tick);
-  var full=isFull(), saved=full?loadSaved():null, h='';
+  M={mode:'home'};clearInterval(tick);restoreTrim();
+  var full=isFull(), ts=trialState(), saved=(full||ts==='started')?loadSaved():null, h='';
   h+='<div class="mk-card"><h2>Full-length mock papers</h2>'
    +'<p class="mk-sub">Built on the real MRCOG Part 2 structure: a computer-based exam of <b>two papers</b>, each <b>3 hours (180 minutes)</b> with <b>50 SBA + 50 EMQ</b> questions. SBAs carry 40% and EMQs 60% of each paper. RCOG suggests about 70 minutes for the SBAs and 110 minutes for the EMQs. Each mock here is one full paper with the same count and the same 180-minute clock.</p>'
    +'<p class="mk-sub">No feedback during the paper, as in the real exam. Answers, scores and explanations appear when you submit or time runs out. A mock paper in progress is saved on this device if you leave.</p>'
    +'<p class="mk-sub" style="font-size:12px">Source for the format: <a href="https://www.rcog.org.uk/careers-and-training/exams/mrcog-our-specialty-training-exam/mrcog-part-2/mrcog-part-2-exam-format/" target="_blank" rel="noopener">RCOG, MRCOG Part 2 exam format</a>. This is a revision aid, not affiliated with the RCOG; the real pass mark is set for each sitting.</p></div>';
   if(!full){
-    h+='<div class="mk-lock"><b>Full plan only:</b> the mock papers are included with the full bank. To unlock them, contact Dr. Mostafa ElGendy.</div>';
+    h+='<div class="mk-lock"><b>Full plan:</b> all mock papers are included with the full bank. Free plan: one free trial of Mock Paper 1, one time only. To unlock everything, contact Dr. Mostafa ElGendy.</div>';
+    if(ts==='done')h+='<div class="mk-card"><b>Free trial used.</b><p class="mk-sub">Unlock Mock Papers 1 to 4 and the Random paper with the full plan.</p></div>';
+    else if(!saved)h+='<div class="mk-card"><b>🎁 Free trial: Mock Paper 1</b><p class="mk-sub">The complete paper (50 SBA + 50 EMQ, 180 minutes) once, free. After you start it, it counts as used.</p><div class="mk-row"><button class="mk-btn pri" id="mkTrial">Start free trial</button></div></div>';
   }
   if(saved){
     h+='<div class="mk-card"><b>'+esc(saved.label)+' in progress</b><p class="mk-sub">Time left: '+fmt(saved.end-Date.now())+'</p><div class="mk-row"><button class="mk-btn pri" id="mkResume">Continue</button><button class="mk-btn" id="mkDrop">Discard</button></div></div>';
@@ -126,12 +160,12 @@ function renderHome(){
   }
   h+='<button type="button" class="mk-paper" data-n="0"'+(full?'':' disabled')+' style="grid-column:1/-1"><b>'+(full?'🎲 ':'🔒 ')+'Random Mock Paper</b><span>50 SBA + 50 EMQ drawn at random from the whole bank · 180 min</span></button></div>';
   sec.innerHTML=h;
+  var tb=$('#mkTrial',sec);if(tb)tb.addEventListener('click',function(){var ok=true;try{ok=window.confirm('Start your one-time free trial of Mock Paper 1? It takes up to 3 hours and cannot be repeated.')}catch(e){}if(ok)startTrial()});
+  if(saved){var r0=$('#mkResume',sec);if(r0)r0.addEventListener('click',function(){resume(saved)});var d0=$('#mkDrop',sec);if(d0)d0.addEventListener('click',function(){clearSaved();renderHome()});}
   if(full){
     sec.querySelectorAll('.mk-paper').forEach(function(b){b.addEventListener('click',function(){
       if(loadSaved()&&!confirmNew()) return; startPaper(+b.getAttribute('data-n'));
     })});
-    var r=$('#mkResume',sec);if(r)r.addEventListener('click',function(){resume(saved)});
-    var d=$('#mkDrop',sec);if(d)d.addEventListener('click',function(){clearSaved();renderHome()});
   }
 }
 function confirmNew(){ try{return window.confirm('You have a mock paper in progress. Start a new one and discard it?')}catch(e){return true} }
@@ -207,8 +241,9 @@ function submit(auto){
     if(it.type==='sba'){if(c!=null)sAns++;if(ok)sOk++;}else{if(c!=null)eAns++;if(ok)eOk++;}
     rows.push({fk:qKey(it.type==='sba'?QUESTIONS[it.qi]:EMQ_THEMES[it.ti].stems[it.si]),p:p,type:it.type,ok:ok,c:c,corr:corr,opts:opts,why:why,src:src,title:title,txt:txt});
   }
-  var sp=sOk/M.sba.length*100, ep=eOk/M.emq.length*100, w=0.4*sp+0.6*ep;
-  M={mode:'results',label:M.label,rows:rows,sOk:sOk,eOk:eOk,sN:M.sba.length,eN:M.emq.length,sp:sp,ep:ep,w:w,used:used,auto:auto,unans:rows.filter(function(r){return r.c==null}).length};
+  var wasTrial=!!M.trial;var sp=sOk/M.sba.length*100, ep=eOk/M.emq.length*100, w=0.4*sp+0.6*ep;
+  M={mode:'results',label:M.label,rows:rows,sOk:sOk,eOk:eOk,sN:M.sba.length,eN:M.emq.length,sp:sp,ep:ep,w:w,used:used,auto:auto,unans:rows.filter(function(r){return r.c==null}).length,trial:wasTrial};
+  if(wasTrial){try{LS[TRIAL_KEY]='done'}catch(e){}restoreTrim();}
   clearSaved();renderResults('wrong');window.scrollTo({top:0});
 }
 function renderResults(filter){
@@ -216,7 +251,7 @@ function renderResults(filter){
   h+='<div class="mk-card"><h2>'+esc(R.label)+' results</h2>'+(R.auto?'<p class="mk-sub"><b>Time ran out</b> and the paper was submitted automatically.</p>':'')
    +'<div class="mk-big">'+Math.round(R.w)+'%</div><p class="mk-sub" style="text-align:center">Weighted score (SBA 40% + EMQ 60%, as in the real paper). The real pass mark is set for each sitting by standard setting, so treat this as a guide.</p>'
    +'<div class="mk-two"><div><b>'+R.sOk+' / '+R.sN+'</b>SBA · '+Math.round(R.sp)+'%</div><div><b>'+R.eOk+' / '+R.eN+'</b>EMQ · '+Math.round(R.ep)+'%</div><div><b>'+fmt(R.used)+'</b>time used of 3:00:00</div></div>'
-   +'<p class="mk-sub">Unanswered: '+R.unans+'. Unanswered questions score zero.</p>'
+   +'<p class="mk-sub">Unanswered: '+R.unans+'. Unanswered questions score zero.</p>'+(R.trial?'<p class="mk-sub"><b>Free trial used.</b> Unlock Mock Papers 1 to 4 and the Random paper with the full plan: contact Dr. Mostafa ElGendy.</p>':'')
    +'<div class="mk-row"><button class="mk-btn pri" id="mkHome">Back to mock papers</button></div></div>';
   h+='<div class="mk-row" style="margin:0 0 10px"><button class="mk-btn'+(filter==='wrong'?' pri':'')+'" id="mkFw">Wrong or unanswered</button><button class="mk-btn'+(filter==='all'?' pri':'')+'" id="mkFa">All questions</button></div>';
   var shown=0;
