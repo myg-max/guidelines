@@ -303,6 +303,14 @@
       .credit { text-align: center; margin: 18px 12px 8px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; letter-spacing: 0.2px; }
       .credit b { color: var(--navy); font-weight: 700; }
       .credit .dot { display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: var(--teal); margin-right: 7px; }
+      .em-wrap { position: relative; }
+      .em-wrap .em-card { padding-right: 64px; }
+      .fav-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 12px; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 10px; font-family: inherit; }
+      .fav-btn.on { color: #e0a100; border-color: #e0a100; background: #fff6dc; }
+      .em-wrap .fav-btn { position: absolute; top: 18px; right: 10px; z-index: 2; }
+      .fav-empty { padding: 18px 14px; color: var(--ink-2); font-size: 0.95rem; text-align: center; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); }
+      .algo-bar .fav-btn { flex: 0 0 auto; }
+      .tabs button { min-width: 0; font-size: 0.88rem; padding-left: 4px; padding-right: 4px; line-height: 1.2; }
       [hidden] { display: none !important; }
     </style>
   <script>var TG_NS="obem",TG_NAME="Obstetric and Gynaecological Emergencies";</script>
@@ -318,7 +326,7 @@
           <p class="lede">Tap an emergency and work down the checklist, ticking each step as you do it. <strong>The timer starts the moment you open an algorithm.</strong> Steps follow RCOG Green-top Guidelines and NICE guidance.</p>
         </div>
 
-        <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-cat="obs">Obstetric</button><button type="button" role="tab" data-cat="gyn">Gynaecological</button></div>
+        <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-cat="obs">Obstetric</button><button type="button" role="tab" data-cat="gyn">Gynaecological</button><button type="button" role="tab" data-cat="fav">★ Favourites</button></div>
         <div class="em-list" id="em-list"></div>
 
         <p class="home-note">An aide-memoire for trained labour-ward teams. It summarises the guidelines linked on each page — your local protocol and senior clinical judgement always take precedence.</p>
@@ -403,7 +411,7 @@
         {
           id: 'pph',
           cat: 'obs',
-          prov: 'GTG 52 · 2016',
+          prov: 'GTG 52 · 2nd ed. 2017 (update in development)',
           alerts: [{ label: '15 min carboprost interval', secs: 900 }],
           tag: 'Bleeding',
           name: 'Postpartum Haemorrhage',
@@ -459,7 +467,7 @@
         {
           id: 'eclampsia',
           cat: 'obs',
-          prov: 'NG133 · 2019',
+          prov: 'NG133 · 2019, updated Apr 2023',
           alerts: [],
           tag: 'Seizure / BP',
           name: 'Eclampsia & Severe Pre-eclampsia',
@@ -611,7 +619,7 @@
         {
           id: 'collapse',
           cat: 'obs',
-          prov: 'GTG 56 · 2019',
+          prov: 'GTG 56 · 2019 (reviewed Dec 2024) + RCUK Guidelines 2025',
           alerts: [{ label: '4 min: start perimortem caesarean', secs: 240 }, { label: '5 min: aim to deliver by', secs: 300 }],
           tag: 'Cardiac arrest',
           name: 'Maternal Collapse',
@@ -637,10 +645,11 @@
               { t: 'Thrombosis — pulmonary embolism: consider thrombolysis or transfer for intervention; coronary thrombosis' },
               { t: 'Tension pneumothorax — decompress; Tamponade — pericardiocentesis (rare)' },
               { t: 'Toxins — including local anaesthetic toxicity (give intravenous lipid emulsion) and magnesium overdose (stop the infusion, give calcium gluconate)' },
-              { t: 'Obstetric causes to hunt in parallel: haemorrhage, amniotic fluid embolism, eclampsia (and intracranial haemorrhage), sepsis, anaphylaxis' }
+              { t: 'Obstetric causes to hunt in parallel: haemorrhage, amniotic fluid embolism, eclampsia (and intracranial haemorrhage), sepsis, anaphylaxis' },
+              { t: 'Pregnancy-specific causes, the 4 Ps: Pre-eclampsia and eclampsia, Puerperal sepsis, Placental and uterine complications, Peripartum cardiomyopathy (RCUK 2025)' }
             ]},
-            { title: 'Perimortem caesarean — do not wait', steps: [
-              { t: 'If there is no return of circulation by ' + DOSE('4 minutes') + ' at 20 weeks or more, start the perimortem caesarean where she lies — do NOT move her to theatre' },
+            { title: 'Resuscitative hysterotomy (perimortem caesarean) — do not wait', steps: [
+              { t: 'If there is no return of circulation by ' + DOSE('4 minutes') + ' at 20 weeks or more, start the resuscitative hysterotomy (perimortem caesarean) where she lies — do NOT move her to theatre' },
               { t: 'Aim to deliver the baby and placenta by ' + DOSE('5 minutes') + ' from collapse — emptying the uterus is done to save the mother, and improves CPR' },
               { t: 'No anaesthetic is needed while there is no circulation; a scalpel is the only essential equipment — keep one on the resuscitation trolley' },
               { t: 'Continue CPR throughout; use the incision that gives the fastest access' },
@@ -663,7 +672,7 @@
         {
           id: 'aph',
           cat: 'obs',
-          prov: 'GTG 63 · 2011 + GTG 52 · 2016',
+          prov: 'GTG 63 · 2011 + GTG 52 · 2nd ed. 2017',
           alerts: [],
           tag: 'Bleeding before birth',
           name: 'Antepartum Haemorrhage',
@@ -818,7 +827,7 @@
         {
           id: 'afe',
           cat: 'obs',
-          prov: 'GTG 56 · 2019 (+ standard practice items noted)',
+          prov: 'GTG 56 · 2019 (reviewed Dec 2024) (+ standard practice items noted)',
           alerts: [],
           tag: 'Collapse in labour',
           name: 'Amniotic Fluid Embolism',
@@ -911,7 +920,7 @@
         {
           id: 'obstructed',
           cat: 'obs',
-          prov: 'Standard teaching + NG235 · 2023',
+          prov: 'Standard teaching + NG235 · 2023, updated Jun 2026',
           alerts: [],
           tag: 'Labour blocked',
           name: 'Obstructed Labour',
@@ -924,7 +933,7 @@
           phases: [
             { title: 'Resuscitate — stop the oxytocin first', steps: [
               { t: 'STOP any oxytocin infusion immediately — augmenting an obstructed labour ruptures the uterus' },
-              { t: 'IV access; IV fluids ' + DOSE('1–3 L crystalloid over 6 h') + ' to correct dehydration and ketosis' },
+              { t: 'IV access; IV fluids guided by fluid balance; avoid over-hydration (NG235, 2025, warns of hyponatraemia with excess fluids)' },
               { t: 'Pass an indwelling bladder catheter — record urine output and any haematuria' },
               { t: 'Broad-spectrum antibiotics if labour or rupture of membranes has been prolonged' },
               { t: 'Analgesia; continuous CTG; bloods including group & save or crossmatch' }
@@ -956,7 +965,7 @@
         {
           id: 'retained',
           cat: 'obs',
-          prov: 'NG235 · 2023',
+          prov: 'NG235 · 2023, updated Jun 2026',
           alerts: [{ label: '30 min third stage (active management)', secs: 1800 }],
           tag: 'Third stage',
           name: 'Retained Placenta',
@@ -1091,7 +1100,7 @@
         {
           id: 'preterm',
           cat: 'obs',
-          prov: 'NG25 · 2015',
+          prov: 'NG25 · 2015, updated Jun 2022',
           alerts: [],
           tag: 'Preterm',
           name: 'Preterm Labour & PPROM',
@@ -1109,6 +1118,7 @@
             ]},
             { title: 'Steroids and neuroprotection', steps: [
               { t: 'Betamethasone ' + DOSE('12 mg IM') + ' — two doses (offer at 24+0–33+6 weeks; consider at 34+0–35+6; discuss at 22+0–23+6)' },
+              { t: 'Repeat course of corticosteroids: consider if under 34+0 weeks, the first course was more than 7 days ago, and she is at very high risk of birth within 48 hours. No more than 2 courses in total (NG25, updated 2022)' },
               { t: 'Magnesium sulfate for fetal neuroprotection: offer at 24+0–29+6 weeks, consider at 30+0–33+6, discuss at 23+0–23+6. Regimen: ' + DOSE('4 g IV bolus over 15 min') + ', then ' + DOSE('1 g/hour') + ' until birth or for 24 hours at most' }
             ]},
             { title: 'PPROM — antibiotics and transfer', steps: [
@@ -1131,7 +1141,7 @@
         {
           id: 'twins',
           cat: 'obs',
-          prov: 'NG137 · 2019',
+          prov: 'NG137 · 2019, updated Apr 2024',
           alerts: [],
           tag: 'Twins',
           name: 'Twin Delivery',
@@ -1460,7 +1470,7 @@
         {
           id: 'fetal',
           cat: 'obs',
-          prov: 'NG229 · 2022',
+          prov: 'NG229 · 2022, updated Mar 2026',
           alerts: [{ label: '9 min prolonged deceleration', secs: 540 }],
           tag: 'Fetal emergency',
           name: 'Fetal Distress — Intrauterine Resuscitation',
@@ -1468,7 +1478,7 @@
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.nice.org.uk/guidance/ng235/chapter/recommendations',
           first: 'Stop the oxytocin, left lateral, check it is not the maternal pulse.',
-          recognise: 'A pathological CTG — persistent late decelerations, a prolonged bradycardia, or reduced variability — meaning the fetus is hypoxic. First check the trace is the fetal heart and not the maternal pulse. Acute bradycardia or a prolonged deceleration of 3 minutes or more: urgent obstetric review, start conservative measures and prepare for urgent birth; expedite birth if it persists 9 minutes (less if risk factors); if it recovers within 9 minutes, reassess and document all times (NG229).',
+          recognise: 'A pathological CTG — late decelerations (red whatever their duration or repetition, NG229 2025), a prolonged bradycardia, or reduced variability — meaning the fetus is hypoxic. First check the trace is the fetal heart and not the maternal pulse. Acute bradycardia or a prolonged deceleration of 3 minutes or more: urgent obstetric review, start conservative measures and prepare for urgent birth; expedite birth if it persists 9 minutes (less if risk factors); if it recovers within 9 minutes, reassess and document all times (NG229).',
           call: 'Call for help now: senior obstetrician, senior midwife, anaesthetist and the neonatal team — and alert theatre.',
           phases: [
             { title: 'Intrauterine resuscitation — while you assess', steps: [
@@ -1505,7 +1515,7 @@
           cat: 'obs',
           tag: 'Bleeding before birth',
           name: 'Placental Abruption',
-          prov: 'GTG 63 · 2011 + GTG 52 · 2016',
+          prov: 'GTG 63 · 2011 + GTG 52 · 2nd ed. 2017',
           alerts: [],
           ref: 'RCOG Green-top Guideline No. 63',
           color: 'var(--rose)', soft: 'var(--rose-soft)',
@@ -1593,7 +1603,7 @@
           cat: 'obs',
           tag: 'Collapse',
           name: 'Anaphylaxis in Pregnancy',
-          prov: 'GTG 56 · 2019 + Resus Council UK · 2021',
+          prov: 'GTG 56 · 2019 + Resus Council UK anaphylaxis guidance · 2021',
           alerts: [{ label: '5 min: repeat IM adrenaline if no response', secs: 300 }],
           ref: 'GTG 56 · Resuscitation Council UK 2021',
           color: 'var(--red)', soft: 'var(--red-soft)',
@@ -1678,15 +1688,44 @@
       var current = null;
       var timerId = null, timerStart = 0, timerElapsed = 0, timerRunning = false;
 
+      var FAVKEY = 'obgynEmFavV1';
+      function favLoad() { try { return JSON.parse(localStorage.getItem(FAVKEY) || '{}') || {}; } catch (e) { return {}; } }
+      function favSave(m) { try { localStorage.setItem(FAVKEY, JSON.stringify(m)); } catch (e) {} }
+      function isFav(id) { return !!favLoad()[id]; }
+      function favToggle(id) { var m = favLoad(); if (m[id]) delete m[id]; else m[id] = 1; favSave(m); return !!m[id]; }
+      function favCount() { var m = favLoad(); return ALGOS.filter(function (x) { return m[x.id]; }).length; }
+      function paintStar(b, id) {
+        var on = isFav(id);
+        b.classList.toggle('on', on);
+        b.textContent = on ? '★' : '☆';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.setAttribute('aria-label', on ? 'Remove from favourites' : 'Add to favourites');
+      }
+      function makeStar(getId, onChange) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'fav-btn';
+        paintStar(b, getId());
+        b.addEventListener('click', function (e) { e.stopPropagation(); favToggle(getId()); paintStar(b, getId()); if (onChange) onChange(); });
+        return b;
+      }
       function renderList(cat) {
       emList.innerHTML = '';
+      var fm = favLoad();
       document.querySelectorAll('#tabs button').forEach(function (t) {
-        var n = ALGOS.filter(function (x) { return x.cat === t.dataset.cat; }).length;
-        t.textContent = (t.dataset.cat === 'obs' ? 'Obstetric' : 'Gynaecological') + ' (' + n + ')';
-        t.setAttribute('aria-selected', t.dataset.cat === cat ? 'true' : 'false');
+        var c = t.dataset.cat;
+        if (c === 'fav') t.textContent = '★ Favourites (' + favCount() + ')';
+        else t.textContent = (c === 'obs' ? 'Obstetric' : 'Gynaecological') + ' (' + ALGOS.filter(function (x) { return x.cat === c; }).length + ')';
+        t.setAttribute('aria-selected', c === cat ? 'true' : 'false');
       });
-      ALGOS.filter(function (a) { return a.cat === cat; }).forEach(function (a) {
+      var items = ALGOS.filter(function (a) { return cat === 'fav' ? !!fm[a.id] : a.cat === cat; });
+      if (cat === 'fav' && !items.length) {
+        var em = document.createElement('div'); em.className = 'fav-empty';
+        em.textContent = 'No favourites yet. Tap the star on any card to save it here.';
+        emList.appendChild(em);
+      }
+      items.forEach(function (a) {
         var total = a.phases.reduce(function (n, p) { return n + p.steps.length; }, 0);
+        var wrap = document.createElement('div'); wrap.className = 'em-wrap';
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'em-card';
@@ -1697,11 +1736,13 @@
           '<p class="first">First move: <strong>' + a.first + '</strong></p>' +
           '<div class="meta"><span>' + a.ref + ' · ' + total + ' steps</span><span class="go">Open →</span></div>';
         b.addEventListener('click', function () { openAlgo(a); });
-        emList.appendChild(b);
+        wrap.appendChild(b);
+        wrap.appendChild(makeStar(function () { return a.id; }, function () { renderList(curCat); }));
+        emList.appendChild(wrap);
       });
       }
       var curCat = 'obs';
-      try { if (sessionStorage.getItem('obgyn_tab') === 'gyn') curCat = 'gyn'; } catch (e) {}
+      try { var st0 = sessionStorage.getItem('obgyn_tab'); if (st0 === 'gyn' || st0 === 'fav') curCat = st0; } catch (e) {}
       document.getElementById('tabs').addEventListener('click', function (e) {
         var t = e.target.closest('button'); if (!t) return;
         curCat = t.dataset.cat; try { sessionStorage.setItem('obgyn_tab', curCat); } catch (x) {}
@@ -1764,8 +1805,12 @@
       document.getElementById('reset-btn').addEventListener('click', resetChecks);
       document.getElementById('reset-btn-2').addEventListener('click', resetChecks);
 
+      var algoStar = makeStar(function () { return current ? current.id : ''; }, function () { renderList(curCat); });
+      algoStar.id = 'algo-fav';
+      (function () { var tm = document.querySelector('#algo-view .algo-bar .timer'); if (tm && tm.parentNode) tm.parentNode.insertBefore(algoStar, tm); })();
       function openAlgo(a) {
         current = a;
+        paintStar(algoStar, a.id);
         stepLog = [];
         document.getElementById('log-list').innerHTML = '';
         algoView.style.setProperty('--c', a.color);
@@ -1934,4 +1979,4 @@
       });
     </script>
   </body>
-</html>
+  </html>
