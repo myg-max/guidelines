@@ -60,8 +60,8 @@ try{
   var API='https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec';
   var f=document.querySelector('footer');if(!f||!window.fetch)return;
   function get(ns){return fetch(API+'?a=count'+ns,{redirect:'follow'}).then(function(r){return r.json()}).then(function(j){return (j&&j.ok&&j.counts&&+j.counts.total)||0}).catch(function(){return 0})}
-  Promise.all([get(''),get('&ns=qb'),get('&ns=mt')]).then(function(a){
-    var n=a[0]+a[1]+a[2];
+  Promise.all([get(''),get('&ns=qb'),get('&ns=mt'),get('&ns=p1')]).then(function(a){
+    var n=a[0]+a[1]+a[2]+a[3];
     if(n<20)return;
     var d=document.createElement('div');d.id='xCount';d.style.cssText='text-align:center;font-size:14px;color:var(--muted);margin:8px 0';
     d.textContent='Used by '+n+' users across Dr. Mostafa ElGendy - MRCOG apps';
@@ -71,6 +71,7 @@ try{
 /* ---- More Tools: links to the other apps (same list as My Guidelines) ---- */
 (function(){
 var APPS=[
+ ['MRCOG Part 1 Question Bank','15-mrcog-part1-question-bank.html','Basic sciences SBA, notes, mocks'],
  ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','OSCE stations with audio'],
  ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition'],
  ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference'],
