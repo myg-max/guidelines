@@ -14,6 +14,7 @@ var a=d.accounts,em=Object.keys(a).sort(function(x,y){var px=a[x].plan==='full'?
 var nf=em.filter(function(e){return a[e].plan==='full'&&!a[e].owner}).length,nfree=em.filter(function(e){return a[e].plan!=='full'&&!a[e].owner}).length;
 function b(t,cls,e,p){return '<button class="'+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'">'+t+'</button>'}
 h+='<div class="c"><b>Subscribers: '+nf+' full · '+nfree+' free</b><p class="s">Anyone who signs in with Gmail gets the free plan (50 SBA + 10 EMQ stems, no time limit). Tap Make Full after payment to open the whole bank.</p></div>';
+if(d.fb)h+='<div class="c"><b>Feedback</b><p class="s">Responses from app users appear here.</p><a href="'+esc(d.fb)+'" target="_blank">Open feedback responses</a></div>';
 h+='<div class="c"><b>Exam date: '+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'?')+'</b><p class="s">Full accounts stay open until the end of this day, then lock until you renew. Change it for each exam session.</p><input id="ed" type="date" value="'+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'')+'"> <button id="sed">Save exam date</button></div>';
 h+='<div class="c"><b>Add or upgrade by Gmail</b><br><br><input id="ne" type="email" placeholder="buyer@gmail.com" style="width:100%"><br><br><select id="np"><option value="full">Full</option><option value="free">Free</option></select> <button id="add">Save account</button></div>';
 h+='<div class="c"><b>Accounts ('+em.length+')</b>';
