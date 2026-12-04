@@ -108,3 +108,5 @@ function checkMe(){
 if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
 else{showChecking();checkMe()}
 })();
+
+;(function(){try{var s=document.createElement("script");s.src="/guidelines/gl-brand.js";s.async=true;(document.head||document.documentElement).appendChild(s)}catch(e){}})();
