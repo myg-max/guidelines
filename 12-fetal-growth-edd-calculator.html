@@ -331,6 +331,9 @@
             <label class="field">Gravida / parity
               <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             </label>
+            <label class="field" style="margin-top:8px">Gestation at first visit / booking (weeks)
+              <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
             <label class="field" style="margin-top:8px">Age (years)
               <input type="number" id="pt-age" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             </label>
@@ -351,6 +354,7 @@
           <div class="pt-form" id="pt-form">
             <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
             <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
+            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
@@ -442,7 +446,7 @@
         <div id="series-wrap" hidden>
           <h3 class="block">Serial measurements</h3>
           <table class="series">
-            <thead><tr><th>Date</th><th>Gestation</th><th class="r">EFW</th><th>Centile</th><th>Growth velocity</th><th></th></tr></thead>
+            <thead><tr><th>Visit</th><th>Date</th><th>Gestation</th><th class="r">EFW</th><th>Centile</th><th>Growth velocity</th><th></th></tr></thead>
             <tbody id="series-body"></tbody>
           </table>
         </div>
@@ -944,7 +948,7 @@
           var above = i % 2 === 0;
           var ty = above ? cy - 12 : cy + 20;
           var anchor = cx > W - 190 ? "end" : cx < 130 ? "start" : "middle";
-          s += "<text x='" + cx + "' y='" + ty + "' text-anchor='" + anchor + "' font-size='10.5' font-weight='600' fill='var(--ink)'>" + fmtShort(p.date) + " · " + gaShort(p.gaDays) + " · " + centileText(p.centile) + "</text>";
+          s += "<text x='" + cx + "' y='" + ty + "' text-anchor='" + anchor + "' font-size='10.5' font-weight='600' fill='var(--ink)'>V" + visitOf(p) + " · " + fmtShort(p.date) + " · " + gaShort(p.gaDays) + " · " + centileText(p.centile) + "</text>";
         });
         s += "</svg>";
         holder.innerHTML = s;
@@ -970,7 +974,7 @@
             }
           }
           var src = p.source === "hadlock" ? " <span style='color:var(--muted)'>(Hadlock)</span>" : "";
-          return "<tr><td>" + fmtDate(p.date) + "</td><td class='num'>" + gaString(p.gaDays) + "</td>" +
+          return "<tr><td class='num'><strong>" + visitOf(p) + "</strong></td><td>" + fmtDate(p.date) + "</td><td class='num'>" + gaString(p.gaDays) + "</td>" +
             "<td class='r num'><strong>" + Math.round(p.efw) + " g</strong>" + src + "</td>" +
             "<td><span class='chip " + cat.tone + "'>" + centileText(p.centile) + " centile</span></td>" +
             "<td class='num'>" + vel + "</td>" +
@@ -985,6 +989,11 @@
         });
       }
 
+      function visitOf(p) {
+        if (p.visit) return p.visit;
+        var byDate = series.slice().sort(function (a, b) { return a.date - b.date || a.gaDays - b.gaDays; });
+        return byDate.indexOf(p) + 1;
+      }
       function renderAll() {
         series.forEach(function (q) { var rr = centileOf(q.gaDays / 7, q.efw); q.centile = rr.centile; q.z = rr.z; });
         renderChart();
@@ -1014,6 +1023,9 @@
         }
         var res = centileOf(gaDays / 7, efw);
         var p = { id: Date.now(), date: date, gaDays: gaDays, efw: Math.round(efw), centile: res.centile, z: res.z, source: source };
+        var mv = series.length;
+        series.forEach(function (q) { var v = visitOf(q); if (v > mv) mv = v; });
+        p.visit = mv + 1;
         series.push(p);
         storeSave();
         renderAll();
@@ -1081,6 +1093,7 @@
         var rc = DB.cur ? curRec() : null;
         ptEl("pt-age").value = rc && rc !== DB.scratch ? (rc.age || "") : "";
         ptEl("pt-par").value = rc && rc !== DB.scratch ? (rc.par || "") : "";
+        ptEl("pt-book").value = rc && rc !== DB.scratch ? (rc.book || "") : "";
         ptEl("pt-h").value = rc && rc !== DB.scratch ? (rc.hist || "") : "";
         ptEl("pt-r").value = rc && rc !== DB.scratch ? (rc.risk || "") : "";
         ptRender();
@@ -1088,18 +1101,19 @@
       function ptSaveHR() {
         if (!DB.cur) return;
         var r = curRec(); if (r === DB.scratch) return;
-        r.age = ptEl("pt-age").value; r.par = ptEl("pt-par").value; r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
+        r.age = ptEl("pt-age").value; r.par = ptEl("pt-par").value; r.book = ptEl("pt-book").value; r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
         try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
       }
       ptEl("pt-h").addEventListener("input", ptSaveHR);
-      function ptHead() { var r = DB.cur ? curRec() : null; if (!r || r === DB.scratch) return; ptEl("pt-cur").textContent = "Patient: " + r.name + (r.age ? " · " + r.age + " y" : "") + (r.par ? " · " + r.par : "") + " · File " + r.file + " · " + (r.series || []).length + " scan" + ((r.series || []).length === 1 ? "" : "s"); }
+      function ptHead() { var r = DB.cur ? curRec() : null; if (!r || r === DB.scratch) return; ptEl("pt-cur").textContent = "Patient: " + r.name + (r.age ? " · " + r.age + " y" : "") + (r.par ? " · " + r.par : "") + (r.book ? " · booked " + r.book + " wk" : "") + " · File " + r.file + " · " + (r.series || []).length + " scan" + ((r.series || []).length === 1 ? "" : "s"); }
       ptEl("pt-age").addEventListener("input", function () { ptSaveHR(); ptHead(); });
       ptEl("pt-par").addEventListener("input", function () { ptSaveHR(); ptHead(); });
+      ptEl("pt-book").addEventListener("input", function () { ptSaveHR(); ptHead(); });
       ptEl("pt-r").addEventListener("input", ptSaveHR);
       function ptRender() {
         var cur = DB.cur ? curRec() : null;
         if (cur === DB.scratch) cur = null;
-        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "No patient selected (measurements are not saved to a patient record)";
+        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + (cur.book ? " · booked " + cur.book + " wk" : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "No patient selected (measurements are not saved to a patient record)";
         ptEl("pt-del").hidden = !cur;
         ptEl("pt-hist").hidden = !cur;
         var q = ptNorm(ptEl("pt-q").value), list = DB.pts.slice();
@@ -1130,8 +1144,8 @@
           if (ptNorm(DB.pts[i].file) === ptNorm(fl)) { ptMsg("File number " + fl + " already belongs to " + DB.pts[i].name + ". Opened her record."); ptEl("pt-form").classList.remove("show"); ptSwitch(DB.pts[i].id); return; }
         }
         var id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        DB.pts.push({ id: id, name: nm, file: fl, label: "", age: ptEl("pt-age0").value, par: ptEl("pt-par0").value, hist: ptEl("pt-h0").value, risk: ptEl("pt-r0").value, series: [], upd: Date.now() });
-        ptEl("pt-name").value = ""; ptEl("pt-file").value = ""; ptEl("pt-h0").value = ""; ptEl("pt-r0").value = ""; ptEl("pt-age0").value = ""; ptEl("pt-par0").value = "";
+        DB.pts.push({ id: id, name: nm, file: fl, label: "", age: ptEl("pt-age0").value, par: ptEl("pt-par0").value, book: ptEl("pt-book0").value, hist: ptEl("pt-h0").value, risk: ptEl("pt-r0").value, series: [], upd: Date.now() });
+        ptEl("pt-name").value = ""; ptEl("pt-file").value = ""; ptEl("pt-h0").value = ""; ptEl("pt-r0").value = ""; ptEl("pt-age0").value = ""; ptEl("pt-par0").value = ""; ptEl("pt-book0").value = "";
         ptEl("pt-form").classList.remove("show"); ptMsg("");
         ptSwitch(id);
       });
@@ -1147,7 +1161,7 @@
         var t = todayUTC();
         document.getElementById("m-date").value = toISODate(t);
         storeLoad();
-        (function () { var rc = DB.cur ? curRec() : null; if (rc && rc !== DB.scratch) { ptEl("pt-age").value = rc.age || ""; ptEl("pt-par").value = rc.par || ""; ptEl("pt-h").value = rc.hist || ""; ptEl("pt-r").value = rc.risk || ""; } })();
+        (function () { var rc = DB.cur ? curRec() : null; if (rc && rc !== DB.scratch) { ptEl("pt-age").value = rc.age || ""; ptEl("pt-par").value = rc.par || ""; ptEl("pt-book").value = rc.book || ""; ptEl("pt-h").value = rc.hist || ""; ptEl("pt-r").value = rc.risk || ""; } })();
         ptRender();
         refreshStdUi();
         renderAll();
