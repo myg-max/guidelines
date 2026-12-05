@@ -23,7 +23,8 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#glacct{font-size:12px;color:#5d6b7a;background:#eef3f8;border-radius:10px;padding:6px 10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}'
 +'#glacct b{color:#12355B}#glacct a{color:#1B6F8A;text-decoration:none;font-weight:700}#glacct.warn{background:#FCEBD6;color:#8a4d0f}';
 document.head.appendChild(st);
-function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();return g}
+function wtMount(){if(!$('#glgate .by'))return;var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/my-guidelines.mp4',poster:'/promo/my-guidelines.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var s=document.createElement('script');s.src='/watch-this.js';s.onload=go;document.head.appendChild(s)}else setTimeout(go,700)}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){return '<h1>My Guidelines</h1><div class="by">O&amp;G guidelines in one place · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar inside the app ---------- */
