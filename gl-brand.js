@@ -13,7 +13,7 @@ function go(){
   var has=false,els=document.body.querySelectorAll('a,button');
   for(var i=0;i<els.length;i++){if(/More Tools/i.test(els[i].textContent||'')){has=true;break}}
   if(!has){
-   var a=document.createElement('a');a.id='glMore';a.href='/guidelines/#tools';
+   var a=document.createElement('a');a.id='glMore';a.href='https://myg-max.github.io/#tools';
    a.textContent='\uD83E\uDDF0 More Tools by Dr. Mostafa ElGendy';
    a.style.cssText='display:block;box-sizing:border-box;max-width:560px;margin:8px auto;padding:10px 14px;border-radius:10px;background:#0e7490;color:#fff;font:700 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;text-decoration:none;box-shadow:0 2px 6px rgba(14,116,144,.3)';
    document.body.insertBefore(a,document.body.firstChild)}
