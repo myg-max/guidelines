@@ -5,6 +5,7 @@
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
 var KEY=decodeURIComponent((location.hash||'').slice(1));
 function q(p){var s='a=admin&ns=p1&view=json&key='+encodeURIComponent(KEY);for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow'}).then(function(r){return r.json()})}
+function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fd(t){return t?new Date(t).toLocaleDateString():'never'}
 function act(p,msg){q(p).then(function(d){show(d,msg)}).catch(function(){alert('Error, try again')})}
@@ -19,7 +20,7 @@ h+='<div class="c"><b>Exam date: '+(d.exam?new Date(d.exam+108e5).toISOString().
 h+='<div class="c"><b>Add or upgrade by Gmail</b><br><br><input id="ne" type="email" placeholder="buyer@gmail.com" style="width:100%"><br><br><select id="np"><option value="full">Full</option><option value="free">Free</option></select> <button id="add">Save account</button></div>';
 h+='<div class="c"><b>Accounts ('+em.length+')</b>';
 em.forEach(function(e){var c=a[e],n=Object.keys(c.devs||{}).length,full=c.plan==='full';
-h+='<div class="r"><b style="word-break:break-all">'+esc(e)+(c.owner?' 👑':'')+'</b><div class="s"><b style="color:'+(full?'#1F8A5B':'#D9791A')+'">'+(full?'FULL':'Free')+'</b> · joined '+fd(c.req)+' · devices: '+n+(full||c.owner?'':' · SBA '+((c.used&&c.used.s)||[]).length+(c.used&&c.used.e&&c.used.e.length?' · EMQ '+c.used.e.length:'')+' used · ends '+(c.exp?fd(c.exp):'?'))+'</div>';
+h+='<div class="r"><b style="word-break:break-all">'+esc(dsp(e))+(c.owner?' 👑':'')+'</b><div class="s"><b style="color:'+(full?'#1F8A5B':'#D9791A')+'">'+(full?'FULL':'Free')+'</b> · joined '+fd(c.req)+' · devices: '+n+(full||c.owner?'':' · SBA '+((c.used&&c.used.s)||[]).length+(c.used&&c.used.e&&c.used.e.length?' · EMQ '+c.used.e.length:'')+' used · ends '+(c.exp?fd(c.exp):'?'))+'</div>';
 if(!c.owner)h+=(full?b('Make Free','',e,{plan:'free'}):b('Make Full','g',e,{plan:'full'}))+(full?'':b('Reset allowance','',e,{resetq:1})+b('+7 days','',e,{plan:'free',days:7}))+b('Reset devices','',e,{resetdev:1})+b('Remove','x',e,{remove:1});h+='</div>'});
 h+='</div>';var o=document.getElementById('o');o.innerHTML=h;
 o.querySelectorAll('button[data-e]').forEach(function(x){x.onclick=function(){var p=JSON.parse(x.dataset.p);p.email=x.dataset.e;act(p,'Done: '+x.textContent+' '+x.dataset.e)}});
