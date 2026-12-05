@@ -119,8 +119,8 @@ function hk(t){var h=5381;t=String(t||'');for(var i=0;i<t.length;i++)h=((h<<5)+h
 function cnt(k){return Object.keys(F.u[k]).length}
 function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s&&(F.lim.e===0||F.sec.e)}
 function pend(){try{return JSON.parse(LS[PF+'pend']||'[]')}catch(e){return []}}
-function setFree(r){
- F.on=true;F.lim=r.lim||F.lim;F.exp=r.exp||0;F.u={s:{},e:{}};
+function setFree(r,merge){
+ F.on=true;F.lim=r.lim||F.lim;F.exp=r.exp||0;if(!merge)F.u={s:{},e:{}};
  ((r.used&&r.used.s)||[]).forEach(function(k){F.u.s[k]=1});((r.used&&r.used.e)||[]).forEach(function(k){F.u.e[k]=1});
  pend().forEach(function(p){if(F.u[p[0]]&&cnt(p[0])<F.lim[p[0]])F.u[p[0]][p[1]]=1});
  try{LS[PF+'fexp']=F.exp}catch(e){}
@@ -142,7 +142,7 @@ function guard(k){if(expired()){lockScreen('days');return false}if(F.all){lockSc
 function post(k,id){
  var t=tok();if(!t)return;
  api('a=use&token='+encodeURIComponent(t)+'&k='+k+'&id='+encodeURIComponent(id)+'&d='+encodeURIComponent(devId())).then(function(r){
-  if(r&&r.ok){var q=pend().filter(function(p){return !(p[0]===k&&p[1]===id)});try{LS[PF+'pend']=JSON.stringify(q)}catch(e){}if(r.plan==='free')setFree(r)}
+  if(r&&r.ok){var q=pend().filter(function(p){return !(p[0]===k&&p[1]===id)});try{LS[PF+'pend']=JSON.stringify(q)}catch(e){}if(r.plan==='free')setFree(r,true)}
   else throw 0;
  }).catch(function(){var q=pend();q.push([k,id]);try{LS[PF+'pend']=JSON.stringify(q.slice(-60))}catch(e){}});
 }
