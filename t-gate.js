@@ -33,6 +33,7 @@ function waLink(t){return '<a class="wa" href="#" data-ct="1">'+t+'</a>'}
 function ctHTML(){var c=document.getElementById('glContactBox');if(!c){var b=document.getElementById('glContactBtn');if(b)b.click();c=document.getElementById('glContactBox')}var h='';if(c){c.querySelectorAll('a').forEach(function(a){var m=/^mailto:/.test(a.getAttribute('href')||'');h+='<a class="wa" style="display:block;margin:8px 0" href="'+a.href+'" target="_blank" rel="noopener">'+(m?'Email us':'Telegram channel')+'</a>'})}return h||'Use the Contact us button on the page.'}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ct]');if(!a)return;e.preventDefault();var s=document.createElement('span');s.innerHTML=ctHTML();a.parentNode.replaceChild(s,a)});
 /* ---------- account bar inside the app ---------- */
+function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
 function acctBar(info){
  var old=$('#glacct');if(old)old.remove();
  var d=document.createElement('div');d.id='glacct';
@@ -40,6 +41,7 @@ function acctBar(info){
  d.innerHTML='<span><b>'+esc(info.email)+'</b></span><span><a href="#" id="glso" style="color:#1B6F8A;text-decoration:none;font-weight:700">Sign out</a></span>';
  document.body.insertBefore(d,document.body.firstChild);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();[P+'tok',P+'email',P+'plan',P+'exp',P+'okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
+ markW(info.email);
 }
 /* ---------- states ---------- */
 var pollT=null,done=false;
