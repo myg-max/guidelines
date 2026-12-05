@@ -38,10 +38,6 @@ a.backbtn.off{background:#c9d3de;color:#5b6b7b;pointer-events:none}
     <input id="em" type="email" placeholder="name@example.com" autocomplete="email">
     <button id="go">Sign in</button>
     <div class="st" id="st">Your request goes to the admin.</div>
-    <div class="st" style="margin-top:14px">or</div>
-    <button id="gg" style="background:#fff;color:#12355B;border:2px solid #12355B">Sign in with Google</button>
-    <div class="st">Verified sign-in with your Google account. Owners use this one.</div>
-    <div class="st">If Google shows "Sorry, unable to open the file", you are signed in to more than one Google account on this phone. Open this page in a private tab (or sign out of the other accounts) and tap the button again.</div>
   </div>
 </div>
 <div class="how">
@@ -77,6 +73,18 @@ var back=new URLSearchParams(location.search).get('r')||'';
 if(back.indexOf('https://myg-max.github.io/')!==0)back='https://myg-max.github.io/';
 var ns=new URLSearchParams(location.search).get('ns')||'';
 if(!/^[a-z0-9]{1,10}$/.test(ns))ns='';
+
+var apT=new URLSearchParams(location.search).get('approve')||'';
+if(/^[0-9a-f]{32}$/.test(apT)){
+  document.querySelector('.how').style.display='none';
+  var mm=document.getElementById('main');
+  mm.innerHTML='<p>Checking request...</p>';
+  fetch(API+'?a=oinfo&t='+apT,{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){
+    if(!r||!r.ok){mm.innerHTML='<p>This approval link has expired or was already used.</p>';return}
+    mm.innerHTML='<p>A device is asking to sign in as owner.</p><p class="st">'+String(r.lb||'').replace(/[<>&"]/g,'')+'</p><p>Only approve if this was you.</p><button id="ap">Approve this device</button>';
+    document.getElementById('ap').onclick=function(){this.disabled=true;fetch(API+'?a=oapprove&t='+apT,{redirect:'follow'}).then(function(x){return x.json()}).then(function(x){mm.innerHTML=x&&x.ok?'<p>&#9989; Approved. Go back to the other device.</p>':'<p>Link expired. Request again.</p>'}).catch(function(){mm.innerHTML='<p>No connection. Try again.</p>'})};
+  }).catch(function(){mm.innerHTML='<p>No connection. Try again.</p>'});
+}
 var tries=0;
 function nextPoll(){if(++tries<450)setTimeout(poll,4000)}
 function poll(){
@@ -92,12 +100,69 @@ function poll(){
     })
     .catch(nextPoll);
 }
-var main=document.getElementById('main'),st=document.getElementById('st'),em=document.getElementById('em');
-if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
+var main=document.getElementById('main'),st=document.getElementById('st'),em=document.getElementById('em');var busy=false;
+var LS=window.localStorage;
+function lsg(k){try{return LS.getItem(k)||''}catch(e){return ''}}
+function lss(k,v){try{LS.setItem(k,v)}catch(e){}}
+function lsd(k){try{LS.removeItem(k)}catch(e){}}
+function rnd(n){var a=new Uint8Array(n),o='',c='abcdefghijklmnopqrstuvwxyz0123456789';crypto.getRandomValues(a);for(var i=0;i<n;i++)o+=c[a[i]%c.length];return o}
+function b64u(buf){var s='',u=new Uint8Array(buf);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function devLabel(){var u=navigator.userAgent||'',m=u.match(/\(([^)]*)\)/);return (m?m[1]:'device').slice(0,70)}
+function bioAvail(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create)}
+function bioCreate(email){
+  if(!bioAvail()||lsg('gl_bio'))return Promise.resolve();
+  return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'My Guidelines'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'owner',displayName:'Owner'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}})
+    .then(function(c){lss('gl_bio',b64u(c.rawId))}).catch(function(){});
+}
+function bioCheck(){
+  var id=lsg('gl_bio');
+  if(!id||!bioAvail())return Promise.resolve(true);
+  return navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64u(id)}],userVerification:'required',timeout:60000}})
+    .then(function(){return true}).catch(function(){return false});
+}
+function ownerDone(v){
+  main.innerHTML='<p>&#9989; Signed in<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Opening...</a><p class="st" id="bst">This phone is now verified for owner sign-in.</p>';
+  bioCreate(v).then(function(){tries=0;poll()});
+}
+function recoverLink(v){
+  return '<p class="st"><a href="#" id="rec">Can\'t use fingerprint? Approve this device again by email</a></p>';
+}
+function ownerFlow(v){
+  var dc=lsg('gl_dsec');if(!/^[a-z0-9]{40}$/.test(dc)){dc=rnd(40);lss('gl_dsec',dc)}
+  st.textContent='Checking this device...';
+  var enrolled=lsg('gl_own')===v;
+  var pre=enrolled?bioCheck():Promise.resolve(true);
+  pre.then(function(ok){
+    if(!ok){busy=false;st.innerHTML='Fingerprint not confirmed. Try again.'+recoverLink(v);var r=document.getElementById('rec');if(r)r.onclick=function(e){e.preventDefault();lsd('gl_dsec');lsd('gl_bio');lsd('gl_own');location.reload()};return}
+    ostart(v,dc);
+  });
+}
+function ostart(v,dc){
+  fetch(API+'?a=ostart&email='+encodeURIComponent(v)+'&code='+encodeURIComponent(code)+'&dc='+dc+'&lb='+encodeURIComponent(devLabel()),{redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(r){
+      if(r&&r.ok&&r.token){lss('gl_own',v);ownerDone(v);return}
+      if(r&&r.ok&&r.pending){
+        main.innerHTML='<p>&#128231; New device.</p><p>An approval link was sent to the admin email. Open it on any device, tap <b>Approve</b>, and this page signs in by itself.</p><p class="st" id="ost">Waiting for approval (valid 20 minutes)...</p>';
+        var n=0;(function pl(){
+          if(++n>300)return;
+          fetch(API+'?a=opoll&rid='+r.rid+'&code='+encodeURIComponent(code)+'&dc='+dc,{redirect:'follow'}).then(function(x){return x.json()}).then(function(x){
+            if(x&&x.ok&&x.token){lss('gl_own',v);ownerDone(v);return}
+            if(x&&x.error==='expired'){document.getElementById('ost').textContent='Request expired. Reload and try again.';return}
+            setTimeout(pl,4000);
+          }).catch(function(){setTimeout(pl,4000)});
+        })();
+        return;
+      }
+      busy=false;st.textContent=(r&&r.error==='wait')?'An approval email was just sent. Check it, or wait a minute and try again.':'Something went wrong. Try again.';
+    }).catch(function(){busy=false;st.textContent='No connection. Try again.'});
+}
+
+if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
   main.innerHTML='<p>This sign-in link is not valid. Go back to the app and tap Sign in again.</p>';
 }else{
   em.focus();
-  var busy=false;
   var go=function(){
     var v=(em.value||'').toLowerCase().trim();
     if(busy)return;
@@ -110,15 +175,12 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
           main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">Your request has been sent to the admin. This page updates by itself when you are approved.</p>';
           poll();
         }else{
-          busy=false;st.textContent=(r&&r.error==='owner')?'This email uses Google sign-in. Tap the Sign in with Google button below.':'Something went wrong. Try again.';
+          if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent='Something went wrong. Try again.';
         }
       })
       .catch(function(){busy=false;st.textContent='No connection. Try again.'});
   };
   document.getElementById('go').onclick=go;
-  var API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec";
-  var appn=new URLSearchParams(location.search).get('app')||'';
-  document.getElementById('gg').onclick=function(){var u='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+(appn?'&app='+encodeURIComponent(appn):''));try{Android.openUrl(u)}catch(e){window.location.href=u}};
   em.onkeydown=function(e){if(e.key==='Enter')go()};
 }
 </script>
