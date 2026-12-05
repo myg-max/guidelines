@@ -45,8 +45,8 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.gl_code,pt=+LS.gl_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.gl_code=code;LS.gl_codeT=Date.now()}}catch(e){}
- overlay(head('<p>This app is private. Sign in with your Gmail to ask for access or to open your account.</p>'
-  +'<button id="gs">🔑 Sign in with Gmail</button>'
+ overlay(head('<p>This app is private. Sign in with your email to ask for access or to open your account.</p>'
+  +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
@@ -60,7 +60,7 @@ function showSignIn(note){
    if(done)return;
    if(r&&r.ok){done=true;try{LS.removeItem('gl_code')}catch(e){}handle(r);return}
   }).catch(function(){});
-  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the Google page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
+  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the sign-in page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
  };
  pollT=setTimeout(poll,3000);
  openF();
@@ -73,12 +73,12 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically within a few minutes. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different Gmail</button>'));
+  overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically within a few minutes. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different Gmail</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
