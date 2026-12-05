@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sign in</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f3f6fa;color:#1c2733;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px}
+.box{background:#fff;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;box-shadow:0 2px 14px rgba(18,53,91,.15);text-align:center}
+h1{margin:0 0 2px;font-size:22px;color:#12355B}
+.by{font-size:12px;color:#6b7886;margin-bottom:14px}
+p{font-size:15px;line-height:1.5;margin:8px 0}
+input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:14px;border:2px solid #dbe5ee;border-radius:12px;margin:6px 0}
+button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}
+.st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Sign in</h1>
+  <div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>
+  <div id="main">
+    <p>This tool is private. Sign in with your Gmail to ask for access or to open your account.</p>
+    <input id="em" type="email" placeholder="name@gmail.com" autocomplete="email">
+    <button id="go">Sign in</button>
+    <div class="st" id="st">New sign-ins are approved by Dr. Mostafa before access opens.</div>
+  </div>
+</div>
+<script>
+var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+var code=new URLSearchParams(location.search).get('c')||'';
+var main=document.getElementById('main'),st=document.getElementById('st'),em=document.getElementById('em');
+if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
+  main.innerHTML='<p>This sign-in link is not valid. Go back to the app and tap Sign in again.</p>';
+}else{
+  em.focus();
+  var busy=false;
+  var go=function(){
+    var v=(em.value||'').toLowerCase().trim();
+    if(busy)return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid Gmail address.';return}
+    busy=true;st.textContent='Signing in...';
+    fetch(API+'?a=request&code='+encodeURIComponent(code)+'&email='+encodeURIComponent(v),{redirect:'follow'})
+      .then(function(r){return r.json()})
+      .then(function(r){
+        if(r&&r.ok){
+          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>Go back to the app now. Access opens there after approval.</p>';
+        }else{
+          busy=false;st.textContent='Something went wrong. Try again.';
+        }
+      })
+      .catch(function(){busy=false;st.textContent='No connection. Try again.'});
+  };
+  document.getElementById('go').onclick=go;
+  em.onkeydown=function(e){if(e.key==='Enter')go()};
+}
+</script>
+<script src="/guidelines/gl-brand.js" async></script>
+</body>
+</html>
