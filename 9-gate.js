@@ -148,7 +148,8 @@ function post(k,id){
   else throw 0;
  }).catch(function(){var q=pend();q.push([k,id]);try{LS[PF+'pend']=JSON.stringify(q.slice(-60))}catch(e){}});
 }
-function flush(){var q=pend();if(!q.length||!tok())return;try{LS[PF+'pend']='[]'}catch(e){}q.slice(0,60).forEach(function(p){post(p[0],p[1])})}
+var flushing=false;
+function flush(){var q=pend();if(flushing||!q.length||!tok())return;flushing=true;try{LS[PF+'pend']='[]'}catch(e){}var i=0;(function nx(){if(i>=q.length){flushing=false;return}var p=q[i++];post(p[0],p[1]);setTimeout(nx,900)})()}
 function rec(k,id){if(F.u[k][id])return true;if(!guard(k))return false;F.u[k][id]=1;recalc();updBar();post(k,id);return true}
 var hooked=false;
 function hook(){
