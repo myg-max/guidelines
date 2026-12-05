@@ -25,7 +25,7 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 document.head.appendChild(st);
 function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
-function head(t){return '<h1>Timing of Birth</h1><div class="by">Maternal illness · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
+function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>Timing of Birth</h1><div class="by">Maternal illness · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar inside the app ---------- */
 function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
 function acctBar(info){
