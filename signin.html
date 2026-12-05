@@ -37,7 +37,7 @@ a.backbtn.off{background:#c9d3de;color:#5b6b7b;pointer-events:none}
     <p>This tool is private. Sign in with your email to ask for access or to open your account.</p>
     <input id="em" type="email" placeholder="name@example.com" autocomplete="email">
     <button id="go">Sign in</button>
-    <div class="st" id="st">New sign-ins are approved by Dr. Mostafa before access opens.</div>
+    <div class="st" id="st">Your request goes to the admin.</div>
   </div>
 </div>
 <div class="how">
@@ -57,6 +57,14 @@ document.getElementById('fbbtn').onclick=function(){
   window.scrollTo({top:0,behavior:'smooth'});
   if(b&&!(c&&c.style.display==='block'))b.click();
 };
+(function(){
+  function fix(){
+    var c=document.getElementById('glContactBox');if(!c)return;
+    c.querySelectorAll('a[href^="mailto:"]').forEach(function(a){if(a.textContent!=='Email us')a.textContent='Email us'});
+  }
+  new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,characterData:true});
+  fix();
+})();
 </script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
@@ -95,7 +103,7 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">This page updates by itself when you are approved.</p>';
+          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">Request sent to the admin. This page updates by itself when you are approved.</p>';
           poll();
         }else{
           busy=false;st.textContent='Something went wrong. Try again.';
