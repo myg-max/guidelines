@@ -12,7 +12,7 @@ function NAME(){return document.title||"This tool"}
 var st=document.createElement("style");
 st.textContent="#glclosed{position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}"
 +"#glclosed .box{background:#fff;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;box-shadow:0 2px 14px rgba(18,53,91,.15);text-align:center}"
-+"#glclosed h1{margin:0 0 2px;font-size:22px;color:#12355B}"
++"#glclosed h1{margin:0 0 2px;font-size:22px;color:#12355B!important;background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}"
 +"#glclosed .by{font-size:12px;color:#6b7886;margin-bottom:14px}"
 +"#glclosed p{font-size:15px;line-height:1.5;margin:8px 0}"
 +"#glclosed input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:12px;border:2px solid #dbe5ee;border-radius:10px;margin:6px 0}"
