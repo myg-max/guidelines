@@ -33,9 +33,11 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#qbacct b{color:#14324a}#qbacct a{color:#0e6b6e;text-decoration:none;font-weight:700}'
 +'#qblock{background:#fef7e0;border:1px solid #e6d9a8;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#3d3510}#qblock b{color:#7a4d00}';
 document.head.appendChild(st);
-function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();return g}
+function wtMount(){if(!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/part2-bank.mp4',poster:'/promo/part2-bank.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
+
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
-function head(t){return '<h1>MRCOG Question Bank</h1><div class="by">SBA &amp; EMQ · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
+function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>MRCOG Question Bank</h1><div class="by">SBA &amp; EMQ · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar + free-plan note ---------- */
 function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
 function acctBar(info){
