@@ -114,5 +114,6 @@ function updFlt(){const f=document.getElementById("flt");f.innerHTML="";const nk
 function updCont(){const c=document.getElementById("cont");c.innerHTML="";const w=bmW();if(!w)return;const b=document.createElement("button");b.type="button";b.className="cont";b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></svg> '+"Continue from bookmark: <strong></strong>";b.querySelector("strong").textContent=clean(w);b.onclick=()=>{q.value="";flt="all";updFlt();const ch=/[a-z]/i.test(clean(w)[0]||"")?clean(w)[0].toUpperCase():"#";view={t:"L",k:ch};render();setTimeout(()=>{const e=document.getElementById("row-"+w);if(e)e.scrollIntoView({block:"center"})},60)};c.appendChild(b)}
 q.addEventListener("input",render);updCont();updFlt();render();
 </script>
+<script src="/guidelines/gl-brand.js" async></script>
 </body>
 </html>
