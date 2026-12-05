@@ -68,11 +68,10 @@ function showSignIn(note){
  overlay(head('<p>Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
-  +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
+  ));
  var go=function(u){window.open(u,'_blank')};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+NS)};
  $('#gs').onclick=openF;
- $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+'&app='+encodeURIComponent('MRCOG Part 1 Question Bank')))};
  var tries=0;
  var poll=function(){
   if(done)return;tries++;
