@@ -241,12 +241,12 @@
     <div class="wrap">
 
       <div class="pt-box" id="pt-box">
-          <p class="pt-cur" id="pt-cur">No patient selected (measurements are not saved to a patient record)</p>
+          <p class="pt-cur" id="pt-cur">Quick use: no patient file open. Scans you add are not saved.</p>
           <input type="search" id="pt-q" style="margin-top:0" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
           <div class="pt-list" id="pt-list"></div>
           <div class="actions">
             <button type="button" class="btn small" id="pt-new">New patient</button>
-            <button type="button" class="btn secondary small" id="pt-none">No patient</button>
+            <button type="button" class="btn secondary small" id="pt-none">Quick use (no file)</button>
             <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
           </div>
           <div class="pt-form" id="pt-form">
@@ -1168,7 +1168,7 @@
       function ptRender() {
         var cur = DB.cur ? curRec() : null;
         if (cur === DB.scratch) cur = null;
-        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + (cur.lmp ? " · EDD " + eddOf(cur.lmp) : "") + (cur.book ? " · booked " + cur.book + " wk" : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "No patient selected (measurements are not saved to a patient record)";
+        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + (cur.lmp ? " · EDD " + eddOf(cur.lmp) : "") + (cur.book ? " · booked " + cur.book + " wk" : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "Quick use: no patient file open. Scans you add are not saved.";
         ptEl("pt-del").hidden = !cur;
         ptEl("pt-hist").hidden = !cur;
         var q = ptNorm(ptEl("pt-q").value), list = DB.pts.slice();
