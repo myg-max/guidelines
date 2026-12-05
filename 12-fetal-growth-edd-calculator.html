@@ -146,6 +146,15 @@
       .efw-preview { display: none; margin-top: 12px; background: var(--teal-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
       .efw-preview.show { display: block; }
       .efw-preview .big { font-size: 1.25rem; font-weight: 700; }
+      .pt-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 12px 0; background: var(--surface-2); }
+      .pt-box input[type=text], .pt-box input[type=search] { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+      .pt-cur { font-weight: 600; margin: 0 0 8px; }
+      .pt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+      .pt-item { text-align: left; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+      .pt-item small { color: var(--muted); display: block; }
+      .pt-form { display: none; gap: 8px; margin-top: 10px; flex-direction: column; }
+      .pt-form.show { display: flex; }
+      .pt-msg { color: var(--red); font-size: .88rem; margin: 6px 0 0; min-height: 1em; }
       .result-banner { display: none; margin-top: 16px; border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--line); }
       .result-banner.show { display: block; }
       .result-banner .centile-big { font-size: 2rem; font-weight: 700; line-height: 1.1; }
@@ -316,6 +325,35 @@
       <section class="card" aria-labelledby="growth-h">
         <h2 id="growth-h">2 · Fetal growth chart</h2>
         <p class="sub">Add each growth scan below. Points are plotted against the selected estimated fetal weight centiles (3rd, 10th, 50th, 90th, 97th) so serial growth and velocity can be seen on one chart.</p>
+        <div class="pt-box" id="pt-box">
+          <p class="pt-cur" id="pt-cur">No patient selected (measurements are not saved to a patient record)</p>
+          <div id="pt-hist" hidden>
+            <label class="field">Short history
+              <textarea id="pt-h" rows="3" maxlength="1500" placeholder="e.g. 32y, G2P1, previous CS, booked at 9 weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+            <label class="field" style="margin-top:8px">Risk factors
+              <textarea id="pt-r" rows="2" maxlength="1500" placeholder="e.g. GDM on insulin, chronic hypertension, BMI 38, smoker" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+          </div>
+          <input type="search" id="pt-q" style="margin-top:10px" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
+          <div class="pt-list" id="pt-list"></div>
+          <div class="actions">
+            <button type="button" class="btn small" id="pt-new">New patient</button>
+            <button type="button" class="btn secondary small" id="pt-none">No patient</button>
+            <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
+          </div>
+          <div class="pt-form" id="pt-form">
+            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
+            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
+            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
+          </div>
+          <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
+            <button type="button" class="btn danger small" id="pt-del-yes">Yes, delete</button>
+            <button type="button" class="btn secondary small" id="pt-del-no">Keep</button></div>
+          <p class="pt-msg" id="pt-msg" role="status"></p>
+        </div>
         <div class="std-pick"><label for="std-sel"><strong>Centile standard</strong></label>
           <select id="std-sel"><option value="hadlock">Hadlock 1991 (default)</option><option value="ig21">INTERGROWTH-21st (not supported by NHS England since Dec 2025)</option></select>
           <p class="std-note" id="std-note"></p></div>
@@ -402,10 +440,10 @@
         </div>
 
         <div class="storage-note">
-          <strong>Stored on this device only.</strong> The measurement series and pregnancy label are saved in this browser's local storage on this device — nothing is sent to any server. Clearing the browser's site data, or using the button below, removes them permanently.
+          <strong>Stored on this device only.</strong> Patient names, file numbers and measurements are saved in this browser's local storage on this device, under your signed-in account. Nothing is sent to any server, and they do not appear on other devices. Clearing the browser's site data, or using the button below, removes them permanently.
         </div>
         <div class="actions">
-          <button type="button" class="btn danger small" id="clear-series">Clear the whole series</button>
+          <button type="button" class="btn danger small" id="clear-series">Clear this patient's series</button>
         </div>
         <div class="confirm-row" id="clear-confirm">
           <span>Delete all saved measurements for this pregnancy? This cannot be undone.</span>
@@ -684,27 +722,42 @@
       document.getElementById("edd-calc").addEventListener("click", calcEDD);
 
       /* ================= Section 2: growth ================= */
-      var STORE_KEY = "fgc-series-v1";
+      var OLD_KEY = "fgc-series-v1";
+      var ACCT = "local";
+      try { ACCT = String(localStorage.getItem("tg_growth_email") || "local").toLowerCase(); } catch (e) {}
+      var PKEY = "fgc-pts-v2:" + ACCT;
+      var DB = { cur: null, pts: [], scratch: { label: "", series: [] } };
       var series = [];
       var efwMode = "direct";
 
-      function storeLoad() {
+      function dbLoad() {
         try {
-          var raw = localStorage.getItem(STORE_KEY);
+          var raw = localStorage.getItem(PKEY);
           if (raw) {
-            var obj = JSON.parse(raw);
-            if (obj && Object.prototype.toString.call(obj.series) === "[object Array]") series = obj.series;
-            if (obj && obj.label) document.getElementById("preg-label").value = obj.label;
+            var o = JSON.parse(raw);
+            if (o && Object.prototype.toString.call(o.pts) === "[object Array]") { DB = o; if (!DB.scratch) DB.scratch = { label: "", series: [] }; }
+          } else {
+            var old = localStorage.getItem(OLD_KEY);
+            if (old) { var oo = JSON.parse(old); if (oo && Object.prototype.toString.call(oo.series) === "[object Array]") DB.scratch = { label: oo.label || "", series: oo.series }; }
           }
-        } catch (e) { /* storage unavailable — run in-memory only */ }
+        } catch (e) { /* storage unavailable: run in-memory only */ }
+      }
+      function curRec() {
+        if (DB.cur) { for (var i = 0; i < DB.pts.length; i++) { if (DB.pts[i].id === DB.cur) return DB.pts[i]; } DB.cur = null; }
+        return DB.scratch;
+      }
+      function storeLoad() {
+        dbLoad();
+        var r = curRec();
+        series = r.series || [];
+        document.getElementById("preg-label").value = r.label || "";
       }
       function storeSave() {
-        try {
-          localStorage.setItem(STORE_KEY, JSON.stringify({
-            label: document.getElementById("preg-label").value || "",
-            series: series
-          }));
-        } catch (e) { /* ignore */ }
+        var r = curRec();
+        r.series = series;
+        r.label = document.getElementById("preg-label").value || "";
+        if (r !== DB.scratch) r.upd = Date.now();
+        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
       }
       document.getElementById("preg-label").addEventListener("input", storeSave);
 
@@ -1000,11 +1053,88 @@
         if (series.length) { var so = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays; }); renderResultBanner(so[so.length - 1]); }
       });
 
+      /* ----- patients (on this device, per signed-in account) ----- */
+      function ptEl(i) { return document.getElementById(i); }
+      function ptMsg(t) { ptEl("pt-msg").textContent = t || ""; }
+      function ptNorm(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+      function ptSwitch(id) {
+        DB.cur = id;
+        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
+        var r = curRec();
+        series = r.series || [];
+        ptEl("preg-label").value = r.label || "";
+        ptEl("result-banner").classList.remove("show");
+        ptEl("pointers").classList.remove("show");
+        ptEl("clear-confirm").classList.remove("show");
+        ptEl("pt-del-confirm").classList.remove("show");
+        renderAll();
+        if (series.length) { var so = series.slice().sort(function (a, b) { return a.gaDays - b.gaDays; }); renderResultBanner(so[so.length - 1]); }
+        var rc = DB.cur ? curRec() : null;
+        ptEl("pt-h").value = rc && rc !== DB.scratch ? (rc.hist || "") : "";
+        ptEl("pt-r").value = rc && rc !== DB.scratch ? (rc.risk || "") : "";
+        ptRender();
+      }
+      function ptSaveHR() {
+        if (!DB.cur) return;
+        var r = curRec(); if (r === DB.scratch) return;
+        r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
+        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
+      }
+      ptEl("pt-h").addEventListener("input", ptSaveHR);
+      ptEl("pt-r").addEventListener("input", ptSaveHR);
+      function ptRender() {
+        var cur = DB.cur ? curRec() : null;
+        if (cur === DB.scratch) cur = null;
+        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "No patient selected (measurements are not saved to a patient record)";
+        ptEl("pt-del").hidden = !cur;
+        ptEl("pt-hist").hidden = !cur;
+        var q = ptNorm(ptEl("pt-q").value), list = DB.pts.slice();
+        list.sort(function (a, b) { return (b.upd || 0) - (a.upd || 0); });
+        if (q) list = list.filter(function (p) { return ptNorm(p.name).indexOf(q) >= 0 || ptNorm(p.file).indexOf(q) >= 0; });
+        else list = list.slice(0, 8);
+        var box = ptEl("pt-list");
+        box.innerHTML = "";
+        if (!list.length) { var em = document.createElement("div"); em.style.cssText = "color:var(--muted);font-size:.88rem"; em.textContent = q ? "No patient matches. Tap New patient to add her." : (DB.pts.length ? "" : "No patients saved yet."); box.appendChild(em); return; }
+        list.forEach(function (p) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "pt-item"; b.setAttribute("data-id", p.id);
+          var n = document.createElement("span"); n.textContent = p.name;
+          var sm = document.createElement("small"); sm.textContent = "File " + p.file + " · " + (p.series || []).length + " scan" + ((p.series || []).length === 1 ? "" : "s");
+          b.appendChild(n); b.appendChild(sm);
+          b.addEventListener("click", function () { ptMsg(""); ptEl("pt-q").value = ""; ptSwitch(p.id); });
+          box.appendChild(b);
+        });
+      }
+      ptEl("pt-q").addEventListener("input", function () { ptMsg(""); ptRender(); });
+      ptEl("pt-new").addEventListener("click", function () { ptEl("pt-form").classList.add("show"); ptEl("pt-name").focus(); });
+      ptEl("pt-cancel").addEventListener("click", function () { ptEl("pt-form").classList.remove("show"); ptMsg(""); });
+      ptEl("pt-none").addEventListener("click", function () { ptMsg(""); ptSwitch(null); });
+      ptEl("pt-save").addEventListener("click", function () {
+        var nm = ptEl("pt-name").value.replace(/\s+/g, " ").trim(), fl = ptEl("pt-file").value.replace(/\s+/g, " ").trim();
+        if (!nm || !fl) { ptMsg("Enter both the patient name and the file number."); return; }
+        for (var i = 0; i < DB.pts.length; i++) {
+          if (ptNorm(DB.pts[i].file) === ptNorm(fl)) { ptMsg("File number " + fl + " already belongs to " + DB.pts[i].name + ". Opened her record."); ptEl("pt-form").classList.remove("show"); ptSwitch(DB.pts[i].id); return; }
+        }
+        var id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        DB.pts.push({ id: id, name: nm, file: fl, label: "", hist: ptEl("pt-h0").value, risk: ptEl("pt-r0").value, series: [], upd: Date.now() });
+        ptEl("pt-name").value = ""; ptEl("pt-file").value = ""; ptEl("pt-h0").value = ""; ptEl("pt-r0").value = "";
+        ptEl("pt-form").classList.remove("show"); ptMsg("");
+        ptSwitch(id);
+      });
+      ptEl("pt-del").addEventListener("click", function () { ptEl("pt-del-confirm").classList.add("show"); });
+      ptEl("pt-del-no").addEventListener("click", function () { ptEl("pt-del-confirm").classList.remove("show"); });
+      ptEl("pt-del-yes").addEventListener("click", function () {
+        var id = DB.cur; DB.pts = DB.pts.filter(function (p) { return p.id !== id; });
+        ptEl("pt-del-confirm").classList.remove("show"); ptSwitch(null);
+      });
+
       /* ----- init ----- */
       (function init() {
         var t = todayUTC();
         document.getElementById("m-date").value = toISODate(t);
         storeLoad();
+        (function () { var rc = DB.cur ? curRec() : null; if (rc && rc !== DB.scratch) { ptEl("pt-h").value = rc.hist || ""; ptEl("pt-r").value = rc.risk || ""; } })();
+        ptRender();
         refreshStdUi();
         renderAll();
         if (series.length) {
