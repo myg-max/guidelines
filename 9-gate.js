@@ -61,8 +61,8 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.qb_code,pt=+LS.qb_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.qb_code=code;LS.qb_codeT=Date.now()}}catch(e){}
- overlay(head('<p>Sign in with your Gmail to start. The free plan includes '+FREE_SBA+' SBA questions and '+(FREE_EMQ_THEMES*5)+' EMQ stems.</p>'
-  +'<button id="gs">🔑 Sign in with Gmail</button>'
+ overlay(head('<p>Sign in with your email to start. The free plan includes '+FREE_SBA+' SBA questions and '+(FREE_EMQ_THEMES*5)+' EMQ stems.</p>'
+  +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){window.open(u,'_blank')};
@@ -76,7 +76,7 @@ function showSignIn(note){
    if(done)return;
    if(r&&r.ok){done=true;try{LS.removeItem('qb_code')}catch(e){}handle(r);return}
   }).catch(function(){});
-  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the Google page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
+  if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the sign-in page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
  };
  pollT=setTimeout(poll,3000);
  openF();
@@ -93,11 +93,11 @@ function handle(r){
   if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
-  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>Contact Dr. Mostafa ElGendy to renew for the next exam session.</p><button class="sec" id="gx">Use a different Gmail</button>'));
+  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>Contact Dr. Mostafa ElGendy to renew for the next exam session.</p><button class="sec" id="gx">Use a different email</button>'));
   $('#gx').onclick=function(){['qb_tok','qb_email','qb_plan'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>Contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different Gmail</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>Contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['qb_tok','qb_email'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn()};return;
  }
  showSignIn('Something went wrong. Try again.');
@@ -135,7 +135,7 @@ function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'c
 function lockScreen(kind,sect){
  var msg=kind==='days'?'Your 7-day free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
  var sw=(kind==='sect')?'<button id="gsw">'+(sect==='s'?'Go to EMQ':'Go to SBA')+'</button>':'';
- overlay(head('<p>'+msg+'</p><p>To continue with the full bank, contact Dr. Mostafa ElGendy.</p>'+sw+'<button class="sec" id="gdf">Use a different Gmail</button>'));
+ overlay(head('<p>'+msg+'</p><p>To continue with the full bank, contact Dr. Mostafa ElGendy.</p>'+sw+'<button class="sec" id="gdf">Use a different email</button>'));
  var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
  $('#gdf').onclick=signOutLocal;
 }
