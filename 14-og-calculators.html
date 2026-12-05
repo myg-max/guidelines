@@ -83,12 +83,12 @@ details .opts{padding:0 10px 10px}
   <h2>Estimated date of delivery</h2>
   <p class="sub">Naegele's rule for LMP dating, or exact dating from an IVF embryo transfer. Dating-scan CRL takes precedence when it differs.</p>
   <div class="opts">
-    <label class="opt"><span><input type="radio" name="edm" value="lmp" checked> By last menstrual period (LMP)</span></label>
-    <label class="opt"><span><input type="radio" name="edm" value="ivf"> By IVF embryo transfer date</span></label>
-  </div>
-  <div class="opts">
     <label class="opt"><span><input type="radio" name="edc" value="g" checked> Gregorian calendar</span></label>
     <label class="opt"><span><input type="radio" name="edc" value="h"> Hijri calendar (Umm al-Qura)</span></label>
+  </div>
+  <div class="opts">
+    <label class="opt"><span><input type="radio" name="edm" value="lmp" checked> By last menstrual period (LMP)</span></label>
+    <label class="opt"><span><input type="radio" name="edm" value="ivf"> By embryo transfer (ET)</span></label>
   </div>
   <div id="f-lmp">
     <label class="q" for="lmp">First day of last menstrual period</label>
@@ -98,15 +98,15 @@ details .opts{padding:0 10px 10px}
     <input type="number" id="cyc" value="28" min="20" max="45" inputmode="numeric">
   </div>
   <div id="f-ivf" hidden>
-    <label class="q" for="etd">Embryo transfer date</label>
-    <input type="date" id="etd">
-    <div class="hwrap" id="etd-h" hidden></div>
-    <label class="q" for="eage">Embryo age at transfer</label>
+    <label class="q" for="eage">Day of embryo transfer (embryo age)</label>
     <select id="eage">
       <option value="3">Day 3 embryo</option>
       <option value="5" selected>Day 5 blastocyst</option>
       <option value="6">Day 6 blastocyst</option>
     </select>
+    <label class="q" for="etd">Date of embryo transfer</label>
+    <input type="date" id="etd">
+    <div class="hwrap" id="etd-h" hidden></div>
   </div>
   <button class="go go-edd" id="b-edd">Calculate</button>
   <div class="res r-edd" id="r-edd"></div>
