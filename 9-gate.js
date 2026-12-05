@@ -1,6 +1,6 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd4VzAZa36LzEHYLpAPvA6oXjqiEWbPfb2RBMv7RImGcvqPzA/viewform?usp=pp_url&entry.618512315=CODEXCODEXCODEXCODEXCODE";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
 var GRACE=7*864e5,FREE_SBA=50,FREE_EMQ_THEMES=2,NS='&ns=qb';
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
@@ -62,8 +62,8 @@ function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.qb_code,pt=+LS.qb_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.qb_code=code;LS.qb_codeT=Date.now()}}catch(e){}
  overlay(head('<p>Sign in with your Gmail to start. The free plan includes '+FREE_SBA+' SBA questions and '+(FREE_EMQ_THEMES*5)+' EMQ stems.</p>'
-  +'<button id="gs">🔑 Sign in with Google</button>'
-  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
+  +'<button id="gs">🔑 Sign in with Gmail</button>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){window.open(u,'_blank')};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
