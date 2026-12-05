@@ -155,6 +155,20 @@
       .pt-form { display: none; gap: 8px; margin-top: 10px; flex-direction: column; }
       .pt-form.show { display: flex; }
       .pt-msg { color: var(--red); font-size: .88rem; margin: 6px 0 0; min-height: 1em; }
+
+      #pt-hist:not([hidden]) { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 10px; margin-bottom: 6px; }
+      #pt-hist label.field { margin: 0 !important; font-size: .82rem; font-weight: 600; color: var(--muted); }
+      #pt-hist label.field input, #pt-hist label.field textarea { margin-top: 3px; font-weight: 400; color: var(--ink); }
+      #pt-hist label.field { grid-column: span 2; min-width: 0; }
+      #pt-hist label.field:nth-child(n+4) { grid-column: span 3; }
+      .pt-form.show { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 10px; }
+      .pt-form.show > * { grid-column: span 2; min-width: 0; }
+      #pt-name, #pt-file, #pt-h0, #pt-r0 { grid-column: span 3 !important; }
+      .pt-form.show > .actions { grid-column: 1 / -1; }
+      @media (max-width: 520px) {
+        #pt-hist label.field:nth-child(n+4) { grid-column: 1 / -1; }
+        #pt-name, #pt-file, #pt-h0, #pt-r0 { grid-column: 1 / -1 !important; }
+      }
       .result-banner { display: none; margin-top: 16px; border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--line); }
       .result-banner.show { display: block; }
       .result-banner .centile-big { font-size: 2rem; font-weight: 700; line-height: 1.1; }
@@ -331,7 +345,7 @@
             <label class="field">Gravida / parity
               <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             </label>
-            <label class="field" style="margin-top:8px">Gestation at first visit / booking (weeks)
+            <label class="field" style="margin-top:8px">Booking gestation (wk)
               <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
             </label>
             <label class="field" style="margin-top:8px">Age (years)
