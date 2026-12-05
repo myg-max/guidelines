@@ -258,7 +258,9 @@ $('b-edd').onclick=()=>{
   else h='<span class="big">'+greg+'</span><span class="pill" style="background:#0e8a7d">Hijri: '+hij+'</span>';
   if(ga>=0&&ga<=294)h+='<br>Gestation today: <b>'+w+'+'+d+' weeks</b>';
   else h+='<br><b>'+(ga>294?(ivf?'That transfer date is more than 42 weeks ago, check the date.':'That LMP is more than 42 weeks ago, check the date.'):'That date is in the future, check the date.')+'</b>';
-  h+='<div class="hint">'+hint+' Hijri dates use the Umm al-Qura calendar.</div>';
+  h+='<div class="hint">'+hint+' Hijri dates use the Umm al-Qura calendar.</div>'
+   +'<ul><li>NICE NG201: the dating scan (CRL at 11+2 to 14+1 weeks) sets the official EDD and overrides LMP dating; after that the head circumference is used. Once set, later scans do not change the EDD.</li>'
+   +'<li>Screening windows follow the EDD: combined screening 11+2 to 14+1, anomaly scan 18+0 to 20+6.</li></ul>';
   const r=$('r-edd');r.innerHTML=h;r.classList.add('show');
 };
 
@@ -278,10 +280,12 @@ $('bishop-fields').innerHTML=BISHOP.map((f,i)=>
 $('b-bishop').onclick=()=>{
   let s=0;for(let i=0;i<5;i++)s+=+document.querySelector('input[name=b'+i+']:checked').value;
   let msg;
-  if(s>=8)msg='Favourable cervix: induction has a similar success rate to spontaneous labour.';
-  else if(s>=6)msg='Borderline: individualise; ripening may be offered before oxytocin.';
-  else msg='Unfavourable cervix: offer cervical ripening (e.g. balloon catheter or prostaglandin) before oxytocin.';
-  $('r-bishop').innerHTML='<span class="big">'+s+' / 13</span>'+msg;
+  if(s>6)msg='<b>Favourable cervix (score more than 6).</b> Induction can start directly with amniotomy and an oxytocin infusion - no ripening needed first (NICE NG207).';
+  else msg='<b>Unfavourable cervix (score 6 or less).</b> Offer cervical ripening first: vaginal dinoprostone (tablet, gel or controlled-release pessary) or low-dose oral misoprostol 25 micrograms; a balloon catheter is an alternative (NICE NG207).';
+  $('r-bishop').innerHTML='<span class="big">'+s+' / 13</span>'+msg
+   +'<ul><li>Check for a low-lying placenta before induction, and discuss the risk of uterine hyperstimulation.</li>'
+   +'<li>After ripening, re-examine: once the cervix is favourable, continue with amniotomy and oxytocin.</li>'
+   +'<li>Before formal induction, offer a membrane sweep (at 40 and 41 weeks in a first pregnancy, at 41 weeks otherwise).</li></ul>';
   $('r-bishop').classList.add('show');
 };
 
@@ -300,7 +304,7 @@ $('b-antid').onclick=()=>{
     const add=Math.max(0,Math.ceil((fmh-covered)))*125;
     extra=add>0?'<br><b>FMH '+fmh+' mL:</b> standard 500 IU covers 4 mL; add <b>'+add+' IU</b> (125 IU per mL above that), total <b>'+(500+add)+' IU</b> — confirm with the transfusion laboratory.':'<br><b>FMH '+fmh+' mL:</b> covered by the standard 500 IU dose.';
   }
-  $('r-antid').innerHTML='<span class="big">'+dose+'</span>'+note+extra+'<div class="hint">If more than 72 hours have passed, still seek transfusion advice — benefit may remain up to 10 days.</div>';
+  $('r-antid').innerHTML='<span class="big">'+dose+'</span>'+note+'<ul><li>Confirm she is RhD-negative with no immune anti-D on the booking and 28-week antibody screens before prophylaxis.</li></ul>'+extra+'<div class="hint">If more than 72 hours have passed, still seek transfusion advice — benefit may remain up to 10 days.</div>';
   $('r-antid').classList.add('show');
 };
 
@@ -319,10 +323,12 @@ $('apgar-fields').innerHTML=APGAR.map((f,i)=>
 $('b-apgar').onclick=()=>{
   let s=0;for(let i=0;i<5;i++)s+=+document.querySelector('input[name=a'+i+']:checked').value;
   let msg;
-  if(s>=7)msg='Reassuring. Routine care; repeat at 5 minutes if the 1-minute score was low.';
-  else if(s>=4)msg='Moderately low: stimulate, clear the airway, support breathing; recheck every 5 minutes.';
-  else msg='Low: active resuscitation and senior / neonatal help; recheck every 5 minutes.';
-  $('r-apgar').innerHTML='<span class="big">'+s+' / 10</span>'+msg;
+  if(s>=7)msg='<b>Reassuring (7-10).</b> Routine care: dry, warm, skin-to-skin, observe.';
+  else if(s>=4)msg='<b>Moderately low (4-6).</b> Dry and stimulate, open the airway, support breathing; most babies respond quickly. Call for help if not improving.';
+  else msg='<b>Low (0-3).</b> Start full resuscitation now (airway, ventilation, then compressions if the heart rate stays low) with senior / neonatal help.';
+  $('r-apgar').innerHTML='<span class="big">'+s+' / 10</span>'+msg
+   +'<ul><li>Scores are recorded at 1 and 5 minutes; if the 5-minute score is under 7, keep scoring every 5 minutes up to 20 minutes.</li>'
+   +'<li>Never wait for the score to start resuscitation - a baby who needs help gets it immediately.</li></ul>';
   $('r-apgar').classList.add('show');
 };
 
@@ -399,6 +405,7 @@ $('b-vte').onclick=()=>{
     rec.push('If risk factors persist beyond 10 days, or there are more than 3 risk factors, consider extending up to 6 weeks.');}
   else{grp='LOWER RISK';cls='lo';rec.push('Fewer than 2 risk factors: early mobilisation and avoidance of dehydration. Reassess before discharge, on readmission, or with new problems.');}
   rec.push('Check bleeding risk before LMWH. Dose by weight per the Sept 2026 RCOG position statement table.');
+  rec.push('Reassess the score after any new event (caesarean, PPH, infection, readmission) - the group can change.');
   $('r-vte').innerHTML='<span class="pill '+cls+'">'+grp+'</span><span class="big">Score '+score+'</span><ul>'+rec.map(r=>'<li>'+r+'</li>').join('')+'</ul><div class="hint">Scored factors: '+(scored.join('; ')||'none')+'</div>';
   $('r-vte').classList.add('show');
 };
