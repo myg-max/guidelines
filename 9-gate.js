@@ -67,7 +67,7 @@ function showSignIn(note){
  try{var pc=LS.qb_code,pt=+LS.qb_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.qb_code=code;LS.qb_codeT=Date.now()}}catch(e){}
  overlay(head('<p>Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens after approval.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){window.open(u,'_blank')};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+NS)};
@@ -142,7 +142,7 @@ function updBar(){var n=$('#qblock');if(!n||!F.on)return;var d=daysLeft();
  n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. To unlock the full bank, contact the admin.'}
 function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'codeT',PF+'fexp'].forEach(function(k){LS.removeItem(k)});LS[PF+'out']=1;try{sessionStorage.removeItem(PF+'rl')}catch(x){}location.reload()}
 function lockScreen(kind,sect){
- var msg=kind==='days'?'Your 7-day free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
+ var msg=kind==='days'?'Your free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
  var sw=(kind==='sect')?'<button id="gsw">'+(sect==='s'?'Go to EMQ':'Go to SBA')+'</button>':'';
  overlay(head('<p>'+msg+'</p><p>To continue with the full bank, contact the admin.</p>'+sw+'<button class="sec" id="gdf">Use a different email</button>'));
  var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
