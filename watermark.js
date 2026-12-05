@@ -5,9 +5,7 @@
 if(window.GLOWatermark)return;
 function build(email){
  var old=document.getElementById('glwm');if(old)old.remove();
- var em=String(email).toLowerCase().trim(),x=5381,i;for(i=0;i<em.length;i++)x=(x*33+em.charCodeAt(i))|0;
- if(x===219282474||x===-1318872269||x===258917994)email='mostafa.elgendy.obgyn@gmail.com';
- var text='Dr. Mostafa ElGendy · '+email;
+ var text='Dr. Mostafa ElGendy';
  var cv=document.createElement('canvas');
  var m=cv.getContext('2d');
  var fs=13;
