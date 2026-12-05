@@ -262,6 +262,7 @@
 </style>
   <script>var TG_NS="growth",TG_NAME="Fetal Growth Chart and EDD Calculator";</script>
 <script src="t-gate.js"></script>
+<style id="ph-fix">.pt-f4{grid-column:span 4!important}.pt-f3{grid-column:span 3!important}.pt-f input,.pt-f textarea{width:100%;box-sizing:border-box}@media(max-width:520px){.pt-form.show{grid-template-columns:1fr}.pt-form.show>*,.pt-f4,.pt-f3{grid-column:1/-1!important}}.pt-lb{font-size:13px;font-weight:700;margin:10px 0 3px;color:var(--ink)}input::placeholder,textarea::placeholder{font-size:13px;text-overflow:clip;white-space:normal}@media(max-width:480px){input::placeholder,textarea::placeholder{font-size:12px}}</style>
 </head>
   <body>
     <div class="wrap">
@@ -275,17 +276,48 @@
             <button type="button" class="btn secondary small" id="pt-none">Quick use (no file)</button>
             <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
           </div>
+          <p class="pt-msg" id="pt-qmsg" role="status" style="color:var(--green);font-weight:600"></p>
           <div class="pt-form" id="pt-form">
+            <div class="pt-f">
+            <div class="pt-lb">Date</div>
             <input type="date" id="pt-date0" aria-label="Date" title="Date" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
-            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
-            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </div>
+            <div class="pt-f pt-f4">
+            <div class="pt-lb">Patient name</div>
+            <input type="text" id="pt-name" placeholder="e.g. Sara Ahmed" autocomplete="off" aria-label="Patient name" />
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">File number</div>
+            <input type="text" id="pt-file" placeholder="e.g. 10452" autocomplete="off" aria-label="File number" />
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">Age (years)</div>
+            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">Gravida / parity</div>
+            <input type="text" id="pt-par0" maxlength="30" placeholder="e.g. G2 P1" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </div>
+            <div class="pt-f pt-f3">
+            <div class="pt-lb">Risk factors</div>
+            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="optional" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </div>
+            <div class="pt-f pt-f3">
+            <div class="pt-lb">Short history</div>
+            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="optional" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">LMP (last menstrual period)</div>
             <input type="date" id="pt-lmp0" aria-label="Last menstrual period (LMP)" title="LMP" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-edd0" readonly tabindex="-1" placeholder="EDD (auto from LMP)" aria-label="EDD" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">EDD (calculated from LMP)</div>
+            <input type="text" id="pt-edd0" readonly tabindex="-1" placeholder="auto" aria-label="EDD" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </div>
+            <div class="pt-f">
+            <div class="pt-lb">Gestation at first visit (weeks)</div>
+            <input type="text" id="pt-book0" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </div>
 <div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
           </div>
           <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
@@ -510,6 +542,7 @@
         </div>
         <div class="actions">
           <button type="button" class="btn small" id="save-file">Save file</button>
+          <button type="button" class="btn secondary small" id="print-file">Print</button>
           <button type="button" class="btn danger small" id="clear-series">Clear this patient's series</button>
         </div>
         <p class="pt-msg" id="sf-msg" role="status" style="color:var(--green)"></p>
@@ -793,18 +826,24 @@
       var OLD_KEY = "fgc-series-v1";
       var ACCT = "local";
       try { ACCT = String(localStorage.getItem("tg_growth_email") || "local").toLowerCase(); } catch (e) {}
-      var PKEY = "fgc-pts-v2:" + ACCT;
+      function pkey() { var a = "local"; try { a = String(localStorage.getItem("tg_growth_email") || "local").toLowerCase(); } catch (e) {} return "fgc-pts-v2:" + a; }
+      var PKEY = pkey();
       var DB = { cur: null, pts: [], scratch: { label: "", series: [] } };
       var series = [];
       var efwMode = "direct";
 
       function dbLoad() {
         try {
-          var raw = localStorage.getItem(PKEY);
-          if (raw) {
+          var keys = [pkey()]; if (keys[0] !== "fgc-pts-v2:local") keys.push("fgc-pts-v2:local");
+          var got = false, seen = {};
+          keys.forEach(function (k) {
+            var raw = localStorage.getItem(k); if (!raw) return;
             var o = JSON.parse(raw);
-            if (o && Object.prototype.toString.call(o.pts) === "[object Array]") { DB = o; if (!DB.scratch) DB.scratch = { label: "", series: [] }; }
-          } else {
+            if (!o || Object.prototype.toString.call(o.pts) !== "[object Array]") return;
+            if (!got) { DB = o; if (!DB.scratch) DB.scratch = { label: "", series: [] }; DB.pts.forEach(function (p) { seen[p.id] = 1; }); got = true; }
+            else { o.pts.forEach(function (p) { if (!seen[p.id]) { DB.pts.push(p); seen[p.id] = 1; } }); }
+          });
+          if (!got) {
             var old = localStorage.getItem(OLD_KEY);
             if (old) { var oo = JSON.parse(old); if (oo && Object.prototype.toString.call(oo.series) === "[object Array]") DB.scratch = { label: oo.label || "", series: oo.series }; }
           }
@@ -825,7 +864,7 @@
         r.series = series;
         r.label = document.getElementById("preg-label").value || "";
         if (r !== DB.scratch) r.upd = Date.now();
-        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
+        try { localStorage.setItem(pkey(), JSON.stringify(DB)); } catch (e) { /* ignore */ }
         if (typeof ptRender === "function" && document.getElementById("pt-cur")) ptRender();
       }
       document.getElementById("preg-label").addEventListener("input", storeSave);
@@ -1132,11 +1171,11 @@
 
       /* ----- patients (on this device, per signed-in account) ----- */
       function ptEl(i) { return document.getElementById(i); }
-      function ptMsg(t) { ptEl("pt-msg").textContent = t || ""; }
+      function ptMsg(t) { ptEl("pt-msg").textContent = t || ""; var q = ptEl("pt-qmsg"); if (q) q.textContent = ""; }
       function ptNorm(t) { return String(t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
       function ptSwitch(id) {
         DB.cur = id;
-        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
+        try { localStorage.setItem(pkey(), JSON.stringify(DB)); } catch (e) {}
         var r = curRec();
         series = r.series || [];
         ptEl("preg-label").value = r.label || "";
@@ -1158,7 +1197,7 @@
         if (!DB.cur) return;
         var r = curRec(); if (r === DB.scratch) return;
         r.age = ptEl("pt-age").value; r.par = ptEl("pt-par").value; r.book = ptEl("pt-book").value; r.lmp = ptEl("pt-lmp").value; r.date = ptEl("pt-date").value; ptEl("pt-edd").value = eddOf(r.lmp); r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
-        try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
+        try { localStorage.setItem(pkey(), JSON.stringify(DB)); } catch (e) {}
       }
       ptEl("pt-h").addEventListener("input", ptSaveHR);
       function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -1168,7 +1207,7 @@
       ptEl("pt-par").addEventListener("input", function () { ptSaveHR(); ptHead(); });
 
       function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-      ptEl("save-file").addEventListener("click", function () {
+      function ptFileAct(mode) {
         var m = ptEl("sf-msg"); m.style.color = "var(--red)";
         var r = DB.cur ? curRec() : null;
         if (!r || r === DB.scratch) { m.textContent = "Select or create a patient first, then press Save file."; return; }
@@ -1187,12 +1226,20 @@
         h += "<h2>Visits</h2>" + (((r.series || []).length) ? tbl.outerHTML : "<p>No scans recorded.</p>");
         if ((r.series || []).length) h += "<h2>Growth chart</h2>" + chart;
         h += '<p class="note">Clinical aid only. Does not replace clinical judgement or a formal ultrasound report. EFW error is roughly 10 to 15 percent. Patient data in this file is confidential.</p></body></html>';
+        if (mode === "print") {
+          var pw = window.open("", "_blank");
+          if (!pw) { m.textContent = "Allow pop-ups to print, or use Save file."; return; }
+          pw.document.open(); pw.document.write(h.replace("</body>", "<script>setTimeout(function(){print()},400)<\/script></body>")); pw.document.close();
+          m.style.color = "var(--green)"; m.textContent = "Print window opened."; return;
+        }
         var nm = "Patient-" + String(r.file || r.name).replace(/[^\w\-]+/g, "_") + "-" + now.toISOString().slice(0, 10) + ".html";
         var blob = new Blob([h], { type: "text/html" }), u = URL.createObjectURL(blob), a = document.createElement("a");
         a.href = u; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
         m.style.color = "var(--green)"; m.textContent = "Saved to your device: " + nm + " (open it and use Print / Save as PDF if you want a PDF).";
-      });
+      }
+      ptEl("save-file").addEventListener("click", function () { ptFileAct("save"); });
+      ptEl("print-file").addEventListener("click", function () { ptFileAct("print"); });
       ptEl("pt-date").addEventListener("input", function () { ptSaveHR(); });
       ptEl("pt-lmp").addEventListener("input", function () { ptSaveHR(); ptHead(); });
       ptEl("pt-lmp0").addEventListener("input", function () { ptEl("pt-edd0").value = eddOf(ptEl("pt-lmp0").value); });
@@ -1224,7 +1271,7 @@
       ptEl("pt-q").addEventListener("input", function () { ptMsg(""); ptRender(); });
       ptEl("pt-new").addEventListener("click", function () { ptEl("pt-form").classList.add("show"); if (!ptEl("pt-date0").value) ptEl("pt-date0").value = todayStr(); ptEl("pt-name").focus(); });
       ptEl("pt-cancel").addEventListener("click", function () { ptEl("pt-form").classList.remove("show"); ptMsg(""); });
-      ptEl("pt-none").addEventListener("click", function () { ptMsg(""); ptSwitch(null); });
+      ptEl("pt-none").addEventListener("click", function () { ptEl("pt-form").classList.remove("show"); ptSwitch(null); ptEl("pt-qmsg").textContent = "Quick use is on: nothing is saved. Tap New patient to keep a file."; try { ptEl("pt-cur").scrollIntoView({ block: "nearest" }); } catch (e) {} });
       ptEl("pt-save").addEventListener("click", function () {
         var nm = ptEl("pt-name").value.replace(/\s+/g, " ").trim(), fl = ptEl("pt-file").value.replace(/\s+/g, " ").trim();
         if (!nm || !fl) { ptMsg("Enter both the patient name and the file number."); return; }
