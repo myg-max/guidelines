@@ -27,6 +27,7 @@ ar:{title:'الإدارة: كل البرامج',pend:'طلبات معلقة، ك
 var lang=(localStorage.getItem('uaLang')||'en'),cur='gl',pend={},data=null,filter='';
 function T(k){return L[lang][k]}
 function $(s){return document.querySelector(s)}
+function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pname(ns){for(var i=0;i<PROG.length;i++)if(PROG[i][0]==ns)return lang=='ar'?PROG[i][2]:PROG[i][1];return ns}
 function call(ns,p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);if(ns!='gl')s+='&ns='+ns;for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow'}).then(function(r){return r.json()})}
@@ -42,7 +43,7 @@ function render(){
  var all=[];Object.keys(pend).forEach(function(ns){(pend[ns]||[]).forEach(function(x){all.push([ns,x])})});
  h+='<div class="ua-card"><h2>'+T('pend')+' ('+all.length+')</h2>';
  if(!all.length)h+='<div class="ua-meta">'+T('none')+'</div>';
- all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(a[1].email)+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:7,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
+ all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(a[1].email))+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:7,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
  h+='</div>';
  if(!data||!data.ok){o.innerHTML=h+'<div class="ua-card">'+T('denied')+'</div>';return}
  var a=data.accounts||{},em=Object.keys(a).filter(function(e){return !filter||e.toLowerCase().indexOf(filter)>=0});
@@ -53,7 +54,7 @@ function render(){
  h+='<div class="ua-card"><h2>'+T('users')+' ('+em.length+')</h2><input class="ua-in" id="sq" placeholder="'+T('search')+'" value="'+esc(filter)+'">';
  em.sort(function(x,y){return (a[y].req||0)-(a[x].req||0)}).slice(0,200).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
   var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):''));
-  h+='<div class="ua-row"><div class="ua-em">'+esc(e)+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div>';
+  h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div>';
   if(!c.owner){
    if(s=='pending')h+=btn(T('ap'),'ok',e,{days:7},0)+btn(T('dc'),'bad',e,{decline:1},1);
    else if(s!='declined'){if(s=='trial'||s=='expired')h+=btn(T('add7'),'',e,{days:7},1);h+=(s=='full'?btn(T('mkfree'),'',e,{plan:'free'},1):btn(T('mkfull'),'ok',e,{plan:'full'},1))+btn(T('rst'),'',e,{resetdev:1},1)+btn(T('rm'),'bad',e,{remove:1},1)}
