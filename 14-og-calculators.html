@@ -82,10 +82,12 @@ details .opts{padding:0 10px 10px}
 <section class="panel on" id="p-edd">
   <h2>Estimated date of delivery</h2>
   <p class="sub">Naegele's rule for LMP dating, or exact dating from an IVF embryo transfer. Dating-scan CRL takes precedence when it differs.</p>
+  <label class="q">Use Hijri or Gregorian</label>
   <div class="opts">
     <label class="opt"><span><input type="radio" name="edc" value="g" checked> Gregorian calendar</span></label>
     <label class="opt"><span><input type="radio" name="edc" value="h"> Hijri calendar (Umm al-Qura)</span></label>
   </div>
+  <label class="q">By LMP or ET</label>
   <div class="opts">
     <label class="opt"><span><input type="radio" name="edm" value="lmp" checked> By last menstrual period (LMP)</span></label>
     <label class="opt"><span><input type="radio" name="edm" value="ivf"> By embryo transfer (ET)</span></label>
@@ -194,6 +196,21 @@ function hInputs(id){
   return s+'</select>';
 }
 $('lmp-h').innerHTML=hInputs('lmp');$('etd-h').innerHTML=hInputs('etd');
+const hDirty={lmp:false,etd:false};
+['lmp','etd'].forEach(b=>['d','m','y'].forEach(s=>$(b+'-'+s).onchange=()=>{hDirty[b]=true}));
+function iso(d){const p=n=>(n<10?'0':'')+n;return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function syncCal(h){
+  ['lmp','etd'].forEach(id=>{
+    if(h){
+      const vv=$(id).value;
+      if(vv){const p=hParts(new Date(vv+'T00:00:00'));$(id+'-y').value=p.y;$(id+'-m').value=p.m;$(id+'-d').value=p.d;}
+    }else if(hDirty[id]){
+      const tt=h2g(+$(id+'-y').value,+$(id+'-m').value,+$(id+'-d').value);
+      if(tt)$(id).value=iso(tt);
+    }
+    hDirty[id]=false;
+  });
+}
 function hijriMode(){const r=document.querySelector('input[name=edc]:checked');return r&&r.value==='h';}
 function fieldDate(id){
   if(hijriMode()){
@@ -213,6 +230,7 @@ document.querySelectorAll('input[name=edm]').forEach(r=>r.onchange=()=>{
 });
 document.querySelectorAll('input[name=edc]').forEach(r=>r.onchange=()=>{
   const h=hijriMode();
+  syncCal(h);
   $('lmp').hidden=h;$('lmp-h').hidden=!h;$('etd').hidden=h;$('etd-h').hidden=!h;
 });
 $('b-edd').onclick=()=>{
