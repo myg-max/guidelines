@@ -61,9 +61,9 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.p1_code,pt=+LS.p1_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.p1_code=code;LS.p1_codeT=Date.now()}}catch(e){}
- overlay(head('<p>Sign in with your email to start. The free plan includes '+FREE_SBA+' SBA questions.</p>'
+ overlay(head('<p>Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens after approval.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){window.open(u,'_blank')};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+NS)};
