@@ -35,7 +35,7 @@ function dir(){document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.docu
 function bar(){var h='';PROG.forEach(function(p){var n=(pend[p[0]]||[]).length;h+='<span class="ua-chip'+(p[0]==cur?' on':'')+'" data-ns="'+p[0]+'">'+esc(pname(p[0]))+(n?'<i>'+n+'</i>':'')+'</span>'});$('#bar').innerHTML=h}
 function loadPend(){return fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){pend=(r&&r.ok&&r.pending)||{};return r&&r.ok})}
 function loadNs(){return call(cur,{}).then(function(d){data=d;return d})}
-function stateOf(c){if(c.state=='pending')return 'pending';if(c.state=='declined')return 'declined';if(c.plan=='full')return 'full';if(c.exp&&c.exp<Date.now()&&c.plan=='trial')return 'expired';return c.plan=='trial'?'trial':'free'}
+function stateOf(c){if(c.state=='pending')return 'pending';if(c.state=='declined')return 'declined';if(c.plan=='full'&&c.exp&&c.exp<Date.now())return 'expired';if(c.plan=='full')return 'full';if(c.exp&&c.exp<Date.now()&&c.plan=='trial')return 'expired';return c.plan=='trial'?'trial':'free'}
 function btn(t,cls,e,p,conf){return '<button class="ua-btn '+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'"'+(conf?' data-c="1"':'')+'>'+t+'</button>'}
 function render(){
  var o=$('#out'),h='';
@@ -52,7 +52,7 @@ function render(){
  h+='</div><div class="ua-note">'+T('manual')+'</div></div>';
  h+='<div class="ua-card"><h2>'+T('users')+' ('+em.length+')</h2><input class="ua-in" id="sq" placeholder="'+T('search')+'" value="'+esc(filter)+'">';
  em.sort(function(x,y){return (a[y].req||0)-(a[x].req||0)}).slice(0,200).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
-  var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?T('noexp'):''));
+  var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):''));
   h+='<div class="ua-row"><div class="ua-em">'+esc(e)+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div>';
   if(!c.owner){
    if(s=='pending')h+=btn(T('ap'),'ok',e,{days:7},0)+btn(T('dc'),'bad',e,{decline:1},1);
