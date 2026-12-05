@@ -37,6 +37,7 @@ function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div')
 function wtMount(){if(!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/part1-bank.mp4',poster:'/promo/part1-bank.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
 
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
+function rqBtn(app,email){if(!document.getElementById('glrqs')){var s=document.createElement('style');s.id='glrqs';s.textContent='a.glrq{display:block;margin:12px 0 6px;text-align:center;font-size:16px;font-weight:700;border:1.5px solid #1f8f4e;border-radius:30px;padding:12px 14px;text-decoration:none;color:#12355B;background:#fff;font-family:inherit}';document.head.appendChild(s)}return '<a class="glrq" href="https://wa.me/96560604394?text='+encodeURIComponent('I would like access to '+app+(email?'. My email: '+email:''))+'" target="_blank" rel="noopener">Request access</a>'}
 function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>MRCOG Part 1 Question Bank</h1><div class="by">SBA · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar + free-plan note ---------- */
 function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
@@ -65,7 +66,7 @@ function showSignIn(note){
  try{var pc=LS.p1_code,pt=+LS.p1_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.p1_code=code;LS.p1_codeT=Date.now()}}catch(e){}
  overlay(head('<p>Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){window.open(u,'_blank')};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+NS)};
@@ -95,15 +96,15 @@ function handle(r){
   if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
-  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>Contact the admin to renew for the next exam session.</p><button class="sec" id="gx">Use a different email</button>'));
+  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>To renew for the next exam session, tap Request access.</p>'+rqBtn('MRCOG Part 1 Question Bank',r.email)+'<button class="sec" id="gx">Use a different email</button>'));
   $('#gx').onclick=function(){['p1_tok','p1_email','p1_plan'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>Contact the admin.</p><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>If you think this is a mistake, tap Request access.</p>'+rqBtn('MRCOG Part 1 Question Bank',r.email)+'<button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['p1_tok','p1_email'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>\u2705 Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically after approval. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>\u2705 Your request has been sent for<br><b>'+esc(r.email)+'</b></p><p>To get access, tap Request access.</p>'+rqBtn('MRCOG Part 1 Question Bank',r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){['p1_tok','p1_email'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
@@ -142,7 +143,7 @@ function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'c
 function lockScreen(kind,sect){
  var msg=kind==='days'?'Your free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
  var sw=(kind==='sect')?'<button id="gsw">'+(sect==='s'?'Go to EMQ':'Go to SBA')+'</button>':'';
- overlay(head('<p>'+msg+'</p><p>To continue with the full bank, contact the admin.</p>'+sw+'<button class="sec" id="gdf">Use a different email</button>'));
+ overlay(head('<p>'+msg+'</p><p>To continue with the full bank, tap Request access.</p>'+rqBtn('MRCOG Part 1 Question Bank','')+''+sw+'<button class="sec" id="gdf">Use a different email</button>'));
  var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
  $('#gdf').onclick=signOutLocal;
 }
