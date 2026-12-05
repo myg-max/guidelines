@@ -283,8 +283,9 @@ $('b-bishop').onclick=()=>{
   if(s>6)msg='<b>Favourable cervix (score more than 6).</b> Induction can start directly with amniotomy and an oxytocin infusion - no ripening needed first (NICE NG207).';
   else msg='<b>Unfavourable cervix (score 6 or less).</b> Offer cervical ripening first: vaginal dinoprostone (tablet, gel or controlled-release pessary) or low-dose oral misoprostol 25 micrograms; a balloon catheter is an alternative (NICE NG207).';
   $('r-bishop').innerHTML='<span class="big">'+s+' / 13</span>'+msg
-   +'<ul><li>Check for a low-lying placenta before induction, and discuss the risk of uterine hyperstimulation.</li>'
-   +'<li>After ripening, re-examine: once the cervix is favourable, continue with amniotomy and oxytocin.</li>'
+   +'<ul>'+(s>6
+    ?'<li>Check for a low-lying placenta before induction.</li>'
+    :'<li>Discuss the risk of uterine hyperstimulation with ripening agents.</li><li>After ripening, re-examine: once the cervix is favourable, continue with amniotomy and oxytocin.</li>')
    +'<li>Before formal induction, offer a membrane sweep (at 40 and 41 weeks in a first pregnancy, at 41 weeks otherwise).</li></ul>';
   $('r-bishop').classList.add('show');
 };
