@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrapartum &amp; Postpartum calculator — Dr. Mostafa ElGendy</title>
+<style>
+:root{--ink:#101828;--mut:#667085;--card:#ffffff;--line:#e6e9f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1722;color:var(--ink);line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+header{padding:26px 4px 10px;color:#fff}
+header h1{margin:0;font-size:22px;letter-spacing:.3px}
+header p{margin:4px 0 0;color:#9fb0c9;font-size:13px}
+.brand{display:inline-block;margin-top:10px;background:#ffd23f;color:#101828;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 6px}
+.tab{flex:1;min-width:0;border:none;border-radius:12px;padding:11px 2px;font-weight:700;font-size:12px;color:#fff;cursor:pointer;opacity:.55;transition:.15s;white-space:nowrap}
+.tab.on{opacity:1;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.t-edd{background:#0e8a7d}.t-bishop{background:#7c3aed}.t-antid{background:#c0264b}.t-apgar{background:#d97706}.t-vte{background:#2563eb}
+.panel{display:none;background:var(--card);border-radius:18px;padding:18px 16px;margin-top:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.panel.on{display:block}
+.panel h2{margin:0 0 2px;font-size:19px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+label.q{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=date],input[type=number]{width:100%;padding:11px 12px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:#f8fafc}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;background:#f8fafc}
+.opt input{accent-color:currentColor;transform:scale(1.2)}
+.opt .pts{font-size:12px;color:var(--mut);font-weight:700}
+button.go{width:100%;margin-top:18px;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.go-edd{background:#ff5a1f}.go-bishop{background:#ff5a1f}.go-antid{background:#ff5a1f}.go-apgar{background:#ff5a1f}.go-vte{background:#ff5a1f}
+.res{display:none;margin-top:16px;border-radius:14px;padding:14px 16px;font-size:15px}
+.res.show{display:block}
+.res .big{font-size:26px;font-weight:800;display:block;margin:2px 0 6px}
+.pill{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.6px;padding:4px 12px;border-radius:999px;color:#fff;margin-bottom:6px}
+.lo{background:#12805c}.mid{background:#b45309}.hi{background:#b42318}
+.r-edd{background:#e6f6f4;border:2px solid #0e8a7d}
+.r-bishop{background:#f1eafe;border:2px solid #7c3aed}
+.r-antid{background:#fdeaf0;border:2px solid #c0264b}
+.r-apgar{background:#fdf2e2;border:2px solid #d97706}
+.r-vte{background:#e9f0fe;border:2px solid #2563eb}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0;font-size:14px}
+.hint{font-size:12px;color:var(--mut);margin-top:10px}
+.refs{margin-top:16px;font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px}
+.refs a{color:#2563eb}
+footer{color:#9fb0c9;text-align:center;font-size:12px;margin-top:26px}
+.grp{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:0}
+details{margin-top:10px;border:2px solid var(--line);border-radius:12px;background:#f8fafc}
+details summary{cursor:pointer;padding:12px 14px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary .grp::after{content:' +';float:right;color:#2563eb;font-size:14px}
+details[open] summary .grp::after{content:' –'}
+details .opts{padding:0 10px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Intrapartum &amp; Postpartum calculator</h1>
+  <p>Five everyday obstetric calculators. Works offline, nothing leaves your device.</p>
+  <span class="brand">Dr. Mostafa ElGendy - MRCOG</span>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab t-edd on" data-tab="edd">EDD</button>
+  <button class="tab t-bishop" data-tab="bishop">Bishop</button>
+  <button class="tab t-antid" data-tab="antid">Anti-D</button>
+  <button class="tab t-apgar" data-tab="apgar">Apgar</button>
+  <button class="tab t-vte" data-tab="vte">VTE</button>
+</div>
+
+<!-- EDD -->
+<section class="panel on" id="p-edd">
+  <h2>Estimated date of delivery</h2>
+  <p class="sub">Naegele's rule, adjusted for cycle length. Dating-scan CRL takes precedence when it differs from LMP dates.</p>
+  <label class="q" for="lmp">First day of last menstrual period</label>
+  <input type="date" id="lmp">
+  <label class="q" for="cyc">Cycle length (days)</label>
+  <input type="number" id="cyc" value="28" min="20" max="45" inputmode="numeric">
+  <button class="go go-edd" id="b-edd">Calculate</button>
+  <div class="res r-edd" id="r-edd"></div>
+  <div class="refs">Reference: <a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NICE NG201 — Antenatal care</a></div>
+</section>
+
+<!-- Bishop -->
+<section class="panel" id="p-bishop">
+  <h2>Bishop score</h2>
+  <p class="sub">Cervical favourability before induction of labour.</p>
+  <div id="bishop-fields"></div>
+  <button class="go go-bishop" id="b-bishop">Calculate</button>
+  <div class="res r-bishop" id="r-bishop"></div>
+  <div class="refs">Reference: <a href="https://www.nice.org.uk/guidance/ng207" target="_blank" rel="noopener">NICE NG207 — Inducing labour</a></div>
+</section>
+
+<!-- Anti-D -->
+<section class="panel" id="p-antid">
+  <h2>Anti-D immunoglobulin</h2>
+  <p class="sub">For RhD-negative women with no preformed anti-D antibodies. Fixed dose, not weight-based.</p>
+  <div class="opts" id="antid-opts">
+    <label class="opt"><span><input type="radio" name="ad" value="routine" checked> Routine antenatal prophylaxis</span></label>
+    <label class="opt"><span><input type="radio" name="ad" value="ev20"> Sensitising event, before 20 weeks</span></label>
+    <label class="opt"><span><input type="radio" name="ad" value="ev20p"> Sensitising event, from 20 weeks</span></label>
+    <label class="opt"><span><input type="radio" name="ad" value="post"> After birth, RhD-positive baby</span></label>
+  </div>
+  <label class="q" for="fmh">Kleihauer / FMH result (mL fetal cells) — optional</label>
+  <input type="number" id="fmh" min="0" step="0.1" inputmode="decimal" placeholder="Leave empty if not done / not needed">
+  <button class="go go-antid" id="b-antid">Calculate</button>
+  <div class="res r-antid" id="r-antid"></div>
+  <div class="refs">References: <a href="https://www.nice.org.uk/guidance/ta156" target="_blank" rel="noopener">NICE TA156</a> · <a href="https://bnf.nice.org.uk/drugs/anti-d-rh0-immunoglobulin/" target="_blank" rel="noopener">BNF — anti-D immunoglobulin</a></div>
+</section>
+
+<!-- Apgar -->
+<section class="panel" id="p-apgar">
+  <h2>Apgar score</h2>
+  <p class="sub">Assess at 1 and 5 minutes; repeat every 5 minutes while the score stays under 7.</p>
+  <div id="apgar-fields"></div>
+  <button class="go go-apgar" id="b-apgar">Calculate</button>
+  <div class="res r-apgar" id="r-apgar"></div>
+  <div class="refs">Reference: Apgar V (1953); standard newborn assessment in <a href="https://www.nice.org.uk/guidance/ng3" target="_blank" rel="noopener">NICE NG3 — Care of healthy women and their babies</a></div>
+</section>
+
+<!-- VTE -->
+<section class="panel" id="p-vte">
+  <h2>Postnatal VTE risk</h2>
+  <p class="sub">RCOG Green-top 37a risk assessment after birth. Tick everything that applies.</p>
+  <div id="vte-fields"></div>
+  <button class="go go-vte" id="b-vte">Assess risk</button>
+  <div class="res r-vte" id="r-vte"></div>
+  <div class="refs">Reference: <a href="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/venous-thromboembolism-in-pregnancy-and-the-puerperium-reducing-the-risk-green-top-no-37a/" target="_blank" rel="noopener">RCOG Green-top 37a</a></div>
+</section>
+
+<footer>Made by Dr. Mostafa ElGendy - MRCOG</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');$('p-'+b.dataset.tab).classList.add('on');
+});
+
+/* EDD */
+$('b-edd').onclick=()=>{
+  const v=$('lmp').value,c=parseInt($('cyc').value)||28;
+  if(!v)return alert('Pick the LMP date first.');
+  const lmp=new Date(v+'T00:00:00');
+  const edd=new Date(lmp);edd.setDate(edd.getDate()+280+(c-28));
+  const today=new Date();today.setHours(0,0,0,0);
+  const ga=Math.floor((today-lmp-(c-28)*864e5)/864e5);
+  const w=Math.floor(ga/7),d=ga%7;
+  const opt={day:'numeric',month:'long',year:'numeric'};
+  let h='<span class="big">'+edd.toLocaleDateString('en-GB',opt)+'</span>';
+  if(ga>=0)h+='Gestation today: <b>'+w+'+'+d+' weeks</b><br>';
+  h+='<div class="hint">LMP '+lmp.toLocaleDateString('en-GB',opt)+', cycle '+c+' days. If the dating scan differs, use the scan date.</div>';
+  const r=$('r-edd');r.innerHTML=h;r.classList.add('show');
+};
+
+/* Bishop */
+const BISHOP=[
+ ['Dilatation (cm)',['Closed — 0','1–2 cm — 1','3–4 cm — 2','5 cm or more — 3']],
+ ['Effacement',['0–30% — 0','40–50% — 1','60–70% — 2','80% or more — 3']],
+ ['Station',['-3 — 0','-2 — 1','-1 or 0 — 2','+1 or +2 — 3']],
+ ['Consistency',['Firm — 0','Medium — 1','Soft — 2']],
+ ['Position',['Posterior — 0','Mid — 1','Anterior — 2']]
+];
+$('bishop-fields').innerHTML=BISHOP.map((f,i)=>
+ '<label class="q">'+f[0]+'</label><div class="opts">'+f[1].map((o,j)=>{
+   const [t,p]=o.split(' — ');
+   return '<label class="opt"><span><input type="radio" name="b'+i+'" value="'+j+'"'+(j===0?' checked':'')+'> '+t+'</span><span class="pts">'+p+'</span></label>';
+ }).join('')+'</div>').join('');
+$('b-bishop').onclick=()=>{
+  let s=0;for(let i=0;i<5;i++)s+=+document.querySelector('input[name=b'+i+']:checked').value;
+  let msg;
+  if(s>=8)msg='Favourable cervix: induction has a similar success rate to spontaneous labour.';
+  else if(s>=6)msg='Borderline: individualise; ripening may be offered before oxytocin.';
+  else msg='Unfavourable cervix: offer cervical ripening (e.g. balloon catheter or prostaglandin) before oxytocin.';
+  $('r-bishop').innerHTML='<span class="big">'+s+' / 13</span>'+msg;
+  $('r-bishop').classList.add('show');
+};
+
+/* Anti-D */
+$('b-antid').onclick=()=>{
+  const m=document.querySelector('input[name=ad]:checked').value;
+  const fmh=parseFloat($('fmh').value);
+  let dose,note,base=0;
+  if(m==='routine'){dose='500 IU IM at 28 and 34 weeks — or a single 1,500 IU IM dose at 28–30 weeks';note='Either regimen is acceptable per NICE TA156 / local policy.';}
+  else if(m==='ev20'){dose='250 IU IM within 72 hours of the event';note='Kleihauer testing is not routinely needed before 20 weeks.';base=250;}
+  else if(m==='ev20p'){dose='500 IU IM within 72 hours of the event, plus Kleihauer test';note='The Kleihauer result guides extra doses.';base=500;}
+  else{dose='At least 500 IU IM within 72 hours of birth, plus Kleihauer-guided extra dose';note='Do not delay the standard dose while awaiting the Kleihauer.';base=500;}
+  let extra='';
+  if(!isNaN(fmh)&&fmh>0&&base>=500){
+    const covered=4; // 500 IU covers up to 4 mL fetal cells
+    const add=Math.max(0,Math.ceil((fmh-covered)))*125;
+    extra=add>0?'<br><b>FMH '+fmh+' mL:</b> standard 500 IU covers 4 mL; add <b>'+add+' IU</b> (125 IU per mL above that), total <b>'+(500+add)+' IU</b> — confirm with the transfusion laboratory.':'<br><b>FMH '+fmh+' mL:</b> covered by the standard 500 IU dose.';
+  }
+  $('r-antid').innerHTML='<span class="big">'+dose+'</span>'+note+extra+'<div class="hint">If more than 72 hours have passed, still seek transfusion advice — benefit may remain up to 10 days.</div>';
+  $('r-antid').classList.add('show');
+};
+
+/* Apgar */
+const APGAR=[
+ ['Appearance (colour)',['Blue or pale all over','Pink body, blue extremities','Completely pink']],
+ ['Pulse (heart rate)',['Absent','Under 100 / min','100 / min or more']],
+ ['Grimace (reflex response)',['No response','Grimace / weak response','Cry, cough or sneeze']],
+ ['Activity (muscle tone)',['Floppy','Some flexion of limbs','Active movement']],
+ ['Respiration',['Absent','Weak / irregular / gasping','Strong cry']]
+];
+$('apgar-fields').innerHTML=APGAR.map((f,i)=>
+ '<label class="q">'+f[0]+'</label><div class="opts">'+f[1].map((t,j)=>
+   '<label class="opt"><span><input type="radio" name="a'+i+'" value="'+j+'"'+(j===0?' checked':'')+'> '+t+'</span><span class="pts">'+j+'</span></label>'
+ ).join('')+'</div>').join('');
+$('b-apgar').onclick=()=>{
+  let s=0;for(let i=0;i<5;i++)s+=+document.querySelector('input[name=a'+i+']:checked').value;
+  let msg;
+  if(s>=7)msg='Reassuring. Routine care; repeat at 5 minutes if the 1-minute score was low.';
+  else if(s>=4)msg='Moderately low: stimulate, clear the airway, support breathing; recheck every 5 minutes.';
+  else msg='Low: active resuscitation and senior / neonatal help; recheck every 5 minutes.';
+  $('r-apgar').innerHTML='<span class="big">'+s+' / 10</span>'+msg;
+  $('r-apgar').classList.add('show');
+};
+
+/* Postnatal VTE (RCOG GTG 37a) */
+const VTE=[
+ ['Previous VTE and thrombophilia',[
+   {id:'pv',k:'r',name:'pv',label:'No previous VTE',v:0,def:1},
+   {id:'pv4',k:'r',name:'pv',label:'Previous VTE (except a single event related to major surgery)',sub:'Unprovoked, oestrogen-related, pregnancy-related or recurrent',v:4,flag:'vte'},
+   {id:'pv3',k:'r',name:'pv',label:'Previous VTE provoked by major surgery',sub:'A single event only',v:3,flag:'vte'},
+   {id:'th0',k:'r',name:'th',label:'No known thrombophilia',v:0,def:1},
+   {id:'thh',k:'r',name:'th',label:'Known high-risk thrombophilia',sub:'Antithrombin, protein C/S deficiency, APS, homozygous or compound low-risk',v:3,flag:'hith'},
+   {id:'thl',k:'r',name:'th',label:'Known low-risk thrombophilia (no VTE)',sub:'Heterozygous FVL or prothrombin G20210A',v:1,flag:'lowth'}]],
+ ['Medical comorbidities',[
+   {id:'med',k:'m',label:'Any medical comorbidity (counts 3 once)',v:3,opts:['Cancer','Heart failure','Active SLE','Inflammatory polyarthropathy or IBD','Nephrotic syndrome','Type 1 diabetes with nephropathy','Sickle cell disease','Current intravenous drug use']}]],
+ ['Personal factors',[
+   {id:'fh',k:'c',label:'Family history of unprovoked or oestrogen-related VTE in a first-degree relative',v:1},
+   {id:'age',k:'c',label:'Age over 35 years',v:1},
+   {id:'b0',k:'r',name:'bmi',label:'BMI under 30',v:0,def:1},
+   {id:'b1',k:'r',name:'bmi',label:'BMI 30 to 39',v:1},
+   {id:'b2',k:'r',name:'bmi',label:'BMI 40 to 49',v:2},
+   {id:'b4',k:'r',name:'bmi',label:'BMI 50 or more',v:4,flag:'bmi50'},
+   {id:'par',k:'c',label:'Parity 3 or more',v:1},
+   {id:'smk',k:'c',label:'Smoker',v:1},
+   {id:'var',k:'c',label:'Gross varicose veins',sub:'Symptomatic, above the knee, or with phlebitis',v:1}]],
+ ['Obstetric factors',[
+   {id:'pe',k:'c',label:'Pre-eclampsia in the current pregnancy',v:1},
+   {id:'mul',k:'c',label:'Multiple pregnancy',v:1}]],
+ ['Delivery factors',[
+   {id:'cs0',k:'r',name:'cs',label:'No caesarean section',v:0,def:1},
+   {id:'cs1',k:'r',name:'cs',label:'Elective caesarean section',v:1},
+   {id:'cs2',k:'r',name:'cs',label:'Caesarean section in labour',v:2},
+   {id:'op',k:'c',label:'Mid-cavity or rotational operative birth',v:1},
+   {id:'pl',k:'c',label:'Prolonged labour (over 24 hours)',v:1},
+   {id:'pph',k:'c',label:'PPH over 1 litre or blood transfusion',v:1},
+   {id:'pt',k:'c',label:'Preterm birth before 37+0 weeks',v:1},
+   {id:'sb',k:'c',label:'Stillbirth in this pregnancy',v:1}]],
+ ['Transient factors',[
+   {id:'sur',k:'c',label:'Any surgical procedure in pregnancy or the puerperium',sub:'Except immediate perineal repair',v:4},
+   {id:'inf',k:'c',label:'Current systemic infection',sub:'Needing IV antibiotics or admission',v:4},
+   {id:'imm',k:'c',label:'Immobility or dehydration',sub:'Immobility of 3 days or more',v:4}]],
+ ['Admission flags (not scored)',[
+   {id:'rea',k:'c',label:'Readmission, or prolonged admission, in the puerperium',v:0,flag:'rea'},
+   {id:'anl',k:'c',label:'Required antenatal LMWH',sub:'High-risk postnatally: at least 6 weeks',v:0,flag:'anl'}]]
+];
+$('vte-fields').innerHTML=VTE.map(g=>{
+  let h='<details><summary><span class="grp">'+g[0]+'</span></summary><div class="opts">';
+  g[1].forEach(it=>{
+    if(it.k==='m'){
+      h+='<label class="opt"><span><b>'+it.label+'</b></span></label>';
+      it.opts.forEach(o=>{h+='<label class="opt"><span><input type="checkbox" class="vte-c" data-v="3" data-med="1" value="'+o+'"> '+o+'</span><span class="pts">3</span></label>';});
+    }else if(it.k==='r'){
+      h+='<label class="opt"><span><input type="radio" name="'+it.name+'" class="vte-r" data-v="'+it.v+'"'+(it.flag?' data-flag="'+it.flag+'"':'')+(it.def?' checked':'')+'> '+it.label+(it.sub?'<br><small style="color:var(--mut)">'+it.sub+'</small>':'')+'</span><span class="pts">+'+it.v+'</span></label>';
+    }else{
+      h+='<label class="opt"><span><input type="checkbox" class="vte-c" data-v="'+it.v+'"'+(it.flag?' data-flag="'+it.flag+'"':'')+'> '+it.label+(it.sub?'<br><small style="color:var(--mut)">'+it.sub+'</small>':'')+'</span><span class="pts">'+(it.v?'+'+it.v:'flag')+'</span></label>';
+    }
+  });
+  return h+'</div></details>';
+}).join('');
+$('b-vte').onclick=()=>{
+  let score=0;const flags=new Set();let medCounted=false;const scored=[];
+  document.querySelectorAll('#vte-fields input:checked').forEach(el=>{
+    const v=+el.dataset.v;
+    if(el.dataset.flag)flags.add(el.dataset.flag);
+    if(v>0){
+      if(el.dataset.med){if(!medCounted){score+=3;medCounted=true;scored.push('medical comorbidity +3');}}
+      else{score+=v;scored.push(el.closest('label').querySelector('span').textContent.trim().split('\n')[0].slice(0,60)+' +'+v);}
+    }
+  });
+  const lowthFam=flags.has('lowth')&&[...document.querySelectorAll('#vte-fields input[type=checkbox]')].some(c=>c.checked&&c.closest('label').textContent.includes('Family history'));
+  const hrPost=flags.has('vte')||flags.has('hith')||lowthFam||flags.has('anl')||flags.has('bmi50');
+  let grp,cls,rec=[];
+  if(hrPost){grp='HIGH RISK';cls='hi';rec.push('High-risk group (decided by the risk factor, not the score): at least 6 weeks of postnatal LMWH.');}
+  else if(score>=2||flags.has('rea')){grp='INTERMEDIATE RISK';cls='mid';rec.push(score>=2?'Score 2 or more: consider thromboprophylaxis for at least 10 days.':'Readmission in the puerperium: consider LMWH for at least 10 days.');
+    rec.push('If risk factors persist beyond 10 days, or there are more than 3 risk factors, consider extending up to 6 weeks.');}
+  else{grp='LOWER RISK';cls='lo';rec.push('Fewer than 2 risk factors: early mobilisation and avoidance of dehydration. Reassess before discharge, on readmission, or with new problems.');}
+  rec.push('Check bleeding risk before LMWH. Dose by weight per the Sept 2026 RCOG position statement table.');
+  $('r-vte').innerHTML='<span class="pill '+cls+'">'+grp+'</span><span class="big">Score '+score+'</span><ul>'+rec.map(r=>'<li>'+r+'</li>').join('')+'</ul><div class="hint">Scored factors: '+(scored.join('; ')||'none')+'</div>';
+  $('r-vte').classList.add('show');
+};
+</script>
+</body>
+</html>
