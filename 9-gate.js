@@ -102,6 +102,11 @@ function handle(r){
   overlay(head('<p>Access for <b>'+esc(r.email)+'</b> is not available.</p><p>Contact the admin.</p><button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['qb_tok','qb_email'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn()};return;
  }
+ if(r.status==='pending'){
+  overlay(head('<p>\u2705 Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically after approval. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};
+  $('#gd').onclick=function(){['qb_tok','qb_email'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn()};return;
+ }
  showSignIn('Something went wrong. Try again.');
 }
 function checkMe(){
