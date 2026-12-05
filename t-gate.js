@@ -47,8 +47,8 @@ function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
  overlay(head('<p>This tool is private. Sign in with your Gmail to ask for access or to open your account.</p>'
-  +'<button id="gs">🔑 Sign in with Google</button>'
-  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. New sign-ins are approved by Dr. Mostafa before access opens.')+'</div>'
+  +'<button id="gs">🔑 Sign in with Gmail</button>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. New sign-ins are approved by Dr. Mostafa before access opens.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
