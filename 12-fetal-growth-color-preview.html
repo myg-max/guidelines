@@ -146,7 +146,7 @@
       .efw-preview { display: none; margin-top: 12px; background: var(--teal-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
       .efw-preview.show { display: block; }
       .efw-preview .big { font-size: 1.25rem; font-weight: 700; }
-      .pt-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 12px 0; background: var(--surface-2); }
+      .pt-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0 0 14px; background: var(--surface-2); }
       .pt-box input[type=text], .pt-box input[type=search] { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
       .pt-cur { font-weight: 600; margin: 0 0 8px; }
       .pt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -239,6 +239,56 @@
 </head>
   <body>
     <div class="wrap">
+
+      <div class="pt-box" id="pt-box">
+          <p class="pt-cur" id="pt-cur">No patient selected (measurements are not saved to a patient record)</p>
+          <input type="search" id="pt-q" style="margin-top:0" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
+          <div class="pt-list" id="pt-list"></div>
+          <div class="actions">
+            <button type="button" class="btn small" id="pt-new">New patient</button>
+            <button type="button" class="btn secondary small" id="pt-none">No patient</button>
+            <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
+          </div>
+          <div class="pt-form" id="pt-form">
+            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
+            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
+            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="date" id="pt-lmp0" aria-label="Last menstrual period (LMP)" title="LMP" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-edd0" readonly tabindex="-1" placeholder="EDD (auto from LMP)" aria-label="EDD" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
+          </div>
+          <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
+            <button type="button" class="btn danger small" id="pt-del-yes">Yes, delete</button>
+            <button type="button" class="btn secondary small" id="pt-del-no">Keep</button></div>
+          <div id="pt-hist" hidden>
+            <label class="field" style="margin-top:8px">Age (years)
+              <input type="number" id="pt-age" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field">Gravida / parity
+              <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field" style="margin-top:8px">LMP
+              <input type="date" id="pt-lmp" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field">EDD (from LMP)
+              <input type="text" id="pt-edd" readonly tabindex="-1" placeholder="auto" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field" style="margin-top:8px">Booking gestation (wk)
+              <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field">Short history
+              <textarea id="pt-h" rows="3" maxlength="1500" placeholder="e.g. 32y, G2P1, previous CS, booked at 9 weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+            <label class="field" style="margin-top:8px">Risk factors
+              <textarea id="pt-r" rows="2" maxlength="1500" placeholder="e.g. GDM on insulin, chronic hypertension, BMI 38, smoker" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+          </div>
+          <p class="pt-msg" id="pt-msg" role="status"></p>
+        </div>
 
       <div class="alert" role="note">
         <strong>Clinician disclaimer</strong>
@@ -339,55 +389,6 @@
       <section class="card" aria-labelledby="growth-h">
         <h2 id="growth-h">2 · Fetal growth chart</h2>
         <p class="sub">Add each growth scan below. Points are plotted against the selected estimated fetal weight centiles (3rd, 10th, 50th, 90th, 97th) so serial growth and velocity can be seen on one chart.</p>
-        <div class="pt-box" id="pt-box">
-          <p class="pt-cur" id="pt-cur">No patient selected (measurements are not saved to a patient record)</p>
-          <div id="pt-hist" hidden>
-            <label class="field" style="margin-top:8px">Age (years)
-              <input type="number" id="pt-age" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field">Gravida / parity
-              <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field" style="margin-top:8px">LMP
-              <input type="date" id="pt-lmp" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field">EDD (from LMP)
-              <input type="text" id="pt-edd" readonly tabindex="-1" placeholder="auto" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field" style="margin-top:8px">Booking gestation (wk)
-              <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field">Short history
-              <textarea id="pt-h" rows="3" maxlength="1500" placeholder="e.g. 32y, G2P1, previous CS, booked at 9 weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            </label>
-            <label class="field" style="margin-top:8px">Risk factors
-              <textarea id="pt-r" rows="2" maxlength="1500" placeholder="e.g. GDM on insulin, chronic hypertension, BMI 38, smoker" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            </label>
-          </div>
-          <input type="search" id="pt-q" style="margin-top:10px" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
-          <div class="pt-list" id="pt-list"></div>
-          <div class="actions">
-            <button type="button" class="btn small" id="pt-new">New patient</button>
-            <button type="button" class="btn secondary small" id="pt-none">No patient</button>
-            <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
-          </div>
-          <div class="pt-form" id="pt-form">
-            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
-            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
-            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="date" id="pt-lmp0" aria-label="Last menstrual period (LMP)" title="LMP" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-edd0" readonly tabindex="-1" placeholder="EDD (auto from LMP)" aria-label="EDD" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            <div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
-          </div>
-          <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
-            <button type="button" class="btn danger small" id="pt-del-yes">Yes, delete</button>
-            <button type="button" class="btn secondary small" id="pt-del-no">Keep</button></div>
-          <p class="pt-msg" id="pt-msg" role="status"></p>
-        </div>
         <div class="std-pick"><label for="std-sel"><strong>Centile standard</strong></label>
           <select id="std-sel"><option value="hadlock">Hadlock 1991 (default)</option><option value="ig21">INTERGROWTH-21st (not supported by NHS England since Dec 2025)</option></select>
           <p class="std-note" id="std-note"></p></div>
