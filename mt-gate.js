@@ -25,6 +25,7 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 document.head.appendChild(st);
 function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
+function rqBtn(app,email){if(!document.getElementById('glrqs')){var s=document.createElement('style');s.id='glrqs';s.textContent='a.glrq{display:block;margin:12px 0 6px;text-align:center;font-size:16px;font-weight:700;border:1.5px solid #1f8f4e;border-radius:30px;padding:12px 14px;text-decoration:none;color:#12355B;background:#fff;font-family:inherit}';document.head.appendChild(s)}return '<a class="glrq" href="https://wa.me/96560604394?text='+encodeURIComponent('I would like access to '+app+(email?'. My email: '+email:''))+'" target="_blank" rel="noopener">Request access</a>'}
 function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>Timing of Birth</h1><div class="by">Maternal illness · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar inside the app ---------- */
 function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
@@ -49,7 +50,7 @@ function showSignIn(note){
  try{var pc=LS.mt_code,pt=+LS.mt_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.mt_code=code;LS.mt_codeT=Date.now()}}catch(e){}
  overlay(head('<p>This app is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="gst" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
+  +'<div class="gst" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+'&ns=mt')};
@@ -75,16 +76,16 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically within a few minutes. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>✅ Your request has been sent for<br><b>'+esc(r.email)+'</b></p><p>To get access, tap Request access.</p>'+rqBtn('Timing of Birth',r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){['mt_tok','mt_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact the admin.</p><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, tap Request access.</p>'+rqBtn('Timing of Birth',r.email)+'<button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['mt_tok','mt_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
-  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact the admin. After the admin extends it, tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, tap Request access. After it is extended, tap Check again.</p>'+rqBtn('Timing of Birth',r.email)+'<button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  if(r.status==='device_limit'){
