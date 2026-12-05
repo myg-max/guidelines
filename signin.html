@@ -15,6 +15,7 @@ p{font-size:15px;line-height:1.5;margin:8px 0}
 input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:14px;border:2px solid #dbe5ee;border-radius:12px;margin:6px 0}
 button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}
 .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}
+a.backbtn{display:block;text-align:center;text-decoration:none;font-size:16px;font-weight:700;padding:12px;border-radius:10px;background:#12355B;color:#fff}
 </style>
 </head>
 <body>
@@ -31,6 +32,8 @@ button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;p
 <script>
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
 var code=new URLSearchParams(location.search).get('c')||'';
+var back=new URLSearchParams(location.search).get('r')||'';
+if(back.indexOf('https://myg-max.github.io/')!==0)back='https://myg-max.github.io/';
 var main=document.getElementById('main'),st=document.getElementById('st'),em=document.getElementById('em');
 if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
   main.innerHTML='<p>This sign-in link is not valid. Go back to the app and tap Sign in again.</p>';
@@ -46,7 +49,7 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>Go back to the app now. Access opens there after approval.</p>';
+          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p><a id="back" class="backbtn" href="'+back.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'')+'">Open the app</a></p><p class="st">Access opens in the app after approval.</p>';
         }else{
           busy=false;st.textContent='Something went wrong. Try again.';
         }
