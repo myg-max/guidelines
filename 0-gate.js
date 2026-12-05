@@ -28,6 +28,7 @@ function wtMount(){if(!document.getElementById('wtfix')){var fx=document.createE
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){return '<h1>My Guidelines</h1><div class="by">O&amp;G guidelines in one place · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar inside the app ---------- */
+function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
 function acctBar(info){
  var old=$('#glacct');if(old)old.remove();
  var d=document.createElement('div');d.id='glacct';
@@ -39,6 +40,7 @@ function acctBar(info){
  if(info.daysLeft!=null&&info.daysLeft<=2)d.className='warn';
  var list=$('#list');if(list&&list.parentNode)list.parentNode.insertBefore(d,list);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();['gl_tok','gl_email','gl_plan','gl_exp','gl_okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
+ markW(info.email);
 }
 /* ---------- states ---------- */
 var pollT=null,done=false;
