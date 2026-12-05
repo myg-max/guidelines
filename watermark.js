@@ -5,7 +5,7 @@
 if(window.GLOWatermark)return;
 function build(email){
  var old=document.getElementById('glwm');if(old)old.remove();
- var text='Dr. Mostafa ElGendy';
+ var text='mostafa.elgendy.obgyn@gmail.com';
  var cv=document.createElement('canvas');
  var m=cv.getContext('2d');
  var fs=13;
