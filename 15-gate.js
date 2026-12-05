@@ -37,6 +37,7 @@ function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div')
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){return '<h1>MRCOG Part 1 Question Bank</h1><div class="by">SBA · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar + free-plan note ---------- */
+function markW(em){if(!em)return;if(window.GLOWatermark){window.GLOWatermark(em);return}if(document.getElementById('glwmjs'))return;var s=document.createElement('script');s.id='glwmjs';s.src='/guidelines/watermark.js';s.onload=function(){if(window.GLOWatermark)window.GLOWatermark(em)};document.head.appendChild(s)}
 function acctBar(info){
  ['#qbacct','#qblock'].forEach(function(s){var o=$(s);if(o)o.remove()});
  var full=info.plan==='full';
@@ -47,6 +48,7 @@ function acctBar(info){
   if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), contact the admin. Full access runs until the July 2027 exam.';tabs.parentNode.insertBefore(n,tabs)}}
  $('#qbso').onclick=function(e){e.preventDefault();['p1_tok','p1_email','p1_plan','p1_okts','p1_code','p1_codeT'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;try{sessionStorage.removeItem('p1_rl')}catch(x){}location.reload()};
  if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
+ markW(info.email);
 }
 function relabel(){
  var a=$('#tabSba'),b=$('#tabEmq'),s=$('.sub'),f=$('#emqFullBtn');
