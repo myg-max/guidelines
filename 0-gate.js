@@ -1,6 +1,6 @@
 /* My Guidelines access gate. Loads before the app; covers it until access is confirmed. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd4VzAZa36LzEHYLpAPvA6oXjqiEWbPfb2RBMv7RImGcvqPzA/viewform?usp=pp_url&entry.618512315=CODEXCODEXCODEXCODEXCODE";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
 var GRACE=7*864e5;
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
@@ -46,8 +46,8 @@ function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.gl_code,pt=+LS.gl_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.gl_code=code;LS.gl_codeT=Date.now()}}catch(e){}
  overlay(head('<p>This app is private. Sign in with your Gmail to ask for access or to open your account.</p>'
-  +'<button id="gs">🔑 Sign in with Google</button>'
-  +'<div class="st" id="gss">'+(note||'A Google page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
+  +'<button id="gs">🔑 Sign in with Gmail</button>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
