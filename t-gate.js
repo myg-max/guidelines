@@ -30,6 +30,7 @@ function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div')
 function wtMount(){var WM={'1-pregnancy-breastfeeding-drug-reference':'drugs-pbf','2-vte-risk-calculator-pregnancy':'vte-calculator','3-digital-partograph':'digital-partograph','4-ctg-interpretation-trainer':'ctg-trainer','5-shock-index-blood-loss-calculator':'shock-index','6-obstetric-drug-dose-calculator':'drug-dose','7-pregnancy-tests-by-week':'pregnancy-tests','8-gynaecological-cancer-staging':'cancer-staging','16-differential-diagnosis-trainer':'ddx-trainer','17-saudi-board-question-bank':'saudi-board','18-viva-practice':'viva-practice','19-case-log':'case-log','14-og-calculators':'obstetrics-calculators'};var m=location.pathname.match(/([^\/]+?)(?:\.html)?$/),k=m&&WM[m[1]];if(!k||!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/'+k+'.mp4',poster:'/promo/'+k+'.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){var by=NS==='caselog'?'<div class="by"></div>':'<div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>';return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>'+esc(NAME)+'</h1>'+by+t}
+function rqBtn(app,email){if(!document.getElementById('glrqs')){var s=document.createElement('style');s.id='glrqs';s.textContent='a.glrq{display:block;margin:12px 0 6px;text-align:center;font-size:16px;font-weight:700;border:1.5px solid #1f8f4e;border-radius:30px;padding:12px 14px;text-decoration:none;color:#12355B;background:#fff;font-family:inherit}';document.head.appendChild(s)}return '<a class="glrq" href="https://wa.me/96560604394?text='+encodeURIComponent('I would like access to '+app+(email?'. My email: '+email:''))+'" target="_blank" rel="noopener">Request access</a>'}
 function waLink(t){return '<a class="wa" href="#" data-ct="1">'+t+'</a>'}
 function ctHTML(){var c=document.getElementById('glContactBox');if(!c){var b=document.getElementById('glContactBtn');if(b)b.click();c=document.getElementById('glContactBox')}var h='';if(c){c.querySelectorAll('a').forEach(function(a){var m=/^mailto:/.test(a.getAttribute('href')||'');h+='<a class="wa" style="display:block;margin:8px 0" href="'+a.href+'" target="_blank" rel="noopener">'+(m?'Email us':'Telegram channel')+'</a>'})}return h||'Use the Contact us button on the page.'}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ct]');if(!a)return;e.preventDefault();var s=document.createElement('span');s.innerHTML=ctHTML();a.parentNode.replaceChild(s,a)});
@@ -52,7 +53,7 @@ function showSignIn(note){
  try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
  overlay(head('<p>This tool is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+'&ns='+encodeURIComponent(NS))};
@@ -78,16 +79,16 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Access opens automatically. Tap Check again in a moment.</p><p>Questions? '+waLink('Contact the admin')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>✅ Your request has been sent for<br><b>'+esc(r.email)+'</b></p><p>To get access, tap Request access.</p>'+rqBtn(NAME,r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, '+waLink('contact the admin')+'.</p><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, tap Request access.</p>'+rqBtn(NAME,r.email)+'<button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
-  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, '+waLink('contact the admin')+'. After the admin extends it, tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, tap Request access. After it is extended, tap Check again.</p>'+rqBtn(NAME,r.email)+'<button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  if(r.status==='device_limit'){
