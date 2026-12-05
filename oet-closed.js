@@ -1,10 +1,10 @@
 /* Shared closed screen for the OET tools: the tool is temporarily unavailable.
    Owner access only: a whitelisted owner Gmail opens the tool from the Owner sign-in link. */
 (function(){
-var OWNERS={"mostafa.elgendy.obgyn@gmail.com":1,"drmyg1982@gmail.com":1,"kwt00134@gmail.com":1};
+function isOwn(v){var x=5381,i;v=String(v||"").toLowerCase();for(i=0;i<v.length;i++)x=(x*33+v.charCodeAt(i))|0;return x===219282474||x===-1318872269||x===258917994}
 var KEY="gl_oet_owner";
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
-function unlocked(){try{return !!OWNERS[localStorage.getItem(KEY)||""]}catch(e){return false}}
+function unlocked(){try{return isOwn(localStorage.getItem(KEY))}catch(e){return false}}
 if(unlocked())return;
 if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}}
 if(window.caches&&caches.keys){try{caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("oet")===0)caches.delete(k)})})}catch(e){}}
@@ -38,7 +38,7 @@ function ask(g){
  +'<button id="glgo">Continue</button>';
  var em=box.querySelector("#glem");em.focus();
  var go=function(){var v=(em.value||"").toLowerCase().trim();
-  if(OWNERS[v]){try{localStorage.setItem(KEY,v)}catch(e){}location.reload()}
+  if(isOwn(v)){try{localStorage.setItem(KEY,v)}catch(e){}location.reload()}
   else{closed()}};
  box.querySelector("#glgo").onclick=go;
  em.onkeydown=function(e){if(e.key==="Enter")go()};
