@@ -48,7 +48,7 @@ function acctBar(info){
  d.innerHTML='<span><b>'+esc(info.email)+'</b> · '+(full?'Full access'+(info.exam?' until '+fmtExam(info.exam):''):'Free plan')+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="qbso">Sign out</a></span>';
  var tabs=$('.tabs');
  if(tabs&&tabs.parentNode){tabs.parentNode.insertBefore(d,tabs);
-  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), contact the admin. Full access runs until the July 2027 exam.';tabs.parentNode.insertBefore(n,tabs)}}
+  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions. To unlock the full bank (all SBA questions and both full-length mock papers), tap Request access. Full access runs until the July 2027 exam.'+rqBtn('MRCOG Part 1 Question Bank','');tabs.parentNode.insertBefore(n,tabs)}}
  $('#qbso').onclick=function(e){e.preventDefault();['p1_tok','p1_email','p1_plan','p1_okts','p1_code','p1_codeT'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;try{sessionStorage.removeItem('p1_rl')}catch(x){}location.reload()};
  if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
  markW(info.email);
@@ -138,7 +138,7 @@ function setFree(r,merge){
 }
 function daysLeft(){return F.exp?Math.max(0,Math.ceil((F.exp-Date.now())/864e5)):null}
 function updBar(){var n=$('#qblock');if(!n||!F.on)return;var d=daysLeft();
- n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. To unlock the full bank, contact the admin.'}
+ n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. To unlock the full bank, tap Request access.'+rqBtn('MRCOG Part 1 Question Bank','')}
 function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'codeT',PF+'fexp'].forEach(function(k){LS.removeItem(k)});LS[PF+'out']=1;try{sessionStorage.removeItem(PF+'rl')}catch(x){}location.reload()}
 function lockScreen(kind,sect){
  var msg=kind==='days'?'Your free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
