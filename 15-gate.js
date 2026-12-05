@@ -117,7 +117,7 @@ var PF='p1_';
 var F={on:false,lim:{s:50,e:0},u:{s:{},e:{}},exp:0,all:false,sec:{s:false,e:false}};
 function hk(t){var h=5381;t=String(t||'');for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function cnt(k){return Object.keys(F.u[k]).length}
-function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s&&(F.lim.e===0||F.sec.e)}
+function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s||(F.lim.e>0&&F.sec.e)}
 function pend(){try{return JSON.parse(LS[PF+'pend']||'[]')}catch(e){return []}}
 function setFree(r,merge){
  F.on=true;F.lim=r.lim||F.lim;F.exp=r.exp||0;if(!merge)F.u={s:{},e:{}};
