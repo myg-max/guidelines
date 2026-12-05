@@ -103,7 +103,7 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">The request was sent to the admin. This page updates by itself when you are approved.</p>';
+          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">Your request has been sent to the admin. This page updates by itself when you are approved.</p>';
           poll();
         }else{
           busy=false;st.textContent='Something went wrong. Try again.';
