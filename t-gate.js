@@ -1,6 +1,6 @@
 /* Shared per-tool access gate. Loads before the tool; covers it until access is confirmed.
    Per page config: set window.TG_NS and window.TG_NAME in an inline script before this file.
-   Manual approval: new sign-ins stay pending until approved by the owner. */
+   Access opens automatically after sign-in. */
 (function(){
 if(!window.TG_NS)return;
 var NS=window.TG_NS, P='tg_'+NS+'_';
@@ -52,7 +52,7 @@ function showSignIn(note){
  try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
  overlay(head('<p>This tool is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Your request has been sent to the admin.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+'&ns='+encodeURIComponent(NS))};
@@ -78,7 +78,7 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Waiting for approval. Access opens here after approval - tap Check again.</p><p>Questions? '+waLink('Contact the admin')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Access opens automatically. Tap Check again in a moment.</p><p>Questions? '+waLink('Contact the admin')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
