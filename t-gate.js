@@ -43,9 +43,21 @@ function acctBar(info){
  d.style.cssText='font-size:12px;color:#5d6b7a;background:#eef3f8;border-radius:10px;padding:6px 10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center';
  d.innerHTML='<span><b>'+esc(info.email)+'</b></span><span><a href="#" id="glso" style="color:#1B6F8A;text-decoration:none;font-weight:700">Sign out</a></span>';
  document.body.insertBefore(d,document.body.firstChild);
- d.querySelector('#glso').onclick=function(e){e.preventDefault();[P+'tok',P+'email',P+'plan',P+'exp',P+'okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
+ d.querySelector('#glso').onclick=function(e){e.preventDefault();[P+'tok',P+'email',P+'plan',P+'exp',P+'okts',P+'ql',P+'seen'].forEach(function(k){LS.removeItem(k)});location.reload()};
  markW(info.email);
 }
+/* ---------- trial question cap (counts questions shown, server-side) ---------- */
+var QC={saudi:{sel:'section.fg p.fp'},ddx:{sel:'#app .card .sec'},us:{sel:'#caseScenario'},lab:{sel:'#caseArea .scenario'},viva:{sel:'#qStem'},osce:{sel:'#practice-stage',n:140},ctg:{click:1}};
+var qOn=false,qLim=0,qSeen={};
+function qh(t){var h=5381,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function qShow(n){var d=$('#glacct');if(!d||!qLim)return;var sp=d.querySelector('span'),q=d.querySelector('.glq');if(!q){q=document.createElement('span');q.className='glq';q.style.cssText='margin-left:6px;color:#8a5a00';sp.appendChild(q)}q.textContent=' · Free trial: '+Math.min(n,qLim)+'/'+qLim+' questions'}
+function qRec(id){if(qSeen[id])return;qSeen[id]=1;try{LS[P+'seen']=JSON.stringify(Object.keys(qSeen).slice(-300))}catch(e){}
+ api('a=use&token='+encodeURIComponent(tok())+'&k=s&id='+id+'&d='+encodeURIComponent(devId())).then(function(r){if(!r||!r.ok)return;if(r.status==='expired'){handle(r);return}if(r.qlim){qLim=r.qlim;qShow(r.qn)}}).catch(function(){delete qSeen[id]})}
+function qStart(lim,n){if(!lim||!QC[NS])return;qLim=lim;if(n!==undefined)qShow(n);if(qOn)return;qOn=true;var cf=QC[NS];
+ try{JSON.parse(LS[P+'seen']||'[]').forEach(function(k){qSeen[k]=1})}catch(e){}
+ if(cf.click){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn.submit');if(!b)return;var sc=b.closest('section.card');if(sc)qRec('c'+qh(sc.id||'x'))});return}
+ var tm=null,scan=function(){var el=document.querySelector(cf.sel);if(!el)return;var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(t.length<25)return;qRec('x'+qh(t.slice(0,cf.n||160)))};
+ new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(scan,350)}).observe(document.body,{subtree:true,childList:true,characterData:true});scan()}
 /* ---------- states ---------- */
 var pollT=null,done=false;
 function showChecking(){overlay(head('<p>Checking access…</p>'))}
@@ -76,8 +88,8 @@ function handle(r){
  if(r.token){LS[P+'tok']=r.token;LS[P+'email']=r.email||LS[P+'email'];LS[P+'plan']=r.plan||'pending';LS[P+'exp']=r.exp||0}
  clearTimeout(pollT);
  if(r.status==='active'){
-  LS[P+'okts']=Date.now();
-  unoverlay();acctBar(r);return;
+  LS[P+'okts']=Date.now();try{LS[P+'ql']=r.qlim||0}catch(e){}
+  unoverlay();acctBar(r);qStart(r.qlim,r.qn);return;
  }
  if(r.status==='pending'){
   overlay(head('<p>✅ Your request has been sent for<br><b>'+esc(r.email)+'</b></p><p>To get access, tap Request access.</p>'+rqBtn(NAME,r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
@@ -87,6 +99,11 @@ function handle(r){
  if(r.status==='declined'){
   overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, tap Request access.</p>'+rqBtn(NAME,r.email)+'<button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
+ }
+
+ if(r.status==='expired'&&r.reason==='limit'){
+  overlay(head('<p>You have used the '+(r.qlim||30)+' free questions for <b>'+esc(r.email)+'</b>.</p><p>To continue, tap Request access. After it is extended, tap Check again.</p>'+rqBtn(NAME,r.email)+'<button id="gc">Check again</button>'));
+  $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  if(r.status==='expired'){
   overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, tap Request access. After it is extended, tap Check again.</p>'+rqBtn(NAME,r.email)+'<button id="gc">Check again</button>'));
@@ -102,9 +119,10 @@ function checkMe(){
  if(!tok()){showSignIn();return}
  var _okts=+LS[P+'okts']||0;
  if(Date.now()-_okts<6*3600*1000){
-  unoverlay();acctBar({email:LS[P+'email']||''});
+  unoverlay();acctBar({email:LS[P+'email']||''});qStart(+LS[P+'ql']||0);
   api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
-   if(r&&r.ok){try{LS[P+'okts']=Date.now();if(r.plan)LS[P+'plan']=r.plan;if(r.email)LS[P+'email']=r.email}catch(e){}return}
+   if(r&&r.ok&&r.status&&r.status!=='active'&&r.status!=='free_end'){handle(r);return}
+   if(r&&r.ok){try{LS[P+'okts']=Date.now();if(r.plan)LS[P+'plan']=r.plan;if(r.email)LS[P+'email']=r.email;LS[P+'ql']=r.qlim||0}catch(e){}if(r.qlim)qStart(r.qlim,r.qn);return}
    [P+'tok',P+'email',P+'plan',P+'exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.');
   }).catch(function(){});
   return;
@@ -114,7 +132,7 @@ function checkMe(){
   else{[P+'tok',P+'email',P+'plan',P+'exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
   var okts=+LS[P+'okts']||0;
-  if(tok()&&Date.now()-okts<GRACE){unoverlay();acctBar({email:LS[P+'email']||''});return}
+  if(tok()&&Date.now()-okts<GRACE){unoverlay();acctBar({email:LS[P+'email']||''});qStart(+LS[P+'ql']||0);return}
   overlay(head('<p>No internet connection.</p><p>The app needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
