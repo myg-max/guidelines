@@ -16,6 +16,13 @@ input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:14px;
 button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}
 .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}
 a.backbtn{display:block;text-align:center;text-decoration:none;font-size:16px;font-weight:700;padding:12px;border-radius:10px;background:#12355B;color:#fff}
+a.backbtn.off{background:#c9d3de;color:#5b6b7b;pointer-events:none}
+.how{max-width:420px;margin:16px auto 0;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 14px rgba(18,53,91,.1)}
+.how h2{margin:0 0 4px;font-size:16px;color:#12355B;text-align:center}
+.how .tip{font-size:12px;color:#6b7886;text-align:center;margin:0 0 8px}
+.how b{font-size:14px;color:#12355B}
+.how ol{margin:4px 0 10px;padding-left:20px;font-size:14px;line-height:1.5}
+.how .os:last-child ol{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -29,11 +36,34 @@ a.backbtn{display:block;text-align:center;text-decoration:none;font-size:16px;fo
     <div class="st" id="st">New sign-ins are approved by Dr. Mostafa before access opens.</div>
   </div>
 </div>
+<div class="how">
+  <h2>Get the app button on your phone</h2>
+  <p class="tip">Do this on the app page after it opens.</p>
+  <div class="os"><b>iPhone (Safari)</b><ol><li>Tap the Share button.</li><li>Scroll down and tap Add to Home Screen.</li><li>Tap Add.</li></ol></div>
+  <div class="os"><b>Android (Chrome)</b><ol><li>Tap the menu (three dots).</li><li>Tap Add to Home screen or Install app.</li><li>Tap Add.</li></ol></div>
+</div>
 <script>
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
 var code=new URLSearchParams(location.search).get('c')||'';
 var back=new URLSearchParams(location.search).get('r')||'';
 if(back.indexOf('https://myg-max.github.io/')!==0)back='https://myg-max.github.io/';
+var ns=new URLSearchParams(location.search).get('ns')||'';
+if(!/^[a-z0-9]{1,10}$/.test(ns))ns='';
+var tries=0;
+function nextPoll(){if(++tries<450)setTimeout(poll,4000)}
+function poll(){
+  fetch(API+'?a=check&code='+encodeURIComponent(code)+(ns?'&ns='+ns:''),{redirect:'follow'})
+    .then(function(r){return r.json()})
+    .then(function(r){
+      var s=r&&r.state,b=document.getElementById('back'),t=document.getElementById('bst');
+      if(!b)return;
+      if(s==='active'){b.href=back;b.className='backbtn';b.removeAttribute('aria-disabled');b.textContent='Now you can open the app';t.textContent='Approved.';return}
+      if(s==='declined'){b.textContent='Not approved';t.textContent='This request was not approved.';return}
+      if(s==='expired'){b.textContent='Access ended';t.textContent='Your access has ended. Use Contact us above.';return}
+      nextPoll();
+    })
+    .catch(nextPoll);
+}
 var main=document.getElementById('main'),st=document.getElementById('st'),em=document.getElementById('em');
 if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
   main.innerHTML='<p>This sign-in link is not valid. Go back to the app and tap Sign in again.</p>';
@@ -49,7 +79,8 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p><a id="back" class="backbtn" href="'+back.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'')+'">Open the app</a></p><p class="st">Access opens in the app after approval.</p>';
+          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">This page updates by itself when you are approved.</p>';
+          poll();
         }else{
           busy=false;st.textContent='Something went wrong. Try again.';
         }
