@@ -102,7 +102,7 @@ var SIMS = [
       choices:[
         { t:"Explain that hormone levels fall slowly, so pregnancy symptoms can persist; explain the scan criteria are definitive (a baby measuring over 7 mm with no heartbeat), and offer a second sonographer's confirmation and to show her the scan if she wishes.", pts:2, fb:"Excellent — validates her experience, explains the physiology, states the NICE diagnostic criteria, and offers verification, which rebuilds trust." },
         { t:"“The scan doesn't lie. You'll need to accept it so we can plan.”", pts:0, fb:"Brutal and counterproductive. Doubt is a normal grief reaction, not defiance." },
-        { t:"“We could repeat the scan in a week just to be extra sure.”", pts:1, fb:"Kind instinct, but with CRL 24 mm and no heartbeat the criteria are already met; an unnecessary week of limbo prolongs distress. A same-day second opinion is the right offer." }
+        { t:"“We could repeat the scan in a week just to be extra sure.”", pts:1, fb:"Kind thought, but with CRL 24 mm and no heartbeat the criteria are already met; an unnecessary week of limbo prolongs distress. A same-day second opinion is the right offer." }
       ]},
     { says:"“What happens now? Do I have to have an operation?”",
       context:"Move to management options when she is ready.",
