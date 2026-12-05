@@ -26,7 +26,8 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#glgate button.sec{background:#e2e8f0;color:#12355B;font-weight:600;font-size:14px;padding:11px 14px}'
 +'#glgate a.wa{color:#1f8f4e;font-weight:700;text-decoration:none}';
 document.head.appendChild(st);
-function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';return g}
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();return g}
+function wtMount(){var WM={'17-saudi-board-question-bank':'saudi-board','18-viva-practice':'viva-practice','19-case-log':'case-log'};var m=location.pathname.match(/([^\/]+?)(?:\.html)?$/),k=m&&WM[m[1]];if(!k||!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/'+k+'.mp4',poster:'/promo/'+k+'.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){return '<h1>'+esc(NAME)+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 function waLink(t){return '<a class="wa" href="#" data-ct="1">'+t+'</a>'}
