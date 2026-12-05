@@ -13,14 +13,14 @@ if(!d.ok){document.getElementById('o').textContent='Access denied (wrong key).';
 var a=d.accounts,em=Object.keys(a).sort(function(x,y){var px=a[x].plan==='full'?0:1,py=a[y].plan==='full'?0:1;return px-py||(a[y].req||0)-(a[x].req||0)}),h='';
 var nf=em.filter(function(e){return a[e].plan==='full'&&!a[e].owner}).length,nfree=em.filter(function(e){return a[e].plan!=='full'&&!a[e].owner}).length;
 function b(t,cls,e,p){return '<button class="'+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'">'+t+'</button>'}
-h+='<div class="c"><b>Subscribers: '+nf+' full · '+nfree+' free</b><p class="s">Anyone who signs in with Gmail gets the free plan (50 SBA + 10 EMQ stems, no time limit). Tap Make Full after payment to open the whole bank.</p></div>';
+h+='<div class="c"><b>Subscribers: '+nf+' full · '+nfree+' free</b><p class="s">Anyone who signs in with Gmail gets a free trial: 7 days and a fixed question allowance (counted per account, on any device). Tap Make Full after payment to open the whole bank. Reset allowance gives a fresh 7 days and a fresh allowance. Tap Make Full after payment to open the whole bank.</p></div>';
 if(d.fb)h+='<div class="c"><b>Feedback</b><p class="s">Responses from app users appear here.</p><a href="'+esc(d.fb)+'" target="_blank">Open feedback responses</a></div>';
 h+='<div class="c"><b>Exam date: '+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'?')+'</b><p class="s">Full accounts stay open until the end of this day, then lock until you renew. Change it for each exam session.</p><input id="ed" type="date" value="'+(d.exam?new Date(d.exam+108e5).toISOString().slice(0,10):'')+'"> <button id="sed">Save exam date</button></div>';
 h+='<div class="c"><b>Add or upgrade by Gmail</b><br><br><input id="ne" type="email" placeholder="buyer@gmail.com" style="width:100%"><br><br><select id="np"><option value="full">Full</option><option value="free">Free</option></select> <button id="add">Save account</button></div>';
 h+='<div class="c"><b>Accounts ('+em.length+')</b>';
 em.forEach(function(e){var c=a[e],n=Object.keys(c.devs||{}).length,full=c.plan==='full';
-h+='<div class="r"><b style="word-break:break-all">'+esc(e)+(c.owner?' 👑':'')+'</b><div class="s"><b style="color:'+(full?'#1F8A5B':'#D9791A')+'">'+(full?'FULL':'Free')+'</b> · joined '+fd(c.req)+' · devices: '+n+'</div>';
-if(!c.owner)h+=(full?b('Make Free','',e,{plan:'free'}):b('Make Full','g',e,{plan:'full'}))+b('Reset devices','',e,{resetdev:1})+b('Remove','x',e,{remove:1});h+='</div>'});
+h+='<div class="r"><b style="word-break:break-all">'+esc(e)+(c.owner?' 👑':'')+'</b><div class="s"><b style="color:'+(full?'#1F8A5B':'#D9791A')+'">'+(full?'FULL':'Free')+'</b> · joined '+fd(c.req)+' · devices: '+n+(full||c.owner?'':' · SBA '+((c.used&&c.used.s)||[]).length+(c.used&&c.used.e&&c.used.e.length?' · EMQ '+c.used.e.length:'')+' used · ends '+(c.exp?fd(c.exp):'?'))+'</div>';
+if(!c.owner)h+=(full?b('Make Free','',e,{plan:'free'}):b('Make Full','g',e,{plan:'full'}))+(full?'':b('Reset allowance','',e,{resetq:1})+b('+7 days','',e,{plan:'free',days:7}))+b('Reset devices','',e,{resetdev:1})+b('Remove','x',e,{remove:1});h+='</div>'});
 h+='</div>';var o=document.getElementById('o');o.innerHTML=h;
 o.querySelectorAll('button[data-e]').forEach(function(x){x.onclick=function(){var p=JSON.parse(x.dataset.p);p.email=x.dataset.e;act(p,'Done: '+x.textContent+' '+x.dataset.e)}});
 var se=document.getElementById('sed');if(se)se.onclick=function(){var v=document.getElementById('ed').value;if(v)act({exam:v},'Exam date saved: '+v)};
