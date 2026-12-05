@@ -8,7 +8,7 @@ function unlocked(){try{return !!OWNERS[localStorage.getItem(KEY)||""]}catch(e){
 if(unlocked())return;
 if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}}
 if(window.caches&&caches.keys){try{caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("oet")===0)caches.delete(k)})})}catch(e){}}
-var NAME=document.title||"This tool";
+function NAME(){return document.title||"This tool"}
 var st=document.createElement("style");
 st.textContent="#glclosed{position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}"
 +"#glclosed .box{background:#fff;border-radius:16px;padding:24px 20px;max-width:420px;width:100%;box-shadow:0 2px 14px rgba(18,53,91,.15);text-align:center}"
@@ -22,14 +22,14 @@ st.textContent="#glclosed{position:fixed;inset:0;z-index:99999;background:#f3f6f
 function closed(){
  var g=document.getElementById("glclosed");
  if(!g){g=document.createElement("div");g.id="glclosed";(document.body||document.documentElement).appendChild(g)}
- g.innerHTML='<div class="box"><h1>'+esc(NAME)+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
+ g.innerHTML='<div class="box"><h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
  +'<p>This tool is temporarily unavailable.</p><p>Please check back later.</p>'
  +'<span class="own" id="glown">Owner sign in</span></div>';
  g.querySelector("#glown").onclick=function(){ask(g)};
 }
 function ask(g){
  var box=g.querySelector(".box");
- box.innerHTML='<h1>'+esc(NAME)+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
+ box.innerHTML='<h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
  +'<p>Sign in with the owner Gmail.</p>'
  +'<input id="glem" type="email" placeholder="name@gmail.com" autocomplete="email">'
  +'<button id="glgo">Continue</button>';
