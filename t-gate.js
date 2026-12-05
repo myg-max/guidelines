@@ -5,7 +5,7 @@
 if(!window.TG_NS)return;
 var NS=window.TG_NS, P='tg_'+NS+'_';
 var NAME=window.TG_NAME||'This tool';
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSd4VzAZa36LzEHYLpAPvA6oXjqiEWbPfb2RBMv7RImGcvqPzA/viewform?usp=pp_url&entry.618512315=CODEXCODEXCODEXCODEXCODE";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
 var WA='https://wa.me/96560604394';
 var GRACE=7*864e5;
 var LS=localStorage;
