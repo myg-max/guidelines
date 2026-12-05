@@ -20,7 +20,17 @@ html[dir=rtl] .ua-btn{margin:6px 0 0 6px}
 <script>
 (function(){
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
-var KEY=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+var KEY=(function(){
+ function clean(s){try{return decodeURIComponent(String(s||''))}catch(e){return String(s||'')}return ''}
+ var h=clean((location.hash||'').replace(/^#/,'')).trim();
+ if(!h){var m=location.search.match(/[?&]key=([^&]*)/);if(m)h=clean(m[1]).trim()}
+ if(h){try{localStorage.setItem('uaKey',h)}catch(e){}try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ if(!h){try{h=(localStorage.getItem('uaKey')||'').trim()}catch(e){}}
+ return h;
+})();
+function deniedBox(){try{localStorage.removeItem('uaKey')}catch(e){}
+ return '<div class="ua-card">'+T('denied')+'<input class="ua-in" id="kk" placeholder="Admin key" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="ua-btn ok" id="kb">Open</button></div>'}
+function wireKeyBox(){var b=document.getElementById('kb');if(!b)return;b.onclick=function(){var v=(document.getElementById('kk').value||'').trim();if(!v)return;try{localStorage.setItem('uaKey',v)}catch(e){}location.reload()};var kk=document.getElementById('kk');kk.addEventListener('keydown',function(ev){if(ev.key==='Enter')b.click()})}
 var PROG=[['gl','My Guidelines','الإرشادات'],['p1','Part 1','الجزء الأول'],['qb','Part 2','الجزء الثاني'],['obem','Emergencies','الطوارئ'],['mt','Timing of Birth','توقيت الولادة'],['osce','OSCE','OSCE'],['drugs','Drugs','الأدوية'],['vte','VTE','VTE'],['parto','Partograph','البارتوجراف'],['ctg','CTG','CTG'],['shock','Shock Index','Shock Index'],['dose','Dose','الجرعات'],['tests','Tests','الفحوص'],['stage','Staging','التصنيف'],['lab','Lab','المعمل'],['growth','Growth','النمو'],['us','Ultrasound','السونار'],['calc','Calculators','الحاسبات'],['ddx','DDx Trainer','التشخيص التفريقي'],['saudi','Saudi Board','السعودي'],['viva','Viva','الشفوي'],['caselog','Case Log','السجل']];
 var L={en:{title:'Admin: all programs',pend:'Pending, all programs',none:'No pending requests',cnt:'Accounts',trial:'trial',full:'full',free:'free',pending:'pending',expired:'expired',declined:'declined',users:'Users',search:'Search email',ap:'Approve 7d',dc:'Decline',add7:'+7d',mkfull:'Make Full',mkfree:'Make Free',rst:'Reset devices',rm:'Remove',addb:'Add or upgrade by Gmail',save:'Save',left:'days left',dev:'devices',noexp:'no expiry',expd:'expired',joined:'joined',owner:'owner',sure:'Confirm?',done:'Done',fail:'Failed, refresh',denied:'Access denied. Open with the admin key after # in the link.',err:'Could not load',manual:'Make Full is manual, only by you. Nothing here takes payment.',ns:'Program',fullopt:'Full',freeopt:'Free',trialnote:'Mode switches (closed / open / free limit) are not on this page yet.'},
 ar:{title:'الإدارة: كل البرامج',pend:'طلبات معلقة، كل البرامج',none:'لا توجد طلبات معلقة',cnt:'الحسابات',trial:'تجريبي',full:'كامل',free:'مجاني',pending:'معلق',expired:'منتهي',declined:'مرفوض',users:'المستخدمون',search:'ابحث بالإيميل',ap:'موافقة 7 أيام',dc:'رفض',add7:'+7 أيام',mkfull:'اجعله كامل',mkfree:'اجعله مجاني',rst:'تصفير الأجهزة',rm:'حذف',addb:'إضافة أو ترقية بالإيميل',save:'حفظ',left:'يوم متبقي',dev:'أجهزة',noexp:'بدون انتهاء',expd:'منتهي',joined:'انضم',owner:'المالك',sure:'تأكيد؟',done:'تم',fail:'فشل، حدّث الصفحة',denied:'مرفوض. افتح الرابط بمفتاح الإدارة بعد #',err:'تعذر التحميل',manual:'التحويل إلى كامل يدوي فقط منك. لا يوجد دفع هنا.',ns:'البرنامج',fullopt:'كامل',freeopt:'مجاني',trialnote:'مفاتيح الوضع (إغلاق / فتح / حد مجاني) ليست في هذه الصفحة بعد.'}};
@@ -45,7 +55,7 @@ function render(){
  if(!all.length)h+='<div class="ua-meta">'+T('none')+'</div>';
  all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(a[1].email))+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:7,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
  h+='</div>';
- if(!data||!data.ok){o.innerHTML=h+'<div class="ua-card">'+T('denied')+'</div>';return}
+ if(!data||!data.ok){o.innerHTML=h+deniedBox();wireKeyBox();return}
  var a=data.accounts||{},em=Object.keys(a).filter(function(e){return !filter||e.toLowerCase().indexOf(filter)>=0});
  var cn={trial:0,full:0,pending:0,expired:0,declined:0,free:0};Object.keys(a).forEach(function(e){if(!a[e].owner)cn[stateOf(a[e])]++});
  h+='<div class="ua-card"><h2>'+esc(pname(cur))+'</h2><div class="ua-stats">';
@@ -74,6 +84,6 @@ document.addEventListener('click',function(ev){var b=ev.target;
  if(b.classList.contains('ua-btn')&&b.dataset.e){var p=JSON.parse(b.dataset.p);if(b.dataset.c&&!confirm(T('sure')+' '+b.textContent+' / '+b.dataset.e))return;b.disabled=true;run(p._ns||cur,b.dataset.e,p,b.textContent)}});
 document.addEventListener('input',function(ev){if(ev.target.id=='sq'){filter=ev.target.value.toLowerCase();var pos=ev.target.selectionStart;render();var s=$('#sq');s.focus();s.setSelectionRange(pos,pos)}});
 dir();
-if(!KEY){$('#out').innerHTML='<div class="ua-card">'+T('denied')+'</div>';}else{refresh();setInterval(function(){if(!document.hidden&&!document.activeElement.id)refresh()},60000)}
+if(!KEY){$('#out').innerHTML=deniedBox();wireKeyBox();}else{refresh();setInterval(function(){if(!document.hidden&&!document.activeElement.id)refresh()},60000)}
 })();
 </script></body></html>
