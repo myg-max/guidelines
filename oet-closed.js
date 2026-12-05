@@ -22,14 +22,17 @@ st.textContent="#glclosed{position:fixed;inset:0;z-index:99999;background:#f3f6f
 function closed(){
  var g=document.getElementById("glclosed");
  if(!g){g=document.createElement("div");g.id="glclosed";(document.body||document.documentElement).appendChild(g)}
- g.innerHTML='<div class="box"><h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
+ g.innerHTML='<div class="box"><a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
  +'<p>This tool is temporarily unavailable.</p><p>Please check back later.</p>'
  +'<span class="own" id="glown">Owner sign in</span></div>';
  g.querySelector("#glown").onclick=function(){ask(g)};
+ wtMount();
 }
+function wtMount(){var WM={'14-og-calculators':'obstetrics-calculators'};var m=location.pathname.match(/([^\/]+?)(?:\.html)?$/),k=m&&WM[m[1]];if(!k||!document.querySelector('#glclosed .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glclosed .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glclosed .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glclosed .wt-b'))WT.mount({after:'#glclosed .by',src:'/promo/'+k+'.mp4',poster:'/promo/'+k+'.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
+
 function ask(g){
  var box=g.querySelector(".box");
- box.innerHTML='<h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
+ box.innerHTML='<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>'+esc(NAME())+'</h1><div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>'
  +'<p>Sign in with the owner Gmail.</p>'
  +'<input id="glem" type="email" placeholder="name@gmail.com" autocomplete="email">'
  +'<button id="glgo">Continue</button>';
