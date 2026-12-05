@@ -11,44 +11,44 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f3f4ea;
+        --bg: #f4f6f9;
         --surface: #ffffff;
-        --surface-2: #f5f8f6;
-        --ink: #16242a;
-        --muted: #57686e;
-        --line: #d7dfdb;
-        --teal: #566b0e;
-        --teal-dark: #3d4e08;
-        --teal-soft: #eaf0cf;
-        --red: #b02318;
-        --red-bg: #fbeae7;
-        --amber: #7c4a03;
-        --amber-bg: #fdf1dc;
-        --amber-line: #e3b34c;
-        --green: #17663a;
-        --green-bg: #e4f3e8;
-        --orange: #b3540a;
-        --shadow: 0 1px 3px rgba(16, 42, 38, .08), 0 4px 14px rgba(16, 42, 38, .05);
+        --surface-2: #f1f5f9;
+        --ink: #16202e;
+        --muted: #5c6a7c;
+        --line: #dde3ec;
+        --teal: #0b7a72;
+        --teal-dark: #14284b;
+        --teal-soft: #e0f1ef;
+        --red: #b42318;
+        --red-bg: #fdecea;
+        --amber: #8a5a0b;
+        --amber-bg: #fdf3e0;
+        --amber-line: #e0b04a;
+        --green: #1a7f4b;
+        --green-bg: #e3f4ea;
+        --orange: #c2410c;
+        --shadow: 0 1px 3px rgba(16, 28, 46, .08), 0 8px 24px rgba(16, 28, 46, .06);
         --radius: 10px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #14170c;
-          --surface: #1e2314;
-          --surface-2: #272e1a;
-          --ink: #e8efec;
-          --muted: #9db0aa;
-          --line: #33444a;
-          --teal: #b7d15a;
-          --teal-dark: #d3e58f;
-          --teal-soft: #2c3512;
+          --bg: #0f1724;
+          --surface: #172033;
+          --surface-2: #1c2740;
+          --ink: #e6edf5;
+          --muted: #9aabbf;
+          --line: #2a3a55;
+          --teal: #4fd1c5;
+          --teal-dark: #9bd8f2;
+          --teal-soft: #16343a;
           --red: #ff9d94;
-          --red-bg: #3d1f1b;
+          --red-bg: #3d1f24;
           --amber: #f2c877;
           --amber-bg: #3a2d12;
           --amber-line: #8a6a25;
-          --green: #8fd6a4;
-          --green-bg: #1d3524;
+          --green: #7fd6a0;
+          --green-bg: #173526;
           --orange: #f0a35e;
           --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.3);
         }
@@ -146,7 +146,7 @@
       .efw-preview { display: none; margin-top: 12px; background: var(--teal-soft); border-radius: 8px; padding: 10px 12px; font-size: .95rem; }
       .efw-preview.show { display: block; }
       .efw-preview .big { font-size: 1.25rem; font-weight: 700; }
-      .pt-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 12px 0; background: var(--surface-2); }
+      .pt-box { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 0 0 14px; background: var(--surface-2); }
       .pt-box input[type=text], .pt-box input[type=search] { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
       .pt-cur { font-weight: 600; margin: 0 0 8px; }
       .pt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -155,6 +155,21 @@
       .pt-form { display: none; gap: 8px; margin-top: 10px; flex-direction: column; }
       .pt-form.show { display: flex; }
       .pt-msg { color: var(--red); font-size: .88rem; margin: 6px 0 0; min-height: 1em; }
+
+      #pt-hist:not([hidden]) { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 10px; margin-bottom: 6px; }
+      #pt-hist label.field { margin: 0 !important; font-size: .82rem; font-weight: 600; color: var(--muted); }
+      #pt-hist label.field input, #pt-hist label.field textarea { margin-top: 3px; font-weight: 400; color: var(--ink); }
+      #pt-hist label.field { grid-column: span 2; min-width: 0; }
+      #pt-hist label.field.wide { grid-column: span 3; }
+      .pt-form.show { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 10px; }
+      .pt-form.show > * { grid-column: span 2; min-width: 0; }
+      #pt-name { grid-column: span 4 !important; }
+      #pt-h0, #pt-r0 { grid-column: span 3 !important; }
+      .pt-form.show > .actions { grid-column: 1 / -1; }
+      @media (max-width: 520px) {
+        #pt-hist label.field.wide { grid-column: 1 / -1; }
+        #pt-name, #pt-h0, #pt-r0 { grid-column: 1 / -1 !important; }
+      }
       .result-banner { display: none; margin-top: 16px; border-radius: var(--radius); padding: 14px; border: 1.5px solid var(--line); }
       .result-banner.show { display: block; }
       .result-banner .centile-big { font-size: 2rem; font-weight: 700; line-height: 1.1; }
@@ -219,12 +234,91 @@
       .std-pick{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 14px}
       .std-pick select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
       .std-note{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
-    </style>
+    
+      @media (prefers-color-scheme: light) {
+        h1 { color: #14284b; }
+        .pt-box { background: #eef3fc; border: 1.5px solid #c7d6f2; border-top: 5px solid #1e40af; }
+        .pt-box .pt-cur { color: #14284b; }
+        .pt-box input:focus, .pt-box textarea:focus { outline: 2px solid #1e40af; outline-offset: 1px; border-color: #1e40af; }
+        #pt-new { background: #1e40af; }
+        #pt-save, #save-file { background: #1a7f4b; }
+        #pt-hist label.field, .pt-form label { color: #3b4a7a; }
+        .card { border-top: 5px solid var(--teal); }
+        .card h2 { color: var(--teal); }
+        .card[aria-labelledby="edd-h"] { border-top-color: #0e8f86; background: linear-gradient(#f2fbfa, #fff 90px); }
+        .card[aria-labelledby="edd-h"] h2 { color: #0b7a72; }
+        .card[aria-labelledby="growth-h"] { border-top-color: #3b3a8f; background: linear-gradient(#f3f3fc, #fff 90px); }
+        .card[aria-labelledby="growth-h"] h2 { color: #3b3a8f; }
+        .card[aria-labelledby="growth-h"] #add-point { background: #3b3a8f; }
+        .card[aria-labelledby="growth-h"] .tabs button[aria-selected="true"], .card[aria-labelledby="growth-h"] .seg button[aria-pressed="true"] { background: #3b3a8f; border-color: #3b3a8f; }
+        .std-pick { background: #ebebfa; border-left-color: #3b3a8f; }
+        .card[aria-labelledby="ref-h"] { border-top-color: #5b2a86; background: linear-gradient(#f7f1fb, #fff 90px); }
+        .card[aria-labelledby="ref-h"] h2 { color: #5b2a86; }
+        .card[aria-labelledby="ref-h"] th { color: #5b2a86; background: #f1e8f8; }
+        table.series th { color: #3b3a8f; }
+        .alert { border-left: 5px solid #c2410c; }
+        .storage-note { background: #eef3fc; border-color: #c7d6f2; }
+      }
+</style>
   <script>var TG_NS="growth",TG_NAME="Fetal Growth Chart and EDD Calculator";</script>
 <script src="t-gate.js"></script>
 </head>
   <body>
     <div class="wrap">
+
+      <div class="pt-box" id="pt-box">
+          <p class="pt-cur" id="pt-cur">Quick use: no patient file open. Scans you add are not saved.</p>
+          <input type="search" id="pt-q" style="margin-top:0" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
+          <div class="pt-list" id="pt-list"></div>
+          <div class="actions">
+            <button type="button" class="btn small" id="pt-new">New patient</button>
+            <button type="button" class="btn secondary small" id="pt-none">Quick use (no file)</button>
+            <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
+          </div>
+          <div class="pt-form" id="pt-form">
+            <input type="date" id="pt-date0" aria-label="Date" title="Date" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
+            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
+            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            <input type="date" id="pt-lmp0" aria-label="Last menstrual period (LMP)" title="LMP" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-edd0" readonly tabindex="-1" placeholder="EDD (auto from LMP)" aria-label="EDD" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+<div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
+          </div>
+          <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
+            <button type="button" class="btn danger small" id="pt-del-yes">Yes, delete</button>
+            <button type="button" class="btn secondary small" id="pt-del-no">Keep</button></div>
+          <div id="pt-hist" hidden>
+            <label class="field">Date
+              <input type="date" id="pt-date" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field" style="margin-top:8px">Age (years)
+              <input type="number" id="pt-age" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field">Gravida / parity
+              <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field wide" style="margin-top:8px">Risk factors
+              <textarea id="pt-r" rows="2" maxlength="1500" placeholder="e.g. GDM on insulin, chronic hypertension, BMI 38, smoker" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+            <label class="field wide">Short history
+              <textarea id="pt-h" rows="3" maxlength="1500" placeholder="e.g. 32y, G2P1, previous CS, booked at 9 weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
+            </label>
+            <label class="field" style="margin-top:8px">LMP
+              <input type="date" id="pt-lmp" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field">EDD (from LMP)
+              <input type="text" id="pt-edd" readonly tabindex="-1" placeholder="auto" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+            <label class="field" style="margin-top:8px">Booking gestation (wk)
+              <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
+            </label>
+          </div>
+          <p class="pt-msg" id="pt-msg" role="status"></p>
+        </div>
 
       <div class="alert" role="note">
         <strong>Clinician disclaimer</strong>
@@ -325,47 +419,6 @@
       <section class="card" aria-labelledby="growth-h">
         <h2 id="growth-h">2 · Fetal growth chart</h2>
         <p class="sub">Add each growth scan below. Points are plotted against the selected estimated fetal weight centiles (3rd, 10th, 50th, 90th, 97th) so serial growth and velocity can be seen on one chart.</p>
-        <div class="pt-box" id="pt-box">
-          <p class="pt-cur" id="pt-cur">No patient selected (measurements are not saved to a patient record)</p>
-          <div id="pt-hist" hidden>
-            <label class="field">Gravida / parity
-              <input type="text" id="pt-par" maxlength="30" placeholder="e.g. G2 P1 or P2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field" style="margin-top:8px">Gestation at first visit / booking (weeks)
-              <input type="text" id="pt-book" maxlength="8" placeholder="e.g. 9 or 9+3" autocomplete="off" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field" style="margin-top:8px">Age (years)
-              <input type="number" id="pt-age" inputmode="numeric" min="10" max="65" step="1" placeholder="e.g. 32" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            </label>
-            <label class="field">Short history
-              <textarea id="pt-h" rows="3" maxlength="1500" placeholder="e.g. 32y, G2P1, previous CS, booked at 9 weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            </label>
-            <label class="field" style="margin-top:8px">Risk factors
-              <textarea id="pt-r" rows="2" maxlength="1500" placeholder="e.g. GDM on insulin, chronic hypertension, BMI 38, smoker" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            </label>
-          </div>
-          <input type="search" id="pt-q" style="margin-top:10px" placeholder="Search patient by name or file number" autocomplete="off" aria-label="Search patient by name or file number" />
-          <div class="pt-list" id="pt-list"></div>
-          <div class="actions">
-            <button type="button" class="btn small" id="pt-new">New patient</button>
-            <button type="button" class="btn secondary small" id="pt-none">No patient</button>
-            <button type="button" class="btn danger small" id="pt-del" hidden>Delete this patient</button>
-          </div>
-          <div class="pt-form" id="pt-form">
-            <input type="text" id="pt-name" placeholder="Patient name" autocomplete="off" aria-label="Patient name" />
-            <input type="text" id="pt-file" placeholder="File number" autocomplete="off" aria-label="File number" />
-            <input type="text" id="pt-book0" maxlength="8" placeholder="Gestation at first visit in weeks, e.g. 9 or 9+3 (optional)" autocomplete="off" aria-label="Gestation at first visit in weeks" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="text" id="pt-par0" maxlength="30" placeholder="Gravida / parity, e.g. G2 P1 (optional)" autocomplete="off" aria-label="Gravida and parity" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <input type="number" id="pt-age0" inputmode="numeric" min="10" max="65" step="1" placeholder="Age in years (optional)" aria-label="Age" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)" />
-            <textarea id="pt-h0" rows="2" maxlength="1500" placeholder="Short history (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            <textarea id="pt-r0" rows="2" maxlength="1500" placeholder="Risk factors (optional)" style="width:100%;box-sizing:border-box;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"></textarea>
-            <div class="actions"><button type="button" class="btn small" id="pt-save">Save patient</button><button type="button" class="btn secondary small" id="pt-cancel">Cancel</button></div>
-          </div>
-          <div class="confirm-row" id="pt-del-confirm"><span>Delete this patient and all her saved measurements? This cannot be undone.</span>
-            <button type="button" class="btn danger small" id="pt-del-yes">Yes, delete</button>
-            <button type="button" class="btn secondary small" id="pt-del-no">Keep</button></div>
-          <p class="pt-msg" id="pt-msg" role="status"></p>
-        </div>
         <div class="std-pick"><label for="std-sel"><strong>Centile standard</strong></label>
           <select id="std-sel"><option value="hadlock">Hadlock 1991 (default)</option><option value="ig21">INTERGROWTH-21st (not supported by NHS England since Dec 2025)</option></select>
           <p class="std-note" id="std-note"></p></div>
@@ -455,8 +508,10 @@
           <strong>Stored on this device only.</strong> Patient names, file numbers and measurements are saved in this browser's local storage on this device, under your signed-in account. Nothing is sent to any server, and they do not appear on other devices. Clearing the browser's site data, or using the button below, removes them permanently.
         </div>
         <div class="actions">
+          <button type="button" class="btn small" id="save-file">Save file</button>
           <button type="button" class="btn danger small" id="clear-series">Clear this patient's series</button>
         </div>
+        <p class="pt-msg" id="sf-msg" role="status" style="color:var(--green)"></p>
         <div class="confirm-row" id="clear-confirm">
           <span>Delete all saved measurements for this pregnancy? This cannot be undone.</span>
           <button type="button" class="btn danger small" id="clear-yes">Yes, delete all</button>
@@ -1093,7 +1148,7 @@
         var rc = DB.cur ? curRec() : null;
         ptEl("pt-age").value = rc && rc !== DB.scratch ? (rc.age || "") : "";
         ptEl("pt-par").value = rc && rc !== DB.scratch ? (rc.par || "") : "";
-        ptEl("pt-book").value = rc && rc !== DB.scratch ? (rc.book || "") : "";
+        ptEl("pt-book").value = rc && rc !== DB.scratch ? (rc.book || "") : ""; ptEl("pt-lmp").value = rc && rc !== DB.scratch ? (rc.lmp || "") : ""; ptEl("pt-date").value = rc && rc !== DB.scratch ? (rc.date || "") : ""; ptEl("pt-edd").value = rc && rc !== DB.scratch ? eddOf(rc.lmp) : "";
         ptEl("pt-h").value = rc && rc !== DB.scratch ? (rc.hist || "") : "";
         ptEl("pt-r").value = rc && rc !== DB.scratch ? (rc.risk || "") : "";
         ptRender();
@@ -1101,19 +1156,51 @@
       function ptSaveHR() {
         if (!DB.cur) return;
         var r = curRec(); if (r === DB.scratch) return;
-        r.age = ptEl("pt-age").value; r.par = ptEl("pt-par").value; r.book = ptEl("pt-book").value; r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
+        r.age = ptEl("pt-age").value; r.par = ptEl("pt-par").value; r.book = ptEl("pt-book").value; r.lmp = ptEl("pt-lmp").value; r.date = ptEl("pt-date").value; ptEl("pt-edd").value = eddOf(r.lmp); r.hist = ptEl("pt-h").value; r.risk = ptEl("pt-r").value; r.upd = Date.now();
         try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) {}
       }
       ptEl("pt-h").addEventListener("input", ptSaveHR);
-      function ptHead() { var r = DB.cur ? curRec() : null; if (!r || r === DB.scratch) return; ptEl("pt-cur").textContent = "Patient: " + r.name + (r.age ? " · " + r.age + " y" : "") + (r.par ? " · " + r.par : "") + (r.book ? " · booked " + r.book + " wk" : "") + " · File " + r.file + " · " + (r.series || []).length + " scan" + ((r.series || []).length === 1 ? "" : "s"); }
+      function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+      function eddOf(l) { if (!l || !/^\d{4}-\d{2}-\d{2}$/.test(l)) return ""; var p = l.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 280)); return d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+      function ptHead() { var r = DB.cur ? curRec() : null; if (!r || r === DB.scratch) return; ptEl("pt-cur").textContent = "Patient: " + r.name + (r.age ? " · " + r.age + " y" : "") + (r.par ? " · " + r.par : "") + (r.lmp ? " · EDD " + eddOf(r.lmp) : "") + (r.book ? " · booked " + r.book + " wk" : "") + " · File " + r.file + " · " + (r.series || []).length + " scan" + ((r.series || []).length === 1 ? "" : "s"); }
       ptEl("pt-age").addEventListener("input", function () { ptSaveHR(); ptHead(); });
       ptEl("pt-par").addEventListener("input", function () { ptSaveHR(); ptHead(); });
+
+      function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      ptEl("save-file").addEventListener("click", function () {
+        var m = ptEl("sf-msg"); m.style.color = "var(--red)";
+        var r = DB.cur ? curRec() : null;
+        if (!r || r === DB.scratch) { m.textContent = "Select or create a patient first, then press Save file."; return; }
+        try { ptSaveHR(); storeSave(); } catch (e) {}
+        var tbl = document.querySelector("table.series").cloneNode(true);
+        tbl.querySelectorAll("button").forEach(function (b) { b.remove(); });
+        var rows = tbl.rows; for (var i = 0; i < rows.length; i++) { if (rows[i].cells.length > 6) rows[i].deleteCell(-1); }
+        var chart = ptEl("chart-holder").innerHTML;
+        var now = new Date();
+        var det = [["Date", r.date], ["Name", r.name], ["File number", r.file], ["Age", r.age ? r.age + " years" : ""], ["Gravida / parity", r.par], ["LMP", r.lmp], ["EDD", eddOf(r.lmp)], ["Gestation at first visit", r.book ? r.book + " weeks" : ""]].filter(function (d) { return d[1]; });
+        var h = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patient file ' + esc(r.file || r.name) + '</title><style>:root{--ink:#16202e;--muted:#5c6a7c;--line:#dde3ec;--teal:#0b7a72;--teal-dark:#14284b;--teal-soft:#e0f1ef;--surface:#fff;--green:#1a7f4b;--green-bg:#e3f4ea;--red:#b42318;--amber:#8a5a0b;--orange:#c2410c}body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);max-width:820px;margin:0 auto;padding:18px}h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1.05rem;margin:20px 0 6px;color:var(--teal-dark);border-bottom:2px solid var(--teal);padding-bottom:3px}dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}dt{color:var(--muted)}dd{margin:0;font-weight:600}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:.92rem}th{color:var(--muted);font-size:.78rem;text-transform:uppercase}p.t{white-space:pre-wrap;margin:0}svg{max-width:100%;height:auto}.note{color:var(--muted);font-size:.8rem;margin-top:22px}button{padding:8px 14px;border-radius:8px;border:0;background:var(--teal);color:#fff;font:inherit;cursor:pointer}@media print{button{display:none}}</style></head><body>';
+        h += '<h1>Fetal growth patient file</h1><div style="color:var(--muted)">Saved ' + esc(now.toLocaleString()) + ' · Fetal Growth Chart &amp; EDD Calculator</div>';
+        h += '<p><button onclick="print()">Print / Save as PDF</button></p><h2>Patient</h2><dl>' + det.map(function (d) { return "<dt>" + esc(d[0]) + "</dt><dd>" + esc(d[1]) + "</dd>"; }).join("") + "</dl>";
+        if (r.hist) h += '<h2>Short history</h2><p class="t">' + esc(r.hist) + "</p>";
+        if (r.risk) h += '<h2>Risk factors</h2><p class="t">' + esc(r.risk) + "</p>";
+        h += "<h2>Visits</h2>" + (((r.series || []).length) ? tbl.outerHTML : "<p>No scans recorded.</p>");
+        if ((r.series || []).length) h += "<h2>Growth chart</h2>" + chart;
+        h += '<p class="note">Clinical aid only. Does not replace clinical judgement or a formal ultrasound report. EFW error is roughly 10 to 15 percent. Patient data in this file is confidential.</p></body></html>';
+        var nm = "Patient-" + String(r.file || r.name).replace(/[^\w\-]+/g, "_") + "-" + now.toISOString().slice(0, 10) + ".html";
+        var blob = new Blob([h], { type: "text/html" }), u = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = u; a.download = nm; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+        m.style.color = "var(--green)"; m.textContent = "Saved to your device: " + nm + " (open it and use Print / Save as PDF if you want a PDF).";
+      });
+      ptEl("pt-date").addEventListener("input", function () { ptSaveHR(); });
+      ptEl("pt-lmp").addEventListener("input", function () { ptSaveHR(); ptHead(); });
+      ptEl("pt-lmp0").addEventListener("input", function () { ptEl("pt-edd0").value = eddOf(ptEl("pt-lmp0").value); });
       ptEl("pt-book").addEventListener("input", function () { ptSaveHR(); ptHead(); });
       ptEl("pt-r").addEventListener("input", ptSaveHR);
       function ptRender() {
         var cur = DB.cur ? curRec() : null;
         if (cur === DB.scratch) cur = null;
-        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + (cur.book ? " · booked " + cur.book + " wk" : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "No patient selected (measurements are not saved to a patient record)";
+        ptEl("pt-cur").textContent = cur ? ("Patient: " + cur.name + (cur.age ? " · " + cur.age + " y" : "") + (cur.par ? " · " + cur.par : "") + (cur.lmp ? " · EDD " + eddOf(cur.lmp) : "") + (cur.book ? " · booked " + cur.book + " wk" : "") + " · File " + cur.file + " · " + (cur.series || []).length + " scan" + ((cur.series || []).length === 1 ? "" : "s")) : "Quick use: no patient file open. Scans you add are not saved.";
         ptEl("pt-del").hidden = !cur;
         ptEl("pt-hist").hidden = !cur;
         var q = ptNorm(ptEl("pt-q").value), list = DB.pts.slice();
@@ -1134,7 +1221,7 @@
         });
       }
       ptEl("pt-q").addEventListener("input", function () { ptMsg(""); ptRender(); });
-      ptEl("pt-new").addEventListener("click", function () { ptEl("pt-form").classList.add("show"); ptEl("pt-name").focus(); });
+      ptEl("pt-new").addEventListener("click", function () { ptEl("pt-form").classList.add("show"); if (!ptEl("pt-date0").value) ptEl("pt-date0").value = todayStr(); ptEl("pt-name").focus(); });
       ptEl("pt-cancel").addEventListener("click", function () { ptEl("pt-form").classList.remove("show"); ptMsg(""); });
       ptEl("pt-none").addEventListener("click", function () { ptMsg(""); ptSwitch(null); });
       ptEl("pt-save").addEventListener("click", function () {
@@ -1144,8 +1231,8 @@
           if (ptNorm(DB.pts[i].file) === ptNorm(fl)) { ptMsg("File number " + fl + " already belongs to " + DB.pts[i].name + ". Opened her record."); ptEl("pt-form").classList.remove("show"); ptSwitch(DB.pts[i].id); return; }
         }
         var id = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        DB.pts.push({ id: id, name: nm, file: fl, label: "", age: ptEl("pt-age0").value, par: ptEl("pt-par0").value, book: ptEl("pt-book0").value, hist: ptEl("pt-h0").value, risk: ptEl("pt-r0").value, series: [], upd: Date.now() });
-        ptEl("pt-name").value = ""; ptEl("pt-file").value = ""; ptEl("pt-h0").value = ""; ptEl("pt-r0").value = ""; ptEl("pt-age0").value = ""; ptEl("pt-par0").value = ""; ptEl("pt-book0").value = "";
+        DB.pts.push({ id: id, name: nm, file: fl, label: "", age: ptEl("pt-age0").value, par: ptEl("pt-par0").value, book: ptEl("pt-book0").value, lmp: ptEl("pt-lmp0").value, date: ptEl("pt-date0").value, hist: ptEl("pt-h0").value, risk: ptEl("pt-r0").value, series: [], upd: Date.now() });
+        ptEl("pt-name").value = ""; ptEl("pt-file").value = ""; ptEl("pt-h0").value = ""; ptEl("pt-r0").value = ""; ptEl("pt-age0").value = ""; ptEl("pt-par0").value = ""; ptEl("pt-book0").value = ""; ptEl("pt-lmp0").value = ""; ptEl("pt-date0").value = ""; ptEl("pt-edd0").value = "";
         ptEl("pt-form").classList.remove("show"); ptMsg("");
         ptSwitch(id);
       });
@@ -1161,7 +1248,7 @@
         var t = todayUTC();
         document.getElementById("m-date").value = toISODate(t);
         storeLoad();
-        (function () { var rc = DB.cur ? curRec() : null; if (rc && rc !== DB.scratch) { ptEl("pt-age").value = rc.age || ""; ptEl("pt-par").value = rc.par || ""; ptEl("pt-book").value = rc.book || ""; ptEl("pt-h").value = rc.hist || ""; ptEl("pt-r").value = rc.risk || ""; } })();
+        (function () { var rc = DB.cur ? curRec() : null; if (rc && rc !== DB.scratch) { ptEl("pt-age").value = rc.age || ""; ptEl("pt-par").value = rc.par || ""; ptEl("pt-book").value = rc.book || ""; ptEl("pt-lmp").value = rc.lmp || ""; ptEl("pt-date").value = rc.date || ""; ptEl("pt-edd").value = eddOf(rc.lmp); ptEl("pt-h").value = rc.hist || ""; ptEl("pt-r").value = rc.risk || ""; } })();
         ptRender();
         refreshStdUi();
         renderAll();
