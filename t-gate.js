@@ -74,20 +74,20 @@ function handle(r){
   unoverlay();acctBar(r);return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Waiting for approval by Dr. Mostafa ElGendy. Access opens here after approval - tap Check again.</p><p>Questions? '+waLink('WhatsApp +965 6060 4394')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>✅ Request sent for<br><b>'+esc(r.email)+'</b></p><p>Waiting for approval. Access opens here after approval - tap Check again.</p><p>Questions? '+waLink('WhatsApp +965 6060 4394')+'</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact Dr. Mostafa ElGendy: '+waLink('WhatsApp +965 6060 4394')+'</p><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact the admin: '+waLink('WhatsApp +965 6060 4394')+'</p><button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){[P+'tok',P+'email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
-  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact Dr. Mostafa ElGendy: '+waLink('WhatsApp +965 6060 4394')+'. After he extends it, tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact the admin: '+waLink('WhatsApp +965 6060 4394')+'. After the admin extends it, tap Check again.</p><button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  if(r.status==='device_limit'){
-  overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask Dr. Mostafa ElGendy to reset the devices for this account ('+waLink('WhatsApp')+'), then tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask the admin to reset the devices for this account ('+waLink('WhatsApp')+'), then tap Check again.</p><button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  showSignIn('Something went wrong. Try again.');
