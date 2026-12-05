@@ -23,6 +23,11 @@ header p{margin:4px 0 0;color:#9fb0c9;font-size:13px}
 .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
 label.q{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
 input[type=date],input[type=number]{width:100%;padding:11px 12px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:#f8fafc}
+#p-edd select{width:100%;padding:11px 12px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:#f8fafc}
+.hwrap{display:flex;gap:8px}
+.hwrap[hidden]{display:none}
+.hwrap select[id$="-m"]{flex:2}
+.hwrap select{flex:1}
 .opts{display:grid;gap:8px}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer;background:#f8fafc}
 .opt input{accent-color:currentColor;transform:scale(1.2)}
@@ -74,14 +79,36 @@ details .opts{padding:0 10px 10px}
 <!-- EDD -->
 <section class="panel on" id="p-edd">
   <h2>Estimated date of delivery</h2>
-  <p class="sub">Naegele's rule, adjusted for cycle length. Dating-scan CRL takes precedence when it differs from LMP dates.</p>
-  <label class="q" for="lmp">First day of last menstrual period</label>
-  <input type="date" id="lmp">
-  <label class="q" for="cyc">Cycle length (days)</label>
-  <input type="number" id="cyc" value="28" min="20" max="45" inputmode="numeric">
+  <p class="sub">Naegele's rule for LMP dating, or exact dating from an IVF embryo transfer. Dating-scan CRL takes precedence when it differs.</p>
+  <div class="opts">
+    <label class="opt"><span><input type="radio" name="edm" value="lmp" checked> By last menstrual period (LMP)</span></label>
+    <label class="opt"><span><input type="radio" name="edm" value="ivf"> By IVF embryo transfer date</span></label>
+  </div>
+  <div class="opts">
+    <label class="opt"><span><input type="radio" name="edc" value="g" checked> Gregorian calendar</span></label>
+    <label class="opt"><span><input type="radio" name="edc" value="h"> Hijri calendar (Umm al-Qura)</span></label>
+  </div>
+  <div id="f-lmp">
+    <label class="q" for="lmp">First day of last menstrual period</label>
+    <input type="date" id="lmp">
+    <div class="hwrap" id="lmp-h" hidden></div>
+    <label class="q" for="cyc">Cycle length (days)</label>
+    <input type="number" id="cyc" value="28" min="20" max="45" inputmode="numeric">
+  </div>
+  <div id="f-ivf" hidden>
+    <label class="q" for="etd">Embryo transfer date</label>
+    <input type="date" id="etd">
+    <div class="hwrap" id="etd-h" hidden></div>
+    <label class="q" for="eage">Embryo age at transfer</label>
+    <select id="eage">
+      <option value="3">Day 3 embryo</option>
+      <option value="5" selected>Day 5 blastocyst</option>
+      <option value="6">Day 6 blastocyst</option>
+    </select>
+  </div>
   <button class="go go-edd" id="b-edd">Calculate</button>
   <div class="res r-edd" id="r-edd"></div>
-  <div class="refs">Reference: <a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NICE NG201 — Antenatal care</a></div>
+  <div class="refs">References: <a href="https://www.nice.org.uk/guidance/ng201" target="_blank" rel="noopener">NICE NG201 &mdash; Antenatal care</a> &middot; <a href="https://www.acog.org/clinical/guidance/committee-opinion/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG Committee Opinion 700 &mdash; Methods for Estimating the Due Date</a>. Hijri dates follow the Umm al-Qura calendar.</div>
 </section>
 
 <!-- Bishop -->
@@ -143,18 +170,73 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 });
 
 /* EDD */
+/* Hijri (Umm al-Qura) helpers — Intl islamic-umalqura is the reference implementation */
+const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];
+const HFMT=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const HLONG=new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
+function hParts(d){const o={};HFMT.formatToParts(d).forEach(p=>o[p.type]=p.value);return{y:+o.year,m:+o.month,d:+o.day};}
+function h2g(hy,hm,hd){
+  const a=Date.UTC(622,6,16)/864e5+Math.round((hy-1)*354.367056+(hm-1)*29.530589+(hd-1));
+  for(let k=-25;k<=25;k++){const t=new Date((a+k)*864e5);const p=hParts(t);
+    if(p.y===hy&&p.m===hm&&p.d===hd)return new Date(t.toISOString().slice(0,10)+'T00:00:00');}
+  return null;
+}
+function hInputs(id){
+  let s='<select id="'+id+'-d" aria-label="Hijri day">';
+  for(let i=1;i<=30;i++)s+='<option value="'+i+'">'+i+'</option>';
+  s+='</select><select id="'+id+'-m" aria-label="Hijri month">';
+  HM.forEach((n,i)=>s+='<option value="'+(i+1)+'">'+n+'</option>');
+  s+='</select><select id="'+id+'-y" aria-label="Hijri year">';
+  for(let y=1400;y<=1500;y++)s+='<option value="'+y+'"'+(y===1447?' selected':'')+'>'+y+'</option>';
+  return s+'</select>';
+}
+$('lmp-h').innerHTML=hInputs('lmp');$('etd-h').innerHTML=hInputs('etd');
+function hijriMode(){const r=document.querySelector('input[name=edc]:checked');return r&&r.value==='h';}
+function fieldDate(id){
+  if(hijriMode()){
+    const hy=+$(id+'-y').value,hm=+$(id+'-m').value,hd=+$(id+'-d').value;
+    const t=h2g(hy,hm,hd);
+    if(!t)return{err:hd+' '+HM[hm-1]+' '+hy+' does not exist in the Umm al-Qura calendar. Check the day and month.'};
+    return{date:t,h:hd+' '+HM[hm-1]+' '+hy+' AH'};
+  }
+  const v=$(id).value;
+  if(!v)return{err:'pick'};
+  const d=new Date(v+'T00:00:00');
+  return{date:d,h:HLONG.format(d)};
+}
+document.querySelectorAll('input[name=edm]').forEach(r=>r.onchange=()=>{
+  const ivf=document.querySelector('input[name=edm]:checked').value==='ivf';
+  $('f-lmp').hidden=ivf;$('f-ivf').hidden=!ivf;
+});
+document.querySelectorAll('input[name=edc]').forEach(r=>r.onchange=()=>{
+  const h=hijriMode();
+  $('lmp').hidden=h;$('lmp-h').hidden=!h;$('etd').hidden=h;$('etd-h').hidden=!h;
+});
 $('b-edd').onclick=()=>{
-  const v=$('lmp').value,c=parseInt($('cyc').value)||28;
-  if(!v)return alert('Pick the LMP date first.');
-  const lmp=new Date(v+'T00:00:00');
-  const edd=new Date(lmp);edd.setDate(edd.getDate()+280+(c-28));
-  const today=new Date();today.setHours(0,0,0,0);
-  const ga=Math.floor((today-lmp-(c-28)*864e5)/864e5);
-  const w=Math.floor(ga/7),d=ga%7;
+  const ivf=document.querySelector('input[name=edm]:checked').value==='ivf';
   const opt={day:'numeric',month:'long',year:'numeric'};
+  const today=new Date();today.setHours(0,0,0,0);
+  let edd,ga,hint;
+  if(!ivf){
+    const f=fieldDate('lmp');
+    if(!f.date)return alert(f.err==='pick'?'Pick the LMP date first.':f.err);
+    const c=parseInt($('cyc').value)||28,lmp=f.date;
+    edd=new Date(lmp);edd.setDate(edd.getDate()+280+(c-28));
+    ga=Math.floor((today-lmp-(c-28)*864e5)/864e5);
+    hint='LMP '+lmp.toLocaleDateString('en-GB',opt)+' ('+f.h+'), cycle '+c+' days. If the dating scan differs, use the scan date.';
+  }else{
+    const f=fieldDate('etd');
+    if(!f.date)return alert(f.err==='pick'?'Pick the embryo transfer date first.':f.err);
+    const age=parseInt($('eage').value);
+    edd=new Date(f.date);edd.setDate(edd.getDate()+(266-age));
+    ga=(age+14)+Math.floor((today-f.date)/864e5);
+    hint='Day '+age+' embryo transferred '+f.date.toLocaleDateString('en-GB',opt)+' ('+f.h+'); gestational age at transfer '+Math.floor((age+14)/7)+'+'+((age+14)%7)+' weeks (embryo age + 14 days, ACOG CO 700).';
+  }
+  const w=Math.floor(ga/7),d=ga%7;
   let h='<span class="big">'+edd.toLocaleDateString('en-GB',opt)+'</span>';
-  if(ga>=0)h+='Gestation today: <b>'+w+'+'+d+' weeks</b><br>';
-  h+='<div class="hint">LMP '+lmp.toLocaleDateString('en-GB',opt)+', cycle '+c+' days. If the dating scan differs, use the scan date.</div>';
+  h+='<span class="pill" style="background:#0e8a7d">Hijri: '+HLONG.format(edd)+'</span>';
+  if(ga>=0)h+='<br>Gestation today: <b>'+w+'+'+d+' weeks</b>';
+  h+='<div class="hint">'+hint+' Hijri dates use the Umm al-Qura calendar.</div>';
   const r=$('r-edd');r.innerHTML=h;r.classList.add('show');
 };
 
