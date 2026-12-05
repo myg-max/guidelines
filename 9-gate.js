@@ -84,12 +84,13 @@ function showSignIn(note){
 function handle(r){
  if(r.token){LS.qb_tok=r.token;LS.qb_email=r.email||LS.qb_email;delete LS.qb_out}
  clearTimeout(pollT);
+ if(r.status==='free_end'){freeEnd(r);return}
  if(r.status==='active'){
   var plan=r.plan==='full'?'full':'free';
   LS.qb_okts=Date.now();LS.qb_plan=plan;LS.qb_exam=r.exam||LS.qb_exam||0;
   if(plan==='full'&&limited){if(reloadOnce())return}
   if(plan!=='full'&&!limited){if(reloadOnce())return}
-  unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});return;
+  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
   clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>Contact Dr. Mostafa ElGendy to renew for the next exam session.</p><button class="sec" id="gx">Use a different Gmail</button>'));
@@ -108,11 +109,59 @@ function checkMe(){
   else{['qb_tok','qb_email','qb_plan'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
   var okts=+LS.qb_okts||0;
-  if(tok()&&Date.now()-okts<GRACE&&!(LS.qb_plan==='full'&&+LS.qb_exam&&Date.now()>+LS.qb_exam)){unoverlay();acctBar({email:LS.qb_email||'',plan:LS.qb_plan==='full'?'full':'free',exam:+LS.qb_exam});return}
+  if(tok()&&Date.now()-okts<GRACE&&!(+LS[PF+'fexp']&&Date.now()>+LS[PF+'fexp'])&&!(LS.qb_plan==='full'&&+LS.qb_exam&&Date.now()>+LS.qb_exam)){unoverlay();acctBar({email:LS.qb_email||'',plan:LS.qb_plan==='full'?'full':'free',exam:+LS.qb_exam});return}
   overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
 }
+/* ---------- free trial allowance (per account, counted on the server) ---------- */
+var PF='qb_';
+var F={on:false,lim:{s:50,e:0},u:{s:{},e:{}},exp:0,all:false,sec:{s:false,e:false}};
+function hk(t){var h=5381;t=String(t||'');for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function cnt(k){return Object.keys(F.u[k]).length}
+function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s&&(F.lim.e===0||F.sec.e)}
+function pend(){try{return JSON.parse(LS[PF+'pend']||'[]')}catch(e){return []}}
+function setFree(r){
+ F.on=true;F.lim=r.lim||F.lim;F.exp=r.exp||0;F.u={s:{},e:{}};
+ ((r.used&&r.used.s)||[]).forEach(function(k){F.u.s[k]=1});((r.used&&r.used.e)||[]).forEach(function(k){F.u.e[k]=1});
+ pend().forEach(function(p){if(F.u[p[0]]&&cnt(p[0])<F.lim[p[0]])F.u[p[0]][p[1]]=1});
+ try{LS[PF+'fexp']=F.exp}catch(e){}
+ recalc();updBar();flush();
+}
+function daysLeft(){return F.exp?Math.max(0,Math.ceil((F.exp-Date.now())/864e5)):null}
+function updBar(){var n=$('#qblock');if(!n||!F.on)return;var d=daysLeft();
+ n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. To unlock the full bank, contact Dr. Mostafa ElGendy.'}
+function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'codeT',PF+'fexp'].forEach(function(k){LS.removeItem(k)});LS[PF+'out']=1;try{sessionStorage.removeItem(PF+'rl')}catch(x){}location.reload()}
+function lockScreen(kind,sect){
+ var msg=kind==='days'?'Your 7-day free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
+ var sw=(kind==='sect')?'<button id="gsw">'+(sect==='s'?'Go to EMQ':'Go to SBA')+'</button>':'';
+ overlay(head('<p>'+msg+'</p><p>To continue with the full bank, contact Dr. Mostafa ElGendy.</p>'+sw+'<button class="sec" id="gdf">Use a different Gmail</button>'));
+ var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
+ $('#gdf').onclick=signOutLocal;
+}
+function expired(){return !!(F.exp&&Date.now()>F.exp)}
+function guard(k){if(expired()){lockScreen('days');return false}if(F.all){lockScreen('quota');return false}if(F.sec[k]){lockScreen('sect',k);return false}return true}
+function post(k,id){
+ var t=tok();if(!t)return;
+ api('a=use&token='+encodeURIComponent(t)+'&k='+k+'&id='+encodeURIComponent(id)+'&d='+encodeURIComponent(devId())).then(function(r){
+  if(r&&r.ok){var q=pend().filter(function(p){return !(p[0]===k&&p[1]===id)});try{LS[PF+'pend']=JSON.stringify(q)}catch(e){}if(r.plan==='free')setFree(r)}
+  else throw 0;
+ }).catch(function(){var q=pend();q.push([k,id]);try{LS[PF+'pend']=JSON.stringify(q.slice(-60))}catch(e){}});
+}
+function flush(){var q=pend();if(!q.length||!tok())return;try{LS[PF+'pend']='[]'}catch(e){}q.slice(0,60).forEach(function(p){post(p[0],p[1])})}
+function rec(k,id){if(F.u[k][id])return true;if(!guard(k))return false;F.u[k][id]=1;recalc();updBar();post(k,id);return true}
+var hooked=false;
+function hook(){
+ if(hooked||!F.on)return;
+ if(document.readyState!=='complete'){window.addEventListener('load',hook);return}
+ hooked=true;
+ var oA=window.answer,oR=window.render,oEA=window.emqAnswer,oER=window.emqRenderStem;
+ if(oA)window.answer=function(c){var q;try{q=QUESTIONS[order[idx]]}catch(e){}if(q&&!answered&&F.on&&!rec('s',hk(q.q)))return;return oA.apply(this,arguments)};
+ if(oR)window.render=function(){if(F.on&&(expired()||F.all||F.sec.s)){guard('s');return}return oR.apply(this,arguments)};
+ if(oEA)window.emqAnswer=function(c){var st;try{st=emqCurrentTheme().stems[emqSO(emq.sessionThemes[emq.themePos],emq.stemIdx)]}catch(e){}if(st&&!emq.answered&&F.on&&F.lim.e>0&&!rec('e',hk(st.q)))return;return oEA.apply(this,arguments)};
+ if(oER)window.emqRenderStem=function(){if(F.on&&F.lim.e>0&&(expired()||F.all||F.sec.e)){guard('e');return}return oER.apply(this,arguments)};
+}
+function freeEnd(r){clearTimeout(pollT);F.on=false;lockScreen(r.reason==='days'?'days':'quota')}
 /* ---------- go ---------- */
 if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
 else{showChecking();checkMe()}
