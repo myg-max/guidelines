@@ -182,12 +182,13 @@ function h2g(hy,hm,hd){
   return null;
 }
 function hInputs(id){
+  const cy=hParts(new Date()).y;
   let s='<select id="'+id+'-d" aria-label="Hijri day">';
   for(let i=1;i<=30;i++)s+='<option value="'+i+'">'+i+'</option>';
   s+='</select><select id="'+id+'-m" aria-label="Hijri month">';
   HM.forEach((n,i)=>s+='<option value="'+(i+1)+'">'+n+'</option>');
   s+='</select><select id="'+id+'-y" aria-label="Hijri year">';
-  for(let y=1400;y<=1500;y++)s+='<option value="'+y+'"'+(y===1447?' selected':'')+'>'+y+'</option>';
+  for(let y=1400;y<=1500;y++)s+='<option value="'+y+'"'+(y===cy?' selected':'')+'>'+y+'</option>';
   return s+'</select>';
 }
 $('lmp-h').innerHTML=hInputs('lmp');$('etd-h').innerHTML=hInputs('etd');
@@ -232,10 +233,12 @@ $('b-edd').onclick=()=>{
     ga=(age+14)+Math.floor((today-f.date)/864e5);
     hint='Day '+age+' embryo transferred '+f.date.toLocaleDateString('en-GB',opt)+' ('+f.h+'); gestational age at transfer '+Math.floor((age+14)/7)+'+'+((age+14)%7)+' weeks (embryo age + 14 days, ACOG CO 700).';
   }
-  const w=Math.floor(ga/7),d=ga%7;
-  let h='<span class="big">'+edd.toLocaleDateString('en-GB',opt)+'</span>';
-  h+='<span class="pill" style="background:#0e8a7d">Hijri: '+hLong(edd)+'</span>';
-  if(ga>=0)h+='<br>Gestation today: <b>'+w+'+'+d+' weeks</b>';
+  const w=Math.floor(ga/7),d=ga%7,greg=edd.toLocaleDateString('en-GB',opt),hij=hLong(edd);
+  let h;
+  if(hijriMode())h='<span class="big">'+hij+'</span><span class="pill" style="background:#0e8a7d">Gregorian: '+greg+'</span>';
+  else h='<span class="big">'+greg+'</span><span class="pill" style="background:#0e8a7d">Hijri: '+hij+'</span>';
+  if(ga>=0&&ga<=294)h+='<br>Gestation today: <b>'+w+'+'+d+' weeks</b>';
+  else h+='<br><b>'+(ga>294?(ivf?'That transfer date is more than 42 weeks ago, check the date.':'That LMP is more than 42 weeks ago, check the date.'):'That date is in the future, check the date.')+'</b>';
   h+='<div class="hint">'+hint+' Hijri dates use the Umm al-Qura calendar.</div>';
   const r=$('r-edd');r.innerHTML=h;r.classList.add('show');
 };
