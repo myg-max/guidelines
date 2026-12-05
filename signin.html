@@ -106,7 +106,7 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
           main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">Your request has been sent to the admin. This page updates by itself when you are approved.</p>';
           poll();
         }else{
-          busy=false;st.textContent='Something went wrong. Try again.';
+          busy=false;st.textContent=(r&&r.error==='owner')?'This email uses Google sign-in. Close this page, go back to the app, and tap "Sign-in page did not open? Try the other way".':'Something went wrong. Try again.';
         }
       })
       .catch(function(){busy=false;st.textContent='No connection. Try again.'});
