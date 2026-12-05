@@ -22,8 +22,8 @@ button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;p
   <h1>Sign in</h1>
   <div class="by">Made by Dr. Mostafa ElGendy, MRCOG</div>
   <div id="main">
-    <p>This tool is private. Sign in with your Gmail to ask for access or to open your account.</p>
-    <input id="em" type="email" placeholder="name@gmail.com" autocomplete="email">
+    <p>This tool is private. Sign in with your email to ask for access or to open your account.</p>
+    <input id="em" type="email" placeholder="name@example.com" autocomplete="email">
     <button id="go">Sign in</button>
     <div class="st" id="st">New sign-ins are approved by Dr. Mostafa before access opens.</div>
   </div>
@@ -40,7 +40,7 @@ if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
   var go=function(){
     var v=(em.value||'').toLowerCase().trim();
     if(busy)return;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid Gmail address.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid email address.';return}
     busy=true;st.textContent='Signing in...';
     fetch(API+'?a=request&code='+encodeURIComponent(code)+'&email='+encodeURIComponent(v),{redirect:'follow'})
       .then(function(r){return r.json()})
