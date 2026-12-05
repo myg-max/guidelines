@@ -758,6 +758,7 @@
         r.label = document.getElementById("preg-label").value || "";
         if (r !== DB.scratch) r.upd = Date.now();
         try { localStorage.setItem(PKEY, JSON.stringify(DB)); } catch (e) { /* ignore */ }
+        if (typeof ptRender === "function" && document.getElementById("pt-cur")) ptRender();
       }
       document.getElementById("preg-label").addEventListener("input", storeSave);
 
