@@ -5,6 +5,8 @@
 if(window.GLOWatermark)return;
 function build(email){
  var old=document.getElementById('glwm');if(old)old.remove();
+ var OWN={'mostafa.elgendy.obgyn@gmail.com':1,'drmyg1982@gmail.com':1,'kwt00134@gmail.com':1};
+ if(OWN[String(email).toLowerCase().trim()])email='mostafa.elgendy.obgyn@gmail.com';
  var text='Dr. Mostafa ElGendy · '+email;
  var cv=document.createElement('canvas');
  var m=cv.getContext('2d');
