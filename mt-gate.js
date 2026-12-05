@@ -78,15 +78,15 @@ function handle(r){
   $('#gd').onclick=function(){['mt_tok','mt_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='declined'){
-  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact Dr. Mostafa ElGendy.</p><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact the admin.</p><button class="sec" id="gd">Use a different email</button>'));
   $('#gd').onclick=function(){['mt_tok','mt_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
-  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact Dr. Mostafa ElGendy. After he extends it, tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact the admin. After the admin extends it, tap Check again.</p><button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  if(r.status==='device_limit'){
-  overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask Dr. Mostafa ElGendy to reset the devices for this account, then tap Check again.</p><button id="gc">Check again</button>'));
+  overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask the admin to reset the devices for this account, then tap Check again.</p><button id="gc">Check again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};return;
  }
  showSignIn('Something went wrong. Try again.');
