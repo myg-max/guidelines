@@ -50,7 +50,7 @@ function showSignIn(note){
   +'<div class="gst" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
- var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code))};
+ var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0]))};
  $('#gs').onclick=openF;
  $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code))};
  var tries=0;
