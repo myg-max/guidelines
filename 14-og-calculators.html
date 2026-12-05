@@ -173,7 +173,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
 /* Hijri (Umm al-Qura) helpers — Intl islamic-umalqura is the reference implementation */
 const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];
 const HFMT=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
-const HLONG=new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'});
+function hLong(d){const p=hParts(d);return p.d+' '+HM[p.m-1]+' '+p.y+' AH';} /* own month names + AH: some phones render Intl islamic month/era names wrong (e.g. 'October ... BC') */
 function hParts(d){const o={};HFMT.formatToParts(d).forEach(p=>o[p.type]=p.value);return{y:+o.year,m:+o.month,d:+o.day};}
 function h2g(hy,hm,hd){
   const a=Date.UTC(622,6,16)/864e5+Math.round((hy-1)*354.367056+(hm-1)*29.530589+(hd-1));
@@ -202,7 +202,7 @@ function fieldDate(id){
   const v=$(id).value;
   if(!v)return{err:'pick'};
   const d=new Date(v+'T00:00:00');
-  return{date:d,h:HLONG.format(d)};
+  return{date:d,h:hLong(d)};
 }
 document.querySelectorAll('input[name=edm]').forEach(r=>r.onchange=()=>{
   const ivf=document.querySelector('input[name=edm]:checked').value==='ivf';
@@ -234,7 +234,7 @@ $('b-edd').onclick=()=>{
   }
   const w=Math.floor(ga/7),d=ga%7;
   let h='<span class="big">'+edd.toLocaleDateString('en-GB',opt)+'</span>';
-  h+='<span class="pill" style="background:#0e8a7d">Hijri: '+HLONG.format(edd)+'</span>';
+  h+='<span class="pill" style="background:#0e8a7d">Hijri: '+hLong(edd)+'</span>';
   if(ga>=0)h+='<br>Gestation today: <b>'+w+'+'+d+' weeks</b>';
   h+='<div class="hint">'+hint+' Hijri dates use the Umm al-Qura calendar.</div>';
   const r=$('r-edd');r.innerHTML=h;r.classList.add('show');
