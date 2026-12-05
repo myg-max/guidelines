@@ -6,6 +6,8 @@ var KEY="gl_oet_owner";
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function unlocked(){try{return !!OWNERS[localStorage.getItem(KEY)||""]}catch(e){return false}}
 if(unlocked())return;
+if("serviceWorker" in navigator){try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})})}catch(e){}}
+if(window.caches&&caches.keys){try{caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf("oet")===0)caches.delete(k)})})}catch(e){}}
 var NAME=document.title||"This tool";
 var st=document.createElement("style");
 st.textContent="#glclosed{position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}"
