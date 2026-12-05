@@ -100,6 +100,15 @@ function handle(r){
 }
 function checkMe(){
  if(!tok()){showSignIn();return}
+ var _okts=+LS[P+'okts']||0;
+ if(Date.now()-_okts<6*3600*1000){
+  unoverlay();acctBar({email:LS[P+'email']||''});
+  api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
+   if(r&&r.ok){try{LS[P+'okts']=Date.now();if(r.plan)LS[P+'plan']=r.plan;if(r.email)LS[P+'email']=r.email}catch(e){}return}
+   [P+'tok',P+'email',P+'plan',P+'exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.');
+  }).catch(function(){});
+  return;
+ }
  api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
   if(r&&r.ok){handle(r)}
   else{[P+'tok',P+'email',P+'plan',P+'exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.')}
