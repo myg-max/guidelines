@@ -48,7 +48,7 @@ function showSignIn(note){
  try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
  overlay(head('<p>This tool is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
-  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. New sign-ins are approved by Dr. Mostafa before access opens.')+'</div>'
+  +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Your request has been sent to the admin.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+'&ns='+encodeURIComponent(NS))};
