@@ -14,7 +14,7 @@ function flat0(k){
  if(k=="gtg"||k=="nice"||k=="cosrh"||k=="bashh"||k=="consent"){(D[k]||window.DATA[k]||[]).forEach(function(g){g.items.forEach(function(i){a.push({k:k,g:g.label,b:(k=="gtg"?"GTG "+i.num:i.num),t:i.title,s:i.archived?"Archived":"",u:i.url})})})}
  else if(k=="tog"){D.tog.slice().sort(function(x,y){return (y.year||0)-(x.year||0)}).forEach(function(i){a.push({k:k,g:i.year,b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
  else if(k=="sip"){D.sip.forEach(function(i){a.push({k:k,g:"",b:"SIP "+i.num,t:i.title,s:i.year||"",u:i.url})})}
- else{D.pil.forEach(function(i){a.push({k:k,g:"",b:"PIL",t:i.title,s:"Patient leaflet · RCOG",u:i.url})})}
+ else{D.pil.forEach(function(i){a.push({k:k,g:i.year,b:"PIL",t:i.title,s:"Patient leaflet · RCOG",u:i.url})})}
  return a}
 function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase();return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
 function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
