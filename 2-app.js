@@ -93,9 +93,9 @@ fetch(NEWS_URL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).
 if(!n||!n.text)return;var id=String(n.ts||n.text);
 try{if(localStorage.getItem("gl_news_hide")===id)return}catch(e){}
 var d=document.createElement("div");d.id="glnws";
-var s=document.createElement("span");s.textContent=String(n.text);
+var s=document.createElement("span");s.textContent="\u2728 "+String(n.text);
 var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Dismiss");b.textContent="×";
 b.onclick=function(){d.remove();try{localStorage.setItem("gl_news_hide",id)}catch(e){}};
-d.appendChild(s);d.appendChild(b);
+var dot=document.createElement("i");dot.className="glndot";d.appendChild(dot);d.appendChild(s);d.appendChild(b);
 document.body.insertBefore(d,document.body.firstChild);
 }).catch(function(){})})();
