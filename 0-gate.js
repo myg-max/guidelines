@@ -25,7 +25,7 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#glacct b{color:#12355B}#glacct a{color:#1B6F8A;text-decoration:none;font-weight:700}#glacct.warn{background:#FCEBD6;color:#8a4d0f}';
 document.head.appendChild(st);
 function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();return g}
-function wtMount(){if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}if(!$('#glgate .by'))return;var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/my-guidelines.mp4',poster:'/promo/my-guidelines.jpg',size:'big',sub:'Video'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var s=document.createElement('script');s.src='/watch-this.js';s.onload=go;document.head.appendChild(s)}else setTimeout(go,700)}
+function wtMount(){if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}if(!$('#glgate .by'))return;var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/my-guidelines.mp4',poster:'/promo/my-guidelines.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var s=document.createElement('script');s.src='/watch-this.js';s.onload=go;document.head.appendChild(s)}else setTimeout(go,700)}
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>My Guidelines</h1><div class="by">O&amp;G guidelines in one place · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
 /* ---------- account bar inside the app ---------- */
@@ -52,10 +52,11 @@ function showSignIn(note){
  overlay(head('<p>This app is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
-  ));
+  +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
  var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0]))};
  $('#gs').onclick=openF;
+ $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+'&app='+encodeURIComponent('My Guidelines')))};
  var tries=0;
  var poll=function(){
   if(done)return;tries++;
@@ -78,7 +79,8 @@ function handle(r){
  if(r.status==='pending'){
   overlay(head('<p>✅ Request received for<br><b>'+esc(r.email)+'</b></p><p>Your access opens here automatically within a few minutes. Keep this page open.</p><button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
-  $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
+  $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};
+  setTimeout(function(){if($('#gc')){checkMe()}},20000);return;
  }
  if(r.status==='declined'){
   overlay(head('<p>Access for <b>'+esc(r.email)+'</b> was not approved.</p><p>If you think this is a mistake, contact the admin.</p><button class="sec" id="gd">Use a different email</button>'));

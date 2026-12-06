@@ -88,14 +88,15 @@ if(/^[0-9a-f]{32}$/.test(apT)){
 var tries=0;
 function nextPoll(){if(++tries<450)setTimeout(poll,4000)}
 function poll(){
-  fetch(API+'?a=check&code='+encodeURIComponent(code)+(ns?'&ns='+ns:''),{redirect:'follow'})
+  fetch(API+'?a=check&code='+encodeURIComponent(code)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'})
     .then(function(r){return r.json()})
     .then(function(r){
       var s=r&&r.state,b=document.getElementById('back'),t=document.getElementById('bst');
       if(!b)return;
-      if(s==='active'){b.href=back;b.className='backbtn';b.removeAttribute('aria-disabled');b.textContent='Now you can open the app';t.textContent='Approved.';return}
+      if(s==='active'){if(r.token){lss('gl_tok',r.token);lss('gl_email',r.email||'')}b.href=back;b.className='backbtn';b.removeAttribute('aria-disabled');b.textContent='Now you can open the app';t.textContent='Approved.';return}
       if(s==='declined'){b.textContent='Not approved';t.textContent='This request was not approved.';return}
       if(s==='expired'){b.textContent='Access ended';t.textContent='Your access has ended. Use Contact us above.';return}
+      if(s==='pending'){b.textContent='Waiting for approval';t.textContent='Your request has been sent to the admin. This page updates by itself when you are approved.'}
       nextPoll();
     })
     .catch(nextPoll);
@@ -107,6 +108,7 @@ function lss(k,v){try{LS.setItem(k,v)}catch(e){}}
 function lsd(k){try{LS.removeItem(k)}catch(e){}}
 function rnd(n){var a=new Uint8Array(n),o='',c='abcdefghijklmnopqrstuvwxyz0123456789';crypto.getRandomValues(a);for(var i=0;i<n;i++)o+=c[a[i]%c.length];return o}
 function b64u(buf){var s='',u=new Uint8Array(buf);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function devId(){try{if(!lsg('gl_dev')){var a=crypto.getRandomValues(new Uint8Array(12));lss('gl_dev','d'+b64u(a))}}catch(e){if(!lsg('gl_dev'))lss('gl_dev','d'+rnd(16))}return lsg('gl_dev')}
 function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function devLabel(){var u=navigator.userAgent||'',m=u.match(/\(([^)]*)\)/);return (m?m[1]:'device').slice(0,70)}
 function bioAvail(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create)}
@@ -172,7 +174,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Request sent for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Waiting for approval</a><p class="st" id="bst">Your request has been sent to the admin. This page updates by itself when you are approved.</p>';
+          main.innerHTML='<p>&#9989; Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Checking&hellip;</a><p class="st" id="bst">This page updates by itself in a few seconds.</p>';
           poll();
         }else{
           if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent='Something went wrong. Try again.';
