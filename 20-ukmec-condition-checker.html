@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UKMEC 2025 Condition Checker | Dr. Mostafa ElGendy - MRCOG</title>
+<style>
+:root{--p:#7b2d6e;--p2:#a23b8f;--bg:#f7f1f6;--ink:#241a22;--mut:#6b5a68;--c1:#2e9e5b;--c2:#e2b200;--c3:#e8801a;--c4:#d3293a;--line:#e3d4df}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4}
+header{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:16px 16px 12px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;font-size:.85rem;opacity:.92}
+.wrap{max-width:1100px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:1rem;color:var(--p)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{display:flex;flex-direction:column;font-size:.78rem;color:var(--mut);gap:3px}
+input,select{font:inherit;padding:7px 8px;border:1px solid #cdb9c8;border-radius:8px;background:#fff;color:var(--ink)}
+input[type=number]{width:90px}
+.seg{display:inline-flex;border:1px solid var(--p);border-radius:9px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--p);padding:8px 14px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--p);color:#fff}
+button.act{border:0;background:var(--p);color:#fff;border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer}
+button.ghost{border:1px solid var(--p);background:#fff;color:var(--p);border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer}
+.grp{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.grp>summary{cursor:pointer;padding:9px 12px;font-weight:600;background:#f3e6f0;color:var(--p)}
+.grp .items{padding:6px 10px}
+.cond{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.cond:last-child{border:0}
+.cond input[type=checkbox]{width:18px;height:18px}
+.cond .nm{flex:1 1 220px}
+.cond select{max-width:100%;flex:1 1 260px}
+.pill{display:inline-block;min-width:26px;text-align:center;border-radius:7px;color:#fff;font-weight:700;padding:3px 6px}
+.k1{background:var(--c1)}.k2{background:var(--c2);color:#2b2200}.k3{background:var(--c3)}.k4{background:var(--c4)}.k0{background:#9a8a97}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);font-size:.9rem}
+th{background:#f3e6f0;color:var(--p);font-size:.78rem}
+td.l,th.l{text-align:left}
+.big td .pill{font-size:1.15rem;min-width:40px;padding:6px 8px}
+.sub{display:block;font-size:.7rem;color:var(--mut);margin-top:2px}
+.warn{border-left:5px solid var(--c3);background:#fff4e6;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.88rem}
+.warn.red{border-color:var(--c4);background:#fdecee}
+.info{border-left:5px solid var(--p2);background:#f8eef6;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.85rem}
+.legend span{margin-right:10px;font-size:.8rem}
+.small{font-size:.78rem;color:var(--mut)}
+a{color:var(--p)}
+footer{padding:14px;text-align:center;font-size:.8rem;color:var(--mut)}
+footer b{color:var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:#f3e6f0;color:var(--p);border-radius:20px;padding:3px 10px;font-size:.8rem}
+.chip i{cursor:pointer;margin-left:6px;font-style:normal;font-weight:700}
+.dr td,.dr th{text-align:left;vertical-align:top}
+#mat{table-layout:fixed;width:100%}#mat tr.badges td{height:50px;vertical-align:middle;border-bottom:0}#mat tr.subs td{vertical-align:top;font-size:.62rem;color:var(--mut);line-height:1.2;min-height:30px;height:34px}#mat .pill{font-size:1rem!important;min-width:30px!important;padding:5px 4px!important}#mat td,#mat th{padding:6px 2px}#mat .sub{font-size:.62rem;word-break:break-word;line-height:1.2}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--p);display:flex;justify-content:space-around;padding:5px 4px;font-size:.68rem;color:var(--mut)}
+#bar div{text-align:center}#bar .pill{display:block;margin-top:2px}
+
+.mgrp{margin-top:6px;font-weight:600;color:var(--p);font-size:.82rem}
+.mrow{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.mrow input{width:18px;height:18px;margin-top:2px}
+.mrow .src{font-size:.7rem;color:var(--mut)}
+#mat tr.lbl td{font-size:.7rem;color:var(--p);text-align:left;font-weight:700;padding:6px 2px 0;border:0;text-transform:uppercase}
+.ic{display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;color:#fff;font-weight:700;font-size:1.05rem}
+.ic0{background:var(--c1)}.ic1{background:var(--c3)}.ic2{background:var(--c4)}
+#bar .dflag{display:inline-block;font-size:.6rem;margin-top:1px;font-weight:700}
+.dcard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.dcard h3{margin:0 0 4px;font-size:.92rem;color:var(--p)}
+.dcard ul{margin:4px 0 4px 18px;padding:0;font-size:.85rem}
+.dm{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.dm span{border-radius:6px;padding:2px 7px;font-size:.74rem;color:#fff}
+.dm .e0{background:var(--c1)}.dm .e1{background:var(--c3)}.dm .e2{background:var(--c4)}
+</style>
+</head>
+<body>
+<script>var TG_NS="ukmec",TG_NAME="UKMEC Condition Checker";</script>
+<script src="/guidelines/t-gate.js"></script>
+<header>
+<h1>UKMEC 2025 Condition Checker</h1>
+<p>Contraception eligibility by condition. Based on UKMEC 2025 (CoSRH, December 2025). Dr. Mostafa ElGendy - MRCOG</p>
+</header>
+<div id="bar" class="noprint"></div>
+<div class="wrap">
+
+<div class="card noprint">
+<h2>1. Patient details</h2>
+<div class="row">
+<label class="f">Age (years)<input id="age" type="number" min="10" max="70" placeholder="e.g. 34"></label>
+<label class="f">BMI (kg/m²)<input id="bmi" type="number" min="12" max="80" step="0.1" placeholder="e.g. 27"></label>
+<div>
+<div class="small">Show category for</div>
+<div class="seg" id="modeSeg"><button data-m="I" class="on">Initiation</button><button data-m="C">Continuation</button></div>
+</div>
+</div>
+<div class="small" style="margin-top:6px">Initiation means starting the method or restarting it. Continuation means the condition develops in someone already using it. Only conditions where UKMEC gives different values for the two are affected (shown in small text under the number).</div>
+</div>
+
+<div class="card noprint">
+<h2>2. Postpartum</h2>
+<div class="row">
+<label class="f">Time since delivery
+<select id="pp">
+<option value="">Not postpartum</option>
+<option value="0">0 to 48 hours</option>
+<option value="1">48 hours to under 3 weeks</option>
+<option value="2">3 to under 4 weeks</option>
+<option value="3">4 to under 6 weeks</option>
+<option value="4">6 weeks to under 6 months</option>
+<option value="5">6 months or more</option>
+</select></label>
+<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ppvte" style="width:18px;height:18px"> Other VTE risk factors</label>
+<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ppbf" style="width:18px;height:18px"> Breastfeeding (primarily, if 6 weeks or more)</label>
+<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ppsep" style="width:18px;height:18px"> Postpartum sepsis</label>
+</div>
+<div class="small" style="margin-top:6px">Includes post-caesarean birth. IUD ratings use the 48 hour and 4 week cut-offs. Hormonal methods use the 3 week, 6 week and 6 month cut-offs. When breastfeeding is ticked the higher of the VTE-based and breastfeeding-based category is shown for each hormonal method.</div>
+</div>
+
+<div class="card noprint">
+<h2>3. Conditions</h2>
+<input id="search" type="search" placeholder="Search conditions (e.g. migraine, thrombosis, HIV)" style="width:100%">
+<div id="groups"></div>
+</div>
+
+<div class="card noprint" id="medcard">
+<h2>4. Medications (optional)</h2>
+<input id="msearch" type="search" placeholder="Search medications (e.g. carbamazepine, rifampicin, lamotrigine, efavirenz)" style="width:100%">
+<details class="grp" id="mdet"><summary>Show medication list</summary><div class="items" id="mlist"></div></details>
+<div class="small" style="margin-top:6px">Not listed? Check the BNF interactions checker and the Liverpool HIV Drug Interaction Checker.</div>
+</div>
+
+<div class="card" id="res">
+<h2>Result</h2>
+<div id="summary" class="small">Choose conditions above.</div>
+<div class="chips" id="chips"></div>
+<div id="warnings"></div>
+<div style="overflow-x:auto"><table class="big" id="mat"></table></div>
+<div class="legend" style="margin-top:8px">
+<span><b class="pill k1">1</b> No restriction</span>
+<span><b class="pill k2">2</b> Benefits generally outweigh risks</span>
+<span><b class="pill k3">3</b> Risks usually outweigh benefits</span>
+<span><b class="pill k4">4</b> Unacceptable risk</span>
+</div>
+<div class="small" style="margin-top:6px"><b>CHC</b> = combined pill, patch and vaginal ring. UKMEC gives one category for CHC; the patch and ring use the COC evidence, so they are not rated separately.</div>
+<div id="notes"></div>
+<div class="noprint row" style="margin-top:10px">
+<button class="ghost" onclick="clearAll()">Clear all</button>
+</div>
+</div>
+
+<div class="card">
+<h2>About drug interactions</h2>
+<div class="info">UKMEC categories rate safety, not effectiveness, and do not include drug interactions. The medication section above adds the FSRH CEU interaction advice for the drugs listed. <b>Not listed? Check the BNF interactions checker and the Liverpool HIV Drug Interaction Checker.</b> FSRH no longer publishes drug lists: the BNF and Liverpool checker are the current references.</div>
+<div class="small">Sources: <a href="https://www.cosrh.org/Common/Uploaded%20files/documents/drug-interactions-with-hormonal-contraception-5may2022.pdf" target="_blank" rel="noopener">FSRH CEU Drug Interactions with Hormonal Contraception (May 2022)</a> · <a href="https://www.cosrh.org/Common/Uploaded%20files/documents/hiv-drug-interactions-with-contraception-07feb2023.pdf" target="_blank" rel="noopener">FSRH CEU HIV ART and contraception (Feb 2023)</a> · <a href="https://www.hiv-druginteractions.org/checker" target="_blank" rel="noopener">Liverpool HIV checker</a> · <a href="https://www.nice.org.uk/bnf-uk-only" target="_blank" rel="noopener">BNF</a></div>
+</div>
+
+<div class="card">
+<h2>Sources</h2>
+<div class="small">
+<a href="https://www.cosrh.org/Common/Uploaded%20files/documents/UKMEC_2025_Summary_Tables.pdf" target="_blank" rel="noopener">UKMEC 2025 summary tables</a> ·
+<a href="https://cosrh.org/Common/Uploaded%20files/documents/UKMEC_2025.pdf" target="_blank" rel="noopener">UKMEC 2025 full guideline</a> ·
+<a href="https://www.cosrh.org/Common/Uploaded%20files/documents/UKMEC_2025_Whats_New.pdf" target="_blank" rel="noopener">What is new in 2025</a>
+</div>
+<div class="small" style="margin-top:8px">UKMEC recommendations are for contraceptive use only and may be off-label. Absence of a condition does not mean a method is safe. Rare conditions need specialist advice. This tool supports, and does not replace, clinical judgement and the full guideline.</div>
+</div>
+</div>
+<footer>Made by <b>Dr. Mostafa ElGendy - MRCOG</b></footer>
+
+<script>
+var M=["Cu-IUD","LNG-IUD","Implant","DMPA","POP","CHC"];
+// ratings: [Cu,LNG,IMP,DMPA,POP,CHC]; "a/b" = initiation/continuation; null = not rated
+var A1=[1,1,1,1,1,1];
+var G=[
+{g:"Personal characteristics and reproductive history",c:[
+ {id:"pab",n:"Post-abortion",o:[["First trimester",[1,1,1,1,1,1]],["Second trimester",[2,2,1,1,1,1]],["Post-abortion sepsis",[4,4,1,1,1,1]]]},
+ {id:"smk",n:"Smoking",cvd:1,o:[["Age under 35",[1,1,1,1,1,2]],["Age 35 or over, under 15 cigarettes/day",[1,1,1,1,1,3]],["Age 35 or over, 15 or more cigarettes/day",[1,1,1,1,1,4]],["Age 35 or over, stopped under 1 year ago",[1,1,1,1,1,3]],["Age 35 or over, stopped 1 year or more ago",[1,1,1,1,1,2],0]],note:"E-cigarettes are not rated (not enough evidence). Because the long-term cardiovascular risk is unknown, choose alternatives to CHC first."},
+ {id:"bar",n:"History of bariatric surgery",o:[["BMI under 30",[1,1,1,1,1,1]],["BMI 30 to 34.9",[1,1,1,1,1,2]],["BMI 35 or over",[1,1,1,2,1,3]]]},
+ {id:"org",n:"Organ transplant",o:[["Complicated (graft failure, rejection, cardiac allograft vasculopathy)",["3/2","3/2",2,2,2,3]],["Uncomplicated",[2,2,2,2,2,2]]]},
+ {id:"ect",n:"Past ectopic pregnancy",r:A1},
+ {id:"pel",n:"History of pelvic surgery",r:A1}
+]},
+{g:"Cardiovascular disease",c:[
+ {id:"mcvd",n:"Multiple risk factors for CVD (smoking, diabetes, hypertension, obesity, dyslipidaemia)",r:[1,2,2,3,2,3],note:"More than one risk factor means clinical judgement must be applied."},
+ {id:"htn",n:"Hypertension",cvd:1,o:[["Controlled hypertension",[1,1,1,2,1,3]],["Stage 1 (clinic 140-159/90-99, home 135-149/85-94)",[1,1,1,2,1,3]],["Stage 2 or 3 (clinic 160+/100+, home 150+/95+)",[1,1,1,2,1,4]],["Vascular disease",[1,2,2,3,2,4]]]},
+ {id:"hbp",n:"History of high BP during pregnancy",r:[1,1,1,1,1,2]},
+ {id:"ihd",n:"Current or past ischaemic heart disease",r:[1,"2/3","2/3",3,"2/3",4]},
+ {id:"str",n:"Stroke or TIA (includes arterial thrombosis, venous thrombosis, intracerebral haemorrhage)",r:[1,2,"2/3",3,"2/3",4],note:"UKMEC 2025: LNG-IUD is now category 2 for both initiation and continuation (the old continuation category 3 was removed)."},
+ {id:"dys",n:"Known dyslipidaemias",cvd:1,r:[1,2,2,2,2,2]}
+]},
+{g:"Venous thromboembolism",c:[
+ {id:"vte",n:"History of VTE or current VTE (on anticoagulants)",vte:1,r:[1,2,2,3,2,4]},
+ {id:"fvt",n:"Family history of VTE (first degree relative)",vte:1,r:[1,1,1,2,1,3],note:"A family history of unprovoked VTE is a stronger risk factor than provoked VTE."},
+ {id:"sur",n:"Major surgery",vte:1,r:[1,1,2,"3/2",2,4]},
+ {id:"imm",n:"Immobility (e.g. wheelchair use, chronic conditions)",vte:1,r:[1,1,1,2,1,3]},
+ {id:"mvt",n:"Multiple risk factors for VTE (e.g. cancer, high BMI, thrombotic or inflammatory disorders)",r:[1,1,1,3,1,4],note:"More than one risk factor means clinical judgement must be applied."},
+ {id:"var",n:"Varicose veins",r:A1},
+ {id:"svt",n:"Superficial venous thrombosis",r:[1,1,1,2,1,2]},
+ {id:"thr",n:"Known thrombogenic mutation (factor V Leiden, prothrombin, protein S, protein C, antithrombin deficiency)",vte:1,r:[1,2,2,3,2,4]},
+ {id:"apl",n:"Positive antiphospholipid antibodies (with or without SLE)",vte:1,r:[1,2,2,3,2,4]}
+]},
+{g:"Heart and rhythm",c:[
+ {id:"vhd",n:"Valvular and congenital heart disease",o:[["Uncomplicated",[1,1,1,1,1,2]],["Complicated (e.g. pulmonary hypertension, history of subacute bacterial endocarditis)",[2,2,1,1,1,4]]]},
+ {id:"cmy",n:"Cardiomyopathy",o:[["Normal cardiac function",[1,1,1,1,1,2]],["Impaired cardiac function",[2,2,2,2,2,4]]]},
+ {id:"af",n:"Atrial fibrillation",r:[1,2,2,2,2,4]},
+ {id:"qt",n:"Known long QT syndrome",r:["3/1","3/1",1,2,1,2]}
+]},
+{g:"Neurological and mental health",c:[
+ {id:"hed",n:"Headache and migraine",o:[["Non-migrainous headache (mild or severe)",[1,1,1,1,1,"1/2"]],["Migraine without aura, any age",[1,2,2,2,"1/2","2/3"]],["Migraine with aura, any age",[1,2,2,2,2,4]],["History of migraine with aura, 5 or more years ago",[1,2,2,2,2,3]]]},
+ {id:"iih",n:"Idiopathic intracranial hypertension (IIH)",r:[1,1,1,1,1,2]},
+ {id:"epi",n:"Epilepsy",r:A1,note:"Some anti-epileptic drugs reduce the effect of hormonal contraception. See the drug interactions section."},
+ {id:"ms",n:"Multiple sclerosis",o:[["With prolonged immobility",[1,1,1,2,1,3]],["Without prolonged immobility",[1,1,1,2,1,1]]]},
+ {id:"mood",n:"Anxiety and mood disorders",info:"UKMEC 2025 gives no categories. Evidence is not consistent that hormonal methods worsen or improve these conditions. Counsel the person, advise them to monitor their mood, and arrange follow-up if it worsens."}
+]},
+{g:"Breast and reproductive tract",c:[
+ {id:"vbp",n:"Vaginal bleeding patterns",o:[["Irregular pattern without heavy bleeding",[1,1,2,2,2,1]],["Heavy or prolonged bleeding (regular or irregular)",[2,"1/2",2,2,2,1]]]},
+ {id:"uvb",n:"Unexplained vaginal bleeding (suspicious for serious condition), before evaluation",r:["4/2","4/2",3,3,2,2]},
+ {id:"end",n:"Endometriosis",r:[2,1,1,1,1,1]},
+ {id:"ben",n:"Benign ovarian tumours (including cysts)",r:A1},
+ {id:"dys2",n:"Severe dysmenorrhoea",r:[2,1,1,1,1,1]},
+ {id:"gtd",n:"Gestational trophoblastic disease",o:[["Undetectable hCG",[1,1,1,1,1,1]],["Decreasing hCG",[3,3,1,1,1,1]],["Persistently elevated hCG or malignant disease",[4,4,1,1,1,1]]]},
+ {id:"ect2",n:"Cervical ectropion",r:A1},
+ {id:"cin",n:"Cervical intraepithelial neoplasia (CIN), includes high-risk HPV",r:[1,2,1,2,1,2]},
+ {id:"cca",n:"Cervical cancer",o:[["Awaiting treatment",["4/2","4/2",2,2,1,2]],["Radical trachelectomy",[3,3,2,2,1,2]]]},
+ {id:"brm",n:"Breast conditions",o:[["Undiagnosed mass or breast symptoms",[1,2,2,2,2,"3/2"]],["Benign breast conditions",[1,1,1,1,1,1]],["Family history of breast cancer",[1,1,1,1,1,1]],["Carrier of high-risk gene mutation (e.g. BRCA1/BRCA2)",[1,2,2,2,2,3]]]},
+ {id:"bca",n:"Breast cancer",o:[["Current (any current systemic treatment, including tamoxifen and aromatase inhibitors)",[1,4,4,4,4,4]],["Past (treatment completed)",[1,3,3,3,3,3]]],note:"Hormonal contraception should generally be avoided after any breast cancer, whatever the receptor status. Use CoSRH guidance on contraception after breast cancer."},
+ {id:"ova",n:"Ovarian cancer (epithelial). BRCA carriers: see breast conditions",r:[1,1,1,2,1,2]},
+ {id:"enc",n:"Endometrial cancer",r:["4/2","4/2",1,2,1,2]},
+ {id:"fib",n:"Uterine fibroids",o:[["Without distortion of the uterine cavity",[1,1,1,1,1,1]],["With distortion of the uterine cavity",[3,3,1,1,1,1]]]},
+ {id:"ana",n:"Anatomical abnormalities",o:[["Distorted uterine cavity",[3,3,null,null,null,null]],["Other abnormalities",[2,2,null,null,null,null]]]},
+ {id:"pid",n:"Pelvic inflammatory disease",o:[["Past PID (no current STI risk factor)",[1,1,1,1,1,1]],["Current PID",["4/2","4/2",1,1,1,1]]]}
+]},
+{g:"Infections",c:[
+ {id:"sti",n:"Sexually transmitted infections",o:[["Chlamydia, gonorrhoea or M. genitalium, with symptoms or signs",["4/2","4/2",1,1,1,1]],["Chlamydia, gonorrhoea or M. genitalium, without symptoms or signs",["3/2","3/2",1,1,1,1]],["Other current STI (excluding HIV and hepatitis)",[2,2,1,1,1,1]],["Current vaginitis including TV and BV",[2,2,1,1,1,1]]]},
+ {id:"hiv",n:"HIV",o:[["High risk for HIV",[1,1,1,1,1,1]],["Living with HIV, clinically well on treatment",[2,2,1,1,1,1]],["Living with HIV, clinically unwell and not on treatment",["3/2","3/2",1,1,1,1]]],note:"For people taking HIV medicines or PrEP, see the drug interactions section. There may be bone density issues with DMPA plus tenofovir."},
+ {id:"tb",n:"Tuberculosis",o:[["Non-pelvic",[1,1,1,1,1,1]],["Pelvic",["4/3","4/3",1,1,1,1]]]}
+]},
+{g:"Endocrine and renal",c:[
+ {id:"dm",n:"Diabetes",cvd:1,o:[["History of gestational diabetes",[1,1,1,1,1,1],0],["Non-vascular disease, non-insulin dependent",[1,2,2,2,2,2]],["Non-vascular disease, insulin dependent",[1,2,2,2,2,2]],["Nephropathy, retinopathy or neuropathy",[1,2,2,2,2,3]],["Other vascular disease",[1,2,2,2,2,3]]]},
+ {id:"thy",n:"Thyroid disorders (simple goitre, hyperthyroid, hypothyroid)",r:A1},
+ {id:"ckd",n:"Chronic kidney disease",o:[["Current nephrotic syndrome",[2,2,2,3,2,4]],["Haemodialysis",[2,2,2,3,2,4]],["Peritoneal dialysis",[2,2,2,3,2,4]]],note:"POP rating excludes drospirenone, which must not be used in severe renal insufficiency or acute renal failure and needs caution if hyperkalaemia is a risk. CKD raises VTE risk, so CHC is not suitable. Consider bone health with DMPA."}
+]},
+{g:"Gastrointestinal and liver",c:[
+ {id:"gb",n:"Gallbladder disease",o:[["Symptomatic, treated by cholecystectomy",[1,2,2,2,2,2]],["Symptomatic, medically treated",[1,2,2,2,2,3]],["Symptomatic, current",[1,2,2,2,2,3]],["Asymptomatic",[1,2,2,2,2,2]]]},
+ {id:"cho",n:"History of cholestasis",o:[["Pregnancy related",[1,1,1,1,1,2]],["Past COC related",[1,2,2,2,2,3]]]},
+ {id:"hep",n:"Viral hepatitis",o:[["Acute or flare",[1,1,1,1,1,"3/2"]],["Carrier",[1,1,1,1,1,1]],["Chronic",[1,1,1,1,1,1]]]},
+ {id:"cir",n:"Cirrhosis",o:[["Mild (compensated, no complications)",[1,1,1,1,1,1]],["Severe (decompensated)",[1,3,3,3,3,4]]]},
+ {id:"liv",n:"Liver tumours",o:[["Benign: focal nodular hyperplasia",[1,2,2,2,2,2]],["Benign: hepatocellular adenoma",[1,3,3,3,3,4]],["Malignant (hepatocellular carcinoma)",[1,3,3,3,3,4]]]},
+ {id:"ibd",n:"Inflammatory bowel disease (Crohn's, ulcerative colitis)",r:[1,1,1,2,2,2]}
+]},
+{g:"Blood and rheumatic disease",c:[
+ {id:"thal",n:"Thalassaemia",r:[2,1,1,1,1,1]},
+ {id:"scd",n:"Sickle cell disease",r:[2,1,1,2,1,2]},
+ {id:"sct",n:"Sickle cell trait",info:"UKMEC 2025 gives no categories (not enough evidence). VTE risk is slightly raised, so choose alternatives to CHC first."},
+ {id:"ida",n:"Iron deficiency anaemia",r:[2,1,1,1,1,1]},
+ {id:"ra",n:"Rheumatoid arthritis",r:[1,2,2,2,2,2]},
+ {id:"sle",n:"SLE without antiphospholipid antibodies",r:[1,2,2,2,2,2]}
+]}
+];
+var ST={mode:"I",sel:{}}; // sel[id]=optionIndex or 0
+var byId={};G.forEach(function(g){g.c.forEach(function(c){byId[c.id]=c;});});
+
+function parse(v){ if(v===null||v===undefined) return null; if(typeof v==="string"){var p=v.split("/");return{I:+p[0],C:+p[1]};} return{I:v,C:v}; }
+function val(v,mode){var p=parse(v);return p?p[mode]:null;}
+function other(v,mode){var p=parse(v);if(!p||p.I===p.C)return null;return mode==="I"?p.C:p.I;}
+
+function ageRow(age){
+ if(!age) return null;
+ var cu=age<20?2:1;
+ var dm=age<18?2:(age<=45?1:2);
+ var chc=age<40?1:(age<=50?2:null);
+ return {r:[cu,cu,1,dm,1,chc],label:"Age "+age};
+}
+function bmiRow(b){
+ if(!b) return null;
+ if(b>=35) return {r:[1,1,1,2,1,3],label:"BMI "+b+" (35 or over)",flag:1};
+ if(b>=30) return {r:[1,1,1,1,1,2],label:"BMI "+b+" (30 to 34.9)",flag:1};
+ return null;
+}
+function ppRow(){
+ var t=document.getElementById("pp").value;
+ if(t==="") return null;
+ t=+t;
+ var vte=document.getElementById("ppvte").checked,bf=document.getElementById("ppbf").checked,sep=document.getElementById("ppsep").checked;
+ var iud;
+ if(sep) iud=4; else if(t===0) iud=1; else if(t<=2) iud=3; else iud=1;
+ var h; // IMP,DMPA,POP,CHC
+ if(t<=1) h=vte?[1,3,1,4]:[1,2,1,3];
+ else if(t<=3) h=vte?[1,3,1,3]:[1,1,1,2];
+ else h=[1,1,1,1];
+ if(bf){
+  var b;
+  // breastfeeding table: 0 to <6 weeks postpartum = 1,2,1,4 ; 6w to <6m = 1,1,1,2 ; 6m+ = 1,1,1,1
+  if(t<=3) b=[1,2,1,4]; else if(t===4) b=[1,1,1,2]; else b=[1,1,1,1];
+  h=h.map(function(x,i){return Math.max(x,b[i]);});
+ }
+ var lab=["0 to 48 hours","48 hours to under 3 weeks","3 to under 4 weeks","4 to under 6 weeks","6 weeks to under 6 months","6 months or more"][t];
+ return {r:[iud,iud,h[0],h[1],h[2],h[3]],label:"Postpartum "+lab+(vte?", other VTE risk factors":"")+(bf?", breastfeeding":"")+(sep?", sepsis":"")};
+}
+
+function items(){
+ var out=[];
+ var a=ageRow(+document.getElementById("age").value); if(a) out.push({n:a.label,r:a.r,auto:1});
+ var b=bmiRow(+document.getElementById("bmi").value); if(b) out.push({n:b.label,r:b.r,auto:1,cvd:1,vte:1});
+ var p=ppRow(); if(p) out.push({n:p.label,r:p.r,auto:1});
+ Object.keys(ST.sel).forEach(function(id){
+  var c=byId[id]; if(!c) return;
+  if(c.o){var o=c.o[ST.sel[id]]; out.push({n:c.n+": "+o[0],r:o[1],cvd:c.cvd&&(o[2]===undefined),vte:c.vte,id:id,note:c.note});}
+  else if(c.info){out.push({n:c.n,r:null,info:c.info,id:id});}
+  else out.push({n:c.n,r:c.r,cvd:c.cvd,vte:c.vte,id:id,note:c.note});
+ });
+ return out;
+}
+
+function cls(v){return v===null?"k0":"k"+v;}
+function render(){
+ var its=items(),mode=ST.mode;
+ var rated=[0,0,0,0,0,0],fin=[0,0,0,0,0,0],cnt2=[0,0,0,0,0,0],cnt3=[0,0,0,0,0,0],na=[0,0,0,0,0,0],oth=[null,null,null,null,null,null],drv=[[],[],[],[],[],[]];
+ // multiple risk floors
+ var ncvd=0,nvte=0,vcv=[],vvt=[];
+ var sels=its.filter(function(x){return x.r;});
+ sels.forEach(function(x){
+  if(x.cvd){ncvd++;vcv.push(x.n);} if(x.vte){nvte++;vvt.push(x.n);}
+ });
+ var floors=[];
+ if(ncvd>=2) floors.push({t:"Multiple risk factors for CVD",r:byId.mcvd.r});
+ if(nvte>=2) floors.push({t:"Multiple risk factors for VTE",r:byId.mvt.r});
+ var all=sels.slice();
+ floors.forEach(function(f){all.push({n:f.t+" (applied automatically)",r:f.r,floor:1});});
+ all.forEach(function(x){
+  for(var i=0;i<6;i++){
+   var v=val(x.r[i],mode);
+   if(v===null){ continue; }
+   rated[i]=1;
+   if(v>fin[i]){fin[i]=v;drv[i]=[x.n];} else if(v===fin[i]&&v>1) drv[i].push(x.n);
+   var o=other(x.r[i],mode); if(o!==null){ x["o"+i]=o; }
+   if(v===2&&!x.floor) cnt2[i]++;
+   if(v===3&&!x.floor) cnt3[i]++;
+  }
+ });
+ // other-mode value: recompute with other mode
+ var om=mode==="I"?"C":"I", fo=[0,0,0,0,0,0];
+ all.forEach(function(x){for(var i=0;i<6;i++){var v=val(x.r[i],om);if(v!==null&&v>fo[i])fo[i]=v;}});
+ var h='<tr><th class="l">Method</th>';
+ var t='';
+ var mat=document.getElementById("mat");
+ var head='<tr>'+M.map(function(m,i){return '<th>'+(i===5?"CHC<br><span class='small'>all types</span>":m)+'</th>';}).join('')+'</tr>';
+var cc=fin.map(function(v,i){
+   var ageNA=(i===5&&all.some(function(x){return x.auto&&x.n.indexOf("Age")===0&&x.r[5]===null;}));
+   if(ageNA&&!rated[5]) return ['<span class="pill k0">NR</span>','not rated at this age'];
+   var ageSub=(ageNA&&rated[5])?'age over 50 not rated, other conditions apply':'';
+   if(!all.length||!rated[i]) return ['<span class="pill k0">-</span>',its.length?'not rated':''];
+   var sub=(fo[i]&&fo[i]!==v?(om==="I"?"init.":"cont.")+' '+fo[i]:'');
+   if(ageSub) sub+=(sub?'<br>':'')+ageSub;
+   return ['<span class="pill '+cls(v||1)+'">'+v+'</span>',sub];
+ });
+ var cells='<tr class="badges">'+cc.map(function(c){return '<td>'+c[0]+'</td>';}).join('')+'</tr><tr class="subs">'+cc.map(function(c){return '<td class="sub2">'+c[1]+'</td>';}).join('')+'</tr>';
+ mat.innerHTML=head+cells;
+ document.getElementById('bar').innerHTML=M.map(function(m,i){var ok=all.length&&rated[i];return '<div>'+m+'<span class="pill '+(ok?cls(fin[i]):'k0')+'">'+(ok?fin[i]:'-')+'</span></div>';}).join('');
+ // chips
+ var ch=document.getElementById("chips");
+ ch.innerHTML=its.map(function(x){return '<span class="chip">'+x.n+(x.id?'<i onclick="rm(\''+x.id+'\')" title="remove">x</i>':'')+'</span>';}).join('');
+ var onlyInfo=its.length&&!all.length;
+ document.getElementById("summary").textContent=onlyInfo?"The selected condition has no UKMEC 2025 categories (not rated). See the note below.":its.length?("Category shown for "+(mode==="I"?"initiation":"continuation")+". The highest category across all selected conditions applies to each method."):"Choose conditions above.";
+ // warnings
+ var w='';
+ if(ncvd>=2) w+='<div class="warn red"><b>Multiple CVD risk factors:</b> '+vcv.join("; ")+'. The UKMEC row "multiple risk factors for CVD" (Cu-IUD 1, LNG-IUD 2, implant 2, DMPA 3, POP 2, CHC 3) was applied as a minimum. Clinical judgement must be applied. The automatic count covers listed conditions only; check other risk factors yourself (postpartum, IBD, SCD, cancer, SLE, immobility).</div>';
+ if(nvte>=2) w+='<div class="warn red"><b>Multiple VTE risk factors:</b> '+vvt.join("; ")+'. The UKMEC row "multiple risk factors for VTE" (DMPA 3, CHC 4, others 1) was applied as a minimum. Clinical judgement must be applied. The automatic count covers listed conditions only; check other risk factors yourself (postpartum, IBD, SCD, cancer, SLE, immobility).</div>';
+ var m2=[],m3=[];
+ for(var i=0;i<6;i++){ if(cnt2[i]>=2) m2.push(M[i]); if(cnt3[i]>=2) m3.push(M[i]); }
+ if(m3.length) w+='<div class="warn red"><b>More than one category 3 condition for:</b> '+m3.join(", ")+'. Using the method may pose an unacceptable risk. Use clinical judgement and consider specialist advice.</div>';
+ if(m2.length) w+='<div class="warn"><b>More than one category 2 condition for:</b> '+m2.join(", ")+'. Check whether these relate to the same risk; if so, cumulative risk may apply.</div>';
+ if(sels.some(function(x){return x.r&&x.r.some(function(r,i){return r===null;});})&&sels.some(function(x){return x.id==="ana";})) w+='<div class="info">Anatomical abnormalities are only rated for the IUDs. Hormonal methods have no rating.</div>';
+ document.getElementById("warnings").innerHTML=w;
+ // notes
+ var nt='',seen={};
+ its.forEach(function(x){ if(x.info&&!seen[x.id]){seen[x.id]=1;nt+='<div class="info"><b>'+x.n+':</b> '+x.info+'</div>';} if(x.note&&!seen[x.id]){seen[x.id]=1;nt+='<div class="info"><b>'+x.n+':</b> '+x.note+'</div>';} });
+ var ar=its.filter(function(x){return x.auto&&x.n.indexOf("Age")===0&&x.r[5]===null;});
+ if(ar.length) nt+='<div class="info"><b>Age over 50:</b> UKMEC 2025 does not give a CHC category above 50. CoSRH advises switching from CHC at 50. See the CoSRH combined contraception guideline.</div>';
+ if(its.length>0){
+  var dd=[];
+  for(var i=0;i<6;i++){ if(fin[i]>=3) dd.push(M[i]+" (category "+fin[i]+": "+drv[i].slice(0,3).join("; ")+")"); }
+  if(dd.length) nt+='<div class="info"><b>Category 3 or 4 because of:</b> '+dd.join("<br>")+'</div>';
+ }
+ nt+='<div class="info"><b>Drug interactions are not included in these categories.</b> Check the drug interactions section below before choosing a method.</div>';
+ document.getElementById("notes").innerHTML=nt;
+ if(typeof renderMeds==="function") renderMeds(fin,rated);
+}
+function rm(id){delete ST.sel[id];buildGroups();render();}
+function clearAll(){ST.sel={};ST.meds={};buildMeds();document.getElementById("age").value="";document.getElementById("bmi").value="";document.getElementById("pp").value="";["ppvte","ppbf","ppsep"].forEach(function(i){document.getElementById(i).checked=false;});buildGroups();render();}
+function buildGroups(){
+ var q=document.getElementById("search").value.toLowerCase().trim();
+ var h='';
+ G.forEach(function(g,gi){
+  var rows='';
+  g.c.forEach(function(c){
+   var text=(c.n+" "+(c.o?c.o.map(function(o){return o[0];}).join(" "):"")).toLowerCase();
+   if(q&&text.indexOf(q)<0) return;
+   var on=ST.sel.hasOwnProperty(c.id);
+   rows+='<div class="cond"><input type="checkbox" '+(on?'checked':'')+' onchange="tog(\''+c.id+'\',this.checked,this)"><span class="nm">'+c.n+'</span>';
+   if(c.o){ rows+='<select class="sel" '+(on?'':'disabled')+' onchange="opt(\''+c.id+'\',this.value)">'+c.o.map(function(o,oi){return '<option value="'+oi+'" '+(on&&ST.sel[c.id]==oi?'selected':'')+'>'+o[0]+'</option>';}).join('')+'</select>'; }
+   rows+='</div>';
+  });
+  if(rows) h+='<details class="grp" '+(q?'open':'')+'><summary>'+g.g+'</summary><div class="items">'+rows+'</div></details>';
+ });
+ document.getElementById("groups").innerHTML=h||'<div class="small">No match.</div>';
+}
+function tog(id,on,el){ if(on) ST.sel[id]=0; else delete ST.sel[id]; var r=el.closest('.cond'); var se=r&&r.querySelector('select'); if(se){se.disabled=!on; if(on)se.selectedIndex=0;} render(); }
+function opt(id,v){ST.sel[id]=+v;render();}
+function keepOpen(id){
+ G.forEach(function(g,gi){ if(g.c.some(function(c){return c.id===id;})){ var d=document.querySelectorAll("#groups details")[0]; }});
+}
+document.getElementById("search").addEventListener("input",buildGroups);
+["age","bmi","pp","ppvte","ppbf","ppsep"].forEach(function(i){document.getElementById(i).addEventListener("input",render);document.getElementById(i).addEventListener("change",render);});
+document.querySelectorAll("#modeSeg button").forEach(function(b){b.onclick=function(){ST.mode=b.dataset.m;document.querySelectorAll("#modeSeg button").forEach(function(x){x.classList.toggle("on",x===b);});render();};});
+
+// ---- Medications. eff = [Cu,LNG,IMP,DMPA,POP,CHC]; 0 none expected, 1 caution, 2 avoid/known interaction
+var S1="FSRH CEU Drug Interactions (May 2022)",S2="FSRH CEU HIV ART and contraception (Feb 2023)",S3="UKMEC 2025 note";
+var CLS=" Drug-class membership is not itemised in the FSRH 2022 document: confirm in the BNF.";
+var IND_ADV=["Offer a method that is unaffected by the inducer: Cu-IUD, LNG-IUD or DMPA (if medically eligible).","CHC, POP and implant: use not advised during use of the inducer and for 28 days after stopping it. Do not use two POPs or two implants together.","Short-term users (under 2 months) may choose to continue their existing method with reliable condoms during use and for 28 days after stopping (not advised with a teratogen).","If the drug is a teratogen or potential teratogen: use Cu-IUD, LNG-IUD or DMPA PLUS condoms (DMPA is shown as caution for the known teratogenic inducers for this reason); CHC, POP and implant are not recommended (FSRH section 8; check UKTIS)."];
+var IND_EC="Emergency contraception: oral EC could be less effective. Offer a Cu-IUD if indicated. If unsuitable, LNG 3 mg (double dose, within 96 hours) or UPA 30 mg (single dose, no double dose) can be offered, with advice that effectiveness is unknown.";
+var CHC2="CHC only in exceptional circumstances, when no alternative is acceptable: two monophasic EE pills totalling 50 micrograms EE (30 + 20), continuous or tricycled with a 4-day break. Effectiveness is not guaranteed and thrombosis risk may rise. Not for rifampicin/rifabutin. Not two patches or two rings.";
+var DR=[
+{g:"Enzyme inducers",id:"cbz",n:"Carbamazepine",e:[0,0,2,1,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"pht",n:"Phenytoin",e:[0,0,2,1,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"pb",n:"Phenobarbital",e:[0,0,2,1,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"prm",n:"Primidone",e:[0,0,2,1,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"oxc",n:"Oxcarbazepine",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"esl",n:"Eslicarbazepine",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"tpm",n:"Topiramate (any dose)",e:[0,0,2,1,2,2],src:S1+" (FAQ: treat as a potential enzyme inducer at any dose).",adv:["FSRH suggests erring on the side of caution and treating topiramate as a potential enzyme inducer regardless of dose, because it is a teratogen.","Recommended options with topiramate: Cu-IUD, LNG-IUD, or DMPA plus condoms.","CHC, POP and implant not advised during use and for 28 days after stopping."],ec:IND_EC},
+{g:"Enzyme inducers",id:"rif",n:"Rifampicin (potent inducer)",e:[0,0,2,0,2,2],src:S1+" (named as a potent inducer).",adv:IND_ADV,ec:IND_EC},
+{g:"Enzyme inducers",id:"rbt",n:"Rifabutin (potent inducer)",e:[0,0,2,0,2,2],src:S1+" (named as a potent inducer).",adv:IND_ADV,ec:IND_EC},
+{g:"Enzyme inducers",id:"sjw",n:"St John's wort",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"mod",n:"Modafinil",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"prp",n:"Perampanel",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"rfn",n:"Rufinamide",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"fph",n:"Fosphenytoin",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"bos",n:"Bosentan",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV.concat([CHC2]),ec:IND_EC},
+{g:"Enzyme inducers",id:"apt",n:"Aprepitant / fosaprepitant",e:[0,0,2,0,2,2],src:S1+". Class member."+CLS,adv:IND_ADV,ec:IND_EC},
+{g:"Enzyme inducers",id:"cnb",n:"Cenobamate",e:[0,0,1,0,1,1],src:"Not in FSRH 2022. BNF advises additional precautions: confirm in the BNF.",adv:["Not itemised in the FSRH 2022 guidance. BNF advises additional contraceptive precautions with oral hormonal methods and the implant. Check the BNF interactions checker for the exact advice.","Cu-IUD, LNG-IUD and DMPA are the methods not affected by enzyme inducers (FSRH)."]},
+{g:"Enzyme inducers",id:"ter-ind",n:"Other teratogenic drug that is an enzyme inducer (or any inducer also taken)",e:[0,0,2,1,2,2],src:S1+" section 8.",adv:["Use Cu-IUD, LNG-IUD or DMPA PLUS condoms. CHC, POP and implant are not recommended.","A pregnancy prevention plan should be in place. See UKTIS and MHRA guidance."],ec:IND_EC},
+{g:"HIV and antiretrovirals",id:"efv",n:"Efavirenz",e:[0,0,2,0,2,2],src:S2,adv:["Contraceptive effectiveness of CHC, POP and implant could be reduced. Use not advised with CHC, POP or implant, during efavirenz use and for 28 days after stopping (enzyme-induction effect; section 4 of the FSRH 2022 guidance). Always advise an unaffected method: Cu-IUD, LNG-IUD or DMPA.","Implant: only if IUD and DMPA are not acceptable, after informed discussion. Effectiveness is reduced and additional condoms are advised. Not two implants.","CHC: only in exceptional circumstances, two monophasic EE pills totalling 50 micrograms EE (30 + 20), continuous or tricycled with a 4-day break; thrombosis risk may rise. Not two POPs.","DMPA: effectiveness is considered unaffected. Two pharmacokinetic studies suggest sub-therapeutic DMPA levels at the end of the dosing interval with a high BMI, and with efavirenz plus rifampicin. For these groups consider an IUD, extra condoms, or a shorter DMPA interval.","PEP containing enzyme-inducing ART: users of the implant, POP or CHC should use additional precautions during PEP and for 28 days after finishing, or switch to DMPA or an IUD for that period. First-line PEP (TDF/FTC + raltegravir) has no expected interaction.","Check all other components of the ART regimen in the Liverpool checker."],ec:"Oral EC may be less effective (enzyme inducer): offer Cu-IUD first. If unsuitable: LNG 3 mg (double dose) or UPA 30 mg single dose, with advice that effectiveness is unknown. No double-dose UPA."},
+{g:"HIV and antiretrovirals",id:"nvp",n:"Nevirapine / etravirine",e:[0,0,1,0,1,1],src:S2,adv:["FSRH Feb 2023: inducing properties, but unlike efavirenz not expected to impair effectiveness of CHC, POP or implant. To err on the side of caution, recommend an alternative effective method or advise additional condoms.","Per clinical review, the BNF flags this combination with CHC as severe: confirm in the BNF. Both statements are shown on purpose.","Check the Liverpool checker for the full regimen."],ec:"Nevirapine/etravirine have enzyme-inducing properties. The FSRH HIV EC section refers to known enzyme-inducing drugs (efavirenz is the example), so as a conservative step: oral EC could be less effective, offer Cu-IUD first; else double-dose LNG (3 mg); no double-dose UPA."},
+{g:"HIV and antiretrovirals",id:"pir",n:"Ritonavir-boosted PI (atazanavir/r, darunavir/r, lopinavir/r)",e:[0,0,1,0,1,1],src:S2,adv:["CHC: interaction that could increase progestogen exposure but is not expected to affect contraceptive effectiveness. Ethinylestradiol may fall (possible irregular bleeding).","POP and implant: potential weak interaction that could increase progestogen exposure; not expected to affect effectiveness. No extra precautions.","Boosted PIs may be both inducers and inhibitors: check the Liverpool checker."]},
+{g:"HIV and antiretrovirals",id:"pic",n:"Cobicistat-boosted PI (atazanavir/c, darunavir/c)",e:[0,0,1,0,1,1],src:S2,adv:["Cobicistat is expected to raise both progestogen and ethinylestradiol exposure. For CHC, FSRH recommends an alternative effective non-estrogen method or use with caution (possible increased thrombosis risk).","POP and implant: not expected to affect effectiveness; no extra precautions.","Check the Liverpool checker."]},
+{g:"HIV and antiretrovirals",id:"evg",n:"Elvitegravir/cobicistat",e:[0,0,0,0,0,1],src:S2,adv:["CHC: potential interaction that lowers ethinylestradiol exposure. Should not be given with a low-dose (20 micrograms EE) combined pill.","POP, implant, DMPA and IUDs: no expected effect."]},
+{g:"HIV and antiretrovirals",id:"insti",n:"Dolutegravir, raltegravir, bictegravir, cabotegravir",e:[0,0,0,0,0,0],src:S2,adv:["No expected effect on contraceptive effectiveness. No extra precautions."]},
+{g:"HIV and antiretrovirals",id:"fst",n:"Fostemsavir",e:[0,0,0,0,0,1],src:S2,adv:["May increase ethinylestradiol exposure. For CHC, recommend an alternative effective method or use with caution. If a combined pill is used, the daily ethinylestradiol dose should not exceed 30 micrograms.","POP, implant, DMPA and IUDs: no expected effect."]},
+{g:"HIV and antiretrovirals",id:"nrti",n:"NRTIs: tenofovir (TDF/TAF), emtricitabine, lamivudine, abacavir, zidovudine; doravirine; rilpivirine; maraviroc; enfuvirtide; ibalizumab",e:[0,0,0,0,0,0],src:S2,adv:["No expected effect on contraceptive effectiveness. PrEP (TDF/FTC) has no expected interaction with any method. Remember to check all components of the regimen."]},
+{g:"HIV and antiretrovirals",id:"tdf",n:"Tenofovir disoproxil (TDF) with DMPA (bone density)",e:[0,0,0,1,0,0],src:S2+"; "+S3,adv:["Not an effectiveness interaction. Both TDF and DMPA can reduce bone mineral density, and one small study found more loss with both together. Consider bone risk (for example FRAX). TAF has less effect on BMD and may be an alternative if tenofovir is needed in people at risk of osteopenia or osteoporosis."]},
+{g:"Other drugs",id:"ltg",n:"Lamotrigine",e:[0,0,1,0,1,1],src:S1+" (FAQ).",adv:["CHC lowers lamotrigine levels (risk of reduced seizure control; toxicity in a hormone-free interval). Valproate (which inhibits glucuronidation) may blunt this CHC effect on lamotrigine. If CHC is unavoidable, the lamotrigine dose may need to rise by up to two-fold with serum level monitoring. Suggest a continuous CHC regimen with no hormone-free interval.","Desogestrel might increase exposure to lamotrigine in some individuals. Evidence for other POPs is extremely limited. If a progestogen-only method is started, be vigilant for signs of lamotrigine toxicity (dizziness, ataxia, diplopia) and consider levels when the progestogen is stopped.","Lamotrigine may reduce effectiveness of CHC, POP and implant (no study data): advise reliable condoms as well.","DMPA, LNG-IUD and Cu-IUD are not expected to be affected.","Start or stop hormonal contraception in consultation with the GP or neurologist/psychiatrist so doses can be adjusted."]},
+{g:"Other drugs",id:"gris",n:"Griseofulvin",e:[0,0,1,0,1,1],src:S1+" (FAQ).",adv:["Not an enzyme inducer, but case reports of bleeding changes and pregnancy with oral hormonal contraception. It is a potential teratogen.","CHC, POP and implant: use condoms reliably in addition.","DMPA, LNG-IUD and Cu-IUD unlikely to be affected."]},
+{g:"Other drugs",id:"upa",n:"Ulipristal acetate (UPA-EC) around the time of hormonal contraception",e:[0,1,1,1,1,1],src:S1+" section 6.",adv:["CHC, POP, implant and DMPA (FSRH section 6 groups these four together): do not quick start until 5 days after UPA-EC; use condoms during the 5 days and until the method is effective. UPA-EC could be less effective if a progestogen (including DMPA) was used in the previous 7 days.","LNG-IUD: should not be inserted until pregnancy can be excluded. UPA-EC could be less effective if a progestogen was used in the previous 7 days.","LNG-EC should not be used until 5 days after UPA-EC. Cu-IUD: no interaction.","BNF lists ulipristal with CHC as severe (per clinical review: confirm in the BNF)."]},
+{g:"Other drugs",id:"sug",n:"Sugammadex (bolus, at surgery)",e:[0,1,1,1,1,1],src:S1+" (FAQ).",adv:["Likely to bind some serum progestogen for a short time. Equivalent to one missed pill.","Oral methods (CHC, POP): follow missed pill rules for one missed pill.","Non-oral hormonal methods: use condoms for 7 days after sugammadex. Risk is expected to be low with the LNG-IUS and DMPA.","Cu-IUD: no interaction."]},
+{g:"Other drugs",id:"ppi",n:"Drugs that raise gastric pH (PPIs, H2 blockers, antacids)",e:[0,0,0,0,0,0],src:S1+" (FAQ).",adv:["No effect on routine contraceptive methods.","They may reduce effectiveness of oral ulipristal EC (30 mg). If EC is needed: Cu-IUD if indicated; otherwise LNG oral EC within 96 hours; UPA can be offered but may be less effective."],ec:"EC with drugs that raise gastric pH: Cu-IUD first; otherwise LNG oral EC within 96 hours; UPA may be less effective."},
+{g:"Other drugs",id:"abx",n:"Antibiotics that are not enzyme inducers (not rifampicin or rifabutin)",e:[0,0,0,0,0,0],src:S1+" section 3.1.1.",adv:["No additional contraceptive precautions are needed unless the antibiotic or the illness causes vomiting or severe diarrhoea."]},
+{g:"Other drugs",id:"vd",n:"Any drug that causes vomiting or severe diarrhoea",e:[0,0,0,0,1,1],src:S1+" section 5.",adv:["CHC and POP: follow the missed pill rules if vomiting occurs within a few hours of a pill or severe diarrhoea lasts over 24 hours. If vomiting or diarrhoea persists, consider non-oral contraception. Condoms are recommended.","Implant, DMPA and IUDs: no interaction."],ec:"Oral EC: if vomiting occurs within 3 hours, or severe diarrhoea lasts over 24 hours, repeat the dose. Cu-IUD is unaffected."},
+{g:"Other drugs",id:"drsk",n:"Potassium-sparing diuretics or potassium supplements (drospirenone POP only; other POPs unaffected)",e:[0,0,0,0,2,0],pop:"POP (drospirenone only)",src:S1+" section 3.2.",adv:["Drospirenone POP is not recommended during use of potassium-sparing diuretics or potassium supplements. Other progestogen-only pills are not affected by this rule.","Drospirenone-containing CHC is not covered by this FSRH document: check the BNF."]},
+{g:"Other drugs",id:"drace",n:"ACE inhibitors or angiotensin II receptor antagonists (drospirenone POP only; other POPs unaffected)",e:[0,0,0,0,1,0],pop:"POP (drospirenone only)",src:S1+" section 3.2.",adv:["Potential pharmacodynamic interaction with the drospirenone POP that could raise the risk of hyperkalaemia. Other progestogen-only pills are not affected by this rule.","Drospirenone-containing CHC is not covered by this FSRH document: check the BNF."]},
+{g:"Other drugs",id:"thx",n:"Thyroxine (levothyroxine)",e:[0,0,0,0,0,1],src:S1+" (FAQ).",adv:["Combined oral contraception may raise thyroxine requirement. Consider checking TFTs about 6 weeks after starting CHC. The effect of patch and ring is not known."]},
+{g:"Other drugs",id:"ter",n:"Teratogenic drug that is NOT an enzyme inducer (e.g. valproate, mycophenolate, isotretinoin)",e:[0,0,0,1,1,1],src:S1+" section 8.",adv:["Use the implant, Cu-IUD or LNG-IUD (recommended). If CHC, POP or DMPA is used, condoms should be used reliably in addition.","A pregnancy prevention plan should be in place. See UKTIS and MHRA guidance."]}
+];
+var drById={};DR.forEach(function(d){drById[d.id]=d;});
+ST.meds={};
+var ICN=["\u2713","!","\u2715"],DL=["no interaction","caution","avoid / known interaction"];
+function buildMeds(){
+ var q=(document.getElementById("msearch").value||"").toLowerCase().trim(),h="",last="";
+ DR.forEach(function(d){
+  if(q&&(d.n+" "+d.g).toLowerCase().indexOf(q)<0) return;
+  if(d.g!==last){h+='<div class="mgrp">'+d.g+'</div>';last=d.g;}
+  h+='<label class="mrow"><input type="checkbox" '+(ST.meds[d.id]?'checked':'')+' onchange="togMed(\''+d.id+'\',this.checked)"><span>'+d.n+'<br><span class="src">'+(d.src.indexOf("Class member")>=0?"Inducer class: confirm in BNF":d.src.split(" (")[0].split(". ")[0])+'</span></span></label>';
+ });
+ document.getElementById("mlist").innerHTML=h||'<div class="small">No match. Check the BNF and Liverpool checker.</div>';
+}
+function togMed(id,on){if(on)ST.meds[id]=1;else delete ST.meds[id];render();}
+function renderMeds(fin,rated){
+ var ids=Object.keys(ST.meds);
+ var box=document.getElementById("medsOut");
+ if(!box){box=document.createElement("div");box.id="medsOut";document.getElementById("notes").parentNode.insertBefore(box,document.getElementById("notes"));}
+ if(!ids.length){box.innerHTML="";return;}
+ var mat=document.getElementById("mat");
+ var worst=[0,0,0,0,0,0],drivers=[[],[],[],[],[],[]];
+ ids.forEach(function(id){var d=drById[id];d.e.forEach(function(v,i){if(v>worst[i]){worst[i]=v;drivers[i]=[d.n];}else if(v===worst[i]&&v>0)drivers[i].push(d.n);});});
+ mat.innerHTML=mat.innerHTML.replace('<tr class="badges">','<tr class="lbl"><td colspan="6">UKMEC 2025 category</td></tr><tr class="badges">')
+  +'<tr class="lbl"><td colspan="6">Drug interactions (FSRH CEU)</td></tr><tr class="badges">'+worst.map(function(w){return '<td><span class="ic ic'+w+'">'+ICN[w]+'</span></td>';}).join('')+'</tr><tr class="subs">'+worst.map(function(w){return '<td class="sub2">'+DL[w]+'</td>';}).join('')+'</tr>';
+ var bar=document.getElementById("bar");
+ var ds=bar.querySelectorAll("div");
+ ds.forEach(function(el,i){var f=document.createElement("span");f.className="dflag";f.textContent=worst[i]===2?"\u2715 drug":worst[i]===1?"! drug":"\u2713 drug";f.style.color=worst[i]===2?"#d3293a":worst[i]===1?"#e8801a":"#2e9e5b";el.appendChild(f);});
+ var h='<h2 style="margin-top:12px">Medications</h2>';
+ // combined summary
+ var ok=[],flag=[];
+ for(var i=0;i<6;i++){
+  var cat=rated[i]?fin[i]:null,parts=[];
+  if(worst[i]===2) parts.push("drug interaction: avoid ("+drivers[i].join("; ")+")");
+  else if(worst[i]===1) parts.push("drug caution ("+drivers[i].join("; ")+")");
+  if(cat!==null&&cat>=3) parts.push("UKMEC category "+cat);
+  if(!parts.length&&(cat===null||cat<=2)) ok.push(M[i]+(cat?" (category "+cat+")":""));
+  else if(parts.length) flag.push(M[i]+": "+parts.join(" + "));
+ }
+ h+='<div class="warn'+(ok.length?'':' red')+'"><b>Combined view (UKMEC category + drug interactions):</b><br>'+(ok.length?'No drug interaction and category 1 or 2: <b>'+ok.join(", ")+'</b>.':'<b>No method is free of both a drug interaction and a category 3 or 4. Consider specialist advice.</b>')+(flag.length?'<br>Needs attention: '+flag.join("; ")+'.':'')+'<br><span class="small">Interactions come from the FSRH guidance for the drugs selected only. Check the BNF and Liverpool checker for all other drugs.</span></div>';
+ var ec=false,ecs={};
+ ids.forEach(function(id){var d=drById[id];
+  h+='<div class="dcard"><h3>'+d.n+'</h3><div class="dm">'+M.map(function(m,i){return '<span class="e'+d.e[i]+'">'+((i===4&&d.pop)?d.pop:m)+': '+DL[d.e[i]]+'</span>';}).join('')+'</div><ul>'+d.adv.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul><div class="small">Source: '+d.src+'</div></div>';
+  if(d.ec&&!ecs[d.ec]){ecs[d.ec]=1;}
+ });
+ var ecl=Object.keys(ecs);
+ if(ecl.length) h+='<div class="info"><b>Emergency contraception</b><ul style="margin:4px 0 0 18px;padding:0">'+ecl.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+ box.innerHTML=h;
+}
+document.getElementById("msearch").addEventListener("input",function(){buildMeds();if(this.value)document.getElementById("mdet").open=true;});
+buildMeds();
+(function(){var h=location.hash.slice(1);if(!h)return;h.split("&").forEach(function(p){var kv=p.split("=");if(kv[0]==="age")document.getElementById("age").value=kv[1];else if(kv[0]==="bmi")document.getElementById("bmi").value=kv[1];else if(kv[0]==="m")ST.mode=kv[1];else if(kv[0]==="s"){kv[1].split(",").forEach(function(x){var q=x.split(":");if(byId[q[0]])ST.sel[q[0]]=+(q[1]||0);});}else if(kv[0]==="d"){kv[1].split(",").forEach(function(x){ST.meds[x]=1;});}else if(kv[0]==="pp")document.getElementById("pp").value=kv[1];});document.querySelectorAll("#modeSeg button").forEach(function(x){x.classList.toggle("on",x.dataset.m===ST.mode);});})();
+buildGroups();render();buildMeds();
+(function(){Object.keys(ST.sel).forEach(function(id){var cb=document.querySelector('.cond input[onchange*="\''+id+'\'"]');if(cb){cb.checked=true;var se=cb.closest('.cond').querySelector('select');if(se){se.disabled=false;se.selectedIndex=ST.sel[id];}}});})();
+</script>
+<script src="/guidelines/gl-brand.js" async></script>
+</body>
+</html>
