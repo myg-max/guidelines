@@ -161,7 +161,9 @@ var R={
 "35":"NICE CG171: Urinary incontinence in women",
 "58":"BASHH guideline on the management of vulval conditions"};
 function archLook(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return it[j].url}}}catch(e){}return null}
-function archLink(t){return t.replace(/GTG (\d+[ab]?)/g,function(m,n){var u=archLook("gtg",n);return u?'<a href="'+esc(u)+'">GTG '+n+'</a>':m}).replace(/\bNG(\d+)/g,function(m,n){var u=archLook("nice","NG"+n);return u?'<a href="'+esc(u)+'">NG'+n+'</a>':m})}
+function archFind(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return sec+"|"+(sec=="gtg"?"GTG "+num:"NG"+num)}}}catch(e){}return null}
+function goA(key,label){return '<a class="golink" href="#i-'+encodeURIComponent(key)+'" data-goto="'+key+'">'+label+'</a>'}
+function archLink(t){return t.replace(/GTG (\d+[ab]?)/g,function(m,n){var k=archFind("gtg",n);return k?goA(k,"GTG "+n):m}).replace(/\bNG(\d+)/g,function(m,n){var k=archFind("nice","NG"+n);return k?goA(k,"NG"+n):m})}
 var oldRow=window.row;
 window.row=function(i){
  if(i.k=="gtg"&&i.s=="Archived"){var n=i.b.replace("GTG ","");var r=R[n];
@@ -170,4 +172,25 @@ window.row=function(i){
  return oldRow(i)};
 var st=document.createElement("style");st.textContent=".card .sum.arch{padding:8px 12px;font-size:13px;line-height:1.4;color:#5b3a00;background:#fff4dc;border-top:1px solid #f0d9a8}.card .sum.arch b{color:#8a4b00}";document.head.appendChild(st);
 if(window.render)render();
+})();
+
+/* In-app open for "Use instead" links: switch tab, scroll to the card, open key points, flash. */
+(function(){
+if(window.__golinkInst)return;window.__golinkInst=1;
+document.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest?e.target.closest("a.golink"):null;if(!a)return;
+ e.preventDefault();
+ var key=a.getAttribute("data-goto"),p=key.split("|")[0];
+ try{if(typeof tab!=="undefined"&&tab!==p){tab=p;localStorage.setItem("gl_tab",p);render()}}catch(_){}
+ setTimeout(function(){
+  var el=document.getElementById("i-"+encodeURIComponent(key));if(!el)return;
+  var card=el.closest(".card")||el,det=card.querySelector("details.sum");
+  if(det)det.open=true;
+  el.scrollIntoView({block:"center",behavior:"smooth"});
+  card.classList.remove("glflash");void card.offsetWidth;card.classList.add("glflash");
+ },80);
+});
+var st=document.createElement("style");
+st.textContent=".card.glflash{animation:glflash 1.8s ease}@keyframes glflash{0%{box-shadow:0 0 0 3px var(--c,#12355B);border-radius:12px}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}.sum.arch a.golink{color:#8a4b00;font-weight:700;text-decoration:underline}";
+document.head.appendChild(st);
 })();
