@@ -22,7 +22,7 @@ function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  if(i.k!="gtg"&&i.k!="nice"&&i.k!="cosrh"&&i.k!="bashh"&&i.k!="consent")return h;var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details></div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
 function banner(){if(!AL.length)return "";var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
  AL.slice(0,8).forEach(function(a){h+='<div class="al"><span class="'+a.t.toLowerCase()+'">'+esc(a.t)+'</span> '+esc(a.l)+'</div>'});
  if(AL.length>8)h+='<div class="al">+ '+(AL.length-8)+' more</div>';
