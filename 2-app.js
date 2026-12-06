@@ -23,10 +23,20 @@ function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">',
  var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
  return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+xrf(esc(x))+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
-function banner(){if(!AL.length)return "";var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
- AL.slice(0,8).forEach(function(a){h+='<div class="al"><span class="'+a.t.toLowerCase()+'">'+esc(a.t)+'</span> '+esc(a.l)+'</div>'});
- if(AL.length>8)h+='<div class="al">+ '+(AL.length-8)+' more</div>';
+function banner(){if(!AL.length)return "";
+ var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
+ var g={},order=[];
+ AL.forEach(function(a){var p=(a.key||"").split("|")[0]||"";var e=g[p];if(!e){e=g[p]={n:0,u:0,y:{}};order.push(p)}
+  if(a.t=="Updated")e.u++;else e.n++;
+  var m=/^(\d{4})/.exec(a.l||"");if(m)e.y[m[1]]=1});
+ var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
+ order.forEach(function(p){var e=g[p],ys=Object.keys(e.y).sort().reverse(),line;
+  if(p=="qb"){line="+"+(e.n+e.u)+" question"+((e.n+e.u)>1?"s":"")}
+  else{var parts=[];if(e.n)parts.push(e.n+" new");if(e.u)parts.push(e.u+" updated");
+   line=parts.join(", ")+" article"+((e.n+e.u)>1?"s":"");if(ys.length)line+=" ("+ys.join(", ")+")"}
+  h+='<div class="al"><span class="kchip k-'+esc(p)+'">'+esc(nm[p]||p)+'</span> '+esc(line)+'</div>'});
  return h+'<button id="aldis">Got it</button></div>'}
+if(!document.getElementById('kchipcss')){var st=document.createElement('style');st.id='kchipcss';st.textContent='.al .kchip{display:inline-block;font-size:10px;font-weight:700;background:var(--c,#E8A317);color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}';document.head.appendChild(st)}
 function render(){
  var q=document.getElementById("q").value.trim().toLowerCase(),out="",tot=0,counts={};
  TABS.forEach(function(t){var a=flat(t[0]);counts[t[0]]=q?a.filter(function(i){return match(i,q)}).length:a.length});
