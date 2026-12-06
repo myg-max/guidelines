@@ -161,7 +161,7 @@ var R={
 "35":"NICE CG171: Urinary incontinence in women",
 "58":"BASHH guideline on the management of vulval conditions"};
 function archLook(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return it[j].url}}}catch(e){}return null}
-function archFind(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return sec+"|"+(sec=="gtg"?"GTG "+num:"NG"+num)}}}catch(e){}return null}
+function archFind(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return sec+"|"+(sec=="gtg"?"GTG "+num:num)}}}catch(e){}return null}
 function goA(key,label){return '<a class="golink" href="#i-'+encodeURIComponent(key)+'" data-goto="'+key+'">'+label+'</a>'}
 function archLink(t){return t.replace(/GTG (\d+[ab]?)/g,function(m,n){var k=archFind("gtg",n);return k?goA(k,"GTG "+n):m}).replace(/\bNG(\d+)/g,function(m,n){var k=archFind("nice","NG"+n);return k?goA(k,"NG"+n):m})}
 var oldRow=window.row;
