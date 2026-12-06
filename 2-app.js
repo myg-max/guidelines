@@ -20,9 +20,9 @@ function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase(
 function row0(i){return '<a class="r k-'+i.k+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
- if(i.k!="gtg"&&i.k!="nice"&&i.k!="cosrh"&&i.k!="bashh"&&i.k!="consent")return h;var m=SM[i.u];
+ if(i.k!="gtg"&&i.k!="nice"&&i.k!="cosrh"&&i.k!="bashh"&&i.k!="consent"&&i.k!="tog")return h;var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
 function banner(){if(!AL.length)return "";var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
  AL.slice(0,8).forEach(function(a){h+='<div class="al"><span class="'+a.t.toLowerCase()+'">'+esc(a.t)+'</span> '+esc(a.l)+'</div>'});
  if(AL.length>8)h+='<div class="al">+ '+(AL.length-8)+' more</div>';
