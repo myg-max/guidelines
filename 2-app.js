@@ -12,7 +12,7 @@ function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=
 function flat0(k){
  var a=[];
  if(k=="gtg"||k=="nice"||k=="cosrh"||k=="bashh"||k=="consent"){(D[k]||window.DATA[k]||[]).forEach(function(g){g.items.forEach(function(i){a.push({k:k,g:g.label,b:(k=="gtg"?"GTG "+i.num:i.num),t:i.title,s:i.archived?"Archived":"",u:i.url})})})}
- else if(k=="tog"){D.tog.forEach(function(i){a.push({k:k,g:"",b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
+ else if(k=="tog"){D.tog.forEach(function(i){a.push({k:k,g:i.year,b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
  else if(k=="sip"){D.sip.forEach(function(i){a.push({k:k,g:"",b:"SIP "+i.num,t:i.title,s:i.year||"",u:i.url})})}
  else{D.pil.forEach(function(i){a.push({k:k,g:"",b:"PIL",t:i.title,s:"Patient leaflet · RCOG",u:i.url})})}
  return a}
