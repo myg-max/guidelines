@@ -140,6 +140,7 @@ if(location.hash==='#tools'){setTimeout(function(){var b=document.getElementById
 /* Archived-card note: replaces "Summary coming soon" for archived RCOG guidelines. Text taken from the RCOG archive notices. */
 (function(){
 var R={
+"27":"GTG 27a: Placenta praevia and placenta accreta: diagnosis and management, and GTG 27b: Vasa praevia",
 "10a":"NICE guideline on hypertension in pregnancy (see NG133 in the NICE tab)",
 "65":"BSH guideline: investigation and management of red cell antibodies in pregnancy",
 "22":"BCSH guideline on anti-D administration in pregnancy",
