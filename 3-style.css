@@ -97,3 +97,20 @@ footer{padding:14px 12px 28px;text-align:center;font-size:12px;color:#6b7886}
 .tbw{overflow-x:auto;padding:6px 8px}.tb table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.35;color:#24323f}
 .tb th{background:var(--t);color:#14233a;text-align:left;padding:5px 6px;font-size:11.5px;border:1px solid #d5e0f2}.tb td{padding:5px 6px;border:1px solid #e1e8f3;vertical-align:top;min-width:78px}
 .tb tbody tr:nth-child(even) td{background:#f8fafd}.tbn{font-size:10.5px;color:#6b7a8c;padding:0 10px 8px}
+
+/* compact header (phone) */
+#glnws{padding:5px 10px;font-size:11.5px;line-height:1.3}
+#glnws span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glnws i.glndot{width:7px;height:7px}
+header{padding:7px 10px 0}
+h1{display:inline-block;font-size:16px;vertical-align:baseline}
+#sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
+#q{padding:8px 10px;border-radius:10px}
+.ap-row{gap:5px;margin:0 0 6px}
+#calc summary{font-size:12px;padding:7px 10px}
+.ap-btn{font-size:12px;padding:0 10px;border-radius:8px}
+#tabs{padding:6px 0;gap:5px}
+.tab{padding:5px 10px;font-size:12px;border-radius:14px}
+.tab small{font-size:10px;padding:1px 5px}
+#glacct{font-size:11px!important;padding:4px 8px!important;margin:0 0 6px!important;border-radius:8px!important}
+.card .sum.arch a{color:#8a4b00;font-weight:700}

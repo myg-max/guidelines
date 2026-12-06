@@ -159,11 +159,13 @@ var R={
 "32":"BASHH UK national guideline for the management of pelvic inflammatory disease",
 "35":"NICE CG171: Urinary incontinence in women",
 "58":"BASHH guideline on the management of vulval conditions"};
+function archLook(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return it[j].url}}}catch(e){}return null}
+function archLink(t){return t.replace(/GTG (\d+[ab]?)/g,function(m,n){var u=archLook("gtg",n);return u?'<a href="'+esc(u)+'">GTG '+n+'</a>':m}).replace(/\bNG(\d+)/g,function(m,n){var u=archLook("nice","NG"+n);return u?'<a href="'+esc(u)+'">NG'+n+'</a>':m})}
 var oldRow=window.row;
 window.row=function(i){
  if(i.k=="gtg"&&i.s=="Archived"){var n=i.b.replace("GTG ","");var r=R[n];
   if(r){var h=row0(i),at=altype(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
-   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+esc(r)+'</div></div>'}}
+   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+archLink(esc(r))+'</div></div>'}}
  return oldRow(i)};
 var st=document.createElement("style");st.textContent=".card .sum.arch{padding:8px 12px;font-size:13px;line-height:1.4;color:#5b3a00;background:#fff4dc;border-top:1px solid #f0d9a8}.card .sum.arch b{color:#8a4b00}";document.head.appendChild(st);
 if(window.render)render();
