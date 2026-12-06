@@ -87,3 +87,15 @@ var s=M[e.getUTCMonth()]+" "+e.getUTCDate()+", "+e.getUTCFullYear();
 var w=Math.floor(d/7),dd=d%7,x=d>300?'<div class="cw">Over 42 weeks. Check the date.</div>':"";
 R.innerHTML='<div class="cr"><div><span>Gestational age</span><b>'+w+'w + '+dd+'d</b></div><div><span>EDD</span><b>'+s+'</b></div></div><div class="cn">EDD = LMP + 280 days (Naegele). Assumes a 28-day cycle.</div>'+x}
 L.onchange=go;L.oninput=go;try{var sv=localStorage.getItem("gl_lmp");if(sv){L.value=sv;go()}}catch(e){}})();
+/* ---------- what's new strip ---------- */
+;(function(){var NEWS_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/news.json";
+fetch(NEWS_URL,{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(n){
+if(!n||!n.text)return;var id=String(n.ts||n.text);
+try{if(localStorage.getItem("gl_news_hide")===id)return}catch(e){}
+var d=document.createElement("div");d.id="glnws";
+var s=document.createElement("span");s.textContent=String(n.text);
+var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Dismiss");b.textContent="×";
+b.onclick=function(){d.remove();try{localStorage.setItem("gl_news_hide",id)}catch(e){}};
+d.appendChild(s);d.appendChild(b);
+document.body.insertBefore(d,document.body.firstChild);
+}).catch(function(){})})();
