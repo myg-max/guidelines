@@ -2,7 +2,7 @@ var SUMS_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/sum
 var REFRESH_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/data.json";
 var D=window.DATA,DATE=window.DATA_DATE;
 try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&sv.data.gtg){D=sv.data;DATE=sv.date||DATE;}}catch(e){}
-var TABS=[["gtg","Green-top"],["nice","NICE"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
+var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","FSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
 var SM=window.SUMS||{};
 try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){for(var u in ss.sums)SM[u]=ss.sums[u]}}catch(e){}
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
@@ -11,7 +11,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=="pil")?i.t:i.b)});return a}
 function flat0(k){
  var a=[];
- if(k=="gtg"||k=="nice"){D[k].forEach(function(g){g.items.forEach(function(i){a.push({k:k,g:g.label,b:(k=="gtg"?"GTG "+i.num:i.num),t:i.title,s:i.archived?"Archived":"",u:i.url})})})}
+ if(k=="gtg"||k=="nice"||k=="cosrh"||k=="bashh"||k=="consent"){(D[k]||window.DATA[k]||[]).forEach(function(g){g.items.forEach(function(i){a.push({k:k,g:g.label,b:(k=="gtg"?"GTG "+i.num:i.num),t:i.title,s:i.archived?"Archived":"",u:i.url})})})}
  else if(k=="tog"){D.tog.forEach(function(i){a.push({k:k,g:"",b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
  else if(k=="sip"){D.sip.forEach(function(i){a.push({k:k,g:"",b:"SIP "+i.num,t:i.title,s:i.year||"",u:i.url})})}
  else{D.pil.forEach(function(i){a.push({k:k,g:"",b:"PIL",t:i.title,s:"Patient leaflet · RCOG",u:i.url})})}
@@ -20,7 +20,7 @@ function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase(
 function row0(i){return '<a class="r k-'+i.k+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
- if(i.k!="gtg"&&i.k!="nice")return h;var m=SM[i.u];
+ if(i.k!="gtg"&&i.k!="nice"&&i.k!="cosrh"&&i.k!="bashh"&&i.k!="consent")return h;var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
  return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details></div>'}
 function banner(){if(!AL.length)return "";var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
@@ -52,7 +52,7 @@ function load(url,cb){
  else if(window.fetch){fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 1;return r.text()}).then(function(t){cb(t,false)}).catch(function(){cb("",true)})}
  else cb("",true)}
 window.onFetched=function(t,e){if(window.__cb)window.__cb(t,e)};
-function idx(d){var m={};["gtg","nice","tog","sip","pil"].forEach(function(k){var sv=D;D=d;flat(k).forEach(function(i){m[i.key]=i});D=sv});return m}
+function idx(d){var m={};["gtg","nice","cosrh","bashh","consent","tog","sip","pil"].forEach(function(k){var sv=D;D=d;flat(k).forEach(function(i){m[i.key]=i});D=sv});return m}
 function diff(nd){var o=idx(D),n=idx(nd),r=[];
  for(var k in n){var a=o[k],b=n[k];if(!a)r.push({t:"New",key:k,l:b.b+": "+b.t});
   else if(a.u!==b.u||a.t!==b.t||a.s!==b.s)r.push({t:"Updated",key:k,l:b.b+": "+b.t})}

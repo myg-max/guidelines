@@ -8,7 +8,7 @@ h1{margin:0;font-size:20px;letter-spacing:.2px}#sub{font-size:12px;opacity:.85;m
 .tab.on{background:#fff;color:var(--c);font-weight:700}
 .tab small{margin-left:5px;font-size:11px;padding:1px 6px;border-radius:9px;background:rgba(255,255,255,.22)}
 .tab.on small{background:var(--c);color:#fff}
-.k-gtg{--c:#1F8A5B;--t:#E2F4EB}.k-nice{--c:#2F6FDE;--t:#E4EDFC}.k-tog{--c:#8B4FC4;--t:#EFE5F8}.k-sip{--c:#D9791A;--t:#FCEBD6}.k-pil{--c:#D1486E;--t:#FADEE6}
+.k-gtg{--c:#1F8A5B;--t:#E2F4EB}.k-nice{--c:#2F6FDE;--t:#E4EDFC}.k-tog{--c:#8B4FC4;--t:#EFE5F8}.k-sip{--c:#D9791A;--t:#FCEBD6}.k-pil{--c:#D1486E;--t:#FADEE6}.k-cosrh{--c:#0E8F9B;--t:#DDF3F5}.k-consent{--c:#A9701B;--t:#F7ECD6}.k-bashh{--c:#4B5BC8;--t:#E3E6F8}
 main{padding:8px 10px 4px}
 h3{font-size:13px;color:var(--c);margin:16px 4px 6px;text-transform:uppercase;letter-spacing:.5px}
 h2{font-size:12px;color:#5d6b7a;margin:14px 4px 4px}
