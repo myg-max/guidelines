@@ -17,12 +17,12 @@ function flat0(k){
  else{D.pil.forEach(function(i){a.push({k:k,g:"",b:"PIL",t:i.title,s:"Patient leaflet · RCOG",u:i.url})})}
  return a}
 function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase();return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
-function row0(i){return '<a class="r k-'+i.k+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
+function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  if(i.k!="gtg"&&i.k!="nice"&&i.k!="cosrh"&&i.k!="bashh"&&i.k!="consent"&&i.k!="tog")return h;var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+xrf(esc(x))+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
 function banner(){if(!AL.length)return "";var h='<div class="alert"><b>Something new in your guidelines. Tap the red Refresh button to update</b>';
  AL.slice(0,8).forEach(function(a){h+='<div class="al"><span class="'+a.t.toLowerCase()+'">'+esc(a.t)+'</span> '+esc(a.l)+'</div>'});
  if(AL.length>8)h+='<div class="al">+ '+(AL.length-8)+' more</div>';
@@ -99,3 +99,51 @@ b.onclick=function(){d.remove();try{localStorage.setItem("gl_news_hide",id)}catc
 var dot=document.createElement("i");dot.className="glndot";d.appendChild(dot);d.appendChild(s);d.appendChild(b);
 document.body.insertBefore(d,document.body.firstChild);
 }).catch(function(){})})();
+
+/* ---------- in-app cross-reference links ---------- */
+var __XI=null,XB=[];
+function nrm(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function xidx(){if(__XI)return __XI;var g={},c={},n={},p=[];
+ flat('gtg').forEach(function(i){g[i.b.replace(/^GTG\s*/i,'').replace(/\s/g,'').toUpperCase()]=i.key});
+ flat('consent').forEach(function(i){c[i.b.replace(/\s/g,'').toUpperCase()]=i.key});
+ flat('nice').forEach(function(i){n[i.b.replace(/\s/g,'').toUpperCase()]=i.key});
+ flat('pil').forEach(function(i){p.push([nrm(i.t),i.key])});
+ __XI={gtg:g,consent:c,nice:n,pil:p};return __XI}
+function xlink(k,label){return '<a class="xrf" href="#" data-ref="'+encodeURIComponent(k)+'">'+label+'</a>'}
+function xin(h,off){return h.lastIndexOf('<a class="xrf"',off)>h.lastIndexOf('</a>',off)}
+function xpil(t){var XI=xidx(),n=nrm(t);for(var i=0;i<XI.pil.length;i++){if(XI.pil[i][0]===n)return XI.pil[i][1]}for(var i=0;i<XI.pil.length;i++){if(XI.pil[i][0].indexOf(n)===0||n.indexOf(XI.pil[i][0])===0)return XI.pil[i][1]}return null}
+function xrf(h){
+ if(!h)return h;
+ if(!/No\.|NG\d|GTG|Green-top|Consent Advice|leaflet/i.test(h))return h;
+ var XI=xidx();
+ h=h.replace(/\b(Green-top(?: Guideline)?s?|GTG)\s*(?:No\.?\s*)?(\d{1,3}[a-z]?)\b/gi,function(m,p1,n,off){if(xin(h,off))return m;var k=XI.gtg[String(n).toUpperCase()];return k?xlink(k,m):m});
+ if(/Green-top|GTG/i.test(h))h=h.replace(/\bNo\.\s*(\d{1,3}[a-z]?)\b/gi,function(m,n,off){if(xin(h,off))return m;var k=XI.gtg[String(n).toUpperCase()];return k?xlink(k,m):m});
+ h=h.replace(/\bConsent Advice\s*(?:No\.?\s*)?(\d{1,2}[ab]?)\b/gi,function(m,n,off){if(xin(h,off))return m;var k=XI.consent['CA'+String(n).toUpperCase()];return k?xlink(k,m):m});
+ h=h.replace(/\bNG(\d{1,3})\b/g,function(m,n,off){if(xin(h,off))return m;var k=XI.nice['NG'+n];return k?xlink(k,m):m});
+ h=h.replace(/patient (?:information )?leaflet '([^']+)'/gi,function(m,t,off){if(xin(h,off))return m;var k=xpil(t);return k?xlink(k,m):m});
+ return h}
+function xbShow(){var b=document.getElementById('xback');if(b)b.style.display=XB.length?'block':'none'}
+function xjump(key){
+ var k=key.split('|')[0],items=flat(k),it=null;
+ for(var i=0;i<items.length;i++)if(items[i].key===key){it=items[i];break}
+ if(!it)return;
+ XB.push({t:tab,y:window.scrollY});
+ var q=document.getElementById('q');if(q)q.value='';
+ tab=k;try{localStorage.setItem('gl_tab',k)}catch(e){}
+ render();
+ var el=document.getElementById('i-'+encodeURIComponent(key));
+ if(el){el.scrollIntoView({block:'center'});var card=el.closest('.card')||el;card.classList.add('flash');setTimeout(function(){card.classList.remove('flash')},2300)}
+ xbShow()}
+;(function(){
+ var st=document.createElement('style');
+ st.textContent='.xrf{color:#0b63d6;font-weight:600;text-decoration:underline}.r.flash,.card.flash{animation:xflash 2.3s}@keyframes xflash{0%{background:#fff1a8}100%{background:transparent}}#xback{position:fixed;left:10px;bottom:10px;z-index:70;background:#0b63d6;color:#fff;border:0;border-radius:20px;padding:9px 15px;font-size:14px;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.3);display:none;cursor:pointer}';
+ document.head.appendChild(st);
+ var b=document.createElement('button');b.id='xback';b.type='button';b.textContent='\u2039 Back';
+ b.onclick=function(){var s=XB.pop();if(!s){xbShow();return}var q=document.getElementById('q');if(q)q.value='';tab=s.t;try{localStorage.setItem('gl_tab',s.t)}catch(e){}render();window.scrollTo(0,s.y);xbShow()};
+ document.body.appendChild(b);
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a.xrf'):null;
+  if(!a)return;e.preventDefault();
+  xjump(decodeURIComponent(a.getAttribute('data-ref')))});
+ var __r=render;render=function(){__XI=null;__r()};
+ render()})()
