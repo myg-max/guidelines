@@ -224,8 +224,8 @@ render();
   return L.join("\n")}
  b.onclick=function(){var txt=ctx();
   try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt)}catch(e){}
-  t.textContent="Opening Telegram. If the text is empty, paste it (copied). Then paste your screenshot and send.";t.style.display="block";setTimeout(function(){t.style.display="none"},6000);
-  window.open("https://wa.me/96560604394?text="+encodeURIComponent(txt),"_blank")};
+  t.textContent="Opening your email app. If the message is empty, paste the text (copied). Attach your screenshot and send.";t.style.display="block";setTimeout(function(){t.style.display="none"},6000);
+  location.href="mailto:mostafa.elgendy.obgyn@gmail.com?subject="+encodeURIComponent("OET Reading help")+"&body="+encodeURIComponent(txt)};
  document.body.appendChild(b);document.body.appendChild(t);
  window.__helpCtx=ctx;
 })();
