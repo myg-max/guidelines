@@ -48,9 +48,9 @@ function pname(ns){for(var i=0;i<PROG.length;i++)if(PROG[i][0]==ns)return lang==
 function call(ns,p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);if(ns!='gl')s+='&ns='+ns;for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow'}).then(function(r){return r.json()})}
 function flash(t){var m=$('#msg');m.style.display='block';m.textContent=t}
 function dir(){document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.documentElement.lang=lang;$('#t1').textContent=T('title');$('#lg').textContent=lang=='ar'?'EN':'AR'}
-function bar(){var h='';PROG.forEach(function(p){var n=(pend[p[0]]||[]).length;h+='<span class="ua-chip'+(p[0]==cur?' on':'')+'" data-ns="'+p[0]+'">'+esc(pname(p[0]))+(n?'<i>'+n+'</i>':'')+'</span>'});$('#bar').innerHTML=h}
+function bar(){var h='',tp=0;Object.keys(pend).forEach(function(k){tp+=(pend[k]||[]).length});h+='<span class="ua-chip'+(cur=='all'?' on':'')+'" data-ns="all">'+(lang=='ar'?'\u0627\u0644\u0643\u0644':'All')+(tp?'<i>'+tp+'</i>':'')+'</span>';PROG.forEach(function(p){var n=(pend[p[0]]||[]).length;h+='<span class="ua-chip'+(p[0]==cur?' on':'')+'" data-ns="'+p[0]+'">'+esc(pname(p[0]))+(n?'<i>'+n+'</i>':'')+'</span>'});$('#bar').innerHTML=h}
 function loadPend(){return fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){pend=(r&&r.ok&&r.pending)||{};return r&&r.ok})}
-function loadNs(){return call(cur,{}).then(function(d){data=d;return d})}
+function loadNs(){if(cur=='all'){return Promise.all(PROG.map(function(p){return call(p[0],{}).then(function(d){return {ns:p[0],d:d}}).catch(function(){return {ns:p[0],d:null}})})).then(function(arr){data={ok:true,multi:arr};return data})}return call(cur,{}).then(function(d){data=d;return d})}
 function stateOf(c){if(c.state=='pending')return 'pending';if(c.state=='declined')return 'declined';if(c.plan=='full'&&c.exp&&c.exp<Date.now())return 'expired';if(c.plan=='full')return 'full';if(c.exp&&c.exp<Date.now()&&c.plan=='trial')return 'expired';return c.plan=='trial'?'trial':'free'}
 function btn(t,cls,e,p,conf){return '<button class="ua-btn '+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'"'+(conf?' data-c="1"':'')+'>'+t+'</button>'}
 function render(){
@@ -61,6 +61,13 @@ function render(){
  all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(a[1].email))+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:0,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
  h+='</div>';
  if(!data||!data.ok){o.innerHTML=h+deniedBox();wireKeyBox();return}
+ if(cur=='all'){
+  var tot={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0},rows='';
+  data.multi.forEach(function(m){var ac=(m.d&&m.d.ok&&m.d.accounts)||{},c1={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(ac).forEach(function(e){if(!ac[e].owner){var st=stateOf(ac[e]);c1[st]++;tot[st]++;if(ac[e].paid){c1.paidc++;tot.paidc++}}});rows+='<div class="ua-row"><div class="ua-em">'+esc(pname(m.ns))+'</div><div class="ua-meta">'+T('trial')+' '+c1.trial+' · '+T('full')+' '+c1.full+' · '+T('paid')+' '+c1.paidc+' · '+T('pending')+' '+c1.pending+' · '+T('expired')+' '+c1.expired+'</div></div>'});
+  h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u0627\u0644\u0643\u0644: \u0643\u0644 \u0627\u0644\u0628\u0631\u0627\u0645\u062c':'All programs combined')+'</h2><div class="ua-stats">';
+  ['trial','free','full','paidc','pending','expired'].forEach(function(k){h+='<div class="ua-stat"><b>'+tot[k]+'</b>'+T(k)+'</div>'});
+  h+='</div></div><div class="ua-card"><h2>'+(lang=='ar'?'\u062d\u0633\u0628 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c':'By program')+'</h2>'+rows+'</div>';
+  o.innerHTML=h;return}
  var a=data.accounts||{},em=Object.keys(a).filter(function(e){return !filter||e.toLowerCase().indexOf(filter)>=0});
  var cn={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(a).forEach(function(e){if(!a[e].owner){cn[stateOf(a[e])]++;if(a[e].paid)cn.paidc++}});
  h+='<div class="ua-card"><h2>'+esc(pname(cur))+'</h2><div class="ua-stats">';
@@ -69,7 +76,7 @@ function render(){
  h+='<div class="ua-card"><h2>'+T('users')+' ('+em.length+')</h2><input class="ua-in" id="sq" placeholder="'+T('search')+'" value="'+esc(filter)+'">';
  em.sort(function(x,y){return (a[y].req||0)-(a[x].req||0)}).slice(0,200).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
   var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):''));
-  h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+(c.paid?'<span class="ua-pill" style="background:#1F8A5B;color:#fff">💰 '+T('paid')+'</span> ':'')+(c.qlim&&c.plan!='full'?'<span class="ua-pill t">Q '+(((c.used||{}).s||[]).length)+'/'+c.qlim+'</span> ':'')+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div>';
+  h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+(c.paid?'<span class="ua-pill" style="background:#1F8A5B;color:#fff">💰 '+T('paid')+'</span> ':'')+(c.qlim&&c.plan!='full'?'<span class="ua-pill t">Q '+(((c.used||{}).s||[]).length)+'/'+c.qlim+'</span> ':'')+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString()+' '+new Date(c.req).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'')+'</div>';
   if(!c.owner){
    if(s=='pending')h+=btn(T('ap'),'ok',e,{days:0},0)+btn(T('ap1y'),'ok',e,{plan:'day',days:365},1)+btn(T('dc'),'bad',e,{decline:1},1);
    else if(s!='declined'){if(s=='trial'||s=='expired')h+=btn(T('add7'),'',e,{days:7},1)+btn(T('ap1y'),'ok',e,{plan:'day',days:365},1);h+=btn(T('setexp'),'',e,{expat:1},0)+btn(lang=='ar'?'\u062d\u062f \u0627\u0644\u0623\u0633\u0626\u0644\u0629':'Set cap','',e,{qcap:1},0)+btn(c.paid?T('unpaid'):T('paid'),c.paid?'':'ok',e,{paid:c.paid?0:1},1);h+=(s=='full'?btn(T('mkfree'),'',e,{plan:'free'},1):btn(T('mkfull'),'ok',e,{plan:'full'},1))+btn(T('rst'),'',e,{resetdev:1},1)+btn(T('rm'),'bad',e,{remove:1},1)}
