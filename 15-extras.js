@@ -1,10 +1,10 @@
 /* MRCOG Part 1 bank: WhatsApp contact button + one-week feedback prompt. */
 (function(){
-var WA='96560604394', FORM='https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform';
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform';
 var FIRST='mrcogP1FirstV1', FB='mrcogP1FbV1', LS=localStorage, DAY=864e5;
 function $(i){return document.getElementById(i)}
 function email(){try{return LS.p1_email||''}catch(e){return ''}}
-function wa(text){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text)}
+function wa(text){return 'mailto:mostafa.elgendy.obgyn@gmail.com?subject='+encodeURIComponent('Subscribe or question from app user')+'&body='+encodeURIComponent(text)}
 var st=document.createElement('style');
 st.textContent='.x-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:14px 0;padding:12px 16px;border-radius:12px;background:#1f8f4e;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important}'
 +'.x-fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px;margin:0 0 14px}'
@@ -18,8 +18,8 @@ document.head.appendChild(st);
 /* ---- WhatsApp button ---- */
 var f=document.querySelector('footer');
 if(f){
-  var a=document.createElement('a');a.className='x-wa';a.target='_blank';a.rel='noopener';
-  a.textContent='💬 Subscribe or ask a question on WhatsApp';
+  var a=document.createElement('a');a.className='x-wa';
+  a.textContent='✉ Subscribe or ask a question by email';
   function setHref(){var e=email();a.href=wa('Hello Dr. Mostafa, I am using the MRCOG Part 1 Question Bank and would like to subscribe (or I have a question).'+(e?' My account: '+e:''))}
   setHref();a.addEventListener('click',setHref);
   f.parentNode.insertBefore(a,f);
@@ -50,7 +50,7 @@ try{
     go.addEventListener('click',function(){
       var t=document.getElementById('xFbT').value.trim(),e=email();
       var msg='MRCOG Part 1 bank feedback after one week.\n1) Usefulness: '+rate+'/5\n2) Suggestions: '+(t||'-')+(e?'\nAccount: '+e:'');
-      LS[FB]=JSON.stringify({done:1});window.open(wa(msg),'_blank','noopener');d.remove();
+      LS[FB]=JSON.stringify({done:1});location.href=wa(msg);d.remove();
     });
   }
 }catch(e){}
