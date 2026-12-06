@@ -263,6 +263,7 @@
   <script>var TG_NS="growth",TG_NAME="Fetal Growth Chart and EDD Calculator";</script>
 <script src="t-gate.js"></script>
 <style id="ph-fix">.pt-f4{grid-column:span 4!important}.pt-f3{grid-column:span 3!important}.pt-f input,.pt-f textarea{width:100%;box-sizing:border-box}@media(max-width:520px){.pt-form.show{grid-template-columns:1fr}.pt-form.show>*,.pt-f4,.pt-f3{grid-column:1/-1!important}}.pt-lb{font-size:13px;font-weight:700;margin:10px 0 3px;color:var(--ink)}input::placeholder,textarea::placeholder{font-size:13px;text-overflow:clip;white-space:normal}@media(max-width:480px){input::placeholder,textarea::placeholder{font-size:12px}}</style>
+<style id="filebar-css">.filebar{margin:12px 0;padding:12px;border:1px solid #bcd0f0;background:#eef3fc;border-radius:12px}.filebar .fb-t{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#14429a;margin:0 0 8px}.filebar .fb-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filebar .btn{height:46px;margin:0;font-size:1rem}</style>
 </head>
   <body>
     <div class="wrap">
@@ -520,6 +521,7 @@
         <div class="chart-box" id="chart-box">
           <div class="chart-empty" id="chart-empty">No measurements yet. Add the first growth scan above and the centile chart will appear here.</div>
           <div id="chart-holder"></div>
+          <div class="filebar" id="filebar"><div class="fb-t">Patient file</div><div class="fb-b"><button type="button" class="btn" id="save-file">Save file</button><button type="button" class="btn secondary" id="print-file">Print</button></div></div>
           <div class="legend" id="chart-legend" hidden>
             <span><b>—</b> 50th centile</span>
             <span><b>– –</b> 10th / 90th centiles</span>
@@ -541,8 +543,6 @@
           <strong>Stored on this device only.</strong> Patient names, file numbers and measurements are saved in this browser's local storage on this device, under your signed-in account. Nothing is sent to any server, and they do not appear on other devices. Clearing the browser's site data, or using the button below, removes them permanently.
         </div>
         <div class="actions">
-          <button type="button" class="btn small" id="save-file">Save file</button>
-          <button type="button" class="btn secondary small" id="print-file">Print</button>
           <button type="button" class="btn danger small" id="clear-series">Clear this patient's series</button>
         </div>
         <p class="pt-msg" id="sf-msg" role="status" style="color:var(--green)"></p>
