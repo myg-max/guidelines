@@ -2,6 +2,9 @@
 (function(){
 var DEF={id:'t1',text:'Tip: you can search any word inside the guideline text itself, not only titles, and matches are highlighted in yellow.'};
 var M={
+ '1-pregnancy-breastfeeding-drug-reference.html':{id:'dr-1',text:'Tip: the search also looks inside the drug entries, not just drug names.'},
+ '1-index.html':{id:'mt-1',text:'Tip: the search also looks inside the condition text, not just titles.'},
+ '10-mrcog-part3-osce.html':{id:'os-1',text:'Tip: the search also looks inside the station text, not just titles.'},
  '15-mrcog-part1-question-bank.html':{id:'p1-8',text:'Study notes search looks inside the topics themselves, not just the titles.'},
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'},
  '19-case-log.html':{id:'cl-5',text:'Case Log procedures are now grouped into tidy collapsible families (tap a family to open it), with caesarean sections split by category 1-4.'}
@@ -13,7 +16,7 @@ var CSS='#tnbar{display:flex;box-sizing:border-box;width:auto;max-width:100%;ali
 function show(){
  if(!document.body||document.getElementById('tnbar'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
- var KEEP={'index.html':1,'1-pregnancy-breastfeeding-drug-reference.html':1,'7-pregnancy-tests-by-week.html':1,'8-gynaecological-cancer-staging.html':1,'14-obstetric-emergency-algorithms.html':1,'1-index.html':1,'20-ukmec-condition-checker.html':1,'10-mrcog-part3-osce.html':1,'17-saudi-board-question-bank.html':1,'18-viva-practice.html':1};
+ var KEEP={'index.html':1};
  if(app==='index.html'&&!/^\/guidelines\/(index\.html)?$/.test(location.pathname))return;
  var TN=M[app]||(KEEP[app]?DEF:null);
  if(!TN)return;
