@@ -1,4 +1,4 @@
-/* Timing of Birth: WhatsApp contact button + one-week feedback prompt. */
+/* Timing of Birth: email contact button + one-week feedback prompt. */
 (function(){
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform';
 var FIRST='mtFirstV1', FB='mtFbV1', LS=localStorage, DAY=864e5;
@@ -15,7 +15,7 @@ st.textContent='.x-wa{display:flex;align-items:center;justify-content:center;gap
 +'.x-fb .row{display:flex;gap:8px;margin-top:8px}.x-fb .row button,.x-fb .row a{flex:1;min-height:46px;border-radius:10px;border:1px solid #d5dbe6;background:#fff;color:#14213d;font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}'
 +'.x-fb .row .go{background:#0e7490;border-color:#0e7490;color:#fff}.x-fb .row .go[disabled]{opacity:.5}';
 document.head.appendChild(st);
-/* ---- WhatsApp button ---- */
+/* ---- email button ---- */
 var f=document.querySelector('footer');
 if(f){
   var a=document.createElement('a');a.className='x-wa';
@@ -35,7 +35,7 @@ try{
     d.innerHTML='<b>One week with the app. Two quick questions</b>'
      +'<p>1. How useful is it for your revision?</p><div class="rate">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+'</div><div style="font-size:12px;color:#5b6b85;display:flex;justify-content:space-between"><span>1 = not useful</span><span>5 = very useful</span></div>'
      +'<p>2. What should we add or improve?</p><textarea id="xFbT" maxlength="400" placeholder="Topics, features, anything"></textarea>'
-     +'<div class="row"><button type="button" id="xFbLater">Later</button><a href="'+FORM+'" target="_blank" rel="noopener">Use the form</a><button type="button" class="go" id="xFbGo" disabled>Send on WhatsApp</button></div>';
+     +'<div class="row"><button type="button" id="xFbLater">Later</button><a href="'+FORM+'" target="_blank" rel="noopener">Use the form</a><button type="button" class="go" id="xFbGo" disabled>Send by email</button></div>';
     tabs.parentNode.insertBefore(d,tabs);
     var rate=0,go=document.getElementById('xFbGo');
     d.querySelectorAll('.rate button').forEach(function(b){b.addEventListener('click',function(){rate=+b.getAttribute('data-n');d.querySelectorAll('.rate button').forEach(function(x){x.classList.toggle('on',x===b)});go.disabled=false})});
