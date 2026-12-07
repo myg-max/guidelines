@@ -20,7 +20,7 @@ var f=document.querySelector('footer');
 if(f){
   var a=document.createElement('a');a.className='x-wa';
   a.textContent='✉ Subscribe or ask a question by email';
-  function setHref(){var e=email();a.href=wa('Hello Dr. Mostafa, I am using the MRCOG Part 1 Question Bank and would like to subscribe (or I have a question).'+(e?' My account: '+e:''))}
+  function setHref(){var e=email();a.href=wa('Hello Dr. Mostafa, I am using the MRCOG Part 1: Questions and Study Notes and would like to subscribe (or I have a question).'+(e?' My account: '+e:''))}
   setHref();a.addEventListener('click',setHref);
   f.parentNode.insertBefore(a,f);
 }
