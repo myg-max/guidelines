@@ -34,7 +34,8 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#eef1fb;d
 +'#qbacct b{color:#1e1b4b}#qbacct a{color:#4338ca;text-decoration:none;font-weight:700}'
 +'#qblock{background:#eef0ff;border:1px solid #cfd6ee;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 12px;color:#1e1b4b}#qblock b{color:#3730a3}';
 document.head.appendChild(st);
-function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();return g}
+function glEnd(g,app){try{if(window.glEndFb)window.glEndFb(g,app);else{var s=document.createElement('script');s.src='/guidelines/gl-endfb.js';s.onload=function(){window.glEndFb(g,app)};document.head.appendChild(s)}}catch(e){}}
+function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();glEnd(g,'MRCOG Part 1 Question Bank');return g}
 function wtMount(){if(!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/part1-bank.mp4',poster:'/promo/part1-bank.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
 
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}

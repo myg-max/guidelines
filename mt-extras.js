@@ -24,29 +24,6 @@ if(f){
   setHref();a.addEventListener('click',setHref);
   f.parentNode.insertBefore(a,f);
 }
-/* ---- one-week feedback prompt ---- */
-try{
-  var now=Date.now(),first=+LS[FIRST]||0;
-  if(!first){LS[FIRST]=now;first=now}
-  var fb;try{fb=JSON.parse(LS[FB]||'{}')}catch(e){fb={}}
-  if(now-first>=7*DAY&&!fb.done&&!(fb.snooze&&now<fb.snooze)){
-    var tabs=document.querySelector('.wrap');
-    var d=document.createElement('div');d.className='x-fb';d.id='xFb';
-    d.innerHTML='<b>One week with the app. Two quick questions</b>'
-     +'<p>1. How useful is it for your revision?</p><div class="rate">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+'</div><div style="font-size:12px;color:#5b6b85;display:flex;justify-content:space-between"><span>1 = not useful</span><span>5 = very useful</span></div>'
-     +'<p>2. What should we add or improve?</p><textarea id="xFbT" maxlength="400" placeholder="Topics, features, anything"></textarea>'
-     +'<div class="row"><button type="button" id="xFbLater">Later</button><a href="'+FORM+'" target="_blank" rel="noopener">Use the form</a><button type="button" class="go" id="xFbGo" disabled>Send by email</button></div>';
-    tabs.parentNode.insertBefore(d,tabs);
-    var rate=0,go=document.getElementById('xFbGo');
-    d.querySelectorAll('.rate button').forEach(function(b){b.addEventListener('click',function(){rate=+b.getAttribute('data-n');d.querySelectorAll('.rate button').forEach(function(x){x.classList.toggle('on',x===b)});go.disabled=false})});
-    document.getElementById('xFbLater').addEventListener('click',function(){LS[FB]=JSON.stringify({snooze:Date.now()+3*DAY});d.remove()});
-    go.addEventListener('click',function(){
-      var t=document.getElementById('xFbT').value.trim(),e=email();
-      var msg='Timing of Birth feedback after one week.\n1) Usefulness: '+rate+'/5\n2) Suggestions: '+(t||'-')+(e?'\nAccount: '+e:'');
-      LS[FB]=JSON.stringify({done:1});location.href=wa(msg);d.remove();
-    });
-  }
-}catch(e){}
 })();
 /* ---- doctor count (public count route, numbers only; shown at 20 or more) ---- */
 (function(){
