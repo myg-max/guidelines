@@ -4,7 +4,7 @@ var DEF={id:'t1',text:'Tip: you can search any word inside the guideline text it
 var M={
  '15-mrcog-part1-question-bank.html':{id:'p1-8',text:'Study notes search looks inside the topics themselves, not just the titles.'},
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'},
- '19-case-log.html':{id:'cl-2',text:'New in Case Log: Quick log (3 fields), Dark mode, targets with progress bars, a reflection line per case, your grade on the printed summary, yearly caseload charts with a custom date range, and about 100 more procedures.'}
+ '19-case-log.html':{id:'cl-3',text:'New in Case Log: search across everything, star your important cases with the new favourites filter, an Outcome field per case, common-procedure quick picks, Excel (CSV) export, and backup restore from file.'}
 };
 var CSS='#tnbar{display:flex;align-items:center;gap:8px;margin:8px 10px 0;padding:8px 12px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;color:#7c2d12}'
 +'#tnbar .tnt{flex:1}'
