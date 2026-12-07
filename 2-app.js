@@ -8,7 +8,9 @@ try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){f
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fmt(x){var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');return xrf(h)}
+function fmt(x){var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');h=xrf(h);return pal(h)}
+var PAL=[[/\b(\d+(?:\.\d+)?(?:\s?[-\u2013]\s?\d+(?:\.\d+)?)?\s?(?:mg\/kg|mg|mcg|micrograms?|g|IU|units|mL|ml|mmol\/L|mmHg|%|weeks?|hours?|days?))\b/g,'cg'],[/\b(avoid|contraindicated|do not|must not|never|urgent(?:ly)?|immediate(?:ly)?|emergency|high risk|risk of|caution|warning|fatal|life-threatening|should not)\b/gi,'co'],[/\b([A-Z]{2,6}[a-z]?(?:-[A-Z0-9]+)?)\b(?=[\s,.;:)])/g,'cb']];
+function pal(h){var parts=h.split(/(<[^>]+>)/),inA=0,inB=0;for(var i=0;i<parts.length;i++){var p=parts[i];if(p.charAt(0)==='<'){if(/^<a[\s>]/i.test(p))inA++;else if(/^<\/a>/i.test(p))inA--;else if(/^<b>/i.test(p))inB++;else if(/^<\/b>/i.test(p))inB--;continue}if(inA>0||inB>0||!p)continue;PAL.forEach(function(r){p=p.replace(r[0],function(s){return '\u0001'+r[1]+'\u0002'+s+'\u0003'})});parts[i]=p.replace(/\u0001(\w+)\u0002/g,'<span class="$1">').replace(/\u0003/g,'</span>')}return parts.join('')}
 function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=="pil")?i.t:i.b)});return a}
 function flat0(k){
  var a=[];
