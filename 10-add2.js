@@ -1,4 +1,4 @@
-/* Part 3 OSCE additions, phase 2: weakest-area tracker with next-station suggestion, flag for review with filter, 7 or 10 minute station timer, station count fix. */
+/* Part 3 OSCE additions, phase 2: weakest-area tracker with next-station suggestion, flag for review with filter, 10 minute station timer, station count fix. */
 (function(){
 var SK = "mrcogP3Self.v1", FK = "mrcogP3Flags.v1", TK = "mrcogP3TimerLen.v1";
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -84,11 +84,11 @@ function augment(card){
     fb.addEventListener("click", function(e){ e.stopPropagation(); var i = flags.indexOf(id); if(i >= 0) flags.splice(i,1); else flags.push(id); saveFlags(); applyFlagView(); });
     tags.appendChild(fb);
   }
-  /* 7 or 10 minute timer replaces the fixed one */
+  /* 10 minute timer, no length choice */
   var row = t.closest(".timer-row"); if(!row) return;
-  var len = +lsGet(TK) === 7 ? 7 : 10;
+  var len = 10;
   var box = document.createElement("div"); box.className = "p3-tm";
-  box.innerHTML = '<div class="p3-len" role="group" aria-label="Station length"><button type="button" data-l="7" aria-pressed="false">7 min</button><button type="button" data-l="10" aria-pressed="false">10 min</button></div>'
+  box.innerHTML = ''
     +'<span class="timer-display">'+len+':00</span><button type="button" class="btn small" data-go>Start</button><button type="button" class="btn ghost small" data-rs>Reset</button>';
   row.style.display = "none"; row.parentNode.insertBefore(box, row.nextSibling);
   var disp = box.querySelector(".timer-display"), go = box.querySelector("[data-go]");
