@@ -27,7 +27,7 @@ if(f){
 /* ---- My Guidelines cross-link ---- */
 if(f){
   var g=document.createElement('a');g.className='x-wa';g.style.background='#12355B';
-  g.textContent='\ud83d\udccb My Guidelines: every O&G guideline in one tap';
+  g.textContent='\ud83d\udccb My Guidelines: every Obstetrics and Gynaecology guideline in one tap';
   g.href='index.html';
   f.parentNode.insertBefore(g,f);
 }
@@ -64,7 +64,7 @@ var APPS=[
  ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html',''],
  ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency management'],
  ['OET Study Hub','','OET preparation','lock'],
- ['My Guidelines: every O&G guideline in one tap','index.html','Green-top, NICE, TOG, SIPs and leaflets']
+ ['My Guidelines: every Obstetrics and Gynaecology guideline in one tap','index.html','Green-top, NICE, TOG, SIPs and leaflets']
 ];
 var st=document.createElement('style');
 st.textContent='.x-mtbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:12px 16px;border:0;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 2px 6px rgba(0,0,0,.15)}'
