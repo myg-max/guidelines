@@ -6,11 +6,11 @@ var M={
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'},
  '19-case-log.html':{id:'cl-5',text:'Case Log procedures are now grouped into tidy collapsible families (tap a family to open it), with caesarean sections split by category 1-4.'}
 };
-var CSS='#tnbar{display:flex;align-items:center;gap:8px;margin:8px 10px 0;padding:8px 12px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;color:#7c2d12}'
+var CSS='#tnbar{display:flex;box-sizing:border-box;width:auto;max-width:100%;align-self:stretch;position:relative;z-index:5;align-items:center;gap:8px;margin:8px 10px 0;padding:8px 12px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;color:#7c2d12}'
 +'#tnbar .tnt{flex:1}'
 +'#tnbar .tnnew{display:inline-block;background:#E8A317;color:#fff;border-radius:6px;padding:1px 6px;margin-right:5px;font-size:10px;font-weight:700;vertical-align:1px}'
 +'#tnbar .tnx{border:0;background:none;font-size:17px;line-height:1;color:#7c2d12;cursor:pointer;padding:0 2px}';
-function go(){
+function show(){
  if(!document.body||document.getElementById('tnbar'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
  var KEEP={'index.html':1,'1-pregnancy-breastfeeding-drug-reference.html':1,'7-pregnancy-tests-by-week.html':1,'8-gynaecological-cancer-staging.html':1,'14-obstetric-emergency-algorithms.html':1,'1-index.html':1,'20-ukmec-condition-checker.html':1,'10-mrcog-part3-osce.html':1,'17-saudi-board-question-bank.html':1,'18-viva-practice.html':1};
@@ -31,5 +31,10 @@ function go(){
  document.body.insertBefore(d,document.body.firstChild);
  try{localStorage.setItem('tns_'+app,TN.id)}catch(e){}
 }
+function gateUp(){var g=document.getElementById('glgate');if(!g)return false;var s=getComputedStyle(g);return s.display!=='none'&&s.visibility!=='hidden'&&g.offsetHeight>0}
+function go(){var n=0;var iv=setInterval(function(){n++;var b=document.getElementById('tnbar');
+ if(gateUp()){if(b)b.remove();return}
+ if(!b&&document.body)show();
+ if(n>1800)clearInterval(iv)},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
