@@ -137,9 +137,11 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 .dn[open]{box-shadow:0 2px 8px rgba(18,53,91,.16)}
 
 /* palette: terms blue, doses green, warnings orange, bold red */
-.sum li .cb{color:#1D4ED8;font-weight:600}
-.sum li .cg{color:#047857;font-weight:600}
-.sum li .co{color:#C2410C;font-weight:600}
+.sum li .pb{color:#1D4ED8;font-weight:600}
+.sum li .pg{color:#047857;font-weight:600}
+.sum li .po{color:#C2410C;font-weight:600}
 .tbt,.dgt{color:#B42318}
 .tb.orig .tbt{color:#B42318}
 .sum li{line-height:1.5;margin-bottom:6px}
+.sum li i .pb,.sum li i .pg,.sum li i .po{color:inherit;font-weight:inherit}
+.sum li .pb,.sum li .pg,.sum li .po{display:inline}
