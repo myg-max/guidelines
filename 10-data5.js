@@ -1282,7 +1282,7 @@ function renderStations(){
   var shown = 0;
   STATIONS.forEach(function(s, idx){
     if(activeDomain!=="All domains" && s.domain!==activeDomain) return;
-    var hay = (s.title+" "+s.domain+" "+s.type+" "+s.scenario+" "+s.source).toLowerCase();
+    var hay = (s.title+" "+s.domain+" "+s.type+" "+s.scenario+" "+s.source+" "+s.instructions+" "+JSON.stringify([s.tasks,s.marks,s.model,s.tips])).toLowerCase();
     if(q && hay.indexOf(q)<0) return;
     shown++;
     var marksRows = s.marks.map(function(m){ return "<tr><th>"+esc(m[0])+"</th><td>"+esc(m[1])+"</td></tr>"; }).join("");

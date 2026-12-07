@@ -54,6 +54,7 @@ var st = document.createElement("style"); st.textContent = css; document.head.ap
    +'<li><b>Mark yourself</b> after each station: rate every mark-scheme domain as Pass, Borderline or Fail and see your percentage and weakest domain.</li>'
    +'<li><b>Common pitfalls</b> are listed for every station, so you can check what loses marks before you start.</li>'
    +'<li><b>The mark-scheme points are not an official RCOG mark scheme.</b> They are our own study checklist built from the cited guidelines. RCOG publishes none; the five domains are the official ones.</li>'
+   +'<li><b>Search</b> also looks inside the station text (instructions, tasks, mark points, model approach and tips), not just titles.</li>'
    +'<li>Your scores are saved only on this device.</li></ul>'
    +'<button type="button" id="p3TipOk" class="p3-tipok">Got it</button></div>';
   wrapEl.insertBefore(box, wrapEl.firstChild);
