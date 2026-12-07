@@ -204,17 +204,17 @@ steps:[
    do:"A specific anxiety she has carried for a year.",
    pts:[["reason","Explain pregnancy can accelerate retinopathy; screening at booking, 16–20 weeks (because background changes exist) and 28 weeks","retinopathy|screening|booking|16|28 weeks"],
         ["safety","Renal checks at booking (bloods and urine albumin:creatinine)","kidney|renal|urine|albumin|creatinine"],
-        ["safety","Aspirin 150 mg from 12 weeks for pre-eclampsia prevention, and folic acid 5 mg to 12 weeks","aspirin|150|folic acid|5 mg"]],
+        ["safety","Aspirin 75–150 mg from 12 weeks for pre-eclampsia prevention, and folic acid 5 mg to 12 weeks","aspirin|150|folic acid|5 mg"]],
    model:"Pregnancy can speed up retinopathy — that’s a real effect, partly from the pregnancy itself and partly from tightening glucose control quickly, which is another reason your care is joint. So the schedule is: a retinal assessment now at booking, another at 28 weeks — and because you already have background changes, an extra one at 16 to 20 weeks. Most background changes stay background, but we watch rather than assume. Kidneys: blood tests and a urine albumin-to-creatinine ratio at booking, so we have your baseline. Two prescriptions to add: folic acid at the higher 5 milligram dose until 12 weeks, and aspirin 150 milligrams at night from 12 weeks until the birth, because diabetes raises your pre-eclampsia risk.",
-   ch:[["Explain the retinal schedule (booking, extra 16–20 weeks with background retinopathy, 28 weeks), booking renal checks, aspirin 150 mg and folic acid 5 mg.",2],["“Eye checks at booking and 28 weeks — extra at 16–20 because you have background changes. Kidneys checked at booking; start aspirin and high-dose folic acid.”",1],["“We’ll arrange eye screening once in pregnancy and keep an eye on your kidneys with blood tests.”",0]],
+   ch:[["Explain the retinal schedule (booking, extra 16–20 weeks with background retinopathy, 28 weeks), booking renal checks, aspirin 75–150 mg and folic acid 5 mg.",2],["“Eye checks at booking and 28 weeks — extra at 16–20 because you have background changes. Kidneys checked at booking; start aspirin and high-dose folic acid.”",1],["“We’ll arrange eye screening once in pregnancy and keep an eye on your kidneys with blood tests.”",0]],
    react:["And the baby — extra scans? And when would I actually be delivered? I’ve heard diabetics don’t go to term.","And the birth itself — when, and how?"] },
  { say:"When would I actually be delivered? I’ve heard women with type 1 never go to term. And does the baby need extra scans?",
    do:"Final piece of the plan: fetal surveillance and birth timing.",
-   pts:[["reason","Detailed anomaly scan at 18–20 weeks including the baby’s heart, then growth scans from 28 weeks","anomaly|heart|20 weeks|growth scans|28"],
+   pts:[["reason","Detailed anomaly scan at 20 weeks including the baby’s heart, then growth scans from 28 weeks","anomaly|heart|20 weeks|growth scans|28"],
         ["reason","Planned birth between 37 and 38+6 weeks for type 1 diabetes","37|38 weeks"],
         ["safety","Intrapartum glucose management and neonatal awareness of baby’s low blood sugar","labour|glucose|neonatal|baby's blood sugar|hypoglycaemia"]],
    model:"The baby gets a detailed anomaly scan at 18 to 20 weeks with particular attention to the heart, because diabetes raises the chance of cardiac abnormalities — then growth scans from 28 weeks, since babies of diabetic mothers can grow large, or occasionally the placenta underperforms. And you’ve heard right about timing: for type 1 diabetes, we offer a planned birth between 37 weeks and 38 weeks plus 6 days — usually induction, or a caesarean if there’s another reason. In labour your glucose is checked hourly and insulin adjusted to keep you in range, because that protects the baby from low blood sugar after birth; the baby team will know to check the baby’s sugars. After delivery your insulin needs drop sharply — we’ll agree your reduced doses before the birth, so you’re not hypo-ing with a newborn.",
-   ch:[["Cover the 18–20 week anomaly scan with cardiac views, growth scans from 28 weeks, planned birth at 37–38+6, and intrapartum/neonatal glucose planning.",2],["“Anomaly scan at 20 weeks, growth scans from 28, and a planned birth around 37 to 38 weeks.”",1],["“We’ll induce you at 38 weeks and scan the baby a couple of times along the way.”",0]],
+   ch:[["Cover the 20-week anomaly scan with cardiac views, growth scans from 28 weeks, planned birth at 37–38+6, and intrapartum/neonatal glucose planning.",2],["“Anomaly scan at 20 weeks, growth scans from 28, and a planned birth around 37 to 38 weeks.”",1],["“We’ll induce you at 38 weeks and scan the baby a couple of times along the way.”",0]],
    react:["That’s a proper plan. One less thing to lie awake about — thank you.","Thank you — that’s the clearest anyone’s been."] }
 ],
 history:[["How are your hypos — how often, and do you feel them?","Two or three mild ones a week. I feel them coming — sweaty, shaky — awareness is good."],
@@ -239,11 +239,11 @@ steps:[
    react:["So how will the baby be born, then? And when? I’m 34 weeks now.","When and how will she be born?"] },
  { say:"How will she be born, and when? And why does it have to be at the big hospital, not here?",
    do:"Wants the logistics and the reasoning.",
-   pts:[["reason","Planned delivery at a specialist centre at about 35–36 weeks","35|36 weeks|specialist centre"],
+   pts:[["reason","Planned delivery at a specialist centre at 36+1 to 37+0 weeks if no bleeding or preterm risk","36|37|specialist centre"],
         ["safety","Name the team and preparations: senior surgeon and anaesthetist, blood in theatre, cell salvage, ICU bed","surgeon|anaesthetist|blood|cell salvage|intensive care"],
         ["reason","Explain the likely operation: caesarean, placenta left in place, hysterectomy if accreta confirmed","leave the placenta|in place|hysterectomy"]],
    model:"The plan is a planned caesarean at about 35 to 36 weeks — soon — at the specialist centre, because they have everything this operation might need in one place: a surgeon who does accreta surgery regularly, a senior anaesthetist, blood products already in theatre, a machine that recycles your own blood (cell salvage), urology surgeons on standby because the placenta sits near the bladder, and an intensive care bed booked. At the operation, the baby is delivered through an incision that avoids the placenta. If the accreta is confirmed, the safest course is usually to leave the placenta exactly where it is and remove the womb with it inside — a caesarean hysterectomy — rather than pulling at a placenta that cannot separate.",
-   ch:[["Describe planned caesarean at 35–36 weeks in a specialist centre with the full team, blood, cell salvage and ICU, and the leave-in-situ hysterectomy principle.",2],["“A planned caesarean at the specialist centre around 35–36 weeks, with a big team and blood ready — and possibly a hysterectomy.”",1],["“You’ll have a caesarean at the regional centre where they’re better equipped.”",0]],
+   ch:[["Describe planned caesarean at 36+1 to 37+0 weeks in a specialist centre with the full team, blood, cell salvage and ICU, and the leave-in-situ hysterectomy principle.",2],["“A planned caesarean at the specialist centre at around 36 to 37 weeks, with a big team and blood ready — and possibly a hysterectomy.”",1],["“You’ll have a caesarean at the regional centre where they’re better equipped.”",0]],
    react:["A hysterectomy. (Long pause.) I have four children — I think I’m done. But I need to hear the risks of the operation itself. All of them.","Tell me the risks. All of them, honestly."] },
  { say:"Tell me the risks of the operation. All of them — I’d rather be frightened now than surprised later.",
    do:"Direct; testing the completeness of the consent.",
@@ -1240,7 +1240,7 @@ function fmtTime(sec){ var m=Math.floor(Math.abs(sec)/60), s=Math.abs(sec)%60; r
 var P3_SRCLINKS = [
   [/\bNG(\d{1,3})\b/, function(m){ return "https://www.nice.org.uk/guidance/ng" + m[1].toLowerCase(); }],
   [/\bCG(\d{1,3})\b/, function(m){ return "https://www.nice.org.uk/guidance/cg" + m[1].toLowerCase(); }],
-  [/Fertility problems/, "https://www.nice.org.uk/guidance/cg156"],
+  [/Fertility problems/, "https://www.nice.org.uk/guidance/ng257"],
   [/UKMEC|UK Medical Eligibility Criteria/, "https://www.fsrh.org/standards-and-guidance/ukmec/"],
   [/No\.\s*21\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/"],
   [/No\.\s*26\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/assisted-vaginal-birth-green-top-guideline-no-26/"],
@@ -1297,7 +1297,7 @@ function renderStations(){
         '<div class="card-body">'+
           '<h4>Candidate instructions</h4><div class="instr">'+esc(s.instructions)+'</div>'+
           '<h4>Your tasks</h4><ul>'+listItems(s.tasks)+'</ul>'+
-          '<h4>Mark scheme by domain</h4><table class="marks"><tbody>'+marksRows+'</tbody></table>'+
+          '<h4>Mark scheme by domain</h4><p class="p3-nb" style="margin:0 0 10px;padding:8px 10px;border-left:4px solid #e0a100;background:#fff4d6;color:#3b2e00;font-size:.88rem;border-radius:6px"><b>Not an official RCOG mark scheme.</b> These points are our own study checklist, built from the cited guidelines. RCOG publishes no mark scheme; the five domains are the official RCOG Part 3 domains.</p><table class="marks"><tbody>'+marksRows+'</tbody></table>'+
           '<h4>Model approach</h4><ol>'+listItems(s.model)+'</ol>'+
           '<h4>Examiner tips</h4><div class="tips"><ul>'+listItems(s.tips)+'</ul></div>'+
           buildPScript(s)+

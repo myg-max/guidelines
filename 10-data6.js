@@ -1,11 +1,11 @@
 var VIVA = [
 /* --- Severe pre-eclampsia (NICE NG133) --- */
 {s:"pe", q:"What blood pressure defines severe hypertension in pregnancy, and how do you treat it?",
- a:"A BP of 160/110 mmHg or above is severe hypertension and must be treated urgently. First-line is oral labetalol — avoided if she is asthmatic — with nifedipine or methyldopa as alternatives, and intravenous labetalol or hydralazine if the oral route is unsuitable. The target is a BP below 150/80–100 mmHg.",
- k:["Threshold: ≥160/110 mmHg = severe","Oral labetalol first line (avoid in asthma)","Target BP below 150/80–100 mmHg","Alternatives: nifedipine, methyldopa, IV labetalol or hydralazine"]},
+ a:"A BP of 160/110 mmHg or above is severe hypertension and must be treated urgently. First-line is oral labetalol — avoided if she is asthmatic — with nifedipine or methyldopa as alternatives, and intravenous treatment if the oral route is unsuitable (per local protocol). The NG133 target is a BP of 135/85 mmHg or less.",
+ k:["Threshold: ≥160/110 mmHg = severe","Oral labetalol first line (avoid in asthma)","Target BP 135/85 mmHg or less (NG133)","Alternatives: nifedipine, methyldopa; IV treatment per local protocol"]},
 {s:"pe", q:"Which drug do you give for seizure prophylaxis in severe pre-eclampsia, and how do you protect her lungs?",
- a:"Magnesium sulfate — a loading dose followed by a maintenance infusion, with monitoring for toxicity. To reduce the risk of pulmonary oedema, total fluids are restricted to about 80 mL/hour, with a catheter and hourly urine output monitoring.",
- k:["Magnesium sulfate: loading dose, then maintenance infusion","Monitor for magnesium toxicity","Fluid restriction ≈80 mL/hour total","Hourly urine output via catheter"]},
+ a:"Magnesium sulfate — a loading dose followed by a maintenance infusion, with monitoring for toxicity. To reduce the risk of pulmonary oedema, keep a careful fluid balance (follow the local fluid limit), with a catheter and hourly urine output monitoring.",
+ k:["Magnesium sulfate: loading dose, then maintenance infusion","Monitor for magnesium toxicity","Careful fluid balance (local limit)","Hourly urine output via catheter"]},
 {s:"pe", q:"A woman at 34 weeks has severe pre-eclampsia with a platelet count of 92 and raised transaminases. What is the plan for birth?",
  a:"Recommend planned birth once she is stabilised, after corticosteroids for fetal lung maturity, as a shared decision. The mode of birth depends on the clinical circumstances — caesarean if induction looks unfavourable or her condition deteriorates. Blood pressure monitoring continues closely after birth, because pre-eclampsia can worsen postnatally.",
  k:["Stabilise first, then planned birth at 34 weeks with severe features","Corticosteroids for fetal lung maturity","Mode of birth by circumstances; caesarean if induction unfavourable or deterioration","Close postnatal BP monitoring and GP follow-up"]},
@@ -14,11 +14,11 @@ var VIVA = [
  a:"Per NICE NG3, gestational diabetes is diagnosed if the fasting glucose is 5.6 mmol/L or above, or the 2-hour value is 7.8 mmol/L or above, on a 75 g oral glucose tolerance test.",
  k:["75 g OGTT","Fasting ≥5.6 mmol/L","2-hour ≥7.8 mmol/L","Source: NICE NG3"]},
 {s:"gdm", q:"What blood glucose targets do you set for a woman with gestational diabetes, and what is the treatment ladder?",
- a:"Targets are fasting below 5.3 mmol/L, 1-hour post-meal below 7.8 mmol/L and 2-hour below 6.4 mmol/L, checked four times daily. Start with diet and activity and review in 1–2 weeks; if targets are not met, offer metformin; add or switch to insulin if still uncontrolled — or start insulin at diagnosis, with or without metformin, if the fasting glucose is 7.0 mmol/L or above.",
+ a:"Targets are fasting below 5.3 mmol/L, 1-hour post-meal below 7.8 mmol/L and 2-hour below 6.4 mmol/L, checked every day, fasting and 1 hour after meals. Start with diet and activity and review in 1–2 weeks; if targets are not met, offer metformin; add or switch to insulin if still uncontrolled — or start insulin at diagnosis, with or without metformin, if the fasting glucose is 7.0 mmol/L or above.",
  k:["Targets: fasting <5.3, 1-hour <7.8, 2-hour <6.4 mmol/L","Diet and activity first, review in 1–2 weeks","Then metformin, then insulin","Fasting ≥7.0 mmol/L at diagnosis → insulin straight away"]},
 {s:"gdm", q:"How do you plan the birth and the postnatal follow-up in gestational diabetes?",
- a:"Serial growth scans run from 28 weeks, and birth is planned by 40+6 weeks — offer induction of labour or elective caesarean if she has not given birth by then. After birth, glucose-lowering treatment stops; check a fasting glucose at 6–13 weeks and HbA1c annually, because of the high risk of type 2 diabetes.",
- k:["Growth scans from 28 weeks","Birth by 40+6 weeks","Stop glucose-lowering treatment after birth","Fasting glucose at 6–13 weeks, then annual HbA1c"]},
+ a:"Serial growth scans run from 28 weeks, and birth is planned by 40+6 weeks — offer induction of labour or elective caesarean if she has not given birth by then. After birth, glucose-lowering treatment stops; check a fasting glucose at 6–13 weeks and then have an annual test for diabetes, because of the high risk of type 2 diabetes.",
+ k:["Growth scans from 28 weeks","Birth by 40+6 weeks","Stop glucose-lowering treatment after birth","Fasting glucose at 6–13 weeks, then an annual diabetes test"]},
 /* --- Reduced fetal movements (RCOG GTG 57) --- */
 {s:"rfm", q:"A woman reports reduced fetal movements. Is listening with a hand-held Doppler adequate assessment?",
  a:"No. A hand-held Doppler or Pinard only confirms a heartbeat at that moment and is not sufficient assessment. She needs a CTG — computerised CTG where available — alongside a focused history, examination, BP and urinalysis.",
@@ -27,8 +27,8 @@ var VIVA = [
  a:"Ultrasound for growth, liquor volume and umbilical artery Doppler is indicated when the episode is recurrent, as in this case, or when other risk factors or abnormal findings are present. A single episode with a normal CTG and no risk factors may not need a scan.",
  k:["Growth, liquor volume, umbilical artery Doppler","Indicated in recurrent RFM","Review growth trajectory and stillbirth risk factors","CTG remains the first-line test"]},
 {s:"rfm", q:"This is her second episode of reduced movements at 38 weeks and all investigations are normal. What do you offer?",
- a:"Because this is a recurrent episode at 38 weeks, offer induction of labour after shared decision-making, explaining the balance of risks. Whatever she decides, safety-net clearly: if movements reduce again she must come straight back the same day, day or night, and give her the RCOG patient leaflet on fetal movements.",
- k:["Recurrent RFM at 38 weeks → offer induction of labour","Shared decision-making","Safety-net: return the same day if it recurs","RCOG fetal movements leaflet"]},
+ a:"If assessment is normal, reassure her: GTG 57 gives no indication to expedite birth, and expediting (including from 39+0 weeks) is an individual decision made with her. Review for predisposing causes because this is recurrent. Whatever she decides, safety-net clearly: if movements reduce again she must come straight back the same day, day or night, and give her the RCOG patient leaflet on fetal movements.",
+ k:["Normal assessment: no indication to expedite birth (GTG 57)","Review causes; individual decision with her","Safety-net: return the same day if it recurs","RCOG fetal movements leaflet"]},
 /* --- Shoulder dystocia (RCOG GTG 42) --- */
 {s:"shoulder", q:"Talk me through HELPERR in shoulder dystocia.",
  a:"H — Help: declare the emergency, call the senior obstetrician, anaesthetist, neonatologist and extra midwives, note the time and ask her to stop pushing. E — Evaluate for episiotomy, only to gain access for internal manoeuvres. L — Legs into McRoberts position with routine axial traction. P — Pressure: suprapubic pressure from behind the fetal back. E — Enter: internal rotation manoeuvres such as Rubin II or Wood's screw. R — Remove the posterior arm. R — Roll onto all fours and repeat.",
@@ -44,8 +44,8 @@ var VIVA = [
  a:"Call for help immediately — senior obstetrician, anaesthetist, theatre team and neonatologist. Keep your examining hand in the vagina, manually elevating the presenting part off the cord until the baby is delivered, and handle the cord as little as possible because handling causes vasospasm. Move her into knee–chest or exaggerated Sims position, stop any oxytocin infusion, and consider terbutaline 0.25 mg subcutaneously to abolish contractions.",
  k:["Call for help; keep the presenting part manually elevated","Minimal cord handling — vasospasm","Knee–chest or exaggerated Sims position","Stop oxytocin; terbutaline 0.25 mg SC"]},
 {s:"cord", q:"Theatre is not immediately available in a cord prolapse. What buys you time?",
- a:"Fill the bladder with 500 mL of saline via a urinary catheter — the full bladder elevates the presenting part off the cord. Continue manual elevation and positioning meanwhile, and remember to empty the bladder before the caesarean section.",
- k:["Bladder filling: 500 mL saline via catheter","Continue manual elevation","Empty the bladder before caesarean","Keep monitoring and communicate with the woman"]},
+ a:"Fill the bladder with 500–750 mL of saline via a urinary catheter — the full bladder elevates the presenting part off the cord. Continue manual elevation and positioning meanwhile, and remember to empty the bladder before the caesarean section.",
+ k:["Bladder filling: 500–750 mL saline via catheter","Continue manual elevation","Empty the bladder before caesarean","Keep monitoring and communicate with the woman"]},
 {s:"cord", q:"How is the baby delivered in cord prolapse, and under what anaesthetic?",
  a:"Unless she is fully dilated with delivery imminent — when an assisted vaginal birth may be faster — proceed to a category 1 caesarean section, usually under general anaesthesia, maintaining manual elevation of the presenting part until the baby is out. Afterwards: cord gases, neonatal review, full documentation and a debrief.",
  k:["Category 1 caesarean unless vaginal birth is imminent and faster","Usually general anaesthesia","Maintain elevation until delivery","Cord gases, documentation, debrief"]},
@@ -87,8 +87,8 @@ var VIVA = [
  a:"Anti-D immunoglobulin if she is RhD-negative, histology confirmation of the specimen, a contraception discussion before discharge, written information, and a debrief that makes space for grief — she has lost a pregnancy as well as nearly her life. Resuscitation, consultant involvement and theatre run in parallel from the start.",
  k:["Anti-D if RhD-negative","Histology confirmation","Contraception discussion before discharge","Debrief — acknowledge the pregnancy loss"]},
 {s:"ectopic", q:"What do you advise about future pregnancies after an ectopic?",
- a:"With one healthy remaining tube, her chances of natural conception remain good. Because the recurrence risk is increased, she should have an early ultrasound at about 6 weeks in every future pregnancy to confirm the pregnancy is in the uterus.",
- k:["Good natural conception chances with one healthy tube","Increased recurrence risk","Early scan at ≈6 weeks in every future pregnancy","Advise early contact with the early pregnancy unit"]},
+ a:"With one healthy remaining tube, her chances of natural conception remain good. Because the recurrence risk is increased, she can self-refer to an early pregnancy assessment service in any future pregnancy (NG126).",
+ k:["Good natural conception chances with one healthy tube","Increased recurrence risk","Can self-refer to early pregnancy assessment in future pregnancies (NG126)","Advise early contact with the early pregnancy unit"]},
 /* --- Missed miscarriage (NICE NG126) --- */
 {s:"miscarriage", q:"What is the medical management regimen for a missed miscarriage?",
  a:"Per NICE NG126: mifepristone first, then misoprostol 48 hours later. It is usually managed at home if she is under 10 weeks and has support, with an antiemetic and analgesia provided. She does a pregnancy test at 3 weeks to confirm the miscarriage is complete.",
@@ -111,8 +111,8 @@ var VIVA = [
  k:["Recurrent PMB → come back, do not be reassured away","Hysteroscopy even after a previously normal scan","Safety-netting given at the first consultation","Copy the plan to her GP"]},
 /* --- Heavy menstrual bleeding (NICE NG88) --- */
 {s:"hmb", q:"What is the most effective medical treatment for heavy menstrual bleeding, and how do you counsel about it?",
- a:"The levonorgestrel intrauterine system is the most effective medical option in the NICE NG88 sequence: it markedly reduces bleeding with a local, low-dose hormone effect inside the uterus and lasts for years. Counsel that irregular spotting is common in the first months and the full effect should be judged at up to 6 months.",
- k:["LNG-IUS: most effective medical option","Local low-dose hormone, much lower blood levels than tablets","Irregular spotting in the first months","Judge effect at up to 6 months"]},
+ a:"The levonorgestrel intrauterine system is the most effective medical option, and NG88 says to consider it first: it markedly reduces bleeding with a local, low-dose hormone effect inside the uterus and lasts for years. Counsel that irregular spotting is common in the first months and can last beyond 6 months, so judge the effect after at least 6 cycles.",
+ k:["LNG-IUS: most effective medical option","Local low-dose hormone, much lower blood levels than tablets","Irregular spotting in the first months","Judge effect after at least 6 cycles"]},
 {s:"hmb", q:"She declines hormones. What non-hormonal options can you offer?",
  a:"Tranexamic acid and non-steroidal anti-inflammatory drugs are genuinely effective non-hormonal options and can be combined with treatment of her iron-deficiency anaemia. Her choice must be respected — declining the LNG-IUS is her right, and the consultation should agree a plan, a 3-month review, and safety-netting for worsening symptoms.",
  k:["Tranexamic acid ± NSAID","Respect refusal of hormonal treatment","Agree plan and review (3 months)","Safety-net: breathlessness, palpitations, flooding"]},
@@ -134,11 +134,11 @@ var VIVA = [
  a:"At least 3 months of supervised pelvic floor muscle training with a specialist physiotherapist — a programme of at least 8 contractions three times a day. Surgery works best on a prepared pelvic floor, so conservative treatment genuinely comes first, alongside weight management and attention to caffeine, fluids and constipation.",
  k:["≥3 months supervised pelvic floor muscle training","At least 8 contractions, three times a day","Specialist physiotherapist","Surgery only after conservative treatment"]},
 {s:"sui", q:"Which surgical options are discussed for stress incontinence, and in what setting?",
- a:"In a specialist multidisciplinary team setting, usually after urodynamic assessment: a mid-urethral tape (retropubic mesh sling), colposuspension, or an autologous fascial sling — comparing success rates, recovery and risks for her individual case.",
- k:["Specialist MDT decision","Usually after urodynamics","Mid-urethral tape, colposuspension, autologous fascial sling","Compare success, recovery and risks"]},
+ a:"As a choice, without needing urodynamics for most women with demonstrable stress incontinence: a retropubic mid-urethral mesh sling, colposuspension, or an autologous rectus fascial sling — comparing success rates, recovery and risks for her individual case.",
+ k:["Offered as a choice","Urodynamics not needed for most","Retropubic mesh sling, colposuspension, autologous rectus fascial sling","Compare success, recovery and risks"]},
 {s:"sui", q:"What must mesh consent include, and where does duloxetine fit?",
- a:"Mesh consent must be explicit: vaginal mesh can cause long-term pain and mesh exposure, and removal surgery can be difficult — which is why these operations are restricted to specialist centres with MDT agreement and national registry recording. Duloxetine is not first-line; it is reserved for women who prefer not to have surgery, after counselling about nausea and discontinuation effects.",
- k:["Mesh risks: long-term pain, exposure, difficult removal","Specialist centres, MDT agreement, national registry","Duloxetine not first-line","Duloxetine: counsel nausea and discontinuation effects"]},
+ a:"Mesh consent must be explicit: a retropubic mesh sling is a permanent implant that can cause long-term pain and mesh exposure, and complete removal might not be possible. Give written implant details, record the operation in the national registry with her consent, and discuss the case in the local MDT. Duloxetine is not first-line; it is reserved for women who prefer not to have surgery, after counselling about nausea and discontinuation effects.",
+ k:["Mesh risks: permanent implant, long-term pain, exposure, removal may be incomplete","Written implant details, national registry, local MDT","Duloxetine not first-line","Duloxetine: counsel nausea and discontinuation effects"]},
 /* --- Antepartum haemorrhage / placenta praevia (GTG 63; GTG 27) --- */
 {s:"aph", q:"Placenta praevia is confirmed on scan after a bleed. Which examination must you avoid?",
  a:"A digital vaginal examination — it can provoke catastrophic haemorrhage from the praevia. A gentle speculum examination is used only if the diagnosis is in doubt, and only with resuscitation available.",
@@ -147,14 +147,14 @@ var VIVA = [
  a:"Anti-D immunoglobulin if she is RhD-negative, with a Kleihauer test to guide the dose, and corticosteroids for fetal lung maturity because birth may need to be expedited. She is admitted for observation — recurrent, heavier bleeds are common, and home is not safe, explained with reasoning rather than as an order.",
  k:["Anti-D if RhD-negative, Kleihauer-guided","Corticosteroids for fetal lung maturity","Admit for observation","Explain why home is unsafe"]},
 {s:"aph", q:"How and when do you plan the birth for a major placenta praevia in a woman with a previous caesarean?",
- a:"By caesarean section, typically at 36–37 weeks if she remains stable — earlier if bleeding recurs or labour starts. It is consultant-led, with a senior anaesthetist and crossmatched blood in theatre, and consent must include possible hysterectomy, because a praevia over a previous scar carries an accreta risk.",
- k:["Caesarean, typically 36–37 weeks if stable","Consultant-led; senior anaesthetist; crossmatched blood","Consent includes possible hysterectomy","Earlier birth if bleeding recurs or labour starts"]},
+ a:"By caesarean section, with planned birth considered no later than 37+6 weeks if she remains stable (timing tailored to her symptoms) — earlier if bleeding recurs or labour starts. It is consultant-led, with a senior anaesthetist and crossmatched blood in theatre, and consent must include possible hysterectomy, because a praevia over a previous scar carries an accreta risk.",
+ k:["Caesarean; planned birth no later than 37+6 if stable","Consultant-led; senior anaesthetist; crossmatched blood","Consent includes possible hysterectomy","Earlier birth if bleeding recurs or labour starts"]},
 /* --- Sepsis in labour (RCOG GTG 64) --- */
 {s:"sepsis", q:"What is the Sepsis Six, and how quickly must it happen?",
  a:"Within one hour: (1) high-flow oxygen to target saturations; (2) blood cultures and bloods including lactate, FBC, CRP and coagulation; (3) IV broad-spectrum antibiotics per local policy, checking allergies; (4) IV fluid resuscitation; (5) measure lactate and reassess the response; (6) monitor urine output. Escalate in parallel — consultant, anaesthetist, critical care outreach and microbiology.",
  k:["All six within one hour","Oxygen, cultures + lactate, IV antibiotics, IV fluids","Monitor urine output; reassess lactate","Escalate: consultant, anaesthetist, critical care, microbiology"]},
 {s:"sepsis", q:"Her lactate is 4.5 mmol/L and she remains hypotensive after fluids. What does that mean?",
- a:"That is septic shock — a lactate of 4 mmol/L or more, or hypotension persisting despite fluids, mandates critical care involvement. Continue resuscitation, reassess the response, and involve the neonatal team, because the baby is also at risk.",
+ a:"A lactate of 4 mmol/L or more needs immediate escalation and critical care involvement; hypotension that persists despite fluids needs the same, and septic shock means persistent hypotension needing vasopressors with lactate above 2 despite adequate fluids. Continue resuscitation, reassess the response, and involve the neonatal team, because the baby is also at risk.",
  k:["Lactate ≥4 mmol/L = septic shock territory","Persistent hypotension despite fluids → critical care mandatory","Neonatal team involved","Document timings; debrief afterwards"]},
 {s:"sepsis", q:"The CTG shows a fetal tachycardia in a septic woman in labour. How do you respond?",
  a:"The fetal tachycardia reflects the maternal sepsis and fever — treat the mother first, with continuous CTG monitoring. If chorioamnionitis is confirmed, plan to expedite the birth: the source of the infection is the uterus, and delivery is part of source control.",
@@ -174,8 +174,8 @@ var VIVA = [
  a:"ECV is offered from 36 weeks in a first pregnancy and from 37 weeks in women who have given birth before, provided there are no contraindications. Under ultrasound guidance and monitoring, the baby is gently turned by pressure on the abdomen to head-down; tocolysis may be used to relax the uterus, and a CTG is done before and after.",
  k:["From 36 weeks (nulliparous) / 37 weeks (parous)","Ultrasound guidance and monitoring; tocolysis may be used","CTG before and after","Check contraindications first — e.g. praevia, ruptured membranes"]},
 {s:"breech", q:"What are the success rate and risks of ECV?",
- a:"On average about 50% succeed, somewhat lower in first pregnancies. It can be uncomfortable. Temporary changes in the baby's heartbeat are the commonest problem, and the chance of needing an emergency caesarean because of the procedure is well under 1%.",
- k:["Success ≈50% (lower in first pregnancies)","Can be uncomfortable","Transient fetal heart changes commonest","Emergency caesarean well under 1%"]},
+ a:"On average about 50% succeed, somewhat lower in first pregnancies. It can be uncomfortable. Temporary changes in the baby's heartbeat are the commonest problem, and the chance of needing an emergency caesarean because of the procedure is about 0.5%.",
+ k:["Success ≈50% (lower in first pregnancies)","Can be uncomfortable","Transient fetal heart changes commonest","Emergency caesarean about 0.5%"]},
 {s:"breech", q:"ECV has failed and the breech persists at term. What options do you discuss?",
  a:"Planned caesarean — the usual recommendation, as it reduces perinatal mortality and early neonatal morbidity — versus planned vaginal breech birth, which remains an option in selected cases with favourable features and an experienced team. Agree a follow-up scan and a birth-planning appointment, with written information.",
  k:["Planned CS is the usual recommendation","Planned vaginal breech birth: selected cases only","Favourable features and experienced team required","Follow-up scan and birth-planning appointment"]},
@@ -191,11 +191,11 @@ var VIVA = [
  k:["Fetal medicine centre referral","Fetoscopic laser ablation of connecting vessels","Do not attempt to manage TTTS in a district unit","Warn her about the symptoms that mean attend immediately"]},
 /* --- Fetal growth restriction (RCOG GTG 31) --- */
 {s:"fgr", q:"What surveillance do you use in fetal growth restriction?",
- a:"Umbilical artery Doppler is the primary tool, with serial growth scans no more often than every two weeks — growth cannot be measured meaningfully more frequently. Middle cerebral artery Doppler adds information, and in early, severe FGR, ductus venosus Doppler and computerised CTG short-term variation are used to time delivery.",
- k:["Umbilical artery Doppler is primary","Growth scans no more often than every 2 weeks","MCA Doppler; DV Doppler and cCTG STV in early severe FGR","Smoking cessation can still improve placental function"]},
+ a:"Umbilical artery Doppler is the primary tool, with fetal biometry every two weeks when FGR or SGA is diagnosed (GTG 31). Middle cerebral artery Doppler adds information, and in early, severe FGR, ductus venosus Doppler and computerised CTG short-term variation are used to time delivery.",
+ k:["Umbilical artery Doppler is primary","Biometry every 2 weeks (GTG 31)","MCA Doppler; DV Doppler and cCTG STV in early severe FGR","Smoking cessation can still improve placental function"]},
 {s:"fgr", q:"How do umbilical artery Doppler findings drive the timing of birth in FGR?",
- a:"With positive end-diastolic flow and stable surveillance, the pregnancy can usually continue with close monitoring towards 37 weeks. Absent end-diastolic flow generally means delivery by about 32–34 weeks, after corticosteroids. Reversed flow, or an abnormal ductus venosus or computerised CTG, means earlier delivery. Magnesium sulfate is given for neuroprotection if very preterm delivery is planned.",
- k:["Positive EDF → monitor towards 37 weeks","Absent EDF → deliver by ≈32–34 weeks, after steroids","Reversed EDF / abnormal DV or cCTG → earlier","MgSO4 for neuroprotection if very preterm"]},
+ a:"With positive end-diastolic flow and stable surveillance, the pregnancy can usually continue with close tertiary-unit monitoring, with the timing of birth individualised. Absent or reversed flow, or an abnormal ductus venosus or computerised CTG, signals more severe early-onset FGR managed with the fetal medicine and neonatal teams; in late FGR birth is initiated from 37+0 to be completed by 37+6 weeks. Magnesium sulfate is given for neuroprotection if very preterm delivery is planned.",
+ k:["Positive EDF → close tertiary-unit monitoring, timing individualised","Absent/reversed EDF → more severe early FGR, individualised timing","Late FGR → birth initiated from 37+0, completed by 37+6","MgSO4 for neuroprotection if very preterm"]},
 {s:"fgr", q:"Does aspirin treat established fetal growth restriction?",
  a:"No. Low-dose aspirin is preventive in at-risk women when started in early pregnancy — it is not a treatment for established FGR, and no medication reverses it. Management is surveillance, treating hypertension, screening for infective or chromosomal causes where indicated, smoking cessation support, and Doppler-led timing of birth.",
  k:["Aspirin prevents; it does not treat","No drug reverses established FGR","Surveillance and Doppler-led delivery timing","Same-day assessment if movements reduce"]},
@@ -251,8 +251,8 @@ var VIVA = [
  k:["Elective birth at 37 to 38+6 weeks","Hourly glucose in labour; VRII if needed","Neonatal team aware — hypoglycaemia","Postnatal insulin needs fall sharply"]},
 /* --- Placenta accreta spectrum (GTG 27) --- */
 {s:"accreta", q:"When and where should a woman with placenta accreta spectrum give birth?",
- a:"At a specialist centre, with a planned delivery at about 35–36 weeks — sooner if she bleeds or labours — and corticosteroids beforehand. The team includes a consultant surgeon experienced in accreta, a senior anaesthetist, urology on standby, interventional radiology where available, crossmatched blood in the room, cell salvage and an intensive care bed booked.",
- k:["Specialist centre; planned at ≈35–36 weeks","Corticosteroids beforehand","Experienced surgeon, senior anaesthetist, urology standby, ICU bed","Crossmatched blood and cell salvage ready"]},
+ a:"At a specialist centre, with planned birth at 36+1 to 37+0 weeks if there are no preterm-birth risk factors or bleeding — sooner if she bleeds or labours. The team includes a consultant surgeon experienced in accreta, a senior anaesthetist, urology if the bladder is involved, crossmatched blood in the room, cell salvage and an intensive care bed booked.",
+ k:["Specialist centre; planned birth 36+1 to 37+0 if no bleeding or preterm risk","Steroids if earlier birth is needed","Experienced surgeon, senior anaesthetist, urology if bladder involved, ICU bed","Crossmatched blood and cell salvage ready"]},
 {s:"accreta", q:"What is the operation if accreta is confirmed at caesarean?",
  a:"The caesarean is made through an incision avoiding the placenta where possible. If accreta is confirmed, the usual safest plan is to leave the placenta in place and remove the uterus with it — a caesarean hysterectomy — rather than attempting to pull the placenta away, which can cause catastrophic bleeding.",
  k:["Incision avoiding the placenta where possible","Leave the placenta in situ; caesarean hysterectomy","Never force placental separation","Plan agreed and flagged to the whole on-call team"]},
@@ -278,7 +278,7 @@ var VIVA = [
  k:["GTN in ≈15 in 100 after a complete mole","Trigger: hCG plateaus or rises","Treatment: chemotherapy via the centre","Highly curable — say so plainly"]},
 {s:"molar", q:"When can she try to conceive again after a molar pregnancy?",
  a:"Not until follow-up is complete — a new pregnancy's hCG would make the monitoring impossible to interpret, so reliable contraception in the meantime is essential. After any future pregnancy, her hCG is checked again, typically at 6 and 10 weeks after the end of that pregnancy, to confirm there is no recurrence.",
- k:["No conception until follow-up complete","Reliable contraception meanwhile","hCG after every future pregnancy (6 and 10 weeks)","Give the centre's contact details and red flags"]},
+ k:["No conception until follow-up complete","Reliable contraception meanwhile","Tell the centre about any future pregnancy (no routine hCG if no chemotherapy)","Give the centre's contact details and red flags"]},
 /* --- Ovarian torsion (RCOG GTG 62) --- */
 {s:"torsion", q:"The ultrasound reports Doppler flow present in the ovary. Does that exclude torsion?",
  a:"No. Ovarian torsion is a clinical diagnosis. The ovary has a dual blood supply and torsion can be intermittent, so present Doppler flow does not exclude it. The picture here — sudden severe unilateral pain with vomiting and a known 7 cm dermoid cyst — is classic, and waiting for imaging certainty risks losing the ovary.",
@@ -311,8 +311,8 @@ var VIVA = [
  a:"With a sterile speculum examination: pooling of amniotic fluid in the vagina confirms PPROM and no further diagnostic test is needed. Avoid digital vaginal examination until she is in established labour, because it increases the risk of ascending infection. Once diagnosed, screen for infection with maternal observations, C-reactive protein, white cell count and CTG monitoring of the fetal heart.",
  k:["Sterile speculum \u2014 pooling confirms, no test needed","No digital vaginal examination (infection risk)","Surveillance: temperature/pulse, CRP, WCC, CTG"]},
 {s:"pprom", q:"Which antibiotic follows a diagnosis of PPROM, which drug must you avoid, and why?",
- a:"Offer oral erythromycin 250 mg four times a day for a maximum of 10 days, or until she is in established labour, whichever is sooner \u2014 an oral penicillin if erythromycin is contraindicated or not tolerated. Never use co-amoxiclav for prophylaxis: it was associated with an increased risk of necrotising enterocolitis in the baby.",
- k:["Oral erythromycin 250 mg QDS, max 10 days or until labour","Oral penicillin if erythromycin unsuitable","Co-amoxiclav contraindicated","Reason: neonatal necrotising enterocolitis risk"]},
+ a:"Offer oral erythromycin 250 mg four times a day for a maximum of 10 days, or until she is in established labour, whichever is sooner \u2014 an oral penicillin if erythromycin is contraindicated or not tolerated. Do not offer co-amoxiclav for prophylaxis (NG25).",
+ k:["Oral erythromycin 250 mg QDS, max 10 days or until labour","Oral penicillin if erythromycin unsuitable","Co-amoxiclav must not be offered (NG25)"]},
 {s:"pprom", q:"Until what gestation is expectant management offered after PPROM, and which treatment is not recommended?",
  a:"With no contraindication to continuing the pregnancy, offer expectant management until 37+0 weeks \u2014 outcomes are better than with early birth, and timing is then individualised with each woman. Tocolysis is not recommended. Birth is expedited at any point if chorioamnionitis, abruption or fetal compromise develops.",
  k:["Expectant management to 37+0 weeks (GTG 73)","Better outcomes than early birth","Tocolysis not recommended","Deliver if infection, bleeding or fetal compromise"]},
@@ -574,13 +574,9 @@ function showMockReport(){
 
   if(!mock.saved){
     mock.saved = true;
-    var domMap = { gather:"Information gathering", give:"Information giving", reason:"Clinical reasoning", safety:"Patient safety", comm:"Communication", prof:"Professionalism" };
+    var domMap = { gather:"Information gathering", comm:"Communication with patients and their relatives", reason:"Applied clinical knowledge", safety:"Patient safety", prof:"Communication with colleagues" };
     var domObj = {};
-    if(labelPct["Information gathering"] != null) domObj.gather = labelPct["Information gathering"];
-    if(labelPct["Communication"] != null) domObj.comm = labelPct["Communication"];
-    if(labelPct["Clinical reasoning"] != null) domObj.reason = labelPct["Clinical reasoning"];
-    if(labelPct["Patient safety"] != null) domObj.safety = labelPct["Patient safety"];
-    if(labelPct["Professionalism"] != null) domObj.prof = labelPct["Professionalism"];
+    Object.keys(domMap).forEach(function(k){ if(labelPct[domMap[k]] != null) domObj[k] = labelPct[domMap[k]]; });
     var detailStr = Object.keys(domMap).map(function(k){ return domMap[k]+": "+(labelPct[domMap[k]] != null ? labelPct[domMap[k]]+"%" : "—"); }).join(" · ");
     storeSession({ d:new Date().toISOString(), kind:"mock", mode:"mock",
       title:"Mock OSCE circuit — "+res.length+" station"+(res.length===1 ? "" : "s")+" ("+passes+" clear pass, "+borders+" borderline, "+fails+" fail)",

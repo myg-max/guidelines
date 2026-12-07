@@ -226,7 +226,7 @@ SIMS.push(
     { says:"Her partner: “She’s getting worse, not better — she’s drowsy now. What are you actually doing about it?”",
       context:"Her lactate on repeat is 4.1 mmol/L. She is hypotensive despite fluids.",
       choices:[
-        { t:"“Sepsis takes time — the antibiotics need a few hours to work. We’ll recheck at the next round.”", pts:0, fb:"Dangerous. Lactate ≥4 with hypotension despite fluids is septic shock — this needs escalation now, not patience." },
+        { t:"“Sepsis takes time — the antibiotics need a few hours to work. We’ll recheck at the next round.”", pts:0, fb:"Dangerous. A lactate of 4 or more, or hypotension despite fluids, needs escalation and critical care now, not patience." },
         { t:"Escalate immediately: consultant, anaesthetist and critical care; HDU-level care; continue resuscitation, reassess the source and expedite delivery planning.", pts:2, fb:"Correct. Rising lactate ≥4 mmol/L defines severe sepsis/septic shock physiology — critical care involvement is mandatory (GTG 64)." },
         { t:"Give another litre of fluid quickly and repeat the lactate in an hour.", pts:1, fb:"Fluids alone without escalation miss the point — she is deteriorating despite them." }
       ]},
@@ -269,9 +269,9 @@ SIMS.push(
     { says:"“One more thing — when can I try for a baby again? And will this happen again?”",
       context:"Close the consultation.",
       choices:[
-        { t:"Advise waiting 3 months after methotrexate before conceiving (folate effects), early scan at about 6 weeks in every future pregnancy, and honest recurrence counselling: the risk of another ectopic is increased.", pts:2, fb:"Correct on all three: the 3-month wait after methotrexate, the early location scan next time, and honest recurrence risk." },
+        { t:"Advise waiting 3 months after methotrexate before conceiving (folate effects), self-referral to an early pregnancy assessment service in future pregnancies, and honest recurrence counselling: the risk of another ectopic is increased.", pts:2, fb:"Correct on all three: the 3-month wait after methotrexate, early pregnancy assessment next time, and honest recurrence risk." },
         { t:"“As soon as the hCG is negative you can try again.”", pts:0, fb:"Wrong and unsafe — methotrexate is a folate antagonist; guidance is to wait 3 months before conceiving." },
-        { t:"“Give it six months to be safe, and book a scan when you’re pregnant.”", pts:1, fb:"Safe direction but imprecise: the methotrexate wait is 3 months, and the early scan should be specified (about 6 weeks)." }
+        { t:"“Give it six months to be safe, and book a scan when you’re pregnant.”", pts:1, fb:"Safe direction but imprecise: the methotrexate wait is 3 months, and early pregnancy assessment self-referral should be specified." }
       ]}
   ],
   modelNote:"The model path: explain why a well woman still needs treatment → offer methotrexate as first-line when criteria are met (with surgery as her alternative) → consent fully (day 4/7 hCG, pain, restrictions, surgical escape) → 3-month wait before conceiving and a 6-week scan next time."
@@ -554,7 +554,7 @@ SIMS.push(
     { says:"The CTG is normal and the scan shows normal growth, fluid and Doppler. “So everything is fine? Can I just go home and stop worrying?”",
       context:"Discuss the plan after normal investigations.",
       choices:[
-        { t:"Explain the results are reassuring today, but be honest that normal tests do not guarantee the baby’s wellbeing for the rest of the pregnancy; because this is her second episode at 39 weeks, offer induction of labour after discussing its benefits and risks, as an alternative to continued monitoring.", pts:2, fb:"Balanced and guideline-based: honest limits of testing, and the GTG 57 offer of induction at term for recurrent RFM as a shared decision." },
+        { t:"Explain the results are reassuring today, but be honest that normal tests do not guarantee the baby’s wellbeing for the rest of the pregnancy; GTG 57 gives no indication to expedite birth when assessment is normal, so expediting (including from 39+0 weeks) is an individual decision made with her, alongside a review for predisposing causes because this is her second episode.", pts:2, fb:"Balanced and guideline-based: honest limits of testing, and the GTG 57 position that expediting birth is an individual shared decision, not an automatic recommendation." },
         { t:"“Yes — all normal, so there is nothing to worry about at all now.”", pts:0, fb:"Over-reassurance. A normal CTG and scan are a snapshot; telling her to ‘stop worrying’ discourages her from returning if it happens again — the highest-risk message you could send." },
         { t:"“You must be induced today — recurrent episodes mean the baby is in danger.”", pts:1, fb:"Overstates certainty in the other direction: induction should be offered and recommended for discussion, not imposed as an emergency when all investigations are normal." }
       ]},
@@ -566,7 +566,7 @@ SIMS.push(
         { t:"“Fine — come back in a week for your routine appointment.”", pts:1, fb:"A week of unmonitored waiting with no safety-netting advice is not a plan for recurrent RFM at term." }
       ]}
   ],
-  modelNote:"The model path: validate presentation → correct the ‘running out of room’ myth → CTG plus ultrasound for recurrent episodes → honest limits of normal tests with an offer of induction at term → safety-netted expectant plan if she declines. Source: RCOG Green-top Guideline No. 57 Reduced Fetal Movements."
+  modelNote:"The model path: validate presentation → correct the ‘running out of room’ myth → CTG, with ultrasound if RFM persists, risk factors exist or no scan in 2 weeks → honest limits of normal tests → review of causes, individual decision on timing of birth and a safety-netted plan. Source: RCOG Green-top Guideline No. 57 Reduced Fetal Movements."
 },
 {
   id:"sim-epb", title:"Early pregnancy bleeding at 7 weeks",
@@ -736,12 +736,11 @@ var TRACK = [
   ["Teaching / explaining a procedure","To a patient, student or colleague, with checking of understanding"]
 ]},
 { group:"Assessed skills (self-review)", items:[
-  ["Information gathering","Open then focused questions; risk factors; ICE explored"],
-  ["Information giving","Plain language, chunked, teach-back used"],
-  ["Clinical reasoning","Differential, guideline thresholds and numbers quoted"],
   ["Patient safety","Escalation, safety-netting, ‘never do’ items stated"],
-  ["Communication","Empathy, partner involvement, honesty without false reassurance"],
-  ["Professionalism","Documentation, consent quality, MDT awareness, duty of candour"]
+  ["Communication with patients and their relatives","Plain language, chunked, teach-back, empathy, partner involvement, honesty without false reassurance"],
+  ["Communication with colleagues","SBAR handover, closed-loop instructions, escalation and documentation"],
+  ["Information gathering","Open then focused questions; risk factors; ICE explored"],
+  ["Applied clinical knowledge","Differential, guideline thresholds and numbers quoted and applied to the case"]
 ]}
 ];
 

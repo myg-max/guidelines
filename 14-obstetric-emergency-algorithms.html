@@ -312,6 +312,16 @@
       .algo-bar .fav-btn { flex: 0 0 auto; }
       .tabs button { min-width: 0; font-size: 0.88rem; padding-left: 4px; padding-right: 4px; line-height: 1.2; }
       [hidden] { display: none !important; }
+
+      .qc{margin:4px 0 14px}.qc h2{font-size:1rem;margin:0 0 8px;color:var(--navy)}
+      .qc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      .qc-row button{font:inherit;font-weight:800;font-size:.95rem;padding:14px 4px;border-radius:12px;border:2px solid var(--red);background:var(--red-soft);color:var(--red-dark);cursor:pointer;min-height:48px}
+      .qc-row button[aria-expanded="true"]{background:var(--red);color:#fff}
+      .qc-card{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--red);border-radius:10px;padding:12px 14px}
+      .qc-card ol{margin:6px 0 8px;padding-left:22px;font-size:1.02rem;line-height:1.5}.qc-card li{margin:4px 0}
+      .qc-card .qn{font-size:.85rem;color:var(--ink-2);margin:6px 0}
+      .qc-card .qo{font:inherit;font-weight:700;padding:11px 14px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;width:100%;min-height:44px}
+      .qc-src{font-size:.78rem;color:var(--ink-2);margin-top:8px}
     </style>
   <script>var TG_NS="obem",TG_NAME="Obstetric and Gynaecological Emergencies";</script>
 <script src="t-gate.js"></script>
@@ -325,6 +335,11 @@
           <h1>Obstetric and Gynaecological Emergencies</h1>
           <p class="lede">Tap an emergency and work down the checklist, ticking each step as you do it. <strong>The timer starts the moment you open an algorithm.</strong> Steps follow RCOG Green-top Guidelines and NICE guidance.</p>
         </div>
+
+        <section class="qc" id="qc"><h2>Quick cards</h2>
+          <div class="qc-row" id="qc-row"><button type="button" data-q="pph" aria-expanded="false">PPH</button><button type="button" data-q="eclampsia" aria-expanded="false">Eclampsia</button><button type="button" data-q="shoulder" aria-expanded="false">Shoulder dystocia</button></div>
+          <div id="qc-body"></div>
+        </section>
 
         <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-cat="obs">Obstetric</button><button type="button" role="tab" data-cat="gyn">Gynaecological</button><button type="button" role="tab" data-cat="fav">★ Favourites</button></div>
         <div class="em-list" id="em-list"></div>
@@ -1970,6 +1985,24 @@
           '<div class="calc-row"><span>Tinzaparin 175 units/kg once daily</span><b>' + Math.round(w * 175) + ' units OD</b></div>' +
           '<div class="calc-row"><span>Anti-Xa monitoring (GTG 37b)</span><b>' + (w < 50 || w >= 90 ? 'Check level (weight extreme)' : 'Not routinely needed') + '</b></div>';
       });
+
+      (function(){
+        var Q={
+          pph:{items:['Call for help. ABCDE, two large-bore cannulae, bloods and crossmatch, keep her warm.','Rub up a contraction. Empty the bladder.','Oxytocin 5 IU slow IV (may repeat).','Ergometrine 500 micrograms IM or slow IV. Avoid if hypertensive.','Oxytocin infusion 40 IU in 500 ml at 125 ml/h.','Carboprost 250 micrograms IM, at least 15 minutes apart, up to 8 doses. Avoid in asthma.','Tranexamic acid 1 g IV over 10 minutes. Repeat once if bleeding continues after 30 minutes.','Bleeding continues: theatre, balloon tamponade, major haemorrhage protocol.'],note:'Major PPH is over 1,000 ml. Warmed crystalloid up to 2 L first; emergency group O RhD-negative, K-negative blood if needed.',src:'RCOG GTG 52 (2016)'},
+          eclampsia:{items:['Call for help. Left lateral, protect the airway, oxygen. Do not restrain her.','Magnesium sulfate 4 g IV over 5 to 15 minutes.','Then 1 g/hour for 24 hours (24 hours after the last fit).','Recurrent fit: a further 2 to 4 g IV over 5 to 15 minutes.','BP 160/110 or higher: treat now with labetalol, oral nifedipine or IV hydralazine. Recheck every 15 to 30 minutes.','Do not use diazepam or phenytoin instead of magnesium.'],note:'Doses for the antihypertensives follow your local protocol.',src:'NICE NG133 (recs 1.8.4 to 1.8.6)'},
+          shoulder:{items:['Call for help and say "this is shoulder dystocia". Stop pushing. Note the time.','No fundal pressure.','McRoberts: flat, thighs flexed onto the abdomen.','Suprapubic pressure from the side of the baby\'s back, by a second assistant.','Still stuck: internal manoeuvres. Whole hand into the sacral hollow. Rotate the shoulders, or deliver the posterior arm.','All fours if she is mobile. Digital axillary traction if standard manoeuvres fail.','Move straight to the next manoeuvre. Do not wait 30 seconds for each.'],note:'Episiotomy only if needed for access to do internal manoeuvres.',src:'RCOG GTG 42 (3rd edition, 2026)'}
+        };
+        var row=document.getElementById('qc-row'),body=document.getElementById('qc-body');
+        function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+        row.addEventListener('click',function(e){
+          var b=e.target.closest('button');if(!b)return;var id=b.dataset.q,open=b.getAttribute('aria-expanded')==='true';
+          row.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-expanded','false')});
+          if(open){body.innerHTML='';return}
+          b.setAttribute('aria-expanded','true');var q=Q[id];
+          body.innerHTML='<div class="qc-card"><ol>'+q.items.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ol><div class="qn">'+esc(q.note)+'</div><button type="button" class="qo">Open full algorithm</button><div class="qc-src">Source: '+esc(q.src)+'. Aide-memoire; local protocol comes first.</div></div>';
+          body.querySelector('.qo').onclick=function(){var a=ALGOS.filter(function(x){return x.id===id})[0];if(a)openAlgo(a)};
+        });
+      })();
 
       document.getElementById('back-btn').addEventListener('click', function () {
         stopTimer();
