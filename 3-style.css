@@ -135,3 +135,11 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 .dn.g{box-shadow:0 1px 4px rgba(31,138,91,.18)}
 .dn.o{box-shadow:0 1px 4px rgba(217,121,26,.20)}
 .dn[open]{box-shadow:0 2px 8px rgba(18,53,91,.16)}
+
+/* palette: terms blue, doses green, warnings orange, bold red */
+.sum li .cb{color:#1D4ED8;font-weight:600}
+.sum li .cg{color:#047857;font-weight:600}
+.sum li .co{color:#C2410C;font-weight:600}
+.tbt,.dgt{color:#B42318}
+.tb.orig .tbt{color:#B42318}
+.sum li{line-height:1.5;margin-bottom:6px}
