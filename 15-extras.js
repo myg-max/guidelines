@@ -7,6 +7,8 @@ function email(){try{return LS.p1_email||''}catch(e){return ''}}
 function wa(text){return 'mailto:mostafa.elgendy.obgyn@gmail.com?subject='+encodeURIComponent('Subscribe or question from app user')+'&body='+encodeURIComponent(text)}
 var st=document.createElement('style');
 st.textContent='.x-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:14px 0;padding:12px 16px;border-radius:12px;background:#1f8f4e;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important}'
++'.x-row{display:flex;gap:6px;margin:4px 10px}body .x-row .x-wa{flex:1;margin:0!important;min-height:32px!important;padding:4px 8px!important;font-size:12.5px!important;white-space:nowrap}'
++'body .wrap{padding-bottom:6px!important}body #xCount{margin:0!important;font-size:10px!important;line-height:1.2!important}body #glContactBtn{padding:4px 12px!important;margin:3px auto!important;font-size:12px!important}body #glCopy{padding:2px 10px 6px!important;font-size:9.5px!important}footer{border-top:1px solid var(--line)!important;margin-top:4px!important;padding:4px 10px 0!important;font-size:10px!important;line-height:1.3!important}body footer .credit{font-size:12.5px!important;line-height:1.3!important}body footer .revline{font-size:10px!important;margin-top:0!important}'
 +'.x-fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px;margin:0 0 14px}'
 +'.x-fb b{color:var(--ink)}.x-fb p{margin:6px 0;font-size:15px}'
 +'.x-fb .rate{display:flex;gap:6px;margin:6px 0}.x-fb .rate button{flex:1;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}'
@@ -19,17 +21,17 @@ document.head.appendChild(st);
 var f=document.querySelector('footer');
 if(f){
   var a=document.createElement('a');a.className='x-wa';
-  a.textContent='✉ Subscribe or ask a question by email';
+  a.textContent='✉ Subscribe or ask';a.title='Subscribe or ask a question by email';
   function setHref(){var e=email();a.href=wa('Hello Dr. Mostafa, I am using the MRCOG Part 1: Questions and Study Notes and would like to subscribe (or I have a question).'+(e?' My account: '+e:''))}
   setHref();a.addEventListener('click',setHref);
-  f.parentNode.insertBefore(a,f);
+  var row=document.createElement('div');row.className='x-row';row.id='xRow';f.parentNode.insertBefore(row,f);row.appendChild(a);
 }
 /* ---- My Guidelines cross-link ---- */
 if(f){
   var g=document.createElement('a');g.className='x-wa';g.style.background='#12355B';
-  g.textContent='\ud83d\udccb My Guidelines: every Obstetrics and Gynaecology guideline in one tap';
+  g.textContent='\ud83d\udccb My Guidelines';g.title='Every Obstetrics and Gynaecology guideline in one tap';
   g.href='index.html';
-  f.parentNode.insertBefore(g,f);
+  var r2=document.getElementById('xRow');if(r2)r2.appendChild(g);else f.parentNode.insertBefore(g,f);
 }
 })();
 /* ---- doctor count (public count route, numbers only; shown at 20 or more) ---- */
