@@ -145,3 +145,8 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 .sum li{line-height:1.5;margin-bottom:6px}
 .sum li i .pbx,.sum li i .pg,.sum li i .po{color:inherit;font-weight:inherit}
 .sum li .pbx,.sum li .pg,.sum li .po{display:inline}
+.sum li .hd{color:#B42318;font-weight:800;letter-spacing:.2px}
+.sum li .pr{color:#7C3AED;font-weight:700}
+.sum li .pt{color:#0F766E;font-weight:700}
+.sum li i .hd,.sum li i .pr,.sum li i .pt{color:inherit;font-weight:inherit}
+.sum li .hd,.sum li .pr,.sum li .pt{display:inline}
