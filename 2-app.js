@@ -8,6 +8,7 @@ try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){f
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(x){var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');return xrf(h)}
 function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=="pil")?i.t:i.b)});return a}
 function flat0(k){
  var a=[];
@@ -22,7 +23,7 @@ function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+xrf(esc(x))+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+fmt(x)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
