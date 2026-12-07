@@ -5,6 +5,7 @@ var p=location.pathname,isIndex=/\/guidelines\/?$/.test(p)||/\/guidelines\/index
 var NN=!!window.GL_BRAND_NONAME;
 function go(){
  if(!document.body)return;
+ if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js';ts.async=true;document.head.appendChild(ts)}
  if(!NN&&!document.getElementById('glCopy')){
   var f=document.createElement('div');f.id='glCopy';
   f.style.cssText='text-align:center;font-size:11px;line-height:1.4;color:inherit;opacity:.55;padding:14px 10px 18px;margin:0;font-family:inherit';

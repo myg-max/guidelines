@@ -9,7 +9,8 @@ var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function bl(x,u){var L=(window.BLUE||{})[u];if(!L)return x;L.forEach(function(p){var k=x.indexOf(p);if(k>=0){x=x.slice(0,k)+'\u0004'+p+'\u0005'+x.slice(k+p.length)}});return x}
-function fmt(x,u){x=bl(x,u);var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');h=xrf(h);h=h.replace(/\u0004/g,'<span class="pbx">').replace(/\u0005/g,'</span>');return pal(h)}
+function qh(x){var QW=(window.QR||'').split(/\s+/).filter(function(w){return w.length>1});if(!QW.length)return x;var lx=x.toLowerCase(),iv=[];QW.forEach(function(w){var p=0;for(;;){var k=lx.indexOf(w,p);if(k<0)break;iv.push([k,k+w.length]);p=k+w.length}});if(!iv.length)return x;iv.sort(function(a,b){return b[0]-a[0]});var le=1e18;iv.forEach(function(v){if(v[1]<=le){le=v[0];x=x.slice(0,v[0])+'\u0006'+x.slice(v[0],v[1])+'\u0007'+x.slice(v[1])}});return x}
+function fmt(x,u){x=bl(x,u);x=qh(x);var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');h=xrf(h);h=h.replace(/\u0004/g,'<span class="pbx">').replace(/\u0005/g,'</span>').replace(/\u0006/g,'<mark class="qh">').replace(/\u0007/g,'</mark>');return pal(h)}
 var PAL=[[/\b(\d+(?:\.\d+)?(?:\+\d+)?(?:\s?[-\u2013]\s?\d+(?:\.\d+)?(?:\+\d+)?)?\s?(?:mg\/kg|mg|mcg|micrograms?|kg|g|IU|units|mL|ml|mmol\/L|mmHg|mm|cm|%|weeks?|hours?|minutes?|days?|months?))\b/g,'pg'],[/\b(avoid|contraindicated|do not|must not|never|urgent(?:ly)?|immediate(?:ly)?|emergency|high risk|risk of|caution|warning|fatal|life-threatening|should not)\b/gi,'po']];
 function pal(h){var parts=h.split(/(<[^>]+>)/),inA=0,inB=0;for(var i=0;i<parts.length;i++){var p=parts[i];if(p.charAt(0)==='<'){if(/^<a[\s>]/i.test(p))inA++;else if(/^<\/a>/i.test(p))inA--;else if(/^<b>/i.test(p)||/^<span class="pbx">/.test(p))inB++;else if(/^<\/b>/i.test(p))inB--;else if(/^<\/span>/.test(p)&&inB>0)inB--;continue}if(inA>0||inB>0||!p)continue;PAL.forEach(function(r){p=p.replace(r[0],function(s){return '\u0001'+r[1]+'\u0002'+s+'\u0003'})});parts[i]=p.replace(/\u0001(\w+)\u0002/g,'<span class="$1">').replace(/\u0003/g,'</span>')}return parts.join('')}
 function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=="pil")?i.t:i.b)});return a}
@@ -21,6 +22,7 @@ function flat0(k){
  else{D.pil.forEach(function(i){a.push({k:k,g:i.year,b:"PIL",t:i.title,s:i.archived?"Archived":"Patient leaflet · RCOG",u:i.url})})}
  return a}
 function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase();return q.split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+if(!document.getElementById('qhcss')){var qst=document.createElement('style');qst.id='qhcss';qst.textContent='.sum li mark.qh{background:#FFEB3B;color:inherit;font-weight:inherit;padding:0 1px;border-radius:2px}';document.head.appendChild(qst)}
 function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
@@ -42,7 +44,7 @@ function banner(){if(!AL.length)return "";
  return h+'<button id="aldis">Got it</button></div>'}
 if(!document.getElementById('kchipcss')){var st=document.createElement('style');st.id='kchipcss';st.textContent='.al .kchip{display:inline-block;font-size:10px;font-weight:700;background:var(--c,#E8A317);color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}';document.head.appendChild(st)}
 function render(){
- var q=document.getElementById("q").value.trim().toLowerCase(),out="",tot=0,counts={};
+ var q=document.getElementById("q").value.trim().toLowerCase(),out="",tot=0,counts={};window.QR=q;
  TABS.forEach(function(t){var a=flat(t[0]);counts[t[0]]=q?a.filter(function(i){return match(i,q)}).length:a.length});
  var th="";TABS.forEach(function(t){th+='<button class="tab k-'+t[0]+(!q&&tab==t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+'<small>'+counts[t[0]]+'</small></button>'});
  document.getElementById("tabs").innerHTML=th;
