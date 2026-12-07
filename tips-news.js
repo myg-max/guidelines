@@ -13,7 +13,9 @@ var CSS='#tnbar{display:flex;align-items:center;gap:8px;margin:8px 10px 0;paddin
 function go(){
  if(!document.body||document.getElementById('tnbar'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
- var TN=M[app]||(app==='index.html'?DEF:null);
+ var KEEP={'index.html':1,'1-pregnancy-breastfeeding-drug-reference.html':1,'7-pregnancy-tests-by-week.html':1,'8-gynaecological-cancer-staging.html':1,'14-obstetric-emergency-algorithms.html':1,'1-index.html':1,'20-ukmec-condition-checker.html':1,'10-mrcog-part3-osce.html':1,'17-saudi-board-question-bank.html':1,'18-viva-practice.html':1};
+ if(app==='index.html'&&!/^\/guidelines\/(index\.html)?$/.test(location.pathname))return;
+ var TN=M[app]||(KEEP[app]?DEF:null);
  if(!TN)return;
  var seen='',dis='';
  try{seen=localStorage.getItem('tns_'+app)||'';dis=localStorage.getItem('tnd_'+app)||''}catch(e){}
