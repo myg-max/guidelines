@@ -2,7 +2,7 @@
 (function(){
 var DEF={id:'t1',text:'Tip: you can search any word inside the guideline text itself, not only titles, and matches are highlighted in yellow.'};
 var M={
- '15-mrcog-part1-question-bank.html':{id:'p1-3',text:'Study notes: deeper explanations, tables and mnemonics added to more Part 1 topics.'},
+ '15-mrcog-part1-question-bank.html':{id:'p1-5',text:'Free Study notes now open with 3 full topics (diagrams, tables, flowcharts, mnemonics). Subscribers get all topics.'},
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'}
 };
 var CSS='#tnbar{display:flex;align-items:center;gap:8px;margin:8px 10px 0;padding:8px 12px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;font:600 13px/1.4 system-ui,-apple-system,sans-serif;color:#7c2d12}'
