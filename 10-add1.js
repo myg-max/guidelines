@@ -10,14 +10,14 @@ function escH(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").re
 
 /* ---------- styles ---------- */
 var css = ''
-+'.p3-tipb{display:flex;align-items:center;gap:9px;margin:6px 0 14px;padding:13px 20px;min-height:54px;width:100%;box-sizing:border-box;justify-content:center;background:linear-gradient(135deg,#FF2D55,#FF7A00);border:2px solid #fff;border-radius:16px;font:800 17px/1.2 system-ui,-apple-system,sans-serif;color:#fff;text-shadow:0 1px 1px rgba(120,0,30,.55);cursor:pointer;animation:p3ring 1.6s ease-out infinite,p3bob 2.4s ease-in-out infinite}'
-+'.p3-tipn{background:#fff;color:#E11D48;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:800;text-shadow:none;letter-spacing:.4px;animation:p3badge 1.2s ease-in-out infinite}'
++'.p3-tipb{display:flex;width:100%;box-sizing:border-box;align-items:center;justify-content:center;gap:9px;margin:0;padding:10px 14px;min-height:44px;background:linear-gradient(90deg,#D97706,#EA580C,#D97706);border:0;border-bottom:2px solid #9A3412;border-radius:0;font:800 14px/1.25 system-ui,-apple-system,sans-serif;color:#fff;text-shadow:0 1px 1px rgba(124,45,18,.55);cursor:pointer;text-align:left;animation:p3glow 1.5s ease-in-out infinite}'
++'.p3-tipn{flex:none;width:22px;height:22px;filter:drop-shadow(0 0 5px rgba(255,255,255,.95));animation:p3blink 1.1s ease-in-out infinite}.p3-tipt{flex:1 1 auto;min-width:0}'
 +'.p3-tipc{font-size:13px}'
-+'.p3-tipp{margin:-2px 0 14px;padding:12px 14px;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;font-size:14px;line-height:1.55;color:#7c2d12}.p3-tipp[hidden]{display:none}'
++'.p3-tipp{margin:8px 10px 6px;padding:12px 14px;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;font-size:14px;line-height:1.55;color:#7c2d12}.p3-tipp[hidden]{display:none}'
 +'.p3-tipp ul{margin:6px 0 0;padding-left:20px}'
 +'.p3-tipok{display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;border:0;border-radius:10px;background:#EA580C;color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}'
-+'@keyframes p3ring{0%{box-shadow:0 0 0 0 rgba(255,45,85,.85),0 0 16px 4px rgba(255,45,85,.7),0 0 30px 8px rgba(255,138,0,.55)}70%{box-shadow:0 0 0 18px rgba(255,45,85,0),0 0 28px 8px rgba(255,45,85,.9),0 0 46px 14px rgba(255,138,0,.7)}100%{box-shadow:0 0 0 0 rgba(255,45,85,0),0 0 16px 4px rgba(255,45,85,.7),0 0 30px 8px rgba(255,138,0,.55)}}@keyframes p3bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes p3badge{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}'
-+'@media (prefers-reduced-motion:reduce){.p3-tipb,.p3-tipn{animation:none}.p3-tipb{box-shadow:0 0 0 4px rgba(255,45,85,.5),0 0 22px 6px rgba(255,45,85,.8)}}'
++'@keyframes p3glow{0%,100%{box-shadow:0 0 6px 0 rgba(251,146,60,.6),0 4px 14px rgba(234,88,12,.45);filter:brightness(1)}50%{box-shadow:0 0 22px 6px rgba(251,191,36,.95),0 4px 26px rgba(234,88,12,.8);filter:brightness(1.12)}}@keyframes p3blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.8)}}'
++'@media (prefers-reduced-motion:reduce){.p3-tipb{animation:none}.p3-tipn{animation:none}.p3-tipb{box-shadow:0 0 18px 5px rgba(251,191,36,.9)}}'
 +'@media (prefers-color-scheme:dark){.p3-tipp{background:#3a2412;border-color:#9a5a1e;color:#fde3c4}}'
 /* pitfalls */
 +'.p3-pit{margin:0 0 4px;padding:10px 14px 10px 12px;background:#FDECEA;border:1.5px solid #E8A29B;border-left:6px solid #C0262D;border-radius:10px}'
@@ -49,7 +49,7 @@ var st = document.createElement("style"); st.textContent = css; document.head.ap
   var wrapEl = document.querySelector(".wrap");
   if(!wrapEl) return;
   var box = document.createElement("div");
-  box.innerHTML = '<button type="button" id="p3TipB" class="p3-tipb" aria-expanded="false" aria-controls="p3TipP"><span>Tips</span><span class="p3-tipn">NEW</span><span class="p3-tipc" aria-hidden="true">\u25BE</span></button>'
+  box.innerHTML = '<button type="button" id="p3TipB" class="p3-tipb" aria-expanded="false" aria-controls="p3TipP"><svg class="p3-tipn" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#fff" d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg><span class="p3-tipt">New: self-score, pitfalls and full-text search. Tap to read</span><span class="p3-tipc" aria-hidden="true">\u25BE</span></button>'
    +'<div id="p3TipP" class="p3-tipp" hidden><b>New in the station bank:</b><ul>'
    +'<li><b>Mark yourself</b> after each station: rate every mark-scheme domain as Pass, Borderline or Fail and see your percentage and weakest domain.</li>'
    +'<li><b>Common pitfalls</b> are listed for every station, so you can check what loses marks before you start.</li>'
@@ -57,7 +57,7 @@ var st = document.createElement("style"); st.textContent = css; document.head.ap
    +'<li><b>Search</b> also looks inside the station text (instructions, tasks, mark points, model approach and tips), not just titles.</li>'
    +'<li>Your scores are saved only on this device.</li></ul>'
    +'<button type="button" id="p3TipOk" class="p3-tipok">Got it</button></div>';
-  wrapEl.insertBefore(box, wrapEl.firstChild);
+  box.id = "p3TipBox"; wrapEl.parentNode.insertBefore(box, wrapEl);
   document.getElementById("p3TipB").addEventListener("click", function(){
     lsSet(TIPK,"1");
     var b = document.getElementById("p3TipB"), p = document.getElementById("p3TipP");

@@ -8,13 +8,16 @@ var M={
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'},
  '19-case-log.html':{id:'cl-5',text:'Case Log procedures are now grouped into tidy collapsible families (tap a family to open it), with caesarean sections split by category 1-4.'}
 };
-var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;max-width:100%;align-self:stretch;margin:8px 10px 0;font-family:system-ui,-apple-system,sans-serif}'
-+'#tnb{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:9px;padding:13px 20px;min-height:54px;justify-content:center;background:linear-gradient(135deg,#FF2D55,#FF7A00);border:2px solid #fff;border-radius:16px;font:800 17px/1.2 system-ui,-apple-system,sans-serif;color:#fff;text-shadow:0 1px 1px rgba(120,0,30,.55);cursor:pointer;animation:tnring 1.6s ease-out infinite,tnbob 2.4s ease-in-out infinite}'
-+'#tnb .tnn{background:#fff;color:#E11D48;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:800;text-shadow:none;letter-spacing:.4px;animation:tnbadge 1.2s ease-in-out infinite}'
-+'#tnp{margin:8px 0 0;padding:12px 14px;background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;font-size:14px;line-height:1.55;color:#7c2d12}#tnp[hidden]{display:none}'
+var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;width:100%;max-width:100%;align-self:stretch;margin:0;font-family:system-ui,-apple-system,sans-serif}'
++'#tnb{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:8px;margin:0;padding:9px 14px;min-height:40px;border:0;border-radius:0;background:linear-gradient(90deg,#F2570C,#FF8A00);color:#fff;font:700 13.5px/1.25 system-ui,-apple-system,sans-serif;text-align:left;cursor:pointer;text-shadow:0 1px 1px rgba(110,30,0,.45);animation:tnglow 1.5s ease-in-out infinite}'
++'#tnb .tni{flex:none;width:22px;height:22px;line-height:0;text-shadow:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.8));animation:tnblink 1.1s ease-in-out infinite}'
++'@keyframes tnblink{0%,100%{opacity:1}50%{opacity:.15}}'
++'#tnb .tnt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'#tnb .tnc{flex:none;font-size:12px;opacity:.9}'
++'#tnp{margin:0;padding:12px 14px;background:#FFF7ED;border-bottom:3px solid #FB923C;font-size:14px;line-height:1.55;color:#7c2d12}#tnp[hidden]{display:none}'
 +'#tnp button{display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;border:0;border-radius:10px;background:#EA580C;color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}'
-+'@keyframes tnring{0%{box-shadow:0 0 0 0 rgba(255,45,85,.85),0 0 16px 4px rgba(255,45,85,.7),0 0 30px 8px rgba(255,138,0,.55)}70%{box-shadow:0 0 0 18px rgba(255,45,85,0),0 0 28px 8px rgba(255,45,85,.9),0 0 46px 14px rgba(255,138,0,.7)}100%{box-shadow:0 0 0 0 rgba(255,45,85,0),0 0 16px 4px rgba(255,45,85,.7),0 0 30px 8px rgba(255,138,0,.55)}}@keyframes tnbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes tnbadge{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}'
-+'@media (prefers-reduced-motion:reduce){#tnb,#tnb .tnn{animation:none}#tnb{box-shadow:0 0 0 4px rgba(255,45,85,.5),0 0 22px 6px rgba(255,45,85,.8)}}'
++'@keyframes tnglow{0%,100%{box-shadow:0 2px 8px 0 rgba(255,90,0,.45);filter:brightness(1)}50%{box-shadow:0 3px 20px 5px rgba(255,100,0,.95);filter:brightness(1.12)}}'
++'@media (prefers-reduced-motion:reduce){#tnb{animation:none;box-shadow:0 3px 16px 4px rgba(255,100,0,.8)}}'
 +'@media (prefers-color-scheme:dark){#tnp{background:#3a2412;border-color:#9a5a1e;color:#fde3c4}}';
 function show(){
  if(!document.body||document.getElementById('tnbox'))return;
@@ -27,16 +30,18 @@ function show(){
  try{seen=localStorage.getItem('tno_'+app)||''}catch(e){}
  if(seen===TN.id)return;
  var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
- var isNew=/^New/i.test(TN.text);
  var d=document.createElement('div');d.id='tnbox';
  var b=document.createElement('button');b.type='button';b.id='tnb';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','tnp');
- var lab=document.createElement('span');lab.textContent=isNew?'What is new':'Tips';b.appendChild(lab);
- var n=document.createElement('span');n.className='tnn';n.textContent='NEW';b.appendChild(n);
+ var ic=document.createElement('span');ic.className='tni';ic.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg>';
+ var raw=TN.text,pre=/^(Tip|New):\s*/i.test(raw)?'':'New: ';
+ var tt=document.createElement('span');tt.className='tnt';tt.textContent=pre+raw;
+ var ch=document.createElement('span');ch.className='tnc';ch.textContent='\u25BE';
+ b.appendChild(ic);b.appendChild(tt);b.appendChild(ch);
  var p=document.createElement('div');p.id='tnp';p.hidden=true;
- var t=document.createElement('div');var tx=TN.text.replace(/^Tip:\s*/i,'');t.textContent=tx.charAt(0).toUpperCase()+tx.slice(1);p.appendChild(t);
+ var t=document.createElement('div');var tx=raw.replace(/^(Tip|New):\s*/i,'');t.textContent=tx.charAt(0).toUpperCase()+tx.slice(1);p.appendChild(t);
  var ok=document.createElement('button');ok.type='button';ok.textContent='Got it';p.appendChild(ok);
  function done(){try{localStorage.setItem('tno_'+app,TN.id)}catch(e){}d.remove()}
- b.onclick=function(){if(p.hidden){p.hidden=false;b.setAttribute('aria-expanded','true');b.style.animation='none';var x=b.querySelector('.tnn');if(x)x.remove()}else done()};
+ b.onclick=function(){if(p.hidden){p.hidden=false;b.setAttribute('aria-expanded','true');b.style.animation='none';b.style.boxShadow='none';b.style.filter='none';tt.style.whiteSpace='normal';ch.textContent='\u25B4'}else done()};
  ok.onclick=done;
  d.appendChild(b);d.appendChild(p);
  document.body.insertBefore(d,document.body.firstChild);
