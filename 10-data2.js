@@ -690,7 +690,7 @@ SIMS.push(
     { says:"“I would like something long-lasting that I do not have to think about. What can I have while breastfeeding?”",
       context:"Discuss long-acting options and breastfeeding safety.",
       choices:[
-        { t:"Recommend the implant or a coil: the implant can be fitted now, before discharge, is safe while breastfeeding and lasts 3 years; a coil can be fitted within 48 hours of birth or from 4 weeks, and the hormonal coil and copper coil are also compatible with breastfeeding.", pts:2, fb:"Correct LARC counselling: implant immediately postpartum, coil timing (within 48 hours or from 4 weeks), all compatible with breastfeeding (FSRH/UKMEC)." },
+        { t:"Recommend the implant or a coil: the implant can be fitted now, before discharge, is safe while breastfeeding and lasts 3 years; a coil can be fitted within 48 hours of birth or from 4 weeks, and the hormonal coil and copper coil are also compatible with breastfeeding.", pts:2, fb:"Correct LARC counselling: implant immediately postpartum, coil timing (within 48 hours or from 4 weeks), all compatible with breastfeeding (CoSRH/UKMEC)." },
         { t:"“The combined pill is the easiest long-term option — start it this week.”", pts:0, fb:"Wrong twice over: it is not long-acting or forgettable, and combined hormonal contraception should not be started in the first weeks after birth because of clot risk, and is avoided while breastfeeding in the early weeks." },
         { t:"“Nothing long-acting can be started until your 6-week check.”", pts:1, fb:"An unnecessary delay that leaves her unprotected in exactly the window when fertility returns — the implant can be fitted today." }
       ]},
@@ -709,7 +709,7 @@ SIMS.push(
         { t:"Book the fitting and hand her a leaflet as she leaves.", pts:1, fb:"The fitting is arranged, but the side-effect counselling, removability and STI points — all scored elements — were skipped." }
       ]}
   ],
-  modelNote:"The model path: LAM explained with all three criteria and fertility returning from day 21 → LARC offered immediately (implant now; coil within 48 hours or from 4 weeks), all breastfeeding-safe → the injection discussed fairly (weight, delayed return of fertility) → implant fitted before discharge with side effects, removability and documentation. Sources: FSRH Postnatal Sexual Health guidance; UKMEC."
+  modelNote:"The model path: LAM explained with all three criteria and fertility returning from day 21 → LARC offered immediately (implant now; coil within 48 hours or from 4 weeks), all breastfeeding-safe → the injection discussed fairly (weight, delayed return of fertility) → implant fitted before discharge with side effects, removability and documentation. Sources: CoSRH Postnatal Sexual Health guidance; UKMEC."
 }
 );
 

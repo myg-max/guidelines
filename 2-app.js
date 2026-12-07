@@ -2,7 +2,7 @@ var SUMS_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/sum
 var REFRESH_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/data.json";
 var D=window.DATA,DATE=window.DATA_DATE;
 try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&sv.data.gtg){D=sv.data;DATE=sv.date||DATE;}}catch(e){}
-var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","FSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
+var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","CoSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
 var SM=window.SUMS||{};
 try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){for(var u in ss.sums)SM[u]=ss.sums[u]}}catch(e){}
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}

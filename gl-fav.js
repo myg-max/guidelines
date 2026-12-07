@@ -152,7 +152,7 @@ var R={
 "7":"GTG 74: Antenatal corticosteroids to reduce neonatal morbidity and mortality, and NICE NG25",
 "60":"GTG 75: Cervical cerclage, and NICE NG25",
 "44":"GTG 73: Care of women presenting with suspected preterm prelabour rupture of membranes from 24+0 weeks",
-"40":"FSRH CEU statement: response to new study by Meaidi et al (2023)",
+"40":"CoSRH (formerly FSRH) CEU statement: response to new study by Meaidi et al (2023)",
 "25":"NICE guideline on ectopic pregnancy and miscarriage (NG126 in the NICE tab)",
 "24":"ESHRE guideline on the management of women with endometriosis, and NICE quality standard QS172",
 "19":"NICE NG23: Menopause, diagnosis and management",

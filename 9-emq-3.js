@@ -352,7 +352,7 @@ EMQ_THEMES = EMQ_THEMES.concat([
   ]},
 { title:"Contraception — problem solving",
   instr:"For each woman, choose the single most appropriate action from the option list.",
-  source:"FSRH guidelines (combined hormonal contraception, emergency contraception, drug interactions, intrauterine contraception)",
+  source:"CoSRH (formerly FSRH) guidelines (combined hormonal contraception, emergency contraception, drug interactions, intrauterine contraception)",
   options:[
     "Take the missed pill now, continue the packet, condoms for 7 days and consider emergency contraception",
     "Wait 5 days after ulipristal before (re)starting hormonal contraception",
@@ -362,24 +362,24 @@ EMQ_THEMES = EMQ_THEMES.concat([
     "Stop combined hormonal contraception 4 weeks before major surgery",
     "No action needed — the method remains effective",
     "Remove the intrauterine device immediately in all cases of pelvic infection",
-    "Give a double dose of levonorgestrel emergency contraception (enzyme inducers / higher weight, per FSRH advice)",
+    "Give a double dose of levonorgestrel emergency contraception (enzyme inducers / higher weight, per CoSRH advice)",
     "Advise fertility returns immediately on stopping this method"
   ],
   stems:[
     { q:"A woman missed two combined pills in week 1 of her packet and had unprotected sex during the pill-free week.",
-      a:0, why:"Week-1 misses after the pill-free interval carry the highest pregnancy risk: take the last missed pill, continue, use condoms for 7 days and consider emergency contraception (FSRH)." },
+      a:0, why:"Week-1 misses after the pill-free interval carry the highest pregnancy risk: take the last missed pill, continue, use condoms for 7 days and consider emergency contraception (CoSRH)." },
     { q:"A woman took ulipristal acetate for emergency contraception yesterday and wants to quick-start the combined pill today.",
-      a:1, why:"Hormonal contraception must not be started for 5 days after ulipristal (progestogens may reduce its efficacy); condoms/abstinence are used meanwhile (FSRH)." },
+      a:1, why:"Hormonal contraception must not be started for 5 days after ulipristal (progestogens may reduce its efficacy); condoms/abstinence are used meanwhile (CoSRH)." },
     { q:"A woman with a contraceptive implant is started on long-term rifampicin for tuberculosis.",
-      a:2, why:"Potent enzyme inducers make implants (and pills/patch/ring) unreliable; depot injection, copper IUD and LNG-IUS are unaffected and should be offered instead (FSRH)." },
+      a:2, why:"Potent enzyme inducers make implants (and pills/patch/ring) unreliable; depot injection, copper IUD and LNG-IUS are unaffected and should be offered instead (CoSRH)." },
     { q:"A woman attends for implant removal but the implant is not palpable in her arm.",
-      a:3, why:"An impalpable implant must be located by imaging (ultrasound first-line) and removed by a trained specialist — blind exploration risks neurovascular injury; contraception cover is needed meanwhile (FSRH)." },
+      a:3, why:"An impalpable implant must be located by imaging (ultrasound first-line) and removed by a trained specialist — blind exploration risks neurovascular injury; contraception cover is needed meanwhile (CoSRH)." },
     { q:"A woman with a copper IUD cannot feel her threads and has a positive pregnancy test.",
-      a:4, why:"Missing threads with a positive pregnancy test needs urgent assessment for expulsion, perforation or (critically) ectopic pregnancy — intrauterine devices increase the proportion of pregnancies that are ectopic if they fail (FSRH)." }
+      a:4, why:"Missing threads with a positive pregnancy test needs urgent assessment for expulsion, perforation or (critically) ectopic pregnancy — intrauterine devices increase the proportion of pregnancies that are ectopic if they fail (CoSRH)." }
   ]},
 { title:"Contraception — special groups",
   instr:"For each woman, choose the single most appropriate contraceptive plan from the option list.",
-  source:"FSRH UK Medical Eligibility Criteria (UKMEC) and Contraception After Pregnancy guideline",
+  source:"CoSRH (formerly FSRH) UK Medical Eligibility Criteria (UKMEC) and Contraception After Pregnancy guideline",
   options:[
     "Combined hormonal contraception — UKMEC 4, do not use",
     "Progestogen-only implant (can be used immediately postpartum)",
@@ -396,13 +396,13 @@ EMQ_THEMES = EMQ_THEMES.concat([
     { q:"A 29-year-old with migraine with aura requests the combined pill.",
       a:0, why:"Migraine with aura is UKMEC 4 for combined hormonal contraception at any age because of ischaemic stroke risk; offer progestogen-only or intrauterine methods instead." },
     { q:"A fully breastfeeding woman is 3 weeks postpartum and wants to start contraception now.",
-      a:6, why:"Combined hormonal contraception is UKMEC 4 when breastfeeding at <6 weeks postpartum; progestogen-only methods and intrauterine methods can be used immediately (FSRH)." },
+      a:6, why:"Combined hormonal contraception is UKMEC 4 when breastfeeding at <6 weeks postpartum; progestogen-only methods and intrauterine methods can be used immediately (CoSRH)." },
     { q:"A woman had a gastric bypass 8 months ago and requests the combined oral contraceptive pill.",
-      a:3, why:"Oral contraception may be unreliable after malabsorptive bariatric surgery — offer a non-oral method; pregnancy should also be deferred 12–18 months post-surgery (FSRH)." },
+      a:3, why:"Oral contraception may be unreliable after malabsorptive bariatric surgery — offer a non-oral method; pregnancy should also be deferred 12–18 months post-surgery (CoSRH)." },
     { q:"A Fraser-competent 15-year-old requests contraception and asks that her parents are not told.",
       a:4, why:"If Fraser criteria are met, contraception can be provided confidentially to under-16s, with safeguarding assessment and encouragement (not compulsion) to involve parents." },
     { q:"A woman who is not breastfeeding and not using LAM asks from when she must have contraception in place after birth.",
-      a:7, why:"Ovulation can return from day 21 postpartum, so contraception is needed from day 21 even before the first period (FSRH Contraception After Pregnancy)." }
+      a:7, why:"Ovulation can return from day 21 postpartum, so contraception is needed from day 21 even before the first period (CoSRH (formerly FSRH) Contraception After Pregnancy)." }
   ]},
 { title:"Primary amenorrhoea — causes",
   instr:"For each young woman, choose the single most likely diagnosis from the option list.",

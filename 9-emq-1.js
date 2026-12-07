@@ -151,8 +151,8 @@ var EMQ_THEMES = [
   ]},
 /* ============ THEME 6 ============ */
 { title:"Contraception — eligibility and choice (UKMEC)",
-  instr:"For each scenario, choose the single most appropriate method from the option list. UKMEC categories refer to the UK Medical Eligibility Criteria for Contraceptive Use (FSRH).",
-  source:"FSRH UK Medical Eligibility Criteria (UKMEC) and FSRH contraception guidance",
+  instr:"For each scenario, choose the single most appropriate method from the option list. UKMEC categories refer to the UK Medical Eligibility Criteria for Contraceptive Use (CoSRH).",
+  source:"CoSRH (formerly FSRH) UK Medical Eligibility Criteria (UKMEC) and CoSRH contraception guidance",
   options:[
     "Combined hormonal contraception (pill, patch or ring)",
     "Progestogen-only pill",
@@ -169,15 +169,15 @@ var EMQ_THEMES = [
   ],
   stems:[
     { q:"A 29-year-old woman has migraine with aura and asks for 'the pill'. Combined hormonal contraception is UKMEC category 4 (unacceptable health risk) for her. Which listed method is UKMEC category 1 for migraine with aura and is highly effective and reversible?",
-      a:5, why:"The copper IUD is UKMEC category 1 in migraine with or without aura and is unaffected by migraine status. Combined hormonal contraception is category 4 with migraine with aura because of ischaemic stroke risk; progestogen-only methods are category 2 in this situation (FSRH UKMEC)." },
+      a:5, why:"The copper IUD is UKMEC category 1 in migraine with or without aura and is unaffected by migraine status. Combined hormonal contraception is category 4 with migraine with aura because of ischaemic stroke risk; progestogen-only methods are category 2 in this situation (CoSRH UKMEC)." },
     { q:"A woman is 3 weeks postpartum and fully breastfeeding. She wants to start contraception now. Which listed oral method can be started immediately (UKMEC category 1 at under 6 weeks postpartum while breastfeeding)?",
-      a:1, why:"The progestogen-only pill is UKMEC category 1 for breastfeeding women less than 6 weeks postpartum and can be started immediately. Combined hormonal contraception is category 4 in breastfeeding women under 6 weeks postpartum (FSRH UKMEC)." },
+      a:1, why:"The progestogen-only pill is UKMEC category 1 for breastfeeding women less than 6 weeks postpartum and can be started immediately. Combined hormonal contraception is category 4 in breastfeeding women under 6 weeks postpartum (CoSRH UKMEC)." },
     { q:"A woman with heavy menstrual bleeding and no structural pathology wants contraception and a treatment for her bleeding in one method. Which is first-line?",
-      a:4, why:"The levonorgestrel intrauterine system is first-line treatment for heavy menstrual bleeding (NICE NG88) and provides highly effective contraception; it is UKMEC category 1 for heavy menstrual bleeding (FSRH UKMEC)." },
+      a:4, why:"The levonorgestrel intrauterine system is first-line treatment for heavy menstrual bleeding (NICE NG88) and provides highly effective contraception; it is UKMEC category 1 for heavy menstrual bleeding (CoSRH UKMEC)." },
     { q:"A woman taking carbamazepine (an enzyme-inducing drug) wants a hormonal method whose efficacy is NOT reduced by enzyme induction. Which listed method fits?",
-      a:3, why:"Depot medroxyprogesterone acetate is UKMEC category 1 with enzyme-inducing drugs — its efficacy is not reduced. By contrast, the implant is category 3 and combined and progestogen-only pills are category 3 with enzyme inducers; intrauterine methods are also unaffected (FSRH UKMEC)." },
+      a:3, why:"Depot medroxyprogesterone acetate is UKMEC category 1 with enzyme-inducing drugs — its efficacy is not reduced. By contrast, the implant is category 3 and combined and progestogen-only pills are category 3 with enzyme inducers; intrauterine methods are also unaffected (CoSRH UKMEC)." },
     { q:"A woman requests emergency contraception 4 days (96 hours) after unprotected sex and wants the most effective option. Which should be offered?",
-      a:5, why:"The copper IUD is the most effective method of emergency contraception and can be fitted up to 5 days after unprotected sex (or 5 days after the earliest estimated ovulation). Ulipristal acetate is an oral option up to 120 hours and levonorgestrel up to 72 hours (FSRH emergency contraception guidance)." }
+      a:5, why:"The copper IUD is the most effective method of emergency contraception and can be fitted up to 5 days after unprotected sex (or 5 days after the earliest estimated ovulation). Ulipristal acetate is an oral option up to 120 hours and levonorgestrel up to 72 hours (CoSRH emergency contraception guidance)." }
   ]},
 /* ============ THEME 7 ============ */
 { title:"Secondary amenorrhoea — causes",
