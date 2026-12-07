@@ -5,8 +5,8 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var N0=(window.P1_NOTES||[]).concat(window.P1_NOTES_NEW||[]);
 var CHS=['1. Cell biology, embryology and placenta','2. Anatomy','3. General physiology and biochemistry','4. Endocrinology','5. Pathology','6. Microbiology and immunology','7. Pharmacology','Also in the syllabus: statistics and research','Also in the syllabus: ethics and governance'];
-var CHI={3:0,4:0,5:0,20:0,27:0,0:1,1:1,2:1,23:1,24:1,8:2,9:2,16:2,17:2,6:3,7:3,25:3,26:3,21:4,14:5,15:5,28:5,13:6,22:6,10:7,11:7,12:7,18:7,19:7,29:8};
-var N=N0.map(function(n,i){var c=CHI[i];if(c==null)c=/Embryo|Genetic/.test(n.g)?0:/Anat/.test(n.g)?1:/Endocrin/.test(n.g)?3:/Physiol/.test(n.g)?2:/Patho/.test(n.g)?4:/Microb|Immun/.test(n.g)?5:/Pharm/.test(n.g)?6:/Statist/.test(n.g)?7:8;var o={};for(var k in n)o[k]=n[k];o.g=CHS[c];o._c=c;o._f=i<3;o._i=(i>=30?-1:i);return o}).sort(function(a,b){return a._c-b._c||a._i-b._i});
+var CHI={3:0,4:0,5:0,0:1,1:1,2:1,17:1,18:1,8:2,9:2,6:3,7:3,19:3,16:4,14:5,15:5,13:6,10:7,11:7,12:7,20:8},OLDN=(window.P1_NOTES||[]).length;
+var N=N0.map(function(n,i){var c=CHI[i];if(c==null)c=/Embryo|Genetic/.test(n.g)?0:/Anat/.test(n.g)?1:/Endocrin/.test(n.g)?3:/Physiol/.test(n.g)?2:/Patho/.test(n.g)?4:/Microb|Immun/.test(n.g)?5:/Pharm/.test(n.g)?6:/Statist/.test(n.g)?7:8;var o={};for(var k in n)o[k]=n[k];o.g=CHS[c];o._c=c;o._f=i<3;o._i=(i>=OLDN?-1:i);return o}).sort(function(a,b){return a._c-b._c||a._i-b._i});
 var tabs=$('.tabs');if(!tabs||!N.length)return;
 var st=document.createElement('style');
 st.textContent='#notesSection{margin-bottom:20px}#notesSection h2{font-size:20px;margin:0 0 6px}'
@@ -56,10 +56,11 @@ function full(){try{return LS.p1_plan==='full'&&!!LS.p1_tok}catch(e){return fals
 var SQ='',FAVONLY=false,FK='mrcogP1NotesFavV1';
 function fl(){try{return JSON.parse(LS.getItem(FK)||'{}')||{}}catch(e){return {}}}
 function ftog(t){var m=fl();if(m[t])delete m[t];else m[t]=1;try{LS.setItem(FK,JSON.stringify(m))}catch(e){}return !!m[t]}
-function wb(x,k,n){var b=k===0||!/[A-Za-z0-9]/.test(x[k-1]);var a=k+n>=x.length||!/[A-Za-z0-9]/.test(x[k+n]);return b&&a}
+function wb(x,k,n){return k===0||!/[A-Za-z0-9\u00C0-\u024F]/.test(x[k-1])}
 function hasw(h,w){var p=0;for(;;){var k=h.indexOf(w,p);if(k<0)return false;if(wb(h,k,w.length))return true;p=k+w.length}}
 function unmark(el){var ms=el.querySelectorAll('mark.qh');for(var i=0;i<ms.length;i++){ms[i].replaceWith(document.createTextNode(ms[i].textContent))}if(ms.length)el.normalize()}
 function markAll(el,ws){var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(nd){var p=nd.parentNode;if(!p||/^(SCRIPT|STYLE|MARK)$/.test(p.nodeName))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var nodes=[],nd;while((nd=tw.nextNode()))nodes.push(nd);nodes.forEach(function(tn){var t=tn.nodeValue,lt=t.toLowerCase(),iv=[];ws.forEach(function(w){var p=0;for(;;){var k=lt.indexOf(w,p);if(k<0)break;if(wb(lt,k,w.length))iv.push([k,k+w.length]);p=k+w.length}});if(!iv.length)return;iv.sort(function(a,b){return a[0]-b[0]});var frag=document.createDocumentFragment(),pos=0;iv.forEach(function(v){if(v[0]<pos)return;if(v[0]>pos)frag.appendChild(document.createTextNode(t.slice(pos,v[0])));var m=document.createElement('mark');m.className='qh';m.textContent=t.slice(v[0],v[1]);frag.appendChild(m);pos=v[1]});if(pos<t.length)frag.appendChild(document.createTextNode(t.slice(pos)));tn.replaceWith(frag)})}
+function txtOf(el){var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),o=[],nd;while((nd=tw.nextNode()))o.push(nd.nodeValue);return o.join(' ')}
 var CHO={};
 function applySearch(){
   var q=SQ.toLowerCase().trim(),ws=q?q.split(/\s+/).filter(function(w){return w.length}):[];
@@ -67,7 +68,7 @@ function applySearch(){
   for(var i=0;i<items.length;i++){var el=items[i];
     unmark(el);
     if(!ws.length){el.style.display='';if(el.dataset.so){el.open=false;delete el.dataset.so}continue}
-    var t=el.textContent.toLowerCase();
+    var t=txtOf(el).toLowerCase();
     var ok=ws.every(function(w){return hasw(t,w)});
     el.style.display=ok?'':'none';
     if(ok){vis++;if(el.tagName==='DETAILS'&&!el.open){el.open=true;el.dataset.so='1'}markAll(el,ws)}
