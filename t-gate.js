@@ -144,3 +144,26 @@ else{showChecking();checkMe()}
 })();
 
 ;(function(){try{var s=document.createElement("script");s.src="/guidelines/gl-brand.js";s.async=true;(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+
+/* Compact footer: small text, source lists collapsed behind a tap. Credit and disclaimer stay visible. */
+(function(){
+function go(){
+var f=document.querySelector('footer');if(!f||f.getAttribute('data-fc')||f.querySelector('details'))return;f.setAttribute('data-fc','1');
+if(!document.getElementById('glFootC')){var s=document.createElement('style');s.id='glFootC';s.textContent='footer details{margin:2px 0}footer summary{cursor:pointer;font-weight:600;font-size:11px;padding:2px 0;list-style:none}footer summary::-webkit-details-marker{display:none}';document.head.appendChild(s)}
+var d=null,mk=function(ref){d=document.createElement('details');var m=document.createElement('summary');m.textContent='Sources \u25be';d.appendChild(m);f.insertBefore(d,ref)};
+var kids=Array.prototype.slice.call(f.childNodes),on=false;
+kids.forEach(function(n){var t=n.textContent||'';
+if(n.nodeType===3){
+ var i=t.search(/Sources?:/),j=t.indexOf('This page is a summary');
+ if(!on&&i>=0){var a=t.slice(0,i),rest=t.slice(i),b='';if(j>i){b=t.slice(j);rest=t.slice(i,j)}
+  n.nodeValue=a;mk(n.nextSibling);d.appendChild(document.createTextNode(rest));if(b){f.insertBefore(document.createTextNode(b),d.nextSibling)}else on=true;return}
+ if(on){if(t.trim()){d.appendChild(n)}return}
+ return}
+if(/Made by/.test(t)){on=false;return}
+if(n.nodeName==='P'&&(/^\s*Sources?:/.test(t)||t.length>180)){mk(n);d.appendChild(n);return}
+if(on&&n.nodeName!=='P'){d.appendChild(n)}
+});
+if(d&&d.children.length===1&&!d.textContent.replace('Sources','').trim())d.remove();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
