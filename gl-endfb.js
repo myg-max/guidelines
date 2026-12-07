@@ -26,7 +26,7 @@ window.glEndFb=function(g,app){
      +'<div class="rate">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+'</div><div style="font-size:12px;color:#5b6b85;display:flex;justify-content:space-between"><span>1 = not useful<br><span dir="rtl" lang="ar">١ = غير مفيد</span></span><span style="text-align:right">5 = very useful<br><span dir="rtl" lang="ar">٥ = مفيد جدا</span></span></div>'
      +'<p>2. What should we add or improve?</p>'+AR('٢. ماذا تريد أن نضيف أو نحسن؟','font-size:15px;margin:0 0 4px')
      +'<textarea class="xt" maxlength="400" placeholder="Topics, features, anything&#10;مواضيع، مميزات، أي شيء"></textarea>'
-     +'<div class="row tg"><a href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener"><span>Join the community group<br><span dir="rtl" lang="ar">انضم إلى مجموعة المجتمع</span></span></a><a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener"><span>Follow the Telegram channel<br><span dir="rtl" lang="ar">تابع قناة تيليجرام</span></span></a></div>'
+     +'<div class="row tg"><a href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener"><span>Join the group<br>MRCOG Tools Community</span></a><a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener"><span>See the latest updates<br>MRCOGToolsDr Mostafa</span></a></div>'
      +'<div class="row"><a href="'+FORM+'" target="_blank" rel="noopener"><span>Use the form<br><span dir="rtl" lang="ar">استخدم النموذج</span></span></a><button type="button" class="go" disabled><span>Send by email<br><span dir="rtl" lang="ar">أرسل بالبريد</span></span></button></div>';
     box.appendChild(d);
     var rate=0,go=d.querySelector('.go');
