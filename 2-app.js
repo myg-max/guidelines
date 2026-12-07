@@ -8,9 +8,10 @@ try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){f
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function fmt(x){var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');h=xrf(h);return pal(h)}
-var PAL=[[/\b(\d+(?:\.\d+)?(?:\+\d+)?(?:\s?[-\u2013]\s?\d+(?:\.\d+)?(?:\+\d+)?)?\s?(?:mg\/kg|mg|mcg|micrograms?|kg|g|IU|units|mL|ml|mmol\/L|mmHg|mm|cm|%|weeks?|hours?|minutes?|days?|months?))\b/g,'pg'],[/\b(avoid|contraindicated|do not|must not|never|urgent(?:ly)?|immediate(?:ly)?|emergency|high risk|risk of|caution|warning|fatal|life-threatening|should not)\b/gi,'po'],[/\b([A-Z]{2,6}[a-z]?(?:-[A-Z0-9]+)?)\b(?=[\s,.;:)])/g,'pb']];
-function pal(h){var parts=h.split(/(<[^>]+>)/),inA=0,inB=0;for(var i=0;i<parts.length;i++){var p=parts[i];if(p.charAt(0)==='<'){if(/^<a[\s>]/i.test(p))inA++;else if(/^<\/a>/i.test(p))inA--;else if(/^<b>/i.test(p))inB++;else if(/^<\/b>/i.test(p))inB--;continue}if(inA>0||inB>0||!p)continue;PAL.forEach(function(r){p=p.replace(r[0],function(s){return '\u0001'+r[1]+'\u0002'+s+'\u0003'})});parts[i]=p.replace(/\u0001(\w+)\u0002/g,'<span class="$1">').replace(/\u0003/g,'</span>')}return parts.join('')}
+function bl(x,u){var L=(window.BLUE||{})[u];if(!L)return x;L.forEach(function(p){var k=x.indexOf(p);if(k>=0){x=x.slice(0,k)+'\u0004'+p+'\u0005'+x.slice(k+p.length)}});return x}
+function fmt(x,u){x=bl(x,u);var h=esc(x);h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/==([^=]+)==/g,'<mark>$1</mark>');h=h.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:)])/g,'$1<i>$2</i>');h=xrf(h);h=h.replace(/\u0004/g,'<span class="pbx">').replace(/\u0005/g,'</span>');return pal(h)}
+var PAL=[[/\b(\d+(?:\.\d+)?(?:\+\d+)?(?:\s?[-\u2013]\s?\d+(?:\.\d+)?(?:\+\d+)?)?\s?(?:mg\/kg|mg|mcg|micrograms?|kg|g|IU|units|mL|ml|mmol\/L|mmHg|mm|cm|%|weeks?|hours?|minutes?|days?|months?))\b/g,'pg'],[/\b(avoid|contraindicated|do not|must not|never|urgent(?:ly)?|immediate(?:ly)?|emergency|high risk|risk of|caution|warning|fatal|life-threatening|should not)\b/gi,'po']];
+function pal(h){var parts=h.split(/(<[^>]+>)/),inA=0,inB=0;for(var i=0;i<parts.length;i++){var p=parts[i];if(p.charAt(0)==='<'){if(/^<a[\s>]/i.test(p))inA++;else if(/^<\/a>/i.test(p))inA--;else if(/^<b>/i.test(p)||/^<span class="pbx">/.test(p))inB++;else if(/^<\/b>/i.test(p))inB--;else if(/^<\/span>/.test(p)&&inB>0)inB--;continue}if(inA>0||inB>0||!p)continue;PAL.forEach(function(r){p=p.replace(r[0],function(s){return '\u0001'+r[1]+'\u0002'+s+'\u0003'})});parts[i]=p.replace(/\u0001(\w+)\u0002/g,'<span class="$1">').replace(/\u0003/g,'</span>')}return parts.join('')}
 function flat(k){var a=flat0(k);a.forEach(function(i){i.key=k+"|"+((k=="tog"||k=="pil")?i.t:i.b)});return a}
 function flat0(k){
  var a=[];
@@ -25,7 +26,7 @@ function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  var m=SM[i.u];
  if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+fmt(x)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
