@@ -13,7 +13,8 @@ var CSS='#tnbar{display:flex;align-items:center;gap:8px;margin:8px 10px 0;paddin
 function go(){
  if(!document.body||document.getElementById('tnbar'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
- var TN=M[app]||DEF;
+ var TN=M[app]||(app==='index.html'?DEF:null);
+ if(!TN)return;
  var seen='',dis='';
  try{seen=localStorage.getItem('tns_'+app)||'';dis=localStorage.getItem('tnd_'+app)||''}catch(e){}
  if(dis===TN.id)return;
