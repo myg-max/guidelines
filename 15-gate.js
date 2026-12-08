@@ -15,7 +15,7 @@ function api(qs){return fetch(API_A+'?'+qs+NS,{redirect:'follow'}).then(function
 var limited=false;
 function limitBank(){
  if(limited)return;limited=true;
- try{var f=QUESTIONS.slice(),FT=['Physiology'],keep=f.filter(function(q){return FT.indexOf(q.t)>=0}),lk={},lo=[];
+ try{var f=QUESTIONS.slice(),FT=[],keep=f.filter(function(q){return FT.indexOf(q.t)>=0}),lk={},lo=[];
   if(keep.length){f.forEach(function(q){if(FT.indexOf(q.t)<0){if(!lk[q.t]){lk[q.t]=1;lo.push({t:q.t,n:0})}}});lo.forEach(function(o){o.n=f.filter(function(q){return q.t===o.t}).length});window.P1_FREE_TOPICS=FT;window.P1_LOCKED=lo;QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}
   else{keep=[];for(var i=0;i<FREE_SBA;i++)keep.push(f[Math.floor(i*f.length/FREE_SBA)]);QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}}catch(e){}
  try{EMQ_THEMES=EMQ_THEMES.slice(0,FREE_EMQ_THEMES);}catch(e){}
