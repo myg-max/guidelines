@@ -2,7 +2,7 @@
 (function(){
 var DEF={id:'t2',text:'Tip: you can search any word inside the guideline text itself, not only titles, and matches are highlighted in yellow. New: one search across apps, drugs and questions, and Emergency cards for PPH, eclampsia and shoulder dystocia, both linked under the search box.'};
 var M={
- 'index.html':{id:'gtg77-1',text:'New: a colour-coded aneuploidy screening flowchart now sits inside the GTG 77 card (Cell-Free Fetal DNA) - open Antenatal screening and tap "Pathway chart" to see it full size.'},
+ 'index.html':{id:'gtg77-1',text:'New: a colour-coded aneuploidy screening flowchart now sits inside the GTG 77 card (Cell-Free Fetal DNA) - open Antenatal screening, tap Key points on that card, and tap the chart for full size.'},
  '1-pregnancy-breastfeeding-drug-reference.html':{id:'dr-1',text:'Tip: the search also looks inside the drug entries, not just drug names.'},
  '1-index.html':{id:'mt-1',text:'Tip: the search also looks inside the condition text, not just titles.'},
  '15-mrcog-part1-question-bank.html':{id:'p1-14',text:"Tip: You're on the free trial: start with all 6 Physiology notes and the first 2 Endocrinology notes, listed first in Study notes. Subscribe to unlock everything else. New topics are being added to the study notes regularly, so check back often. Missed questions now come back after 1 day and 1 week, and you can practise wrong answers only."},
