@@ -4,6 +4,7 @@ var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk
 var GRACE=7*864e5;
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
+function dtInfo(){try{var u=navigator.userAgent||'',p=navigator.platform||'',t=navigator.maxTouchPoints||0;var os=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(p)&&t>1)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'Other';var ty=/iPad/.test(u)||(/Mac/.test(p)&&t>1)||/Tablet|PlayBook/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))?'tablet':/Mobi|iPhone|iPod|Android/.test(u)?'phone':(os==='Other'?'other':'pc');var br=/FBAN|FBAV|Instagram|Telegram|Line\//.test(u)?'In-app':/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Other';return ty+'|'+os+'|'+br}catch(e){return ''}}
 function devId(){try{if(!LS.gl_dev){var a=new Uint8Array(12);crypto.getRandomValues(a);LS.gl_dev='d'+btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}}catch(e){if(!LS.gl_dev)LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}return LS.gl_dev}
 function tok(){return LS.gl_tok||''}
 function rnd(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
@@ -61,7 +62,7 @@ function showSignIn(note){
  var tries=0;
  var poll=function(){
   if(done)return;tries++;
-  api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())).then(function(r){
+  api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
    if(done)return;
    if(r&&r.ok){done=true;try{LS.removeItem('gl_code')}catch(e){}handle(r);return}
   }).catch(function(){});
@@ -99,7 +100,7 @@ function handle(r){
 }
 function checkMe(){
  if(!tok()){showSignIn();return}
- api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
+ api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
   if(r&&r.ok){handle(r)}
   else{['gl_tok','gl_email','gl_plan','gl_exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
