@@ -55,9 +55,16 @@
       if(t) t.textContent=t.textContent.replace(/\d+(\s+questions)/,n+'$1');
       var sel=document.getElementById('topicFilter');
       var o=sel&&sel.querySelector('option[value="ALL"]');
-      if(o) o.textContent='All topics ('+n+' questions)';
+      if(o) o.textContent=(full()||!window.P1_LOCKED)?'All topics ('+n+' questions)':'Open topics ('+QUESTIONS.length+' questions)';
+      if(sel&&!full()&&window.P1_LOCKED&&!sel.querySelector('option[data-lk]')){
+        window.P1_LOCKED.forEach(function(x){var op=document.createElement('option');op.value='LOCK:'+x.t;op.setAttribute('data-lk','1');op.textContent='\uD83D\uDD12 '+x.t+' ('+x.n+') - locked';sel.appendChild(op)});
+        var nt=document.createElement('div');nt.id='lkNote';nt.style.cssText='margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f0b429;color:#5c3b00;font-size:13.5px;line-height:1.4';
+        nt.innerHTML='<b>\uD83D\uDD12 Free trial:</b> '+window.P1_FREE_TOPICS.join(', ')+' are open. All other topics are locked. '+(window.p1Rq?window.p1Rq():'');
+        sel.parentNode.insertBefore(nt,sel.nextSibling);
+        sel.parentNode.addEventListener('change',function(e){if(e.target===sel&&/^LOCK:/.test(sel.value)){e.stopImmediatePropagation();var t=sel.value.slice(5);sel.value='ALL';nt.innerHTML='<b>\uD83D\uDD12 '+t.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})+' is locked on the free trial.</b> Open topics: '+window.P1_FREE_TOPICS.join(', ')+'. To unlock all topics, tap Request access.'+(window.p1Rq?window.p1Rq():'');nt.style.background='#ffe9e6';nt.style.borderColor='#e5533d';nt.scrollIntoView({block:'center',behavior:'smooth'})}},true);
+      }
       var s=document.querySelector('.sub');
-      if(s) s.innerHTML=s.innerHTML.replace(/\d+ single-best-answer questions( \(first 50 free\))?/,n+' single-best-answer questions'+(full()?'':' (first 50 free)'));
+      if(s) s.innerHTML=s.innerHTML.replace(/\d+ single-best-answer questions( \(first 50 free[^)]*\))?/,n+' single-best-answer questions'+(full()?'':(window.P1_LOCKED?' (first 50 free, 3 topics open)':' (first 50 free)')));
     }catch(e){}
   }
   try{

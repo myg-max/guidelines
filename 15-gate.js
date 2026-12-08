@@ -15,7 +15,9 @@ function api(qs){return fetch(API_A+'?'+qs+NS,{redirect:'follow'}).then(function
 var limited=false;
 function limitBank(){
  if(limited)return;limited=true;
- try{var f=QUESTIONS.slice(),keep=[];for(var i=0;i<FREE_SBA;i++)keep.push(f[Math.floor(i*f.length/FREE_SBA)]);QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}catch(e){}
+ try{var f=QUESTIONS.slice(),FT=['Anatomy','Statistics & Epidemiology','Embryology'],keep=f.filter(function(q){return FT.indexOf(q.t)>=0}),lk={},lo=[];
+  if(keep.length){f.forEach(function(q){if(FT.indexOf(q.t)<0){if(!lk[q.t]){lk[q.t]=1;lo.push({t:q.t,n:0})}}});lo.forEach(function(o){o.n=f.filter(function(q){return q.t===o.t}).length});window.P1_FREE_TOPICS=FT;window.P1_LOCKED=lo;QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}
+  else{keep=[];for(var i=0;i<FREE_SBA;i++)keep.push(f[Math.floor(i*f.length/FREE_SBA)]);QUESTIONS.length=0;keep.forEach(function(q){QUESTIONS.push(q)});}}catch(e){}
  try{EMQ_THEMES=EMQ_THEMES.slice(0,FREE_EMQ_THEMES);}catch(e){}
 }
 if(!(LS.p1_plan==='full'&&tok()))limitBank();
@@ -38,6 +40,7 @@ function glEnd(g,app){try{if(window.glEndFb)window.glEndFb(g,app);else{var s=doc
 function overlay(html){var g=$('#glgate');if(!g){g=document.createElement('div');g.id='glgate';document.body.appendChild(g)}g.innerHTML='<div class="box">'+html+'</div>';wtMount();glEnd(g,'MRCOG Part 1: Questions and Study Notes');return g}
 function wtMount(){if(!$('#glgate .by'))return;if(!document.getElementById('wtfix')){var fx=document.createElement('style');fx.id='wtfix';fx.textContent='#glgate .wt-b{background:linear-gradient(135deg,#ff3d54,#ff8a00)!important;color:#fff!important;width:100%!important;margin:12px 0 4px!important}#glgate .wt-b i{background:#fff!important;color:#ff3d54!important;width:32px;height:32px;margin:0}';document.head.appendChild(fx)}var go=function(){if(window.WT&&!document.querySelector('#glgate .wt-b'))WT.mount({after:'#glgate .by',src:'/promo/part1-bank.mp4',poster:'/promo/part1-bank.jpg',size:'big',sub:'1-minute app description'})};if(window.WT)go();else if(!window.__wtl){window.__wtl=1;var sc=document.createElement('script');sc.src='/watch-this.js';sc.onload=go;document.head.appendChild(sc)}else setTimeout(go,700)}
 
+window.p1Rq=function(){return rqBtn('MRCOG Part 1: Questions and Study Notes','')};
 function unoverlay(){var g=$('#glgate');if(g)g.remove()}
 function rqBtn(app,email){if(!document.getElementById('glrqs')){var s=document.createElement('style');s.id='glrqs';s.textContent='a.glrq{display:block;margin:12px 0 6px;text-align:center;font-size:16px;font-weight:700;border:1.5px solid #1f8f4e;border-radius:30px;padding:12px 14px;text-decoration:none;color:#12355B;background:#fff;font-family:inherit}';document.head.appendChild(s)}return '<a class="glrq" href="mailto:mostafa.elgendy.obgyn@gmail.com?subject='+encodeURIComponent('Access request: '+app)+'&body='+encodeURIComponent('I would like access to '+app+'.\n\nThe Gmail address I want to use is: '+(email||''))+'">Request access</a>'}
 function head(t){return '<a href="https://myg-max.github.io/#tools" style="display:block;color:#5c6a7c;font-size:13px;font-weight:700;text-decoration:none;margin:0 0 10px">🧰 More Tools by Dr. Mostafa ElGendy</a><h1>MRCOG Part 1: Questions and Study Notes</h1><div class="by">SBA · Made by Dr. Mostafa ElGendy, MRCOG</div>'+t}
