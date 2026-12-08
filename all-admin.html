@@ -61,7 +61,8 @@ function render(){
  if(!all.length)h+='<div class="ua-meta">'+T('none')+'</div>';
  all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(a[1].email))+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:0,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
  h+='</div>';
- if(!data||!data.ok){o.innerHTML=h+deniedBox();wireKeyBox();return}
+ if(!data){o.innerHTML=h+'<div class="ua-card">'+(lang=='ar'?'جاري التحميل...':'Loading...')+'</div>';return}
+ if(!data.ok){o.innerHTML=h+deniedBox();wireKeyBox();return}
 saveKey();
  if(cur=='all'){
   var tot={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0},rows='';
