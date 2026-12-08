@@ -14,7 +14,7 @@ var APPS=[
  ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','Over 1,000 SBA and EMQ questions with explained answers and timed mock papers.'],
  ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','Practice OSCE stations with mark schemes and pre-recorded audio for the patient role.'],
  ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition, with the source guideline for each.'],
- ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference for 119 medicines in pregnancy and breastfeeding.'],
+ ['Drugs in Pregnancy and Breastfeeding','1-pregnancy-breastfeeding-drug-reference.html','Quick safety reference for 128 medicines in pregnancy and breastfeeding.'],
  ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Venous thromboembolism risk score for antenatal, postnatal and gynaecology patients, following the RCOG guideline.'],
  ['Digital Partograph','3-digital-partograph.html','Labour progress chart with alert and action lines, aligned to WHO and NICE guidance.'],
  ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','Practise classifying CTG traces using NICE NG229, with simulated cases.'],
