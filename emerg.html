@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emergency quick cards - My Guidelines</title>
+<meta name="description" content="One-page quick cards: postpartum haemorrhage, eclampsia, shoulder dystocia.">
+<meta name="theme-color" content="#7a0019">
+<script>var TG_NS="emerg",TG_NAME="Emergency quick cards";</script>
+<style>
+:root{--bg:#f7f3ee;--card:#fff;--ink:#221a14;--muted:#6b5d4f;--line:#e5ddd2;--red:#9a1c1c;--red-soft:#fbeaea;--amber:#8a4b00;--amber-bg:#fef3e0;--teal:#0e6b6e;--green-bg:#e6f4ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+header{background:var(--red);color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0 0 8px}
+header h1 a{color:#fff;text-decoration:none;opacity:.85;font-weight:400}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;border:0;border-radius:9px;padding:10px 4px;font-size:13px;font-weight:700;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#fff;color:var(--red)}
+main{max-width:640px;margin:0 auto;padding:12px 12px 20px}
+.card{display:none}
+.card.on{display:block}
+.first{background:var(--red);color:#fff;border-radius:12px;padding:13px 14px;font-size:17px;font-weight:700;margin:0 0 10px}
+.first small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-bottom:3px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.box h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--red);margin:0 0 6px}
+.box p{margin:0;font-size:14.5px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.ph h2{font-size:14.5px;margin:0 0 7px;color:var(--ink)}
+.ph ol{margin:0;padding-left:22px}
+.ph li{font-size:15px;margin:0 0 7px}
+.never{background:var(--amber-bg);border:1px solid #ecd9b0;border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.never h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin:0 0 6px}
+.never ul{margin:0;padding-left:20px}
+.never li{font-size:14.5px;margin:0 0 5px}
+.src{font-size:12.5px;color:var(--muted);margin:2px 4px 14px}
+.src a{color:var(--teal)}
+.printbtn{display:block;width:100%;padding:12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;margin:0 0 8px}
+footer{max-width:640px;margin:0 auto 24px;padding:0 12px;font-size:13px;color:var(--muted);text-align:center}
+footer b{color:var(--ink)}
+@media print{
+  body{background:#fff;font-size:11px}
+  header,.printbtn,footer .noprint{display:none}
+  main{max-width:none;padding:0}
+  .card{display:block;page-break-after:always}
+  .card:last-child{page-break-after:auto}
+  .first{font-size:13px;padding:8px 10px;margin-bottom:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .first small{font-size:9px}
+  .box,.ph,.never{padding:6px 9px;margin-bottom:6px}
+  .box p,.never li{font-size:10.5px}
+  .ph h2{font-size:11px;margin-bottom:4px}
+  .ph li{font-size:10.5px;margin-bottom:3px}
+  .ph,.box,.never{break-inside:avoid}
+  .src{font-size:9px;margin-bottom:6px}
+}
+</style></head><body>
+<header><h1><a href="index.html">My Guidelines</a> · Emergency quick cards</h1>
+<div class="tabs" id="tabs"></div></header>
+<main id="main"></main>
+<button class="printbtn" type="button" onclick="window.print()">Print all three cards (one A4 page each)</button>
+<footer>Made by <b>Dr. Mostafa ElGendy, MRCOG</b><div class="noprint" style="margin-top:4px">Quick reference only - always follow your local protocol and the current guideline.</div></footer>
+<script src="0-gate.js"></script>
+<script>
+var CARDS=[
+ {
+  "name": "Postpartum Haemorrhage",
+  "ref": "RCOG Green-top Guideline No. 52",
+  "src": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/",
+  "first": "Call for help, rub up a contraction, oxytocin 5 IU IV.",
+  "recognise": "Blood loss of 500 ml or more after birth. Minor PPH is 500–1,000 ml; major PPH is over 1,000 ml. Visual estimation underestimates loss — weigh swabs and use a calibrated drape, and act on clinical signs, not numbers alone.",
+  "call": "Call for help now: senior midwife, senior obstetrician, anaesthetist. If major PPH — alert the haematologist, blood bank and theatre team.",
+  "phases": [
+   {
+    "title": "Resuscitate — ABCDE",
+    "steps": [
+     {
+      "t": "Airway, breathing, circulation: assess ABCDE; give high-flow oxygen 10–15 L/min by facemask if major PPH; continuous pulse, BP, respiratory rate and SpO₂ monitoring"
+     },
+     {
+      "t": "Two large-bore IV cannulae 14 G; take 20 ml blood for FBC, coagulation screen, U&E and crossmatch 4 units (group & save if minor)"
+     },
+     {
+      "t": "Start warmed IV crystalloid, up to 2 L initially, then blood; keep the woman warm; measure and record all blood loss"
+     },
+     {
+      "t": "Catheterise and monitor urine output hourly"
+     }
+    ]
+   },
+   {
+    "title": "Stop the bleeding — uterotonics",
+    "steps": [
+     {
+      "t": "Rub up a uterine contraction; make sure the bladder is empty"
+     },
+     {
+      "t": "Oxytocin 5 IU by slow IV injection, may be repeated"
+     },
+     {
+      "t": "Ergometrine 500 micrograms IM (or slow IV), avoid if hypertensive"
+     },
+     {
+      "t": "Oxytocin infusion 40 IU in 500 ml saline at 125 ml/h"
+     },
+     {
+      "t": "Carboprost 250 micrograms IM repeated at intervals of not less than 15 minutes, up to 8 doses; avoid in asthma. If bleeding continues after the third dose (30 minutes or more from the first), go to theatre for EUA"
+     },
+     {
+      "t": "Misoprostol 800 micrograms sublingual"
+     },
+     {
+      "t": "Tranexamic acid 1 g IV over 10 min in addition to uterotonics (GTG 52 suggests 0.5–1 g); a second 1 g dose if bleeding continues after 30 minutes or restarts (WOMAN trial)"
+     }
+    ]
+   },
+   {
+    "title": "Find the cause — the 4 Ts",
+    "steps": [
+     {
+      "t": "Tone: is the uterus contracted? Keep uterotonics going if atonic"
+     },
+     {
+      "t": "Tissue: check the placenta and membranes are complete; retained tissue → examination under anaesthesia in theatre"
+     },
+     {
+      "t": "Trauma: inspect cervix, vagina and perineum for tears and repair; exclude uterine inversion or rupture"
+     },
+     {
+      "t": "Thrombin: check coagulation results; correct coagulopathy early"
+     }
+    ]
+   },
+   {
+    "title": "Escalate if bleeding continues",
+    "steps": [
+     {
+      "t": "Bimanual uterine compression while preparing theatre; move to theatre for examination under anaesthesia"
+     },
+     {
+      "t": "Activate the major haemorrhage protocol: red cells and blood products. Targets (GTG 52): Hb above 80 g/L, fibrinogen above 2 g/L (cryoprecipitate or fibrinogen concentrate), platelets above 50 × 10⁹/L; transfuse platelets while bleeding if the count is below 75 × 10⁹/L"
+     },
+     {
+      "t": "Intrauterine balloon tamponade if atony persists"
+     },
+     {
+      "t": "Surgery: brace (B-Lynch) suture → stepwise uterine devascularisation / internal iliac ligation → hysterectomy. Do not delay hysterectomy if bleeding is life-threatening — involve a second consultant"
+     },
+     {
+      "t": "Consider uterine artery embolisation (interventional radiology) if the woman is stable enough"
+     },
+     {
+      "t": "After control: HDU/ICU care, document total loss, drugs, timings and the escalation timeline"
+     }
+    ]
+   }
+  ],
+  "never": [
+   "Rely on visual estimation of blood loss — it consistently underestimates.",
+   "Delay escalation or transfusion while repeating a uterotonic that is not working.",
+   "Leave a woman with ongoing major PPH without a named senior clinician leading."
+  ]
+ },
+ {
+  "name": "Eclampsia & Severe Pre-eclampsia",
+  "ref": "NICE Guideline NG133",
+  "src": "https://www.nice.org.uk/guidance/ng133/chapter/recommendations",
+  "first": "Protect the airway, left lateral, magnesium sulfate 4 g IV.",
+  "recognise": "A tonic-clonic seizure in a woman with pre-eclampsia — during pregnancy, labour, or after birth. Most fits are self-limiting and stop within 1–2 minutes. Severe hypertension is BP 160/110 mmHg or higher.",
+  "call": "Call for help now: senior obstetrician, anaesthetist, senior midwife and the neonatal team. Note the time the fit started.",
+  "phases": [
+   {
+    "title": "During the fit",
+    "steps": [
+     {
+      "t": "Protect her: left lateral / recovery position, protect the airway, do not restrain her and put nothing in her mouth"
+     },
+     {
+      "t": "High-flow oxygen; suction available; most fits stop on their own within 1–2 minutes"
+     },
+     {
+      "t": "ABCDE assessment; secure IV access; continuous monitoring of BP, SpO₂, ECG and urine output"
+     }
+    ]
+   },
+   {
+    "title": "Magnesium sulfate — the anticonvulsant",
+    "steps": [
+     {
+      "t": "Loading dose: magnesium sulfate 4 g IV over 5–15 min"
+     },
+     {
+      "t": "Maintenance infusion 1 g/hour for 24 hours — or 24 hours after the last fit"
+     },
+     {
+      "t": "Recurrent fit: further magnesium sulfate 2–4 g IV over 5–15 min"
+     },
+     {
+      "t": "Fits continuing despite magnesium: senior anaesthetic help — consider intubation and ventilation, ICU, and brain imaging"
+     }
+    ]
+   },
+   {
+    "title": "Control severe hypertension",
+    "steps": [
+     {
+      "t": "If BP is 160/110 or higher, treat immediately and recheck every 15–30 minutes until it falls below 160/110; the ongoing target is 135/85 mmHg or less"
+     },
+     {
+      "t": "Labetalol first line, oral or IV (avoid in asthma); alternatives are oral nifedipine or IV hydralazine. NG133 names these drugs but not their doses, so follow local protocol"
+     },
+     {
+      "t": "Consider up to 500 ml crystalloid before or with the first dose of IV hydralazine; otherwise no volume expansion in severe pre-eclampsia"
+     }
+    ]
+   },
+   {
+    "title": "Assess, monitor, plan birth",
+    "steps": [
+     {
+      "t": "Bloods: FBC, U&E, LFTs, coagulation — look for HELLP and DIC; group & save"
+     },
+     {
+      "t": "Do NOT use dexamethasone or betamethasone to treat HELLP syndrome"
+     },
+     {
+      "t": "Restrict fluids: total 80 ml/hour including all infusions, unless there are other losses — pulmonary oedema kills"
+     },
+     {
+      "t": "On magnesium, monitor hourly: respiratory rate, SpO₂, patellar reflexes, urine output"
+     },
+     {
+      "t": "CTG once the mother is stabilised — transient fetal bradycardia during a fit usually recovers; do not rush to caesarean during the fit"
+     },
+     {
+      "t": "Plan birth once the mother is stabilised. Eclampsia itself is not an indication for caesarean — mode of birth by the usual obstetric indications"
+     },
+     {
+      "t": "Continue magnesium for 24 hours after birth or the last fit; HDU-level care and a clear fluid-balance chart"
+     }
+    ]
+   }
+  ],
+  "never": [
+   "Use diazepam or phenytoin as an alternative to magnesium sulfate — NICE NG133 is explicit: magnesium is the drug of choice.",
+   "Give ergometrine for the third stage in a hypertensive woman.",
+   "Overload fluids — restrict to 80 ml/hour total unless there are ongoing losses.",
+   "Rush to caesarean section during the fit before the mother is stabilised."
+  ]
+ },
+ {
+  "name": "Shoulder Dystocia",
+  "ref": "RCOG Green-top Guideline No. 42 (3rd ed. 2026)",
+  "src": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/shoulder-dystocia-green-top-guideline-no-42/",
+  "first": "Call for help, note the time, stop pushing, stop oxytocin.",
+  "recognise": "The head has delivered but the shoulders do not follow with routine axial traction: difficulty birthing the face and chin, the head stays tightly applied to the vulva or retracts (“turtle sign”), restitution fails, the shoulders do not descend. The timer above tracks the head-to-body interval: hypoxic injury is rare under 5 minutes and rises sharply after it, so work efficiently, but 5 minutes is a risk marker, not a target.",
+  "call": "Emergency buzzer now: senior obstetrician, senior midwife help, anaesthetist and the neonatal resuscitation team. Announce clearly: “This is shoulder dystocia.” Note the time the head delivered; someone calls out the time each minute.",
+  "phases": [
+   {
+    "title": "First actions",
+    "steps": [
+     {
+      "t": "Tell her to stop pushing; stop any oxytocin infusion (both worsen impaction)"
+     },
+     {
+      "t": "Flatten the bed, remove pillows from under her back, remove the bottom half of a delivery bed"
+     },
+     {
+      "t": "Episiotomy only if needed for vaginal access for internal manoeuvres; it does not release the shoulder and does not reduce nerve injury"
+     }
+    ]
+   },
+   {
+    "title": "First-line: external manoeuvres",
+    "steps": [
+     {
+      "t": "McRoberts: hyperflex both thighs onto her abdomen, one assistant each side, buttocks lifted off the bed. Historical success up to 90%; recent series lower, about 48–56% combined with suprapubic pressure"
+     },
+     {
+      "t": "Suprapubic pressure by a separate assistant from the side of the baby’s back, downward and lateral, using CPR-style hands. There is no published evidence for a rocking movement"
+     },
+     {
+      "t": "Assess after each manoeuvre with routine axial traction only. Do NOT wait 30 seconds per manoeuvre: if one fails, move straight to the next (2026 third edition)"
+     }
+    ]
+   },
+   {
+    "title": "Second-line: internal manoeuvres",
+    "steps": [
+     {
+      "t": "Go internal early if McRoberts and suprapubic pressure fail. Enter the whole hand posteriorly into the sacral hollow"
+     },
+     {
+      "t": "Internal rotation (Rubin, Woods screw): rotate the shoulders about 20 degrees into the wider oblique diameter. Reported success about 62%"
+     },
+     {
+      "t": "Deliver the posterior arm: grasp the baby’s wrist and withdraw the arm gently in a straight line. Reported success about 86%; humeral fracture in 2–12%"
+     }
+    ]
+   },
+   {
+    "title": "All fours and third line",
+    "steps": [
+     {
+      "t": "All fours (Gaskin): 83% success in one series; use before or after internal manoeuvres depending on her mobility, epidural and staffing"
+     },
+     {
+      "t": "Digital axillary traction on the posterior arm can be considered if standard manoeuvres fail"
+     },
+     {
+      "t": "Last resorts, senior clinician only: Zavanelli (replace the head, then caesarean; 89% in one 110-case review), cleidotomy, symphysiotomy or abdominal rescue"
+     }
+    ]
+   },
+   {
+    "title": "After the birth",
+    "steps": [
+     {
+      "t": "Neonatal team examines the baby: brachial plexus injury complicates 2.3–16% (fewer than 10% permanent); also humeral and clavicle fractures. Cord gases can look falsely reassuring, do not be reassured by normal gases"
+     },
+     {
+      "t": "Watch for postpartum haemorrhage (11%) and obstetric anal sphincter injury (3.8%); active third-stage management and careful perineal inspection"
+     },
+     {
+      "t": "Document comprehensively: times of head and body birth, every manoeuvre in order, who was present, traction used, cord gases"
+     },
+     {
+      "t": "Explain what happened to the parents and offer a debrief; refer any brachial plexus injury to paediatric physiotherapy before discharge"
+     }
+    ]
+   }
+  ],
+  "never": [
+   "Apply fundal pressure: it impacts the shoulder further and risks uterine rupture.",
+   "Use any traction beyond routine axial traction; lateral or downward traction causes nerve avulsion.",
+   "Let her keep pushing or leave an oxytocin infusion running while the shoulder is impacted.",
+   "Wait 30 seconds on each manoeuvre before moving to the next (removed in the 2026 third edition)."
+  ]
+ }
+];
+(function(){
+var tabs=document.getElementById('tabs'),main=document.getElementById('main');
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+CARDS.forEach(function(c,i){
+  var b=document.createElement('button');b.type='button';b.textContent=c.name.split(' &')[0];b.className=i===0?'on':'';
+  b.addEventListener('click',function(){
+    tabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    main.querySelectorAll('.card').forEach(function(x){x.classList.remove('on')});
+    document.getElementById('card-'+i).classList.add('on');window.scrollTo(0,0);
+  });
+  tabs.appendChild(b);
+  var h='<section class="card'+(i===0?' on':'')+'" id="card-'+i+'">';
+  h+='<div class="first"><small>First actions</small>'+esc(c.first)+'</div>';
+  h+='<div class="box"><h2>Recognise</h2><p>'+esc(c.recognise)+'</p></div>';
+  h+='<div class="box"><h2>Call</h2><p>'+esc(c.call)+'</p></div>';
+  c.phases.forEach(function(p){
+    h+='<div class="ph"><h2>'+esc(p.title)+'</h2><ol>';
+    p.steps.forEach(function(s){h+='<li>'+esc(s.t)+'</li>'});
+    h+='</ol></div>';
+  });
+  if(c.never&&c.never.length){
+    h+='<div class="never"><h2>Never</h2><ul>';
+    c.never.forEach(function(n){h+='<li>'+esc(n)+'</li>'});
+    h+='</ul></div>';
+  }
+  h+='<p class="src">Source: <a href="'+esc(c.src)+'" target="_blank" rel="noopener">'+esc(c.ref)+'</a> - always check the current version.</p>';
+  h+='</section>';
+  main.insertAdjacentHTML('beforeend',h);
+});
+})();
+</script>
+<script src="/guidelines/gl-brand.js" async></script>
+</body></html>

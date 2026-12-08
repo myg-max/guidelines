@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Search everything - My Guidelines</title>
+<meta name="description" content="One search across the apps, guidelines, drugs and question banks.">
+<meta name="theme-color" content="#12355B">
+<script>var TG_NS="search",TG_NAME="Search everything";</script>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16202a;--muted:#5a6b7a;--line:#d9e1e8;--navy:#12355B;--teal:#0e6b6e;--green:#137333;--green-bg:#e6f4ea;--amber-bg:#fef7e0}
+@media (prefers-color-scheme: dark){:root{--bg:#10161c;--card:#1a232d;--ink:#e8eef3;--muted:#9db0bf;--line:#2e3d4a;--navy:#7fb0e8;--teal:#2ea3a6;--green:#7bc98a;--green-bg:#1d3325;--amber-bg:#38301c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0 0 8px}
+header h1 a{color:#fff;text-decoration:none}
+#q{width:100%;padding:12px 14px;font-size:16px;border:0;border-radius:10px;outline:none}
+main{max-width:760px;margin:0 auto;padding:14px}
+.hint{color:var(--muted);font-size:14px;margin:18px 4px}
+.sec{margin:0 0 18px}
+.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin:0 2px 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.sec h2 span{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+.hit{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 7px;text-decoration:none;color:inherit}
+.hit .t{font-weight:600;font-size:15px}
+.hit .m{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.hit .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--teal);background:var(--green-bg);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.hit.arch .t{color:var(--muted)}
+mark{background:var(--amber-bg);color:inherit;border-radius:3px;padding:0 1px}
+.more{display:block;width:100%;padding:10px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;margin:2px 0 6px}
+footer{max-width:760px;margin:10px auto 26px;padding:0 14px;font-size:13px;color:var(--muted);text-align:center}
+footer b{color:var(--ink)}
+</style></head><body>
+<header><h1><a href="index.html">My Guidelines</a> · Search everything</h1>
+<input id="q" type="search" placeholder="Search apps, guidelines, drugs and questions" autocomplete="off" autofocus></header>
+<main id="out"><p class="hint">Type to search across every app, the guideline library (RCOG Green-top, NICE, TOG, CoSRH, BASHH and more), the drug reference, and the Part 1 and Part 2 question banks.</p></main>
+<footer>Made by <b>Dr. Mostafa ElGendy, MRCOG</b></footer>
+<script src="0-gate.js"></script>
+<script src="search-index.js"></script>
+<script>
+(function(){
+var X=window.SIDX||{apps:[],g:[],d:[],q:[]};
+var SECN={gtg:"RCOG Green-top",nice:"NICE",tog:"TOG",sip:"Scientific Impact Paper",pil:"Patient leaflet",cosrh:"CoSRH / FSRH",bashh:"BASHH",consent:"RCOG Consent Advice"};
+var BANK={1:{n:"MRCOG Part 1 bank",u:"15-mrcog-part1-question-bank.html"},2:{n:"MRCOG Part 2 bank",u:"9-mrcog-question-bank.html"}};
+var PER=8;
+var qEl=document.getElementById("q"),out=document.getElementById("out");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function hl(s,terms){
+  var h=esc(s);
+  terms.forEach(function(t){
+    if(!t)return;
+    var e=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    h=h.replace(new RegExp("("+e+")","ig"),"<mark>$1</mark>");
+  });
+  return h;
+}
+function terms(){return qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean)}
+function match(txt,ts){txt=txt.toLowerCase();for(var i=0;i<ts.length;i++){if(txt.indexOf(ts[i])<0)return false}return true}
+function sec(title,count){return '<div class="sec"><h2>'+title+' <span>· '+count+'</span></h2>';}
+function render(){
+  var ts=terms();
+  if(!ts.length){out.innerHTML='<p class="hint">Type to search across every app, the guideline library (RCOG Green-top, NICE, TOG, CoSRH, BASHH and more), the drug reference, and the Part 1 and Part 2 question banks.</p>';return;}
+  var h="",shown=0;
+  /* apps */
+  var ra=X.apps.filter(function(a){return match(a.t+" "+a.u,ts)});
+  if(ra.length){
+    h+=sec("Apps",ra.length);
+    ra.slice(0,PER).forEach(function(a){h+='<a class="hit" href="'+esc(a.u)+'"><span class="t">'+hl(a.t,ts)+'</span></a>'});
+    if(ra.length>PER)h+=more("apps",ra.length-PER);
+    h+="</div>";
+  }
+  /* guidelines */
+  var rg=X.g.filter(function(x){return match(x.t+" "+x.n+" "+(SECN[x.s]||x.s)+" "+x.l,ts)});
+  if(rg.length){
+    h+=sec("Guidelines",rg.length);
+    rg.slice(0,PER).forEach(function(x){
+      var label=(SECN[x.s]||x.s)+(x.n?" "+x.n:"");
+      h+='<a class="hit'+(x.a?" arch":"")+'" href="'+esc(x.u)+'" target="_blank" rel="noopener"><span class="t"><span class="tag">'+esc(label)+'</span>'+hl(x.t,ts)+'</span><span class="m">'+esc(x.l)+(x.a?" · archived":"")+"</span></a>";
+    });
+    if(rg.length>PER)h+=more("g",rg.length-PER);
+    h+="</div>";
+  }
+  /* drugs */
+  var rd2=X.d.filter(function(x){return match(x.n+" "+x.a+" "+x.c,ts)});
+  if(rd2.length){
+    h+=sec("Drugs in pregnancy & breastfeeding",rd2.length);
+    rd2.slice(0,PER).forEach(function(x){
+      h+='<a class="hit" href="1-pregnancy-breastfeeding-drug-reference.html"><span class="t">'+hl(x.n,ts)+'</span><span class="m">'+esc(x.c.toLowerCase())+(x.a?" · also: "+esc(x.a):"")+"</span></a>";
+    });
+    if(rd2.length>PER)h+=more("d",rd2.length-PER);
+    h+="</div>";
+  }
+  /* questions */
+  var rq=X.q.filter(function(x){return match(x.q+" "+x.t,ts)});
+  if(rq.length){
+    h+=sec("Question banks",rq.length);
+    rq.slice(0,PER).forEach(function(x){
+      var b=BANK[x.b];
+      h+='<a class="hit" href="'+b.u+'"><span class="t">'+hl(x.q,ts)+'</span><span class="m">'+esc(b.n)+" · "+esc(x.t)+"</span></a>";
+    });
+    if(rq.length>PER)h+=more("q",rq.length-PER);
+    h+="</div>";
+  }
+  if(!h)h='<p class="hint">Nothing found for &quot;'+esc(qEl.value.trim())+'&quot;. Try a shorter word or a different spelling.</p>';
+  out.innerHTML=h;
+}
+function more(key,n){return '<button class="more" type="button" data-more="'+key+'">Show '+n+' more</button>'}
+out.addEventListener("click",function(e){
+  var b=e.target.closest("[data-more]");
+  if(!b)return;
+  b.remove();
+  /* re-render with a higher cap by simulating: simplest is to raise PER and re-render */
+  PER+=50;render();
+});
+var t=null;
+qEl.addEventListener("input",function(){clearTimeout(t);t=setTimeout(render,120)});
+render();
+})();
+</script>
+</body></html>
