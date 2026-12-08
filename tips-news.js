@@ -4,7 +4,7 @@ var DEF={id:'t1',text:'Tip: you can search any word inside the guideline text it
 var M={
  '1-pregnancy-breastfeeding-drug-reference.html':{id:'dr-1',text:'Tip: the search also looks inside the drug entries, not just drug names.'},
  '1-index.html':{id:'mt-1',text:'Tip: the search also looks inside the condition text, not just titles.'},
- '15-mrcog-part1-question-bank.html':{id:'p1-13',text:"Tip: You're on the free trial: start with all 6 Physiology notes and the first 2 Endocrinology notes, listed first in Study notes. Subscribe to unlock everything else. New topics are being added to the study notes regularly, so check back often."},
+ '15-mrcog-part1-question-bank.html':{id:'p1-14',text:"Tip: You're on the free trial: start with all 6 Physiology notes and the first 2 Endocrinology notes, listed first in Study notes. Subscribe to unlock everything else. New topics are being added to the study notes regularly, so check back often. Missed questions now come back after 1 day and 1 week, and you can practise wrong answers only."},
  '9-mrcog-question-bank.html':{id:'p2-5',text:'New: 10 Part 2 questions got harder answer options (round 5).'},
  '19-case-log.html':{id:'cl-5',text:'Case Log procedures are now grouped into tidy collapsible families (tap a family to open it), with caesarean sections split by category 1-4.'}
 };
