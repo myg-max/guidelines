@@ -30,9 +30,9 @@ if(!document.getElementById('qhcss')){var qst=document.createElement('style');qs
 function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
- var m=SM[i.u];
- if(!m)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>Key points</summary><div class="sw"><ul>'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>'+((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'')+'</div></details></div>'}
+ var m=SM[i.u],xd=((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'');
+ if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul>'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>':'')+xd+'</div></details></div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
