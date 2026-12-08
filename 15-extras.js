@@ -6,7 +6,7 @@ function $(i){return document.getElementById(i)}
 function email(){try{return LS.p1_email||''}catch(e){return ''}}
 function wa(text){return 'mailto:mostafa.elgendy.obgyn@gmail.com?subject='+encodeURIComponent('Subscribe or question from app user')+'&body='+encodeURIComponent(text)}
 var st=document.createElement('style');
-st.textContent='.x-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:14px 0;padding:12px 16px;border-radius:12px;background:#1f8f4e;color:#fff!important;font-weight:700;font-size:16px;text-decoration:none!important}'
+st.textContent='.x-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0;padding:6px 12px;border-radius:10px;background:#1f8f4e;color:#fff!important;font-weight:700;font-size:13.5px;text-decoration:none!important}'
 +'.x-row{display:flex;gap:6px;margin:4px 10px}body .x-row .x-wa{flex:1;margin:0!important;min-height:32px!important;padding:4px 8px!important;font-size:12.5px!important;white-space:nowrap}'
 +'body .wrap{padding-bottom:6px!important}body #xCount{margin:0!important;font-size:10px!important;line-height:1.2!important}body #glContactBtn{padding:4px 12px!important;margin:3px auto!important;font-size:12px!important}body #glCopy{padding:2px 10px 6px!important;font-size:9.5px!important}footer{border-top:1px solid var(--line)!important;margin-top:4px!important;padding:4px 10px 0!important;font-size:10px!important;line-height:1.3!important}body footer .credit{font-size:12.5px!important;line-height:1.3!important}body footer .revline{font-size:10px!important;margin-top:0!important}'
 +'.x-fb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:14px;margin:0 0 14px}'
