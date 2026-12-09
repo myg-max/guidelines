@@ -72,7 +72,7 @@ var MN={
   {t:'4 Ts: causes of PPH (for your review)',l:['Tone: uterine atony (the most common cause)','Tissue: retained placenta or membranes','Trauma: genital tract trauma, uterine rupture or inversion','Thrombin: coagulopathy']},
   {t:'PARTUM: who is at risk of PPH (for your review)',l:['Prolonged labour, Polyhydramnios or Previous caesarean','Antepartum haemorrhage','Recent (previous) PPH','Twins','Uterine fibroids','Multiparity']},
   {t:'HAEMOSTASIS: stepwise management of atonic PPH (for your review)',l:['H: Ask for help','A: Assess (vital parameters, blood loss) and resuscitate','E: Establish aetiology, ensure availability of blood, ecbolics','M: Massage the uterus','O: Oxytocin infusion and prostaglandins','S: Shift to theatre: exclude retained products and trauma; bimanual compression','T: Tamponade balloon or uterine packing','A: Apply compression sutures (B-Lynch)','S: Systematic pelvic devascularisation','I: Interventional radiology','S: Subtotal or total hysterectomy']},
-  {t:'ACHE: uterotonic cautions (our own mnemonic (for your review))',l:['Asthma: no Carboprost','Hypertension: no Ergometrine']}
+  {t:'ACHE: uterotonic cautions (our own mnemonic, for your review)',l:['Asthma: no Carboprost','Hypertension: no Ergometrine']}
  ],
  'GTG 56':[
   {t:'4 Hs and 4 Ts: reversible causes of collapse (for your review)',l:['Hypoxia','Hypovolaemia','Hyper/hypokalaemia and other metabolic causes','Hypothermia','Thrombosis (coronary or pulmonary)','Tension pneumothorax','Tamponade (cardiac)','Toxins'],n:'In pregnancy, also consider eclampsia and intracranial haemorrhage.'},
@@ -84,10 +84,10 @@ var MN={
  ],
  'GTG 42':[
   {t:'HELPERR: shoulder dystocia (for your review)',l:['H: Call for Help','E: Evaluate for episiotomy','L: Legs (McRoberts position)','P: Suprapubic Pressure','E: Enter the pelvis (internal manoeuvres)','R: Remove the posterior arm','R: Roll the woman onto all fours'],n:'Widely used, but not in the current RCOG GTG 42 algorithm. Last resorts in GTG 42: Zavanelli manoeuvre with caesarean, or deliberate clavicle fracture. Never pull on the head; never use fundal pressure.'},
-  {t:'HMP-PRR: the GTG 42 order (our own mnemonic (for your review))',l:['Help: call the team; ask the mother to stop pushing','McRoberts: thighs to abdomen','Pressure: suprapubic','Pull: deliver the posterior arm','Rotate: internal rotation','Roll: onto all fours']}
+  {t:'HMP-PRR: the GTG 42 order (our own mnemonic, for your review)',l:['Help: call the team; ask the mother to stop pushing','McRoberts: thighs to abdomen','Pressure: suprapubic','Pull: deliver the posterior arm','Rotate: internal rotation','Roll: onto all fours']}
  ],
  'GTG 50':[
-  {t:'CORD: first actions in cord prolapse (our own mnemonic (for your review))',l:['Call for help','Off-load the cord: lift the presenting part with a vaginal hand; do not handle the cord','Reposition: knee-chest or left lateral, head down','Deliver urgently: usually category 1 caesarean'],n:'If delivery will be delayed, fill the bladder to keep the presenting part lifted.'}
+  {t:'CORD: first actions in cord prolapse (our own mnemonic, for your review)',l:['Call for help','Off-load the cord: lift the presenting part with a vaginal hand; do not handle the cord','Reposition: knee-chest or left lateral, head down','Deliver urgently: usually category 1 caesarean'],n:'If delivery will be delayed, fill the bladder to keep the presenting part lifted.'}
  ],
  'NG229':[
   {t:'DR C BRAVADO: read a CTG (for your review)',l:['Define risk','Contractions','Baseline rate (normal 110-160)','Variability (normal 5-25)','Accelerations','Decelerations','Overall impression']},
@@ -107,7 +107,7 @@ var MN={
   {t:'PAINS: IUD warning signs (for your review)',l:['Period that is late','Abdominal cramps','Increased temperature','Noticeable discharge','Spotting']}
  ],
  'NG126':[
-  {t:'TAPES: who gets an ectopic (our own mnemonic (for your review))',l:['Tubal surgery or previous ectopic','Age over 35','PID (pelvic infection)','Extra help conceiving (fertility treatment)','Smoking'],n:'About half of ectopics have no risk factor; an IUD in situ also raises risk.'},
+  {t:'TAPES: who gets an ectopic (our own mnemonic, for your review)',l:['Tubal surgery or previous ectopic','Age over 35','PID (pelvic infection)','Extra help conceiving (fertility treatment)','Smoking'],n:'About half of ectopics have no risk factor; an IUD in situ also raises risk.'},
   {t:'RIBCAGE: causes of recurrent miscarriage (for your review)',l:['Radiation','Immune: antiphospholipid','Bugs (infection)','Cervical weakness','Anatomical: uterine septum','Genetic: parental translocation','Endocrine']}
  ],
  'GTG 63':[
@@ -117,7 +117,7 @@ var MN={
   {t:'The praevia rule (for your review)',l:['No vaginal examination until ultrasound has excluded praevia']}
  ],
  'GTG 43':[
-  {t:'Itch without a rash (our own mnemonic (for your review))',l:['Palms and soles','Worse at night','Think cholestasis: check bile acids']}
+  {t:'Itch without a rash (our own mnemonic, for your review)',l:['Palms and soles','Worse at night','Think cholestasis: check bile acids']}
  ],
  'NG23':[
   {t:'HAVOC: what menopause brings (for your review)',l:['Hot flushes and night sweats','Atrophy of the vagina','Vaginal dryness (urogenital symptoms)','Osteoporosis','Cardiovascular risk']}

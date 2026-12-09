@@ -9,20 +9,20 @@ var MN={
   {t:'Water under the bridge: the ureter and the uterine artery (for your review)',l:['The uterine artery is the bridge','Water (urine) in the ureter flows under the bridge','So the artery crosses over the ureter, about 1.5 to 2 cm from the cervix']}
  ],
  '3. General physiology and biochemistry':[
-  {t:'Blood up, pressure down: pregnancy circulation (our own mnemonic (for your review))',l:['Blood up: plasma volume and cardiac output rise','Pressure down: systemic vascular resistance and blood pressure fall, lowest in mid-pregnancy']}
+  {t:'Blood up, pressure down: pregnancy circulation (our own mnemonic, for your review)',l:['Blood up: plasma volume and cardiac output rise','Pressure down: systemic vascular resistance and blood pressure fall, lowest in mid-pregnancy']}
  ],
  '4. Endocrinology':[
   {t:'FLAT PiG: anterior pituitary hormones (for your review)',l:['F: FSH','L: LH','A: ACTH','T: TSH','Pi: Prolactin','G: Growth hormone']}
  ],
  '5. Pathology':[
-  {t:'Mole: bleeds early, grows fast, hormone very high (our own mnemonic (for your review))',l:['Bleeds early: irregular bleeding in early pregnancy','Grows fast: uterus large for dates','Hormone very high: hCG far above expected - think molar pregnancy']}
+  {t:'Mole: bleeds early, grows fast, hormone very high (our own mnemonic, for your review)',l:['Bleeds early: irregular bleeding in early pregnancy','Grows fast: uterus large for dates','Hormone very high: hCG far above expected - think molar pregnancy']}
  ],
  '6. Microbiology and immunology':[
   {t:'TORCH: congenital infections (for your review)',l:['T: Toxoplasma','O: Other (syphilis, parvovirus, varicella)','R: Rubella','C: Cytomegalovirus','H: Herpes simplex']},
-  {t:'First baby sensitises, second baby suffers (our own mnemonic (for your review))',l:['First Rh-positive baby: the mother makes anti-D antibodies, usually at delivery','Second Rh-positive baby: those antibodies cross and cause haemolytic disease']}
+  {t:'First baby sensitises, second baby suffers (our own mnemonic, for your review)',l:['First Rh-positive baby: the mother makes anti-D antibodies, usually at delivery','Second Rh-positive baby: those antibodies cross and cause haemolytic disease']}
  ],
  '7. Pharmacology':[
-  {t:'2, 3-8, after: teratogen timing (our own mnemonic (for your review))',l:['Up to 2 weeks: all or none - loss or no effect','Weeks 3 to 8: organs form - highest malformation risk','After that: growth and brain effects, not major malformations']}
+  {t:'2, 3-8, after: teratogen timing (our own mnemonic, for your review)',l:['Up to 2 weeks: all or none - loss or no effect','Weeks 3 to 8: organs form - highest malformation risk','After that: growth and brain effects, not major malformations']}
  ],
  '8. Statistics and research':[
   {t:'SnNout and SpPin (for your review)',l:['SnNout: a very Sensitive test, when Negative, rules the disease out','SpPin: a very Specific test, when Positive, rules the disease in']},
