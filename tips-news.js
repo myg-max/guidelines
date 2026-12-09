@@ -9,7 +9,7 @@ var M={
  '9-mrcog-question-bank.html':[{id:'p2-mn1',text:'New: a Mnemonics tab sits next to SBA and EMQ - memory aids grouped by clinical topic, every letter explained.'}],
  '19-case-log.html':{id:'cl-5',text:'Case Log procedures are now grouped into tidy collapsible families (tap a family to open it), with caesarean sections split by category 1-4.'}
 };
-var G=[{id:'tgpoll-1',g:1,text:'Daily quiz poll on our Telegram channel - test yourself with a new question every day. \u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643: \u0633\u0624\u0627\u0644 \u064A\u0648\u0645\u064A \u0639\u0644\u0649 \u0642\u0646\u0627\u062A\u0646\u0627 \u0641\u064A \u062A\u0644\u064A\u062C\u0631\u0627\u0645',href:'https://t.me/MRCOGToolsDrMostafa'}];
+var G=[{id:'tgpoll-1',g:1,text:'Daily quiz poll on our Telegram channel - test yourself with a new question every day. \u0627\u062E\u062A\u0628\u0631 \u0646\u0641\u0633\u0643: \u0633\u0624\u0627\u0644 \u064A\u0648\u0645\u064A \u0639\u0644\u0649 \u0642\u0646\u0627\u062A\u0646\u0627 \u0641\u064A \u062A\u0644\u064A\u062C\u0631\u0627\u0645',href:'https://t.me/MRCOGToolsDrMostafa',hrefText:'Open Telegram channel'},{id:'fb-1',g:1,text:'Daily quiz polls and new tools on our Facebook page - follow us to stay updated.\u0020\u062A\u0627\u0628\u0639\u0020\u0635\u0641\u062D\u062A\u0646\u0627\u0020\u0639\u0644\u0649\u0020\u0641\u064A\u0633\u0628\u0648\u0643\u003A\u0020\u0623\u0633\u0626\u0644\u0629\u0020\u064A\u0648\u0645\u064A\u0629\u0020\u0648\u0623\u062F\u0648\u0627\u062A\u0020\u062C\u062F\u064A\u062F\u0629',href:'https://www.facebook.com/share/1JYbTHpSzF/',hrefText:'Open Facebook page',hrefColor:'#1877F2'}];
 var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;width:100%;max-width:100%;align-self:stretch;margin:0;font-family:system-ui,-apple-system,sans-serif}'
 +'#tnbox .tnbtn{display:flex;width:100%;box-sizing:border-box;align-items:center;gap:8px;margin:0;padding:9px 14px;min-height:40px;border:0;border-radius:0;background:linear-gradient(90deg,#F2570C,#FF8A00);color:#fff;font:700 13.5px/1.25 system-ui,-apple-system,sans-serif;text-align:left;cursor:pointer;text-shadow:0 1px 1px rgba(110,30,0,.45);animation:tnglow 1.5s ease-in-out infinite}'
 +'#tnbox .tnbtn .tni{flex:none;width:22px;height:22px;line-height:0;text-shadow:none;filter:drop-shadow(0 0 4px rgba(255,255,255,.8));animation:tnblink 1.1s ease-in-out infinite}'
@@ -27,7 +27,7 @@ function show(){
  var KEEP={'index.html':1};
  if(app==='index.html'&&!/^\/guidelines\/(index\.html)?$/.test(location.pathname))return;
  var L=M[app]||(KEEP[app]?DEF:null);
- L=[].concat(L||[],G);
+ var gd=Math.floor(Date.now()/864e5)%G.length;L=[].concat(L||[],G.length?[G[gd]]:[]);
  var d=document.createElement('div');d.id='tnbox';var any=0;
  L.forEach(function(TN,ix){
   var key='tno_'+app+((ix||TN.g)?'_'+TN.id:'');
@@ -43,7 +43,7 @@ function show(){
   b.appendChild(ic);b.appendChild(tt);b.appendChild(ch);
   var p=document.createElement('div');p.className='tnpn';p.hidden=true;
   var t=document.createElement('div');t.dir='auto';var tx=raw.replace(/^(Tip|New):\s*/i,'');t.textContent=tx.charAt(0).toUpperCase()+tx.slice(1);p.appendChild(t);
-  if(TN.href){var lk=document.createElement('a');lk.href=TN.href;lk.target='_blank';lk.rel='noopener';lk.textContent='Open Telegram channel';lk.style.cssText='display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#229ED9;color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';lk.onclick=function(){try{if(window.__tgsave)window.__tgsave()}catch(e){}};p.appendChild(lk)}
+  if(TN.href){var lk=document.createElement('a');lk.href=TN.href;lk.target='_blank';lk.rel='noopener';lk.textContent=TN.hrefText||'Open link';lk.style.cssText='display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;box-sizing:border-box;border-radius:10px;background:'+(TN.hrefColor||'#229ED9')+';color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';lk.onclick=function(){try{if(window.__tgsave)window.__tgsave()}catch(e){}};p.appendChild(lk)}
   var ok=document.createElement('button');ok.type='button';ok.textContent='Got it';p.appendChild(ok);
   function done(){try{localStorage.setItem(key,TN.id)}catch(e){}it.remove();if(!d.querySelector('.tnitem'))d.remove()}
   b.onclick=function(){if(p.hidden){p.hidden=false;b.setAttribute('aria-expanded','true');b.style.animation='none';b.style.boxShadow='none';b.style.filter='none';tt.style.whiteSpace='normal';ch.textContent='\u25B4'}else done()};
