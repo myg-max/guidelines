@@ -204,6 +204,35 @@ var MN={
  'NG133':[
   {t:"4 g then 1 g an hour: magnesium sulfate regimen (for your review)",l:["Loading dose: 4 g IV by infusion pump over 5 to 10 minutes", "Maintenance: 1 g per hour IV, continued for 24 hours after the last seizure"],n:"Check the dose tool for the exact regimen and for recurrent seizures."},
   {t:"ROR: magnesium toxicity (our own mnemonic, for your review)",l:["Reflexes: loss of patellar reflexes comes first", "Output: low urine output", "Respiration: slow breathing"],n:"Antidote: calcium gluconate 1 g (10 mL of 10%) IV, given slowly. Stop the infusion."}
+ ],
+ 'GTG 29':[
+  {t:"A less than half, B bigger than half, C complete: grading anal sphincter tears (for your review)",l:["3a: less than 50% of the external anal sphincter torn", "3b: more than 50% of the external anal sphincter torn", "3c: external and internal anal sphincters both torn"],n:"Grade 4: the anal sphincter complex (external and internal) and the anorectal mucosa are torn."},
+  {t:"After repair of a sphincter tear: two drugs, no bulking agent (for your review)",l:["Broad-spectrum antibiotics", "Postoperative laxatives", "No routine bulking agents with the laxatives"]}
+ ],
+ 'GTG 26':[
+  {t:"3 pulls and stop (for your review)",l:["Vacuum: a maximum of 3 pulls to bring the head onto the perineum, then up to 3 gentle pulls to ease it out", "Forceps: stop if birth is not imminent after 3 pulls of a correctly applied instrument"]},
+  {t:"PAD: why the first two pulls fail (our own mnemonic, for your review)",l:["Position: the fetal head position was wrongly diagnosed", "Application: the instrument is badly placed", "Disproportion: cephalopelvic disproportion"],n:"If there is minimal descent with the first two pulls, an experienced operator re-evaluates and changes approach or stops. A less experienced operator stops and seeks a second opinion."}
+ ],
+ 'GTG 32':[
+  {t:"CDM: outpatient treatment of PID (our own mnemonic, for your review)",l:["C: ceftriaxone 1 g IM, single dose", "D: doxycycline 100 mg twice daily for 14 days", "M: metronidazole 400 mg twice daily for 14 days"],n:"From the BASHH 2019 PID guideline. Metronidazole may be stopped in mild or moderate PID if it is not tolerated."}
+ ],
+ 'GTG 22':[
+  {t:"72, 28/34 and 250/500: anti-D (our own mnemonic, for your review)",l:["72: give anti-D within 72 hours of a sensitising event or of the birth of an RhD-positive baby (if that is missed, it can still be given up to 10 days after an event)", "28/34: routine prophylaxis for RhD-negative women is one dose at about 28 weeks, or two doses at 28 and 34 weeks", "250/500: minimum dose is 250 IU for events from 12 to 20 weeks, and 500 IU for events after 20 weeks and after birth"],n:"Sensitising events include chorionic villus sampling, amniocentesis, external cephalic version, termination, late miscarriage, antepartum haemorrhage and abdominal trauma. After 20 weeks and after birth, test for fetal-maternal haemorrhage. Doses follow the BSH guideline; check the product for the routine dose."}
+ ],
+ 'GTG 21':[
+  {t:"1500, 1000, 5000: hCG numbers in ectopic pregnancy (our own mnemonic, for your review)",l:["1,500: expectant management is an option only for a stable woman with a falling hCG that started below 1,500 iu/l", "1,000: methotrexate works best below 1,000 iu/l (81 to 98% success)", "5,000: methotrexate succeeds in only 38% above 5,000 iu/l"],n:"A single low hCG never excludes ectopic pregnancy."},
+  {t:"-ectomy when the other tube is healthy (our own mnemonic, for your review)",l:["Healthy other tube: salpingECTomy (take the tube out)", "After a salpingotomy: follow the hCG, because trophoblast can persist"],n:"Methotrexate is never first-visit treatment unless the diagnosis is absolutely clear and a viable intrauterine pregnancy is excluded."}
+ ],
+ 'EC':[
+  {t:"5-5-3: how long each emergency contraception works (our own mnemonic, for your review)",l:["5: copper IUD, up to 5 days after the first unprotected sex (or 5 days after the earliest likely ovulation, whichever is later)", "5: ulipristal, effective up to 120 hours (5 days)", "3: levonorgestrel, licensed to 72 hours (3 days); not effective beyond 96 hours"],n:"The copper IUD is the most effective, and gives ongoing contraception."},
+  {t:"UPA waits 5, LNG goes now (our own mnemonic, for your review)",l:["After levonorgestrel: start hormonal contraception straight away, with condoms until it works", "After ulipristal: wait 5 days before starting, with condoms or abstinence meanwhile", "Never take levonorgestrel in the 5 days after ulipristal"]},
+  {t:"26 and 70: when levonorgestrel may need a double dose (our own mnemonic, for your review)",l:["BMI over 26 kg/m2, or weight over 70 kg, and ulipristal unsuitable: consider 3 mg levonorgestrel", "Reconsider the copper IUD first"],n:"Enzyme inducers also weaken oral emergency contraception: offer a copper IUD."}
+ ],
+ 'GTG 68':[
+  {t:"5 mg and 1 mg: epilepsy drugs and the baby (our own mnemonic, for your review)",l:["Folic acid 5 mg daily, from at least 3 months before conception to at least the end of the first trimester", "Vitamin K 1 mg IM for every baby of a mother on enzyme-inducing antiepileptic drugs"]},
+  {t:"Which drug, which defect (for your review)",l:["Valproate: neural tube defects, facial cleft, hypospadias", "Phenytoin and phenobarbital: cardiac malformations", "Phenytoin and carbamazepine: cleft palate"],n:"Valproate also harms long-term neurodevelopment, and its malformation rate is 10.7 per 100 against 2.3 per 100 without epilepsy. This guideline is from 2016: check the current valproate rules."},
+  {t:"CLD: contraception that enzyme inducers cannot weaken (our own mnemonic, for your review)",l:["Copper IUD", "LNG-IUS", "DMPA injection"],n:"Enzyme-inducing drugs weaken the pill, patch, ring and implant."},
+  {t:"Lorazepam 0.1 mg/kg: a seizure in labour (for your review)",l:["Stop the seizure quickly: a benzodiazepine is first choice", "With IV access: lorazepam 0.1 mg/kg (usually 4 mg), with a further dose after 10 to 20 minutes; diazepam 5 to 10 mg slowly IV is the alternative", "A seizure in the second half of pregnancy that is not clearly epilepsy: treat as eclampsia (magnesium sulphate) until proven otherwise"]}
  ]
 };
 function mnCss(){if(document.getElementById('glmncss'))return;var s=document.createElement('style');s.id='glmncss';
