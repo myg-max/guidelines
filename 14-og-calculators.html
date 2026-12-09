@@ -173,6 +173,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   b.classList.add('on');$('p-'+b.dataset.tab).classList.add('on');
 });
 
+(function(){var h=location.hash.slice(1),b=h&&document.querySelector('.tab[data-tab="'+h+'"]');if(b)b.click()})();
 /* EDD */
 /* Hijri (Umm al-Qura) helpers — Intl islamic-umalqura is the reference implementation */
 const HM=['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhu al-Qadah','Dhu al-Hijjah'];

@@ -2004,6 +2004,8 @@
         });
       })();
 
+      (function () { var h = location.hash.slice(1); if (!h) return; var a = ALGOS.filter(function (x) { return x.id === h; })[0]; if (a) openAlgo(a); })();
+
       document.getElementById('back-btn').addEventListener('click', function () {
         stopTimer();
         algoView.hidden = true;
