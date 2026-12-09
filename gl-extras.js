@@ -46,4 +46,4 @@ if(f){
   });
 })();
 
-;(function(){try{var s=document.createElement("script");s.src="/guidelines/gl-brand.js?v=br9";s.async=true;(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+;(function(){try{var s=document.createElement("script");s.src="/guidelines/gl-brand.js?v=br10";s.async=true;(document.head||document.documentElement).appendChild(s)}catch(e){}})();
