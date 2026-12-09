@@ -7,6 +7,13 @@ function go(){
  if(!document.body)return;
  if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js?v=tn5';ts.async=true;document.head.appendChild(ts)}
  if(!document.getElementById('glCompact')){var cs=document.createElement('style');cs.id='glCompact';cs.textContent='.x-wa{min-height:34px!important;padding:5px 12px!important;margin:4px 10px!important;font-size:13px!important;border-radius:9px!important;line-height:1.25!important}#xCount{font-size:11px!important;margin:2px 0!important;line-height:1.3!important}footer{font-size:11px!important;padding:2px 10px!important;margin:2px 0!important;line-height:1.3!important}#glContactBtn{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glMore{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glCopy{padding:3px 10px 8px!important;font-size:10px!important}';document.head.appendChild(cs)}
+ if(!document.getElementById('glTgLink')){
+  var tg=document.createElement('div');tg.id='glTgLink';
+  tg.style.cssText='text-align:center;font-size:11.5px;line-height:1.4;padding:12px 10px 0;margin:0;font-family:inherit';
+  var ls='color:#1B6F8A;opacity:.85;text-decoration:none';
+  tg.innerHTML='<a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="'+ls+'">Join our Telegram channel</a><span style="opacity:.45;margin:0 6px">\u00B7</span><a href="https://www.facebook.com/share/1JYbTHpSzF/" target="_blank" rel="noopener" style="'+ls+'">Follow us on Facebook</a>';
+  var cp=document.getElementById('glCopy');
+  if(cp){cp.style.paddingTop='2px';document.body.insertBefore(tg,cp)}else document.body.appendChild(tg)}
  if(!NN&&!document.getElementById('glCopy')){
   var f=document.createElement('div');f.id='glCopy';
   f.style.cssText='text-align:center;font-size:11px;line-height:1.4;color:inherit;opacity:.55;padding:14px 10px 18px;margin:0;font-family:inherit';
