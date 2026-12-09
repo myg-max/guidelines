@@ -108,13 +108,13 @@ tabBtn.addEventListener('click',function(){
 
 /* ---------- state ---------- */
 var M=null,tick=null;
-function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,nS:QUESTIONS.length,nT:EMQ_THEMES.length})}catch(e){} }
-function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(!s.trial&&(s.nS!==QUESTIONS.length||s.nT!==EMQ_THEMES.length))return null;return s}catch(e){return null} }
+function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,nS:QUESTIONS.length,nT:EMQ_THEMES.filter(function(t){return !t.adv}).length})}catch(e){} }
+function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(!s.trial&&(s.nS!==QUESTIONS.length||s.nT!==EMQ_THEMES.filter(function(t){return !t.adv}).length))return null;return s}catch(e){return null} }
 function clearSaved(){ try{LS.removeItem(STATE_KEY)}catch(e){} }
 
 function buildPaper(n){ /* n = 1..4 fixed papers (non-overlapping), 0 = random */
   var rand=n?rng(20260100+n*7919):Math.random;
-  var ps=perm(QUESTIONS.length,rand), pt=perm(EMQ_THEMES.length,rand);
+  var ps=perm(QUESTIONS.length,rand), pt=perm(EMQ_THEMES.filter(function(t){return !t.adv}).length,rand);
   var off=n?(n-1):0, th=EMQ_N/5;
   var sba=n?ps.slice(off*SBA_N,off*SBA_N+SBA_N):ps.slice(0,SBA_N);
   var themes=n?pt.slice(off*th,off*th+th):pt.slice(0,th);
