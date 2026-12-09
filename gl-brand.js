@@ -5,13 +5,16 @@ var p=location.pathname,isIndex=/\/guidelines\/?$/.test(p)||/\/guidelines\/index
 var NN=!!window.GL_BRAND_NONAME;
 function go(){
  if(!document.body)return;
- if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js?v=tn7';ts.async=true;document.head.appendChild(ts)}
+ if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js?v=tn8';ts.async=true;document.head.appendChild(ts)}
  if(!document.getElementById('glCompact')){var cs=document.createElement('style');cs.id='glCompact';cs.textContent='.x-wa{min-height:34px!important;padding:5px 12px!important;margin:4px 10px!important;font-size:13px!important;border-radius:9px!important;line-height:1.25!important}#xCount{font-size:11px!important;margin:2px 0!important;line-height:1.3!important}footer{font-size:11px!important;padding:2px 10px!important;margin:2px 0!important;line-height:1.3!important}#glContactBtn{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glMore{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glCopy{padding:3px 10px 8px!important;font-size:10px!important}';document.head.appendChild(cs)}
  if(!document.getElementById('glTgLink')){
   var tg=document.createElement('div');tg.id='glTgLink';
-  tg.style.cssText='text-align:center;font-size:11.5px;line-height:1.4;padding:12px 10px 0;margin:0;font-family:inherit';
-  var ls='color:#1B6F8A;opacity:.85;text-decoration:none';
-  tg.innerHTML='<a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="'+ls+'">Join our Telegram channel</a><span style="opacity:.45;margin:0 6px">\u00B7</span><a href="https://www.facebook.com/share/1JYbTHpSzF/" target="_blank" rel="noopener" style="'+ls+'">Follow us on Facebook</a>';
+  tg.style.cssText='text-align:center;padding:12px 10px 0;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  var bs='display:inline-block;margin:3px 3px;padding:8px 12px;border-radius:10px;color:#fff;font:700 12.5px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
+  tg.innerHTML='<div style="font-size:11.5px;opacity:.7;margin-bottom:4px">Join our community</div>'
+   +'<a href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="'+bs+';background:#229ED9">Telegram channel</a>'
+   +'<a href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener" style="'+bs+';background:#1b7fb3">Telegram group</a>'
+   +'<a href="https://www.facebook.com/share/1JYbTHpSzF/" target="_blank" rel="noopener" style="'+bs+';background:#1877F2">Facebook page</a>';
   var cp=document.getElementById('glCopy');
   if(cp){cp.style.paddingTop='2px';document.body.insertBefore(tg,cp)}else document.body.appendChild(tg)}
  if(!NN&&!document.getElementById('glCopy')){

@@ -93,8 +93,24 @@ function goAct(g){try{
  var old=el.style.outline;el.style.outline='3px solid #F2570C';setTimeout(function(){el.style.outline=old},2300)
 }catch(e){}}
 function gateUp(){var g=document.getElementById('glgate');if(!g)return false;var s=getComputedStyle(g);return s.display!=='none'&&s.visibility!=='hidden'&&g.offsetHeight>0}
+var hadGate=false;
+function joinCard(){
+ var K='gl_join_v1';try{if(localStorage.getItem(K))return}catch(e){return}
+ if(document.getElementById('glJoin'))return;
+ var o=document.createElement('div');o.id='glJoin';
+ o.style.cssText='position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+ var bs='display:block;margin:8px 0 0;padding:12px 14px;border-radius:11px;color:#fff;font:700 14.5px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';
+ o.innerHTML='<div style="background:#fff;color:#1e293b;max-width:340px;width:100%;border-radius:16px;padding:20px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center"><div style="font-size:18px;font-weight:800;color:#0e7490">Welcome!</div><div style="font-size:14px;line-height:1.5;margin:8px 0 6px">Join our community for new tools, daily quiz questions and updates.</div>'
+ +'<a data-j href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="'+bs+';background:#229ED9">Join our Telegram channel</a>'
+ +'<a data-j href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener" style="'+bs+';background:#1b7fb3">Join our Telegram group</a>'
+ +'<a data-j href="https://www.facebook.com/share/1JYbTHpSzF/" target="_blank" rel="noopener" style="'+bs+';background:#1877F2">Follow our Facebook page</a>'
+ +'<button id="glJoinX" style="margin:12px 0 0;padding:10px 18px;border:0;background:none;color:#64748b;font:600 13.5px system-ui,sans-serif;cursor:pointer">Continue to the app</button></div>';
+ function done(){try{localStorage.setItem(K,'1')}catch(e){}if(o.parentNode)o.parentNode.removeChild(o)}
+ o.addEventListener('click',function(e){var t=e.target;if(t.id==='glJoinX'||t===o)done();else if(t.closest&&t.closest('[data-j]'))setTimeout(done,300)});
+ document.body.appendChild(o)}
 function go(){var n=0;var iv=setInterval(function(){n++;var b=document.getElementById('tnbox');
- if(gateUp()){if(b)b.remove();return}
+ if(gateUp()){hadGate=true;if(b)b.remove();return}
+ if(hadGate)joinCard()
  if(!b&&document.body)show();
  if(n>1800)clearInterval(iv)},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();

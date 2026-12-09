@@ -111,6 +111,6 @@ $('tMiss').onclick=()=>{miss=!miss;build()};
 $('tReset').onclick=()=>{if(confirm('Reset all your progress?')){st.res={};save();miss=false;build()}};
 chips();build();
 if(location.hash.startsWith('#t')){const m=location.hash.slice(2).split(',');if(m[2]){cat=m[2];chips();build()}stage=+m[0];if(m[1]!==''&&m[1]!==undefined){const c=CASES[order[0]];picked=+m[1];stage=2;}render()}
-</script><script src="/guidelines/gl-brand.js?v=br5" async></script>
+</script><script src="/guidelines/gl-brand.js?v=br6" async></script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
 </body></html>
