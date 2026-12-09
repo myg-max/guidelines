@@ -44,6 +44,7 @@ function acctBar(info){
  var list=$('#list');if(list&&list.parentNode)list.parentNode.insertBefore(d,list);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();['gl_tok','gl_email','gl_plan','gl_exp','gl_okts'].forEach(function(k){LS.removeItem(k)});location.reload()};
  markW(info.email);
+ try{if(window.glTrialNote)window.glTrialNote(info)}catch(e){}
 }
 /* ---------- states ---------- */
 var pollT=null,done=false;
