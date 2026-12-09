@@ -46,7 +46,9 @@ function acctBar(info){
  document.body.insertBefore(d,document.body.firstChild);
  d.querySelector('#glso').onclick=function(e){e.preventDefault();[P+'tok',P+'email',P+'plan',P+'exp',P+'okts',P+'ql',P+'seen'].forEach(function(k){LS.removeItem(k)});location.reload()};
  markW(info.email);
+ tnHook(info);
 }
+function tnHook(info){try{var pl=info.plan||LS[P+'plan']||'',ex=+(info.exp||LS[P+'exp']||0);if(NS==='caselog'||pl==='full'||!ex)return;var go=function(){window.glTrialNote({email:info.email,plan:pl,exp:ex},{app:NAME,hours:24})};if(window.glTrialNote)go();else{var s=document.createElement('script');s.src='/guidelines/gl-trial-note.js?v=tn2';s.onload=go;document.head.appendChild(s)}}catch(e){}}
 /* ---------- trial question cap (counts questions shown, server-side) ---------- */
 var QC={saudi:{sel:'section.fg p.fp'},ddx:{sel:'#app .card .sec'},us:{sel:'#caseScenario'},lab:{sel:'#caseArea .scenario'},viva:{sel:'#qStem'},osce:{sel:'#practice-stage',n:140},ctg:{click:1}};
 var qOn=false,qLim=0,qSeen={};

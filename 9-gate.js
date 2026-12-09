@@ -55,6 +55,7 @@ function acctBar(info){
  $('#qbso').onclick=function(e){e.preventDefault();['qb_tok','qb_email','qb_plan','qb_okts','qb_code','qb_codeT'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;try{sessionStorage.removeItem('qb_rl')}catch(x){}location.reload()};
  if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
  markW(info.email);
+ try{var fx=+LS['qb_'+'fexp']||0;if(info.plan!=='full'&&fx){var go=function(){window.glTrialNote({email:info.email,plan:'free',exp:fx},{app:'MRCOG Question Bank',hours:24,top:1})};if(window.glTrialNote)go();else{var s=document.createElement('script');s.src='/guidelines/gl-trial-note.js?v=tn2';s.onload=go;document.head.appendChild(s)}}}catch(e){}
 }
 function relabel(){
  var a=$('#tabSba'),b=$('#tabEmq'),s=$('.sub'),f=$('#emqFullBtn');
