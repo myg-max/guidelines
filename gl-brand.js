@@ -5,7 +5,7 @@ var p=location.pathname,isIndex=/\/guidelines\/?$/.test(p)||/\/guidelines\/index
 var NN=!!window.GL_BRAND_NONAME;
 function go(){
  if(!document.body)return;
- if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js?v=tn6';ts.async=true;document.head.appendChild(ts)}
+ if(!document.getElementById('tnjs')){var ts=document.createElement('script');ts.id='tnjs';ts.src='/guidelines/tips-news.js?v=tn7';ts.async=true;document.head.appendChild(ts)}
  if(!document.getElementById('glCompact')){var cs=document.createElement('style');cs.id='glCompact';cs.textContent='.x-wa{min-height:34px!important;padding:5px 12px!important;margin:4px 10px!important;font-size:13px!important;border-radius:9px!important;line-height:1.25!important}#xCount{font-size:11px!important;margin:2px 0!important;line-height:1.3!important}footer{font-size:11px!important;padding:2px 10px!important;margin:2px 0!important;line-height:1.3!important}#glContactBtn{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glMore{padding:6px 12px!important;margin:4px auto!important;font-size:13px!important;border-radius:9px!important}#glCopy{padding:3px 10px 8px!important;font-size:10px!important}';document.head.appendChild(cs)}
  if(!document.getElementById('glTgLink')){
   var tg=document.createElement('div');tg.id='glTgLink';
