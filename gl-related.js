@@ -174,7 +174,38 @@ var MN={
  ],
  'GTG 37b':[
   {t:"Virchow's triad: why clots form (for your review)",l:['Slow flow: stasis (immobility, pregnancy)','Sticky blood: hypercoagulability (pregnancy is itself a risk)','Strained vessel wall: injury, surgery, previous DVT']}
- ]};
+ ],
+ 'GTG 69':[
+  {t:"PUQE: three questions that score nausea and vomiting (for your review)",l:["Hours of nausea in the last 24 hours", "Number of vomiting episodes", "Number of episodes of retching"],n:"Each question scores 1 to 5, total 3 to 15. 6 or less is mild, 7 to 12 moderate, 13 or more severe."},
+  {t:"Hyperemesis: the 3 criteria (for your review)",l:["Weight loss of more than 5% of pre-pregnancy weight", "Dehydration (ketonuria)", "Electrolyte imbalance"],n:"With prolonged nausea and vomiting that cannot be explained by another cause."},
+  {t:"COA: Wernicke's triad (for your review)",l:["Confusion", "Ophthalmoplegia (nystagmus)", "Ataxia"],n:"Give thiamine to women with prolonged vomiting, and before any glucose-containing fluid."},
+  {t:"1-2-3: the antiemetic ladder (our own mnemonic, for your review)",l:["1: antihistamine (cyclizine) or phenothiazine (prochlorperazine, promethazine)", "2: metoclopramide or ondansetron", "3: corticosteroids, for refractory cases only"],n:"Move up a step only if the step before has failed."}
+ ],
+ 'NG3':[
+  {t:"5-6 and 7-8: diagnosing gestational diabetes on a 75 g OGTT (our own mnemonic, for your review)",l:["Fasting glucose 5.6 mmol/L or more", "2-hour glucose 7.8 mmol/L or more"],n:"Either value makes the diagnosis."},
+  {t:"5.3, 7.8, 6.4: self-monitoring targets (our own mnemonic, for your review)",l:["Fasting: below 5.3 mmol/L", "1 hour after meals: below 7.8 mmol/L", "2 hours after meals (only if 1 hour is not possible): below 6.4 mmol/L"],n:"Read them in time order: fasting, then 1 hour, then 2 hours."},
+  {t:"BBEEF: who needs a glucose tolerance test (our own mnemonic, for your review)",l:["Big baby before (4.5 kg or more)", "BMI above 30", "Ethnic origin with a high diabetes prevalence", "Earlier gestational diabetes", "Family history: a first-degree relative with diabetes"]},
+  {t:"The rule of 7: where to start treatment (our own mnemonic, for your review)",l:["Fasting glucose 7 or more at diagnosis: start insulin, with or without metformin, straight away", "Fasting glucose below 7: try diet and exercise for 1 to 2 weeks first, then add metformin, then insulin"]}
+ ],
+ 'NG25':[
+  {t:"STAMP: before a preterm birth (our own mnemonic, for your review)",l:["Steroids: antenatal corticosteroids", "Tocolysis: nifedipine", "Antibiotics: for ruptured membranes, and GBS prophylaxis in labour per local policy", "Magnesium sulfate: neuroprotection", "Place: in-utero transfer to a unit with the right neonatal care"],n:"Steroids: offer from 24+0 to 33+6 weeks; consider from 34+0 to 35+6; discuss from 22+0 to 23+6. Magnesium sulfate: offer from 24+0 to 29+6; consider from 30+0 to 33+6; discuss from 23+0 to 23+6. Nifedipine (intact membranes): offer from 26+0 to 33+6; consider from 24+0 to 25+6."}
+ ],
+ 'GTG 73':[
+  {t:"PPROM: first steps (our own mnemonic, for your review)",l:["Preferably a speculum examination: avoid digital examination", "Prophylactic erythromycin for 10 days (or until labour)", "Reassess for infection: temperature, pulse, CRP, white cell count, fetal heart rate, liquor", "Offer antenatal steroids", "Magnesium sulfate for neuroprotection from 24+0 to 29+6 weeks"],n:"Avoid co-amoxiclav: it is linked with neonatal necrotising enterocolitis."}
+ ],
+ 'GTG 20a':[
+  {t:"CRAMMP: do not turn the baby (ECV contraindications, our own mnemonic, for your review)",l:["Caesarean needed anyway (for example major placenta praevia)", "Rhesus isoimmunisation", "APH: bleeding now or within the last week", "Membranes ruptured", "Multiple pregnancy (except after the first twin is born)", "Pathological CTG or fetal monitoring"]},
+  {t:"36 for the first, 37 for the rest (for your review)",l:["First baby (nulliparous): ECV may be offered from 36+0 weeks", "Everyone at term: ECV should be offered from 37+0 weeks"]}
+ ],
+ 'GTG 20b':[
+  {t:"Frank, Complete, Footling: types of breech (for your review)",l:["Frank: hips flexed, knees extended (legs up in front)", "Complete: hips and knees both flexed (sitting cross-legged)", "Footling: one or both feet below the buttocks"]},
+  {t:"Hands off, Lovset, Mauriceau: vaginal breech delivery (for your review)",l:["Hands off the breech until the umbilicus is born", "Lovset: for the arms", "Mauriceau-Smellie-Veit (or forceps): for the head"]}
+ ],
+ 'NG133':[
+  {t:"4 g then 1 g an hour: magnesium sulfate regimen (for your review)",l:["Loading dose: 4 g IV by infusion pump over 5 to 10 minutes", "Maintenance: 1 g per hour IV, continued for 24 hours after the last seizure"],n:"Check the dose tool for the exact regimen and for recurrent seizures."},
+  {t:"ROR: magnesium toxicity (our own mnemonic, for your review)",l:["Reflexes: loss of patellar reflexes comes first", "Output: low urine output", "Respiration: slow breathing"],n:"Antidote: calcium gluconate 1 g (10 mL of 10%) IV, given slowly. Stop the infusion."}
+ ]
+};
 function mnCss(){if(document.getElementById('glmncss'))return;var s=document.createElement('style');s.id='glmncss';
 s.textContent='.mnb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:10px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#1B6F8A;border:1.5px solid #1B6F8A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer}.mnb[aria-expanded=true]{background:#1B6F8A;color:#fff}details.sum.hasmn>summary{position:relative;padding-right:100px}'
 +'.mnp{margin:0;padding:8px 12px 10px;background:#fff;border-top:1px dashed #d5dde6;font-size:13px;line-height:1.5;color:#1c2733}.mnp[hidden]{display:none}.mnp h4{margin:6px 0 3px;font-size:13px;color:#b42318}.mnp ul{margin:0 0 6px;padding-left:18px}';
