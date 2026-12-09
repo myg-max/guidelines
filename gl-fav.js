@@ -87,7 +87,7 @@ function paintAppsList(){
   out+=a[3]==='lock'?'<div class="ap lock"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">🔒</span></div>':'<a class="ap has" href="'+a[1]+'">'+(sh?'<img src="'+sh+'" alt="" loading="lazy">':'')+'<span class="bd"><span class="t">'+esc(a[0])+(a[2]?'<span class="s">'+esc(a[2])+'</span>':'')+'</span><span class="go">›</span></span></a>'});
  if(!window.GL_SHOTS&&!window.GL_SHOTS_LOADING){window.GL_SHOTS_LOADING=1;var sc=document.createElement('script');sc.src='gl-shots.js';sc.onload=function(){if(appsMode)paintAppsList()};document.head.appendChild(sc)}
  if(!tot)out='<div class="none">No app matches &quot;'+esc(q)+'&quot;.</div>';
- if(!q)out+='<div class="ct"><h3>Contact us</h3><p>Questions, feedback or access requests? Get in touch.</p><a class="em" href="mailto:mostafa.elgendy.obgyn@gmail.com">Email: mostafa.elgendy.obgyn@gmail.com</a><a class="tg" href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener">Telegram channel: t.me/MRCOGToolsDrMostafa</a></div>';
+ if(!q)out+='<div class="ct"><h3>Contact us</h3><p>Questions, feedback or access requests? Get in touch.</p><a class="em" href="mailto:mostafa.elgendy.obgyn@gmail.com">Email: mostafa.elgendy.obgyn@gmail.com</a></div>';
  listEl.innerHTML='<h3 style="color:#0e7490">More tools by Dr. Mostafa ElGendy</h3>'+out;
  if(subEl)subEl.textContent=(q?tot+' matches · ':'')+APPS.length+' apps · tap to open'}
 function placeAppsBtn(){
@@ -143,7 +143,7 @@ var R={
 "27":"GTG 27a: Placenta praevia and placenta accreta: diagnosis and management, and GTG 27b: Vasa praevia",
 "10a":"NICE guideline on hypertension in pregnancy (see NG133 in the NICE tab)",
 "65":"BSH guideline: investigation and management of red cell antibodies in pregnancy",
-"22":"BCSH guideline on anti-D administration in pregnancy",
+"22":"BSH (formerly BCSH) guideline on anti-D administration in pregnancy",
 "30":"Joint RCOG and BASHH guideline: Management of Genital Herpes in Pregnancy",
 "39":"BHIVA guideline on the management of HIV in pregnant women",
 "1b":"NICE NG25: Preterm labour and birth",
@@ -158,8 +158,10 @@ var R={
 "19":"NICE NG23: Menopause, diagnosis and management",
 "33":"International evidence-based guideline for the assessment and management of PCOS",
 "32":"BASHH UK national guideline for the management of pelvic inflammatory disease",
-"35":"NICE CG171: Urinary incontinence in women",
+"35":"NICE NG123: Urinary incontinence and pelvic organ prolapse in women (replaced CG171)",
 "58":"BASHH guideline on the management of vulval conditions"};
+var LK={"27": [["GTG 27a", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/"], ["GTG 27b", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/vasa-praevia-diagnosis-and-management-green-top-guideline-27b/"]], "10a": [["NG133", "https://www.nice.org.uk/guidance/ng133"]], "65": [["BSH guideline", "https://b-s-h.org.uk/guidelines/guidelines/guideline-for-the-investigation-and-management-of-red-cell-antibodies-in-pregnancy"]], "22": [["BSH anti-D guideline", "https://b-s-h.org.uk/guidelines/guidelines/guideline-for-the-use-of-anti-d-immunoglobulin-for-the-prevention-of-haemolytic-disease-of-the-fetus-and-newborn"]], "30": [["RCOG/BASHH guideline", "https://www.rcog.org.uk/guidance/browse-all-guidance/other-guidelines-and-reports/management-of-genital-herpes-in-pregnancy/"]], "39": [["BHIVA guideline", "https://bhiva.org/clinical-guideline/pregnancy-guidelines/"]], "1b": [["NG25", "https://www.nice.org.uk/guidance/ng25"]], "66": [["BSH guideline", "https://b-s-h.org.uk/guidelines/guidelines/guideline-for-the-management-of-conception-and-pregnancy-in-thalassaemia-syndromes"]], "61": [["BSH guideline", "https://b-s-h.org.uk/guidelines/guidelines/gl-management-of-sickle-cell-disease-in-pregnancy"]], "7": [["GTG 74", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antenatal-corticosteroids-to-reduce-neonatal-morbidity-and-mortality-green-top-guideline-no-74/"], ["NG25", "https://www.nice.org.uk/guidance/ng25"]], "60": [["GTG 75", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/cervical-cerclage-green-top-guideline-no-75/"], ["NG25", "https://www.nice.org.uk/guidance/ng25"]], "44": [["GTG 73", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-presenting-with-suspected-preterm-prelabour-rupture-of-membranes-from-24plus0-weeks-of-gestation-green-top-guideline-no-73/"]], "40": [["CoSRH statement", "https://www.cosrh.org/Public/Public/News/Articles/FSRH-CEU-Statement-Response-to-new-study-by-Meaidi-et-al--2023--.aspx"]], "25": [["NG126", "https://www.nice.org.uk/guidance/ng126"]], "24": [["ESHRE guideline", "https://www.eshre.eu/guideline/endometriosis"], ["QS172", "https://www.nice.org.uk/guidance/qs172"]], "19": [["NG23", "https://www.nice.org.uk/guidance/ng23"]], "33": [["PCOS guideline", "https://www.monash.edu/medicine/mchri/pcos/guideline"]], "32": [["BASHH guideline", "https://www.bashh.org/_userfiles/pages/files/resources/pidupdate2019.pdf"]], "35": [["NG123", "https://www.nice.org.uk/guidance/ng123"]], "58": [["BASHH guideline", "https://www.bashh.org/resources/140/vulval_conditions_2024/"]]};
+function archExt(n){var a=LK[n]||[];if(!a.length)return "";return '<div class="aext" style="margin-top:6px">Open: '+a.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener" style="font-weight:700">'+x[0]+' \u2197</a>'}).join(" \u00b7 ")+"</div>"}
 function archLook(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return it[j].url}}}catch(e){}return null}
 function archFind(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return sec+"|"+(sec=="gtg"?"GTG "+num:num)}}}catch(e){}return null}
 function goA(key,label){return '<a class="golink" href="#i-'+encodeURIComponent(key)+'" data-goto="'+key+'">'+label+'</a>'}
@@ -168,7 +170,7 @@ var oldRow=window.row;
 window.row=function(i){
  if(i.k=="gtg"&&i.s=="Archived"){var n=i.b.replace("GTG ","");var r=R[n];
   if(r){var h=row0(i),at=altype(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
-   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+archLink(esc(r))+'</div></div>'}}
+   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+archLink(esc(r))+archExt(n)+'</div></div>'}}
  return oldRow(i)};
 var st=document.createElement("style");st.textContent=".card .sum.arch{padding:8px 12px;font-size:13px;line-height:1.4;color:#5b3a00;background:#fff4dc;border-top:1px solid #f0d9a8}.card .sum.arch b{color:#8a4b00}";document.head.appendChild(st);
 if(window.render)render();
