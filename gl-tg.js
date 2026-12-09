@@ -13,7 +13,8 @@
     +'<a style="flex:1" href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener">'+plane+'Suggestions</a>'
     +'<button class="tgx" aria-label="Dismiss">&times;</button>';
   d.querySelector('.tgx').onclick=function(){localStorage.setItem('tno_tg','1');d.remove()};
-  var anchor=document.querySelector('header')||document.querySelector('.disclaimer')||document.querySelector('.intro');
-  if(anchor&&!anchor.closest('.wrap'))d.style.margin='8px 10px 0';
+  var sels=['header','.disclaimer','.hub-head','.masthead','.intro','h1'],anchor=null;
+  for(var i=0;i<sels.length;i++){anchor=document.querySelector(sels[i]);if(anchor)break}
+  if(anchor&&anchor.closest('.wrap,.w,main'))d.style.margin='8px 0 0';else d.style.margin='8px 10px 0';
   if(anchor&&anchor.nextSibling)anchor.parentNode.insertBefore(d,anchor.nextSibling);else document.body.insertBefore(d,document.body.firstChild);
 })();
