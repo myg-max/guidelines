@@ -450,11 +450,12 @@ $('tabs').addEventListener('click',function(ev){var b=ev.target.closest('button'
 /* ---------- browse ---------- */
 var C=[];D.forEach(function(d){if(C.indexOf(d.cat)<0)C.push(d.cat)});
 var cat='',favOnly=false,formOnly=false,noteOnly=false;
+function scrollRes(){var c=$('cnt');if(c&&c.scrollIntoView)c.scrollIntoView({behavior:'smooth',block:'start'})}
 var cats=$('cats');
-[''].concat(C).forEach(function(c){var b=document.createElement('button');b.className='chip'+(c===''?' on':'');b.textContent=c===''?'All categories':cap(c).replace(/nsaids/i,'NSAIDs').replace(/ivf/i,'IVF');b.onclick=function(){cat=c;[].forEach.call(cats.children,function(x){x.classList.remove('on')});b.classList.add('on');r()};cats.appendChild(b)});
-$('favf').onclick=function(){favOnly=!favOnly;this.classList.toggle('on',favOnly);r()};
-$('formf').onclick=function(){formOnly=!formOnly;this.classList.toggle('on',formOnly);r()};
-$('notef').onclick=function(){noteOnly=!noteOnly;this.classList.toggle('on',noteOnly);r()};
+[''].concat(C).forEach(function(c){var b=document.createElement('button');b.className='chip'+(c===''?' on':'');b.textContent=c===''?'All categories':cap(c).replace(/nsaids/i,'NSAIDs').replace(/ivf/i,'IVF');b.onclick=function(){cat=c;[].forEach.call(cats.children,function(x){x.classList.remove('on')});b.classList.add('on');r();scrollRes()};cats.appendChild(b)});
+$('favf').onclick=function(){favOnly=!favOnly;this.classList.toggle('on',favOnly);r();scrollRes()};
+$('formf').onclick=function(){formOnly=!formOnly;this.classList.toggle('on',formOnly);r();scrollRes()};
+$('notef').onclick=function(){noteOnly=!noteOnly;this.classList.toggle('on',noteOnly);r();scrollRes()};
 
 function srclinks(c){if(!c.links||!c.links.length)return e(c.src||'');return c.links.map(function(l){return l.u?'<a href="'+l.u+'" target="_blank" rel="noopener">'+e(l.t)+'</a>':e(l.t)}).join(' · ')}
 function tri(d){
@@ -540,7 +541,7 @@ function r(){
   $('g').innerHTML=L.map(function(c){return card(c)}).join('');
   if(noteOnly)[].forEach.call($('g').querySelectorAll('.det'),function(x){x.hidden=false});
 }
-$('q').oninput=r;$('fp').onchange=r;$('fb').onchange=r;
+$('q').oninput=r;$('fp').onchange=function(){r();scrollRes()};$('fb').onchange=function(){r();scrollRes()};
 $('rs').onclick=function(){$('q').value='';$('fp').value='';$('fb').value='';cat='';favOnly=false;formOnly=false;noteOnly=false;$('favf').classList.remove('on');$('formf').classList.remove('on');$('notef').classList.remove('on');[].forEach.call(cats.children,function(x,i){x.classList.toggle('on',i===0)});r()};
 
 /* card interactions (delegate) */
