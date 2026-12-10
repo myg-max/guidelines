@@ -267,6 +267,10 @@ body #glCopy{font-size:9px!important;padding:3px 10px 6px!important}
 #utilf .chip.on{background:#d4a017;border-color:#d4a017;color:#241a00}
 body.dark #utilf .chip{background:rgba(212,160,23,.10);border-color:#d4a017;color:#eec964}
 body.dark #utilf .chip.on{background:#d4a017;border-color:#d4a017;color:#241a00}
+/* empty state when filters/search match nothing */
+.empty{padding:16px;text-align:center;color:#55635e;border:1.5px dashed #c9d3cf;border-radius:12px;background:#fff;line-height:1.7;font-size:14px}
+.empty .chip{margin-top:6px}
+body.dark .empty{background:#141a17;border-color:#33413b;color:#9db3aa}
 </style>
 <style>#v-calc .renal-row{display:flex;gap:10px;margin-top:8px}#v-calc .renal-row .wlab{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}#v-calc .renal-row input{width:100%;box-sizing:border-box;margin-top:2px;font-size:15px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}#v-calc .crcl-ok{color:var(--ok);font-weight:700}#v-calc .crcl-warn{color:var(--amber);font-weight:700}#v-calc .crcl-bad{color:var(--danger);font-weight:700}#v-calc button, #v-calc [role="button"], #v-calc select, #v-calc summary, #v-calc input:not([type="checkbox"], #v-calc [type="radio"]){ min-height: 2.25rem; }#v-calc *{ box-sizing: border-box; }#v-calc{
         --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#16211d; --muted:#55645d;
@@ -527,6 +531,12 @@ function r(){
   var L=D.filter(function(d){return matches(d,q,fp,fb)});
   L.sort(function(a,b){var d=rank(a,q)-rank(b,q);return d|| (a.name<b.name?-1:1)});
   $('cnt').innerHTML='Showing <b>'+L.length+'</b> of '+D.length+' medicines';
+  if(!L.length){
+    var anyNote=false;try{for(var i=0;i<LS.length;i++){if((LS.key(i)||'').indexOf('md_note_')===0){anyNote=true;break}}}catch(x){}
+    var emptyMsg=(noteOnly&&!anyNote)?'You have no saved notes yet - open a drug card and write one in its My note box.':'Clear the search or pick another category or rating.';
+    $('g').innerHTML='<div class="empty"><b>No medicines match.</b><br>'+emptyMsg+'<br><button class="chip" data-empty-reset>Reset all</button></div>';
+    return;
+  }
   $('g').innerHTML=L.map(function(c){return card(c)}).join('');
   if(noteOnly)[].forEach.call($('g').querySelectorAll('.det'),function(x){x.hidden=false});
 }
@@ -537,6 +547,7 @@ $('rs').onclick=function(){$('q').value='';$('fp').value='';$('fb').value='';cat
 document.addEventListener('click',function(ev){
   var rc=ev.target.closest('[data-open-drug]');
   if(rc){openDrug(rc.getAttribute('data-open-drug'));return}
+  if(ev.target.closest('[data-empty-reset]')){$('rs').click();return}
   var b=ev.target.closest('[data-act]');
   if(b&&b.closest('.card')){
     var cardEl=b.closest('.card');var n=cardEl.getAttribute('data-n');
@@ -545,6 +556,9 @@ document.addEventListener('click',function(ev){
     else if(act==='form'){tog(FORM,n);setLS('md_form',FORM);b.classList.toggle('on');return}
     else if(act==='open'){var det=cardEl.querySelector('.det');det.hidden=!det.hidden;if(!det.hidden)addRecent(n);return}
   }
+  var ch=ev.target.closest('.card h3');
+  if(ch&&!ev.target.closest('[data-act]')&&!ev.target.closest('button')){
+    var cd=ch.closest('.card');var dd=cd.querySelector('.det');dd.hidden=!dd.hidden;if(!dd.hidden)addRecent(cd.getAttribute('data-n'));return}
   var ut=ev.target.closest('.utab');
   if(ut){
     var uc=ut.closest('.det');
