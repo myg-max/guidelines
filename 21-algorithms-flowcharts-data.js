@@ -2309,18 +2309,24 @@ var algos = [
                 '{c:Under 25:} {r:not screened} - cancer is rare, HPV is common and transient, and treatment can raise the risk of premature birth. [NHS CSP]',
                 '{c:Over 64:} routine screening stops; recall continues only to complete follow-up after an abnormality. Never or incompletely screened: entitled to a test on request. [NHS CSP]',
                 'Vaccinated women still need screening - the vaccine does not cover all HPV types. [NHS CSP]',
+            ], more: [
+                {"h": "CHECK THE PROGRAMME AND RECALL HISTORY", "lines": ["This pathway describes screening in England. Check the recorded due date and whether it is routine, surveillance or test of cure; a previous result does not change retrospectively. [NHS CSP England]", "Eligible people with a cervix may need to arrange screening directly if an invitation is not generated. Vaccination does not remove eligibility. [NHS CSP England]"]},
             ] },
             { k: 'step', chip: 'RESULT', sub: 'HPV TEST FIRST', lines: [
                 '{g:hrHPV negative}: back to routine recall, no cytology. [NHS CSP]',
                 '{b:hrHPV positive, cytology negative}: repeat test in {b:12 months} - most infections clear; {g:two} 12-month surveillance tests while hrHPV stays positive with negative cytology. [NHS CSP]',
                 '{b:hrHPV positive, abnormal cytology}: refer to {g:colposcopy}. [NHS CSP]',
-                '{c:Still hrHPV positive at a 12-month surveillance test:} {g:colposcopy}. At the final screen at 64: 12-month recall, then colposcopy if still positive. [NHS CSP]',
+                '{c:At the first 12-month repeat:} if hrHPV remains positive but cytology is negative, repeat at {b:24 months from the original screen}. Refer if cytology is abnormal or hrHPV persists at that second repeat. Age alone does not stop follow-up. [NHS CSP England]',
                 'Colposcopy negative (opinion or biopsy) after an hrHPV positive, cytology negative referral: discharge to recall in {b:3 years}. [NHS CSP]',
+            ], more: [
+                {"h": "COUNT FROM THE ORIGINAL POSITIVE SCREEN", "lines": ["If hrHPV is positive with negative cytology, repeat at 12 months. If still positive with negative cytology at that repeat, test again at 24 months from the original screen. [NHS CSP England]", "Abnormal cytology prompts colposcopy; persistent hrHPV at 24 months also prompts colposcopy even with negative cytology. If the surveillance test turns negative, follow the specific recall instruction. [NHS CSP England]"]},
             ] },
             { k: 'route', title: 'COLPOSCOPY AND AFTER', lines: [
                 'Colposcopy assesses hrHPV positive women with abnormal cytology or persistent hrHPV; biopsies grade any CIN. [NHS CSP]',
-                '{c:After treatment for CIN:} test of cure sample; hrHPV negative returns her to routine recall. [NHS CSP]',
+                '{c:After treatment for CIN:} test of cure at {b:6 months}. If hrHPV positive, refer to colposcopy. If negative, recall in {b:36 months}; a further negative result can return to the routine 5-year interval. [NHS CSP England]',
                 'Symptoms at any age (postcoital, intermenstrual or postmenopausal bleeding): {r:do not} wait for screening - examine and refer; unscheduled screening is not part of the programme. [NHS CSP]',
+            ], more: [
+                {"h": "KEEP FOLLOW-UP SEPARATE FROM ROUTINE SCREENING", "lines": ["After CIN treatment, check that the 6-month test-of-cure date and later recall are recorded. A positive hrHPV test of cure returns to colposcopy. [NHS CSP England]", "Investigate symptoms rather than offering screening as a diagnostic substitute. Do not cease unresolved abnormal-result follow-up just because the person reaches 65. [NHS CSP England]"]},
             ] },
             { k: 'final', lines: ['Reassure: most HPV infections are transient and mild cell changes often regress; screening exists to catch the few that persist. [NHS CSP]'] },
         ],
@@ -2332,20 +2338,19 @@ var algos = [
         ],
         walk: [
             { q: 'Aged 25 to 64 with a cervix?', sub: 'First invitation at 24.5; vaccinated women still screen. [NHS CSP]', yes: 1, no: 2 },
-            { q: 'Primary hrHPV test result?', sub: 'Cytology is only run on hrHPV positive samples. [NHS CSP]', yes: 3, no: 4 },
+            { q: 'Is the primary hrHPV test negative?', sub: 'Cytology is only run on hrHPV positive samples. [NHS CSP]', yes: 3, no: 4 },
             { end: 'Under 25: not screened - more harm than good. Over 64: screening stops unless completing follow-up; a test can be requested if never or incompletely screened. [NHS CSP]', tone: 'teal' },
             { end: 'Return to routine recall: 5 years (3 years if under 50 with an hrHPV positive result in the last 5 years). [NHS CSP]', tone: 'green' },
             { q: 'Cytology triage abnormal?', sub: 'Same sample, run automatically when hrHPV is positive. [NHS CSP]', yes: 5, no: 6 },
             { end: 'Refer to colposcopy. [NHS CSP]', tone: 'amber' },
-            { q: 'hrHPV positive, cytology negative: first or repeat surveillance?', sub: 'Most infections clear within 12 months. [NHS CSP]', yes: 7, no: 8 },
-            { end: 'Repeat the test in 12 months. If hrHPV negative: routine recall. If still positive with negative cytology: a second 12-month surveillance test. [NHS CSP]', tone: 'blue' },
-            { q: 'Still hrHPV positive?', sub: 'Applies also at the final screen at 64. [NHS CSP]', yes: 5, no: 3 },
+            { q: 'Has hrHPV persisted at the second repeat (24 months from the first screen)?', sub: 'Most infections clear within 12 months. [NHS CSP]', yes: 5, no: 7 },
+            { end: 'Repeat at 12 months from the first screen. If still positive with negative cytology at 12 months, repeat in a further 12 months. Refer for abnormal cytology or persistent hrHPV at 24 months. [NHS CSP England]', tone: 'blue' },
         ],
         quiz: { q: 'A 30-year-old screens hrHPV positive with normal cytology. What happens next?', opts: ['Immediate colposcopy', 'Repeat HPV test in 12 months', 'Routine recall in 5 years', 'LLETZ treatment'], a: 1, why: 'hrHPV positive with negative cytology goes to 12-month surveillance; colposcopy follows only if hrHPV persists or cytology is abnormal. [NHS CSP]', ref: 'NHS CSP' },
         pearls: [
             '{b:HPV test first}, cytology only if HPV is found. [NHS CSP]',
             'hrHPV negative = {g:5-year} recall (3 years if under 50 with a recent positive). [NHS CSP]',
-            'hrHPV positive + negative cytology = {b:12-month} repeat; persistence or abnormal cytology = {g:colposcopy}. [NHS CSP]',
+            'hrHPV positive + negative cytology = {b:12-month} repeat; persistence at {b:24 months} or abnormal cytology = {g:colposcopy}. [NHS CSP England]',
             'Screen from {b:25 to 64}; vaccinated women still screen. [NHS CSP]',
         ],
     },
@@ -3221,28 +3226,38 @@ var algos = [
                 '{c:Incidence:} about {b:1 in 714} UK live births; higher in Asian women (1 in 387) and at extremes of age - over 50, 1 in 8 pregnancies. GTN after a live birth: about 1 in 50,000. [GTG 38]',
                 '{c:Presentation:} irregular vaginal bleeding, positive pregnancy test, supportive ultrasound; less often hyperemesis, excessive uterine enlargement, hyperthyroidism, early-onset pre-eclampsia, theca lutein cysts. [GTG 38, C]',
                 '{c:Biology:} complete moles are diploid and androgenic with no fetal tissue; partial moles are usually triploid with fetal tissue. [GTG 38]',
+            ], more: [
+                {"h": "CONSIDER THE DIAGNOSIS AFTER ANY PREGNANCY", "lines": ["The classic molar ultrasound features may not be present, especially with a partial mole. Use the history, examination and histology pathway rather than excluding it on scan alone. [RCOG GTG 38]", "After a pregnancy event, prolonged bleeding warrants pregnancy testing and evaluation. GTN can follow a non-molar pregnancy as well as a mole. [RCOG GTG 38]"]},
             ] },
             { k: 'step', chip: 'CONFIRM', sub: 'DIAGNOSIS', lines: [
                 '{c:Definitive diagnosis is histological.} [GTG 38, D]',
                 '{c:Ultrasound} suggests complete mole (sensitivity about 95% with classic criteria) but is weak for partial mole. [GTG 38]',
                 '{c:Miscarriage tissue:} send for histology when no fetal parts were ever identified; advise a urine pregnancy test {b:3 weeks} after any miscarriage or medical abortion. [GTG 38, D]',
+            ], more: [
+                {"h": "MAKE SURE HISTOLOGY IS FOLLOWED UP", "lines": ["Send appropriate products of conception for histology and nominate who will check the result. If classification is uncertain, request specialist pathology review through the GTD pathway. [RCOG GTG 38]", "A persistently positive pregnancy test needs assessment for other causes, including ongoing pregnancy or ectopic pregnancy, rather than an automatic diagnosis of GTN. [RCOG GTG 38]"]},
             ] },
             { k: 'step', chip: 'EVACUATE', sub: 'REMOVAL', lines: [
                 '{c:Suction curettage} is the method of choice for complete moles, and for partial moles unless fetal parts are too large (then medical removal). [GTG 38]',
                 '{c:Anti-D prophylaxis} after removal. [GTG 38]',
                 '{c:Do NOT start an oxytocic infusion before removal is complete} - tumour embolisation risk; if haemorrhage forces the issue, expedite surgery and weigh oxytocin against that risk. [GTG 38, D]',
                 '{c:Repeat surgery:} consult the GTD referral centre {b:before} a second surgical removal in the same pregnancy, unless heavy bleeding with haemodynamic compromise forces urgency. [GTG 38, D]',
+            ], more: [
+                {"h": "PREPARE FOR BLEEDING AND AVOID AN AUTOMATIC RE-EVACUATION", "lines": ["Plan the procedure with experienced staff. Escalate bleeding and haemodynamic compromise immediately; avoid a routine oxytocic infusion before evacuation is complete. [RCOG GTG 38]", "Discuss suspected retained molar tissue with the GTD centre before repeat evacuation unless urgent haemorrhage prevents delay. [RCOG GTG 38]"]},
             ] },
             { k: 'step', chip: 'REGISTER', sub: 'FOLLOW-UP', lines: [
                 '{c:Register every molar pregnancy} (complete, partial, twin with mole, atypical PSN, PSTT/ETT) with the UK GTD screening centres (Charing Cross, Sheffield, Dundee) for hCG follow-up. [GTG 38]',
-                '{c:GTN signal:} persistent hCG elevation defines GTN - histology is NOT required. GTN is uncommon (under {g:1%}) when hCG normalised within {b:8 weeks} of removal. [GTG 38]',
+                '{c:GTN signal:} a plateau or rise in serial hCG needs specialist assessment for GTN. Histology is not always required, but a single raised result or a steadily falling level is not by itself diagnostic. [GTG 38; Sheffield GTD centre]',
                 '{c:After any pregnancy event:} urine hCG for bleeding lasting more than {b:8 weeks}; consider referral for persistently elevated hCG after ectopic is excluded. [GTG 38]',
                 '{r:Never biopsy vaginal secondary deposits} - major haemorrhage risk. [GTG 38]',
+            ], more: [
+                {"h": "FOLLOW THE CENTRE’S CURRENT HCG SCHEDULE", "lines": ["Register every mole. Current UK screening-centre practice permits discharge after a confirmatory normal sample four weeks later if complete-mole hCG normalised within 56 days; slower normalisation still requires six months from normalisation. Confirm the patient’s schedule with the centre. [Sheffield GTD centre; NHS Scotland 2026]", "Partial mole: confirm normal hCG with a second sample at least four weeks later. Older GTG 38 recommends six months from evacuation for rapidly normalising complete moles; distinguish that exam wording from current centre practice. [RCOG GTG 38; Sheffield GTD centre]"]},
             ] },
             { k: 'route', title: 'SPECIAL SITUATIONS', lines: [
                 '{c:Twin with coexisting mole:} refer to fetal medicine and GTD centres; counsel on early fetal loss (40%) and premature birth (36%); UK series show 51% baby survival and no increase in GTN risk. [GTG 38]',
                 '{c:PSTT/ETT:} all women registered with and cared for in a GTD centre. [GTG 38]',
                 '{c:Ectopic molar pregnancy:} manage as any ectopic; send tissue for expert pathological review. [GTG 38]',
+            ], more: [
+                {"h": "KEEP SPECIALIST REVIEW IN THE PLAN", "lines": ["A viable fetus with a coexisting mole requires joint fetal medicine and GTD counselling. Discuss maternal complications, fetal loss and prematurity without assuming pregnancy continuation is impossible. [RCOG GTG 38]", "Provide written support and explain that another pregnancy can obscure hCG interpretation. Advise deferring pregnancy until follow-up is complete, with separate advice for anyone who has received chemotherapy. [RCOG GTG 38]"]},
             ] },
             { k: 'final', lines: ['Contraception after molar pregnancy follows FSRH guidance; support through GTD nurse specialists and molarpregnancy.co.uk. [GTG 38]'] },
         ],
@@ -3278,6 +3293,8 @@ var algos = [
                 '{c:Outpatient biopsy} is the backbone of diagnosis and surveillance; diagnostic hysteroscopy when biopsy fails, is non-diagnostic, or suspicion is high. [GTG 67]',
                 '{c:WHO 2014 classification:} hyperplasia without atypia versus atypical hyperplasia. Without atypia: under {g:5%} progress to cancer over 20 years, and most regress spontaneously. [GTG 67]',
                 '{c:Not routine:} CT or diffusion-weighted MRI for assessment. [GTG 67]',
+            ], more: [
+                {"h": "TARGET FOCAL DISEASE", "lines": ["Obtain histology before labelling hyperplasia. If a polyp or other focal lesion is seen, use direct hysteroscopic visualisation and sampling rather than relying on blind sampling alone. [RCOG GTG 67]", "If the outpatient specimen is inadequate but symptoms or suspicion persist, arrange diagnostic hysteroscopy with sampling. [RCOG GTG 67]"]},
             ] },
             { k: 'route', title: 'WITHOUT ATYPIA', lines: [
                 '{c:Progestogens beat observation;} the {b:LNG-IUS} is first line - more effective than oral progestogens. [GTG 67]',
@@ -3285,15 +3302,21 @@ var algos = [
                 '{c:Duration:} minimum {b:6 months}; keep the LNG-IUS up to {b:5 years} when tolerated and fertility is not wanted. [GTG 67]',
                 '{c:Surveillance:} biopsies at least {b:6-monthly}, and two consecutive negative biopsies before discharge. BMI 35+ or after oral treatment: consider annual biopsies long-term. [GTG 67]',
                 '{c:Hysterectomy is not first line} - for progression to atypia, no regression despite 12 months of treatment, relapse, persistent bleeding, or declining surveillance. [GTG 67, C]',
+            ], more: [
+                {"h": "MAKE A SURVEILLANCE PLAN AT THE START", "lines": ["Discuss reversible risks and the difference between observation and progestogen treatment. Even if bleeding improves, confirm regression on biopsy. [RCOG GTG 67]", "For BMI 35 or higher or after oral progestogen, obtain six-monthly biopsies; after two negatives, consider annual long-term surveillance. Explain when recurrent bleeding needs reassessment. [RCOG GTG 67]"]},
             ] },
             { k: 'route', title: 'ATYPICAL HYPERPLASIA', lines: [
                 '{c:Total hysterectomy} because of the risk of underlying malignancy or progression; lymphadenectomy is not routine. [GTG 67, B]',
                 '{c:Fertility wanted or unfit for surgery:} specialist-led progestogen treatment with close hysteroscopic surveillance, after counselling about the cancer risk. [GTG 67, B]',
+            ], more: [
+                {"h": "ATYPIA NEEDS AN MDT PLAN", "lines": ["Before conservative management, investigate for invasive endometrial cancer and coexisting ovarian cancer and discuss the case in the multidisciplinary team. [RCOG GTG 67]", "When the uterus is retained, biopsy every three months until two consecutive negative biopsies. If regression is confirmed and the patient is asymptomatic, continue six- to twelve-monthly biopsies until hysterectomy. [RCOG GTG 67]"]},
             ] },
             { k: 'route', title: 'SPECIAL SITUATIONS', lines: [
                 '{c:HRT:} {r:never oestrogen-only with a uterus}; hyperplasia on sequential HRT: change to continuous progestogen (LNG-IUS or continuous combined HRT). [GTG 67, GPP]',
                 '{c:Tamoxifen:} warn about hyperplasia and cancer risk and to report abnormal bleeding; routine LNG-IUS is not recommended (uncertain effect on breast cancer recurrence). [GTG 67, A and GPP]',
                 '{c:Surgery:} offer bilateral salpingo-oophorectomy to postmenopausal women; laparoscopic approach preferable; {r:endometrial ablation is not recommended}. [GTG 67, C]',
+            ], more: [
+                {"h": "REVIEW WHY THE PATIENT IS TAKING HRT OR TAMOXIFEN", "lines": ["Reassess the HRT regimen and need for endometrial protection. In a patient with hyperplasia on tamoxifen, discuss management and whether to continue it with the breast cancer team. [RCOG GTG 67]", "Do not use ablation to treat hyperplasia: residual endometrium can remain and subsequent sampling can be difficult. [RCOG GTG 67]"]},
             ] },
             { k: 'final', lines: ['Address reversible drivers - obesity above all - alongside treatment, and tell every woman to re-present if abnormal bleeding recurs after treatment. [GTG 67]'] },
         ],
@@ -3329,20 +3352,28 @@ var algos = [
                 '{c:Cyclical pain} varying markedly with the cycle is likely hormonally driven (endometriosis or adenomyosis); the cardinal triad is dysmenorrhoea, dyspareunia and chronic pelvic pain. [GTG 41, D]',
                 '{c:Enquire about} psychological and social issues; physiotherapy and psychology-based programmes show sustained benefit. [GTG 41]',
                 '{c:CA125} when bloating, early satiety, pelvic pain or urinary urgency are persistent or frequent - particularly new IBS-type symptoms over age {b:50}. [GTG 41]',
+            ], more: [
+                {"h": "BUILD A PAIN HISTORY, NOT A SINGLE-ORGAN DIAGNOSIS", "lines": ["Ask about timing, triggers, cycle pattern, bladder and bowel symptoms, sexual pain, daily function and what the patient thinks is happening. Multiple causes can coexist. [RCOG GTG 41]", "New red flags or possible pregnancy need their own timely assessment. Do not attribute unexplained symptoms to a pre-existing pain diagnosis. [RCOG GTG 41; NICE NG73]"]},
             ] },
             { k: 'step', chip: 'SCAN', sub: 'IMAGING', lines: [
                 '{c:TVS soft markers} (site-specific tenderness, poor ovarian mobility) raise the probability of finding pathology from {b:58% to 73%}; without them it falls to 20%. [GTG 41]',
                 '{c:TVS and MRI} both detect adenomyosis well; MRI lacks sensitivity for small endometriotic deposits. [GTG 41]',
+            ], more: [
+                {"h": "NORMAL IMAGING IS NOT AN EXCLUSION TEST", "lines": ["Offer transvaginal ultrasound for suspected endometriosis even with a normal examination. If unsuitable or declined, consider transabdominal ultrasound. [NICE NG73]", "Use specialist ultrasound or pelvic MRI to assess suspected deep endometriosis and its extent. A normal result does not rule out endometriosis. [NICE NG73]"]},
             ] },
             { k: 'step', chip: 'TRIAL', sub: 'TREAT FIRST', lines: [
-                '{c:Cyclical pain:} offer a {b:3-6 month} hormonal trial BEFORE diagnostic laparoscopy - combined pill, progestogens, danazol or GnRH analogues are equally effective; the LNG-IUS is an option, even in adolescents. [GTG 41, B]',
+                '{c:Cyclical pain:} offer a combined pill or progestogen for suspected endometriosis if suitable. Arrange ultrasound and any indicated referral in parallel; do not require a fixed trial before referral. [NICE NG73]',
                 '{c:IBS symptoms:} trial of antispasmodics and dietary modification. [GTG 41, A and C]',
                 '{c:Analgesia} from the start; if pain is not adequately controlled, refer to a pain management team or specialist pelvic pain clinic. [GTG 41]',
+            ], more: [
+                {"h": "TREAT AND INVESTIGATE IN PARALLEL", "lines": ["Agree what matters most to the patient, including pain relief, function and fertility. Hormonal treatment can reduce pain but is not a treatment to improve spontaneous conception. [NICE NG73]", "Refer when symptoms affect daily activities, persist or recur, or initial treatment is ineffective, unsuitable or not tolerated. Refer suspected deep disease or endometrioma to a specialist service. [NICE NG73]"]},
             ] },
             { k: 'step', chip: 'SCOPE', sub: 'LAPAROSCOPY', lines: [
                 '{c:Diagnostic laparoscopy} is the only test that reliably diagnoses peritoneal endometriosis - discuss the risks, benefits and the possibility of negative findings beforehand. [GTG 41]',
                 '{c:A negative laparoscopy} does not by itself improve pain, and IBS and adenomyosis are invisible at laparoscopy - it is not the end of assessment. [GTG 41]',
                 '{c:Adhesions:} no evidence supports dividing fine adhesions; division of dense, vascular adhesions should be considered. [GTG 41]',
+            ], more: [
+                {"h": "EXPLAIN WHAT LAPAROSCOPY CAN AND CANNOT DO", "lines": ["Consider laparoscopy for suspected endometriosis even after normal ultrasound or MRI. If deep disease is suspected, arrange specialist imaging before operative laparoscopy. [NICE NG73]", "If systematic laparoscopy is normal, explain that endometriosis is unlikely and offer alternative symptom management. Revisit bladder, bowel and musculoskeletal contributors. [NICE NG73; RCOG GTG 41]"]},
             ] },
             { k: 'final', lines: ['Pelvic venous congestion remains controversial - no valid diagnostic test, but ovarian suppression treats the symptoms (GnRH agonists beat progestins in trials). [GTG 41]'] },
         ],
@@ -3355,15 +3386,15 @@ var algos = [
             { q: 'Is the pain markedly cyclical?', sub: 'Hormonally driven pain suggests endometriosis or adenomyosis. [GTG 41, D]', yes: 3, no: 1 },
             { q: 'IBS or bladder symptoms prominent?', sub: 'They may be the cause, a component, or a consequence. [GTG 41]', yes: 4, no: 2 },
             { q: 'Soft markers on transvaginal scan?', sub: 'Site-specific tenderness or poor ovarian mobility. [GTG 41]', yes: 5, no: 6 },
-            { end: 'Offer a 3-6 month hormonal trial before laparoscopy: pill, progestogens, danazol, GnRH analogues or LNG-IUS are equally effective. [GTG 41, B]', tone: 'blue' },
+            { end: 'Offer suitable initial hormonal treatment and arrange ultrasound and any indicated referral in parallel. [NICE NG73]', tone: 'blue' },
             { end: 'Trial of antispasmodics and dietary modification; assess for interstitial cystitis. [GTG 41, A and C]', tone: 'teal' },
             { end: 'Probability of pathology is high (73%) - discuss diagnostic laparoscopy, including the chance of negative findings. [GTG 41]', tone: 'amber' },
             { end: 'Analgesia, psychological and musculoskeletal assessment; refer to a pain team or pelvic pain clinic if uncontrolled. [GTG 41]', tone: 'green' },
         ],
-        quiz: { q: 'A 29-year-old has cyclical pelvic pain, dysmenorrhoea and dyspareunia, with a normal transvaginal scan. What is the recommended next step?', opts: ['Immediate diagnostic laparoscopy', 'A 3-6 month hormonal treatment trial first', 'Adhesiolysis', 'Pelvic venous embolisation'], a: 1, why: 'Cyclical pain should be offered a 3-6 month hormonal trial before diagnostic laparoscopy; the ovarian-suppression options are equally effective. [GTG 41, B]', ref: 'RCOG GTG 41' },
+        quiz: { q: 'A 29-year-old has cyclical pelvic pain, dysmenorrhoea and dyspareunia, with a normal transvaginal scan. What is the recommended next step?', opts: ['Immediate diagnostic laparoscopy', 'Offer suitable hormonal treatment and assess the need for referral', 'Adhesiolysis', 'Pelvic venous embolisation'], a: 1, why: 'Initial hormonal therapy can be offered if suitable. A normal scan does not exclude endometriosis; refer as indicated and consider laparoscopy even with normal imaging. [NICE NG73]', ref: 'NICE NG73' },
         pearls: [
             '{c:Definition:} {b:6 months} of pain, not only with periods or sex. [GTG 41]',
-            '{c:Cyclical pain:} hormonal trial {b:3-6 months} before laparoscopy. [GTG 41, B]',
+            '{c:Cyclical pain:} offer initial hormonal treatment when suitable without delaying imaging or an indicated referral. [NICE NG73]',
             '{c:IBS:} antispasmodics and dietary modification. [GTG 41, A and C]',
             '{c:Over 50 with new IBS-type symptoms:} {r:CA125}. [GTG 41]',
         ],
@@ -3377,23 +3408,31 @@ var algos = [
                 '{c:Record symptoms prospectively} over {b:two cycles} with a symptom diary (for example the DRSP) before starting treatment - retrospective recall is unreliable. [GTG 48]',
                 '{c:Diary inconclusive:} a GnRH analogue for {b:3 months} can give a definitive diagnosis. [GTG 48]',
                 '{c:Severe PMS:} a multidisciplinary team - GP, gynaecologist with a PMS interest, mental health professional and dietician. [GTG 48]',
+            ], more: [
+                {"h": "SEPARATE PMS FROM A PERSISTENT DISORDER", "lines": ["Check whether daily scores show symptoms worsening before menstruation and a clear symptom-free interval afterwards. Persistent symptoms that worsen premenstrually suggest an underlying disorder with premenstrual exacerbation. [RCOG GTG 48]", "Record both symptoms and effects on daily life, work and relationships. A diary helps assess response as well as establish the pattern. [RCOG GTG 48]"]},
             ] },
             { k: 'step', chip: 'FIRST', sub: 'FIRST-LINE TREATMENT', lines: [
                 '{c:CBT:} consider routinely for severe PMS. [GTG 48, A]',
                 '{c:Drospirenone-containing combined pill:} a first-line pharmaceutical option; emerging data favour continuous over cyclical regimens. [GTG 48, B]',
                 '{c:SSRIs:} first-line in severe PMS - luteal and continuous dosing both work; warn about nausea, insomnia, fatigue and reduced libido, and discontinue gradually. [GTG 48, A and B]',
                 '{c:Progesterone and progestogens do not treat PMS} - there is good evidence they are not appropriate. [GTG 48, A]',
+            ], more: [
+                {"h": "MATCH INITIAL TREATMENT TO SYMPTOMS AND GOALS", "lines": ["Discuss CBT and an SSRI for severe symptoms. If considering a combined pill, check standard medical eligibility and contraception goals first. [RCOG GTG 48]", "Explain luteal or continuous SSRI use where suitable, discuss adverse effects and agree how to review symptom scores and tolerability. [RCOG GTG 48]"]},
             ] },
             { k: 'step', chip: 'ESCALATE', sub: 'SECOND-LINE', lines: [
                 '{c:Percutaneous estradiol} for severe PMS, combined with cyclical progestogen for endometrial protection (micronised progesterone first choice for opposition, or the LNG-IUS). [GTG 48, A]',
                 '{c:GnRH analogues:} highly effective - reserve for the most severe cases or for diagnosis; beyond {b:6 months} add-back therapy is required (continuous combined HRT or tibolone), with yearly bone density (DEXA) on long-term treatment. [GTG 48, A and D]',
                 '{c:Low-dose luteal danazol} helps breast symptoms but risks {r:irreversible virilising effects} - advise contraception during treatment. [GTG 48, A]',
                 '{c:Spironolactone} can treat the physical symptoms. [GTG 48, C]',
+            ], more: [
+                {"h": "SPECIALIST THERAPY NEEDS A SAFETY PLAN", "lines": ["Prescribe endometrial protection with estrogen therapy when the uterus is present. Explain that progestogen exposure can reintroduce symptoms for some patients. [RCOG GTG 48]", "With GnRH analogues, plan the expected trial duration, add-back therapy and bone monitoring before prolonged treatment. [RCOG GTG 48]"]},
             ] },
             { k: 'step', chip: 'LAST', sub: 'SURGERY', lines: [
                 '{c:Hysterectomy with bilateral oophorectomy} only for severe PMS when medical management has failed or long-term GnRH analogues are required - {r:never without a preoperative GnRH analogue "test of cure"} and confirmation that HRT is tolerated. [GTG 48]',
+            ], more: [
+                {"h": "USE REVERSIBLE SUPPRESSION BEFORE IRREVERSIBLE SURGERY", "lines": ["Use a specialist GnRH analogue trial to establish whether ovarian suppression relieves severe symptoms and whether intended HRT is tolerated. [RCOG GTG 48]", "Discuss permanent loss of fertility and surgical menopause before proceeding and agree the plan for postoperative HRT if suitable. [RCOG GTG 48]"]},
             ] },
-            { k: 'final', lines: ['Pre-pregnancy counselling for SSRI users: PMS abates in pregnancy, so stop SSRIs before and during pregnancy; any congenital malformation association is unproven and, if real, extremely small. [GTG 48, B]'] },
+            { k: 'final', lines: ['Preconception: PMS typically abates during pregnancy. If an SSRI is used solely for PMS, discuss a planned taper with the prescriber. If there is another indication, review the benefits and risks of continuing or changing treatment individually; do not advise abrupt cessation. [GTG 48; NICE CG192]'] },
         ],
         trap: '{r:Do not prescribe progesterone or progestogens to treat PMS.} The evidence says they are not appropriate; the LNG-IUS has a role only in endometrial protection with estradiol, and it can initially cause PMS-type symptoms. [GTG 48, A]',
         flags: [
@@ -3751,22 +3790,30 @@ var algos = [
                 '{c:Advise against travel} to malarious areas in pregnancy - malaria raises miscarriage, stillbirth, prematurity and maternal death risk, and prophylaxis is never 100% effective. [GTG 54a]',
                 '{c:Unavoidable travel:} bite prevention first (insecticide-treated nets, covering clothing, DEET) plus chemoprophylaxis, with written information. [GTG 54a]',
                 '{c:Chemoprophylaxis:} {b:mefloquine 5 mg/kg once weekly} is the drug of choice in the second and third trimesters for chloroquine-resistant areas; first-trimester use is a specialist decision. [GTG 54a]',
-                '{c:Remote travel:} written standby treatment - quinine plus clindamycin - for suspected malaria when care is unreachable. [GTG 54a, D]',
+                '{c:Remote travel:} seek specialist travel-medicine advice for an emergency plan wherever prompt medical assessment may be unavailable. Standby treatment is not a substitute for urgent assessment. [UKHSA 2026; GTG 54a]',
+            ], more: [
+                {"h": "MAKE PRETRAVEL ADVICE DESTINATION-SPECIFIC", "lines": ["Review actual itinerary, resistance patterns and access to care with a travel-health specialist. If high-risk travel can be deferred, advise postponement. [UKHSA 2026]", "Use mosquito-bite precautions even when chemoprophylaxis is prescribed. Record the chosen product and why it is appropriate for the itinerary and pregnancy. [UKHSA 2026]"]},
             ] },
             { k: 'step', chip: 'FILMS', sub: 'DIAGNOSIS', lines: [
                 '{c:Thick and thin blood films} are the gold standard; rapid tests must be backed up by films to quantify parasitaemia and speciate. [GTG 54b]',
                 '{c:Rule out:} {b:three negative smears 12-24 hours apart} in a febrile patient. [GTG 54b, C]',
                 '{c:Trap:} prophylaxis can suppress parasitaemia, and semi-immune women can have negative films with parasites sequestered in the placenta - keep the suspicion and seek expert help. [GTG 54b]',
+            ], more: [
+                {"h": "FAST TESTING WHEN FEVER FOLLOWS TRAVEL", "lines": ["Record dates and locations, prophylaxis and adherence. Arrange prompt thick and thin films even if prophylaxis was taken. [RCOG GTG 54b]", "If initial tests are negative but suspicion remains, repeat films and seek specialist advice. An initial negative rapid test alone does not exclude malaria. [RCOG GTG 54b]"]},
             ] },
             { k: 'step', chip: 'SEVERITY', sub: 'SPLIT', lines: [
                 '{c:Uncomplicated:} parasitaemia under {b:2%} and no severe features; 2% or more, or any severe feature, moves her to the severe protocol. [GTG 54b]',
                 '{c:Admit every pregnant woman with malaria}; severe or complicated malaria goes to intensive care. [GTG 54b, A]',
+            ], more: [
+                {"h": "ASSESS ACUTE SEVERITY WHILE ARRANGING TREATMENT", "lines": ["Check for altered consciousness, respiratory compromise, shock, anaemia and hypoglycaemia. Obtain early obstetric and infectious-disease input. [RCOG GTG 54b]", "Admit pregnant patients with malaria; arrange critical-care involvement for severe or complicated malaria rather than waiting for all results to return. [RCOG GTG 54b]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'BY SPECIES', lines: [
                 '{c:Severe falciparum:} {b:IV artesunate} is the treatment of choice (IV quinine if artesunate is unavailable). [GTG 54b, A]',
-                '{c:Uncomplicated falciparum or mixed:} quinine plus clindamycin. [GTG 54b, B]',
+                '{c:Uncomplicated falciparum or mixed:} urgent infectious-disease advice and current local protocol. WHO prefers artemether–lumefantrine for uncomplicated falciparum malaria in pregnancy, including the first trimester; older GTG 54b lists quinine plus clindamycin. [WHO; UKTIS; GTG 54b]',
                 '{c:Non-falciparum} (vivax, ovale, malariae): chloroquine. [GTG 54b, A]',
                 '{r:Primaquine must not be used in pregnancy} - radical cure of vivax or ovale liver stages waits until after pregnancy, with follow-up for relapse. [GTG 54b, D]',
+            ], more: [
+                {"h": "MATCH TREATMENT TO SPECIES AND SEVERITY", "lines": ["Severe falciparum malaria needs urgent parenteral treatment; IV artesunate is preferred. Do not use the uncomplicated oral regimen for severe disease. [RCOG GTG 54b; UKTIS]", "For uncomplicated infection, confirm species, likely resistance and the local regimen with the specialist. For vivax or ovale, plan follow-up for relapse and defer primaquine during pregnancy. [RCOG GTG 54b; UKTIS]"]},
             ] },
             { k: 'final', lines: ['Treat fever with antipyretics, screen for and treat anaemia, switch to parenteral therapy if vomiting persists, and write a follow-up plan to catch relapse - with infectious-disease specialist input for severe or recurrent cases. [GTG 54b, A and B]'] },
         ],
@@ -3784,7 +3831,7 @@ var algos = [
             { end: 'Repeat smears: three negatives 12-24 hours apart rule it out; keep suspicion in semi-immune women. [GTG 54b, C]', tone: 'teal' },
             { end: 'Reassure; advise against travel to malarious areas in pregnancy. [GTG 54a]', tone: 'green' },
             { end: 'Intensive care; IV artesunate at 0, 12 and 24 hours, then daily. [GTG 54b, A]', tone: 'red' },
-            { end: 'Admit; oral quinine plus clindamycin; antipyretics; watch for anaemia. [GTG 54b, A and B]', tone: 'amber' },
+            { end: 'Admit and treat promptly with specialist advice and current local guidance. WHO prefers artemether–lumefantrine for uncomplicated falciparum malaria in pregnancy. [WHO; UKTIS]', tone: 'amber' },
         ],
         quiz: { q: 'A woman at 28 weeks returns from Nigeria with fever; films show P. falciparum with 4% parasitaemia and she is drowsy. First-line management?', opts: ['Oral quinine plus clindamycin as an outpatient', 'Intensive care admission and IV artesunate', 'Oral chloroquine', 'Primaquine for radical cure'], a: 1, why: 'Parasitaemia of 2% or more or any severe feature is severe falciparum malaria: intensive care admission and IV artesunate, the treatment of choice in pregnancy. [GTG 54b, A]', ref: 'RCOG GTG 54b' },
         pearls: [
@@ -3926,27 +3973,37 @@ var algos = [
                 '{c:Any suspicious breast lesion} present for {b:more than 7 days} goes to a specialist unit. [GTG 12]',
                 '{c:Investigate with ultrasound}; reserve mammography for defining the extent of a known cancer. [GTG 12, B]',
                 '{c:Scale:} pregnancy-associated breast cancer complicates about 1 in 3,000 pregnancies and will rise with advancing maternal age. [GTG 12]',
+            ], more: [
+                {"h": "DO NOT DISMISS A PERSISTENT LUMP AS PHYSIOLOGICAL", "lines": ["Urgently assess persistent breast lumps, distortion or suspicious discharge with the specialist breast service. Ultrasound is the initial test. [RCOG GTG 12, 2025]", "Use image-guided core biopsy for suspicious findings. The breast team can consider further imaging if ultrasound is inconsistent with clinical suspicion or to determine tumour extent. [RCOG GTG 12, 2025]"]},
             ] },
             { k: 'step', chip: 'MDT', sub: 'PRINCIPLE', lines: [
                 '{c:Duty of care} is first to the woman, then the fetus: plan treatment as for a non-pregnant woman, then adapt with an MDT including obstetrics, fetal medicine and neonatology. [GTG 12]',
                 '{c:Autonomy:} an informed pregnant woman can refuse treatment, even life-maintaining treatment - that decision is respected. [GTG 12]',
+            ], more: [
+                {"h": "MAKE A JOINT TREATMENT PLAN", "lines": ["Record stage, tumour biology, gestation and the patient's priorities. Include breast surgery, oncology, obstetrics, fetal medicine and neonatology as appropriate. [RCOG GTG 12, 2025]", "Explain which usual treatments can proceed, which need modification or delay, and what each change means for maternal and fetal outcomes. [RCOG GTG 12, 2025]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'BY MODALITY', lines: [
                 '{c:Surgery:} possible {b:throughout pregnancy}, with fetal monitoring before and after. [GTG 12, C]',
                 '{c:Chemotherapy:} {r:contraindicated in the first trimester}; give it in the second and third, dosed on actual weight, reweighed and recalculated each cycle. [GTG 12, B]',
                 '{c:HER2-directed therapy:} delay until after birth where possible. [GTG 12, B]',
                 '{c:Radiotherapy:} postpone adjuvant treatment until after birth when delay does not worsen maternal outcome; palliative radiotherapy is appropriate for symptomatic metastatic disease. [GTG 12, B and D]',
+            ], more: [
+                {"h": "DISTINGUISH SURGERY, CHEMOTHERAPY AND TARGETED TREATMENT", "lines": ["Breast surgery can be considered in any trimester. When sentinel node biopsy is appropriate, discuss the radiocolloid technique; avoid blue dyes in pregnancy. [RCOG GTG 12, 2025]", "Discuss systemic agents separately: avoid chemotherapy in the first trimester and usually defer endocrine and HER2-directed treatment until after birth. [RCOG GTG 12, 2025]"]},
             ] },
             { k: 'step', chip: 'REASSURE', sub: 'OUTCOMES', lines: [
-                '{c:Breast cancer can be treated during pregnancy} {b:without long-term harm to the unborn child}. [GTG 12, A]',
+                '{c:Breast cancer can be treated during pregnancy} with appropriate adaptation; available follow-up data are generally reassuring, but discuss regimen-specific risks and limits of the evidence. [GTG 12, A]',
                 '{c:Avoid iatrogenic preterm birth} unless there are clear maternal or fetal indications. [GTG 12, A]',
                 '{c:No breastfeeding} while receiving chemotherapy. [GTG 12, B]',
+            ], more: [
+                {"h": "PLAN DELIVERY AND INFANT FEEDING WITH ONCOLOGY", "lines": ["Avoid routine iatrogenic prematurity. Coordinate treatment and delivery dates with oncology to account for recovery from chemotherapy and neonatal needs. [RCOG GTG 12, 2025]", "Do not breastfeed during chemotherapy. Ask the oncology team about each ongoing drug before resuming breastfeeding. [RCOG GTG 12, 2025]"]},
             ] },
             { k: 'step', chip: 'FUTURE', sub: 'FERTILITY', lines: [
                 '{c:Counsel every woman of childbearing potential} at diagnosis; offer oocyte or embryo cryopreservation, and temporary GnRH-agonist ovarian suppression during chemotherapy. [GTG 12, A and B]',
                 '{c:Pregnancy after early breast cancer} does {b:not} increase recurrence risk - say so explicitly to women who wish to conceive. [GTG 12, B]',
+            ], more: [
+                {"h": "ADDRESS FUTURE FERTILITY BEFORE TREATMENT IF POSSIBLE", "lines": ["Offer early fertility counselling and specialist referral before treatment when feasible. Temporary ovarian suppression does not replace established fertility-preservation options. [RCOG GTG 12, 2025]", "Discuss the timing of any future pregnancy with oncology, taking recurrence risk, ongoing endocrine therapy and patient preferences into account. [RCOG GTG 12, 2025]"]},
             ] },
-            { k: 'final', lines: ['In women diagnosed under 39, 85% are alive beyond 5 years; the evidence comes largely from international registries, so grades are modest but the direction is clear. [GTG 12]'] },
+            { k: 'final', lines: ['The 85% five-year survival figure is background data for breast cancer diagnosed under age 39, not an individual estimate for cancer in pregnancy. Discuss prognosis using stage and tumour biology with the MDT. [GTG 12]'] },
         ],
         trap: '{r:Chemotherapy is contraindicated only in the first trimester.} From the second trimester it can be given, dosed on actual weight - delaying effective cancer treatment until after birth is not the default. [GTG 12, B]',
         flags: [
@@ -4044,21 +4101,29 @@ var algos = [
             { k: 'step', chip: '48-72H', sub: 'ONE MISSED PILL', lines: [
                 '{c:One missed pill} (48 to under 72 hours since the last pill): take it as soon as possible and continue the rest on time. [FSRH 2020]',
                 '{c:No EC and no extra precautions}, provided use was consistent and correct earlier in week 1 and the 7 days before the HFI, or in the previous 7 days for weeks 2 and 3. [FSRH 2020]',
+            ], more: [
+                {"h": "CHECK THE PRODUCT AND THE CLOCK", "lines": ["Ask for the brand and regimen. The standard pill table is for monophasic 20–35 microgram ethinylestradiol pills designed for 21/7 use, not Qlaira, Zoely, Eloine or estetrol pills. [FSRH incorrect use guidance]", "Time from the last active pill, not from a placebo or the date the pack began. Confirm that earlier use was correct before advising that no extra steps are needed. [FSRH incorrect use guidance]"]},
             ] },
             { k: 'step', chip: '72H+', sub: 'TWO OR MORE MISSED', lines: [
                 '{c:Take the most recent missed pill} as soon as possible, continue the rest on time, and use condoms or avoid sex until {b:7 consecutive days} of pills. [FSRH 2020]',
                 '{c:Week 1} (2-7 pills missed): consider EC if UPSI occurred during the HFI or week 1, and a follow-up pregnancy test. [FSRH 2020]',
                 '{c:Week 2 or 3:} EC is not required if use was correct in the previous 7 days; if 2 or more pills were missed in the 7 days before a scheduled HFI, {b:omit that HFI}. [FSRH 2020]',
+            ], more: [
+                {"h": "ASSESS SEX DURING THE EXTENDED BREAK", "lines": ["Record when unprotected sex occurred and whether missed pills extended the hormone-free interval. Consider emergency contraception especially after missed pills in week 1 with relevant exposure. [FSRH incorrect use guidance]", "Explain seven consecutive correctly used active pills for protection and whether to skip the next hormone-free interval. Provide dated restart and testing instructions. [FSRH incorrect use guidance]"]},
             ] },
             { k: 'step', chip: '9 DAYS', sub: 'LATE RESTART AND NEW START', lines: [
                 '{c:Late restart after the HFI} ({b:9 or more} completed days since the last active pill): take the most recent pill now, continue as usual, condoms or avoid sex for 7 consecutive days, consider EC if UPSI occurred during or after the HFI. [FSRH 2020]',
                 '{c:More than 7 consecutive pills missed} in any week: manage as a {b:new start} - consider an immediate pregnancy test and EC, quick start a new pack (or another effective method), condoms for 7 days. [FSRH 2020]',
+            ], more: [
+                {"h": "MATCH RESTART TO THE EMERGENCY METHOD", "lines": ["Ask about recent contraception and the timing of sex before choosing emergency contraception. Oral ulipristal generally requires waiting five days before restarting hormonal contraception; seek method-specific advice. [FSRH emergency contraception]", "Explain barrier use during the wait and until protection returns. Agree a follow-up pregnancy test after the last unprotected sex as indicated. [FSRH emergency contraception]"]},
             ] },
             { k: 'route', title: 'RING AND PATCH', lines: [
                 '{c:Removed or detached} under {b:48 hours}: reinsert or replace as soon as possible; no EC and no extra precautions if earlier use was correct. [FSRH 2020]',
                 '{c:48 hours or more:} reinsert or replace, keep to the scheduled removal day, condoms or abstinence for {b:7 consecutive days}; consider EC in week 1, and omit the HFI if it happened in the week before one. [FSRH 2020]',
                 '{c:Ring worn too long:} up to 28 days needs no extra action; over 4 and up to 5 weeks - omit the HFI, insert a new ring, condoms for 7 days, consider a pregnancy test; over 5 weeks - also consider EC. [FSRH 2020]',
                 '{c:Late ring or patch restart:} {b:8 or more completed days} since removal for the HFI triggers the missed-dose rules (for ring and patch the HFI starts at removal). [FSRH 2020]',
+            ], more: [
+                {"h": "DISTINGUISH LATE RESTART FROM AN EARLY DETACHMENT", "lines": ["Record exactly when the patch or ring came off, when replacement was due and whether the break followed correct use. Use the relevant ring or patch table. [FSRH incorrect use guidance]", "Give an exact replacement or removal day and state whether the next break is omitted. If dates are uncertain and sex occurred, assess pregnancy and emergency contraception risk. [FSRH incorrect use guidance]"]},
             ] },
             { k: 'final', lines: ['The rules are deliberately overcautious and simple, and still leave a possible pregnancy risk - offer a follow-up pregnancy test and discuss reliable alternatives including LARC. [FSRH 2020]'] },
         ],
@@ -4152,20 +4217,28 @@ var algos = [
             { k: 'step', chip: 'CHECK', sub: 'FOR EVERYONE', lines: [
                 '{c:History:} her concerns, correct method use, interacting medication, illness altering absorption, and other symptoms - pain, dyspareunia, abnormal discharge, heavy or postcoital bleeding. [FSRH 2015]',
                 '{c:Exclude STIs} (chlamydia as a minimum when at risk), {c:check cervical screening} participation, and {c:consider a pregnancy test}. [FSRH 2015]',
+            ], more: [
+                {"h": "CHECK FOR ANOTHER CAUSE BEFORE CHANGING METHOD", "lines": ["Ask about the start date, recent switches, missed doses, interacting medicines, new partners and the pattern and severity of bleeding. [FSRH problematic bleeding]", "Check pregnancy risk, offer STI testing when indicated and review screening history. Screening is not a diagnostic test for symptomatic bleeding. [FSRH problematic bleeding]"]},
             ] },
             { k: 'step', chip: '3 MONTHS', sub: 'THE SPLIT', lines: [
                 '{c:Under 3 months of use} with the checklist clear: gynaecological examination and further investigation are not routinely required - reassure and arrange follow-up; medical management can be considered if she requests it. [FSRH 2015]',
                 '{c:The 3-month cut-off is arbitrary}, not evidence-based; bleeding commonly persists for the first {b:6 months} with the LNG-IUS and progestogen-only implants. [FSRH 2015]',
+            ], more: [
+                {"h": "SAFETY-NET EARLY BLEEDING", "lines": ["Explain the expected bleeding pattern for the specific method. Early bleeding without other symptoms or risks can often be observed if acceptable to the patient. [FSRH problematic bleeding]", "Arrange reassessment if bleeding persists or worsens, or pain, heavy bleeding, discharge or bleeding after sex develops. Assess sooner when another cause is suspected. [FSRH problematic bleeding]"]},
             ] },
             { k: 'step', chip: 'EXAMINE', sub: 'PERSISTENT', lines: [
                 '{c:Speculum examination} when bleeding persists beyond 3 months, the pattern changes, medical treatment fails, or she is not participating in the screening programme; add a bimanual examination with pain, dyspareunia or abnormal discharge. [FSRH 2015]',
                 '{c:Further investigation} (ultrasound, biopsy, hysteroscopy) for symptoms, age {b:45 or over}, or risk factors for endometrial cancer; {r:suspected cervical cancer: urgent colposcopy referral}. [FSRH 2015]',
+            ], more: [
+                {"h": "LET SYMPTOMS AND RISK GUIDE EXAMINATION", "lines": ["Examine for persistent or changed bleeding, additional symptoms or unresolved concerns. Assess endometrial cancer risk instead of attributing bleeding to age or contraception alone. [FSRH problematic bleeding]", "Choose imaging or sampling based on the likely cause. A cervix that appears suspicious for cancer needs urgent referral under the local suspected-cancer pathway. [FSRH problematic bleeding]"]},
             ] },
             { k: 'route', title: 'TREAT BY METHOD', lines: [
                 '{c:CHC users:} continue the same pill for at least 3 months; choose a COC with the EE dose giving the best cycle control (up to {b:35 micrograms}); no evidence one pill or progestogen beats another. [FSRH 2015]',
                 '{c:POP users:} a different POP can be tried - traditional POP and desogestrel POP have different patterns; {r:no evidence supports two POPs a day}. [FSRH 2015]',
                 '{c:Implant, injectable or IUS:} a first-line COC (30-35 micrograms EE with levonorgestrel or norethisterone) can be considered for up to {b:3 months}, continuously or cyclically (unlicensed); mefenamic acid or short-course tranexamic acid may shorten DMPA bleeding episodes. [FSRH 2015]',
                 '{c:DMPA:} no evidence that shortening the injection interval improves bleeding, though it may be given after a 10-week interval. [FSRH 2015]',
+            ], more: [
+                {"h": "KEEP CONTRACEPTIVE COVER DURING TREATMENT OR SWITCHING", "lines": ["Before offering a combined pill for bleeding on another method, check estrogen eligibility and explain whether the use is off-label. [FSRH problematic bleeding]", "If the patient prefers to change method, agree transition timing and any backup needed. Pain or missing IUD threads needs assessment for displacement, expulsion or perforation. [FSRH problematic bleeding]"]},
             ] },
             { k: 'final', lines: ['LNG-IUS users with pain, discharge or non-visible threads need investigation to exclude expulsion, perforation or infection - not just a bleeding review. [FSRH 2015]'] },
         ],
@@ -4259,23 +4332,31 @@ var algos = [
         blocks: [
             { k: 'trigger', text: 'cffDNA is the best screening test we have for trisomies 21, 18 and 13 - but it is a screening test, never diagnostic, and women must be told this explicitly. High-chance results always need a confirmatory invasive test.' },
             { k: 'step', chip: 'OFFER', sub: 'FIRST LINE', lines: [
-                '{c:cffDNA can be offered} as {b:first-line screening} in unselected populations or within a contingent model for T21, T18 and T13. [GTG 77, A]',
+                '{c:GTG 77 recognises} first-line or contingent cffDNA screening. In the {b:NHS England FASP}, NIPT is offered after a higher-chance combined or quadruple test, alongside the options of diagnostic testing or no further testing. [GTG 77; NHS FASP]',
                 '{c:Accuracy:} detection about {b:98-99% for T21} with very low false-positive rates - far better than the combined test (about 90% at 5% FPR). [GTG 77]',
                 '{c:Previous affected pregnancy} (T21, T18 or T13): offer cffDNA as first-line screening. [GTG 77, GPP]',
+            ], more: [
+                {"h": "EXPLAIN THE LOCAL SCREENING OFFER", "lines": ["In England's NHS pathway, after a higher-chance combined or quadruple result the options are NIPT, direct prenatal diagnosis or no more testing. [NHS FASP]", "NIPT estimates the chance of T21, T18 and T13 from mainly placental DNA. It cannot confirm a fetal diagnosis or rule out all genetic conditions. [NHS FASP; GTG 77]"]},
             ] },
             { k: 'step', chip: 'LIMITS', sub: 'WHEN NOT TO', lines: [
                 '{c:NT of 3.5 mm or more, or any fetal anomaly:} fetal medicine referral and offer invasive diagnostic testing - cffDNA only if invasive testing is declined. [GTG 77, A]',
                 '{r:Not recommended} for copy number variants or rare autosomal trisomies. [GTG 77, B]',
                 '{c:Twins:} cffDNA may be offered, but {r:not with a vanishing twin} and not in triplets or higher. [GTG 77, A, C and D]',
+            ], more: [
+                {"h": "LET ULTRASOUND CHANGE THE NEXT STEP", "lines": ["An anomaly or raised nuchal translucency warrants fetal-medicine review and an offer of diagnostic testing rather than relying on a low-chance NIPT. [GTG 77]", "Clarify plurality and history of a vanishing twin before sampling. A vanished twin's placental DNA may still affect the result. [NHS FASP; GTG 77]"]},
             ] },
             { k: 'step', chip: 'FAILED', sub: 'LOW FETAL FRACTION', lines: [
                 '{c:Low fetal fraction} is the main cause of test failure - more likely before 10 weeks, with raised BMI and assisted conception. [GTG 77]',
                 '{c:Failed tests are more common with T18 (8.0%) and T13 (6.3%)} than unaffected pregnancies (2.9%) - {b:consider T18 or T13 when a test fails on low fetal fraction}, and review the a priori chance. [GTG 77, B and GPP]',
+            ], more: [
+                {"h": "NO RESULT IS NOT A LOW-CHANCE RESULT", "lines": ["Review the reason for failure, ultrasound and original chance. After the first no-result in the NHS England pathway discuss one repeat, prenatal diagnosis or stopping testing. [NHS FASP]", "After a second no-result, discuss prenatal diagnosis or no further testing. Do not provide routine reassurance from missing data. [NHS FASP; GTG 77]"]},
             ] },
             { k: 'step', chip: 'CONFIRM', sub: 'HIGH CHANCE', lines: [
                 '{c:High-chance result:} always offer a {b:confirmatory invasive test}. [GTG 77, A]',
                 '{c:High-chance T21:} CVS is reasonable and can be acted on if consistent with T21. [GTG 77, D]',
                 '{c:High-chance T18 or T13} {b:without} ultrasound anomalies: placental mosaicism means CVS may not be definitive - {b:amniocentesis may still be needed}. [GTG 77, D]',
+            ], more: [
+                {"h": "EXPLAIN WHY THE DIAGNOSTIC SAMPLE MATTERS", "lines": ["Offer diagnostic confirmation after a high-chance result. The choice of CVS or amniocentesis depends on the chromosome, gestation, ultrasound findings and patient preference. [GTG 77]", "CVS also samples the placenta. If placental mosaicism may explain a high-chance T18 or T13 result with no anomaly, discuss amniocentesis. [GTG 77]"]},
             ] },
             { k: 'final', lines: ['Women who would continue an affected pregnancy may still value the information - respect that choice, and signpost support organisations before and after testing. [GTG 77, C and GPP]'] },
         ],
@@ -4289,11 +4370,13 @@ var algos = [
             { q: 'NT 3.5 mm or more, or any fetal anomaly?', sub: 'cffDNA is not the right test here. [GTG 77, A]', yes: 5, no: 2 },
             { q: 'Twin or higher multiple pregnancy?', sub: 'Twins: may be offered; not with a vanishing twin; not triplets. [GTG 77, A, C and D]', yes: 7, no: 3 },
             { q: 'cffDNA result back?', sub: 'A screening test - never diagnostic. [GTG 77, A]', yes: 4, no: 6 },
-            { q: 'High chance?', sub: 'Always confirm invasively. [GTG 77, A]', yes: 8, no: 6 },
+            { q: 'High chance?', sub: 'Offer invasive diagnostic confirmation; acceptance is the patient\'s choice. [GTG 77, A]', yes: 8, no: 9 },
             { end: 'Refer to fetal medicine and offer invasive diagnostic testing; cffDNA only if declined. [GTG 77, A]', tone: 'amber' },
             { end: 'Continue routine screening and support. [GTG 77]', tone: 'green' },
             { end: 'Offer cffDNA in twins only if no vanishing twin; not in triplets or higher. [GTG 77, C and D]', tone: 'teal' },
             { end: 'Offer CVS (T21) or amniocentesis (T18 or T13 without anomalies - the mosaicism caveat). [GTG 77, D]', tone: 'red' },
+            { q: 'Was the report a no-result or failed test?', sub: 'A failed test is not low chance. [GTG 77; NHS FASP]', yes: 10, no: 6 },
+            { end: 'After a first no-result, discuss one repeat sample, prenatal diagnosis, or no further testing. After a second no-result, discuss prenatal diagnosis or stopping testing. Review ultrasound and prior chance. [NHS FASP; GTG 77]', tone: 'amber' },
         ],
         quiz: { q: 'A cffDNA test comes back high chance for trisomy 18; the ultrasound shows no anomaly. What next?', opts: ['Act on the cffDNA result alone', 'Offer amniocentesis - CVS may not be definitive because of placental mosaicism', 'Simply repeat the cffDNA', 'Reassure that false positives are common'], a: 1, why: 'High-chance results always need invasive confirmation; for T18 or T13 without ultrasound anomalies, placental mosaicism means CVS may not be definitive and amniocentesis may be needed. [GTG 77, A and D]', ref: 'RCOG GTG 77' },
         pearls: [
@@ -4312,29 +4395,41 @@ var algos = [
                 '{c:Written information} covering the procedure, benefits, risks, alternatives and unit contact details; make women aware of other settings and anaesthesia modes. [GTG 59, GPP]',
                 '{c:Advise standard-dose oral NSAIDs} {b:1 hour} before the appointment. [GTG 59, GPP]',
                 '{c:Stopping rule:} the woman must know the procedure stops {r:immediately} if too painful or distressing - and the team alerts the hysteroscopist if she cannot voice it (vasovagal episode). [GTG 59, GPP]',
+            ], more: [
+                {"h": "AGREE THE SETTING AND A STOP SIGNAL", "lines": ["Explain beforehand what hysteroscopy and any possible biopsy or treatment involve. Offer information about alternative settings and anaesthesia so the person can choose. [GTG 59]", "Agree how they will signal they want the procedure stopped. Ask about previous painful procedures and confirm they can withdraw consent at any time. [GTG 59]"]},
             ] },
             { k: 'step', chip: 'TECHNIQUE', sub: 'VAGINOSCOPY STANDARD', lines: [
                 '{c:Vaginoscopy} is the standard approach unless a speculum is genuinely needed (local cervical anaesthesia or dilatation). [GTG 59, A]',
                 '{c:Smallest-diameter hysteroscope} for operative work - expandable outer working channels mean less pain; diagnostic work with scopes {b:3.5 mm or less} outer diameter. [GTG 59, B and A]',
                 '{c:Saline} at the {b:lowest pressure} that gives a satisfactory view; warming to body temperature can be considered. [GTG 59, A and B]',
+            ], more: [
+                {"h": "USE THE LEAST TRAUMATIC APPROACH", "lines": ["Start with vaginoscopy unless a speculum is needed. A small-diameter scope and the lowest effective saline pressure can reduce discomfort. [GTG 59]", "Explain a change in technique before proceeding rather than continuing through unexpected pain or difficult cervical access. [GTG 59]"]},
             ] },
             { k: 'step', chip: 'ANALGESIA', sub: 'WHAT NOT TO DO ROUTINELY', lines: [
                 '{c:Local anaesthesia:} {r:not} routine with vaginoscopy; consider it when a speculum is planned, anticipated stenosis, or scope 5 mm or more. Allow 2 minutes for short-acting agents, 5 for bupivacaine. [GTG 59, A]',
                 '{c:Conscious sedation} {r:not} routine - no benefit and more side-effects; if used, careful selection and a trained separate monitor. [GTG 59, B and GPP]',
                 '{c:Alternatives:} TENS or oral opioid/antispasmodic where NSAIDs unsuitable; offer inhaled 50:50 nitrous oxide/oxygen, consider Penthrox. [GTG 59, A and B]',
+            ], more: [
+                {"h": "TAILOR PAIN RELIEF IN ADVANCE", "lines": ["Check whether suggested oral analgesia is suitable. Discuss available alternatives and local anaesthesia when a speculum or dilatation is likely. [GTG 59]", "If outpatient pain relief is unlikely to meet the person's needs, discuss a different setting or anaesthetic option rather than pressuring them to continue. [GTG 59]"]},
             ] },
             { k: 'step', chip: 'CERVIX', sub: 'NO ROUTINE PREPARATION', lines: [
                 '{c:Do not use cervical preparation routinely} - vaginal prostaglandins reduce pain but not failure or perforation, and cause bleeding and GI effects; if used, give 12 hours before, only in selected cases. [GTG 59, A, C and GPP]',
                 '{c:Avoid routine cervical dilatation} - pain, vasovagal reactions, trauma. [GTG 59]',
+            ], more: [
+                {"h": "REASSESS DIFFICULT CERVICAL ACCESS", "lines": ["Do not use cervical preparation or dilatation routinely. If access is likely to be difficult, explain options, risks and potential need for another setting. [GTG 59]", "If the patient has significant pain, distress or a vasovagal response, stop, assess and only discuss further plans once the person is comfortable. [GTG 59]"]},
             ] },
             { k: 'step', chip: 'OPERATIVE', sub: 'DEVICE CHOICES', lines: [
                 '{c:Endometrial polyps:} mechanical hysteroscopic tissue-removal systems {b:preferred} over miniature bipolar electrodes. [GTG 59, A]',
                 '{c:Uterine septa:} prefer inactivated mechanical mini-scissors over miniature bipolar electrodes; consider intrauterine fundal anaesthesia for outpatient ablation. [GTG 59, B and A]',
+            ], more: [
+                {"h": "CONFIRM CONSENT FOR ADDITIONAL PROCEDURES", "lines": ["Check before starting whether consent includes biopsy, polyp removal or other planned treatment. Explain alternatives if an unexpected finding needs a separate procedure. [GTG 59]", "Choose the smallest suitable equipment and technique for the intended treatment rather than simply extending a tolerable diagnostic examination. [GTG 59]"]},
             ] },
             { k: 'step', chip: 'SAFETY', sub: 'BEFORE AND AFTER', lines: [
                 '{c:Before starting:} consent at the appointment, safety checklist, and {b:exclude pregnancy} in premenopausal sexually active women - offer deferral if it cannot be excluded, but respect a choice to proceed. [GTG 59, GPP]',
                 '{c:Infection:} no routine antimicrobial prophylaxis; delay and treat if pelvic infection suspected; pyometra: antibiotics {r:immediately}. [GTG 59, A and D]',
                 '{c:After:} discuss findings once dressed and comfortable, written summary to her and her GP, and safety-net advice for severe pain, heavy bleeding or sepsis. [GTG 59, GPP]',
+            ], more: [
+                {"h": "DOCUMENT CHECKS, RESULTS AND WHEN TO SEEK HELP", "lines": ["Use the safety checklist and discuss deferral if a pregnancy test could be too early to exclude pregnancy. Document the discussion and decision. [GTG 59]", "Give written findings, the result and follow-up plan for any sample, and contact instructions for severe pain, heavy bleeding or infection symptoms. [GTG 59]"]},
             ] },
             { k: 'final', lines: ['Use a standard proforma for documentation, provide a recovery area with extended recovery access, and use simulation as a training adjunct. [GTG 59, GPP and B]'] },
         ],
@@ -4369,24 +4464,34 @@ var algos = [
             { k: 'step', chip: 'COUNSEL', sub: 'THE NUMBERS', lines: [
                 '{c:Inform every woman} of entry risks: bowel injury about {b:0.4 per 1,000}, major vessel injury about {b:0.2 per 1,000}. [GTG 49]',
                 '{c:After two failed Veress attempts:} switch to the {b:open Hasson technique} or {b:Palmer\'s point} entry. [GTG 49]',
+            ], more: [
+                {"h": "PLAN ENTRY BEFORE ANAESTHESIA", "lines": ["Discuss entry-specific risks and review prior operations, scars, body habitus and suspected adhesions. Agree the initial approach and backup plan with the operating team. [RCOG GTG 49]", "Consent includes injury to bowel, urinary tract or vessels and later port-site hernia. Document the patient-specific plan and material risks. [RCOG GTG 49]"]},
             ] },
             { k: 'step', chip: 'VERESS', sub: 'TECHNIQUE', lines: [
                 '{c:Vertical incision from the base of the umbilicus} (not below it); table {b:horizontal}, not Trendelenburg; palpate for masses and the aortic position first. [GTG 49, C]',
                 '{c:Stabilise the lower abdominal wall} so the needle passes at right angles, just through fascia and peritoneum (two audible clicks). Do {r:not} elevate the abdominal wall and avoid lateral needle movement. [GTG 49, C]',
                 '{c:Most valuable placement sign:} initial insufflation pressure {b:under 8 mmHg} with free flow - no safety test is 100% accurate. [GTG 49]',
+            ], more: [
+                {"h": "STOP WHEN FEEDBACK DOES NOT FIT", "lines": ["Pressure and gas flow support correct placement but do not rule out injury. If the findings are unexpected, stop and reassess rather than carrying on. [RCOG GTG 49]", "Count failed entry attempts and switch approach or ask for experienced help rather than repeating the same manoeuvre indefinitely. [RCOG GTG 49]"]},
             ] },
             { k: 'step', chip: 'PRESSURES', sub: 'HIGH THEN LOW', lines: [
                 '{c:Insufflate to 20-25 mmHg} {b:before} the primary trocar - the splinting effect reduces major-vessel injury. [GTG 49, B]',
                 '{c:Then reduce to 12-15 mmHg} for the operation itself so the anaesthetist can ventilate safely. [GTG 49, B]',
+            ], more: [
+                {"h": "DISTINGUISH BRIEF ENTRY PRESSURE FROM OPERATING PRESSURE", "lines": ["Coordinate any brief higher pressure for entry with the anaesthetist and take the patient's physiology into account. It is not the maintenance pressure. [RCOG GTG 49]", "Once access is established, lower pressure for the procedure and investigate any unexpected physiological change. [RCOG GTG 49]"]},
             ] },
             { k: 'step', chip: 'ALTERNATIVES', sub: 'WHEN THE UMBILICUS IS WRONG', lines: [
                 '{c:Previous surgery:} umbilical adhesions in up to 50% after midline laparotomy and 23% after low transverse incisions - prefer {b:Palmer\'s point}, 3 cm below the left costal margin in the mid-clavicular line. [GTG 49]',
                 '{c:Palmer\'s point cautions:} not after previous surgery there or with splenomegaly; sharp Veress vertically, pressure/flow test, CO2 to 25 mmHg, then a 2-5 mm scope to inspect beneath the umbilicus. [GTG 49]',
                 '{c:Morbid obesity or very thin:} open Hasson or Palmer\'s point for primary entry; in the very thin woman the aorta may lie less than 2.5 cm below the skin. [GTG 49, C]',
+            ], more: [
+                {"h": "SELECT AN ALTERNATIVE SITE INDIVIDUALLY", "lines": ["Review whether the alternative site itself could be unsafe because of a scar, adhesions or splenomegaly. Gastric decompression is advised when using Palmer's point. [RCOG GTG 49]", "Once safely entered by an alternative route, inspect the area of the planned umbilical port before proceeding. [RCOG GTG 49]"]},
             ] },
             { k: 'step', chip: 'PORTS', sub: 'SECONDARY AND CLOSURE', lines: [
                 '{c:Visualise the inferior epigastric vessels} from within before lateral ports; in obese women incise well lateral to the rectus sheath edge. [GTG 49]',
                 '{c:Remove ports under direct vision} and formally close the deep sheath of any non-midline port over {b:7 mm} and any midline port over {b:10 mm}. [GTG 49]',
+            ], more: [
+                {"h": "LOOK FOR INJURY BEFORE LEAVING THEATRE", "lines": ["Place secondary ports under vision while avoiding abdominal wall vessels. Check port sites for bleeding during withdrawal and close fascial defects according to the applicable protocol. [RCOG GTG 49]", "If bowel or major vascular injury is suspected, escalate immediately and obtain the appropriate surgical help. Explain delayed warning symptoms and how to seek urgent care. [RCOG GTG 49]"]},
             ] },
             { k: 'final', lines: ['Direct trocar entry shows no safety disadvantage in meta-analysis; radially expanding trocars reduce port-site bleeding; the optical Veress has no proven advantage. [GTG 49]'] },
         ],
@@ -4422,27 +4527,39 @@ var algos = [
                 '{c:McCall culdoplasty} at vaginal hysterectomy is effective prevention; suturing cardinal and uterosacral ligaments to the cuff works after abdominal and vaginal routes. [GTG 46, B]',
                 '{c:Subtotal hysterectomy} is {r:not} recommended for vault-prolapse prevention; permanent sutures for vault support have no long-term benefit and high exposure rates. [GTG 46, A and C]',
                 '{c:Vault at the introitus during closure:} consider sacrospinous fixation at the vaginal hysterectomy. [GTG 46, C]',
+            ], more: [
+                {"h": "ASSESS APICAL SUPPORT IN CONTEXT", "lines": ["Review prior hysterectomy and repairs and assess all prolapse compartments. Record the site and severity of descent and which symptoms are bothersome. [RCOG GTG 46; NICE NG123]", "When preventing vault prolapse at hysterectomy, document the support procedure and why it was selected. [RCOG GTG 46]"]},
             ] },
             { k: 'step', chip: 'CONSERVATIVE', sub: 'FIRST FOR EARLY STAGES', lines: [
                 '{c:Pelvic floor muscle training} is effective for stage I-II prolapse including vault; {c:vaginal pessaries} are an alternative for stage II-IV. [GTG 46, B]',
                 '{c:Assess within a pelvic floor MDT} using standardised quality-of-life tools. [GTG 46, C]',
+            ], more: [
+                {"h": "OFFER CONSERVATIVE CHOICES", "lines": ["Ask about bulge, urinary and bowel symptoms, sexual function and the patient's goals. Discuss no treatment, pelvic floor muscle training and a pessary where suitable. [NICE NG123]", "Before a pessary, discuss fitting and follow-up, effects on intercourse and warning symptoms such as bleeding, discharge or difficulty removing it. [NICE NG123]"]},
             ] },
             { k: 'step', chip: 'SURGERY', sub: 'WHO AND HOW', lines: [
                 '{c:Offer surgery to symptomatic women} after counselling, performed by an RCOG-accredited subspecialist {b:urogynaecologist} or equivalent. [GTG 46]',
                 '{c:Success is patient-reported} symptom relief; the objective target is POP-Q stage 0 or I in the apical compartment. [GTG 46]',
+            ], more: [
+                {"h": "USE THE VAULT PROLAPSE DECISION AID", "lines": ["Offer surgery if symptoms have not improved with non-surgical treatment or the patient has declined it. Discuss expected relief, recovery, recurrence and urinary, bowel or sexual effects. [NICE NG123]", "A patient-reported result and an anatomical measurement answer different questions. Agree what would count as improvement for the patient. [RCOG GTG 46; NICE NG123]"]},
             ] },
             { k: 'step', chip: 'ASC vs SSF', sub: 'THE COMPARISON', lines: [
                 '{c:Abdominal sacrocolpopexy} versus sacrospinous fixation: less recurrent vault prolapse (RR 0.23), less postoperative SUI (RR 0.55) and less dyspareunia (RR 0.39). [GTG 46, A]',
                 '{c:But} {r:no} significant difference in satisfaction, symptoms or reoperation; SSF is shorter, cheaper and means earlier return to activity. [GTG 46, A]',
                 '{c:Laparoscopic/robotic sacrocolpopexy} can be equally effective in selected primary vault prolapse. [GTG 46]',
+            ], more: [
+                {"h": "COMPARE THE TWO MAIN OPERATIONS", "lines": ["Discuss vaginal sacrospinous fixation using sutures and abdominal or laparoscopic sacrocolpopexy with mesh. Compare recovery, surgical risks and long-term uncertainty. [NICE NG123]", "Older comparative studies report some different anatomical outcomes, but these do not necessarily imply better symptom relief or greater satisfaction. [RCOG GTG 46; NICE NG123]"]},
             ] },
             { k: 'step', chip: 'MESH', sub: 'INFORM AND AUDIT', lines: [
-                '{c:Transvaginal mesh:} she must be fully informed mesh is {r:permanent} with serious long-term complications; erosion 4.6-10.7%, reoperation 0.4-6.0% in observational series. [GTG 46]',
+                '{c:Distinguish mesh routes:} current NICE choices for vault prolapse are vaginal sacrospinous fixation with sutures or abdominal/laparoscopic sacrocolpopexy with mesh. Discuss permanence, potential complications and uncertainty about long-term outcomes. [NICE NG123]',
                 '{c:All mesh surgery} prospectively audited, all complications reported to the {b:MHRA}. [GTG 46]',
+            ], more: [
+                {"h": "IF MESH IS USED, DOCUMENT AND FOLLOW UP", "lines": ["Explain the particular implant and route, permanence, potential complications and how to obtain specialist review for new symptoms. [NICE NG123]", "Record the procedure and short- and long-term outcomes in the national registry when synthetic polypropylene mesh is inserted. [NICE NG123]"]},
             ] },
             { k: 'step', chip: 'SPECIAL CASES', sub: 'COLPOCLEISIS AND CONTINENCE', lines: [
                 '{c:Colpocleisis:} safe and effective for frail women or those no longer wishing vaginal intercourse - short operating time, low complications. [GTG 46]',
-                '{c:Colposuspension at sacrocolpopexy} reduces postoperative stress urinary incontinence. [GTG 46]',
+                '{c:Continence:} do not add an operation just to prevent incontinence in someone without it. Explain that new postoperative incontinence can occur; assess existing symptoms separately. [NICE NG123]',
+            ], more: [
+                {"h": "ADDRESS SEXUAL GOALS AND CONTINENCE SEPARATELY", "lines": ["Consider colpocleisis for someone at increased operative risk who does not intend penetrative vaginal sex. Explain that the closure precludes vaginal intercourse. [NICE NG123]", "Assess existing incontinence separately, explain potential postoperative symptoms and avoid prophylactic continence surgery if there is no incontinence. [NICE NG123]"]},
             ] },
             { k: 'final', lines: ['Manage recurrence through a specialist MDT and record outcomes and complications in national databases such as the BSUG database. [GTG 46, GPP]'] },
         ],
@@ -4457,7 +4574,7 @@ var algos = [
             { end: 'Pelvic floor muscle training first; vaginal pessary an alternative for stage II-IV. [GTG 46, B]', tone: 'green' },
             { q: 'Frail or no longer wishing vaginal intercourse?', sub: 'Colpocleisis suits this group: short, safe, effective. [GTG 46]', yes: 7, no: 4 },
             { q: 'Surgical candidate after counselling?', sub: 'Urogynaecologist or equivalent training; success is patient-reported. [GTG 46]', yes: 5, no: 2 },
-            { end: 'Sacrocolpopexy (less recurrence, SUI, dyspareunia) or SSF (shorter, cheaper) - equal satisfaction; consider colposuspension for continence. [GTG 46, A]', tone: 'blue' },
+            { end: 'Discuss vaginal sacrospinous fixation with sutures or abdominal/laparoscopic sacrocolpopexy with mesh. Do not add prophylactic continence surgery if she has no incontinence. [NICE NG123]', tone: 'blue' },
             { end: 'Reassure and review; treat only when symptomatic. [GTG 46]', tone: 'green' },
             { end: 'Colpocleisis: short operating time, low complication rates. [GTG 46]', tone: 'blue' },
         ],
@@ -5343,30 +5460,42 @@ var algos = [
                 '{c:No method is contraindicated by age alone in the 40s;} weigh the age-related rise in cardiovascular disease, obesity and breast and gynaecological cancers into the choice. [FSRH 2017]',
                 '{c:From 50:} stop combined hormonal contraception and switch to a safer method; encourage an alternative to DMPA because of bone health. Smokers stop CHC at 35. [FSRH 2017]',
                 '{c:Emergency contraception} can still be offered to women over 40 who need contraception. [FSRH 2017]',
+            ], more: [
+                {"h": "REASSESS RISK RATHER THAN USING AGE ALONE", "lines": ["Review blood pressure, smoking, migraine, thrombotic history and breast cancer risk when deciding if CHC remains suitable. Consult current UKMEC. [FSRH over 40; UKMEC 2025]", "Declining fertility is not the same as no pregnancy risk. Discuss emergency contraception after unprotected sex if pregnancy is not wanted. [FSRH over 40]"]},
             ] },
             { k: 'step', chip: 'LONG-ACTING', sub: 'EXTENDED USE', lines: [
-                '{c:Copper IUD inserted at 40 or over:} can stay until menopause. [FSRH 2017]',
+                '{c:Copper IUD with at least 300 mm² copper inserted at 40 or over:} can remain for 2 years after the final natural period if it occurs before 50, or 1 year if it occurs at 50 or over. [FSRH over 40]',
                 '{c:52 mg LNG-IUD inserted at 45 or over:} contraception until age 55 - unless it is the progestogen for HRT endometrial protection, when it must be changed every 5 years. [FSRH 2017]',
                 '{c:Implant and POP:} no higher VTE, stroke or MI risk and no shown effect on bone density; DMPA needs regular review over 40. [FSRH 2017]',
+            ], more: [
+                {"h": "RECORD DEVICE, DOSE AND INSERTION DATE", "lines": ["Distinguish a copper IUD from an LNG-IUD and identify its copper content or hormone dose. Age-based extended use does not apply to every device. [FSRH over 40]", "For a 52 mg LNG-IUD, document if it is for contraception, for HRT endometrial protection or both. The replacement date can differ by indication. [FSRH over 40]"]},
             ] },
             { k: 'step', chip: 'PILL CHOICE', sub: 'IF CHC IS USED', lines: [
                 '{c:First line over 40:} a levonorgestrel or norethisterone pill with ethinylestradiol 30 micrograms or less - the lower VTE, cardiovascular and stroke risk profile. [FSRH 2017]',
                 '{c:Benefits to mention:} less bleeding and pain, extended or continuous regimens for menstrual or menopausal symptoms, ovarian and endometrial cancer protection lasting decades after stopping, and possible bone-density maintenance perimenopause. [FSRH 2017]',
+            ], more: [
+                {"h": "CHECK CHC SUITABILITY FIRST", "lines": ["If CHC is appropriate under 50, discuss a lower-estrogen levonorgestrel or norethisterone option where suitable; do not assume a specific pill offsets a contraindication. [FSRH over 40; UKMEC 2025]", "Plan ahead for switching at 50 and explain how contraceptive cover will be maintained during the change. [FSRH over 40]"]},
             ] },
             { k: 'step', chip: 'MENOPAUSE', sub: 'DIAGNOSIS ON CONTRACEPTION', lines: [
                 '{c:Menopause is a clinical diagnosis} after 1 year of amenorrhoea - most women need no hormone tests. [FSRH 2017]',
                 '{c:Over 50 on progestogen-only contraception:} FSH can be used if needed. On CHC or HRT, hormone levels are suppressed and cannot guide when to stop. [FSRH 2017]',
                 '{c:Contraception does not change the onset or length of menopausal symptoms} but may mask them. [FSRH 2017]',
+            ], more: [
+                {"h": "AMENORRHOEA ON HORMONES DOES NOT PROVE MENOPAUSE", "lines": ["Hormonal methods can alter bleeding. Do not use hormone levels on CHC or HRT to decide that contraception can stop. [FSRH over 40]", "Consider FSH only in appropriate people over 50 using progestogen-only contraception when an earlier stopping decision is needed. [FSRH over 40]"]},
             ] },
             { k: 'step', chip: 'HRT', sub: 'IS NOT CONTRACEPTION', lines: [
-                '{c:Women on sequential HRT must not rely on it for contraception;} all progestogen-only methods are safe alongside it. [FSRH 2017]',
+                '{c:Women on sequential HRT must not rely on it for contraception;} choose a separate contraceptive based on eligibility, including any current medicine-specific contraindications. [FSRH over 40; MHRA 2026]',
                 '{c:POP, implant and DMPA are not licensed for endometrial protection} with oestrogen-only HRT - the 52 mg LNG-IUD is the one to use, changed every 5 years. [FSRH 2017]',
                 '{c:Eligible women under 50} can use CHC instead of HRT for menopausal symptoms and bone density. [FSRH 2017]',
+            ], more: [
+                {"h": "MAKE TWO SEPARATE HRT DECISIONS", "lines": ["HRT does not provide contraception. If pregnancy prevention is still needed, agree a compatible, individually suitable contraceptive. [FSRH over 40]", "If a 52 mg LNG-IUD provides endometrial protection with estrogen HRT, use the five-year replacement rule regardless of any longer contraceptive duration. [FSRH over 40]"]},
             ] },
             { k: 'step', chip: 'STOPPING', sub: 'THE AGE 55 RULE', lines: [
                 '{c:In general all women can stop contraception at 55:} spontaneous conception after that is exceptionally rare, even with bleeding; continue beyond 55 only after individual discussion. [FSRH 2017]',
-                '{c:POP, implant, LNG-IUD and copper IUD} are all safe until 55. [FSRH 2017]',
+                '{c:POP, implant and intrauterine contraception:} review individual eligibility and each device’s duration. Needing contraception until 55 does not extend every device to that age. [FSRH over 40; MHRA 2026]',
                 '{c:Do not leave an intrauterine device in indefinitely} once it is no longer needed - it can become a focus of infection. [FSRH 2017]',
+            ], more: [
+                {"h": "PLAN WHEN TO STOP AND REMOVE", "lines": ["Before relying on age-based advice, confirm that the current device or method is still within its effective duration. In general contraception can stop at 55. [FSRH over 40]", "Arrange device removal when no longer needed, and assess new or unexplained bleeding rather than attributing it automatically to contraception. [FSRH over 40]"]},
             ] },
             { k: 'final', lines: ['Any significant change in bleeding needs gynaecological assessment, whether or not she is on contraception; discuss STIs and condoms even after contraception stops. [FSRH 2017]'] },
         ],
@@ -5383,7 +5512,7 @@ var algos = [
             { end: 'Offer CHC: levonorgestrel or norethisterone, ethinylestradiol 30 micrograms or less. Smokers stop at 35. [FSRH 2017]', tone: 'amber' },
             { end: 'Any method is acceptable by age alone - long-acting methods suit well. [FSRH 2017]', tone: 'green' },
             { end: 'Stop CHC at 50; encourage an alternative to DMPA for bone health. [FSRH 2017]', tone: 'red' },
-            { end: 'POP, implant, LNG-IUD and copper IUD are all safe until 55. [FSRH 2017]', tone: 'green' },
+            { end: 'Use an individually suitable method within its effective duration until contraception is no longer needed. Review any new contraindications. [FSRH over 40; MHRA 2026]', tone: 'green' },
             { q: 'Intrauterine device in place?', sub: 'Insertion age sets how long it can stay', yes: 9, no: 12 },
             { q: 'Copper IUD from 40+, or 52 mg LNG-IUD from 45+ and not for HRT?', sub: 'HRT protection needs a 5-yearly change', yes: 10, no: 11 },
             { end: 'Extended use: copper IUD until menopause; LNG-IUD for contraception until 55. [FSRH 2017]', tone: 'green' },
@@ -5404,34 +5533,47 @@ var algos = [
         id: 79, title: 'Progestogen-only Injectables', sub: 'Every 13 weeks, up to 7 days late; review bone health every 2 years; switch at 50', cat: 'Contraception and urogynaecology', code: 'FSRH 2014', checked: '10 Dec 2026',
         src: 'FSRH guidance (amended 2023)', href: 'https://www.cosrh.org/Public/Public/Documents/fsrh-ceu-guidance-progestogen-only-injectables.aspx',
         blocks: [
-            { k: 'trigger', text: 'DMPA intramuscular or subcutaneous, and NET-EN: ovulation inhibitors given every 13 weeks. Perfect-use failure 0.2% in the first year, about 6% typical - the gap is late repeat injections.' },
+            { k: 'trigger', text: 'DMPA intramuscular or subcutaneous: repeat every 13 weeks under FSRH guidance. NET-EN (Noristerat) is a different product with an 8-week licensed interval.' },
             { k: 'step', chip: 'TIMING', sub: 'THE 13-WEEK RULE', lines: [
                 '{c:Repeat every 13 weeks} for IM or SC DMPA; a repeat up to {b:7 days late} (up to 14 weeks from the last injection) needs no extra precautions. [FSRH 2014]',
                 '{c:An early repeat} can be given from 10 weeks for DMPA and from 6 weeks for NET-EN if necessary. [FSRH 2014]',
                 '{c:Starting after days 1-5} of the cycle needs 7 days of extra precautions. [FSRH 2014]',
+            ], more: [
+                {"h": "VERIFY THE LAST INJECTION AND PRODUCT", "lines": ["Confirm the actual date and formulation before calculating a grace window. The 13-week schedule and 14-week late threshold discussed here apply to DMPA, not NET-EN. [FSRH injectables; Noristerat SmPC]", "If beyond the grace period, assess unprotected sex and pregnancy risk before giving the injection. Use method-specific emergency contraception, quick-start and testing advice. [FSRH injectables]"]},
             ] },
             { k: 'step', chip: 'GIVING IT', sub: 'SITE CHOICE', lines: [
                 '{c:IM DMPA:} the gluteal muscle is preferred; the deltoid can be used. Deep gluteal fat can beat a standard needle - consider SC DMPA or deltoid IM. [FSRH 2014]',
                 '{c:SC DMPA (Sayana Press):} inject into the abdomen or anterior thigh; more site reactions than IM. [FSRH 2014]',
+            ], more: [
+                {"h": "USE THE CORRECT ROUTE", "lines": ["Confirm the formulation is IM or SC and choose the corresponding product and site. Consider anatomy if a deep IM injection may be difficult. [FSRH injectables]", "If self-injection is chosen and supported, arrange training, sharps disposal, reminders and a plan for a missed dose. [FSRH injectables]"]},
             ] },
             { k: 'step', chip: 'BLEEDING', sub: 'WARN AND MANAGE', lines: [
                 '{c:Always advise about bleeding changes:} amenorrhoea or lighter bleeding is common and may help menstrual problems; DMPA may reduce endometriosis pain. [FSRH 2014]',
                 '{c:Unscheduled bleeding in an eligible woman:} a combined pill for 3 months, cyclic or continuous (outside licence), or mefenamic acid 500 mg up to three times daily for 5 days. [FSRH 2014]',
+            ], more: [
+                {"h": "CHECK UNEXPECTED BLEEDING BEFORE TREATING IT", "lines": ["Discuss possible irregular bleeding and later amenorrhoea at the start. Assess new, persistent or concerning symptoms for pregnancy, infection or other pathology. [FSRH injectables]", "If considering short-term treatment, check eligibility for estrogen or an NSAID and explain that control may not persist after treatment stops. [FSRH injectables]"]},
             ] },
             { k: 'step', chip: 'BONE', sub: 'THE LONG GAME', lines: [
                 '{c:A small bone density loss} usually recovers after stopping; under-18s can use it after alternatives are considered. [FSRH 2014]',
                 '{c:Review every 2 years} in those continuing; {r:switch at 50} in general - continuation after 50 only after assessing benefits and risks. [FSRH 2014]',
                 '{c:Weight:} DMPA is associated with gain, especially under 18 with BMI 30 or more; more than 5% in the first 6 months predicts continued gain. [FSRH 2014]',
+            ], more: [
+                {"h": "REVIEW BONE AND WEIGHT OVER TIME", "lines": ["Revisit whether DMPA remains the preferred method at planned reviews, especially when bone risks change or the patient reaches 50. [FSRH injectables; UKMEC 2025]", "Discuss meaningful change in weight without assuming everyone will gain. Offer alternatives if effects do not suit the patient. [FSRH injectables]"]},
             ] },
             { k: 'step', chip: 'SAFETY', sub: 'CANCER AND VASCULAR', lines: [
                 '{c:No link to ovarian or endometrial cancer} - it may protect; a small rise in breast cancer risk with current or recent use, absolute risk very small; a weak cervical cancer association after 5 years that falls after stopping. [FSRH 2014]',
-                '{c:No causal link to VTE shown;} evidence cannot confirm or exclude MI or stroke. Check cervical screening and HPV vaccination status. [FSRH 2014]',
+                '{c:Thrombosis:} UKMEC 2025 recognises a small increased VTE risk with DMPA compared with non-use. Review personal risk factors and current eligibility before repeating. [UKMEC 2025]',
+                '{c:Meningioma:} do not use injectable medroxyprogesterone acetate with current or previous meningioma; stop if diagnosed and arrange alternative contraception. [MHRA Dec 2026]',
                 '{c:Enzyme-inducing drugs do not reduce efficacy,} and no increased pregnancy risk at higher body weight, though data are limited at BMI 40 or more. [FSRH 2014]',
+            ], more: [
+                {"h": "CHECK CURRENT THROMBOSIS AND MENINGIOMA GUIDANCE", "lines": ["Assess thrombosis risk using current UKMEC rather than assuming all progestogen-only methods have the same profile. [UKMEC 2025]", "Do not use injectable medroxyprogesterone in someone with current or previous meningioma. If diagnosed during use, stop future doses and plan alternative contraception. [MHRA Dec 2026]"]},
             ] },
             { k: 'step', chip: 'STOPPING', sub: 'PLAN THE EXIT', lines: [
                 '{c:If she does not want to conceive:} start another method before or at the next scheduled injection, even if amenorrhoeic. [FSRH 2014]',
                 '{c:Fertility can be delayed up to 1 year} after stopping IM or SC DMPA - counsel this before starting. [FSRH 2014]',
                 '{c:Condoms reduce STI risk} and should be recommended; a causal HIV link is not established but cannot be excluded. [FSRH 2014]',
+            ], more: [
+                {"h": "PLAN THE NEXT METHOD OR PREGNANCY", "lines": ["If switching, plan the timing so contraceptive protection continues without a gap, even if periods have stopped. [FSRH injectables]", "Discuss delayed return to fertility before the first dose for someone who may want pregnancy soon. Barrier methods are still relevant for STI prevention. [FSRH injectables]"]},
             ] },
             { k: 'final', lines: ['DMPA is an option in sickle cell disease and may reduce crisis pain. [FSRH 2014]'] },
         ],
