@@ -776,6 +776,8 @@ var algos = [
             { k: 'route', title: 'DO NOT USE', lines: [
                 '{r:No tocolysis in PPROM: no perinatal benefit, and before 34+0 weeks it increases chorioamnionitis.} [A]',
                 '{r:No amnioinfusion as routine practice.} [B]',
+            ], more: [
+                {"h": "DO NOT USE TOCOLYSIS ROUTINELY AFTER PPROM", "lines": ["The expectant pathway applies only when there is no contraindication to continuing the pregnancy. Suspected infection, abruption or fetal compromise needs urgent senior reassessment. [RCOG GTG 73]", "Do not use routine tocolysis or amnioinfusion to extend pregnancy after PPROM. Discuss timing of birth and the neonatal plan with the patient and relevant teams. [RCOG GTG 73]"]},
             ] },
             { k: 'step', chip: 'TIMING OF BIRTH', sub: 'UNTIL 37+0', lines: [
                 '{c:No contraindication to continuing the pregnancy:} offer expectant management until {g:37+0 weeks}. [A]',
@@ -892,28 +894,34 @@ var algos = [
             { k: 'route', title: 'RED FLAGS: HIGH RISK, ACT NOW', lines: [
                 'Altered mental state (GCS under {b:15} or not alert).',
                 'Respiratory rate {b:25} or more. SpO₂ under {b:94%} on air.',
-                'Heart rate over {b:130}. Systolic BP under {b:90 mmHg}.',
+                'Heart rate over {b:130}. Systolic BP {b:90 mmHg} or less.',
                 'No urine for over {g:12 hours}, or under {b:0.5 ml/kg/hour} catheterised.',
                 '{c:In the community:} urgent blue-light transfer. Monitor with a maternity early warning chart.',
+            ], more: [
+                {"h": "RECOGNISE SUSPECTED SEPSIS EVEN WITHOUT FEVER", "lines": ["Obtain a full set of observations and consider recent pregnancy, symptoms and possible source. Use the pregnancy-specific NICE risk criteria and local maternity escalation pathway. [NICE NG255]", "If high-risk criteria are present, escalate and start assessment and treatment immediately. Do not wait for fever, a positive culture or a complete set of test results. [NICE NG255; RCOG GTG 64]"]},
             ] },
             { k: 'route', title: 'AMBER: SENIOR REVIEW WITHIN 1 HOUR', lines: [
                 'Respiratory rate {b:21 to 24}; heart rate {b:100 to 130} or new dysrhythmia; systolic {b:91 to 100 mmHg}.',
                 'Temperature under {b:36°C} or over {b:38°C}.',
                 'Invasive procedure in the last {g:6 weeks}; immunosuppression; diabetes or GDM; GAS contact; prolonged rupture of membranes ({g:18 to 24 hours}); offensive discharge.',
+            ], more: [
+                {"h": "REVIEW MODERATE-TO-HIGH RISK FINDINGS PROMPTLY", "lines": ["For two or more moderate-to-high risk criteria or systolic BP 91 to 100, arrange clinician and venous lactate review within one hour. If lactate is above 2, follow the high-risk management recommendations. [NICE NG255]", "Reassess if the condition changes and document observations, senior advice and the next review. Use clinical judgement when new signs make the initial risk category unreliable. [NICE NG255]"]},
             ] },
             { k: 'step', chip: 'HOUR-1', sub: 'BUNDLE', lines: [
                 'Measure lactate.',
                 'Two sets of blood cultures before antibiotics - {r:but never delay the antibiotics}.',
                 'Broad-spectrum IV antibiotics within {g:1 hour}.',
-                'Rapid crystalloid {b:30 ml/kg} for hypotension or lactate {b:4} or more (immediate {b:500 ml} bolus; may repeat).',
+                'For high-risk suspected sepsis and lactate {b:2 mmol/L} or more, or systolic BP {b:90 mmHg} or less: give prompt IV crystalloid bolus, then reassess. With lactate over 4 or systolic BP 90 or less, also refer to critical care. [NICE NG255]',
                 'Vasopressors if still hypotensive, to MAP {b:65 mmHg} or more.',
                 'Remeasure lactate within {g:1 hour} if the first was over {b:2}.',
             ], more: [
-                { h: 'Bundle rationale', lines: ['A sepsis bundle (Hour-1 or Sepsis-6) improves compliance with urgent management in high-risk women. [GTG 64, D]', 'Fluids: immediate {b:500 ml} crystalloid bolus for hypotension or lactate above {b:4 mmol/l}; it may need repeating. [GTG 64]'] },
+                { h: 'Bundle rationale', lines: ['A sepsis bundle (Hour-1 or Sepsis-6) improves compliance with urgent management in high-risk women. [GTG 64, D]', 'NICE NG255 adult pregnancy/recent pregnancy protocol: when IV resuscitation is needed, use 500 mL crystalloid over under 15 minutes, reassess, and repeat if no improvement. Alert a consultant to attend if no improvement after the second bolus. Avoid an automatic weight-based total. [NICE NG255]'] },
             ] },
             { k: 'step', chip: 'LACTATE', sub: 'ESCALATION', lines: [
                 '{b:2 mmol/l} or more: immediate senior review, IV fluids, repeat the lactate.',
-                '{r:4 mmol/l or more: escalate at once, including discussion with critical care.}',
+                '{r:Over 4 mmol/L or systolic BP 90 mmHg or less with high-risk features: refer to critical care.} Follow NG255 for resuscitation and reassessment.',
+            ], more: [
+                {"h": "REASSESS AFTER EACH BOLUS", "lines": ["Reassess circulation and breathing and look for response or signs of fluid overload after each bolus. Avoid delaying critical-care involvement while giving fluid. [NICE NG255]", "Give a second bolus if there is no improvement after the first, and alert a consultant to attend if there is still no improvement after the second. [NICE NG255]"]},
             ] },
             { k: 'step', chip: 'SOURCE', sub: 'FIND AND TREAT', lines: [
                 '{c:Bloods:} venous gas (lactate, glucose), FBC, U&E, creatinine, clotting, LFT, CRP.',
@@ -933,7 +941,7 @@ var algos = [
             { q: 'Any red flag?', sub: 'GCS under {b:15}, RR {b:25}+, SpO₂ under {b:94%}, HR over {b:130}, systolic under {b:90}, no urine {g:12 hours}.', yes: 4, no: 2 },
             { q: 'Any amber feature?', sub: 'RR {b:21 to 24}, HR {b:100 to 130}, systolic {b:91 to 100}, temperature under {b:36°C} or over {b:38°C}, recent procedure, immunosuppression, diabetes, GAS contact.', yes: 5, no: 6 },
             { end: 'Not sepsis on this picture. Use the maternity early warning chart and reassess. [GTG 64]', tone: 'blue' },
-            { end: 'High risk: start the hour-1 bundle now. Lactate, two sets of blood cultures {r:but never delay antibiotics}, broad-spectrum IV antibiotics within {g:1 hour}, crystalloid {b:30 ml/kg} for hypotension or lactate {b:4}+ (first {b:500 ml}), vasopressors to MAP {b:65}+. Lactate {b:4}+: critical care at once. [GTG 64]', tone: 'red' },
+            { end: 'High risk: start the hour-1 bundle now. Lactate, two sets of blood cultures {r:but never delay antibiotics}, broad-spectrum IV antibiotics within {g:1 hour}, prompt IV crystalloid bolus with reassessment when indicated. High risk plus lactate above {b:4 mmol/L} or systolic BP {b:90 mmHg} or less: urgent critical-care input. [NICE NG255]', tone: 'red' },
             { end: 'Senior review within {g:1 hour}. Lactate: {b:2 mmol/l} or more needs immediate senior review and IV fluids with a repeat lactate. Look for the source; imaging; source control. [GTG 64]', tone: 'amber' },
             { end: 'Low risk now: continue observations with the early warning chart; safety-net and reassess if she deteriorates. [GTG 64]', tone: 'green' },
         ],
@@ -956,6 +964,8 @@ var algos = [
                 'Listen to the fetal heart after every vaginal examination and after membrane rupture. [P]',
                 'Suspect prolapse with an abnormal fetal heart pattern starting soon after rupture, spontaneous or artificial. [D]',
                 'Speculum and/or digital examination when suspected. Normal trace and no risk factors after rupture: no routine examination needed. [P]',
+            ], more: [
+                {"h": "ACT ON THE TIMING OF A NEW HEART RATE CHANGE", "lines": ["A prolonged deceleration or bradycardia soon after membrane rupture should raise suspicion. Examine promptly rather than relying on CTG alone to identify the cause. [RCOG GTG 50]", "If cord prolapse is confirmed, call for senior help and prepare for birth immediately. Communicate the fetal status and whether vaginal birth is imminent. [RCOG GTG 50]"]},
             ] },
             { k: 'step', chip: 'BEFORE', sub: 'PREVENTION', lines: [
                 '{c:Transverse, oblique or unstable lie:} discuss elective admission after {g:37+0 weeks} [D]; urgent review if labour or rupture is suspected.',
@@ -991,6 +1001,8 @@ var algos = [
                 '{c:In the ambulance:} exaggerated Sims (left lateral, pillow under the hip) - knee-chest is unsafe in transit. [P]',
                 'Elevate the presenting part during transfer, manually or by bladder filling; community midwives carry a Foley and fluids for this. [D]',
                 'Transfer to the nearest consultant-led unit unless examination shows birth is imminent. [D]',
+            ], more: [
+                {"h": "TRANSFER WITHOUT LOSING THE BIRTH PLAN", "lines": ["Contact the receiving unit early and relay cord prolapse, fetal status, gestation and any current steps to relieve compression. Use safe positioning in transit. [RCOG GTG 50]", "Transfer to the nearest consultant-led unit unless birth is imminent. Continue appropriate decompression during transfer, without delaying arrival. [RCOG GTG 50]"]},
             ] },
             { k: 'route', title: 'EDGE CASES', lines: [
                 'Threshold of viability ({g:23+0 to 24+6}): discuss expectant management [D]; no evidence supports replacing the cord [D]; counsel on continuation and termination. [P]',
@@ -1160,11 +1172,13 @@ var algos = [
                 '{b:4 or more} current risk factors: prophylactic LMWH from the first trimester, then usually {g:6 weeks} postnatal. [D]',
                 '{b:3} current risk factors: LMWH from {g:28 weeks}, then usually {g:6 weeks} postnatal. [D]',
                 '{c:Admitted for any reason (hyperemesis and OHSS included):} LMWH unless there is a risk of labour or active bleeding. [D]',
+            ], more: [
+                {"h": "REASSESS WHEN RISK OR BLEEDING CHANGES", "lines": ["Record which factors are current and whether they resolve. Repeat assessment at admission and with intercurrent illness rather than relying only on the booking score. [RCOG GTG 37a]", "Weigh new thrombosis risk against bleeding or imminent labour and document the prophylaxis plan. Reassess postpartum rather than copying the antenatal prescription. [RCOG GTG 37a]"]},
             ] },
             { k: 'route', title: 'PREVIOUS VTE OR THROMBOPHILIA', lines: [
                 'Any previous VTE except a single event provoked by major surgery with no other factors: LMWH throughout pregnancy and for {g:6 weeks} postnatal. [C]',
                 '{c:One previous VTE provoked by major surgery and nothing else:} LMWH can wait until {g:28 weeks} if no new factors appear.',
-                'Recurrent VTE, antithrombin deficiency, or APS with thrombosis: higher-dose LMWH ({b:50% to 100%} of treatment dose) with a haematologist; anti-Xa peak {b:0.5 to 1.0} units/ml at 4 hours.',
+                'Previous VTE associated with antithrombin deficiency or APS, and previous recurrent VTE: refer for an individual specialist anticoagulation plan. Higher doses may be needed. Anti-Xa is not routine for prophylaxis; if monitored for antithrombin deficiency, use the specialist-directed assay and target. [GTG 37a]',
             ], more: [
                 { h: 'Asymptomatic thrombophilia', lines: ['High-risk thrombophilia (antithrombin, protein C/S deficiency, homozygous defects): antenatal LMWH with haematology input, and {g:6 weeks} postnatal even without other factors. Low-risk defects: postnatal prophylaxis for {g:6 weeks} if a first-degree relative had VTE. [GTG 37a]'] },
             ] },
@@ -1191,7 +1205,7 @@ var algos = [
             { q: '{b:4 or more} current risk factors?', yes: 8, no: 4 },
             { q: '{b:3} current risk factors, or an admission for any reason (including hyperemesis)?', yes: 9, no: 10 },
             { end: 'No assessment now. Re-score at the next trigger; do not copy the booking score forward. [C]', tone: 'blue' },
-            { end: 'Higher-dose LMWH ({b:50% to 100%} of treatment dose) with a haematologist; anti-Xa peak {b:0.5 to 1.0} units/ml at 4 hours. [GTG 37a]', tone: 'red' },
+            { end: 'Specialist haematology plan. Select LMWH intensity and any monitoring by the type and history of VTE or thrombophilia; routine prophylaxis does not require anti-Xa monitoring. [GTG 37a]', tone: 'red' },
             { end: 'LMWH throughout pregnancy and for {g:6 weeks} postnatal. [C]', tone: 'red' },
             { end: 'Prophylactic LMWH from the first trimester, then usually {g:6 weeks} postnatal. Enoxaparin by booking weight: {b:50-90 kg: 40 mg} daily. [D]', tone: 'amber' },
             { end: 'LMWH from {g:28 weeks} (admission: LMWH unless there is a risk of labour or active bleeding), then usually {g:6 weeks} postnatal. [D]', tone: 'amber' },
@@ -1222,6 +1236,8 @@ var algos = [
                 'No general consensus on eligibility. [C] Only abruption, severe pre-eclampsia and abnormal fetal Doppler or CTG have supporting evidence.',
                 '{r:Generally avoided:} an absolute reason for caesarean (for example placenta praevia major), multiple pregnancy (except after the first twin), rhesus isoimmunisation, bleeding now or within {g:1 week}, abnormal EFM, ruptured membranes, no consent. [GTG 20a]',
                 'Extra caution with oligohydramnios or hypertension. [GTG 20a]',
+            ], more: [
+                {"h": "A PRIOR CAESAREAN IS NOT AN AUTOMATIC EXCLUSION", "lines": ["A single previous caesarean is not in itself an absolute contraindication to ECV. Review the individual indication, operative history, current pregnancy and local expertise. [RCOG GTG 20a]", "If another indication for caesarean is present or fetal wellbeing is abnormal, reassess whether version is appropriate rather than simply relying on gestation. [RCOG GTG 20a]"]},
             ] },
             { k: 'step', chip: 'DO IT', sub: 'SAFELY', lines: [
                 'Where monitoring and surgical delivery are available; by a trained practitioner or a trainee under direct supervision. [P]',
@@ -1272,6 +1288,8 @@ var algos = [
                 '{c:Near or in the active second stage:} do not routinely offer caesarean. [GTG 20b]',
                 '{c:If time allows:} ultrasound for neck position, legs and weight, then counsel as for planned vaginal birth. [GTG 20b]',
                 'Every maternity unit needs a protocol for advanced labour with a breech and skilled supervision. [GTG 20b]',
+            ], more: [
+                {"h": "IN ADVANCED LABOUR, ASSESS BEFORE CHANGING ROUTE", "lines": ["Obtain experienced help early. Consider stage and progress, fetal condition, available expertise and the patient's informed preferences. [RCOG GTG 20b]", "A caesarean is not automatically the safest choice when the active second stage is already advanced. Follow the unit’s emergency breech pathway and prepare neonatal support. [RCOG GTG 20b]"]},
             ] },
             { k: 'split',
                 l: { t: 'PRETERM BREECH', lines: ['Spontaneous preterm labour: routine caesarean not recommended; individualise. [C]', 'At {g:22+0 to 25+6}: caesarean not routinely recommended. [C]', 'Birth planned for maternal or fetal compromise: planned caesarean. [GTG 20b]', 'Head entrapment: cervical incisions (vaginal) or vertical extension (caesarean), with or without tocolysis. [D]'] },
@@ -1320,10 +1338,12 @@ var algos = [
         blocks: [
             { k: 'trigger', text: 'Small or slowly growing fetus, or a woman with risk factors for placental dysfunction: classify as SGA or FGR before choosing surveillance.' },
             { k: 'route', title: 'DEFINITIONS', lines: [
-                '{c:SGA:} size under the {g:10th centile}. {b:FGR:} size or AC under the {g:3rd centile}, or under the {g:10th centile} with Doppler abnormality (abnormal uterine artery PI, or abnormal umbilical artery). [GTG 31]',
+                '{c:SGA:} estimated size under the {g:10th centile}. {b:FGR:} use gestation-specific criteria, considering AC/EFW, growth trajectory and relevant Dopplers. AC/EFW under the {g:3rd centile} meets the consensus criterion; declining growth can matter even above the 10th. [GTG 31]',
                 'Early FGR is before {g:32+0 weeks}; late FGR is from {g:32+0 weeks}. [GTG 31]',
                 'FGR carries more risk than SGA and is more often linked to maternal hypertension. A normal umbilical artery Doppler from {g:32+0} does not exclude FGR or fetal compromise. [GTG 31]',
                 '{c:Do not describe FGR as symmetrical or asymmetrical:} it does not predict outcome. [GTG 31]',
+            ], more: [
+                {"h": "USE EARLY AND LATE CONSENSUS CRITERIA SEPARATELY", "lines": ["Before 32 weeks, the Delphi consensus includes AC/EFW below the third centile or absent umbilical end-diastolic flow, or AC/EFW below the tenth with abnormal uterine or umbilical artery PI. [RCOG GTG 31 Table 1]", "From 32 weeks, consider AC/EFW below the third centile or at least two of: AC/EFW below the tenth, crossing more than two growth quartiles, and abnormal CPR or umbilical artery PI. Review the full clinical context. [RCOG GTG 31 Table 1]"]},
             ] },
             { k: 'step', chip: 'PREVENT', sub: 'AND RISK-ASSESS', lines: [
                 'Aspirin {b:150 mg} at night from {g:12+0} to {g:36+0} for women at risk of pre-eclampsia or placental dysfunction. [A]',
@@ -1347,6 +1367,8 @@ var algos = [
                 'Birth before {g:39+0} only for maternal or fetal compromise. [C]',
                 '{c:If FGR is excluded:} consider birth or induction at {g:39+0}, birth by {g:39+6}. [B]',
                 'Induction is not contraindicated in SGA. [C]',
+            ], more: [
+                {"h": "MAKE SURE FGR IS EXCLUDED BEFORE USING THE SGA TIMING", "lines": ["Review serial growth and placental function, not an isolated centile. Falling growth can be clinically important even if the fetus is still above the tenth centile. [RCOG GTG 31]", "When FGR is excluded, use the SGA timing branch. If there is evidence of maternal or fetal compromise, seek specialist reassessment rather than waiting for the scheduled birth date. [RCOG GTG 31]"]},
             ] },
             { k: 'step', chip: 'EARLY FGR', sub: 'BEFORE 32+0', lines: [
                 'Tertiary unit with the highest level neonatal care and fetal medicine input. [GPP]',
@@ -1366,6 +1388,8 @@ var algos = [
                 '{g:32+0 to 33+6} (consider after {g:30+0}): reversed umbilical EDF, or STV under {b:3.5 ms}.',
                 'From {g:34+0} (consider after {g:32+0}): absent umbilical EDF, or STV under {b:4.5 ms}.',
                 'Counsel with neonatology before very preterm birth, using weight and gestation. [GTG 31]',
+            ], more: [
+                {"h": "PLAN EARLY BIRTH WITH FETAL MEDICINE AND NEONATOLOGY", "lines": ["Use gestation-specific computerized CTG and Doppler thresholds with the tertiary team. Take persistent unprovoked decelerations and maternal condition into account rather than waiting for a single numeric threshold. [RCOG GTG 31]", "Arrange neonatal counselling using gestation and estimated weight. When transfer or fetal optimisation is appropriate, do it without delaying an indicated birth. [RCOG GTG 31]"]},
             ] },
             { k: 'step', chip: 'LATE FGR', sub: 'FROM 32+0', lines: [
                 'Ductus venosus is unlikely to help. A normal umbilical artery Doppler does not exclude placental dysfunction, so use other surveillance. [GPP]',
@@ -1399,7 +1423,7 @@ var algos = [
         ],
         walk: [
             { q: 'Fetal size under the 10th centile, or risk factors for placental dysfunction?', yes: 1, no: 6 },
-            { q: 'Size or AC under the 3rd centile, or under the 10th with abnormal uterine or umbilical artery Doppler?', sub: 'That defines FGR; otherwise SGA.', yes: 2, no: 5 },
+            { q: 'Does assessment meet criteria for FGR for this gestation?', sub: 'Use size, growth trend and relevant Dopplers. A normal umbilical Doppler at 32 weeks or later does not exclude FGR.', yes: 2, no: 5 },
             { q: 'Before 32+0 weeks?', sub: 'Early FGR.', yes: 3, no: 4 },
             { q: 'Ductus venosus a wave at or below baseline, STV under the gestation threshold, or repeated unprovoked decelerations?', sub: 'STV under {b:2.6 ms} at {g:26+0 to 28+6}, under {b:3.0 ms} at {g:29+0 to 31+6}.', yes: 7, no: 8 },
             { q: 'Repeated unprovoked decelerations, low STV, or umbilical EDF absent (by 34 weeks) or reversed (at 32 weeks)?', sub: 'STV under {b:3.5 ms} at {g:32+0 to 33+6}, under {b:4.5 ms} from {g:34+0}.', yes: 9, no: 10 },
@@ -1414,7 +1438,7 @@ var algos = [
         ],
         quiz: { q: 'By what gestation should birth be completed for a woman with late FGR?', opts: ['{g:36+6 weeks}', '{g:37+6 weeks}', '{g:38+6 weeks}', '{g:39+6 weeks}'], a: 1, why: 'Birth should be initiated from {g:37+0} and completed by {g:37+6}. [A] The {g:39+6} limit applies to SGA with FGR excluded. [GTG 31]', ref: 'RCOG GTG 31' },
         pearls: [
-            'FGR is the {g:3rd centile}, or the {g:10th centile} with Doppler abnormality. SGA is under the {g:10th centile}. [GTG 31]',
+            'SGA describes size under the {g:10th centile}; FGR may be indicated by severe smallness, reduced growth velocity and/or placental dysfunction, applying early or late criteria. [GTG 31]',
             'Aspirin {b:150 mg} nightly from {g:12+0} to {g:36+0} when at risk. [A]',
             'Early FGR is timed by cCTG STV and ductus venosus, not by MCA Doppler. [GPP]',
             '{c:Late FGR:} birth started from {g:37+0}, finished by {g:37+6}. [A]',
