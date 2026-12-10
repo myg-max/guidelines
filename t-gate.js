@@ -67,7 +67,7 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS[P+'code'],pt=+LS[P+'codeT']||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS[P+'code']=code;LS[P+'codeT']=Date.now()}}catch(e){}
- overlay(head('<p>'+(NS==='caselog'?'Sign in with your email to open Case Log. It is free for one year.':'This tool is private. Sign in with your email to ask for access or to open your account.')+'</p>'
+ overlay(head('<p>'+(NS==='caselog'?'Sign in with your email to open Case Log. New accounts get a 2-day free trial.':'This tool is private. Sign in with your email to ask for access or to open your account.')+'</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
   +(NS==='caselog'?'<p style="font-size:12px;color:#6b7886;line-height:1.45">By signing in you agree that your email may be used to send you updates and promotions.</p>':'')
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
