@@ -79,22 +79,42 @@ var M={
  'CA 6b':[['calc','Anti-D','antid']],
  'CA 8':[['emerg','Ectopic','ectopic']]
 };
+/* Cross-links to verified topic IDs in Algorithms & Flowcharts. */
+var ALGO={
+ 'GTG 5':[59],'GTG 8':[61],'GTG 12':[56],'GTG 13':[32],'GTG 17':[43],
+ 'GTG 20a':[17],'GTG 20b':[17],'GTG 21':[5],'GTG 26':[52],
+ 'GTG 27a':[51],'GTG 27b':[42],'GTG 29':[20],'GTG 31':[18],'GTG 34':[29],
+ 'GTG 36':[33],'GTG 37a':[15],'GTG 37b':[50],'GTG 38':[44],'GTG 41':[46],
+ 'GTG 42':[3],'GTG 43':[13],'GTG 45':[19],'GTG 46':[65],'GTG 47':[40],
+ 'GTG 48':[47],'GTG 49':[64],'GTG 50':[12],'GTG 52':[2],'GTG 53':[77],
+ 'GTG 54a':[53],'GTG 54b':[53],'GTG 55':[41],'GTG 56':[49],'GTG 57':[1],
+ 'GTG 59':[63],'GTG 62':[29],'GTG 63':[10],'GTG 64':[11],'GTG 67':[45],
+ 'GTG 68':[39],'GTG 69':[14],'GTG 70':[66],'GTG 71':[57],'GTG 72':[37],
+ 'GTG 73':[16],'GTG 74':[35],'GTG 75':[36],'GTG 76':[38],'GTG 77':[62],
+ 'NG3':[4],'NG12':[75],'NG23':[25],'NG25':[9],'NG73':[26],'NG88':[24,27],
+ 'NG121':[74],'NG123':[48],'NG126':[5,23],'NG133':[7,6],'NG137':[21],
+ 'NG140':[68],'NG192':[34],'NG194':[70],'NG195':[71],'NG201':[69],
+ 'NG207':[8],'NG229':[22],'NG235':[73,2],'NG247':[76],'NG255':[11],
+ 'NG257':[67],'CG192':[72],'40+':[78],'POI':[79]
+};
+var ALGON={2:'Postpartum haemorrhage',5:'Ectopic pregnancy',6:'Eclampsia',7:'Pre-eclampsia',23:'Miscarriage',24:'Heavy menstrual bleeding',27:'Fibroids',73:'Intrapartum care'};
 function css(){if(document.getElementById('glrtcss'))return;var s=document.createElement('style');s.id='glrtcss';
 s.textContent='.rt-b{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:40px;min-height:44px;border:0;background:transparent;color:#1B6F8A;cursor:pointer;padding:0 2px;font:700 9px/1 system-ui,-apple-system,sans-serif}'
 +'.rt-b svg{width:20px;height:20px;display:block;margin-bottom:2px}.rt-b[aria-expanded=true] svg{color:#fff;background:#1B6F8A;border-radius:5px;padding:2px;box-sizing:content-box;width:16px;height:16px;margin-bottom:1px}'
 +'.rt{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0;padding:4px 10px 5px;background:#fff;border-top:1px dashed #d5dde6}.rt[hidden]{display:none}'
 +'.rt a{display:inline-flex;align-items:center;padding:2px 8px;border:1px solid #1B6F8A;border-radius:999px;background:#fff;color:#1B6F8A;font:700 11px/1.3 system-ui,-apple-system,sans-serif;text-decoration:none}'
-+'.rt a:active{background:#e6f2f6}';
++'.rt a:active{background:#e6f2f6}.rt a.rt-algo{background:#e0f2fe;min-height:34px}';
 document.head.appendChild(s)}
 var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
 function entriesFor(k){var o=(M[k]||[]).slice();var has=0;o.forEach(function(x){if(x[0]=='drugs')has=1});if(!has)o.push(['drugs']);return o}
-function panel(k){var o=entriesFor(k);if(!o.length)return null;var d=document.createElement('div');d.className='rt';d.hidden=true;
+function panel(k,archived){var o=entriesFor(k);if(!o.length)return null;var d=document.createElement('div');d.className='rt';d.hidden=true;
+ if(!archived&&ALGO[k])ALGO[k].forEach(function(id){var a=document.createElement('a');a.href='21-algorithms-flowcharts.html#/a/'+id;a.textContent=ALGO[k].length>1?'Algorithm: '+ALGON[id]:'Algorithm & flowchart';a.className='rt-algo';d.appendChild(a)});
  o.forEach(function(x){var t=T[x[0]];if(!t)return;var a=document.createElement('a');a.href=t[1]+(x[2]?'#'+x[2]:'');a.textContent=x[1]||t[0];d.appendChild(a)});return d}
 function apply(root){css();(root||document).querySelectorAll('.card:not([data-rt])').forEach(function(c){
  var b=c.querySelector('.r .b');if(!b)return;var k=b.textContent.trim();
  if(!M[k]&&c.querySelector('.sum.arch')){c.setAttribute('data-rt','0');return}
  var w=c.querySelector('.fv-wrap');if(!w)return;
- var p=panel(k);if(!p)return;c.setAttribute('data-rt','1');
+ var p=panel(k,!!(c.querySelector('.r .s')&&c.querySelector('.r .s').textContent.trim()==='Archived'));if(!p)return;c.setAttribute('data-rt','1');
  var btn=document.createElement('button');btn.type='button';btn.className='rt-b';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Related tools');btn.innerHTML=ICO+'Tools';
  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var o=p.hidden;p.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false')});
  var star=w.querySelector('.fv-star');w.insertBefore(btn,star||null);
