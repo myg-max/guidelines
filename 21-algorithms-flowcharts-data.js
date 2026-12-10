@@ -2007,12 +2007,16 @@ var algos = [
                 'Ask about endometriosis in {b:first-degree relatives}. [NG73 1.3.2]',
                 'A pain and symptom diary aids discussion. [NG73 1.3.3]',
                 '{c:Offer an abdominal and pelvic examination:} look for reduced organ mobility, tender nodularity in the posterior fornix, visible lesions. Abdominal examination alone if pelvic examination is declined. [NG73 1.3.5, 1.3.6]',
+            ], more: [
+                {"h": "Symptoms and support", "lines": ["Do not use how visibly distressed someone sounds as a proxy for pain severity. Pain may be expressed differently with cultural background, socioeconomic status or neurodiversity. [NG73 1.3.4]", "Discuss effects on work or study, daily activities, sex, emotional wellbeing and plans for pregnancy. Update information and support as the care pathway changes. [NG73 1.2.1–1.2.3]"]},
             ] },
             { k: 'step', chip: 'FIRST TREATMENT', sub: 'START IN PRIMARY CARE', lines: [
                 'Short trial (for example {g:3 months}) of {b:paracetamol or an NSAID}, alone or in combination. [NG73 1.4.2]',
                 '{c:Not enough relief:} other pain management and referral for further assessment. [NG73 1.4.3]',
                 '{g:Offer hormonal treatment} (combined pill or a progestogen) for suspected, confirmed or recurrent endometriosis: it reduces pain and has no permanent negative effect on fertility. [NG73 1.4.5, 1.4.6]',
                 '{c:GnRH antagonists after medical or surgical treatment:} see TA1067 (linzagolix with add-back) and TA1057 (relugolix combination). [NG73 1.4.7]',
+            ], more: [
+                {"h": "Do not make treatment a gate to diagnosis", "lines": ["Organise ultrasound and any indicated referral alongside initial drug treatment, rather than waiting for the analgesic or hormonal trial to finish. [NG73 1.5.1]", "If neuropathic pain is a consideration, use NICE's adult neuropathic pain guidance for neuromodulators; this is not a blanket recommendation for all pelvic pain. [NG73 1.4.4]"]},
             ] },
             { k: 'step', chip: 'INVESTIGATE', sub: 'SCAN EVERYONE', lines: [
                 '{b:Transvaginal ultrasound for all} with suspected endometriosis, even with a normal examination: finds endometriomas and deep disease, rules out other pathology, guides referral. [NG73 1.5.2]',
@@ -2021,12 +2025,16 @@ var algos = [
                 '{r:Do not use serum CA125} to diagnose endometriosis. [NG73 1.5.8]',
                 '{c:Deep disease:} specialist transvaginal ultrasound or pelvic MRI to diagnose and map extent. [NG73 1.5.9]',
                 'Consider diagnostic laparoscopy even with a normal scan; biopsy suspected lesions (a negative biopsy does not exclude it). A normal systematic laparoscopy: endometriosis is unlikely. [NG73 1.5.11, 1.5.14, 1.5.15]',
+            ], more: [
+                {"h": "Plan the scan and laparoscopy", "lines": ["Specialist gynaecological imaging expertise is needed to plan and interpret specialist ultrasound or MRI. Consider one of these before operative laparoscopy if deep disease is suspected. [NG73 1.5.10, 1.5.12]", "At diagnostic laparoscopy, systematically inspect and document normal and abnormal areas with images. Consider biopsy to exclude malignancy if an endometrioma is treated but not excised. If the systematic laparoscopy is normal, offer another approach to the symptoms. [NG73 1.5.13–1.5.15]"]},
             ] },
             { k: 'route', title: 'WHO REFERS WHERE', lines: [
                 '{c:Gynaecology service:} initial treatment ineffective, not tolerated or contraindicated; symptoms harming daily life; persistent or recurrent symptoms; pelvic signs without suspected deep disease. [NG73 1.5.5]',
                 '{c:Specialist endometriosis service:} endometrioma, deep disease (bowel, bladder or ureter), or disease outside the pelvic cavity. [NG73 1.5.6]',
                 '{c:Aged 17 and under:} paediatric and adolescent gynaecology or a specialist service. [NG73 1.5.7]',
                 'Confirmed deep disease or an endometrioma over {b:3 cm}: consider outpatient follow-up with imaging. [NG73 1.7.1]',
+            ], more: [
+                {"h": "What the specialist centre adds", "lines": ["Deep disease may need coordinated input from advanced laparoscopic gynaecology, colorectal surgery or urology, as well as specialist imaging, pelvic pain and fertility services. [NG73 1.1.4]", "For confirmed deep bowel, bladder or ureteric disease or an endometrioma over {b:3 cm}, consider outpatient follow-up, with or without pelvic examination and imaging, especially if surgery is not chosen. [NG73 1.7.1]"]},
             ] },
             { k: 'route', title: 'SURGERY', lines: [
                 'Operate {b:laparoscopically} unless contraindicated; record with intra-operative imaging. [NG73 1.9.3]',
@@ -2035,12 +2043,16 @@ var algos = [
                 '{c:Endometriomas:} consider {b:excision rather than ablation}, weighing fertility wishes and ovarian reserve. [NG73 1.9.6]',
                 '{c:After excision or ablation:} consider hormonal treatment to prolong the benefit. [NG73 1.9.7]',
                 '{c:Hysterectomy when indicated:} excise all visible lesions at the same time, laparoscopically. [NG73 1.9.9, 1.9.10]',
+            ], more: [
+                {"h": "Counselling before surgery", "lines": ["Agree before laparoscopy whether treatment can be performed during the same procedure. Discuss complications, recurrence and the possibility of planned further surgery for deep disease. [NG73 1.9.2]", "If considering hysterectomy, discuss whether to remove the ovaries, possible symptom recurrence, further surgery and the benefits and risks of HRT after hysterectomy with oophorectomy. [NG73 1.9.11]"]},
             ] },
             { k: 'route', title: 'WHEN FERTILITY IS THE PRIORITY', lines: [
                 'Offer laparoscopic {b:excision or ablation plus adhesiolysis} for disease not involving bowel, bladder or ureter: it improves the chance of spontaneous pregnancy. [NG73 1.10.1]',
                 '{c:Endometriomas:} ovarian cystectomy with excision of the cyst wall, or drainage and ablation; drainage and ablation may preserve ovarian reserve more. [NG73 1.10.2]',
                 '{c:Deep disease:} discuss benefits and risks of surgery before deciding. [NG73 1.10.3]',
                 '{r:No hormonal treatment when trying to conceive:} it does not improve spontaneous pregnancy rates. [NG73 1.10.4]',
+            ], more: [
+                {"h": "Plan conception alongside symptom care", "lines": ["Involve a fertility specialist within the MDT. Assess other fertility factors and discuss access to assisted reproduction where appropriate rather than attributing all subfertility to endometriosis. [NG73 1.10]", "For deep disease, discuss how surgery or its complications might affect future pregnancy, the alternatives to surgery and any other fertility factors before deciding. [NG73 1.10.3]"]},
             ] },
             { k: 'final', lines: ['Treat according to her symptoms, preferences and priorities, not the stage of disease. [NG73 1.6.1]'] },
         ],
@@ -2082,6 +2094,8 @@ var algos = [
                 'Suspected submucosal fibroids or persistent intermenstrual bleeding: {b:outpatient hysteroscopy}. [NG88 1.3.4]',
                 '{c:Before uterine artery embolisation or myomectomy:} assess with {b:ultrasound}; add {b:MRI} if more detail on position, size, number or vascularity is needed. [NG88 1.5.16]',
                 '{c:Suspected cancer (for example a rapidly growing mass):} follow the suspected cancer referral guideline. [NG88 1.3.2]',
+            ], more: [
+                {"h": "When to sample the endometrium", "lines": ["Consider sampling during hysteroscopy for persistent intermenstrual or irregular bleeding, infrequent heavy bleeding with obesity or PCOS, tamoxifen use, or unsuccessful heavy bleeding treatment. [NG88 1.3.10]", "Do not offer a blind endometrial biopsy in this heavy menstrual bleeding pathway. If outpatient hysteroscopy is declined, offer hysteroscopy under general or regional anaesthesia; if hysteroscopy itself is declined, consider ultrasound and explain its limitations for cavity lesions. [NG88 1.3.8–1.3.11]"]},
             ] },
             { k: 'step', chip: 'MEDICAL', sub: 'INCLUDING THE NEWER ORAL OPTIONS', lines: [
                 'No pathology or fibroids under {b:3 cm} not distorting the cavity: {g:LNG-IUS first}. [NG88 1.5.2]',
@@ -2090,17 +2104,23 @@ var algos = [
                 '{b:Linzagolix} for longer-term treatment (over {g:6 months}, not short pre-operative courses): {b:200 mg} once daily with hormonal add-back, or 200 mg for 6 months then {b:100 mg} without. [TA996]',
                 'Ulipristal acetate only if surgery and embolisation are unsuitable, failed or declined: liver function before and monthly for the first {g:2 courses}; {b:5 mg}, up to {g:4 courses}. [NG88 1.5.13, 1.5.14]',
                 'Enlarged or distorted uterus before hysterectomy or myomectomy: consider a {b:GnRH analogue} pre-treatment. [NG88 1.5.19]',
+            ], more: [
+                {"h": "Set expectations and bridge to definitive care", "lines": ["Before fitting an LNG-IUS, explain that bleeding may change for several cycles, sometimes beyond 6 months. Allow at least 6 cycles to assess benefit if clinically appropriate. [NG88 1.4.3]", "With fibroids {b:3 cm or more}, offer tranexamic acid and/or an NSAID if treatment is needed while investigations or definitive treatment are arranged. [NG88 1.5.9]"]},
             ] },
             { k: 'route', title: 'PROCEDURES', lines: [
                 '{c:Submucosal fibroids:} consider {b:hysteroscopic removal}. [NG88 1.5.7]',
                 'Fibroids {b:3 cm} or more: refer to specialist care; options are uterine artery embolisation, myomectomy and hysterectomy, chosen by size, location, number and symptoms. [NG88 1.5.8, 1.5.11]',
                 'Second-generation endometrial ablation only for women meeting the device criteria. [NG88 1.5.17]',
                 '{c:Power morcellation:} counsel about the small risk of spreading unsuspected malignancy; consider a containment bag. [ESGE 2024]',
+            ], more: [
+                {"h": "Choosing and consenting to a procedure", "lines": ["Take the patient's preferences, symptoms, comorbidities and the size, number and position of fibroids into account; diameter alone does not decide the procedure. [NG88 1.5.1, 1.5.11]", "For hysterectomy with fibroids, counsel about the increased risk of serious complications such as haemorrhage or injury to other abdominal organs, and possible loss of ovarian function even if the ovaries are retained. [NG88 1.4.8, 1.4.9]"]},
             ] },
             { k: 'route', title: 'FERTILITY', lines: [
                 'Explain the fertility impact of each option before deciding; discuss loss of fertility openly for hysterectomy and ablation. [NG88 1.4.4]',
                 '{b:Myomectomy} and {b:uterine artery embolisation} may potentially retain fertility. [NG88 1.4.5]',
                 'Treatment effect may be limited when fibroids are substantially greater than {b:3 cm}. [NG88 1.5.15]',
+            ], more: [
+                {"h": "Keeping the uterus is not the same as preserving fertility", "lines": ["Ask separately about plans to conceive and a wish to retain the uterus. Explain the effect of each option on fertility, including the potential to retain fertility with myomectomy or embolisation. [NG88 1.4.2, 1.4.4, 1.4.5]", "After endometrial ablation, advise avoiding pregnancy and using effective contraception if needed; ablation is not contraception. [NG88 1.4.6]"]},
             ] },
             { k: 'final', lines: ['Individualise: her preferences, comorbidities, fibroid size, number and location, and pressure and pain symptoms. [NG88 1.5.1]'] },
         ],
@@ -2145,6 +2165,8 @@ var algos = [
                 '{c:PCOM thresholds in adults:} follicle number per ovary {b:20 or more}, or ovarian volume {b:10 ml} or more on older technology. [PCOS 2023 1.4.4, 1.4.5]',
                 '{c:Exclude other causes:} {b:TSH, prolactin, 17-hydroxyprogesterone} and FSH; with severe features consider Cushing\'s and androgen-producing tumours. [PCOS 2023]',
                 '{c:Ovulatory dysfunction can hide behind regular cycles:} if anovulation is suspected, check a {b:progesterone} level. [PCOS 2023]',
+            ], more: [
+                {"h": "AVOID A DIAGNOSIS FROM A SINGLE TEST", "lines": ["In adults with irregular cycles and hyperandrogenism, exclude alternative causes before diagnosing. Do not order both AMH and ultrasound to count the same ovarian feature. [PCOS 2023 sections 1.4–1.5]", "Rapid new or worsening virilisation merits assessment for another cause even if androgens are not strikingly raised. In adolescents use both ovulatory dysfunction and hyperandrogenism, not AMH or ultrasound. [PCOS 2023 sections 1.2, 1.4–1.5]"]},
             ] },
             { k: 'step', chip: 'SCREEN', sub: 'METABOLIC AND PSYCHOLOGICAL', lines: [
                 'The {b:75-g OGTT} is the most accurate glycaemic test at diagnosis, whatever her BMI; fasting glucose or HbA1c are markedly less accurate fallbacks. [PCOS 2023 1.9.9, 1.9.10]',
@@ -2152,6 +2174,8 @@ var algos = [
                 '{b:Lipid profile} at diagnosis for everyone; repeat by risk factors. [PCOS 2023 1.8.3]',
                 'Routinely screen for {b:depression and anxiety}; consider eating disorders at any weight. [PCOS 2023]',
                 '{c:Raised lifetime risks:} type 2 diabetes, cardiovascular disease, obstructive sleep apnoea, and endometrial hyperplasia and cancer. [PCOS 2023]',
+            ], more: [
+                {"h": "PLAN FOLLOW-UP BEYOND DIAGNOSIS", "lines": ["Check blood pressure and metabolic risk over time, even without higher BMI. At diagnosis offer a lipid profile and assess glycaemia, preferably with a 75 g OGTT. [PCOS 2023 sections 1.8–1.9]", "Ask about mood and symptoms of sleep apnoea, such as snoring with unrefreshing sleep or daytime sleepiness. Arrange further assessment when indicated. [PCOS 2023 sections 1.10, 2.2]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'CYCLES AND HYPERANDROGENISM', lines: [
                 '{b:Lifestyle for everyone}: healthy eating and regular activity; no one diet is superior, and benefits appear even without weight loss. [PCOS 2023]',
@@ -2160,12 +2184,16 @@ var algos = [
                 'Anti-androgens only with effective contraception, after at least {b:6 months} of COCP and/or cosmetic therapy. [PCOS 2023]',
                 'Laser or light therapy for hirsutism by experienced practitioners; inositol has limited evidence - prefer metformin for hirsutism and central adiposity. [PCOS 2023]',
                 '{c:Long-standing amenorrhoea:} protect the endometrium with the COCP or a progestogen; routine endometrial screening is {r:not} recommended. [PCOS 2023 1.11]',
+            ], more: [
+                {"h": "MATCH TREATMENT TO THE PERSON'S PRIORITY", "lines": ["Ask whether bleeding, hirsutism, fertility or metabolic health matters most now. Discuss medicine benefits, side effects and contraception where needed. [PCOS 2023 sections 2, 4]", "For long-standing untreated amenorrhoea, discuss cycle regulation or regular progestogen for endometrial protection instead of routinely screening asymptomatic people for endometrial cancer. [PCOS 2023 section 1.11]"]},
             ] },
             { k: 'route', title: 'FERTILITY', lines: [
-                '{c:Reassure:} pregnancy is often achieved naturally or with oral ovulation induction. Preconception: folate (higher dose if BMI over 30), weight, OGTT when planning pregnancy. [PCOS 2023]',
+                '{c:Reassure:} pregnancy is often achieved naturally or with oral ovulation induction. Preconception: discuss folic acid and metabolic health, and offer an OGTT when planning pregnancy or fertility treatment. Current UK NICE guidance does not recommend higher-dose folic acid for BMI alone. [PCOS 2023; NG247 1.1.4–6]',
                 '{g:Letrozole first line} for anovulatory infertility with no other infertility factors; metformin, clomiphene or combinations are less effective alternatives. [PCOS 2023]',
                 '{c:Second line:} low-dose {b:gonadotrophins} or {b:laparoscopic ovarian surgery} when clomiphene-resistant. [PCOS 2023]',
                 'IVF if first- and second-line treatment fails and there is no absolute IVF indication. [PCOS 2023]',
+            ], more: [
+                {"h": "CHECK FOR OTHER FACTORS BEFORE INDUCTION", "lines": ["If infertility is due to anovulation alone, letrozole is the preferred first-line ovulation induction. Do not start it if an existing pregnancy is possible. [PCOS 2023 section 5]", "Consider other fertility factors and when tubal assessment would change the plan; offer an OGTT when planning pregnancy or fertility treatment. [PCOS 2023 sections 1.9, 5]"]},
             ] },
             { k: 'final', lines: ['Individualise to her priorities: contraception, skin, weight, mood or fertility. Most PCOS medicines are off-label - explain the evidence, concerns and side effects. [PCOS 2023]'] },
         ],
@@ -2206,18 +2234,24 @@ var algos = [
                 '{c:Premenopausal:} {b:CA125 is not needed} when ultrasound clearly shows a simple cyst; a raised CA125 under {b:200 units/ml} usually means a benign cause (fibroids, endometriosis, infection). [GTG 62]',
                 'Under {b:40} with a complex mass: add {b:LDH, alpha-fetoprotein and hCG} to catch germ cell tumours. [GTG 62]',
                 'CT, MRI and PET-CT are {r:not} for initial evaluation; MRI is second line when ultrasound is indeterminate. [B] [GTG 34]',
+            ], more: [
+                {"h": "DOCUMENT THE MORPHOLOGY, NOT JUST SIZE", "lines": ["Record menopausal status, symptoms, lesion size, laterality and whether the lesion is unilocular, multilocular or solid. Add transabdominal views if a mass is beyond the transvaginal field. [GTG 34]", "In premenopausal acute pain consider urgent causes such as torsion, rupture or haemorrhage rather than applying the asymptomatic follow-up table. [GTG 62]"]},
             ] },
             { k: 'step', chip: 'RISK', sub: 'RMI I = U x M x CA125', lines: [
-                '{b:RMI I} is the validated triage: ultrasound score (multilocular, solid areas, metastases, ascites, bilateral - {b:1 point each}), menopausal status ({b:1 pre, 3 post}), times the CA125 value. [A] [GTG 34]',
+                '{b:RMI I} is the validated triage: ultrasound multiplier ({b:0} for no features, {b:1} for one, {b:3} for two or more; features: multilocular cysts, solid areas, metastases, ascites and bilateral lesions), menopausal status ({b:1 pre, 3 post}), times the CA125 value. [A] [GTG 34]',
                 'Threshold {b:200} (sensitivity 78%, specificity 87%); some centres accept 250. [A] [GTG 34]',
                 'RMI I {b:200 or more}: {g:CT abdomen and pelvis} and referral to the gynaecological oncology MDT. [B] [GTG 34]',
                 'Premenopausal CA125 over {b:200 units/ml}: discuss with a gynaecological oncologist. [GTG 62]',
+            ], more: [
+                {"h": "CHECK THE RMI MULTIPLIERS", "lines": ["For two or more ultrasound features use U=3. For example, postmenopausal with two features and CA125 of 30 gives 3 × 3 × 30 = 270. [GTG 34 appendix 1]", "CA125 alone does not rule out cancer. If findings suggest malignancy or symptoms persist, use the specialist pathway rather than a normal marker for reassurance. [GTG 34]"]},
             ] },
             { k: 'route', title: 'CONSERVATIVE', lines: [
                 'Postmenopausal, asymptomatic, simple, unilateral, unilocular {b:3 cm or less}: {g:no follow-up needed}. [GTG 34, updated Dec 2025]',
                 'Postmenopausal, simple cyst {b:over 3 up to 5 cm} with normal CA125: repeat ultrasound and CA125 in {b:4-6 months}; discharge after {g:1 year} if unchanged or smaller. [GTG 34]',
                 'Premenopausal, simple cyst under {b:50 mm}: likely physiological, resolves within {g:3 cycles} - no follow-up. [GTG 62]',
                 'Premenopausal, simple cyst {b:50-70 mm}: yearly ultrasound; over {b:70 mm}: MRI or surgery. [GTG 62]',
+            ], more: [
+                {"h": "LIMIT NO-FOLLOW-UP TO THE RIGHT CYST", "lines": ["The updated postmenopausal no-surveillance rule is for simple, unilateral, unilocular lesions of 3 cm or less, not for a symptomatic or complex mass. [GTG 34, Dec 2025 update]", "If surveillance is planned, compare morphology, size, symptoms and CA125 where applicable. A growing or persistent premenopausal cyst may no longer fit the functional-cyst pathway. [GTG 34; GTG 62]"]},
             ] },
             { k: 'route', title: 'SURGICAL', lines: [
                 'Symptomatic cysts, or {a:suspicious} or persistent complex masses: surgical evaluation. [GTG 34]',
@@ -2225,6 +2259,8 @@ var algos = [
                 'Postmenopausal laparoscopic surgery means {b:bilateral salpingo-oophorectomy}, not cystectomy; counsel that staging laparotomy follows if malignancy is found. [C] [GTG 34]',
                 'Cyst {g:aspiration is not recommended} in postmenopausal women, except symptom control in advanced malignancy. [B] [GTG 34]',
                 'Remove the specimen in a {b:retrieval bag} without spillage. [B] [GTG 34]',
+            ], more: [
+                {"h": "COUNSEL ON REFERRAL AND SURGERY", "lines": ["Use malignancy risk, symptoms and fitness to decide where and how to operate. Suspicious postmenopausal masses need gynaecological oncology input. [GTG 34]", "If laparoscopic surgery is planned in a low-risk postmenopausal case, discuss salpingo-oophorectomy rather than drainage, avoiding spill, and the possibility of further staging if cancer is found. [GTG 34]"]},
             ] },
             { k: 'final', lines: ['Low-risk cysts can stay with the general gynaecologist; higher-risk women belong in a cancer centre with a gynaecological oncologist. [D] [GTG 34]'] },
         ],
@@ -2237,7 +2273,7 @@ var algos = [
         walk: [
             { q: 'Premenopausal or postmenopausal?', sub: 'Acute pain at any age: think torsion, rupture or haemorrhage first. [GTG 34]', yes: 1, no: 2 },
             { q: 'Ultrasound shows a simple cyst?', sub: 'Premenopausal CA125 is not needed for a clear simple cyst. [GTG 62]', yes: 3, no: 4 },
-            { q: 'CA125 and TVUS: calculate RMI I', sub: 'RMI I = ultrasound score x menopausal status x CA125; threshold 200. [A] [GTG 34]', yes: 5, no: 6 },
+            { q: 'CA125 and TVUS: calculate RMI I', sub: 'RMI I = ultrasound multiplier (0, 1 or 3) x menopausal factor x CA125. [GTG 34]', yes: 5, no: 6 },
             { q: 'Under 50 mm?', sub: 'Simple premenopausal cysts are usually physiological and resolve within 3 cycles. [GTG 62]', yes: 7, no: 8 },
             { q: 'Complex mass and under 40?', sub: 'Add LDH, alpha-fetoprotein and hCG for germ cell tumours. [GTG 62]', yes: 9, no: 10 },
             { q: 'RMI I 200 or more?', sub: 'Sensitivity 78%, specificity 87% at this threshold. [A] [GTG 34]', yes: 11, no: 12 },
@@ -2256,7 +2292,7 @@ var algos = [
         quiz: { q: 'A 58-year-old has an asymptomatic simple unilocular 2.5 cm cyst found on a CT done for another reason. What follow-up does she need?', opts: ['Repeat ultrasound in 4-6 months', 'CA125 now and yearly ultrasound', 'No follow-up', 'Laparoscopic bilateral salpingo-oophorectomy'], a: 2, why: 'Postmenopausal simple, unilateral, unilocular cysts of 3 cm or less do not require follow-up. [GTG 34, updated Dec 2025]', ref: 'RCOG GTG 34' },
         pearls: [
             '{c:Postmenopausal first tests:} {b:CA125 + TVUS}. [A] [GTG 34]',
-            'RMI I = U x M x CA125; {b:200} triggers CT and oncology MDT. [A] [GTG 34]',
+            'RMI I = U x M x CA125; U is {b:0, 1 or 3}, not the raw feature count. GTG 34 uses {b:200} for CT and oncology MDT. [GTG 34]',
             'Simple postmenopausal cysts {b:3 cm or less}: no follow-up. [GTG 34, 2025 update]',
             'Premenopausal simple cysts under {b:50 mm}: physiological, no follow-up. [GTG 62]',
         ],
@@ -2382,29 +2418,37 @@ var algos = [
                 '{c:At booking:} ask about previous chickenpox or shingles or varicella vaccination. [GTG 13, updated 2024]',
                 '{c:No history or known seronegative:} avoid contact with chickenpox and shingles, and report any exposure without delay. [GTG 13]',
                 '{c:Significant exposure, uncertain or no history (or from a tropical or subtropical country):} test {b:VZV IgG}; at least {g:80%} will be immune and can be reassured. [GTG 13]',
+            ], more: [
+                {"h": "Establish the exposure and susceptibility separately", "lines": ["Ask about date, duration and proximity of contact. Household contact, face-to-face contact or at least 15 minutes in the same small room can be significant if the index case was infectious. [UKHSA PEP B2]", "A history of chickenpox or shingles or two documented vaccine doses generally means no testing or prophylaxis, unless immunosuppressed. If immunity is uncertain after significant exposure, arrange urgent serology; an available booking sample can be used. [UKHSA PEP B3, D2]"]},
             ] },
             { k: 'route', title: 'EXPOSED AND NOT IMMUNE (VZV IgG NEGATIVE)', lines: [
                 '{c:Post-exposure prophylaxis, first choice:} oral {b:aciclovir} (or valaciclovir) from {g:day 7 to 14} after exposure. [GTG 13 + UKHSA, updated 2024]',
-                '{c:Antivirals contraindicated:} {b:VZIG}, effective up to {b:10 days} after contact. [GTG 13, updated 2024]',
-                '{c:Potentially infectious:} from day {b:8 to 21} after exposure without VZIG, or day {b:8 to 28} with VZIG. [GTG 13]',
-                '{c:Further exposure:} a second antiviral course from 7 days after the new exposure; VZIG can be repeated if {g:3 weeks} or more since the last dose. [GTG 13]',
+                '{c:Oral antivirals contraindicated:} discuss urgently with virology or UKHSA. The former UK IM VZIG product is no longer available; consider normal IVIG after antibody assessment under current UKHSA guidance. [UKHSA PEP C3, D2]',
+                '{c:Infection control:} agree the exposure precautions and monitoring period with the local infection prevention team. Report any rash immediately even if prophylaxis was taken. [GTG 13, UKHSA PEP]',
+                '{c:Further exposure:} reassess; if there was no symptomatic infection, repeat VZV antibody testing on a fresh sample and prescribe a second antiviral course from day 7 of the new exposure if indicated. [UKHSA PEP D2]',
                 '{c:Postpartum:} offer varicella vaccination to seronegative women; safe while breastfeeding. [GTG 13]',
+            ], more: [
+                {"h": "Confirm the date before planning PEP", "lines": ["For a household exposure, count from rash onset in the index case; for repeated non-household exposure use first contact, or the contact date if there was only one. If presenting after day 7, UKHSA allows starting the course up to day 14 when needed. [UKHSA PEP D2]", "After another exposure, reassess rather than assuming a completed antiviral course still protects. Ask her to report a new rash promptly even if PEP was given. [UKHSA PEP D2; GTG 13 section 4]"]},
             ] },
             { k: 'route', title: 'SHE DEVELOPS CHICKENPOX', lines: [
                 '{c:Isolate:} keep away from other pregnant women and neonates until lesions crust, usually about {g:5 days} after the rash onset; notify early if a rash develops. [GTG 13]',
                 '{c:Oral aciclovir} if she presents within {b:24 hours} of rash onset and is {b:20+0} weeks or beyond; consider it before 20 weeks too. [GTG 13]',
                 '{c:Severe chickenpox:} {b:IV aciclovir}. {r:VZIG has no benefit once the rash has developed.} [GTG 13]',
                 '{c:Respiratory symptoms or any deterioration:} immediate hospital referral; high-risk women (smokers, chronic lung disease, immunosuppressed, later gestation) warrant hospital assessment by an MDT including obstetrics, virology and neonatology, nursed in isolation. [GTG 13]',
+            ], more: [
+                {"h": "Recognise severe disease", "lines": ["Breathing symptoms, neurological symptoms, bleeding or a haemorrhagic rash, or a dense rash with mucosal involvement can indicate severe disease; arrange urgent hospital assessment. [GTG 13 section 5.3]", "Arrange assessment away from susceptible pregnant people and newborns. Consider hospital assessment for high-risk patients even before complications develop. [GTG 13 section 5.3]"]},
             ] },
             { k: 'route', title: 'RISKS TO THE BABY', lines: [
                 '{c:First 28 weeks:} small risk of {b:fetal varicella syndrome} - refer to fetal medicine at {g:16-20 weeks} or 5 weeks after infection for detailed ultrasound; amniocentesis only after lesions have healed. [GTG 13]',
                 '{c:Last 4 weeks:} significant risk of neonatal varicella; avoid a planned birth for at least {b:7 days} after rash onset when continuing is safe, to allow antibody transfer. [GTG 13]',
                 '{c:Every birth:} inform the neonatologist; encourage breastfeeding if she is well enough. [GTG 13]',
                 '{c:Shingles in pregnancy:} no fetal risk from reactivation - no specific fetal intervention needed. [GTG 13]',
+            ], more: [
+                {"h": "Separate fetal testing from neonatal prophylaxis", "lines": ["Counsel that a positive amniotic-fluid PCR does not reliably predict fetal damage. If considering amniocentesis with fetal medicine, discuss benefit and limitations and wait until maternal lesions heal. [GTG 13 section 6.2]", "Maternal chickenpox from seven days before to seven days after birth requires prompt neonatal review. UKHSA Group 1 guidance combines antiviral prophylaxis with IV varicella immunoglobulin or IVIG; see the neonatal pathway. [UKHSA PEP D3]"]},
             ] },
             { k: 'final', lines: ['First-trimester chickenpox does not appear to raise the risk of miscarriage - reassure. [GTG 13]'] },
         ],
-        trap: '{r:VZIG is post-exposure prophylaxis, not treatment.} Once the rash has appeared it has no benefit; the 2024 update makes oral aciclovir days 7-14 the first-choice PEP, with VZIG reserved for when antivirals are contraindicated. [GTG 13, updated 2024]',
+        trap: '{r:A new rash needs treatment assessment, not a PEP regimen.} Oral antivirals are first choice for PEP; if they cannot be used, check the current UKHSA immunoglobulin pathway. [GTG 13, UKHSA PEP]',
         flags: [
             'Respiratory symptoms in a pregnant woman with chickenpox: {r:immediate hospital referral} - varicella pneumonia is the killer. [GTG 13]',
             'Smokers, chronic lung disease, immunosuppression, steroids: higher risk of severe disease - lower threshold for hospital assessment. [GTG 13]',
@@ -2415,15 +2459,15 @@ var algos = [
             { q: 'Is she immune?', sub: 'Definite past chickenpox or shingles, or two vaccine doses: immune. Doubt or no history: test VZV IgG. [GTG 13]', yes: 3, no: 4 },
             { q: 'How severe, and what gestation?', sub: 'Isolate from pregnant women and neonates until lesions crust, about 5 days. [GTG 13]', yes: 5, no: 6 },
             { end: 'Reassure: no prophylaxis needed. [GTG 13]', tone: 'green' },
-            { end: 'PEP first choice: oral aciclovir (or valaciclovir) day 7 to 14 after exposure; VZIG within 10 days only if antivirals contraindicated. Potentially infectious day 8-21 (8-28 with VZIG). [GTG 13, updated 2024]', tone: 'blue' },
+            { end: 'PEP first choice: oral aciclovir (or valaciclovir) day 7 to 14 after exposure; If oral antivirals are contraindicated, urgently discuss antibody assessment and the IVIG pathway with virology or UKHSA. [UKHSA PEP C3, D2]', tone: 'blue' },
             { end: 'Severe chickenpox or respiratory symptoms: IV aciclovir, immediate hospital referral, MDT care in isolation. [GTG 13]', tone: 'red' },
             { q: '20+0 weeks or beyond, and within 24 hours of rash onset?', sub: 'Aciclovir is not licensed in pregnancy but can be prescribed in her best interest. [GTG 13]', yes: 7, no: 8 },
             { end: 'Oral aciclovir. Refer to fetal medicine at 16-20 weeks or 5 weeks after infection; if in the last 4 weeks, delay planned birth 7 days after rash onset when safe and inform the neonatologist. [GTG 13]', tone: 'amber' },
             { end: 'Symptomatic care and hygiene; consider aciclovir before 20 weeks. Fetal medicine referral if infection in the first 28 weeks. VZIG has no benefit once the rash is out. [GTG 13]', tone: 'teal' },
         ],
-        quiz: { q: 'A seronegative woman at 24 weeks had a significant chickenpox exposure 3 days ago. What is the recommended first-choice post-exposure prophylaxis?', opts: ['VZIG immediately', 'Oral aciclovir from day 7 to 14 after exposure', 'Varicella vaccination now', 'Reassurance only'], a: 1, why: 'The 2024 update makes oral aciclovir (or valaciclovir) from day 7 to 14 the first-choice PEP; VZIG is for when antivirals are contraindicated. [GTG 13 + UKHSA]', ref: 'RCOG GTG 13' },
+        quiz: { q: 'A seronegative woman at 24 weeks had a significant chickenpox exposure 3 days ago. What is the recommended first-choice post-exposure prophylaxis?', opts: ['VZIG immediately', 'Oral aciclovir from day 7 to 14 after exposure', 'Varicella vaccination now', 'Reassurance only'], a: 1, why: 'Oral aciclovir or valaciclovir is the first-choice PEP. If oral antivirals are contraindicated, consult the current UKHSA immunoglobulin pathway. [GTG 13; UKHSA PEP D2]', ref: 'RCOG GTG 13' },
         pearls: [
-            '{c:Exposed + non-immune:} {b:aciclovir day 7-14} first; VZIG within {b:10 days} if antivirals contraindicated. [GTG 13]',
+            '{c:Exposed + non-immune:} {b:aciclovir day 7-14} first; seek specialist advice if oral antivirals are contraindicated. [UKHSA PEP D2]',
             '{c:Rash at 20+ weeks:} oral aciclovir within {b:24 h} of onset. [GTG 13]',
             '{c:Under 28 weeks:} fetal varicella syndrome risk - fetal medicine referral. [GTG 13]',
             '{c:Last 4 weeks:} neonatal varicella - delay planned birth {b:7 days} if safe. [GTG 13]',
@@ -2440,29 +2484,41 @@ var algos = [
                 '{c:Previous baby with GBS disease} (early- or late-onset): offer IAP {g:regardless of current carrier status}. [GTG 36]',
                 '{c:GBS found this pregnancy} (bacteriuria, incidental swab or intentional testing): offer IAP in labour. [GTG 36]',
                 '{c:Confirmed preterm labour:} offer IAP. [GTG 36]',
+            ], more: [
+                {"h": "Plan access to IV antibiotics before labour", "lines": ["If intrapartum antibiotics are likely to be needed, discuss where an IV infusion can be given promptly. Some home or midwifery-led settings cannot provide it. [RCOG GBS patient guidance]", "Antibiotics in labour lower early-onset risk; they do not prevent late-onset GBS. Teach families what changes in breathing, feeding or responsiveness need urgent review. [RCOG GBS patient guidance]"]},
             ] },
             { k: 'route', title: 'PREVIOUS PREGNANCY GBS-POSITIVE, BABY UNAFFECTED', lines: [
                 '{c:Likelihood of carriage this pregnancy:} about {b:50%}. [GTG 36]',
                 '{c:Options:} discuss IAP directly, or test at {b:35-37 weeks} ({g:32-34 weeks for twins}, 3-5 weeks before expected delivery) and give IAP if still positive. [GTG 36]',
                 '{c:Swab technique:} lower vaginal plus anorectal, non-nutrient transport medium, enriched culture, request marked "for GBS". [GTG 36]',
+            ], more: [
+                {"h": "Make the previous history specific", "lines": ["Previous carriage with an unaffected baby is different from a previous infant with invasive GBS. In the former, current-pregnancy testing can guide the choice; in the latter, offer intrapartum prophylaxis regardless of current carriage. [GTG 36; RCOG GBS patient guidance]", "Under NICE NG195, for the previous-carriage exception, use a negative current rectovaginal enrichment culture or PCR from 35–37 weeks or 3–5 weeks before expected delivery. [NG195 1.6.1]"]},
             ] },
             { k: 'route', title: 'GBS THIS PREGNANCY', lines: [
                 '{c:Bacteriuria} (growth over {b:10^5} cfu/ml): treat at diagnosis {b:and} give IAP in labour. [GTG 36]',
                 '{c:Vaginal or rectal carriage:} {r:no antenatal treatment} - it does not eradicate carriage; intrapartum prophylaxis is what protects the baby. [GTG 36]',
+            ], more: [
+                {"h": "Explain why timing differs by finding", "lines": ["Urinary infection needs treatment when diagnosed; intrapartum prophylaxis is a separate step for early-onset neonatal prevention. [GTG 36; RCOG GBS patient guidance]", "A positive vaginal or rectal swab without infection is carriage, for which antenatal antibiotics do not reduce early-onset GBS risk. Explain the plan for labour instead. [GTG 36; RCOG GBS patient guidance]"]},
             ] },
             { k: 'route', title: 'RUPTURE OF MEMBRANES AT TERM', lines: [
                 '{c:Known carrier:} offer immediate IAP and induce labour as soon as reasonably possible. [GTG 36]',
                 '{c:Status negative or unknown:} induce immediately or manage expectantly up to {b:24 hours}, then induce. [GTG 36]',
+            ], more: [
+                {"h": "Know when the expectant option does not apply", "lines": ["With term PROM and current-pregnancy GBS positivity or a previous baby with GBS infection, offer immediate induction. If caesarean was already planned, offer caesarean birth instead. [NG235 1.7.11]", "Distinguish GBS prophylaxis from routine caesarean surgical prophylaxis: no GBS-specific antibiotics are needed for planned caesarean if there is no labour and membranes are intact. [GTG 36; RCOG GBS patient guidance]"]},
             ] },
             { k: 'route', title: 'PRETERM', lines: [
                 '{c:Confirmed preterm labour or induced:} give IAP; do not test for carriage. [GTG 36]',
                 '{c:Below 34+0 with colonisation:} prematurity risks outweigh infection risks; beyond {b:34+0} in known carriers, IAP may help to expedite. [GTG 36]',
+            ], more: [
+                {"h": "Distinguish preterm labour from preterm PROM", "lines": ["In confirmed preterm labour give intrapartum antibiotics without waiting for a screening result. If membranes rupture preterm without labour, use the PPROM pathway rather than assuming the same timing of antibiotics or birth. [GTG 36; NICE NG195 1.6.1 and NG25]", "For prolonged PPROM between 34 and 37 weeks with current-pregnancy GBS colonisation, bacteriuria or infection, NICE recommends offering immediate birth. [NG195 1.7.1]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'IAP REGIMEN', lines: [
                 '{c:First line:} IV {b:benzylpenicillin 3 g} as soon as possible after labour starts, then {b:1.5 g 4-hourly} until delivery. [GTG 36]',
                 '{c:Penicillin allergy, not severe:} cephalosporin (e.g. cefuroxime 1.5 g then 750 mg 8-hourly); {c:severe allergy:} {b:vancomycin}. [GTG 36]',
                 '{c:Pyrexia in labour} ({r:38C or more}): broad-spectrum antibiotics covering GBS per local sensitivities (e.g. IV amoxicillin 2 g 6-hourly; cefuroxime if non-anaphylactic penicillin allergy). [GTG 36]',
                 '{c:Declines IAP:} observe the baby very closely for {b:12 hours} and discourage very early discharge. [GTG 36]',
+            ], more: [
+                {"h": "Handover to the neonatal team", "lines": ["Record the antibiotic, timing and neonatal risk factors at handover. If prophylaxis is incomplete, use the neonatal early-onset risk assessment for clinical signs or other risk factors. [RCOG GBS patient guidance; NG195 1.10.3]", "If maternal chorioamnionitis is suspected, use the guideline treatment table rather than a GBS prophylaxis-only regimen. [NG195 1.6.2 table 1, 1.6.4]"]},
             ] },
             { k: 'final', lines: ['{c:Not needed:} no GBS-specific prophylaxis for a planned caesarean with intact membranes and no labour; induction method and membrane sweeps are unaffected by carriage; water birth is fine with IAP; near-patient PCR testing at labour onset is not recommended. [GTG 36]'] },
         ],
@@ -2501,16 +2557,22 @@ var algos = [
                 '{c:BMI over 50 alone:} not an indication for planned caesarean. [NG192 1.2.22]',
                 '{c:Placenta praevia} (minor or major): offer caesarean; praevia or low-lying placenta with a uterine scar: colour Doppler for accreta, MRI to complement, plan in a specialist centre. [NG192 1.2.6, 1.2.7, 1.2.9, 1.2.12]',
                 '{c:Breech after 36+0:} offer external cephalic version unless contraindicated; scan as late as possible before a planned caesarean for breech. [NG192 1.2.1, 1.2.2]',
+            ], more: [
+                {"h": "Suspected placenta accreta spectrum", "lines": ["If placenta praevia or a low-lying placenta is found at the 20-week scan in someone with a uterine scar, arrange expert greyscale ultrasound with colour Doppler at around {g:28 weeks}, no later than {g:29 weeks}. [NG192 1.2.7]", "Refer suspected accreta to a specialist centre. MRI can help map invasion for surgical planning, particularly with a posterior placenta, rather than serving as a routine confirmatory test. [NG192 1.2.8, 1.2.9 and rationale]"]},
             ] },
             { k: 'route', title: 'MATERNAL REQUEST, NO MEDICAL INDICATION', lines: [
                 '{c:First:} explore the reasons, give balanced information, discuss alternatives, offer senior review. [NG192 1.2.26]',
                 '{c:Tokophobia or severe anxiety:} offer perinatal mental health support. [NG192 1.2.28]',
                 '{c:Still requests after informed discussion:} {g:support her choice}, within her own obstetric unit. [NG192 1.2.30, 1.2.31]',
+            ], more: [
+                {"h": "Support and document the decision", "lines": ["Record the discussion, comparative benefits and risks, the decision and what mattered to the woman, including if she declines a caesarean that has been offered. [NG192 1.2.23–1.2.27]", "For severe anxiety or tokophobia, arrange for the perinatal mental health professional to be able to visit the planned place of birth with her antenatally. [NG192 1.2.28, 1.2.29]"]},
             ] },
             { k: 'route', title: 'MATERNAL INFECTIONS AND MODE OF BIRTH', lines: [
                 '{c:Hepatitis B or hepatitis C alone:} do not offer planned caesarean. [NG192 1.2.17, 1.2.18]',
                 '{c:Hepatitis C with HIV co-infection:} offer planned caesarean. [NG192 1.2.19]',
                 '{c:Primary genital HSV in the third trimester:} offer planned caesarean; not routinely for recurrent HSV. [NG192 1.2.20, 1.2.21]',
+            ], more: [
+                {"h": "Separate infection indications from theatre precautions", "lines": ["For known HIV, use the specialist pregnancy HIV pathway to plan mode of birth; do not extrapolate the hepatitis B or C monoinfection recommendations. [NG192 section 1.2, Mother-to-child transmission of maternal infections]", "For known HIV and caesarean, wear double gloves and follow standard safe surgical practice to reduce occupational transmission risk. [NG192 1.4.26, 1.4.27]"]},
             ] },
             { k: 'step', chip: 'TIME', sub: 'URGENCY CATEGORIES', lines: [
                 '{c:Planned caesarean:} not routinely before {b:39 weeks} - respiratory morbidity. [NG192 1.4.1]',
@@ -2518,12 +2580,16 @@ var algos = [
                 '{c:Category 2, compromise not immediately life-threatening:} in most situations within {r:75 minutes}. [NG192 1.4.4]',
                 '{c:Category 3} early birth without compromise; {c:category 4} timed to suit. Rapid birth can be harmful in some circumstances. [NG192 1.4.2]',
                 '{c:APH, abruption or praevia:} deliver in a unit with on-site blood transfusion. [NG192 1.4.8]',
+            ], more: [
+                {"h": "Communicate urgency and prepare selectively", "lines": ["Document the urgency category so theatre, anaesthetics and neonatal staff work to the same priority. Examples of category 1 include suspected uterine rupture, major abruption, cord prolapse or persistent fetal bradycardia. [NG192 1.4.2]", "Routine preoperative tests are FBC, blood group and antibody screen with serum saved. Crossmatch, clotting tests and repeat placental localisation ultrasound are not routine; known or suspected accreta requires specific blood-product planning. [NG192 1.4.6–1.4.8, 1.2.12]"]},
             ] },
             { k: 'step', chip: 'OPERATE', sub: 'ANAESTHESIA AND TECHNIQUE', lines: [
                 '{c:Anaesthesia:} regional in preference to general, including placenta praevia; induce in theatre; left lateral tilt up to 15 degrees. [NG192 1.4.11, 1.4.12, 1.4.13]',
                 '{c:Spinal:} prophylactic {b:phenylephrine} infusion from just after the spinal; ephedrine boluses for hypotension; IV crystalloid co-loading. [NG192 1.4.14, 1.4.15, 1.4.16]',
                 '{c:Before:} antacids plus an H2 blocker or PPI, and antiemetics; indwelling catheter with regional anaesthesia. [NG192 1.4.18, 1.4.9]',
                 '{c:Technique:} alcohol-based chlorhexidine skin prep; aqueous povidone-iodine vaginal prep if membranes ruptured; low transverse straight skin incision, layers opened bluntly. [NG192 1.4.24, 1.4.25, 1.4.28]',
+            ], more: [
+                {"h": "Reduce infection and select closure deliberately", "lines": ["Give prophylactic antibiotics before skin incision; choose cover for endometritis, urinary tract and wound infections. Do not use co-amoxiclav for this pre-incision prophylaxis. [NG192 1.4.43–1.4.45]", "For routine placental removal use controlled cord traction, not manual removal, to reduce endometritis. Repair the uterus intraperitoneally; choose single- or double-layer uterine closure by clinical circumstances. [NG192 1.4.34–1.4.36]"]},
             ] },
             { k: 'step', chip: 'RECOVER', sub: 'ANALGESIA AND AFTERCARE', lines: [
                 '{c:Neuraxial:} intrathecal {b:diamorphine up to 300 micrograms} (epidural up to 3 mg); if unavailable, preservative-free morphine 100 micrograms plus fentanyl 15 micrograms. [NG192 1.6.11, 1.6.12]',
@@ -2531,6 +2597,8 @@ var algos = [
                 '{c:Catheter:} remove once mobile after regional anaesthesia, no sooner than {b:12 hours} after the last top-up; eat and drink normally if well. [NG192 1.6.28, 1.6.29]',
                 '{c:Recovering well, afebrile, uncomplicated:} offer discharge after {g:24 hours} with home follow-up. [NG192 1.6.32]',
                 '{c:BMI 35 or more:} consider negative pressure wound therapy. [NG192 1.7.2]',
+            ], more: [
+                {"h": "Early observations and newborn support", "lines": ["After general anaesthesia provide continuous 1:1 observation by someone with airway skills until airway control, haemodynamic stability and communication are restored, then observations every 30 minutes for 2 hours. Review medically and increase monitoring if unstable or otherwise high risk. [NG192 1.6.2, 1.6.3]", "After spinal or epidural anaesthesia maintain continuous 1:1 observation until haemodynamically stable. Provide early skin-to-skin and help start breastfeeding as soon as possible if she wishes. [NG192 1.6.4, 1.5.3, 1.5.4]"]},
             ] },
             { k: 'final', lines: ['After caesarean she is not at increased risk of depression, post-traumatic stress, dyspareunia, faecal incontinence or breastfeeding difficulties; after an unplanned caesarean, offer the chance to discuss why it happened; driving, lifting, exercise and sex can resume when she feels recovered. [NG192 1.7.8]'] },
         ],
@@ -2567,23 +2635,33 @@ var algos = [
                 '{c:Benefit:} perinatal death RR {b:0.85}, neonatal death RR {b:0.78}, RDS RR {b:0.71}; probably less intraventricular haemorrhage and developmental delay. [GTG 74, A]',
                 '{c:Timing:} greatest benefit when the first dose is within {b:48 hours} before birth - but give steroids even if birth is expected within 24 hours. [GTG 74, D]',
                 '{c:PPROM:} offer steroids - they reduce neonatal death, and multiple courses were not linked to more neonatal sepsis or chorioamnionitis. [GTG 74, A]',
+            ], more: [
+                {"h": "USE A REALISTIC BIRTH WINDOW", "lines": ["Target a course to actual risk of preterm birth, including P-PROM or a planned early birth. GTG 74 offers at 24+0–34+6 for imminent birth; NICE offers at 24+0–33+6 and considers at 34+0–35+6. [GTG 74; NG25 1.9.2–3]", "At 22+0–23+6, discuss the individual circumstances with the woman and multidisciplinary team. If otherwise indicated, give the first dose even when birth is expected within 24 hours; do not delay necessary birth. [NG25 1.9.1; GTG 74]"]},
             ] },
             { k: 'route', title: 'LATE PRETERM, 35+0 TO 36+6', lines: [
                 '{c:Weigh risks and benefits:} less respiratory support in the first 72 hours (11.6% vs 14.4%) but {r:more neonatal hypoglycaemia} (24% vs 15%). [GTG 74, D]',
+            ], more: [
+                {"h": "EXPLAIN THE LATE-PRETERM TRADE-OFF", "lines": ["Explain the possible reduction in short-term breathing support and the greater chance of neonatal hypoglycaemia. Do not promise the same benefit as at earlier gestations. [GTG 74]", "Check the actual likelihood of birth and discuss glucose monitoring with the neonatal team if steroids are given. NICE's consider range ends at 35+6. [GTG 74; NG25 1.9.3]"]},
             ] },
             { k: 'route', title: 'PLANNED CAESAREAN, 37+0 TO 38+6', lines: [
                 '{c:Planned caesarean:} not routinely before {b:39+0}. [NICE]',
                 '{c:If earlier:} informed discussion - steroids probably reduce NNU admission for respiratory morbidity ({g:5.1% to 2.3%}), the effect on RDS and TTN is uncertain, and there are potential harms (neonatal hypoglycaemia, possible developmental delay). [GTG 74, B]',
+            ], more: [
+                {"h": "DECIDE WHY BIRTH IS EARLY FIRST", "lines": ["If there is no clinical reason to deliver early, follow the usual 39-week timing rather than giving steroids to compensate for an earlier date. [GTG 74; NG192]", "If a caesarean is needed at 37+0–38+6, discuss possible fewer respiratory admissions, uncertain effect on specific breathing problems and potential harms including low newborn glucose. [GTG 74]"]},
             ] },
             { k: 'step', chip: 'DOSE', sub: 'REGIMEN', lines: [
                 '{c:UK first line:} {b:dexamethasone} phosphate 24 mg IM in total - either {b:12 mg x2} 24 hours apart or {b:6 mg x4} 12 hours apart; dexamethasone beat betamethasone for intraventricular haemorrhage in subgroup analysis. [GTG 74, B]',
                 '{c:Alternative:} betamethasone sodium phosphate and acetate mix 12 mg IM x2, 24 hours apart; the UK betamethasone phosphate formulation has different pharmacokinetics and little trial evidence. [GTG 74, B and GPP]',
-                '{c:Rescue course:} if she is still at imminent risk {b:7 days} after a course, a further course may reduce neonatal respiratory support - discuss the uncertainty. [GTG 74, B]',
+                '{c:Single repeat course (NICE):} consider only below {b:34+0} if the first course was more than {b:7 days} ago and birth risk is very high in the next {b:48 hours}. Consider possible effects on fetal growth below 30+0 or with suspected growth restriction. Maximum two courses. [NG25 1.9.4–5]',
+            ], more: [
+                {"h": "CHECK THE RECORD BEFORE REPEATING", "lines": ["Record the time and drug for each dose, including when care transfers. A possible benefit from a first partial course does not justify delaying indicated birth. [GTG 74]", "For a repeat course, verify prior dates, gestation and likelihood of birth within 48 hours. Below 30+0 or with suspected growth restriction, consider the possible effect on fetal growth. [NG25 1.9.4–5]"]},
             ] },
             { k: 'route', title: 'SPECIAL GROUPS', lines: [
                 '{c:Twins and triplets:} offer {b:targeted} steroids for anticipated early birth, as for singletons - not routine untargeted single or repeat courses. [GTG 74, D; NG137]',
                 '{c:Diabetes:} not an absolute contraindication - give additional insulin by an agreed protocol with close monitoring; maternal glucose can stay raised for up to {b:5 days}. [GTG 74, D]',
                 '{c:Term caesarean with diabetes:} steroids increase neonatal hypoglycaemia. [GTG 74, C]',
+            ], more: [
+                {"h": "PLAN FOR MATERNAL AND NEWBORN GLUCOSE", "lines": ["Agree monitoring and any insulin adjustment with the diabetes team. Tell the woman who will review high readings after the course or after transfer. [GTG 74; NG25 1.9.7]", "Keep use targeted in twins and triplets. Anticipated early birth, rather than multiple pregnancy alone, is the reason to offer a course. [GTG 74]"]},
             ] },
             { k: 'final', lines: ['Steroids help the baby, not the mother - no direct maternal benefit was shown. Give the first dose as soon as preterm birth is anticipated and complete the course on schedule. [GTG 74]'] },
         ],
@@ -2595,18 +2673,20 @@ var algos = [
         walk: [
             { q: 'Is preterm birth imminent between 24+0 and 34+6?', sub: 'Established preterm labour, PPROM or planned preterm birth. [GTG 74, A]', yes: 3, no: 1 },
             { q: 'Late preterm, 35+0 to 36+6?', sub: 'Balance: less respiratory support versus more neonatal hypoglycaemia. [GTG 74, D]', yes: 4, no: 2 },
-            { q: 'Planned caesarean at 37+0 to 38+6?', sub: 'Planned caesarean should not routinely be before 39+0. [NICE]', yes: 5, no: 6 },
+            { q: 'Planned caesarean at 37+0 to 38+6?', sub: 'Planned caesarean should not routinely be before 39+0. [NICE]', yes: 5, no: 7 },
             { end: 'Give dexamethasone 12 mg IM x2, 24 h apart (or 6 mg x4, 12 h apart). Do not delay an indicated birth to complete the course. [GTG 74, B and GPP]', tone: 'blue' },
             { end: 'Individual decision with the parents. Diabetes: extra insulin by protocol, monitoring up to 5 days. [GTG 74, D]', tone: 'amber' },
             { end: 'Informed discussion: probably fewer NNU admissions for respiratory morbidity, uncertain effect on RDS and TTN, possible harms. [GTG 74, B]', tone: 'teal' },
-            { end: 'No steroids indicated. Multiples: targeted courses only, as for singletons. Still at imminent risk 7 days after a course: consider a rescue course. [GTG 74, D and B]', tone: 'green' },
+            { end: 'No routine course in this pathway. If already treated, review the single repeat-course criteria in the dose panel. [NG25 1.9.4–5; GTG 74]', tone: 'green' },
+            { q: '22+0 to 23+6 with suspected or established preterm labour, planned preterm birth or P-PROM?', sub: 'Start the multidisciplinary periviability discussion. [NG25 1.9.1]', yes: 8, no: 6 },
+            { end: 'Discuss steroids in the individual circumstances with the woman and the multidisciplinary team. [NG25 1.9.1]', tone: 'amber' },
         ],
         quiz: { q: 'A woman at 29+0 is in established preterm labour and birth is expected within 12 hours. What is the right call on steroids?', opts: ['Too late for any benefit', 'Give the first dose now - benefit even within 24 hours', 'Delay the birth to complete the course', 'Steroids only help after 34 weeks'], a: 1, why: 'Give steroids even when birth is expected within 24 hours of the first dose, and never delay an indicated birth to complete the course. [GTG 74, D and GPP]', ref: 'RCOG GTG 74' },
         pearls: [
             '{c:24+0 to 34+6, imminent birth:} offer a course - perinatal death RR {b:0.85}, RDS RR {b:0.71}. [GTG 74, A]',
             '{c:Regimen:} dexamethasone {b:12 mg IM x2}, 24 hours apart. [GTG 74, B]',
             '{c:Never delay} an indicated birth to finish the course. [GTG 74, GPP]',
-            '{c:Rescue:} a further course if still at imminent risk after {b:7 days}. [GTG 74, B]',
+            '{c:Repeat:} below {b:34+0}, over {b:7 days} since the first course and very high risk of birth within {b:48 hours}; maximum two courses. [NG25 1.9.4–5]',
         ],
     },
     {
@@ -2617,62 +2697,74 @@ var algos = [
             { k: 'step', chip: 'CLASSIFY', sub: 'THREE INDICATIONS', lines: [
                 '{c:History-indicated:} planned at {b:11-14 weeks} for obstetric history. [GTG 75]',
                 '{c:Ultrasound-indicated:} for cervical shortening on transvaginal scan; surveillance usually runs {b:14-24 weeks}. [GTG 75]',
-                '{c:Emergency (examination-indicated):} salvage for a dilated cervix with exposed membranes. [GTG 75]',
+                '{c:Emergency (examination-indicated):} consider at {b:16+0 to 27+6} when the cervix is dilated and membranes are exposed and intact. Do not offer with infection, active vaginal bleeding or uterine contractions. [NG25 1.6.1–2]',
+            ], more: [
+                {"h": "PUT THE HISTORY ON THE RIGHT PATHWAY", "lines": ["Record the gestation and circumstances of each previous loss or spontaneous preterm birth, plus prior P-PROM, cervical trauma and previous stitches. [NG25 1.2; GTG 75]", "Separate a preventive stitch from an emergency presentation with cervical dilatation and exposed membranes; they require different counselling. [NG25 1.2, 1.6; GTG 75]"]},
             ] },
             { k: 'route', title: 'HISTORY-INDICATED', lines: [
                 '{c:Offer} to a singleton pregnancy with {b:three or more} previous preterm births or second-trimester losses; insert as a planned procedure at 11-14 weeks. [GTG 75, B]',
-                '{c:Fewer events:} serial transvaginal cervical-length surveillance instead - stitch only if the cervix shortens. [GTG 75, B]',
+                '{c:Fewer events:} offer serial transvaginal cervical-length surveillance. NICE also advises considering vaginal progesterone for qualifying history, and offering progesterone or cerclage if qualifying history and a cervix of 25 mm or less at 16+0 to 24+0 both apply. [GTG 75; NG25 1.2.1–2]',
                 '{c:Reassuring numbers:} 40-70% keep a length over {g:25 mm} before 24 weeks, and {g:90%} of those deliver after 34 weeks without a cerclage; intermediate-risk women need at least one cervix scan by {b:18-22 weeks}. [GTG 75]',
+            ], more: [
+                {"h": "BOOK SURVEILLANCE EARLY", "lines": ["For recurrent loss or spontaneous preterm birth, arrange early preterm prevention review rather than waiting for a routine anomaly scan to make the decision. [GTG 75]", "If serial transvaginal scans are the plan, record how and when an abnormal result will trigger review and a choice of prevention. [GTG 75; NG25 1.2]"]},
             ] },
             { k: 'route', title: 'ULTRASOUND-INDICATED', lines: [
                 '{c:Evidence} (prior preterm birth, cervix under 25 mm at 16+0 to 21+6): cerclage reduced birth before 24 weeks ({g:6.1% vs 14%}) and perinatal death ({g:8.8% vs 16%}), with the strongest effect under {b:15 mm}. [GTG 75]',
                 '{c:Incidental short cervix, no other risk factors:} cerclage {r:not recommended}. [GTG 75, B]',
+            ], more: [
+                {"h": "USE THE NICE THRESHOLD AND WINDOW", "lines": ["With spontaneous preterm birth by 34+0 or previous loss from 16+0, plus cervical length of 25 mm or less on a transvaginal scan at 16+0–24+0, offer a choice of vaginal progesterone or cerclage. [NG25 1.2.1]", "At the same length threshold and scan window, prior P-PROM or cervical trauma also makes cerclage a consideration, even without the combined pathway above. [NG25 1.2.4]"]},
             ] },
             { k: 'route', title: 'EMERGENCY CERCLAGE', lines: [
                 '{c:Benefit:} delays birth by about {b:34 days} on average and roughly halves birth before 34 weeks; consider up to {b:27+6}. [GTG 75, B]',
                 '{c:Amniocentesis first:} not routine, but may help in selected cases - intra-amniotic infection is common with a dilated cervix and carries a poor prognosis. [GTG 75, GPP]',
+            ], more: [
+                {"h": "CHECK EXCLUSIONS AND INVOLVE NEONATAL CARE", "lines": ["Do not offer emergency cerclage with signs of infection, active vaginal bleeding or uterine contractions. Intact membranes and gestation of 16+0–27+6 are part of the NICE pathway. [NG25 1.6.1–2]", "Discuss gestation, degree of dilatation, procedure risks and the aim of delaying birth with the woman and consultant teams. Document the stitch removal plan if placed. [NG25 1.6.2–4]"]},
             ] },
             { k: 'route', title: 'SPECIAL SITUATIONS', lines: [
                 '{c:After a failed transvaginal cerclage:} transabdominal cerclage may be discussed and considered. [GTG 75, A]',
                 '{c:Twins and triplets:} history- or ultrasound-indicated cerclage {r:not recommended} - no perinatal benefit, possible harm. [GTG 75, B]',
                 '{c:Mullerian anomalies, previous cervical surgery, repeated evacuations alone:} role of cerclage uncertain. [GTG 75, B]',
                 '{c:Technique:} McDonald versus Shirodkar is the surgeon\'s choice - place the suture {b:as high as practically possible}. [GTG 75, C]',
+            ], more: [
+                {"h": "PLAN FOR REMOVAL OR ABDOMINAL CERCLAGE", "lines": ["Record a plan to remove a vaginal stitch and make it available to the team providing urgent maternity care. [NG25 1.2.5, 1.6.4]", "After an unsuccessful vaginal cerclage, discuss abdominal cerclage with the specialist team including timing, route and implications for later birth or pregnancy loss. [GTG 75 sections 8.1–8.3]"]},
             ] },
             { k: 'final', lines: ['Routine progesterone supplementation after cerclage is not recommended. [GTG 75, GPP; NG25]'] },
         ],
-        trap: '{r:A short cervix found by chance is not an indication on its own.} Without a history of loss or preterm birth, cerclage for an incidental short cervix is not recommended - surveil instead. [GTG 75, B]',
+        trap: '{r:A short cervix found by chance is not an indication on its own.} With no additional risk factors, do not routinely place a stitch; consider vaginal progesterone. Prior P-PROM or cervical trauma can change the choice. [GTG 75; NG25 1.2]',
         flags: [
             'Dilated cervix with exposed membranes: intra-amniotic infection is common and carries a poor prognosis - consider amniocentesis in selected cases before an emergency stitch. [GTG 75, GPP]',
-            'Multiple pregnancy: cerclage does not help and may harm - do not offer. [GTG 75, B]',
+            'Multiple pregnancy: do not routinely offer a history- or ultrasound-indicated stitch. [GTG 75, B]',
         ],
         walk: [
             { q: 'Dilated cervix with exposed membranes now?', sub: 'An emergency presentation - salvage cerclage. [GTG 75]', yes: 4, no: 1 },
             { q: 'Three or more previous preterm births or second-trimester losses?', sub: 'Singleton pregnancy. [GTG 75, B]', yes: 5, no: 2 },
             { q: 'A history of second-trimester loss or preterm birth?', sub: 'Singleton, fewer than three events. [GTG 75, B]', yes: 6, no: 3 },
             { q: 'Incidental short cervix, no other risk factors?', sub: 'Found on scan without a suggestive history. [GTG 75, B]', yes: 7, no: 8 },
-            { end: 'Emergency cerclage can be considered up to 27+6: delays birth about 34 days on average. Consider amniocentesis in selected cases first. [GTG 75, B and GPP]', tone: 'red' },
+            { end: 'Consider at 16+0 to 27+6 with exposed intact membranes after excluding signs of infection, active bleeding and contractions. Discuss with consultant obstetrics and paediatrics. [NG25 1.6.1–2]', tone: 'red' },
             { end: 'Offer history-indicated cerclage, inserted at 11-14 weeks. [GTG 75, B]', tone: 'blue' },
-            { end: 'Serial transvaginal cervical-length surveillance; ultrasound-indicated cerclage if the cervix shortens under 25 mm. [GTG 75, B]', tone: 'teal' },
-            { end: 'Cerclage not recommended - surveil. [GTG 75, B]', tone: 'green' },
-            { end: 'No cerclage indication on this pathway. Multiples: cerclage not recommended. After a failed transvaginal stitch, discuss transabdominal cerclage. [GTG 75, B and A]', tone: 'green' },
+            { end: 'Offer serial transvaginal surveillance. At 16+0 to 24+0, qualifying history plus cervical length 25 mm or less: offer a choice of progesterone or cerclage. [GTG 75; NG25 1.2.1]', tone: 'teal' },
+            { end: 'Do not routinely place a stitch for an incidental short cervix alone; consider vaginal progesterone. [GTG 75; NG25 1.2.2]', tone: 'green' },
+            { end: 'Review prior P-PROM, cervical trauma or a failed vaginal stitch with the specialist team. Multiple pregnancy is not a routine indication. [NG25 1.2.4; GTG 75]', tone: 'green' },
         ],
-        quiz: { q: 'A woman with two previous second-trimester losses presents at 12 weeks with a singleton pregnancy. What should be offered?', opts: ['History-indicated cerclage now', 'Serial cervical-length surveillance, cerclage only if it shortens', 'Progesterone alone until 36 weeks', 'Emergency cerclage'], a: 1, why: 'With fewer than three previous events, offer serial transvaginal surveillance; an ultrasound-indicated cerclage follows only if the cervix shortens. History-indicated cerclage is for three or more. [GTG 75, B]', ref: 'RCOG GTG 75' },
+        quiz: { q: 'A woman with two previous second-trimester losses presents at 12 weeks with a singleton pregnancy. What should be offered?', opts: ['History-indicated cerclage now', 'Serial cervical-length surveillance with an individual prevention plan', 'Progesterone alone until 36 weeks', 'Emergency cerclage'], a: 1, why: 'GTG 75 uses serial surveillance for fewer than three events. NICE considers progesterone for qualifying history, or offers a choice of progesterone and cerclage if qualifying history and cervical length of 25 mm or less both apply. [GTG 75; NG25 1.2]', ref: 'RCOG GTG 75' },
         pearls: [
             '{c:3+ preterm births or second-trimester losses:} history-indicated cerclage at {b:11-14 weeks}. [GTG 75, B]',
-            '{c:Fewer events:} scan surveillance; stitch if under {b:25 mm}. [GTG 75, B]',
-            '{c:Emergency:} consider up to {b:27+6} - gains about {b:34 days}. [GTG 75, B]',
-            '{c:Multiples:} cerclage not recommended. [GTG 75, B]',
+            '{c:Fewer events:} plan surveillance; qualifying history plus {b:25 mm or less} at 16+0 to 24+0 warrants a choice of vaginal progesterone or cerclage. [NG25 1.2.1]',
+            '{c:Emergency:} consider at {b:16+0 to 27+6} if membranes are intact and there are no contraindications. [NG25 1.6]',
+            '{c:Multiples:} do not routinely offer a history- or ultrasound-indicated stitch. [GTG 75, B]',
         ],
     },
     {
         id: 37, title: 'Obesity in pregnancy', sub: 'BMI tiers that change care: 30, 35 and 40', cat: 'Antenatal', code: 'GTG 72', checked: '10 Dec 2026',
         src: 'RCOG GTG 72 (2018)', href: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-with-obesity-in-pregnancy-green-top-guideline-no-72',
         blocks: [
-            { k: 'trigger', text: 'BMI writes itself into every stage of care. The numbers that change management: 30 (folic acid 5 mg, GDM screen, VTE risk), 35 (aspirin risk factor, serial scans), 40 (anaesthesia and handling plans).' },
+            { k: 'trigger', text: 'BMI writes itself into every stage of care. The numbers that change management: 30 (GDM screen and VTE risk), 35 (aspirin risk factor, serial scans), 40 (anaesthesia and handling plans).' },
             { k: 'step', chip: 'BEFORE', sub: 'PRECONCEPTION', lines: [
                 '{c:Every contact} is a chance to optimise weight before pregnancy; weight loss between pregnancies reduces stillbirth, hypertensive complications and macrosomia, and improves VBAC success. [GTG 72, B]',
-                '{c:BMI 30 or more:} folic acid {b:5 mg daily} from at least 1 month before conception through the first trimester. [GTG 72, D]',
+                '{c:Folic acid (current NICE guidance):} {b:400 micrograms daily} before conception and through 12 weeks unless another indication requires 5 mg. BMI alone is not a reason for high-dose folic acid. [NG247 1.1.4–6]',
                 '{c:Anti-obesity or weight-loss drugs:} {r:not recommended} in pregnancy. [GTG 72, C]',
+            ], more: [
+                {"h": "USE CURRENT FOLATE ADVICE", "lines": ["Recommend 400 micrograms daily when trying to conceive and through the first 12 weeks unless there is a separate indication for 5 mg, such as type 1 or type 2 diabetes or a previous neural tube defect-affected pregnancy. [NG247 1.1.4–6]", "After bariatric surgery ask the bariatric team for individual micronutrient advice, rather than choosing a dose from BMI alone. Discuss weight and care preferences without stigma. [NG247 1.1.8; GTG 72]"]},
             ] },
             { k: 'step', chip: 'BOOK', sub: 'BMI 30 OR MORE', lines: [
                 '{c:Measure} weight, height and BMI at booking with appropriate equipment and record them; consider reweighing in the third trimester to plan equipment and personnel. [GTG 72, P]',
@@ -2680,16 +2772,22 @@ var algos = [
                 '{c:VTE:} BMI 30+ is a pre-existing risk factor - assess and document at booking, on admission, intrapartum and postpartum. [GTG 72, B]',
                 '{c:Blood pressure:} correct cuff size at every visit, documented; with more than one moderate pre-eclampsia risk factor (BMI 35+ counts), aspirin {b:150 mg} from 12 weeks. [GTG 72, C and B]',
                 '{c:Mental health:} screen - risk is increased. [GTG 72, D]',
+            ], more: [
+                {"h": "USE BMI AS ONE PART OF THE RISK ASSESSMENT", "lines": ["Document booking BMI so the team can plan GDM testing and repeat thrombosis assessment as risks change, including on admission and after birth. [GTG 72]", "Use an appropriately sized blood pressure cuff and record it. For pre-eclampsia prevention, count BMI ≥35 as one moderate factor and assess the other factors rather than prescribing aspirin for BMI alone. [GTG 72]"]},
             ] },
             { k: 'step', chip: 'PLAN', sub: 'BMI 40 OR MORE', lines: [
-                '{c:Anaesthesia:} refer to an obstetric anaesthetist antenatally - assess venous access and regional/general difficulty, and document a management plan. [GTG 72, D]',
+                '{c:Anaesthesia:} with booking BMI {b:40 or more}, refer to an obstetric anaesthetist antenatally - assess venous access and regional/general difficulty, and document a management plan. [GTG 72, D]',
                 '{c:Third trimester:} documented moving-and-handling and tissue-viability (pressure sore) risk assessments. [GTG 72, D]',
                 '{c:The unit:} needs a documented environmental risk assessment and equipment list for booking BMI 30+. [GTG 72, P]',
+            ], more: [
+                {"h": "MAKE THE BIRTH PLAN PRACTICAL", "lines": ["With booking BMI ≥40, arrange antenatal obstetric anaesthetic assessment for access, airway and regional options. Record the plan where the on-call team can find it. [GTG 72]", "Check that beds, transfer equipment and operating facilities suit the patient and that trained staff are available, especially if the expected birth location changes. [GTG 72]"]},
             ] },
             { k: 'step', chip: 'GROW', sub: 'SURVEILLANCE', lines: [
                 '{c:Counsel:} chromosomal screening is slightly less effective and anomaly scanning more limited with raised BMI. [GTG 72, B and C]',
                 '{c:Growth:} serial symphysis-fundal height from 24 weeks; with BMI over {b:35} SFH is often inaccurate - refer for serial ultrasound. [GTG 72, B]',
                 '{c:Presentation:} use ultrasound when palpation cannot assess it. [GTG 72]',
+            ], more: [
+                {"h": "ALLOW FOR LIMITS OF MEASUREMENT", "lines": ["Explain that reduced scan views may mean an incomplete examination and further review. Do not treat a poorly visualised structure as normal. [GTG 72]", "When fundal-height measurements are not reliable, plan ultrasound growth assessment. Use ultrasound if fetal presentation cannot be confirmed by palpation. [GTG 72]"]},
             ] },
             { k: 'step', chip: 'DELIVER', sub: 'INTRAPARTUM AND CAESAREAN', lines: [
                 '{c:Plan:} document an informed plan for birth; class I-II obesity alone is not a reason to require a consultant-led unit - discuss the added risks so she can choose. [GTG 72, D]',
@@ -2697,6 +2795,8 @@ var algos = [
                 '{c:BMI 40+:} establish venous access {b:early} in labour and consider a second cannula. [GTG 72, P]',
                 '{c:Third stage:} active management matters even more with BMI over 30, given the PPH risk. [GTG 72, B]',
                 '{c:Caesarean:} prophylactic antibiotics for class I and above; suture the subcutaneous space when fat exceeds {b:2 cm}. [GTG 72, A]',
+            ], more: [
+                {"h": "HAND OVER THE RISKS THAT CHANGE CARE", "lines": ["Document early access, equipment, anaesthetic escalation and third-stage plans before labour where possible; notify the on-duty anaesthetist of class III admission for birth. [GTG 72]", "After birth, repeat VTE assessment and offer feeding support. If there was gestational diabetes, include the postnatal glucose follow-up in the discharge plan. [GTG 72; NG3]"]},
             ] },
             { k: 'final', lines: ['Postnatal: extra breastfeeding support (lower initiation and maintenance), ongoing nutritional advice, GDM follow-up per NG3, and contraception that accounts for weight. [GTG 72, P and D]'] },
         ],
@@ -2711,12 +2811,12 @@ var algos = [
             { q: 'BMI 35 or more (class II)?', sub: 'A moderate pre-eclampsia risk factor. [GTG 72, B]', yes: 4, no: 5 },
             { end: 'Class III: antenatal anaesthetist referral with a documented plan, third-trimester moving-and-handling and pressure-sore assessments, early venous access in labour, continuous midwifery care. [GTG 72, D and P]', tone: 'red' },
             { end: 'Class II: aspirin 150 mg from 12 weeks if a second moderate risk factor; serial ultrasound growth - SFH is inaccurate over 35. [GTG 72, B]', tone: 'amber' },
-            { end: 'Class I: folic acid 5 mg preconception, GDM screening, VTE risk assessment, correct cuff size, mental health screen. [GTG 72, D, B and C]', tone: 'teal' },
+            { end: 'Class I: GDM screening, VTE risk assessment, correct cuff size and mental health review. BMI alone does not require more than 400 micrograms folic acid daily. [GTG 72; NG247 1.1.6]', tone: 'teal' },
             { end: 'Standard care; still measure and record BMI at booking. [GTG 72, P]', tone: 'green' },
         ],
         quiz: { q: 'A woman with booking BMI 41 is seen at 28 weeks. Which plan is required?', opts: ['Routine care with extra growth scans only', 'Antenatal anaesthetist referral plus handling and tissue-viability assessments', 'Immediate elective caesarean planning', 'Weight-loss medication for the third trimester'], a: 1, why: 'BMI 40+: antenatal anaesthetic assessment with a documented plan, plus third-trimester moving-and-handling and pressure-sore risk assessments. Weight-loss drugs are not recommended in pregnancy. [GTG 72, D and C]', ref: 'RCOG GTG 72' },
         pearls: [
-            '{c:BMI 30+:} folic acid {b:5 mg}, GDM screen, VTE risk factor. [GTG 72, D and B]',
+            '{c:BMI 30+:} GDM screen and VTE risk assessment. Follow current NICE folic acid advice rather than dosing by BMI. [GTG 72; NG247 1.1.6]',
             '{c:BMI 35+:} counts toward aspirin; serial growth scans. [GTG 72, B]',
             '{c:BMI 40+:} anaesthetist referral plus handling and pressure-sore plans. [GTG 72, D]',
             '{c:Caesarean:} prophylactic antibiotics; suture subcutaneous fat over {b:2 cm}. [GTG 72, A]',
@@ -2732,29 +2832,40 @@ var algos = [
                 '{c:Ranges:} use trimester- and assay-specific ranges; if none exist, a pragmatic TSH upper limit is {b:4.0 mU/L}. [GTG 76, B and C]',
                 '{c:Severe nausea and vomiting alone} is not an indication for testing. [GTG 76]',
                 '{c:Iodine:} total {b:200-250 micrograms} daily - supplement 150 micrograms when planning pregnancy, pregnant or breastfeeding. [GTG 76, C]',
+            ], more: [
+                {"h": "INTERPRET TSH AND FREE T4 TOGETHER", "lines": ["Use local trimester- and assay-specific ranges when available and interpret an abnormal TSH with fT4. Normal early gestational changes can lower TSH. [GTG 76 sections 2, 5]", "Test targeted risk groups early and record the indication. Do not use absence of routine universal testing to bypass testing when clinical risk or signs suggest thyroid disease. [GTG 76]"]},
             ] },
             { k: 'route', title: 'ON LEVOTHYROXINE, NOW PREGNANT', lines: [
                 '{c:Positive test:} self-increase the dose by {b:25-30%} at once - double the dose on 2 days each week, or add 25 micrograms daily if on 100 or less (50 micrograms if on more). [GTG 76, A]',
                 '{c:Monitor:} TSH and fT4 every {b:4-6 weeks} until 20 weeks, then once at 28 weeks; keep TSH under {b:2.5 mU/L}. [GTG 76, A and C]',
                 '{c:After birth:} return to the pre-pregnancy dose at 2 weeks if adequately replaced before; if levothyroxine started in pregnancy, stop it and recheck at 6 weeks. [GTG 76]',
                 '{c:Planning pregnancy:} titrate to a preconception TSH of {b:2.5 mU/L or less}. [GTG 76, B]',
+            ], more: [
+                {"h": "AGREE A DOSE AND BLOOD-TEST PLAN", "lines": ["Plan in advance how someone already taking levothyroxine will increase the dose when pregnancy is confirmed and how she will reach the clinical team. [GTG 76 section 7]", "Record repeat TSH and fT4 through pregnancy and confirm who will arrange postpartum dose review and repeat bloods. [GTG 76 section 7]"]},
             ] },
             { k: 'route', title: 'NEW THYROID DYSFUNCTION IN PREGNANCY', lines: [
-                '{c:Subclinical hypothyroidism} (TSH above range up to 10, normal fT4): consider levothyroxine, especially if newly found in the first trimester (1.0-1.2 micrograms/kg/day) - and do not overtreat. [GTG 76, C]',
+                '{c:Overt hypothyroidism or severe subclinical hypothyroidism} (TSH above range with low fT4, or TSH greater than 10 mU/L with normal fT4): start levothyroxine promptly and repeat thyroid function in four weeks. [GTG 76, B]',
+                '{c:Mild subclinical hypothyroidism} (TSH above range up to 10, normal fT4): consider levothyroxine, especially if newly found in the first trimester (1.0-1.2 micrograms/kg/day) - and do not overtreat. [GTG 76, C]',
                 '{c:Isolated low fT4 with normal TSH:} treatment benefit not established; iodine deficiency is the commonest cause. [GTG 76]',
                 '{c:TPOAb positive, euthyroid:} {r:no levothyroxine}; check thyroid function in the first trimester and at 20 weeks. [GTG 76, A and C]',
+            ], more: [
+                {"h": "SEPARATE OVERT DISEASE FROM MILD RESULTS", "lines": ["Raised TSH with low fT4, or TSH greater than 10 mU/L with normal fT4, requires prompt levothyroxine and a four-week blood-test check. [GTG 76 section 7]", "Do not treat every positive thyroid antibody result: euthyroid TPOAb positivity calls for follow-up testing rather than routine levothyroxine. [GTG 76 section 8]"]},
             ] },
             { k: 'route', title: 'HYPERTHYROIDISM AND GRAVES\'', lines: [
                 '{c:Trying to conceive or early pregnancy:} use {b:propylthiouracil (PTU)} in preference to carbimazole; if she conceives on carbimazole, switch to PTU before {b:10 weeks} (10 mg carbimazole = 200 mg PTU). [GTG 76, B and D]',
                 '{c:Teratogenicity:} carbimazole embryopathy in {r:2-4%} with exposure at 6-10 weeks; PTU defects are less severe (2-3%) - treat them as two separate teratogens. [GTG 76]',
                 '{c:Euthyroid 6+ months on a low dose:} consider stopping before weeks 6-10 with monitoring every 2 weeks to mid-pregnancy; beyond 20 weeks, consider switching back to carbimazole (PTU hepatotoxicity). [GTG 76, D]',
                 '{c:Titrate} to fT4 in the upper half of the range; most women can reduce or stop in the late second or early third trimester. [GTG 76, D]',
+            ], more: [
+                {"h": "DISTINGUISH GRAVES FROM TRANSIENT THYROTOXICOSIS", "lines": ["Use clinical features, TRAb and fT3 when TSH is suppressed and fT4 raised. Gestational transient thyrotoxicosis usually needs supportive care rather than antithyroid medication. [GTG 76]", "If Graves requires treatment, plan the drug and monitoring with obstetric endocrinology. The guidance favours PTU during early organogenesis; switching from carbimazole after 10 weeks has no benefit for that window. [GTG 76]"]},
             ] },
             { k: 'route', title: 'SURVEILLANCE, BIRTH AND AFTER', lines: [
                 '{c:Active Graves\', on drugs, or TRAb detectable:} monthly growth scans with umbilical artery Doppler from {b:26-28 weeks}. [GTG 76]',
                 '{c:Labour:} consider continuous fetal monitoring in a consultant-led unit; neonatal thyroid checks soon after birth and at {b:1-2 weeks}. [GTG 76]',
                 '{c:Postpartum:} thyroid function at 6-8 weeks; carbimazole and PTU are compatible with breastfeeding at the lowest effective dose. [GTG 76, C]',
                 '{c:Postpartum thyroiditis:} {r:no antithyroid drugs} in the thyrotoxic phase - beta-blockers if symptomatic; up to 60% become hypothyroid by 8-10 years. [GTG 76, B]',
+            ], more: [
+                {"h": "HAND OVER THYROID RISK TO THE NEONATAL TEAM", "lines": ["Past Graves still matters after radioiodine or surgery: maternal TRAb can cross the placenta. Arrange antibody checks and specialist fetal surveillance when indicated. [GTG 76]", "Tell the neonatal team about Graves, raised TRAb or antithyroid drug exposure so they can arrange early thyroid tests and repeat testing at 1–2 weeks. [GTG 76]"]},
             ] },
             { k: 'final', lines: ['New or enlarging nodule: fine-needle aspiration is safe at any gestation; if surgery is needed, aim for 14-22 weeks. Differentiated thyroid cancer found in pregnancy carries the same prognosis as outside pregnancy. [GTG 76, B and C]'] },
         ],
@@ -2765,7 +2876,7 @@ var algos = [
         ],
         walk: [
             { q: 'Known hypothyroid on levothyroxine, now pregnant?', sub: 'Demand rises from 4-6 weeks of gestation. [GTG 76, A]', yes: 4, no: 1 },
-            { q: 'Suppressed TSH with raised fT4?', sub: 'A thyrotoxicosis pattern. [GTG 76]', yes: 5, no: 2 },
+            { q: 'Suppressed TSH with raised fT4?', sub: 'A thyrotoxicosis pattern. [GTG 76]', yes: 5, no: 9 },
             { q: 'High TSH with normal fT4 (subclinical)?', sub: 'Above the pregnancy range, up to 10 mU/L. [GTG 76, C]', yes: 6, no: 3 },
             { q: 'In an at-risk group or symptomatic?', sub: 'Universal booking testing is not recommended. [GTG 76, C]', yes: 7, no: 8 },
             { end: 'Self-increase levothyroxine by 25-30% immediately; TSH and fT4 every 4-6 weeks to 20 weeks then at 28; keep TSH under 2.5 mU/L. [GTG 76, A and C]', tone: 'blue' },
@@ -2773,6 +2884,8 @@ var algos = [
             { end: 'Consider levothyroxine, especially if newly found in the first trimester; recheck every 4-6 weeks and do not overtreat. [GTG 76, C]', tone: 'teal' },
             { end: 'Test with trimester- and assay-specific ranges and treat the pattern found. [GTG 76, B]', tone: 'blue' },
             { end: 'No testing indicated; nausea and vomiting alone is not an indication. [GTG 76, C]', tone: 'green' },
+            { q: 'Raised TSH with low fT4, or TSH greater than 10 mU/L with normal fT4?', sub: 'Overt or severe subclinical hypothyroidism. [GTG 76, B]', yes: 10, no: 2 },
+            { end: 'Start levothyroxine promptly and repeat thyroid function in four weeks. [GTG 76, B]', tone: 'amber' },
         ],
         quiz: { q: 'A woman on levothyroxine 100 micrograms daily has a positive pregnancy test. What should she do about the dose?', opts: ['Stop it until the end of the first trimester', 'Continue unchanged until her booking bloods', 'Self-increase by about 25-30% immediately', 'Halve it - pregnancy reduces requirements'], a: 2, why: 'She should self-increase by 25-30% at once (for example, add 25 micrograms daily if on 100 or less), then have TSH and fT4 checked every 4-6 weeks. [GTG 76, A]', ref: 'RCOG GTG 76' },
         pearls: [
@@ -2793,33 +2906,41 @@ var algos = [
                 '{c:Folic acid} {b:5 mg daily} from at least 3 months before conception to the end of the first trimester. [GTG 68, P]',
                 '{c:Malformation rates:} valproate {r:10.7%}, polytherapy 16.8%, lamotrigine under 300 mg/day 2%, levetiracetam 0.7%. [GTG 68]',
                 '{c:Counsel:} valproate exposure may harm neurodevelopment (dose-related IQ, autism HR 2.9); current MHRA rules restrict valproate in women who could become pregnant - check the latest MHRA advice and NICE NG217. [GTG 68, C]',
+            ], more: [
+                {"h": "REVIEW TREATMENT BEFORE PREGNANCY", "lines": ["Refer to an epilepsy specialist to balance seizure control and fetal exposure. Check current MHRA safety rules for valproate and topiramate; do not advise abrupt cessation. [NG217 4.3, 4.5; MHRA]", "Discuss folic acid and contraception at the medicine review. Folic acid does not remove the fetal risks of higher-risk antiseizure medicines. [GTG 68; NG247 1.1.5; MHRA]"]},
             ] },
             { k: 'step', chip: 'MONITOR', sub: 'ANTENATAL', lines: [
                 '{c:Joint obstetric-neurology care;} offer the UK Epilepsy and Pregnancy Register and a detailed anomaly scan at {b:18-20+6}. [GTG 68, P and D]',
-                '{c:Routine serum drug levels:} not recommended; at each visit review triggers (sleep, stress), adherence and seizure pattern. [GTG 68, C and P]',
+                '{c:Medication monitoring:} review triggers, adherence and seizure pattern. Consider preconception levels if seizures may worsen; for selected medicines, the epilepsy team should monitor and adjust per NICE and MHRA advice. [GTG 68; NG217 4.5.7–10]',
                 '{c:Serial growth scans} on medication (SGA risk); {r:no routine antepartum CTG surveillance}. [GTG 68, B and D]',
                 '{c:Never stop or change medication abruptly;} an unexpected pregnancy on medication needs urgent specialist discussion. [GTG 68, P]',
                 '{c:Seizure in the second half of pregnancy, not clearly epilepsy:} {r:treat as eclampsia} (magnesium sulphate) until full neurological assessment; MRI and CT are considered safe if needed. [GTG 68, P]',
+            ], more: [
+                {"h": "INDIVIDUALISE MEDICINE LEVELS", "lines": ["If worsening seizures are a concern, consider monitoring and obtain a preconception baseline if starting. Discuss level results and dose changes rather than acting on a number alone. [NG217 4.5.7–10]", "Share the plan across specialist epilepsy, obstetrics and primary care. Ask about missed doses, sleep, recent seizures and medicine access and act promptly on changes. [NG217 4.5; GTG 68]"]},
             ] },
             { k: 'step', chip: 'DELIVER', sub: 'LABOUR', lines: [
                 '{c:Epilepsy alone} is not an indication for caesarean or induction; most have uncomplicated births. [GTG 68, D and P]',
                 '{c:Continue medication in labour} (parenteral if oral is not tolerated); minimise insomnia, stress and dehydration; at-risk women: consultant-led unit with one-to-one midwifery. [GTG 68, P]',
-                '{c:Seizure in labour:} stop it fast - {b:lorazepam 0.1 mg/kg IV} (usually 4 mg, repeat after 10-20 min); alternatives diazepam IV or rectal, buccal midazolam 10 mg; then phenytoin loading if uncontrolled. [GTG 68, D]',
+                '{c:Ongoing convulsive seizure in labour:} activate the emergency pathway, consider eclampsia and use the individual rescue plan if available. For convulsive status, IV lorazepam if access and resuscitation facilities are available; if still convulsing after 5–10 minutes, follow the plan or give a second benzodiazepine dose and escalate. [GTG 68; NG217 7.1]',
                 '{c:After a seizure:} continuous fetal monitoring; if the fetal heart has not begun to recover within {b:5 minutes}, or seizures recur, expedite delivery. [GTG 68]',
                 '{c:Analgesia:} prioritise it; prefer diamorphine over pethidine. [GTG 68, D]',
+            ], more: [
+                {"h": "USE THE RESCUE PLAN AND CONSIDER ECLAMPSIA", "lines": ["Continue scheduled antiseizure medicines in labour and agree a route in advance if oral doses cannot be taken. Include seizure triggers and the emergency plan in handover. [GTG 68]", "Treat an unexplained seizure in the second half of pregnancy as possible eclampsia pending assessment. Ongoing convulsive status needs immediate emergency care and the individual rescue or status pathway. [GTG 68; NG217 7.1]"]},
             ] },
             { k: 'step', chip: 'AFTER', sub: 'POSTPARTUM', lines: [
-                '{c:Continue medication;} if the dose rose in pregnancy, review it within {b:10 days} of birth to avoid toxicity. [GTG 68, P]',
+                '{c:Continue medication;} if the dose changed in pregnancy, plan antenatally for a supervised return towards the preconception regimen, beginning in the first few days after birth. [NG217 4.5.11]',
                 '{c:Breastfeeding encouraged} - adverse cognitive outcomes are not increased through breast milk. [GTG 68, C]',
                 '{c:Babies of women on enzyme-inducing drugs:} vitamin K {b:1 mg IM}. [GTG 68, P]',
                 '{c:Safety advice:} feed sitting low, change the baby on the floor, never bathe the baby alone; screen for postnatal depression. [GTG 68, P and D]',
+            ], more: [
+                {"h": "START THE POSTPARTUM PLAN EARLY", "lines": ["If a dose changed during pregnancy, agree the supervised return towards preconception dosing before birth and begin it in the first few days afterwards. [NG217 4.5.11]", "Discuss practical seizure-safe infant care and sleep support, feeding preferences, and contraception interactions. Give a clear contact for recurrence or concerns about medication toxicity. [GTG 68; NG217 4.5]"]},
             ] },
             { k: 'final', lines: ['Contraception: enzyme-inducing drugs reduce the efficacy of the pill, patch, ring and implant - copper IUD, LNG-IUS and DMPA injection are unaffected. With lamotrigine, oestrogen-containing contraception lowers lamotrigine levels and seizures may increase. [GTG 68, D and C]'] },
         ],
         trap: '{r:A new seizure in the second half of pregnancy is eclampsia until proved otherwise.} Give magnesium sulphate while arranging a full neurological assessment - cardiac, metabolic and intracranial causes and non-epileptic attack disorder are the mimics. [GTG 68, P]',
         flags: [
             'Valproate: highest malformation and neurodevelopment risk - specialist decision before conception, and current MHRA rules restrict its use in women who could become pregnant. [GTG 68, C; MHRA]',
-            'Any seizure over {r:5 minutes} risks status epilepticus (about 1% of pregnancies in women with epilepsy) - treat immediately. [GTG 68]',
+            'Convulsive seizure lasting {r:5 minutes or more}: treat as status epilepticus; consider eclampsia and other causes. [NG217 7.1; GTG 68]',
         ],
         walk: [
             { q: 'Planning pregnancy or newly pregnant on medication?', sub: 'Preconception decisions change the risk the most. [GTG 68, P]', yes: 3, no: 1 },
@@ -2827,17 +2948,17 @@ var algos = [
             { q: 'In labour or recently delivered?', sub: 'Seizure risk is low, but triggers cluster here. [GTG 68, C]', yes: 5, no: 6 },
             { end: 'Specialist review: lowest effective dose, minimise valproate and polytherapy, folic acid 5 mg; never stop medication abruptly. [GTG 68, B and P]', tone: 'blue' },
             { end: 'Treat as eclampsia with magnesium sulphate until full neurological assessment; MRI and CT are considered safe if needed. [GTG 68, P]', tone: 'red' },
-            { end: 'Continue medication, prioritise analgesia, one-to-one care if at risk. Seizure: lorazepam 4 mg IV; if the fetal heart is not recovering within 5 minutes, expedite delivery. [GTG 68, P and D]', tone: 'amber' },
+            { end: 'In labour continue regular medicines. With an ongoing seizure summon emergency help and follow the individual plan or status pathway; treat suspected eclampsia separately. After a seizure, monitor the fetal heart and obtain urgent obstetric review if it does not start to recover. [GTG 68; NG217 7.1]', tone: 'amber' },
             { q: 'Postpartum on an increased pregnancy dose?', sub: 'Clearance returns to normal after birth. [GTG 68, P]', yes: 7, no: 8 },
-            { end: 'Review the dose within 10 days to avoid toxicity; encourage breastfeeding; vitamin K 1 mg IM for the baby if on enzyme-inducers. [GTG 68, P]', tone: 'teal' },
-            { end: 'Routine care: growth scans on medication, anomaly scan at 18-20+6, no routine serum levels or CTG surveillance. [GTG 68, B, C and D]', tone: 'green' },
+            { end: 'Begin the planned, supervised return towards preconception doses in the first few days after birth. Encourage breastfeeding and follow neonatal vitamin K guidance. [NG217 4.5.11; GTG 68]', tone: 'teal' },
+            { end: 'Plan anomaly and growth scans as appropriate. The epilepsy team decides when drug levels are needed; no routine antepartum CTG for epilepsy alone. [GTG 68; NG217 4.5.7–10]', tone: 'green' },
         ],
-        quiz: { q: 'A woman with epilepsy has a tonic-clonic seizure at 34 weeks. What is the immediate management?', opts: ['Load her usual oral AED', 'Magnesium sulphate as for eclampsia while arranging neurological assessment', 'Immediate caesarean', 'Wait for neurology before treating'], a: 1, why: 'A seizure in the second half of pregnancy that cannot be clearly attributed to epilepsy is treated as eclampsia until a full neurological assessment gives the diagnosis. [GTG 68, P]', ref: 'RCOG GTG 68' },
+        quiz: { q: 'A woman with epilepsy has a tonic-clonic seizure at 34 weeks that cannot be clearly attributed to her epilepsy. What is the immediate management?', opts: ['Load her usual oral AED', 'Magnesium sulphate as for eclampsia while arranging neurological assessment', 'Immediate caesarean', 'Wait for neurology before treating'], a: 1, why: 'A seizure in the second half of pregnancy that cannot be clearly attributed to epilepsy is treated as eclampsia until a full neurological assessment gives the diagnosis. [GTG 68, P]', ref: 'RCOG GTG 68' },
         pearls: [
             '{c:Preconception:} lowest effective dose; minimise valproate and polytherapy; folic acid {b:5 mg}. [GTG 68, B and P]',
-            '{c:Antenatal:} growth scans on medication; no routine levels or CTG surveillance. [GTG 68, B and C]',
+            '{c:Antenatal:} growth surveillance as indicated; individualise drug levels with the epilepsy team. [GTG 68; NG217 4.5.7–10]',
             '{c:Late-pregnancy seizure:} {r:eclampsia until proved otherwise}. [GTG 68, P]',
-            '{c:Postpartum:} review any dose increase within {b:10 days}. [GTG 68, P]',
+            '{c:Postpartum:} begin the planned dose adjustment in the {b:first few days} after birth. [NG217 4.5.11]',
         ],
     },
     {
@@ -2850,26 +2971,34 @@ var algos = [
                 '{c:Screen} at booking and 28 weeks; multiple pregnancy gets an extra FBC at {b:20-24 weeks}. [GTG 47, P]',
                 '{c:Oral iron first} for normocytic or microcytic anaemia; investigate further only if no Hb rise at {b:2 weeks} after checking compliance. [GTG 47, B]',
                 '{c:Parenteral iron} when oral iron is not tolerated or absorbed, compliance is in doubt, or term is too close for oral iron to work. [GTG 47, C]',
+            ], more: [
+                {"h": "CHECK FOR UNEXPECTED ANAEMIA", "lines": ["If Hb does not rise after two weeks of oral iron, check adherence and investigate other causes rather than repeating ineffective treatment. [GTG 47 section 4]", "Discuss IV iron when oral iron is ineffective or not tolerated, or when too little time remains before birth; do not use an Hb threshold alone to decide on red cells in a stable patient. [GTG 47 sections 4, 9–10]"]},
             ] },
             { k: 'step', chip: 'AVOID', sub: 'REDUCING TRANSFUSION', lines: [
                 '{c:Active third-stage management} minimises blood loss; advise women at high risk of haemorrhage to deliver in hospital. [GTG 47, A and D]',
                 '{c:Consent} before transfusion where possible; in an emergency, inform retrospectively and document the reason and discussion. [GTG 47, D]',
                 '{c:Group and screen} at booking and 28 weeks; samples used to provide blood must be under {b:3 days} old; high emergency-transfusion risk (e.g. placenta praevia): weekly group and screen. [GTG 47, D]',
                 '{c:Predelivery autologous deposit:} {r:not recommended}. Intraoperative cell salvage when expected loss could induce anaemia or exceed {b:20%} of blood volume. [GTG 47, B and C]',
+            ], more: [
+                {"h": "PLAN WITH THE TRANSFUSION LAB", "lines": ["For clinically significant red-cell antibodies, alert the laboratory before birth so it can identify and crossmatch antigen-negative units. [GTG 47 sections 5.2–5.3]", "Confirm the local sampling and urgent-issue plan, especially if testing is off-site. The weekly sample arrangement applies to high-risk women without significant alloantibodies, under the agreed laboratory protocol. [GTG 47 section 5.2]"]},
             ] },
             { k: 'step', chip: 'TRANSFUSE', sub: 'MAJOR HAEMORRHAGE', lines: [
                 '{c:Protocol:} a clear local major haemorrhage protocol, updated annually and practised in drills. [GTG 47, D]',
                 '{c:Red cells:} no firm trigger - decide on clinical and haematological grounds; in extremes with unknown group, give {b:O RhD-negative}. [GTG 47, D]',
-                '{c:FFP} {b:12-15 ml/kg} for every 6 units of red cells, then guided by clotting (PT and APTT under 1.5x normal). [GTG 47, P]',
-                '{c:Cryoprecipitate} {b:early} - two 5-unit pools - then aim for fibrinogen above {b:1.5 g/l}. [GTG 47, P]',
+                '{c:FFP:} follow the local major haemorrhage protocol and clotting results rather than waiting for a fixed number of red-cell units. See the PPH pathway for current recommendations; targets include PT and APTT below 1.5 times normal. [GTG 52; WHO PPH 2025 rec. 41]',
+                '{c:Fibrinogen:} for acute or ongoing PPH use the PPH target {b:above 2 g/L} in GTG 52 (WHO: at least 2 g/L); consider early replacement in significant bleeding with suspected coagulopathy. [GTG 52; WHO PPH 2025 rec. 41]',
                 '{c:Platelets} to keep the count above {b:50 x10^9/l} in acute bleeding (a 75 trigger gives a margin). [GTG 47, P]',
                 '{c:Drugs:} consider tranexamic acid; recombinant factor VIIa only for life-threatening PPH and it must {r:never delay} embolisation, surgery or transfer. [GTG 47, D]',
+            ], more: [
+                {"h": "DON'T WAIT FOR A LOW HAEMOGLOBIN", "lines": ["A single Hb can remain normal early in major blood loss. Use haemodynamics, ongoing loss and trends in coagulation, platelets and fibrinogen alongside the local protocol. [GTG 52 section 7.5; WHO PPH 2025 rec. 41]", "Do not delay emergency red cells in life-threatening bleeding while waiting for specially matched components. Switch to group-specific or antigen-negative units once available, with the laboratory. [GTG 47 sections 5.3, 7.2]"]},
             ] },
             { k: 'route', title: 'SPECIAL SITUATIONS', lines: [
                 '{c:Product choice:} ABO, RhD and Kell-compatible red cells; CMV-seronegative components for elective transfusions in pregnancy. [GTG 47, C and D]',
-                '{c:Cell salvage at caesarean, RhD-negative mother:} anti-D {b:1500 iu} minimum and a fetomaternal haemorrhage sample 30-40 minutes after reinfusion. [GTG 47, C]',
+                '{c:Cell salvage at caesarean:} for a previously unsensitised RhD-negative woman with RhD-positive or unknown cord blood group, give anti-D {b:1500 IU} minimum after reinfusion; check fetomaternal haemorrhage at 30–40 minutes for any additional dose. [GTG 47 section 6.2]',
                 '{c:Not bleeding but Hb under} {b:70 g/l} in labour or postpartum: transfusion is an individual informed decision. [GTG 47, P]',
                 '{c:Declines blood:} optimise Hb antenatally, document refusals of each product, use pharmacological, mechanical and surgical alternatives early; cell salvage has a role. [GTG 47, C, D and P]',
+            ], more: [
+                {"h": "RECORD WHAT THE PATIENT ACCEPTS", "lines": ["Ask in antenatal care which individual products and techniques are acceptable, including cell salvage. Record choices and make the plan available to the labour ward and theatre team. [GTG 47 section 11]", "Agree the alternative plan with obstetrics, anaesthesia and haematology in advance and treat iron deficiency early. Use accepted haemorrhage-control measures promptly if bleeding occurs. [GTG 47 section 11]"]},
             ] },
             { k: 'final', lines: ['Every unit needs criteria for transfusing anaemic women who are not bleeding. This guideline predates routine early tranexamic acid in PPH - see the PPH card (GTG 52) for current drug therapy.'] },
         ],
@@ -2882,15 +3011,15 @@ var algos = [
             { q: 'Bleeding now - major haemorrhage?', sub: 'Activate the local protocol. [GTG 47, D]', yes: 3, no: 1 },
             { q: 'Anaemic by the trimester thresholds?', sub: 'Under 110 first trimester, 105 second/third, 100 postpartum. [GTG 47]', yes: 4, no: 2 },
             { q: 'Approaching birth anaemic or at high bleeding risk?', sub: 'Placenta praevia, multiple pregnancy, previous PPH. [GTG 47]', yes: 5, no: 6 },
-            { end: 'Red cells by clinical judgement (O RhD-negative if group unknown); FFP 12-15 ml/kg per 6 units; early cryoprecipitate aiming fibrinogen over 1.5 g/l; platelets over 50. Tranexamic acid; factor VIIa never delays definitive treatment. [GTG 47, D and P]', tone: 'red' },
+            { end: 'Red cells by clinical judgement (O RhD-negative if group unknown); Activate the local major haemorrhage protocol; use clinical assessment and coagulation results to guide blood components. In PPH aim for fibrinogen above 2 g/L (GTG 52) and see the PPH pathway for early tranexamic acid and definitive treatment. [GTG 52; WHO PPH 2025 rec. 41]', tone: 'red' },
             { end: 'Oral iron first, recheck Hb in 2 weeks; parenteral iron if not tolerated, not absorbed or too close to term. [GTG 47, B and C]', tone: 'blue' },
             { end: 'Optimise Hb now; weekly group and screen if high risk; plan cell salvage; deliver in hospital. [GTG 47, D and C]', tone: 'amber' },
             { end: 'Routine screening at booking and 28 weeks (20-24 weeks for multiples). [GTG 47, P]', tone: 'green' },
         ],
-        quiz: { q: 'During a major PPH she has received 6 units of red cells and is still bleeding. What is the right clotting support?', opts: ['Nothing until a fibrinogen result returns', 'FFP 12-15 ml/kg plus early cryoprecipitate, then guide by tests', 'Platelets first whatever the count', 'Recombinant factor VIIa immediately'], a: 1, why: 'Give FFP 12-15 ml/kg for every 6 units of red cells and cryoprecipitate early (fibrinogen target over 1.5 g/l), then guide by clotting; factor VIIa must never delay definitive treatment. [GTG 47, P and D]', ref: 'RCOG GTG 47' },
+        quiz: { q: 'During a major PPH she has received 6 units of red cells and is still bleeding. What is the right clotting support?', opts: ['Nothing until a fibrinogen result returns', 'Activate the major haemorrhage protocol, address fibrinogen early and use clotting tests to guide components', 'Platelets first whatever the count', 'Recombinant factor VIIa immediately'], a: 1, why: 'Use the local major haemorrhage protocol and coagulation results; treat fibrinogen below 2 g/L in ongoing PPH to reach the target (GTG 52: above 2 g/L; WHO: at least 2 g/L). Do not allow blood-product decisions to delay definitive bleeding control. [GTG 52; WHO PPH 2025 rec. 41]', ref: 'RCOG GTG 47' },
         pearls: [
             '{c:Anaemia:} under {b:110/105/100 g/l} by stage; oral iron first, recheck in {b:2 weeks}. [GTG 47, B]',
-            '{c:Major bleed:} FFP {b:12-15 ml/kg} per 6 units; cryo early; fibrinogen over {b:1.5 g/l}. [GTG 47, P]',
+            '{c:Major bleed:} Use the local major haemorrhage protocol; in ongoing PPH aim for fibrinogen {b:above 2 g/L} (GTG 52). [GTG 52; WHO PPH 2025 rec. 41]',
             '{c:Samples:} under {b:3 days} old; weekly group and screen if high risk. [GTG 47, D]',
             '{c:Cell salvage} when expected loss exceeds {b:20%} of blood volume. [GTG 47, C]',
         ],
@@ -2904,28 +3033,38 @@ var algos = [
                 '{c:Real-time ultrasound} is essential for diagnosis and must be available at all times. [GTG 55, D]',
                 '{c:Never diagnose} by auscultation (Pinard or Doppler) or CTG - in one series, 22 of 70 late pregnancies with inaudible heart sounds had viable fetuses. [GTG 55, D]',
                 '{c:Second opinion} to minimise error; repeat the scan if she reports fetal movements. [GTG 55, GPP]',
+            ], more: [
+                {"h": "CONFIRM WITH REAL-TIME ULTRASOUND", "lines": ["Seek a second opinion when practicable; take time to explain what the scan showed. A monitor or auscultation cannot establish fetal death. [GTG 55, diagnosis]", "Repeat ultrasound if the woman reports continuing fetal movement after the diagnosis. Explain respectfully that passive movement can still be felt. [GTG 55, diagnosis]"]},
             ] },
             { k: 'step', chip: 'SUPPORT', sub: 'BREAKING THE NEWS', lines: [
                 '{c:If unaccompanied:} offer immediately to call her partner, family or friends; use a private place, clear language without euphemisms, and a professional interpreter. [GTG 55, GPP and D]',
                 '{c:Give privacy and time} without the family feeling abandoned; if she goes home before labour, provide a 24-hour contact number and the symptoms that should prompt return. [GTG 55, D and GPP]',
                 '{c:Written information} (for example the RCOG leaflet "When your baby dies before birth"). [GTG 55]',
+            ], more: [
+                {"h": "PROVIDE ONE POINT OF CONTACT", "lines": ["Give the news privately and directly, then check what has been understood. Offer the person's chosen support and a professional interpreter where needed. [GTG 55, communication]", "If going home is appropriate, write down a 24-hour contact and clear reasons to return. Offer bereavement support and choices about seeing, holding or making memories with the baby without pressure. [GTG 55]"]},
             ] },
             { k: 'step', chip: 'BIRTH', sub: 'TIMING AND MODE', lines: [
                 '{c:Mode:} an informed decision with an experienced obstetrician - {b:vaginal birth} is recommended for most, caesarean for some. [GTG 55, D and C]',
-                '{c:Delay:} with intact membranes and no DIC, a short delay ({b:48 hours}) is unlikely to cause physical harm; beyond that, advise DIC testing - longer delays reduce postmortem value. [GTG 55, D]',
+                '{c:Timing:} advise prompt steps towards birth if she is unwell or at high risk of deterioration (for example sepsis, pre-eclampsia, abruption or ruptured membranes). If well, with intact membranes and no evidence of DIC, discuss a short delay; if beyond 48 hours, advise DIC testing. [GTG 55]',
                 '{c:First line:} mifepristone {b:200 mg} single dose, then misoprostol by gestation - 24+0 to 24+6: 400 micrograms every 3 hours; 25+0 to 27+6: 200 micrograms every 4 hours; from 28+0: 25-50 micrograms vaginal every 4 hours or 50-100 micrograms oral every 2 hours. [GTG 55, B and C]',
                 '{c:Scarred uterus beyond 28+0:} no specific misoprostol regimen can be recommended; more than two caesareans or an atypical scar: safety is {r:unknown}. [GTG 55, D]',
                 '{c:Watch for} shoulder dystocia, chorioamnionitis, PPH and retained placenta - maternal complications exceed live birth. [GTG 55]',
+            ], more: [
+                {"h": "ASSESS WHETHER WAITING IS SAFE", "lines": ["Sepsis, significant bleeding or abruption, pre-eclampsia and ruptured membranes can make waiting unsafe. Assess maternal status and discuss timing with a senior obstetrician. [GTG 55, birth]", "Plan induction using gestation, uterine scar and local protocol. A previous scar is a reason to agree the regimen with a senior clinician rather than copying the unscarred regimen. [GTG 55, birth]"]},
             ] },
             { k: 'step', chip: 'WHY', sub: 'INVESTIGATION', lines: [
                 '{c:Maternal tests} for wellbeing (including coagulopathy) and for cause, recurrence risk and prevention; discuss heparin with haematology if DIC. [GTG 55, D and GPP]',
                 '{c:Full investigation} including postmortem and placental histology finds a possible or probable cause in up to {g:three-quarters} of late IUFDs; postmortem can be crucial for the next pregnancy. [GTG 55, B]',
                 '{c:Cytogenetic testing:} offer to all parents with written consent. [GTG 55, GPP]',
+            ], more: [
+                {"h": "OFFER A STEPWISE INVESTIGATION PLAN", "lines": ["Explain placental examination, genetic testing and postmortem options separately, including what each may and may not show. Respect the family's choices and document written consent where required. [GTG 55, investigations]", "Discuss testing for fetomaternal haemorrhage promptly after diagnosis and ideally before birth; it can investigate the cause in RhD-positive as well as RhD-negative women. [GTG 55 Table 2]"]},
             ] },
             { k: 'step', chip: 'RECOVER', sub: 'AFTERWARDS', lines: [
                 '{c:VTE:} late IUFD is a risk factor - postpartum risk is up to {r:six times} higher than after live birth; apply the GTG 37a assessment. [GTG 55]',
-                '{c:Lactation suppression:} cabergoline {b:1 mg} single dose (simpler, less rebound) or bromocriptine 2.5 mg twice daily for 14 days; caution with hypertension or pre-eclampsia. [GTG 55]',
+                '{c:Lactation suppression:} discuss options with the woman. If a dopamine agonist is appropriate, cabergoline is preferred; do not give cabergoline or bromocriptine with hypertension or pre-eclampsia, and monitor blood pressure when used. [GTG 55; MHRA 2024]',
                 '{c:Future pregnancies:} follow the guideline\'s care pathway for the next pregnancy. [GTG 55]',
+            ], more: [
+                {"h": "ARRANGE RESULTS AND FUTURE-PREGNANCY FOLLOW-UP", "lines": ["Book a review to discuss available results, unanswered questions and what the findings mean for a future pregnancy. Give the family a named contact in the meantime. [GTG 55, bereavement and subsequent pregnancy]", "Reassess postpartum thrombosis risk and discuss breast comfort, milk suppression or other preferences. Avoid dopamine agonists with hypertension or pre-eclampsia. [GTG 55; MHRA 2024]"]},
             ] },
             { k: 'final', lines: ['Care for the family in an environment that is clinically safe while meeting their need to grieve - and document everything that shapes the future-pregnancy plan. [GTG 55]'] },
         ],
@@ -2939,7 +3078,7 @@ var algos = [
             { q: 'Real-time ultrasound performed?', sub: 'Auscultation and CTG must not be used to diagnose. [GTG 55, D]', yes: 2, no: 7 },
             { q: 'Confirmed with a second opinion?', sub: 'Repeat the scan if she reports movements. [GTG 55, GPP]', yes: 3, no: 7 },
             { q: 'Scarred uterus?', sub: 'Previous caesarean or transmural scar. [GTG 55, D]', yes: 5, no: 4 },
-            { end: 'Vaginal birth for most: mifepristone 200 mg then misoprostol by gestation. Intact membranes and no DIC: up to 48 hours delay is unlikely to harm; test for DIC beyond that. [GTG 55, B, C and D]', tone: 'blue' },
+            { end: 'Vaginal birth for most: mifepristone 200 mg then misoprostol by gestation. Only if well with intact membranes and no evidence of DIC, discuss a short delay; test for DIC beyond 48 hours. If unwell or at risk of deterioration, advise prompt steps towards birth. [GTG 55]', tone: 'blue' },
             { end: 'Individualised plan with an experienced obstetrician; no specific misoprostol regimen can be recommended beyond 28+0 with a scar; more than two caesareans: safety unknown. [GTG 55, D]', tone: 'amber' },
             { end: 'Not IUFD - manage the underlying concern. [GTG 55]', tone: 'green' },
             { end: 'Arrange real-time ultrasound now and obtain a second opinion. [GTG 55, D and GPP]', tone: 'teal' },
@@ -2949,7 +3088,7 @@ var algos = [
             '{c:Diagnose} by real-time ultrasound only, plus a second opinion. [GTG 55, D and GPP]',
             '{c:Birth:} vaginal for most; mifepristone then misoprostol by gestation. [GTG 55, D and B]',
             '{c:Investigate fully:} a cause in up to {g:three-quarters}. [GTG 55, B]',
-            '{c:After:} VTE risk up to {r:six times} higher; cabergoline {b:1 mg} for lactation. [GTG 55]',
+            '{c:After:} VTE risk up to {r:six times} higher; discuss lactation care; no dopamine agonist with hypertension or pre-eclampsia. [GTG 55; MHRA 2024]',
         ],
     },
     {
@@ -2962,20 +3101,28 @@ var algos = [
                 '{c:Risk factors:} velamentous cord insertion ({b:62%}), low-lying placenta ({b:60%}), succenturiate lobe, IVF, multiple pregnancy. [GTG 27b]',
                 '{c:At the anomaly scan:} document the placental cord insertion site when technically possible. [GTG 27b]',
                 '{c:Screening:} no universal screening - targeted transvaginal colour Doppler for higher-risk pregnancies. [GTG 27b, D]',
+            ], more: [
+                {"h": "What the vessels connect", "lines": ["Type I connects to a velamentous cord insertion; type II connects placental tissue to an accessory or succenturiate lobe. The fetal vessels run unprotected in membranes. [GTG 27b Summary]", "RCOG finds insufficient evidence for universal screening. Targeted assessment has been investigated, but its benefit–harm balance is not established. [GTG 27b section 6]"]},
             ] },
             { k: 'step', chip: 'SCAN', sub: 'DIAGNOSIS', lines: [
                 '{c:Transvaginal colour Doppler} at the anomaly scan is highly accurate with a low false-positive rate; combining transabdominal and transvaginal gives the best accuracy. [GTG 27b, B]',
                 '{c:Confirm persistence:} about {g:20%} of second-trimester diagnoses resolve - re-scan in the third trimester (around {b:32 weeks}, especially with a low-lying placenta) to avoid unnecessary admissions and caesareans. [GTG 27b]',
+            ], more: [
+                {"h": "Why a repeat scan can change the plan", "lines": ["Combine transabdominal and transvaginal colour Doppler for best diagnostic accuracy. Confirm persistence in the third trimester before making admission or planned birth decisions. [GTG 27b sections 5, 7]", "A low-lying placenta at the anomaly scan can remain a vasa praevia risk marker even when the placenta is no longer low-lying on follow-up. [GTG 27b section 6]"]},
             ] },
             { k: 'step', chip: 'PLAN', sub: 'DELIVERY', lines: [
                 '{c:Corticosteroids} from {b:32 weeks} because of the preterm birth risk. [GTG 27b]',
                 '{c:Prophylactic admission:} individualise from {b:30-32 weeks} - weigh multiple pregnancy, antenatal bleeding and threatened preterm labour. [GTG 27b]',
                 '{c:Planned caesarean at} {b:34-36 weeks} in asymptomatic confirmed vasa praevia - deliver before membrane rupture and ideally before labour, while limiting iatrogenic prematurity. [GTG 27b, D]',
+            ], more: [
+                {"h": "Individualise admission and planned birth", "lines": ["The goal is birth before membrane rupture and ideally before labour while limiting iatrogenic prematurity. The 34–36-week window in the guideline is for asymptomatic confirmed cases, not an instruction to wait if labour or rupture occurs. [GTG 27b sections 7, 8]", "Use antenatal bleeding, threatened preterm labour and multiple pregnancy when deciding whether admission from 30–32 weeks is appropriate. [GTG 27b section 7]"]},
             ] },
             { k: 'step', chip: 'RUPTURE', sub: 'EMERGENCY', lines: [
                 '{c:Membranes rupture or labour starts} at a viable gestation: {r:caesarean without delay}. [GTG 27b]',
                 '{c:Intrapartum clues:} pulsating fetal vessels felt through the os, or dark-red bleeding with acute fetal compromise after membrane rupture - treat as vasa praevia until proved otherwise. [GTG 27b]',
                 '{c:Never delay delivery} to confirm the diagnosis when the fetus is compromised - exsanguination is fast. [GTG 27b]',
+            ], more: [
+                {"h": "Prepare for fetal blood loss", "lines": ["Dark-red bleeding with acute fetal compromise after rupture is a time-critical clue. Do not wait for diagnostic confirmation before urgent birth when fetal wellbeing is compromised. [GTG 27b sections 4, 7]", "Alert the neonatal resuscitation team and prepare for neonatal blood transfusion if needed. Send the placenta for pathological confirmation, particularly after stillbirth or acute fetal compromise. [GTG 27b section 4]"]},
             ] },
             { k: 'final', lines: ['Send the placenta for pathological examination to confirm the diagnosis, especially after stillbirth or acute fetal compromise. [GTG 27b]'] },
         ],
@@ -3010,20 +3157,26 @@ var algos = [
             { k: 'step', chip: 'TEST', sub: 'INVESTIGATE', lines: [
                 '{c:Acquired thrombophilia} (lupus anticoagulant, anticardiolipin antibodies) before pregnancy. [GTG 17, C]',
                 '{c:Do NOT routinely test} protein C, antithrombin or MTHFR; after second-trimester loss, Factor V Leiden, prothrombin gene and protein S may be offered, ideally in research. [GTG 17, C]',
-                '{c:Pregnancy tissue cytogenetics} from the {b:third} miscarriage and in any second-trimester loss; parental karyotyping when tissue shows an unbalanced structural abnormality. [GTG 17, D and GPP]',
+                '{c:Pregnancy tissue cytogenetics} from the {b:third} miscarriage and in any second-trimester loss; parental karyotyping if tissue shows an unbalanced structural abnormality or indicated tissue testing failed or no sample is available. [GTG 17, D and GPP]',
                 '{c:Uterine assessment,} ideally 3D ultrasound; consider septum resection for recurrent first- or second-trimester loss, within audit or research. [GTG 17, B and C]',
                 '{c:Thyroid function and TPO antibodies;} {r:no thyroxine} for euthyroid TPO-positive women. [GTG 17, C and A]',
+            ], more: [
+                {"h": "ORDER TESTS THAT CAN CHANGE THE PLAN", "lines": ["If suspected, confirm persistent antiphospholipid antibodies with tests at least 12 weeks apart and at least 6 weeks after miscarriage. Interpret with the clinical history. [GTG 17]", "Offer tissue testing from the third loss or any second-trimester loss. A failed or unavailable indicated sample, or an unbalanced structural finding, can prompt parental testing. [GTG 17]"]},
             ] },
             { k: 'step', chip: 'AVOID', sub: 'NOT ROUTINE', lines: [
                 '{c:No immunological screening} (HLA, cytokines, NK cells), infection screening or sperm DNA testing outside research. [GTG 17, C]',
                 '{c:No routine PGT-A} in unexplained recurrent miscarriage - cost and potential risk without supporting data. [GTG 17, C]',
+            ], more: [
+                {"h": "EXPLAIN WHY MORE TESTS MAY NOT HELP", "lines": ["Do not routinely add NK-cell, infection, sperm DNA or broad inherited thrombophilia tests. Selected testing after second-trimester loss is a different question. [GTG 17]", "Discuss what an unexplained result means. It does not create an indication for empirical aspirin, heparin or routine PGT-A. [GTG 17]"]},
             ] },
             { k: 'step', chip: 'MANAGE', sub: 'TREATMENT', lines: [
                 '{c:Lifestyle:} BMI 19-25, stop smoking, limit alcohol, caffeine under {b:200 mg/day}. [GTG 17, D]',
                 '{c:Antiphospholipid syndrome:} aspirin {b:plus heparin} from a positive test until at least {b:34 weeks}, after discussing benefits and risks. [GTG 17, B]',
                 '{c:Unexplained recurrent miscarriage:} {r:no aspirin or heparin}. [GTG 17, B]',
-                '{c:Bleeding in early pregnancy:} consider micronised vaginal progesterone {b:400 mg twice daily} from the onset of bleeding until {b:16 weeks}. [GTG 17, B]',
+                '{c:Early bleeding with prior miscarriage:} offer vaginal micronised progesterone {b:400 mg twice daily} when a scan confirms an intrauterine pregnancy. Continue to {b:16 completed weeks} if a fetal heartbeat is confirmed. [NG126 1.5.2–3; GTG 17]',
                 '{c:Unexplained:} supportive care, ideally in a dedicated recurrent miscarriage clinic. [GTG 17, C]',
+            ], more: [
+                {"h": "MAKE A PLAN FOR THE NEXT POSITIVE TEST", "lines": ["Agree a contact for early pregnancy and bleeding. For bleeding after at least one loss, establish pregnancy location by scan before offering progesterone; continue to 16 completed weeks only once a heartbeat is confirmed. [NG126 1.5.2–3]", "For confirmed APS, agree the aspirin and heparin plan with the team. Otherwise give supportive care and consider a dedicated recurrent-miscarriage clinic. [GTG 17]"]},
             ] },
             { k: 'final', lines: ['Definition: three or more first-trimester miscarriages - but clinicians are encouraged to evaluate after two when the losses look pathological rather than sporadic. [GTG 17]'] },
         ],
@@ -3037,7 +3190,7 @@ var algos = [
             { q: 'Antiphospholipid syndrome confirmed?', sub: 'Lupus anticoagulant or anticardiolipin antibodies, tested before pregnancy. [GTG 17, C]', yes: 3, no: 2 },
             { q: 'Bleeding in early pregnancy now?', sub: 'With unexplained recurrent miscarriage. [GTG 17, B]', yes: 4, no: 5 },
             { end: 'Aspirin plus heparin from the positive test until at least 34 weeks. [GTG 17, B]', tone: 'blue' },
-            { end: 'Consider micronised vaginal progesterone 400 mg twice daily until 16 weeks. [GTG 17, B]', tone: 'teal' },
+            { end: 'Confirm an intrauterine pregnancy on scan before offering vaginal micronised progesterone 400 mg twice daily. Continue to 16 completed weeks only if a fetal heartbeat is confirmed. [NG126 1.5.2–3]', tone: 'teal' },
             { end: 'Supportive care in a dedicated recurrent miscarriage clinic; no aspirin or heparin for unexplained loss; tissue karyotyping from the third loss and any second-trimester loss. [GTG 17, C, B and D]', tone: 'green' },
             { end: 'Sporadic loss: lifestyle advice and reassurance - BMI 19-25, no smoking, caffeine under 200 mg/day. [GTG 17, D]', tone: 'green' },
         ],
@@ -3046,7 +3199,7 @@ var algos = [
             '{c:Test:} acquired thrombophilia, tissue karyotype from the 3rd loss, 3D uterine scan, TFTs and TPO. [GTG 17, B, C and D]',
             '{c:Not routine:} protein C, antithrombin, MTHFR, NK cells, sperm DNA. [GTG 17, C]',
             '{c:APS:} aspirin plus heparin until {b:34 weeks}. [GTG 17, B]',
-            '{c:Bleeding in early pregnancy:} vaginal progesterone {b:400 mg BD} until {b:16 weeks}. [GTG 17, B]',
+            '{c:Early bleeding and previous loss:} offer vaginal micronised progesterone {b:400 mg twice daily} once an intrauterine pregnancy is confirmed; continue to {b:16 completed weeks} if a heartbeat is confirmed. [NG126 1.5.2–3]',
         ],
     },
     {
@@ -3261,34 +3414,46 @@ var algos = [
             { k: 'trigger', text: 'Name the type first - stress, urgency or mixed - and treat the predominant one. Conservative measures come first, and every invasive procedure passes a local MDT and the national registry.' },
             { k: 'step', chip: 'NAME', sub: 'ASSESSMENT', lines: [
                 '{c:Categorise} stress, urgency/overactive bladder or mixed, and treat the predominant type. [NG123]',
-                '{c:Baseline:} dipstick urine in everyone, bladder scan for post-void residual, a validated questionnaire and a bladder diary for at least {b:3 days}. [NG123 1.3.13]',
+                '{c:Baseline:} urine dipstick for all and a bladder diary for at least {b:3 days}. Measure post-void residual if symptoms suggest voiding dysfunction or there is recurrent UTI; prefer bladder scan to catheterisation. Use a validated symptom and quality-of-life questionnaire when evaluating treatment. [NG123 1.3.5, 1.3.10–1.3.13]',
                 '{c:Not routine:} pad tests, cystometry before primary surgery for clear-cut stress incontinence, Q-tip and Bonney tests, cystoscopy, and imaging other than ultrasound for residual. [NG123 1.3.14, 1.3.15, 1.3.19]',
                 '{c:Refer:} persisting bladder or urethral pain, a palpable bladder after voiding, a pelvic mass, haematuria or recurrent unexplained UTI. [NG123]',
+            ], more: [
+                {"h": "Who needs urodynamics before surgery?", "lines": ["Before a first stress incontinence operation, omit multichannel cystometry when the history indicates stress or stress-predominant mixed incontinence and stress leakage is demonstrated on examination. [NG123 1.3.15]", "Perform it before stress incontinence surgery if urgency predominates or type is unclear, voiding dysfunction is suspected, anterior or apical prolapse is present, or she has had previous stress incontinence surgery. [NG123 1.3.16]"]},
             ] },
             { k: 'step', chip: 'CONSERVE', sub: 'FIRST LINE', lines: [
                 '{c:Stress or mixed:} supervised pelvic floor muscle training for at least {b:3 months} - at least 8 contractions 3 times a day; it helps about half of women without surgical risk. [NG123 1.4.4, 1.4.5]',
                 '{c:Urgency or mixed:} bladder training for at least {b:6 weeks}; add a medicine if benefit is unsatisfactory. [NG123 1.4.11, 1.4.12]',
                 '{c:Lifestyle:} caffeine reduction for overactive bladder; weight loss if BMI over 30. [NG123 1.4.1, 1.4.3]',
                 '{c:Vaginal oestrogen} for overactive bladder or prolapse with menopausal genitourinary symptoms. [NG123 1.4.37]',
+            ], more: [
+                {"h": "Check the contraction before prescribing exercises", "lines": ["Confirm a pelvic floor contraction by digital assessment before supervised training. If she cannot actively contract, consider electrical stimulation or biofeedback to support adherence; do not add stimulation routinely. [NG123 1.3.4, 1.4.8–1.4.10]", "Continue exercises if beneficial. For unusually high or low fluid intake, consider adjustment rather than advising every patient to restrict fluids. [NG123 1.4.2, 1.4.7]"]},
             ] },
             { k: 'step', chip: 'MEDICINES', sub: 'OVERACTIVE BLADDER', lines: [
                 '{c:Anticholinergic} at the lowest acquisition cost; review at {b:4 weeks}; never flavoxate, propantheline or imipramine; no immediate-release oxybutynin in frail older women. [NG123 1.4.38]',
                 '{c:Mirabegron} when antimuscarinics fail or are unsuitable. [NG123]',
                 '{c:Duloxetine} is not first-line for stress incontinence; systemic HRT does not treat incontinence. [NG123]',
+            ], more: [
+                {"h": "Review drug burden and response", "lines": ["Before an anticholinergic, consider poor bladder emptying, cognitive impairment and total anticholinergic burden. Discuss the uncertainty about long-term cognitive effects. [NG123 1.4.25–1.4.27]", "Vibegron and mirabegron are NICE options when antimuscarinics are unsuitable, ineffective or have unacceptable side effects. Review earlier than 4 weeks if adverse effects are intolerable. [NG123 1.4.32, 1.4.39]"]},
             ] },
             { k: 'step', chip: 'REFRACTORY', sub: 'BOTULINUM AND BEYOND', lines: [
                 '{c:Refractory overactive bladder:} urodynamics, then after local MDT review bladder-wall {b:botulinum toxin A} - start at {b:100 units}, review within 12 weeks, and only if she accepts possible self-catheterisation. [NG123 1.4.43, 1.4.44, 1.4.47, 1.4.48]',
                 '{c:Escalation:} 200 units if 100 gave relief under 6 months; never toxin B; percutaneous sacral nerve stimulation after MDT review. [NG123 1.4.50, 1.4.51, 1.4.52]',
+            ], more: [
+                {"h": "Counsel before bladder-wall botulinum toxin", "lines": ["Discuss urinary tract infection and possible retention. Treat only if she will accept clean intermittent catheterisation if needed, or a temporary indwelling catheter if unable to self-catheterise. [NG123 1.4.46, 1.4.47]", "When urodynamics do not show detrusor overactivity, discuss with the local MDT; consider toxin A if symptoms persist despite non-surgical treatment and she does not want other invasive options. [NG123 1.4.43, 1.4.45]"]},
             ] },
             { k: 'step', chip: 'SURGERY', sub: 'STRESS INCONTINENCE', lines: [
                 '{c:After failed conservative care:} offer a choice of colposuspension, autologous rectus fascial sling, or retropubic mid-urethral mesh sling - using the NICE decision aid, with honest mesh counselling (a {r:permanent implant}; complete removal may not be possible). [NG123 1.5.2]',
                 '{c:Limits:} bulking agents only when other surgery is unsuitable; no transobturator route without specific clinical reasons; never anterior colporrhaphy or needle suspension for incontinence. [NG123 1.5.3, 1.5.10]',
+            ], more: [
+                {"h": "What to explain about bulking agents", "lines": ["Consider bulking agents when other surgery is unsuitable or unacceptable to her. Explain that they are permanent injectable materials, effects may wear off and repeat injections may be needed. [NG123 1.5.3]", "Explain the more limited evidence on long-term outcomes and possible lower effectiveness than the main surgical options. Give written details of the agent and injecting surgeon if used. [NG123 1.5.3, 1.5.4]"]},
             ] },
             { k: 'route', title: 'PROLAPSE', lines: [
                 '{c:Options:} discuss {b:no treatment}; lifestyle advice; supervised pelvic floor training for {b:16 weeks} for symptomatic stage I-II; vaginal pessaries with clinic review every {b:6 months} for those at risk. [NG123 1.7.1, 1.7.5, 1.7.6, 1.7.9]',
                 '{c:Surgery} when symptoms persist or she declines conservative care - but {r:do not add anti-incontinence surgery for a continent woman}; warn that de novo incontinence can follow anterior or apical repair. [NG123 1.8.1, 1.8.3, 1.8.4]',
                 '{c:Technique:} anterior and posterior repair without mesh; review 6 months after prolapse surgery with examination for mesh exposure. [NG123 1.8.20, 1.8.23, 1.8.24]',
                 '{c:After mesh:} new pain, exposure, infection or urinary, bowel or sexual problems - refer confirmed or unexplained cases to a regional centre. [NG123]',
+            ], more: [
+                {"h": "Prolapse examination and pessary safety", "lines": ["For specialist assessment, record anterior, central and posterior compartments using POP-Q. Do not routinely image a prolapse already found on examination. If symptoms and findings do not match, consider repeating the examination standing or squatting. [NG123 1.6.3, 1.6.5, 1.6.6]", "Pessaries may need several fittings. Discuss intercourse, discharge, bleeding, difficulty removing it and expulsion. Explain that removal is needed at least every {g:6 months}; offer 6-month clinic follow-up if she is at risk of complications. [NG123 1.7.8, 1.7.9]"]},
             ] },
             { k: 'final', lines: ['Every invasive procedure for primary stress incontinence, overactive bladder or prolapse is reviewed by a local MDT and recorded in the national registry. [NG123 1.1.1]'] },
         ],
@@ -3317,36 +3482,46 @@ var algos = [
         ],
     },
     {
-        id: 49, title: 'Maternal collapse', sub: 'Relieve the aortocaval compression; 4 minutes to perimortem caesarean', cat: 'Intrapartum and emergencies', code: 'GTG 56', checked: '10 Dec 2026',
+        id: 49, title: 'Maternal collapse', sub: 'Relieve aortocaval compression; prepare early for resuscitative hysterotomy', cat: 'Intrapartum and emergencies', code: 'GTG 56', checked: '10 Dec 2026',
         src: 'RCOG GTG 56 (2019)', href: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56',
         blocks: [
-            { k: 'trigger', text: 'Over 20 weeks the uterus itself is part of the problem: relieve aortocaval compression first. If correctly performed CPR has not worked by 4 minutes, perimortem caesarean where she lies - it is for the mother, not the baby.' },
+            { k: 'trigger', text: 'Start CPR and relieve aortocaval compression in parallel above 20 weeks. Prepare for resuscitative hysterotomy early: it is for maternal resuscitation and, when indicated, should be performed as soon as possible at the arrest site. [RCUK 2025]' },
             { k: 'step', chip: 'MEOWS', sub: 'RECOGNISE', lines: [
                 '{c:MEOWS chart} for every woman under observation, to recognise the deteriorating woman before she collapses. [GTG 56, D]',
                 '{c:Hunt the cause systematically:} haemorrhage, thromboembolism, amniotic fluid embolism, cardiac disease, sepsis, drug toxicity or overdose, eclampsia, intracranial haemorrhage, anaphylaxis. [GTG 56, B]',
+            ], more: [
+                {"h": "ACT ON DETERIORATION, NOT THE SCORE ALONE", "lines": ["An obstetric early-warning chart is a way to detect trends and escalate care; a concerning clinical change still warrants review even before a threshold is crossed. [GTG 56, recognition and escalation; RCUK 2025]", "If there are signs of life, start ABCDE, obtain urgent obstetric review and reassess frequently. If signs of life are absent or uncertain, start CPR. [GTG 56, initial management]"]},
             ] },
             { k: 'step', chip: 'POSITION', sub: 'FIRST MOVE', lines: [
                 '{c:Pregnancy changes resuscitation} from {b:20 weeks}: aortocaval compression cuts cardiac output and compression efficacy; faster desaturation, harder ventilation and intubation, higher aspiration risk. [GTG 56, C]',
                 '{c:Over 20 weeks:} {b:manual left uterine displacement} allows effective supine compressions; otherwise a 15-30 degree left lateral tilt on a firm surface. [GTG 56, C and D]',
+            ], more: [
+                {"h": "RELIEVE COMPRESSION DURING CPR", "lines": ["Above 20 weeks, maintain manual left uterine displacement throughout resuscitation. It lets chest compressions continue on a firm, supine surface. [RCUK 2025]", "Apply standard adult arrest measures while the obstetric team deals with aortocaval compression and pregnancy-specific causes. Do not delay compressions or required defibrillation because she is pregnant. [GTG 56; RCUK 2025]"]},
             ] },
             { k: 'step', chip: 'ABCDE', sub: 'RESUSCITATE', lines: [
                 '{c:Resuscitation Council ABCDE} with pregnancy modifications; early high-flow oxygen; immediate intubation with a cuffed tube by an experienced anaesthetist in the unconscious woman. [GTG 56, P]',
                 '{c:Access:} two wide-bore (16G or larger) cannulae; aggressive volume replacement - but caution in pre-eclampsia or eclampsia. [GTG 56, P]',
                 '{c:Unchanged:} same defibrillation energy levels and same arrest drugs and doses as in the non-pregnant woman. [GTG 56, B and P]',
+            ], more: [
+                {"h": "ASSIGN PARALLEL RESUSCITATION TASKS", "lines": ["Call the arrest team with senior obstetric and anaesthetic help. Ask for early neonatal support if birth is likely, while keeping maternal CPR the priority. [GTG 56]", "Where feasible obtain wide-bore access above the diaphragm. If peripheral access is difficult, use the local resuscitation route without interrupting CPR. [GTG 56, circulation]"]},
             ] },
-            { k: 'step', chip: '4 MIN', sub: 'PERIMORTEM CAESAREAN', lines: [
-                '{c:Over 20 weeks:} if correctly performed CPR has not succeeded within {b:4 minutes} - or resuscitation continues beyond it - undertake perimortem caesarean to assist maternal resuscitation, ideally within {b:5 minutes} of collapse. [GTG 56, D]',
+            { k: 'step', chip: 'PREPARE EARLY', sub: 'RESUSCITATIVE HYSTEROTOMY', lines: [
+                '{c:Over 20 weeks with maternal cardiac arrest:} call the skilled team and prepare immediately. If resuscitative hysterotomy is indicated, perform it as soon as possible at the site of arrest. Do not wait until four minutes to prepare. [RCUK 2025; GTG 56]',
                 '{r:Do not move her} - operate where she collapsed, with the fastest incision; a scalpel and cord clamps sit on the resuscitation trolley in every relevant area, including the emergency department. [GTG 56, P]',
+            ], more: [
+                {"h": "PREPARE WITHOUT MOVING THE PATIENT", "lines": ["Bring the skilled team and equipment to the arrest site while CPR and treatment of reversible causes continue. Do not wait to transfer to theatre. [RCUK 2025; GTG 56]", "The aim of hysterotomy in this setting is to improve maternal resuscitation. Organise neonatal support in parallel; it is not a prerequisite for maternal intervention. [GTG 56; RCUK 2025]"]},
             ] },
             { k: 'route', title: 'CAUSES', lines: [
                 '{c:Haemorrhage:} deliver the fetus and placenta promptly; IV tranexamic acid reduces PPH mortality. [GTG 56, P and A]',
                 '{c:Massive PE:} follow GTG 37b. Anaphylaxis: adrenaline 500 micrograms (0.5 ml of 1:1000) intramuscularly. [GTG 56, D and P]',
                 '{c:Magnesium toxicity:} 10 ml of 10% calcium gluconate or chloride slow IV. Local anaesthetic toxicity: stop injecting, 20% lipid emulsion rescue. [GTG 56, P]',
                 '{c:AFE:} supportive care with aggressive coagulopathy treatment. Septic shock: Surviving Sepsis. Eclampsia: NICE hypertension guideline. [GTG 56]',
+            ], more: [
+                {"h": "LOOK FOR BOTH GENERAL AND OBSTETRIC CAUSES", "lines": ["Search the usual 4 Hs and 4 Ts while actively considering eclampsia, puerperal sepsis, placental or uterine problems and peripartum cardiomyopathy. [RCUK 2025]", "After return of circulation, arrange multidisciplinary post-arrest care and review the event with the maternity team. [RCUK 2025; GTG 56]"]},
             ] },
             { k: 'final', lines: ['Call the most senior obstetrician and anaesthetist with the arrest team, and the neonatal team early if delivery is likely over 22+0 weeks. Every collapse generates an incident form and governance review; all maternity staff train in life support annually. [GTG 56, P]'] },
         ],
-        trap: '{r:Perimortem caesarean is a maternal resuscitation procedure.} Over 20 weeks with no response to correctly performed CPR by 4 minutes, it is done to save the mother, where she lies - never delayed for transfer to theatre. [GTG 56, D and P]',
+        trap: '{r:Resuscitative hysterotomy is for maternal resuscitation.} Prepare early; perform it as soon as possible when indicated at the arrest site, not after transfer to theatre. [RCUK 2025; GTG 56]',
         flags: [
             'From {b:20 weeks} aortocaval compression undermines CPR - manual left uterine displacement is the first move. [GTG 56, C and D]',
             'Arrest drugs, doses and defibrillation energies are unchanged in pregnancy. [GTG 56, B and P]',
@@ -3354,15 +3529,15 @@ var algos = [
         walk: [
             { q: 'Uterus at or above the umbilicus (20 weeks or more)?', sub: 'Aortocaval compression cuts cardiac output from 20 weeks. [GTG 56, C]', yes: 1, no: 4 },
             { q: 'CPR running with manual left uterine displacement?', sub: 'Displace the uterus to allow effective supine compressions. [GTG 56, D]', yes: 2, no: 2 },
-            { q: 'Return of circulation within 4 minutes?', sub: 'Keep hunting reversible causes throughout. [GTG 56, D]', yes: 5, no: 3 },
-            { end: 'Perimortem caesarean where she collapsed, ideally by 5 minutes - a maternal resuscitation procedure. [GTG 56, D and P]', tone: 'red' },
+            { q: 'Has spontaneous circulation returned?', sub: 'Prepare early, keep CPR going and address reversible causes in parallel. [RCUK 2025]', yes: 5, no: 3 },
+            { end: 'Resuscitative hysterotomy by the skilled team as soon as possible at the arrest site when indicated. Continue maternal resuscitation throughout. [RCUK 2025; GTG 56]', tone: 'red' },
             { end: 'Standard ABCDE with pregnancy modifications; same arrest drugs, doses and defibrillation energies as non-pregnant. [GTG 56, B and P]', tone: 'blue' },
             { end: 'Treat the cause: haemorrhage, PE, AFE, sepsis, eclampsia, toxicity, anaphylaxis; senior team, incident form and governance review. [GTG 56]', tone: 'green' },
         ],
-        quiz: { q: 'A woman at 34 weeks collapses in the emergency department. CPR with manual uterine displacement has run for 4 minutes with no response. What next?', opts: ['Transfer her urgently to theatre', 'Perimortem caesarean where she lies, aiming for delivery by 5 minutes', 'Double the adrenaline dose', 'Wait for the obstetric team to arrive'], a: 1, why: 'Over 20 weeks with no response to correctly performed CPR by 4 minutes, perimortem caesarean aids maternal resuscitation and is performed where she collapsed - moving her wastes the window. [GTG 56, D and P]', ref: 'RCOG GTG 56' },
+        quiz: { q: 'A woman at 34 weeks has ongoing cardiac arrest in the emergency department despite CPR with manual uterine displacement. The skilled team is present. What next?', opts: ['Transfer her urgently to theatre', 'Perform resuscitative hysterotomy as soon as possible where she collapsed', 'Double the adrenaline dose', 'Wait for the obstetric team to arrive'], a: 1, why: 'RCUK advises early preparation and delivery by a skilled team as soon as possible when indicated, at the site of arrest. It aids maternal resuscitation; do not transfer to theatre first. [RCUK 2025; GTG 56]', ref: 'RCOG GTG 56' },
         pearls: [
             '{c:From 20 weeks:} relieve aortocaval compression - manual left uterine displacement. [GTG 56, C and D]',
-            '{c:4 minutes:} no response to CPR over 20 weeks means perimortem caesarean, ideally by {b:5 minutes}. [GTG 56, D]',
+            '{c:Prepare early:} resuscitative hysterotomy is time-critical; perform as soon as possible at the arrest site when indicated. [RCUK 2025]',
             '{c:Unchanged:} arrest drugs, doses and defibrillation energies. [GTG 56, B and P]',
             '{c:Every collapse:} incident form, governance review, annual multidisciplinary training. [GTG 56, P]',
         ],
@@ -3377,25 +3552,35 @@ var algos = [
                 '{c:Baseline bloods} before anticoagulation: FBC, coagulation screen, U&E and LFTs. [GTG 37b, D]',
                 '{r:No D-dimer and no pretest probability scores} - neither is validated in pregnancy. [GTG 37b, C and D]',
                 '{c:Do not delay treatment} for a thrombophilia screen. [GTG 37b, B]',
+            ], more: [
+                {"h": "ORGANISE TESTING UP FRONT", "lines": ["Take baseline bloods and start interim therapeutic LMWH promptly unless strongly contraindicated. Do not wait for a thrombophilia panel. [GTG 37b sections 4–6.1]", "Use the local pregnancy VTE pathway to coordinate obstetric, radiology and medical or haematology review; suspected massive PE with shock follows the emergency pathway. [GTG 37b sections 4, 6]"]},
             ] },
             { k: 'step', chip: 'IMAGE', sub: 'DIAGNOSIS', lines: [
-                '{c:DVT:} compression duplex ultrasound; negative with high suspicion - repeat on {b:days 3 and 7}. [GTG 37b, B and C]',
+                '{c:Isolated suspected DVT:} compression duplex ultrasound. If the initial ultrasound is negative, stop interim anticoagulation under this DVT pathway; repeat scans on {b:days 3 and 7} if suspicion remains high. [GTG 37b section 4]',
                 '{c:PE:} ECG and chest X-ray in everyone; with leg signs, duplex first - a confirmed DVT means treat without further tests. [GTG 37b, C]',
                 '{c:Without leg signs:} V/Q scan or CTPA (CTPA when the chest X-ray is abnormal); involve her in the choice - V/Q has a slightly higher childhood cancer risk but a lower maternal breast cancer risk, and both absolute risks are very small. [GTG 37b, C and D]',
+            ], more: [
+                {"h": "A NEGATIVE TEST IS NOT ALWAYS THE END", "lines": ["In isolated suspected DVT, give clear instructions about day 3 and day 7 repeat scans if suspicion remains high after a negative initial ultrasound. Arrange reassessment sooner for deterioration. [GTG 37b section 4]", "For suspected PE, normal chest imaging with persistent high clinical suspicion calls for repeat or alternative imaging, with anticoagulation continued until PE is excluded. [GTG 37b section 4]"]},
             ] },
             { k: 'step', chip: 'LMWH', sub: 'TREATMENT', lines: [
                 '{c:Therapeutic LMWH} for the rest of pregnancy AND at least {b:6 weeks postnatally} AND at least {b:3 months in total}; dose by booking or early-pregnancy weight. [GTG 37b, B and C]',
                 '{c:Monitoring:} no routine peak anti-Xa except weight extremes (under 50 kg, 90 kg or more), renal impairment or recurrent VTE; no routine platelet monitoring. [GTG 37b, C and D]',
                 '{c:Warfarin is not used antenatally} (fetal adverse effects); teach self-injection with safe sharps disposal. [GTG 37b, C]',
+            ], more: [
+                {"h": "PLAN REVIEW BEFORE DISCONTINUATION", "lines": ["Use booking or early-pregnancy weight and the local therapeutic LMWH protocol. Demonstrate injection and sharps disposal before discharge. [GTG 37b sections 6, 8]", "Arrange follow-up and reassess ongoing thrombosis risk before stopping. Six weeks postnatally and three months overall are both minimum durations, not alternative endpoints. [GTG 37b sections 10, 12]"]},
             ] },
             { k: 'step', chip: 'SHOCKED', sub: 'MASSIVE PE', lines: [
                 '{c:Collapsed or shocked:} IV unfractionated heparin is the preferred initial treatment; urgent portable echocardiogram or CTPA {b:within 1 hour}. [GTG 37b, B and P]',
                 '{c:Confirmed massive PE} - or in extremis before confirmation: consider immediate {b:thrombolysis}; thoracotomy with surgical embolectomy is the last resort. [GTG 37b, P]',
+            ], more: [
+                {"h": "ESCALATE TO THE MASSIVE PE TEAM", "lines": ["For suspected PE with cardiovascular compromise, call the on-call medical team and involve senior obstetrics, radiology and other relevant specialists immediately. [GTG 37b section 6]", "Choose anticoagulation and reperfusion with the team based on cardiovascular status and bleeding risk; stable-patient imaging steps should not delay emergency assessment. [GTG 37b section 6]"]},
             ] },
             { k: 'step', chip: 'TIMING', sub: 'DELIVERY ON LMWH', lines: [
                 '{c:Stop maintenance LMWH} {b:24 hours} before planned delivery; no further heparin once in established labour. [GTG 37b, D and P]',
                 '{c:No regional anaesthesia} until {b:24 hours} after the last therapeutic dose; no LMWH for 4 hours after spinal or catheter removal. [GTG 37b, D]',
                 '{c:Postnatal:} LMWH or warfarin - both safe in breastfeeding; avoid postpartum warfarin before day 5, longer if haemorrhage risk is increased. [GTG 37b, D and P]',
+            ], more: [
+                {"h": "WRITE THE PERIPARTUM PLAN", "lines": ["Tell the woman not to inject further LMWH if she thinks labour has started, and record last-dose, planned birth and neuraxial timing with anaesthesia. [GTG 37b section 9]", "If continuing anticoagulation is essential while haemorrhage risk is high, discuss shorter-acting IV unfractionated heparin. When stable postpartum, consider preference and the monitoring burden of warfarin. [GTG 37b sections 9–10]"]},
             ] },
             { k: 'final', lines: ['After DVT: elevate the leg, graduated elastic compression stockings, and encourage mobilisation; follow up in an obstetric medicine or joint obstetric-haematology clinic. [GTG 37b, B and P]'] },
         ],
@@ -3408,11 +3593,13 @@ var algos = [
             { q: 'Symptoms suggesting DVT or PE?', sub: 'Leg swelling and pain, dyspnoea, chest pain, haemoptysis, collapse. [GTG 37b]', yes: 1, no: 6 },
             { q: 'Strong contraindication to LMWH?', sub: 'Active bleeding, heparin-induced thrombocytopenia, allergy. [GTG 37b, C]', yes: 7, no: 2 },
             { q: 'PE suspected?', sub: 'Start LMWH first, then test; ECG and chest X-ray in everyone. [GTG 37b, B and C]', yes: 3, no: 4 },
-            { q: 'Leg symptoms or signs of DVT?', sub: 'Compression duplex first - a confirmed DVT means treat. [GTG 37b, C]', yes: 4, no: 5 },
-            { end: 'Compression duplex ultrasound; negative with high suspicion: repeat on days 3 and 7. [GTG 37b, B and C]', tone: 'blue' },
-            { end: 'V/Q scan or CTPA (CTPA if the chest X-ray is abnormal); discuss the very small trade-offs with her. [GTG 37b, C and D]', tone: 'blue' },
+            { q: 'Leg symptoms or signs of DVT?', sub: 'Compression duplex first; if DVT is confirmed, treat VTE without further PE imaging. If it is not confirmed, continue the PE work-up. [GTG 37b section 4]', yes: 8, no: 5 },
+            { end: 'Isolated suspected DVT: compression duplex. If initially negative, stop interim anticoagulation and repeat on days 3 and 7 if clinical suspicion is high. [GTG 37b section 4]', tone: 'blue' },
+            { end: 'V/Q scan or CTPA (prefer CTPA if chest X-ray abnormal). If imaging is normal but suspicion remains, continue anticoagulation and repeat or use an alternative test until PE is excluded. [GTG 37b section 4]', tone: 'blue' },
             { end: 'Reassure and review; no D-dimer or pretest probability scores in pregnancy. [GTG 37b, C and D]', tone: 'green' },
             { end: 'Urgent specialist advice for an alternative anticoagulant (fondaparinux, argatroban or r-hirudin). [GTG 37b, D]', tone: 'amber' },
+            { q: 'Did compression duplex confirm DVT?', sub: 'A negative leg scan does not rule out PE. [GTG 37b section 4]', yes: 9, no: 5 },
+            { end: 'Treat VTE. A confirmed DVT in this pathway makes further PE imaging unnecessary. [GTG 37b section 4]', tone: 'green' },
         ],
         quiz: { q: 'A 28-year-old at 20 weeks has a swollen, painful left leg. The D-dimer is negative. What does GTG 37b advise?', opts: ['Exclude DVT and discharge', 'D-dimer is not used in pregnancy; start LMWH and arrange compression duplex ultrasound', 'Start warfarin until imaging', 'CTPA as first-line imaging'], a: 1, why: 'D-dimer is physiologically raised in pregnancy and does not exclude VTE; treat on clinical suspicion with LMWH and confirm with compression duplex ultrasound. [GTG 37b, B and D]', ref: 'RCOG GTG 37b' },
         pearls: [
@@ -3849,29 +4036,39 @@ var algos = [
             { k: 'step', chip: 'TIMING', sub: 'SUSPECT', lines: [
                 '{c:Early OHSS} presents within {b:7 days} of the hCG trigger after an excessive response; {c:late OHSS} presents at {b:10 days or more}, driven by the endogenous hCG of early pregnancy - longer and more severe. [GTG 5, D]',
                 '{c:Risk factors:} previous OHSS, PCOS or polycystic morphology, high AMH or antral follicle count, younger age; risk rises with conception and multiple pregnancy. [GTG 5]',
+            ], more: [
+                {"h": "ASK ABOUT TRIGGER, RETRIEVAL AND TRANSFER", "lines": ["Record the dates of trigger, egg collection and any transfer, and ask about pregnancy status. Later symptoms after conception can last longer as endogenous hCG rises. [GTG 5, 2026 sections 4–5]", "Tell the treating fertility clinic so it can help assess risk, coordinate follow-up and fulfil reporting duties where applicable. [GTG 5, 2026 section 7]"]},
             ] },
             { k: 'step', chip: 'PARADOX', sub: 'DIAGNOSIS', lines: [
-                '{c:Clinical diagnosis:} bloating, pain, nausea and vomiting, breathlessness, reduced urine output; haematocrit over {b:0.45} with LOW sodium and osmolality is the signature (reset osmotic thresholds, not a deficit to correct). [GTG 5]',
+                '{c:Clinical diagnosis:} bloating, pain, nausea and vomiting, breathlessness, reduced urine output; haematocrit over {b:0.45} and abnormal fluid or electrolyte markers can indicate severe disease. Assess trends and exclude other causes; do not use a single lab finding to diagnose OHSS. [GTG 5, 2026]',
                 '{r:Severe pain, fever or peritonism is not typical OHSS} - exclude torsion, cyst rupture, infection and ectopic pregnancy. [GTG 5]',
+            ], more: [
+                {"h": "DO NOT MISS OTHER ACUTE DIAGNOSES", "lines": ["Assess vital signs, oxygenation, urine output, renal function and haematocrit. Consider ultrasound and pregnancy testing as appropriate. [GTG 5, 2026 section 5]", "Marked focal pain, fever or peritonism needs assessment for other causes, including torsion, rupture, infection and ectopic pregnancy. [GTG 5, 2026 section 5]"]},
             ] },
             { k: 'step', chip: 'GRADE', sub: 'RCOG/HFEA', lines: [
                 '{c:Grade severity} mild, moderate, severe or critical; ovarian size may not match severity after egg collection - read findings in clinical context. [GTG 5, D]',
                 '{c:Early OHSS before a fresh embryo transfer:} {b:freeze all embryos} and transfer in a later cycle - lowers moderate to severe OHSS without hurting live birth rates. [GTG 5, D]',
+            ], more: [
+                {"h": "GRADE THE PATIENT, NOT THE OVARY", "lines": ["Use the RCOG/HFEA category and clinical context; ovarian size can underestimate severity after follicular aspiration. [GTG 5, 2026 Table 3]", "Watch for oliguria, tense ascites, pleural effusion, acute respiratory distress or thrombosis; escalating features need urgent review. [GTG 5, 2026 Table 3]"]},
             ] },
             { k: 'step', chip: 'OUT', sub: 'OUTPATIENT', lines: [
                 '{c:Mild, moderate and selected severe cases:} outpatient care - drink to thirst, paracetamol or codeine, {r:avoid NSAIDs} (renal function), fluid balance charting, review every {b:2-3 days}. [GTG 5, D]',
                 '{c:Ultrasound-guided paracentesis} (abdominal or transvaginal) can avoid admission. [GTG 5, D]',
+            ], more: [
+                {"h": "OUTPATIENT CARE NEEDS A SAFETY NET", "lines": ["Check ability to drink, monitor symptoms and attend follow-up. Give daytime and out-of-hours contacts plus escalation advice for worsening pain, breathlessness or falling urine output. [GTG 5, 2026 section 9]", "Assess thrombosis risks even in moderate disease. Selected severe outpatients need anti-embolism stockings and LMWH unless contraindicated; individualise duration. [GTG 5, 2026 section 9.2]"]},
             ] },
             { k: 'step', chip: 'ADMIT', sub: 'SEVERE', lines: [
                 '{c:Admit for:} uncontrolled pain, inability to keep up fluids, or worsening despite outpatient care; oral fluids guided by thirst, cautious IV (vigorous crystalloid worsens ascites), albumin 20% for persistent haemoconcentration. [GTG 5, D]',
-                '{c:Thromboprophylaxis:} OHSS is prothrombotic - stockings and {b:LMWH} for severe disease, admitted or not; LMWH for the first trimester if pregnant. [GTG 5, C]',
+                '{c:Thromboprophylaxis:} OHSS is prothrombotic - stockings and {b:LMWH} for severe disease, admitted or not; individualise the duration of LMWH to risk factors and whether conception occurred. [GTG 5, 2026]',
                 '{c:Thrombosis can be upper-body or arterial}, even weeks after apparent improvement - dizziness, visual loss or neck pain. [GTG 5, D]',
+            ], more: [
+                {"h": "ESCALATE IF FOLLOW-UP OR ORGAN FUNCTION IS UNSAFE", "lines": ["Hospital care should be considered with uncontrolled pain, poor oral intake, worsening symptoms or inability to attend frequent review. Critical OHSS needs urgent senior and multidisciplinary care. [GTG 5, 2026 section 10]", "Arrange contact with the fertility team through recovery, including after discharge. Assess new breathlessness, chest symptoms or neurological signs urgently for complications. [GTG 5, 2026 sections 9–10]"]},
             ] },
             { k: 'final', lines: ['Licensed clinics must report severe or critical OHSS to the HFEA, and follow up until resolution; pregnancies with OHSS may carry higher pre-eclampsia and preterm birth risk. [GTG 5]'] },
         ],
         trap: '{r:Low sodium in OHSS is not a deficit to correct.} It reflects reset vasopressin and thirst osmotic thresholds with haemoconcentration - treat the hypovolaemia, not the number; vigorous IV crystalloid can worsen ascites. [GTG 5]',
         flags: [
-            'Urine output under {b:1000 mL/24 h}, or a positive balance over 1000 mL, should prompt suspicion of severe OHSS. [GTG 5]',
+            'Urine output under {b:1000 mL/24 h} warrants review. Below {b:300 mL/24 h} or fluid balance over +1000 mL/24 h should prompt suspicion of severe OHSS. [GTG 5, 2026]',
             'NSAIDs are avoided in OHSS - they threaten renal function. [GTG 5, D]',
         ],
         walk: [
@@ -3879,14 +4076,14 @@ var algos = [
             { q: 'Severe pain, fever or peritonism?', sub: 'Not typical of OHSS alone. [GTG 5]', yes: 5, no: 2 },
             { q: 'Severe or critical features?', sub: 'Oliguria, tense ascites, haemoconcentration, effusions. [GTG 5, D]', yes: 4, no: 3 },
             { end: 'Outpatient care: drink to thirst, paracetamol or codeine, no NSAIDs, review every 2-3 days; ultrasound-guided paracentesis if needed. [GTG 5, D]', tone: 'blue' },
-            { end: 'Admit: daily weight, girth and fluid balance; cautious IV fluids, albumin for persistent haemoconcentration; stockings and LMWH. [GTG 5, C and D]', tone: 'amber' },
+            { end: 'Urgent senior assessment: critical OHSS needs hospital care. Some severe cases can be monitored as outpatients only after careful selection. Assess fluid balance and thrombosis risk. [GTG 5, 2026]', tone: 'amber' },
             { end: 'Exclude torsion, ruptured cyst, infection and ectopic pregnancy; urgent senior review. [GTG 5]', tone: 'red' },
             { end: 'Reassure; give written OHSS information with a 24-hour contact number. [GTG 5]', tone: 'green' },
         ],
-        quiz: { q: 'Three days after egg collection a woman has bloating, haematocrit 0.48, sodium 129 and moderate ascites, but she is drinking well and comfortable. Management?', opts: ['Admit for IV fluids to correct the sodium', 'Outpatient care: drink to thirst, paracetamol, avoid NSAIDs, review every 2-3 days', 'Furosemide for the ascites', 'High-dose IV crystalloid'], a: 1, why: 'Mild and moderate (and selected severe) OHSS are managed as outpatients; the low sodium reflects reset osmotic thresholds, not a deficit, and vigorous IV fluid can worsen ascites. [GTG 5, D]', ref: 'RCOG GTG 5' },
+        quiz: { q: 'Three days after egg collection a woman has bloating, haematocrit 0.48, sodium 129 and ascites. What is the safest next step?', opts: ['Admit for IV fluids to correct the sodium', 'Urgent specialist assessment for severe OHSS, including fluid balance, renal function and thrombosis risk', 'Furosemide for the ascites', 'High-dose IV crystalloid'], a: 1, why: 'Haematocrit above 0.45 and sodium below 135 are severe features. Do not assume outpatient care is safe from comfort or oral intake alone; assess severity and safety of follow-up with the fertility team. [GTG 5, 2026 Table 3]', ref: 'RCOG GTG 5' },
         pearls: [
             '{c:Early vs late:} under {b:7 days} after trigger vs {b:10 days} or more (pregnancy-driven, worse). [GTG 5, D]',
-            '{c:Signature:} haematocrit over {b:0.45} with low sodium and osmolality. [GTG 5]',
+            '{c:Severe features:} haematocrit over {b:0.45}, clinical ascites, oliguria or abnormal electrolytes warrant specialist review. [GTG 5, 2026 Table 3]',
             '{c:Outpatient:} drink to thirst; {r:no NSAIDs}. [GTG 5, D]',
             '{c:Severe:} stockings and LMWH, admitted or not. [GTG 5, C]',
         ],
@@ -3947,24 +4144,34 @@ var algos = [
             { k: 'step', chip: 'QUOTE', sub: 'THE RISK', lines: [
                 '{c:Additional pregnancy-loss risk} likely {b:below 0.5%} for both amniocentesis and transabdominal CVS with an appropriately trained operator; recent pooled estimates are 0.1-0.35%. [GTG 8, B]',
                 '{c:Twins:} around {b:1%} with a skilled operator; detailed mapping before sampling and unambiguous labelling by orientation, not numbers. [GTG 8, B]',
+            ], more: [
+                {"h": "EXPLAIN ADDITIONAL RISK AND ALTERNATIVES", "lines": ["Distinguish estimated procedure-related miscarriage risk from the pregnancy's background risk; use recent local complication data when available. [GTG 8, consent and complications]", "Document the reason for testing, alternatives and the option to decline; explain which results are expected, how and when they will arrive, and sample storage. [GTG 8, consent]"]},
             ] },
             { k: 'step', chip: 'LIMITS', sub: 'TIMING AND TECHNIQUE', lines: [
                 '{c:Amniocentesis} {r:not before 15+0} - earlier raises talipes and loss risk. [GTG 8, A]',
                 '{c:CVS} {r:not before 10+0}, preferably from 11+0; the usual window is 11+0 to 13+6, with individualised counselling at 14+0 to 14+6. [GTG 8, D]',
                 '{c:Technique:} transcervical CVS by cannula carried a higher loss rate - forceps or transabdominal CVS preferred where feasible. [GTG 8]',
+            ], more: [
+                {"h": "CHOOSE THE TEST FOR GESTATION AND QUESTION", "lines": ["CVS samples placental tissue, whereas amniocentesis samples amniotic fluid. Discuss the merits of CVS at 14+0–14+6 versus waiting for amniocentesis from 15+0. [GTG 8, key points]", "Describe the possibility of repeat sampling or an inconclusive result before consent, especially when the answer will inform a time-sensitive decision. [GTG 8, complications and consent]"]},
             ] },
             { k: 'step', chip: '20/YEAR', sub: 'OPERATOR STANDARDS', lines: [
                 '{c:Perform or supervise} ideally at least {b:20 procedures per year}; audit failures, bloody taps and losses; review practice if an operator\'s annual loss rate of normal babies exceeds 3%. [GTG 8]',
                 '{c:Sterile technique} with continuous ultrasound; cloudy or purulent fluid, or suspected infection: send fluid for microbiology and consider antibiotics. [GTG 8]',
+            ], more: [
+                {"h": "MAP AND LABEL MULTIPLE PREGNANCIES", "lines": ["Use reproducible maternal left/right or upper/lower labels and map the pregnancy before sampling. Avoid numbering that could be interpreted differently on a later scan. [GTG 8, multiple pregnancy]", "Where fetuses cannot be distinguished clearly on ultrasound, use two operators to confirm labelling. Ensure the laboratory receives an unambiguous sample map. [GTG 8, multiple pregnancy]"]},
             ] },
             { k: 'step', chip: 'RESULTS', sub: 'CAUTION', lines: [
                 '{c:CVS rapid test (QF-PCR) suggesting aneuploidy} {b:without} a structural anomaly: await the full karyotype before decisions - confined placental mosaicism occurs in 1-2%. [GTG 8]',
                 '{c:Third-trimester amniocentesis:} preterm labour about 4-8% before 37 weeks; culture failure rises with gestation. [GTG 8]',
+            ], more: [
+                {"h": "DO NOT OVER-INTERPRET AN EARLY RESULT", "lines": ["A CVS sample represents the placenta. Discuss possible confined placental mosaicism and the need for further testing with fetal medicine and genetics when a rapid result does not fit the ultrasound findings. [GTG 8, laboratory aspects]", "Later amniocentesis has a higher chance of failed cell culture; discuss likely turnaround and the possibility of an inconclusive result with the laboratory before testing. [GTG 8, third-trimester amniocentesis]"]},
             ] },
             { k: 'step', chip: 'VIRUSES', sub: 'BEFORE THE NEEDLE', lines: [
                 '{c:Review screening and viral load} before any invasive test; HIV status unknown: {b:delay testing until known}; on effective treatment with an undetectable load, transmission risk is very low. [GTG 8]',
                 '{c:Hepatitis B} transmission rises with viral load; limited hepatitis C data show no demonstrated transmission risk. [GTG 8]',
                 '{c:Rhesus:} prophylactic anti-D for non-sensitised rhesus-negative women after the procedure, with written aftercare advice. [GTG 8]',
+            ], more: [
+                {"h": "COMPLETE THE PRE-TEST AND AFTERCARE CHECKS", "lines": ["Review blood-borne virus screening, relevant antigen tests and viral load before proceeding; discuss transmission risk individually with specialists as needed. [GTG 8, key points]", "Agree contact instructions for symptoms after the procedure and document anti-D prophylaxis when appropriate for a previously unsensitised RhD-negative woman. [GTG 8, consent and aftercare]"]},
             ] },
             { k: 'final', lines: ['Written informed consent covers risks, how and when results come, storage, alternatives and opting out - quote local complication data where possible. [GTG 8]'] },
         ],
@@ -4275,30 +4482,42 @@ var algos = [
                 '{c:Intercourse every 2 to 3 days} optimises the chance of pregnancy. [NG257 1.5.1]',
                 '{c:Over 80%} conceive within 1 year when the woman is under 40; about half of the rest in the second year (cumulative over 90%). [NG257 1.4.1]',
                 '{c:Lifestyle:} no alcohol is safest for her; smoking reduces fertility; weight loss if BMI 30 or over and not ovulating; gain weight if BMI under 18.5 with irregular periods. [NG257]',
+            ], more: [
+                {"h": "ASK HOW CONCEPTION IS BEING ATTEMPTED", "lines": ["Ask about time trying, intercourse or insemination and relevant past pregnancies. Offer advice that fits the person's reproductive circumstances without assuming a partner. [NG257 1.16]", "Reassure about usual conception times without delaying referral when age, a known cause or planned fertility-threatening treatment changes the pathway. [NG257 1.4, 1.16]"]},
             ] },
             { k: 'step', chip: 'WHEN', sub: 'TO INVESTIGATE', lines: [
                 '{c:After 1 year} of unprotected intercourse with no known cause: assess and investigate {b:both partners}; after {b:6 cycles} of artificial insemination. [NG257 1.16.5 and 1.16.6]',
                 '{c:Miscarriage or ectopic} does {r:not} restart the timeframe. [NG257 1.16.7]',
                 '{c:Refer at presentation} if she is 36 or over, or either partner has a known or suspected cause; expedite if sterilising treatment (for example cancer therapy) is planned. [NG257 1.16.8]',
+            ], more: [
+                {"h": "ASSESSMENT AND IVF HAVE DIFFERENT THRESHOLDS", "lines": ["Use one year of unprotected intercourse or six artificial insemination cycles for initial investigation if no cause is suspected. Offer earlier referral at age 36 or over or where a cause or predisposing history exists. [NG257 1.16.5–9]", "Do not restart a relevant timeframe after miscarriage or ectopic pregnancy. Refer before fertility-threatening treatment when possible. [NG257 1.16.7, 1.16.9]"]},
             ] },
             { k: 'step', chip: 'HIM', sub: 'SEMEN AND BEYOND', lines: [
-                '{c:WHO reference values:} volume 1.4 ml, concentration {b:16 million/ml}, total motility 42%, progressive 30%, normal morphology 4%. Repeat an abnormal test ideally at {b:3 months}. [NG257 1.17.1 and 1.17.4]',
+                '{c:WHO reference values:} volume 1.4 ml, concentration {b:16 million/ml}, total motility 42%, progressive 30%, normal morphology 4%. Repeat an abnormal test ideally at {b:3 months}; repeat as soon as possible for azoospermia or severe oligozoospermia. [NG257 1.17.1, 1.17.3–4]',
                 '{c:Do not} test antisperm antibodies or sperm DNA fragmentation. [NG257 1.17.2 and 1.17.6]',
-                '{c:Y microdeletion} if azoospermia or under 1 million/ml; {c:CFTR} in obstructive azoospermia; {c:karyotype} in idiopathic azoospermia (consider under 5 million/ml). [NG257 1.17.7 to 1.17.10]',
+                '{c:Y microdeletion} in idiopathic azoospermia or under 1 million/ml; {c:CFTR} for idiopathic suspected obstructive azoospermia or vasal abnormality; {c:karyotype} for idiopathic azoospermia (consider if persistently under 5 million/ml). [NG257 1.17.7–10]',
+            ], more: [
+                {"h": "REPEAT A SEVERE ABNORMALITY PROMPTLY", "lines": ["For azoospermia or severe oligozoospermia repeat the sample as soon as possible, rather than waiting three months. After two abnormal analyses, offer examination and consider hormone tests. [NG257 1.17.3–5]", "Use the type and persistence of the abnormality to choose genetic tests and offer appropriate genetic counselling if a specific defect is identified. [NG257 1.17.7–11]"]},
             ] },
             { k: 'step', chip: 'HER', sub: 'OVULATION AND TUBES', lines: [
                 '{c:Mid-luteal progesterone} (day 21 of a 28-day cycle) even with regular cycles, later and weekly if cycles are long; {r:no} basal body temperature charts. [NG257 1.18.7 and 1.18.9]',
                 '{c:AMH} does {r:not} predict spontaneous conception - use AMH or antral follicle count only for ovarian response in assisted conception, never FSH for that. [NG257 1.18.3 to 1.18.5]',
                 '{c:No comorbidity:} hysterosalpingography to screen tubes; {c:comorbidity} (PID, previous ectopic, endometriosis): laparoscopy and dye; hysteroscopy only if uterine abnormality suspected. [NG257 1.18.13, 1.18.15 and 1.18.16]',
+            ], more: [
+                {"h": "MATCH INVESTIGATION TO THE CLINICAL QUESTION", "lines": ["Time the progesterone test to the mid-luteal phase, not calendar day 21 in every cycle. AMH and antral follicle count predict response to assisted conception, not spontaneous conception. [NG257 1.18.3–9]", "Choose initial tubal assessment according to risk. A history of PID, ectopic pregnancy or endometriosis changes whether laparoscopy and dye are more appropriate. [NG257 1.18.13–16]"]},
             ] },
             { k: 'step', chip: 'UNEXPLAINED', sub: 'TWO YEARS', lines: [
                 '{c:Advise trying for a total of 2 years} before treatment; {r:never} ovarian stimulation alone for unexplained infertility. [NG257 1.38.1 and 1.38.2]',
                 '{c:After 2 years:} up to 4 cycles of IUI with gonadotrophin stimulation before IVF, or offer IVF. [NG257 1.38.3]',
+            ], more: [
+                {"h": "DISCUSS THE OPTIONS AFTER EXPECTANT MANAGEMENT", "lines": ["The two-year period covers expectant management for unexplained infertility; it is not a reason to postpone initial investigation. [NG257 1.16.5, 1.38.1]", "After two years discuss IVF or up to four cycles of stimulated IUI before IVF. Do not offer ovarian stimulation alone for unexplained infertility. [NG257 1.38.2–3]"]},
             ] },
             { k: 'step', chip: 'IVF', sub: 'ACCESS AND PRACTICE', lines: [
-                '{c:Offer IVF} if not yet 42 with a suitable cause, unexplained after 2 years, or no conception after 12 insemination cycles; under 40: {b:3 full cycles} (consider 3 more); aged 40 to 41 with no previous IVF: {b:1 full cycle}. [NG257 1.39.3, 1.39.6 and 1.39.7]',
+                '{c:Offer IVF} if not yet 42 with a suitable cause, unexplained after 2 years, or no conception after 12 artificial insemination cycles (at least 6 by IUI). Under 40: {b:3 full cycles} initially; consider further cycles after review. At 40–41, offer {b:1 full cycle} if otherwise eligible and no previous IVF. [NG257 1.39.3, 1.39.6–9]',
                 '{c:Never more than 2 embryos} in one cycle; single transfer for a top-quality blastocyst. [NG257 1.49.8 and 1.49.9]',
                 '{c:No add-ons:} endometrial scratch, pre-treatment hysteroscopy, receptivity testing, intralipids/IVIG/steroids, PGT-A, assisted hatching; retrieval under conscious sedation, ultrasound-guided transfer. [NG257 1.40.1, 1.40.2, 1.41.1, 1.42.1, 1.48.1, 1.49.1 and 1.49.2]',
+            ], more: [
+                {"h": "COUNT FULL IVF CYCLES, NOT TRANSFERS", "lines": ["One full cycle normally includes one stimulation and use of fresh and frozen embryos resulting from it. Count previous full self-funded cycles towards the total for under-40 eligibility. [NG257 1.39.4, 1.39.8]", "If the person turns 40 while completing IVF offered under the under-40 pathway, complete the current full cycle but do not start another under that pathway. [NG257 1.39.6–7]"]},
             ] },
             { k: 'final', lines: ['ICSI: offer with surgically retrieved sperm or frozen-thawed oocytes; consider for abnormal semen or previous failed fertilisation - never for non-male factor with normal semen, and no IMSI or PICSI. [NG257 1.50.1 to 1.50.5]'] },
         ],
@@ -4311,7 +4530,7 @@ var algos = [
             { q: 'Concerned about delay in conception?', sub: 'Offer an initial assessment; intercourse every 2 to 3 days optimises the chance. [NG257 1.16.1 and 1.5.1]', yes: 1, no: 7 },
             { q: 'Woman 36 or over, or known cause?', sub: 'Refer at presentation; expedite if sterilising treatment planned. [NG257 1.16.8]', yes: 3, no: 2 },
             { q: '1 year of unprotected intercourse (or 6 insemination cycles)?', sub: 'Miscarriage or ectopic does not restart the clock. [NG257 1.16.5 to 1.16.7]', yes: 3, no: 8 },
-            { q: 'Semen analysis abnormal?', sub: 'Compare with WHO values; repeat ideally at 3 months. [NG257 1.17.1 and 1.17.4]', yes: 4, no: 5 },
+            { q: 'Semen analysis abnormal?', sub: 'Repeat ideally at 3 months, but as soon as possible with azoospermia or severe oligozoospermia. [NG257 1.17.3–4]', yes: 4, no: 5 },
             { end: 'Male work-up: examine scrotum, testosterone and gonadotrophins; Y microdeletion, CFTR, karyotype by finding; never antisperm antibodies or DNA fragmentation. [NG257 1.17.2, 1.17.5 to 1.17.10]', tone: 'blue' },
             { q: 'Ovulating? Mid-luteal progesterone day 21', sub: 'No basal body temperature charts; AMH only for ovarian response. [NG257 1.18.3, 1.18.7 and 1.18.9]', yes: 6, no: 9 },
             { q: 'Tubal comorbidity (PID, ectopic, endometriosis)?', sub: 'Chooses the tubal test. [NG257 1.18.13 and 1.18.15]', yes: 10, no: 11 },
@@ -4320,15 +4539,15 @@ var algos = [
             { end: 'Treat the ovulatory disorder: weight, cabergoline for hyperprolactinaemia, gonadotrophins with monitoring. [NG257]', tone: 'blue' },
             { end: 'Laparoscopy and dye to assess tubal and pelvic pathology together. [NG257 1.18.15]', tone: 'blue' },
             { q: 'Unexplained after 2 years total?', sub: 'Never ovarian stimulation alone for unexplained infertility. [NG257 1.38.1 and 1.38.2]', yes: 12, no: 13 },
-            { end: 'Up to 4 cycles of stimulated IUI before IVF, or offer IVF: under 40 three full cycles, 40-41 one cycle. [NG257 1.38.3 and 1.39.6]', tone: 'blue' },
+            { end: 'Up to 4 cycles of stimulated IUI before IVF, or offer IVF: under 40 three initial full cycles; ages 40–41 one if otherwise eligible and no previous IVF. [NG257 1.38.3, 1.39.6–9]', tone: 'blue' },
             { end: 'HSG to screen tubal occlusion; treat any cause found. [NG257 1.18.13]', tone: 'blue' },
         ],
         quiz: { q: 'A couple with 18 months of unexplained infertility asks for clomifene. What does NICE say?', opts: ['Start clomifene now', 'Ovarian stimulation alone is not offered for unexplained infertility - advise trying to 2 years, then IUI or IVF', 'Straight to IVF now', 'Sperm DNA fragmentation testing first'], a: 1, why: 'For unexplained fertility problems NICE advises trying for a total of 2 years, never offers ovarian stimulation as a stand-alone treatment, and then discusses stimulated IUI or IVF. [NG257 1.38.1 to 1.38.3]', ref: 'NICE NG257' },
         pearls: [
             '{c:Investigate:} both partners after {b:1 year}; 6 insemination cycles. [NG257 1.16.5 and 1.16.6]',
-            '{c:Semen:} concentration {b:16 million/ml}, repeat at 3 months. [NG257 1.17.1 and 1.17.4]',
+            '{c:Semen:} reference concentration {b:16 million/ml}; repeat abnormal results, promptly for azoospermia or severe oligozoospermia. [NG257 1.17.1, 1.17.3–4]',
             '{c:Tubes:} HSG if no comorbidity, lap and dye if comorbidity. [NG257 1.18.13 and 1.18.15]',
-            '{c:IVF:} under 40 gets {b:3 full cycles}; 40-41 gets one. [NG257 1.39.6]',
+            '{c:IVF:} if eligible, under 40 offers {b:3 full cycles} initially; 40–41 offers one if no previous IVF. [NG257 1.39.6–9]',
         ],
     },
     {
@@ -4340,29 +4559,41 @@ var algos = [
                 '{c:Allow self-referral;} never let personal beliefs delay access; no compulsory counselling or reflection periods; phone or video assessment is an option. [NG140 1.1.2, 1.1.3 and 1.1.8]',
                 '{c:Ideally assessment within 1 week} of the request and abortion within 1 week of assessment; explain delay increases (still low) complication risk and legal limits apply. [NG140 1.1.6 and 1.1.7]',
                 '{c:Reassure:} abortion is {b:not} associated with infertility, breast cancer or mental health problems. [NG140 1.2.1]',
+            ], more: [
+                {"h": "Avoid preventable delays", "lines": ["Offer support with the decision if requested, without making counselling a prerequisite. Consider assessment by phone or video if this is the woman's preference. [NG140 1.1.8, 1.1.9]", "Plan access to specialist centres for significant comorbidity or complex needs. The referral pathway should minimise delay rather than requiring the patient to arrange it alone. [NG140 1.1.15, 1.1.16]"]},
             ] },
             { k: 'step', chip: 'CHOICE', sub: 'UP TO 23+6', lines: [
                 '{c:Offer medical or surgical abortion} up to and including {b:23+6} weeks; surgical shortly beyond only if feticide was given at or before 23+6. [NG140 1.6.1]',
                 '{c:Before definitive ultrasound evidence} of intrauterine pregnancy, abortion can be considered if no ectopic symptoms - explain the small ectopic chance, follow-up and 24-hour contact. [NG140]',
+            ], more: [
+                {"h": "When an intrauterine pregnancy is not yet confirmed", "lines": ["NICE defines definitive ultrasound evidence here as seeing a yolk sac in the uterus. In the absence of ectopic symptoms or signs, early abortion can be considered with appropriate follow-up. [NG140 1.7.1]", "Explain that follow-up may be needed both to confirm completion and to monitor for ectopic pregnancy. Provide a 24-hour emergency number and advise immediate contact for possible ectopic symptoms. [NG140 1.7.2]"]},
             ] },
             { k: 'step', chip: 'MEDICAL', sub: 'REGIMENS', lines: [
                 '{c:Up to and including 10+0:} mifepristone then misoprostol {b:24 to 48 hours} apart; up to 9+0 the two can be simultaneous if she chooses (higher ongoing-pregnancy risk). [NG140 1.9.1 and 1.9.2]',
                 '{c:10+1 to 23+6:} mifepristone 200 mg, then 36 to 48 hours later misoprostol {b:800 micrograms} vaginally (600 sublingual if declined), then 400 micrograms every 3 hours. [NG140 1.10.1]',
                 '{c:Home expulsion:} offer it when mifepristone is taken up to 9+6, and at 10+0 after misoprostol. [NG140 1.8.1 and 1.8.2]',
+            ], more: [
+                {"h": "What to explain about simultaneous treatment", "lines": ["If the woman chooses simultaneous treatment within the recommended gestation, the misoprostol route in this option is vaginal. Explain that onset of pain and bleeding can take longer. [NG140 1.9.2]", "Ongoing pregnancy risk may be higher with simultaneous treatment and may rise with gestation. Use the same follow-up as for other medical abortions up to and including 10+0 weeks. [NG140 1.9.2, 1.14.1, 1.14.2]"]},
             ] },
             { k: 'step', chip: 'SURGICAL', sub: 'PRIMING AND ANAESTHESIA', lines: [
                 '{c:Up to 13+6:} misoprostol 400 micrograms sublingual 1 hour before or vaginal 3 hours before; mifepristone 24-48 hours before if misoprostol unsuitable. [NG140 1.12.1]',
                 '{c:14+0 to 23+6:} offer cervical priming - osmotic dilators, misoprostol or day-before mifepristone by gestation; {r:never} misoprostol when a dilator was inserted the day before. [NG140 1.12.3 to 1.12.6]',
                 '{c:Anaesthesia choice:} local alone (shortest stay), conscious sedation, deep sedation or general anaesthesia - consider IV propofol with a short-acting opioid over inhalational agents. [NG140]',
+            ], more: [
+                {"h": "Compare the practical effects of anaesthesia choices", "lines": ["Discuss that local anaesthesia alone generally means less time in hospital. Intravenous conscious sedation plus local anaesthesia may help if she is anxious. [NG140 1.13.1]", "If conscious sedation is chosen, use intravenous rather than oral sedation. If general anaesthesia is chosen, consider intravenous propofol plus a short-acting opioid rather than inhalational anaesthesia. [NG140 1.13.2, 1.13.3]"]},
             ] },
             { k: 'step', chip: 'PROPHYLAXIS', sub: 'ANTI-D AND ANTIBIOTICS', lines: [
                 '{c:Anti-D:} {r:none} for medical or surgical abortion up to and including {b:11+6}; at 12 weeks or over, rhesus testing and anti-D available without delay. [NG140 1.3.1 and 1.3.2]',
                 '{c:Offer an HIV test} routinely at the first appointment. [NG140 1.4.1]',
                 '{c:Antibiotics:} none routinely for medical abortion; {b:offer} for surgical (doxycycline 100 mg twice daily for 3 days). [NG140 1.4.2 to 1.4.4]',
+            ], more: [
+                {"h": "Prophylaxis is different from treatment", "lines": ["Offer antibiotic prophylaxis for surgical abortion, but not routinely for medical abortion. The 3-day doxycycline regimen is an option when doxycycline is selected, not a universal requirement. [NG140 1.4.2–1.4.4]", "If using metronidazole for prophylaxis, do not routinely combine it with another broad-spectrum antibiotic such as doxycycline. [NG140 1.4.5]"]},
             ] },
             { k: 'step', chip: 'AFTER', sub: 'FOLLOW-UP AND CONTRACEPTION', lines: [
                 '{c:After medical abortion up to 10+0 with home expulsion:} offer self-assessment including remote options, with a low-sensitivity urine pregnancy test to exclude ongoing pregnancy. [NG140 1.14.1]',
                 '{c:Contraception without delay:} implant on the day of surgical abortion or the day of mifepristone; intrauterine methods at surgical abortion or as soon as possible after expulsion. [NG140 1.15.3 and 1.15.4]',
+            ], more: [
+                {"h": "Give a concrete follow-up plan", "lines": ["For home expulsion after medical abortion up to 10+0, remote self-assessment is an option rather than a requirement. Provide a low-sensitivity or multi-level urine pregnancy test to check for ongoing pregnancy. [NG140 1.14.1, 1.14.2]", "Explain how to obtain help out of hours. Different emotional responses are common; offer or arrange counselling if requested. [NG140 1.14.3–1.14.6]"]},
             ] },
             { k: 'final', lines: ['Consider LMWH for at least 7 days after the abortion when pharmacological thromboprophylaxis is needed, starting before the abortion in high-risk women. [NG140]'] },
         ],
@@ -4399,31 +4630,43 @@ var algos = [
                 '{c:Booking appointment with a midwife by 10+0 weeks;} after 9+0 contact, book within 2 weeks and ask why the booking is late. [NG201 1.1.4 and 1.1.5]',
                 '{c:Plan 10 routine appointments} for nulliparous women and {b:7} for parous women, with independent interpreters (not family). [NG201 1.1.7 and 1.1.8]',
                 '{c:Booking bloods:} FBC, blood group and rhesus D; offer infectious diseases screening (HIV, syphilis, hepatitis B), sickle cell/thalassaemia and anomaly screening - she may decline any part. [NG201 1.2.12]',
+            ], more: [
+                {"h": "Look for needs a routine appointment schedule may miss", "lines": ["Ask about reasons for late booking without blame. The answer can uncover social, psychological or medical needs; consider the complex-social-factors pathway for people facing language, migration, substance use or domestic abuse barriers. [NG201 1.1.6, 1.1.9]", "Refer for medical review when there are medical concerns or long-term medicines need review; arrange doctor assessment for suspected cardiac disease based on personal or family history. [NG201 1.2.7, 1.2.8]"]},
             ] },
             { k: 'step', chip: 'SCANS', sub: 'TWO WINDOWS', lines: [
                 '{c:11+2 to 14+1:} dating, multiple pregnancy and (if opted) trisomy screening. [NG201 1.2.14]',
                 '{c:18+0 to 20+6:} anomaly scan plus placental location. [NG201 1.2.15]',
                 '{c:28 weeks:} FBC, blood group and antibodies, and anti-D for non-sensitised RhD-negative women; {r:no} routine scans after 28 weeks in uncomplicated singletons. [NG201 1.2.16 and 1.2.33]',
+            ], more: [
+                {"h": "Handle screening decisions and unexpected findings", "lines": ["Discuss what each screening programme is looking for before offering it. She can decline any part of the infectious diseases, haemoglobinopathy or fetal anomaly screening programmes. [NG201 1.2.13]", "Unexpected examination or test result: offer referral through the local pathway and provide appropriate information and support. [NG201 1.2.17]"]},
             ] },
             { k: 'step', chip: 'RISK', sub: 'AT BOOKING', lines: [
                 '{c:VTE risk} at booking and after any admission or significant event; refer at-risk women to an obstetrician. [NG201 1.2.18 and 1.2.20]',
                 '{c:Gestational diabetes risk} at booking; OGTT at {b:24+0 to 28+0} if at risk. [NG201 1.2.21 and 1.2.22]',
                 '{c:Pre-eclampsia risk} at booking and again in the second trimester; advise aspirin for those at risk. [NG201 1.2.23]',
+            ], more: [
+                {"h": "Reassess fetal growth risk", "lines": ["Offer fetal growth restriction risk assessment at booking and again in the second trimester. Use appropriate national or professional guidance to plan surveillance. [NG201 1.2.29]", "Keep the surveillance pathway clear: routine symphysis-fundal height measurement in singleton pregnancy does not apply if she is already having regular growth scans. [NG201 1.2.30]"]},
             ] },
             { k: 'step', chip: 'BP', sub: 'THE THRESHOLDS', lines: [
                 '{c:Measure BP at every face-to-face visit} with a pregnancy-validated device and offer urine dipstick for protein. [NG201]',
                 '{c:First BP 140/90 or more after 20+0:} secondary care review within {b:24 hours}. [NG201 1.2.26]',
                 '{c:BP 160/110 or more:} same-day secondary care. [NG201 1.2.27]',
+            ], more: [
+                {"h": "Hypertension before versus after 20 weeks", "lines": ["When hypertension is present before {g:20+0 weeks}, follow NICE's chronic hypertension in pregnancy pathway rather than treating it as new gestational hypertension. [NG201 1.2.25]", "A severe reading calls for urgent same-day secondary care; the overall clinical assessment determines how urgently she should be seen within that window. [NG201 1.2.27]"]},
             ] },
             { k: 'step', chip: 'GROWTH', sub: 'SFH AND MOVEMENTS', lines: [
                 '{c:Symphysis-fundal height} at each appointment after 24+0 (no more often than every 2 weeks); scan if small for dates, consider if large. [NG201 1.2.30 to 1.2.32]',
                 '{c:After 24+0 ask about fetal movements} at every contact - contact maternity services any time, day or night; structured awareness packages (AFFIRM) have not reduced stillbirth. [NG201 1.2.34 and 1.2.35]',
                 '{c:After 36+0 palpate for breech;} scan if suspected, and for confirmed breech discuss ECV, breech vaginal birth and caesarean. [NG201 1.2.36 to 1.2.38]',
+            ], more: [
+                {"h": "Growth and movement concerns can change urgency", "lines": ["With a small symphysis-fundal height for dates, offer fetal growth and wellbeing ultrasound. Raised maternal BP or reduced movements can increase urgency. Consider ultrasound for a large measurement for dates. [NG201 1.2.31, 1.2.32]", "After 24+0, assess the woman and baby if there are concerns about fetal movements. Make sure she knows to contact maternity services day or night. [NG201 1.2.34]"]},
             ] },
             { k: 'step', chip: 'ADVICE', sub: 'LIFESTYLE AND PROBLEMS', lines: [
                 '{c:Alcohol:} no known safe level - avoiding it altogether is safest; {c:avoid sleeping on the back} after 28 weeks (possible late-stillbirth link). [NG201 1.3.25 and 1.3.26]',
                 '{c:Nausea:} usually settles by 16-20 weeks; suggest ginger for mild-moderate symptoms, antiemetic if she chooses drugs. [NG201 1.4.3 and 1.4.4]',
                 '{c:Heartburn:} antacid or alginate; {c:pelvic girdle pain:} physiotherapy and a non-rigid lumbopelvic belt; {c:candidiasis:} vaginal imidazole (clotrimazole or econazole). [NG201 1.4.9, 1.4.13 and 1.4.15]',
+            ], more: [
+                {"h": "Give a practical contact plan", "lines": ["At booking, distinguish the midwifery contact for non-urgent advice from the maternity number for urgent concerns such as pain or bleeding. [NG201 1.3.8]", "Use clear language and a written format the woman can use. Check she understands how the advice applies to her and provide time for questions at later contacts. [NG201 1.3.4, 1.3.6]"]},
             ] },
             { k: 'final', lines: ['Be aware of the MBRRACE-UK disparities: maternal death about 4 times higher in black women, 3 times in mixed ethnicity and 2 times in Asian women; deprivation roughly doubles to triples risk. [NG201 1.2.3]'] },
         ],
@@ -4462,28 +4705,40 @@ var algos = [
                 '{c:Before transfer to community care:} assess her health, measure the {b:first void} volume, assess the baby, observe at least 1 effective feed and confirm a feeding plan. [NG194 1.1.10 and 1.3.12]',
                 '{c:No meconium within 24 hours} may indicate a serious disorder - seek medical advice. [NG194 1.3.2]',
                 '{c:First midwife visit} face-to-face within {b:36 hours} of transfer home or a home birth; health visitor home visit at 7 to 14 days; GP assessment at {b:6 to 8 weeks}. [NG194 1.1.14, 1.1.15 and 1.2.7]',
+            ], more: [
+                {"h": "Plan the handover with the woman", "lines": ["Discuss transfer timing, preferences and practical support at home. Factor in safeguarding concerns when deciding when transfer to community care is appropriate. [NG194 1.1.11, 1.1.12]", "If no antenatal health visitor visit took place, consider an additional early postnatal health visitor visit. [NG194 1.1.16]"]},
             ] },
             { k: 'step', chip: 'EVERY CONTACT', sub: 'ASK AND ASSESS', lines: [
                 '{c:Ask about} concerns, mental health, pelvic floor exercises, fatigue, contraception and safeguarding; assess infection, pain, bleeding, bladder and bowel, breasts, wound healing, and signs of thromboembolism, anaemia and pre-eclampsia. [NG194]',
                 '{c:Teach the warning symptoms:} sudden or very heavy bleeding; abdominal or perineal pain with fever or offensive discharge; leg swelling, breathlessness or chest pain; persistent severe headache; breast redness beyond 24 hours of self-management. [NG194 1.2.4]',
+            ], more: [
+                {"h": "Open the door to birth reflection", "lines": ["At every postnatal contact, offer the woman a chance to discuss her birth experience. Give details of relevant support or a birth reflection service when appropriate. [NG194 1.2.5]", "Make an appropriate referral if concerns arise rather than deferring them to the planned 6- to 8-week GP assessment. [NG194 1.2.6, 1.2.7]"]},
             ] },
             { k: 'step', chip: 'BLEEDING', sub: 'LOCHIA VS PPH', lines: [
                 '{c:Explain normal lochia} and to seek advice for sudden, very heavy or increasing bleeding, clots or tissue, or infection symptoms. [NG194 1.2.13]',
                 '{c:Assess severity} mindful of PPH risk factors, anaemia and booking weight under 50 kg. [NG194 1.2.14]',
+            ], more: [
+                {"h": "Secondary bleeding: severity and infection", "lines": ["Shivering, abdominal, pelvic or perineal pain, or offensive lochia can indicate infection. Advise women to seek medical advice for these symptoms, for passing tissue, or if they are worried about their bleeding. [NG194 1.2.13]", "Anaemia and booking weight under {b:50 kg} may worsen the consequences of secondary PPH. They are not required for escalation. Assess the severity of the bleeding and consider the intrapartum PPH risk factors. [NG194 1.2.14]"]},
             ] },
             { k: 'step', chip: 'PERINEUM', sub: 'HEALING', lines: [
                 '{c:At each contact ask about} worsening pain, rising analgesia needs, offensive discharge, swelling or wound breakdown; daily perineal showering and frequent pad changes. [NG194 1.2.15 and 1.2.16]',
                 '{c:Wound breakdown:} refer urgently ({b:same day}) to specialist maternity services. [NG194 1.2.20]',
+            ], more: [
+                {"h": "Assess pain and offer examination", "lines": ["If healing is a concern or she asks for reassurance, offer or arrange a midwife or doctor examination. Consider a validated pain scale and discuss analgesia compatible with breastfeeding when relevant. [NG194 1.2.17–1.2.19]", "Persistent or worsening perineal pain can be associated with depression, impaired daily function and psychosexual difficulties. Include these in follow-up, alongside wound assessment. [NG194 1.2.21]"]},
             ] },
             { k: 'step', chip: 'BABY', sub: 'EXAMINATION AND RED FLAGS', lines: [
                 '{c:Full examination within 72 hours} and at 6-8 weeks (NIPE): red reflex, femoral pulses, palate, hips (Barlow and Ortolani); blood spot, hearing screen and vitamin K. [NG194 1.3.3]',
                 '{c:Red flags needing emergency assessment:} ill, pale, ashen, mottled or blue; unresponsive; weak high-pitched cry; grunting or rate over 60; temperature 38 or over, or under 36; non-blanching rash; bulging fontanelle; seizures; bilious vomiting. Parents\' concerns count. [NG194 1.4.9 and 1.4.10]',
                 '{c:Safer sleep:} firm flat mattress, on the back, never on a sofa, no pillows or duvets nearby; strongly advise against bed sharing with low birth weight, parental smoking, alcohol of 2 or more units or sedating medicines. [NG194 1.3.14]',
+            ], more: [
+                {"h": "Follow growth and do not dismiss parental concern", "lines": ["Measure and plot weight and head circumference in the first week and again around {g:8 weeks}; measure at other times if there are concerns. [NG194 1.3.6]", "A single normal sign is not enough to rule out serious illness in a young baby. Use the overall clinical picture and take parental concern seriously. [NG194 1.4.8–1.4.10]"]},
             ] },
             { k: 'step', chip: 'FEEDING', sub: 'SUPPORT BOTH WAYS', lines: [
                 '{c:Breastfeeding:} face-to-face support integral to standard contacts until established; observe a feed within 24 hours and again in the first week; assess for tongue-tie if concerns persist; a breastfed baby cannot be overfed. [NG194 1.5.9 and 1.5.10]',
                 '{c:Formula:} support without judgement - {b:first infant formula only} in the first year, safe sterilisation, responsive paced feeding (a formula-fed baby can be overfed), never prop feeding. [NG194 1.5.17]',
                 '{c:Not breastfeeding:} discuss lactation suppression - self-help measures and prescribed options with trade-offs. [NG194 1.5.21]',
+            ], more: [
+                {"h": "Assess milk transfer before escalating support", "lines": ["Ask about feed frequency and duration, audible swallowing, waking for feeds, weight change and wet or dirty nappies. Assess breasts and nipples, and watch a feed. [NG194 1.5.14]", "Ask consent before hands-on breastfeeding assistance. Tailor the support to her preferences, privacy and previous experience. [NG194 1.5.8]"]},
             ] },
             { k: 'final', lines: ['Promote bonding through face-to-face interaction, skin-to-skin contact and responding to the baby\'s cues, with extra support after traumatic birth or complex psychosocial needs. [NG194 1.3.17]'] },
         ],
@@ -4518,40 +4773,52 @@ var algos = [
         id: 71, title: 'Neonatal Infection', sub: 'Any red flag or 2+ factors: culture then antibiotics within 1 hour; stop at 36 hours if clear', cat: 'Infection', code: 'NG195', checked: '10 Dec 2026',
         src: 'NICE NG195 (2021, updated 2026)', href: 'https://www.nice.org.uk/guidance/ng195',
         blocks: [
-            { k: 'trigger', text: 'Any red flag, or 2 or more non-red-flag risk factors or indicators, means blood culture then immediate antibiotics - always within 1 hour of the decision. Stop at 36 hours if the culture is negative and the baby is reassuring.' },
+            { k: 'trigger', text: 'Any red flag, or 2 or more non-red-flag risk factors or indicators, means blood culture then immediate antibiotics - always within 1 hour of the decision. At 36 hours apply all four stopping criteria: negative culture, low initial suspicion, reassuring clinical condition and reassuring CRP levels and trends.' },
             { k: 'step', chip: 'PREVENT', sub: 'INTRAPARTUM ANTIBIOTICS', lines: [
                 '{c:Offer antibiotics in labour} for preterm labour, GBS colonisation/bacteriuria/infection this pregnancy, GBS in a previous pregnancy without a negative test since, a previous baby with invasive GBS, or chorioamnionitis. [NG195 1.6.1]',
-                '{c:First dose as soon as labour starts} (or infection suspected), continued until birth; benzylpenicillin first line, cefotaxime for non-severe penicillin allergy, vancomycin if severe. [NG195 1.6.2 and 1.6.4]',
+                '{c:First dose as soon as possible after labour starts,} or as soon as chorioamnionitis is suspected; continue until birth. Use NG195 table 1 to choose antibiotics based on allergy and the presence of chorioamnionitis, which requires a different regimen from GBS prophylaxis alone. [NG195 1.6.2, 1.6.4]',
+            ], more: [
+                {"h": "Separate GBS prophylaxis from chorioamnionitis treatment", "lines": ["Choose the maternal antibiotics from the guideline table by penicillin allergy and whether chorioamnionitis is present. A GBS prophylaxis regimen alone is not the regimen for chorioamnionitis. [NG195 1.6.2, table 1]", "For previous maternal GBS, the negative test exception is a current-pregnancy rectovaginal swab by enrichment culture or PCR at 35–37 weeks, or 3–5 weeks before expected birth. [NG195 1.6.1]"]},
             ] },
             { k: 'step', chip: 'RED FLAGS', sub: 'MOTHER AND BABY', lines: [
-                '{c:Red flag risk factor:} suspected or confirmed infection in a co-twin; others include invasive GBS in a previous baby, preterm labour, ROM over 18 h preterm or 24 h at term, maternal sepsis, chorioamnionitis. [NG195 1.9.2]',
+                '{c:Red flag risk factor:} suspected or confirmed infection in another baby of a multiple pregnancy. Other risks include previous invasive neonatal GBS or maternal GBS this pregnancy, preterm birth after spontaneous labour, confirmed membrane rupture over 18 h before preterm birth or over 24 h before term birth, and suspected or confirmed maternal sepsis or chorioamnionitis. [NG195 box 1]',
                 '{c:Red flag indicators in the baby:} apnoea, seizures, need for resuscitation, mechanical ventilation or shock. [NG195 1.10.3]',
+            ], more: [
+                {"h": "Look for subtle clinical indicators", "lines": ["Non-red-flag signs include altered feeding or responsiveness, abnormal tone, respiratory distress, unexplained temperature outside the specified limits and jaundice within 24 hours. Use them alongside maternal risk factors. [NG195 box 2]", "If maternal GBS infection is identified within 72 hours after birth, ask parents and staff about concerns, reassess risk factors and examine for clinical indicators before choosing management. [NG195 1.10.2, 1.10.3]"]},
             ] },
             { k: 'step', chip: 'FRAMEWORK', sub: 'THE DECISION', lines: [
                 '{c:Any red flag, or 2 or more non-red-flag factors:} blood culture, then {r:immediate antibiotics}. [NG195 1.10.3]',
-                '{c:One factor only, no red flag:} clinical judgement; monitor at least 12 hours with a newborn early warning score. [NG195]',
+                '{c:One factor only, no red flag:} use clinical judgement to decide whether to withhold antibiotics and whether monitoring is needed. If monitoring, use a newborn early warning system for at least 12 hours. [NG195 1.10.3]',
                 '{c:Antibiotics within 1 hour} of the decision to treat; never use CRP alone to start, continue or stop. [NG195 1.15.2 and 1.15.3]',
+            ], more: [
+                {"h": "Investigate without delaying treatment", "lines": ["Take blood culture before the first antibiotic dose and measure baseline CRP. Use subsequent CRP with the clinical assessment, not as a stand-alone antibiotic decision. [NG195 1.13.1, 1.13.2, 1.15.3]", "Do not routinely send urine microscopy or culture for suspected early-onset infection; avoid routine skin swabs without local signs. [NG195 1.13.3, 1.13.5]"]},
             ] },
             { k: 'step', chip: 'REGIMEN', sub: 'EARLY-ONSET', lines: [
                 '{c:Benzylpenicillin 25 mg/kg every 12 hours} (8-hourly if very ill) plus {c:gentamicin 5 mg/kg} (second dose usually 36 hours later, sooner if very ill or Gram-negative). [NG195 1.20.1 to 1.20.5]',
-                '{c:Trough before the second dose} and every third dose, keeping troughs below 2 mg/litre; never delay a dose for a late trough unless renal impairment. [NG195 1.35.1 and 1.35.2]',
+                '{c:Trough before the second dose} and before every subsequent third dose, or more often if needed. Aim below {b:2 mg/litre}, or below {b:1 mg/litre} if the course exceeds three doses. Do not withhold a dose for a delayed trough result unless renal impairment is evident. [NG195 1.35.1–1.35.5]',
+            ], more: [
+                {"h": "Document sampling and check local resistance", "lines": ["Document gentamicin dose time and sampling time. Use blood concentrations in subsequent dosing decisions. [NG195 1.20.6, 1.20.7]", "Empirical therapy may need to differ if local microbiological surveillance shows resistance. Reassess treatment against clinical response, microbiology and expert advice. [NG195 1.20.1, 1.15.4]"]},
             ] },
             { k: 'step', chip: 'DURATION', sub: 'STOP OR CONTINUE', lines: [
                 '{c:Stop at 36 hours} if culture negative, initial suspicion not strong, baby clinically reassuring and CRP trends reassuring; review daily beyond that. [NG195 1.21.3 and 1.21.4]',
                 '{c:Treat 7 days} for positive cultures or strongly suspected sepsis. [NG195 1.21.1]',
                 '{c:Late-onset:} consider stopping at 48 hours with negative cultures; give prophylactic oral nystatin during treatment if under 1,500 g or born before 30 weeks. [NG195 1.24.1 and 1.26.1]',
+            ], more: [
+                {"h": "Review at the stop point, not by culture alone", "lines": ["Where IV antibiotics continue beyond 36 hours despite negative cultures, revisit the indication at least every 24 hours using initial suspicion, clinical progress and CRP levels and trends. [NG195 1.21.4]", "Consider more than 7 days when the baby has not fully recovered or the pathogen warrants it. Seek expert microbiology advice when needed. [NG195 1.21.2]"]},
             ] },
             { k: 'step', chip: 'LUMBAR PUNCTURE', sub: 'WHEN AND WHEN NOT', lines: [
                 '{c:LP when strong suspicion of infection or meningitis signs,} after stabilising airway, breathing, shock, seizures and bleeding risk; check blood glucose first for the CSF ratio. [NG195 1.14.1, 1.14.2 and 1.14.4]',
                 '{c:Never with} spreading purpura, site infection, space-occupying lesion risk or raised intracranial pressure signs. [NG195 1.14.3]',
                 '{c:Meningitis in a unit:} amoxicillin plus cefotaxime; Gram-negative: cefotaxime alone; GBS: benzylpenicillin at least 14 days with 5 days of gentamicin; listeria: amoxicillin plus gentamicin. [NG195 1.27.1, 1.27.2 and 1.27.5]',
+            ], more: [
+                {"h": "Make lumbar puncture safe and interpretable", "lines": ["Treat an unprotected airway, respiratory compromise, shock, uncontrolled seizures and bleeding risk before LP. Extensive or rapidly spreading purpura, puncture-site infection and signs of raised intracranial pressure are contraindications. [NG195 1.14.2, 1.14.3]", "Measure blood glucose immediately before LP to permit calculation of the CSF-to-blood glucose ratio. [NG195 1.14.4]"]},
             ] },
             { k: 'final', lines: ['Before discharge teach parents the warning signs verbally and in writing, inform the GP, and reassure that breastfeeding can usually continue; after bacterial meningitis arrange audiology within 4 weeks and neurodevelopmental follow-up. [NG195]'] },
         ],
         trap: '{r:CRP alone never starts, continues or stops antibiotics} - the decision is clinical, and treatment starts within 1 hour of it. [NG195 1.15.2 and 1.15.3]',
         flags: [
             'Infection in a co-twin is a red flag risk factor. [NG195 1.9.2]',
-            'Stop at 36 hours with a negative culture and a reassuring baby. [NG195 1.21.3]',
+            'At 36 hours stop only if culture is negative, initial suspicion was not strong, clinical condition is reassuring and CRP levels and trends are reassuring. [NG195 1.21.3]',
         ],
         walk: [
             { q: 'Baby at risk of early-onset infection?', sub: 'Assess risk factors in labour and clinical indicators after birth. [NG195 1.9.2 and 1.10.3]', yes: 1, no: 7 },
@@ -4562,15 +4829,15 @@ var algos = [
             { q: 'Culture negative at 36 hours and baby reassuring?', sub: 'Stop-rule: initial suspicion not strong, reassuring baby, reassuring CRP trends. [NG195 1.21.3]', yes: 9, no: 6 },
             { end: 'Treat 7 days; LP if meningitis signs after stabilising; GBS meningitis: benzylpenicillin at least 14 days with 5 days gentamicin. [NG195 1.21.1, 1.14.1 and 1.27.4]', tone: 'blue' },
             { end: 'Reassure and give safety-net advice; intrapartum antibiotics only for the listed indications. [NG195 1.6.1]', tone: 'green' },
-            { end: 'Clinical judgement; monitor at least 12 hours with a newborn early warning score. [NG195]', tone: 'amber' },
+            { end: 'Use clinical judgement on antibiotics and the need for monitoring. If monitoring, use a newborn early warning system for at least 12 hours. [NG195 1.10.3]', tone: 'amber' },
             { end: 'Stop antibiotics at 36 hours; review daily if continuing. [NG195 1.21.3 and 1.21.4]', tone: 'green' },
         ],
-        quiz: { q: 'A term baby has one non-red-flag risk factor (ROM 30 hours) and no clinical indicators. Antibiotics?', opts: ['Immediate benzylpenicillin and gentamicin', 'Clinical judgement with monitoring for at least 12 hours', 'CRP at 6 hours decides', 'Oral amoxicillin at home'], a: 1, why: 'With a single non-red-flag factor and no red flags, NICE supports clinical judgement about withholding antibiotics, with monitoring for at least 12 hours; immediate antibiotics are for any red flag or 2 or more factors. [NG195 1.10.3]', ref: 'NICE NG195' },
+        quiz: { q: 'A term baby has one non-red-flag risk factor (ROM 30 hours) and no clinical indicators. Antibiotics?', opts: ['Immediate benzylpenicillin and gentamicin', 'Clinical judgement; if monitoring, at least 12 hours', 'CRP at 6 hours decides', 'Oral amoxicillin at home'], a: 1, why: 'With a single non-red-flag factor and no red flags, use clinical judgement about withholding antibiotics and the need for monitoring. If monitoring, continue for at least 12 hours. Any red flag or two or more risk factors or indicators calls for antibiotics. [NG195 1.10.3]', ref: 'NICE NG195' },
         pearls: [
             '{c:Decide:} any red flag or {b:2+ factors} = culture then antibiotics. [NG195 1.10.3]',
             '{c:Treat:} within {b:1 hour} of the decision. [NG195 1.15.2]',
             '{c:Regimen:} benzylpenicillin {b:25 mg/kg} 12-hourly + gentamicin {b:5 mg/kg}. [NG195 1.20.2 and 1.20.3]',
-            '{c:Stop:} at {b:36 hours} if clear; 7 days if positive. [NG195 1.21.1 and 1.21.3]',
+            '{c:Stop:} at {b:36 hours} if all four stopping criteria are met; 7 days if culture-positive or sepsis strongly suspected. [NG195 1.21.1 and 1.21.3]',
         ],
     },
     {
@@ -4582,31 +4849,43 @@ var algos = [
                 '{c:Two depression questions:} feeling down, depressed or hopeless, and little interest or pleasure - a positive answer prompts EPDS or PHQ-9 as part of full assessment, or referral. [CG192 1.5.4 and 1.5.5]',
                 '{c:Anxiety:} GAD-2 of 3 or more prompts GAD-7 or referral; below 3 but still concerned, ask about avoiding places or activities. [CG192 1.5.6 and 1.5.7]',
                 '{c:Ask every woman} about past or present severe mental illness, specialist treatment including inpatient care, and severe perinatal illness in a first-degree relative. [CG192 1.5.9]',
+            ], more: [
+                {"h": "Repeat brief assessment at later contacts", "lines": ["Consider asking the two depression questions and GAD-2 during later contacts in pregnancy and the first postnatal year. Use EPDS or PHQ-9 as part of monitoring where appropriate. [CG192 1.5.8]", "When referring to maternity services, communicate information on past and present mental health problems, including in the initial referral. [CG192 1.5.2]"]},
             ] },
             { k: 'step', chip: 'REFER', sub: 'SEVERE ILLNESS', lines: [
                 '{c:Refer all women} with current, suspected or any history of severe mental illness to a secondary (preferably specialist perinatal) mental health service and inform the GP. [CG192 1.5.10]',
                 '{c:Postpartum psychosis:} stay alert in the first 2 weeks; sudden-onset symptoms need referral for immediate assessment - {b:within 4 hours}. [CG192 1.5.11 and 1.5.12]',
                 '{c:Integrated written care plan} with a named coordinator, monitoring schedule and goals, copied to her. [CG192 1.3.4]',
+            ], more: [
+                {"h": "Assess safety directly", "lines": ["Assess self-neglect, suicidal thoughts or intent, self-harm, risk to the baby or others, substance use and domestic abuse. Follow local safeguarding protocols for suspected child maltreatment. [CG192 1.6.3, 1.6.4]", "If there is a risk of self-harm or suicide, arrange help according to urgency, check available support, inform relevant professionals and explain how to get further help if things deteriorate. [CG192 1.6.5]"]},
             ] },
             { k: 'step', chip: 'VALPROATE', sub: 'NEVER', lines: [
                 '{c:Never offer valproate} for a mental health problem to women or girls of childbearing potential - not when planning pregnancy, pregnant or breastfeeding. [CG192 1.2.3 and 1.4.27]',
                 '{c:Already taking it and planning pregnancy:} advise gradually stopping; {c:becomes pregnant:} {r:stop it} - fetal malformation and adverse neurodevelopment. [CG192 1.4.28 and 1.4.29]',
                 '{c:Carbamazepine} not offered for mental health in pregnancy or breastfeeding; discuss stopping if already on it. [CG192 1.4.30 and 1.4.31]',
+            ], more: [
+                {"h": "Keep the prescribing indication explicit", "lines": ["This card covers valproate prescribed for mental health. Do not apply this medication change pathway to someone taking valproate for epilepsy; use the relevant specialist pathway and current MHRA safety advice. [CG192 1.2.2, 1.4.27–1.4.29]", "If a woman with severe mental illness stops medication, discuss relapse risk and options for medication review, psychological treatment or more frequent monitoring. [CG192 1.4.13]"]},
             ] },
             { k: 'step', chip: 'LITHIUM', sub: 'LAST RESORT', lines: [
                 '{c:Avoid lithium} unless antipsychotics have failed - counsel on fetal heart malformation risk and breast-milk toxicity. [CG192 1.4.33 and 1.4.34]',
                 '{c:If continued:} levels every 4 weeks, then {b:weekly from 36 weeks}; stop in labour and check 12 hours after the last dose. [CG192 1.4.37]',
                 '{c:If well:} consider stopping gradually over 4 weeks; if unwell or high relapse risk, switch to an antipsychotic or restart in the second trimester. [CG192 1.4.35 and 1.4.36]',
+            ], more: [
+                {"h": "Prevent lithium toxicity around birth", "lines": ["If lithium continues during pregnancy, adjust to the woman's therapeutic range, maintain adequate fluid balance and plan birth in hospital. Obstetric monitoring of fluid balance and lithium levels is needed when labour starts. [CG192 1.4.37]", "Stop lithium during labour and recheck plasma lithium {g:12 hours} after the last dose. [CG192 1.4.37]"]},
             ] },
             { k: 'step', chip: 'DEPRESSION', sub: 'PRESCRIBING', lines: [
                 '{c:Weigh SSRI/SNRI risks} - small increased postpartum haemorrhage risk, discontinuation symptoms and neonatal adaptation syndrome (paroxetine, venlafaxine) - against relapse. [CG192]',
                 '{c:Moderate-severe depression:} high-intensity psychological intervention, or a TCA/SSRI/(S)NRI with the risks understood; mild-moderate on medication: discuss gradual stopping with facilitated self-help. [CG192 1.8.3 and 1.8.4]',
                 '{c:Lowest-risk agent that has worked,} lowest effective dose, monotherapy where possible, expecting dose adjustments across pregnancy. [CG192]',
+            ], more: [
+                {"h": "Do not confuse lowest effective with subtherapeutic", "lines": ["Consider specialist perinatal advice before starting psychotropic treatment. Select the lowest-risk effective drug in light of prior response; a subtherapeutic dose can expose the fetus without treating the illness. [CG192 1.4.12]", "For moderate or severe depression with little or no response to high-intensity therapy or medication alone, consider combining them after discussing the risks of illness and medication. [CG192 1.8.3]"]},
             ] },
             { k: 'step', chip: 'AFTER BIRTH', sub: 'TRAUMA AND BREASTFEEDING', lines: [
                 '{c:Breastfeeding:} encourage it unless she takes carbamazepine, clozapine or lithium; monitor the breastfed baby for drug effects. [CG192 1.9.8]',
                 '{c:PTSD after traumatic birth, miscarriage, stillbirth or neonatal death:} trauma-focused CBT or EMDR - {r:never} single-session debriefing reliving the trauma. [CG192 1.9.5 and 1.9.6]',
                 '{c:Bereaved families:} offer the choice of seeing or holding the baby, photographs and mementos, with follow-up. [CG192 1.9.7]',
+            ], more: [
+                {"h": "Plan medication and newborn review before discharge", "lines": ["Review starting, restarting or adjusting psychotropic medication as soon as the woman with past or present severe mental illness is medically stable after birth. [CG192 1.9.1]", "After antenatal psychotropic exposure, arrange full neonatal assessment. Consider delayed adverse effects and communicate further monitoring needs to family and professionals, especially with early discharge. [CG192 1.9.2]"]},
             ] },
             { k: 'final', lines: ['Discuss contraception and pregnancy plans with every woman of childbearing potential who has a mental health problem, covering how pregnancy affects the illness and how illness and treatment affect the baby. [CG192 1.2.1]'] },
         ],
@@ -4643,29 +4922,41 @@ var algos = [
             { k: 'step', chip: 'PLACE', sub: 'OF BIRTH', lines: [
                 '{c:All 4 settings} (home, freestanding midwifery unit, alongside midwifery unit, obstetric unit) available to all women; support her informed choice. [NG235 1.2.1 and 1.3.3]',
                 '{c:Low-risk multiparous:} home or midwifery-led birth means fewer interventions with no difference in baby outcomes; {c:low-risk nulliparous planning home birth} carries a small increase in adverse baby outcomes. [NG235]',
+            ], more: [
+                {"h": "Make the comparison local", "lines": ["Discuss actual local access to obstetric, anaesthetic and neonatal staff, pain relief and one-to-one midwifery. Include the likelihood of transfer and the time it may take. [NG235 1.3.5]", "Discuss how booking BMI and parity affect the chance of complications when choosing a setting, particularly when BMI is above 35. Explain which services would need transfer if complications arise. [NG235 1.3.5, 1.3.6]"]},
             ] },
             { k: 'step', chip: 'PROM AT TERM', sub: 'TRIAGE FIRST', lines: [
                 '{c:Phone triage} for risk factors (meconium, bleeding, reduced movements, GBS plan); any risk factor or uncertainty means urgent in-person review; otherwise see within {b:12 hours}. [NG235]',
                 '{c:Counsel:} serious neonatal infection {b:1%} versus 0.5% with intact membranes, rising with time from rupture to birth; no speculum if rupture is certain. [NG235 1.7.5]',
+            ], more: [
+                {"h": "Agree a plan if contractions do not start", "lines": ["For term PROM offer induction as soon as possible or expectant management up to about 24 hours; if labour has not begun at that point, offer induction. Current-pregnancy positive GBS or a previous affected newborn calls for immediate induction, or caesarean if already planned. [NG235 1.7.6, 1.7.7, 1.7.11]", "If rupture is uncertain, offer speculum examination but avoid digital vaginal examination without contractions. During expectant management, advise temperature checks every four hours while awake and prompt reporting of altered loss or reduced movements. [NG235 1.7.4, 1.7.8, 1.7.9]"]},
             ] },
             { k: 'step', chip: 'FIRST STAGE', sub: 'DELAY PATHWAY', lines: [
                 '{c:Definitions:} latent first stage up to 4 cm; established from 4 cm with progressive dilatation; first labours average 8 hours, subsequent 5. [NG235 1.8.1]',
                 '{c:Suspect delay:} dilatation under {b:2 cm in 4 hours}; re-examine in 2 hours and diagnose delay if progress under 1 cm. [NG235 1.8.42 and 1.8.45]',
                 '{c:Amniotomy} shortens labour by about an hour - do {r:not} transfer for amniotomy alone; no progress 2 hours after amniotomy: transfer for obstetric assessment and oxytocin. [NG235 1.8.46 to 1.8.49]',
+            ], more: [
+                {"h": "Do not diagnose delay from one number alone", "lines": ["Use parity, change in cervical dilation, contractions and station or position of the presenting part. A slowing of progress also matters in subsequent labours. Offer support, hydration and pain relief and discuss options. [NG235 1.8.41–1.8.44]", "When delay is confirmed with intact membranes, explain that amniotomy may shorten labour but can increase contraction strength and pain. [NG235 1.8.46]"]},
             ] },
             { k: 'step', chip: 'OXYTOCIN', sub: 'FIRST STAGE', lines: [
                 '{c:Decide with the woman} - it brings forward the birth but does not change mode of birth or baby outcomes, and means continuous CTG; offer an epidural before starting. [NG235 1.8.52]',
                 '{c:Warn about hyperstimulation} - reduce or stop if it occurs. [NG235]',
+            ], more: [
+                {"h": "Oxytocin stop and restart rules", "lines": ["Increase no more often than every 30 minutes to 3–4 contractions per 10 minutes. Reduce or stop above four per 10 minutes. If CTG is pathological, {r:stop immediately} and seek urgent obstetric or senior midwife review. [NG235 1.8.54–1.8.56]", "Consider a restart only after obstetric review, once the trace is no longer pathological and the woman agrees. Choose the dose using the full assessment and previous dose; monitor fluid balance. [NG235 1.8.53, 1.8.57]"]},
             ] },
             { k: 'step', chip: 'SECOND STAGE', sub: 'THE CLOCKS', lines: [
                 '{c:Expect birth within 3 hours} of active second stage (nullip) or {b:2 hours} (multip); with epidural allow a passive stage up to 2 hours (nullip) or 1 hour (multip). [NG235 1.9.27 and 1.9.28]',
                 '{c:Oxytocin in second stage:} increments no more often than every {b:30 minutes} to 3-4 contractions in 10 minutes. [NG235 1.9.32]',
                 '{c:Warm perineal compress} once the presenting part distends the perineum; mediolateral episiotomy for instrumental birth or fetal concern. [NG235 1.9.13]',
+            ], more: [
+                {"h": "Confirm that augmentation is appropriate", "lines": ["Before considering oxytocin for confirmed second-stage delay, an obstetrician should assess in person: confirm fetal wellbeing, presentation and position, distinguish maternal from fetal heart rates and rule out obstruction. [NG235 1.9.31]", "Check that contractions are infrequent or ineffective. After initial assessment for delayed second stage, continue obstetric review every 15–30 minutes. [NG235 1.9.31, 1.9.33]"]},
             ] },
             { k: 'step', chip: 'THIRD STAGE', sub: 'ACTIVE WINS', lines: [
                 '{c:Active management lowers} PPH over 500 ml (about 68 vs 188 per 1,000), over 1 litre (13 vs 29) and transfusion (13 vs 35). [NG235 1.10.6]',
                 '{c:Uterotonics:} oxytocin {b:10 units IM} (5 units slow IV if she had oxytocin in labour) or oxytocin 5 units plus ergometrine 500 micrograms IM - better with PPH risk factors, more nausea (offer cyclizine), contraindicated in severe hypertension and pre-eclampsia; after caesarean: {b:carbetocin} slow IV. [NG235 1.10.9 to 1.10.13]',
                 '{c:Cord:} never clamp before {b:1 minute} unless cord concern or heart rate under 60; switch physiological to active if haemorrhage or no placenta by 1 hour. [NG235 1.10.14 and 1.10.17]',
+            ], more: [
+                {"h": "Cord timing and traction are separate decisions", "lines": ["For active management clamp before five minutes to perform traction, unless the woman chooses later clamping. The heart-rate exception to waiting at least a minute is a rate below 60 that is not getting faster; concern about cord integrity is a separate exception. [NG235 1.10.14]", "In active management, use controlled cord traction after oxytocin and signs of placental separation. Record cord-clamping time in active and physiological management. [NG235 1.10.15, 1.10.16]"]},
             ] },
             { k: 'final', lines: ['Skin-to-skin and breastfeeding within the first hour; offer IM vitamin K (oral needs multiple doses if declined); drink to thirst - isotonic may beat water, and overconsumption causes hyponatraemia; bladder care every 4 hours. [NG235 1.8.17, 1.8.25, 1.11.11 and 1.11.12]'] },
         ],
@@ -4705,28 +4996,40 @@ var algos = [
                 '{c:Modified WHO 1:} full range of options; {c:modified WHO 2:} advise active management; {c:modified WHO 3 or 4:} choose by lesion - oxytocin first line, misoprostol second. [NG121 1.3.42 to 1.3.44]',
                 '{c:Avoid ergometrine} in aortopathy, preload-dependent lesions, pulmonary hypertension and coronary disease; {c:avoid carboprost} in aortopathy, low or fixed output and pulmonary hypertension. [NG121 1.3.44]',
                 '{c:Mechanical valves:} switch warfarin to LMWH by 36+0; planned birth to minimise time off anticoagulation; restart therapeutic LMWH or UFH 4-6 hours after birth. [NG121]',
+            ], more: [
+                {"h": "Agree who owns the intrapartum plan", "lines": ["Have a named clinician lead the MDT plan with the woman. Review it during pregnancy and at admission, update it if the condition changes and share it with the GP, antenatal and intrapartum teams. [NG121 1.2.1]", "Select the MDT by clinical need, including obstetric anaesthesia and a clinician with expertise in the medical condition, and consider critical care or neonatal input where relevant. [NG121 1.2.2]"]},
             ] },
             { k: 'step', chip: 'ASTHMA', sub: 'THE RULE', lines: [
                 '{c:Same pain relief as other women} - Entonox, opioids, epidural. [NG121]',
                 '{c:Do not offer carboprost} (prostaglandin F2 alpha) - bronchospasm risk; prostaglandin E1 or E2 is fine for induction and E1 for PPH. [NG121 1.4.2 and 1.4.3]',
+            ], more: [
+                {"h": "Separate induction agents from PPH uterotonics", "lines": ["Consider prostaglandin E1 or E2 for induction. Do not substitute prostaglandin F2 alpha (carboprost) in someone with asthma, because of bronchospasm risk. [NG121 1.4.2, 1.4.3]", "The recommendation to offer the usual analgesia includes combined spinal–epidural analgesia as well as epidural, Entonox and intravenous or intramuscular opioids. [NG121 1.4.1]"]},
             ] },
             { k: 'step', chip: 'STEROIDS', sub: 'STRESS DOSES', lines: [
                 '{c:Long-term oral steroids} (5 mg or more prednisolone equivalent daily for over 3 weeks) or adrenal insufficiency: continue oral steroids and add IV/IM hydrocortisone in established labour - consider at least {b:50 mg every 6 hours} until 6 hours after birth. [NG121 1.5.2]',
                 '{c:Caesarean:} IV hydrocortisone at the start of anaesthesia and a further dose 6 hours after birth; {r:no} supplementation for inhaled or topical steroids; antenatal steroids for lung maturation change none of this. [NG121 1.5.1, 1.5.3 and 1.5.4]',
+            ], more: [
+                {"h": "Check what steroid cover she has already received", "lines": ["For caesarean in a woman who meets the criteria, continue her regular oral steroid. At induction of anaesthesia, account for whether hydrocortisone was already given in labour. [NG121 1.5.3]", "NICE examples are 50 mg IV at induction if hydrocortisone was given during labour, or 100 mg IV if it was not, with a further dose six hours after birth. [NG121 1.5.3]"]},
             ] },
             { k: 'step', chip: 'ITP', sub: 'PROTECT THE BABY', lines: [
                 '{c:Plan as if the baby is at risk of bleeding} whatever her count; birth in an obstetric-led unit with a neonatal unit. [NG121 1.6.3]',
                 '{c:Tell the neonatal team; no fetal blood sampling;} scalp electrodes with caution; {r:no ventouse}; mid-cavity or rotational forceps with caution; caesarean may not protect the baby; measure the cord platelet count. [NG121 1.6.5]',
                 '{c:Gestational thrombocytopenia} (well, no pre-eclampsia or HELLP): assume normal baby bleeding risk. [NG121 1.6.6]',
+            ], more: [
+                {"h": "Plan maternal neuraxial care separately from fetal precautions", "lines": ["In known ITP, consider weekly maternal platelet checks from 36 weeks. If the count is below 50 × 10⁹/L, agree a plan with haematology and consider measures to raise the maternal count. [NG121 1.6.3]", "Check the count on admission for birth and use it with clinical history and anaesthetic expertise per table 2. A reassuring maternal count does not remove fetal bleeding precautions in known or suspected ITP. [NG121 1.6.4, 1.6.5 and table 2]"]},
             ] },
             { k: 'step', chip: 'SEPSIS', sub: 'IN LABOUR', lines: [
                 '{c:Fever:} 38 or above once, or 37.5 on two readings an hour apart; paracetamol is not sepsis treatment and must not delay investigation. [NG121 1.11.5]',
                 '{c:Multidisciplinary review} with senior obstetrician, anaesthetist and neonatologist; continuous CTG; {c:genital tract source:} {r:expedite the birth}. [NG121 1.13.10 and 1.13.17]',
                 '{c:Fetal blood sampling may be falsely reassuring} - discuss need and results with a consultant, repeat only with caution. [NG121 1.13.19 to 1.13.21]',
+            ], more: [
+                {"h": "Document and revisit the sepsis plan", "lines": ["For suspected or confirmed intrapartum sepsis, agree a multidisciplinary plan with the woman, document it and review it regularly against the whole clinical picture and response to treatment. [NG121 1.13.7]", "Use the pregnancy-specific NICE suspected sepsis guideline for recognition. Interpret observations in the context of normal labour physiology, without dismissing deterioration. [NG121 section 1.13]"]},
             ] },
             { k: 'step', chip: 'BLEEDING', sub: 'INTRAPARTUM', lines: [
                 '{c:Any blood loss other than a show:} transfer to obstetric-led care and explain what is happening; shock means immediate resuscitation. [NG121 1.14.1 and 1.14.3]',
                 '{c:Think of the causes:} abruption, praevia, uterine rupture, vasa praevia - often none is found; vaginal examination only once praevia is excluded. [NG121 1.14.6]',
+            ], more: [
+                {"h": "Investigate while monitoring mother and baby", "lines": ["Check prior placental imaging and ask about pain and uterine surgery. Assess blood loss and vital signs, start continuous CTG and take FBC and blood group. Establish venous access even if she is stable. [NG121 1.14.5, 1.14.8]", "For large loss or maternal concern, add urgent IV fluids, crossmatch and experienced senior review. Consider the major haemorrhage protocol and expedited birth as clinically indicated. [NG121 1.14.9]"]},
             ] },
             { k: 'final', lines: ['After 42 weeks: offer continuous CTG after full discussion and respect refusal; no antenatal care: obstetric-led care with interpreter, full history, safeguarding enquiry, ultrasound and booking bloods including rapid HIV if high risk. [NG121 1.20.1]'] },
         ],
@@ -4764,29 +5067,41 @@ var algos = [
                 '{c:Refer on the suspected cancer pathway} if examination finds {b:ascites and/or a pelvic or abdominal mass} not obviously fibroids. [NG12 1.5.1]',
                 '{c:Test in primary care} for persistent or frequent symptoms (more than 12 times a month): persistent distension, early satiety or appetite loss, pelvic or abdominal pain, urinary urgency or frequency - especially at 50 or over. [NG12 1.5.2]',
                 '{c:Test anyone 50 or over} with IBS-type symptoms in the last 12 months - IBS rarely presents first at this age. [NG12 1.5.5]',
+            ], more: [
+                {"h": "Symptoms beyond the classic first four", "lines": ["Consider primary-care testing with unexplained weight loss, fatigue or change in bowel habit as well as the classic persistent symptoms. [NG12 1.5.2, 1.5.3]", "If cancer is not suspected at this stage, advise return if symptoms become more frequent or persistent. An unexplained mass or ascites on examination follows the suspected cancer referral pathway, not a test-first sequence. [NG12 1.5.1, 1.5.4]"]},
             ] },
             { k: 'step', chip: 'CA125', sub: 'AGE-BANDED', lines: [
                 '{c:39 or under:} do {r:not} use CA125 alone - consider an urgent direct access ultrasound instead. [NG12 1.5.6]',
                 '{c:40 or over:} measure CA125 in primary care, then urgent ultrasound at the age threshold: 40-49: {b:35}; 50-59: {b:31}; 60-69: {b:24}; 70-79: {b:25}; 80+: {b:31} IU/ml. [NG12 1.5.8 and 1.5.9]',
                 '{c:Ultrasound suggests cancer:} suspected cancer pathway referral; below threshold or normal scan: look for other causes and safety-net. [NG12 1.5.10 and 1.5.11]',
+            ], more: [
+                {"h": "What a CA125 below threshold means", "lines": ["Age-based CA125 thresholds at {b:40 years and over} trigger urgent direct access ultrasound; they do not define a normal result or exclude cancer. In those aged 39 or under with persistent symptoms, consider ultrasound instead of relying on CA125 alone. [NG12 1.5.6, 1.5.8–1.5.9 and 2026 rationale]", "If CA125 is below its age threshold, or ultrasound is normal despite CA125 at or above threshold, investigate other explanations. If none is identified, advise return if symptoms persist or become more frequent. [NG12 1.5.11]"]},
             ] },
             { k: 'step', chip: 'RMI', sub: 'IN SECONDARY CARE', lines: [
                 '{c:RMI I = U x M x CA125;} ultrasound score (multilocular, solid areas, metastases, ascites, bilateral), menopausal status 1 or 3. Refer every woman with RMI I of {b:250 or more} to the specialist MDT. [CG122 1.2.2.1]',
                 '{c:Under 40 with suspected ovarian cancer:} add AFP and beta-hCG to find non-epithelial tumours. [CG122 1.2.1.2]',
                 '{c:Ultrasound first, then CT} pelvis and abdomen for extent; {r:no} routine MRI; tissue diagnosis before chemotherapy in all but exceptional cases. [CG122 1.2.3.1 to 1.2.4.1]',
+            ], more: [
+                {"h": "Imaging and tissue diagnosis in secondary care", "lines": ["If ultrasound, CA125 and clinical status suggest cancer, CT the abdomen and pelvis to define disease extent; include the thorax if clinically indicated. Do not routinely use MRI. [CG122 1.2.3.2, 1.2.3.3]", "If chemotherapy is planned before surgery, obtain histology where feasible. Prefer percutaneous image-guided biopsy; consider laparoscopic biopsy if not feasible or inadequate. Use cytology when histology is inappropriate. [CG122 1.2.4.1–1.2.4.3]"]},
             ] },
             { k: 'step', chip: 'ENDOMETRIUM', sub: 'PMB RULES', lines: [
                 '{c:55 or over with unexplained PMB} not attributable to HRT: suspected cancer pathway referral. [NG12 1.5.12]',
                 '{c:Under 55 with unexplained PMB:} {b:consider} a suspected cancer pathway referral. [NG12 1.5.14]',
                 '{c:55 or over with unexplained discharge} (first presentation, thrombocytosis or haematuria): consider urgent direct access ultrasound. [NG12 1.5.13]',
+            ], more: [
+                {"h": "Do not conflate unexplained PMB and bleeding on HRT", "lines": ["The age-based unexplained postmenopausal bleeding referral recommendations apply to bleeding that cannot be attributed to HRT. For unscheduled bleeding on HRT, NICE points to the British Menopause Society guidance and notes limited evidence. [NG12 1.5.12, 1.5.14, 1.5.15]", "At age 55 or over, also consider urgent direct access ultrasound for visible haematuria with low haemoglobin, thrombocytosis or raised glucose. [NG12 1.5.13]"]},
             ] },
             { k: 'step', chip: 'CERVIX', sub: 'VULVA AND VAGINA', lines: [
                 '{c:Cervix looks like cancer on examination:} consider a suspected cancer pathway referral. [NG12 1.5.16]',
                 '{c:Vulva:} consider referral for an unexplained vulval lump, ulceration or bleeding; {c:vagina:} an unexplained palpable mass at or in the entrance. [NG12 1.5.17 and 1.5.18]',
+            ], more: [
+                {"h": "Keep the examination finding specific", "lines": ["Use the suspected cancer pathway based on a cervix that looks consistent with cancer on examination. For suspected vulval cancer, the triggers are an unexplained lump, ulceration or bleeding. [NG12 1.5.16, 1.5.17]", "An unexplained palpable mass in the vagina or at its entrance warrants consideration of the suspected vaginal cancer referral pathway. [NG12 1.5.18]"]},
             ] },
             { k: 'step', chip: 'SYSTEM', sub: 'HOW TO REFER', lines: [
                 '{c:Refer within 1 working day} of the decision, with all relevant information; if unsure whether to refer, discuss with a specialist first. [NG12 1.16.2 and 1.16.8]',
                 '{c:Tell the person} they are being referred to a cancer service and that most referred people do not have cancer; agree a review plan for persistent symptoms below threshold. [NG12 1.14.1 and 1.15.2]',
+            ], more: [
+                {"h": "Own the results and safety-net explicitly", "lines": ["The clinician ordering the investigation should review and act on the result or explicitly hand that responsibility over. [NG12 1.15.1]", "If below the threshold for referral or tests, agree a review interval or specify when to come back, such as new, persistent, recurrent or worsening symptoms. Explain what to look out for and consider written advice. [NG12 1.14.6, 1.15.2]"]},
             ] },
             { k: 'final', lines: ['Suspected stage 1 ovarian cancer: optimal staging is midline laparotomy with TAH, BSO, omentectomy and peritoneal biopsies - never systematic retroperitoneal lymphadenectomy as standard; high-risk stage 1 gets 6 cycles of carboplatin. [CG122]'] },
         ],
@@ -4829,28 +5144,40 @@ var algos = [
                 '{c:400 micrograms daily} for anyone who may become pregnant, is planning or is in the first 12 weeks - ideally starting 3 months before trying, needed even with fortified food. [NG247 1.1.4]',
                 '{c:5 mg daily} for increased risk: personal, partner or family history of neural tube defect or malformation, a previous affected pregnancy, type 1 or 2 diabetes, sickle cell or thalassaemia, or folate-affecting medicines (anti-epileptics, HIV drugs). [NG247 1.1.5]',
                 '{c:BMI 25 or more, or pre-eclampsia risk:} {b:400 micrograms is enough} - no high dose for weight alone. [NG247 1.1.6 and 1.1.7]',
+            ], more: [
+                {"h": "Do not guess supplementation after bariatric surgery", "lines": ["If planning pregnancy or pregnant after bariatric surgery, seek individualised folic acid and micronutrient advice from the bariatric surgery unit. [NG247 1.1.8]", "If recommended folic acid is not being taken, ask what is getting in the way and offer tailored information and follow-up reminders. [NG247 1.1.9]"]},
             ] },
             { k: 'step', chip: 'VITAMIN D', sub: 'AND WHAT TO AVOID', lines: [
                 '{c:10 micrograms (400 IU) daily} in pregnancy and breastfeeding from October to March, and all year if higher risk (darker skin or little sun exposure); free vitamin D for those at higher risk. [NG247 1.1.12 and 1.1.14]',
                 '{c:Avoid cod liver oil and vitamin A (retinol) supplements} in pregnancy; restricted diets (vegan, gluten-free) may need B12. [NG247]',
+            ], more: [
+                {"h": "Repeat supplement conversations at accessible contacts", "lines": ["Revisit vitamins at antenatal and postnatal checks, vaccinations, specialty clinics or pharmacy contacts rather than treating booking as the only opportunity. [NG247 1.1.10]", "The higher-risk free vitamin D recommendation includes people with darker skin or little or no sun exposure; check relevant local eligibility and supply. [NG247 1.1.14]"]},
             ] },
             { k: 'step', chip: 'EATING', sub: 'AND WEIGHT', lines: [
                 '{c:Independent, non-commercial, evidence-based advice} - no need to eat for two; tailor to culture and affordability and signpost Healthy Start. [NG247 1.2.1]',
                 '{c:Measure height, weight and BMI} at the first face-to-face appointment and explain why; discuss activity per UK CMO guidance and reduce long sitting. [NG247 1.2.7]',
+            ], more: [
+                {"h": "When repeat weighing or referral helps", "lines": ["Do not routinely weigh throughout pregnancy without a clinical reason, such as gestational diabetes, hyperemesis or thromboprophylaxis. [NG247 1.2.13]", "At booking BMI of 40 kg/m² or above, discuss referral for tailored support from a specialist obesity service or practitioner. [NG247 1.2.10]"]},
             ] },
             { k: 'step', chip: 'BABY', sub: 'VITAMINS AND WEIGHING', lines: [
                 '{c:Breastfed babies 0-6 months:} vitamin D supplement; {c:formula-fed taking 500 ml or more a day:} none needed - formula is fortified. [NG247 1.1.14]',
                 '{c:From 6 months to 4 years:} vitamins A, C and D; dose 8.5-10 micrograms under 1 year, 10 micrograms from 1 year. [NG247]',
                 '{c:Weigh} at birth and in the first week (act if over 10% of birth weight lost), then at 8, 12 and 16 weeks and 1 year; use digital scales, not spring scales. [NG247]',
+            ], more: [
+                {"h": "Check age and formula amount before advising vitamins", "lines": ["Use the vitamin table rather than carrying the newborn recommendation forward unchanged. At 6–12 months, advise A, C and D for breastfed babies; formula-fed babies taking at least 500 mL daily do not need these supplements. [NG247 1.1.13 table 1]", "At 1–4 years, advise A, C and D regardless of previous feeding type; the vitamin D dose in the table is 10 micrograms daily. [NG247 1.1.13 table 1]"]},
             ] },
             { k: 'step', chip: 'SOLIDS', sub: 'FROM 6 MONTHS', lines: [
                 '{c:Introduce solids from around 6 months} alongside milk feeds; remind parents at 2, 3 and 4 months not to start earlier; information session at 4-5 months. [NG247 1.5.3 to 1.5.5]',
                 '{c:Variety of flavours and textures} (not all sweet), home-prepared without added sugar or salt, responsive feeding, cup introduction, choking safety, and early allergenic foods (egg, peanut) in small age-appropriate amounts. [NG247]',
+            ], more: [
+                {"h": "Give practical and culturally relevant complementary feeding advice", "lines": ["Explain that milk feeding continues alongside solids. Build frequency and variety over time, offer cups or beakers and explain the difference between gagging and choking. Do not leave babies alone while they eat or drink. [NG247 1.5.6 box 1]", "Discuss signs of an allergic reaction and what to do if they occur when introducing potentially allergenic foods in age-appropriate forms. [NG247 1.5.6 box 1]"]},
             ] },
             { k: 'step', chip: 'FEEDING', sub: 'SUPPORT', lines: [
                 '{c:Encourage exclusive breastfeeding to around 6 months,} continuing alongside solids through the first year and valued to 2 years or beyond; ask sensitively at every contact. [NG247]',
                 '{c:Returning to work:} breastfeeding need not stop - plan expressing facilities, breaks and flexible working with the employer. [NG247]',
                 '{c:Formula:} independent, non-commercial advice only; professionals must not advertise or promote formula; support informed decisions and safe preparation. [NG247]',
+            ], more: [
+                {"h": "Support supply and safe medicine use", "lines": ["When a parent is combination feeding, ask whether they would like to re-establish exclusive breastfeeding and give practical advice on maintaining breast milk supply. [NG247 1.3.3, 1.3.4]", "Use a specialist breastfeeding medicines reference where appropriate. Additional support by phone, text or peers can supplement, but not replace, face-to-face discussions. [NG247 1.3.6, 1.3.9]"]},
             ] },
             { k: 'final', lines: ['Healthy Start vitamins contain 400 micrograms of folic acid plus vitamins C and D - use them for eligible families. [NG247]'] },
         ],
