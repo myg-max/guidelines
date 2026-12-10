@@ -499,10 +499,20 @@ document.addEventListener('input',function(ev){
     var sv=t.closest('.det').querySelector('[data-note-saved]');if(sv){sv.textContent='· saved';setTimeout(function(){sv.textContent=''},1200)}
   }
 });
+function findCard(n){
+  var cs=document.querySelectorAll('#g .card');
+  for(var i=0;i<cs.length;i++)if(cs[i].getAttribute('data-n')===n)return cs[i];
+  return null;
+}
 function openDrug(n){
   if(VIEW!=='drugs')show('drugs');
-  var el=document.querySelector('.card[data-n="'+CSS.escape(n)+'"]');
-  if(!el){$('q').value=n;r();el=document.querySelector('.card[data-n="'+CSS.escape(n)+'"]')}
+  var el=findCard(n);
+  if(!el){
+    cat='';favOnly=false;formOnly=false;
+    $('favf').classList.remove('on');$('formf').classList.remove('on');
+    [].forEach.call(cats.children,function(x,i){x.classList.toggle('on',i===0)});
+    $('q').value=n;r();el=findCard(n);
+  }
   if(el){var det=el.querySelector('.det');if(det.hidden){det.hidden=false;addRecent(n)}el.scrollIntoView({block:'center'})}
 }
 
