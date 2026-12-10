@@ -1,1 +1,1 @@
-window.P1_TOTAL=1020;
+window.P1_TOTAL=1032;
