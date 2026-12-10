@@ -84,6 +84,23 @@
 #dxroot footer{text-align:center;color:var(--mut);padding:18px 10px;font-size:.88rem}
 #dxroot .note{font-size:.8rem;color:var(--mut);margin-top:10px}
 #dxroot .freeall{display:block;margin:8px auto 0;background:none;border:0;color:var(--mut);font-size:.8rem;text-decoration:underline;cursor:pointer}
+
+/* build: tidy aligned chip grids */
+#dxroot .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#dxroot .tab{min-width:0;padding:10px 2px;font-size:.8rem}
+#dxroot .grp{margin:0 0 12px}
+#dxroot .gl{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 2px 6px}
+#dxroot .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+#dxroot .chips.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#dxroot .chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:6px 10px;border-radius:12px;text-align:center;font-size:.83rem;line-height:1.2;width:100%}
+#dxroot .chip.sm{min-height:42px;padding:6px 10px;font-size:.8rem}
+#dxroot .chips.g4 .chip{padding:6px 2px;font-size:.78rem;min-height:38px}
+#dxroot .chips.ser .chip,#dxroot .chips.ser2 .chip{justify-content:space-between;text-align:left}
+#dxroot .chips.ser2 .chip{justify-content:space-between}
+#dxroot .chips>.chip:last-child:nth-child(odd){grid-column:1/-1}
+#dxroot .chip .n{flex:none;min-width:24px;padding:1px 7px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--c);color:#fff;opacity:.9;text-align:center}
+#dxroot .chip.on .n{background:#fff;color:var(--c)}
+#dxroot .chip .t{flex:1;min-width:0}
 </style>
 
 <script>var TG_NS="ddx",TG_NAME="Differential Diagnosis Trainer";</script>
@@ -135,16 +152,16 @@ function tabs(){var T=[['cases','Cases'],['triage','Triage'],['unify','Unifying'
 
 function modebar(){
  if(mode!=='cases'){$('modebar').innerHTML='';$('tools').innerHTML='';return}
- var h='<div class="chips">';
+ var h='<div class="grp"><div class="gl">Category</div><div class="chips">';
  Object.keys(CATS).forEach(function(k){h+='<button class="chip '+(k===cat?'on':'')+'" style="--c:'+CATS[k][1]+'" data-k="'+k+'">'+CATS[k][0]+'</button>'});
- h+='</div><div class="chips"><span style="font-size:.8rem;color:var(--mut);align-self:center">Level:</span>';
+ h+='</div></div><div class="grp"><div class="gl">Level</div><div class="chips g4">';
  h+='<button class="chip sm '+(tier===0?'on':'')+'" style="--c:#6d28d9" data-t="0">All</button>';
  Object.keys(TIERS).forEach(function(k){h+='<button class="chip sm '+(tier==k?'on':'')+'" style="--c:'+TIERS[k][1]+'" data-t="'+k+'">'+TIERS[k][0]+'</button>'});
- h+='</div><div class="chips"><span style="font-size:.8rem;color:var(--mut);align-self:center">Series:</span>';
- h+='<button class="chip sm '+(series===''?'on':'')+'" style="--c:#6d28d9" data-s="">All</button>';
+ h+='</div></div><div class="grp"><div class="gl">Series</div><div class="chips ser">';
+ h+='<button class="chip sm '+(series===''?'on':'')+'" style="--c:#6d28d9;grid-column:1/-1;justify-content:center;min-height:38px" data-s="">All series</button>';
  Object.keys(THEMES).forEach(function(k){var n=CASES.filter(function(c){return c.th&&c.th.indexOf(k)>=0}).length;
-  if(n)h+='<button class="chip sm '+(series===k?'on':'')+'" style="--c:'+THEMES[k][1]+'" data-s="'+k+'">'+THEMES[k][0]+' ('+n+')</button>'});
- h+='</div>';
+  if(n)h+='<button class="chip sm '+(series===k?'on':'')+'" style="--c:'+THEMES[k][1]+'" data-s="'+k+'"><span class="t">'+THEMES[k][0]+'</span><span class="n">'+n+'</span></button>'});
+ h+='</div></div>';
  $('modebar').innerHTML=h;
  Array.prototype.forEach.call(document.querySelectorAll('#dxroot .chip[data-k]'),function(b){b.onclick=function(){cat=b.dataset.k;modebar();build()}});
  Array.prototype.forEach.call(document.querySelectorAll('#dxroot .chip[data-t]'),function(b){b.onclick=function(){tier=+b.dataset.t;modebar();build()}});
@@ -346,7 +363,7 @@ var serChain=0,serVisit=0,serPicked=null;
 function renderSerial(){
  stats();
  var ch=SERIAL[serChain];
- var h='<div class="chips">'+SERIAL.map(function(s,i){return '<button class="chip'+(i===serChain?' on':'')+'" style="--c:#7c3aed" data-c="'+i+'">'+esc(s.title)+'</button>'}).join('')+'</div>';
+ var h='<div class="grp"><div class="gl">Choose a chain</div><div class="chips ser2">'+SERIAL.map(function(s,i){return '<button class="chip'+(i===serChain?' on':'')+'" style="--c:#7c3aed" data-c="'+i+'"><span class="t">'+esc(s.title)+'</span><span class="n">'+s.visits.length+'</span></button>'}).join('')+'</div></div>';
  h+='<div class="card" style="--c:#7c3aed"><span class="tag" style="background:#7c3aed">Serial visits</span><span class="num">Visit '+(serVisit+1)+' of '+ch.visits.length+'</span>';
  for(var v=0;v<serVisit;v++){var pv=ch.visits[v];
   h+='<div class="sec" style="--c:#7c3aed"><h4>Visit '+(v+1)+' - done</h4>'+esc(pv.h)+'<div class="res ok" style="margin-top:8px">Answer: '+esc(pv.o[pv.a])+'</div></div>'}
@@ -392,4 +409,5 @@ if(location.hash.indexOf('#case,')===0){var m=location.hash.slice(6).split(',');
 </script>
 <script src="/guidelines/gl-brand.js?v=br10" async></script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
+
 </body></html>
