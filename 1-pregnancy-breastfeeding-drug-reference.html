@@ -459,13 +459,12 @@ document.addEventListener('click',function(ev){
   var rc=ev.target.closest('[data-open-drug]');
   if(rc){openDrug(rc.getAttribute('data-open-drug'));return}
   var b=ev.target.closest('[data-act]');
-  if(b){
+  if(b&&b.closest('.card')){
     var cardEl=b.closest('.card');var n=cardEl.getAttribute('data-n');
     var act=b.getAttribute('data-act');
-    if(act==='fav'){tog(FAV,n);setLS('md_fav',FAV);b.classList.toggle('on')}
-    else if(act==='form'){tog(FORM,n);setLS('md_form',FORM);b.classList.toggle('on')}
-    else if(act==='open'){var det=cardEl.querySelector('.det');det.hidden=!det.hidden;if(!det.hidden)addRecent(n)}
-    return;
+    if(act==='fav'){tog(FAV,n);setLS('md_fav',FAV);b.classList.toggle('on');return}
+    else if(act==='form'){tog(FORM,n);setLS('md_form',FORM);b.classList.toggle('on');return}
+    else if(act==='open'){var det=cardEl.querySelector('.det');det.hidden=!det.hidden;if(!det.hidden)addRecent(n);return}
   }
   var ut=ev.target.closest('.utab');
   if(ut){
