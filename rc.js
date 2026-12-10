@@ -15,15 +15,17 @@ var HDR=/^([A-Z0-9][A-Z0-9 \/,'()&+\u2013-]{2,}?(?: \((?:[A-Z]|GPP)\))?:)\s/;
 var RNK={A:0,B:1,C:2,D:3,GPP:4,P:4};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function parseG(u){
- var a=SM[u]||[],src="",items=[];
+ var a=SM[u]||[],src="",safety="",items=[];
  a.forEach(function(x){
+  var upd=typeof safetyUpdate==="function"?safetyUpdate(x):null;
+  if(upd){safety={body:x.slice(upd.p.length),title:upd.t,url:upd.u};return}
   if(/^SOURCE NOTE/.test(x)){src=x.replace(/^SOURCE NOTE:\s*/,"");return}
   var h="",t=x,m=HDR.exec(x);
   if(m){h=m[1].replace(/:$/,"");t=x.slice(m[0].length)}
   var g=GRADE.exec(x),gr=g?g[1]:"";
   items.push({h:h,t:t,gr:gr,rank:gr?RNK[gr]:5,n:NUM.test(t),f:FLAG.test(t),a:ACT.test(t)||!!gr});
  });
- return {src:src,items:items};
+ return {src:src,safety:safety,items:items};
 }
 function cleanHdr(h){return h.replace(/\s*\((?:[A-D]|GPP|P)\)$/,"")}
 var IN_PREVIEW=/instinct\.com$|\.instinct\.com$/.test(location.hostname);
@@ -51,6 +53,7 @@ function cardHTML(it){
    +(IN_PREVIEW?'':'<button type="button" class="rcp" data-rcprint>Print / save as PDF</button>')
    +(AUD[it.u]?'<button type="button" class="rcplay" data-rcaud="'+esc(it.u)+'"><span class="rico">\u25B6</span> Listen ('+(AUD[it.u].dur||"audio")+')</button>':'')
    +'<button type="button" class="rcclose" data-rcclose>Close</button></div>';
+ if(p.safety)h+='<div class="rcsec rcf"><h3>'+esc(p.safety.title)+'</h3><div>'+esc(p.safety.body)+' <a href="'+esc(p.safety.url)+'" target="_blank" rel="noopener">Update source</a></div></div>';
  if(flags.length)h+='<div class="rcsec rcf"><h3>Don\u2019t miss</h3><ul>'+flags.map(function(i){return '<li>'+(i.l?'<b>'+esc(i.l)+':</b> ':'')+esc(cut(i.t,190))+'</li>'}).join("")+'</ul></div>';
  if(nums.length)h+='<div class="rcsec"><h3>Key numbers &amp; thresholds</h3><table class="rcn">'+nums.map(function(i){return '<tr><th>'+esc(i.l)+'</th><td>'+esc(cut(i.t,200))+'</td></tr>'}).join("")+'</table></div>';
  if(recs.length)h+='<div class="rcsec"><h3>Recommendations, ranked by evidence grade</h3><ol class="rcr">'+recs.map(function(i){var g=i.gr?'<span class="rcg g'+i.gr+'">'+i.gr+'</span> ':'';return '<li>'+g+(i.l?'<b>'+esc(i.l)+'.</b> ':'')+esc(cut(i.t,200))+'</li>'}).join("")+'</ol></div>';
@@ -214,14 +217,14 @@ st.textContent=[
 document.head.appendChild(st);
 /* wire up: remember flattened items so buttons can find their guideline */
 function indexItems(){
- var m={};
- if(typeof flat==="function"){["gtg","nice","cosrh","bashh","consent","tog","sip","pil"].forEach(function(k){try{flat(k).forEach(function(i){m[i.key]=i})}catch(e){}})}
- window.__rcflat=m;
+ var m={},byURL={};
+ if(typeof flat==="function"){["gtg","nice","cosrh","bashh","consent","tog","sip","pil"].forEach(function(k){try{flat(k).forEach(function(i){m[i.key]=i;byURL[i.u]=i})}catch(e){}})}
+ window.__rcflat=m;window.__rcurl=byURL;
 }
 document.addEventListener("click",function(e){
  var t=e.target&&e.target.closest?e.target:null;if(!t)return;
  var b=t.closest("[data-rcard]");
- if(b){e.preventDefault();var it=findItem(decodeURIComponent(b.getAttribute("data-rcard")));if(it)openCard(it);return}
+ if(b){e.preventDefault();var it=(window.__rcurl||{})[b.getAttribute("data-rcurl")]||findItem(decodeURIComponent(b.getAttribute("data-rcard")));if(it)openCard(it);return}
  var c=t.closest("[data-rcclose]");
  if(c){closeCard();return}
  var pr=t.closest("[data-rcprint]");
