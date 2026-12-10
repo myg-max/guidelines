@@ -74,8 +74,6 @@ table.cmp td.lab{background:#f0f4f2;font-weight:700;width:110px;font-size:11.5px
 .dmbtn{position:absolute;top:8px;right:0;border:1px solid #c9d3cf;background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:#1b2a26}
 .qrow{display:flex;gap:8px}
 .qrow #q{flex:1}
-#mic{border:1px solid #c9d3cf;background:#fff;border-radius:8px;padding:0 12px;font-size:16px}
-#mic.on{background:#0b6b57;border-color:#0b6b57}
 .b-off{display:inline-block;font-size:10px;font-weight:800;color:#80560b;background:#fdf0d5;border:1px solid #ecd58a;border-radius:6px;padding:2px 7px;margin-top:4px;letter-spacing:.03em}
 .p-off{color:#80560b}
 .p-tox{color:#8f2020}
@@ -122,7 +120,7 @@ body.dark{background:#101613;color:#e8efec}
 body.dark .by,body.dark .vsub,body.dark #cnt,body.dark .chkdisc,body.dark .indnote,body.dark .hev,body.dark .unote,body.dark .rev,body.dark .emgsub{color:#9db0a7}
 body.dark .warn{background:#3a3110;border-color:#8a7430;color:#f2df9a}
 body.dark input,body.dark select,body.dark .note,body.dark textarea{background:#1a211e;color:#e8efec;border-color:#33413b}
-body.dark .chip,body.dark .tabs button,body.dark .dmbtn,body.dark #mic{background:#1a211e;color:#e8efec;border-color:#33413b}
+body.dark .chip,body.dark .tabs button,body.dark .dmbtn{background:#1a211e;color:#e8efec;border-color:#33413b}
 body.dark .chip.on,body.dark .tabs button.on{background:#0b6b57;color:#fff;border-color:#0b6b57}
 body.dark .card,body.dark .indc,body.dark .planc,body.dark .qbox,body.dark .alert{background:#1a211e;border-color:#33413b}
 body.dark .hard-avoid{background:#2a1512;border-color:#b3261e}
@@ -169,7 +167,7 @@ body.dark .egroup{color:#5fc9b3}
 /* ---- rich medical palette (chosen 10 Dec) ---- */
 body{background:#eef3f0;color:#122019}
 .card,.indc,.planc,.qbox,.alert{background:#ffffff;border-color:#d3ded8}
-.tabs button,.chip,.dmbtn,#mic{background:#ffffff;color:#122019;border-color:#d3ded8}
+.tabs button,.chip,.dmbtn{background:#ffffff;color:#122019;border-color:#d3ded8}
 .tabs button.on,.chip.on{background:#046a52;border-color:#046a52;color:#fff}
 input,select,.note,textarea{background:#ffffff;border-color:#d3ded8;color:#122019}
 .cat,.reset,.alt,.egroup,.indc h3,.planc h3,.fm.on,.notesv{color:#046a52}
@@ -320,7 +318,7 @@ body.dark .empty{background:#141a17;border-color:#33413b;color:#9db3aa}
 </div>
 
 <div class="view" id="v-drugs">
-<div class="qrow"><input id="q" placeholder="Search generic or brand, e.g. paracetamol, Adol, labetalol..." aria-label="Search a drug"><button id="mic" type="button" title="Voice search" aria-label="Voice search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="qrow"><input id="q" placeholder="Search generic or brand, e.g. paracetamol, Adol, labetalol..." aria-label="Search a drug"></div>
 <div class="row" id="utilf"><button class="chip" id="favf">&#9733; Favourites</button><button class="chip" id="formf">&#10010; My formulary</button><button class="chip" id="notef">&#128221; My notes</button></div>
 <div id="recent"></div>
 <div class="row"><label>Pregnancy <select id="fp"><option value="">All ratings</option><option>Safe</option><option>Use with caution</option><option>Avoid</option><option>Check source</option></select></label>
@@ -877,64 +875,6 @@ function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;ta
 $('rxlist').innerHTML=PLANS.map(function(p,i){
   return '<div class="planc"><h3 data-act="plan">'+e(p.title)+'</h3><div class="pland" hidden><ol>'+p.lines.map(function(l){return '<li>'+e(l)+'</li>'}).join('')+'</ol>'+(p.note?'<p class="indnote">'+e(p.note)+'</p>':'')+'<button class="qbtn" data-copy="'+i+'">Copy prescription</button></div></div>';
 }).join('');
-
-/* ---------- voice search ---------- */
-(function(){
-  var b=$('mic');
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){b.hidden=true;return}
-  /* drug vocabulary for snapping misheard names */
-  var TERMS=[];
-  D.forEach(function(d){
-    var names=[d.name].concat((d.alias||'').split('\u00b7'));
-    names.forEach(function(n){
-      n=n.replace(/\(.*?\)/g,'').trim();
-      var w=n.toLowerCase().replace(/[^a-z]/g,'');
-      if(w.length>2)TERMS.push({w:w,to:d.name});
-    });
-  });
-  function lev(a,b){
-    var m=a.length,n=b.length;if(!m)return n;if(!n)return m;
-    var row=[],i,j;
-    for(j=0;j<=n;j++)row[j]=j;
-    for(i=1;i<=m;i++){var prev=row[0];row[0]=i;
-      for(j=1;j<=n;j++){var cur=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a.charAt(i-1)===b.charAt(j-1)?0:1));prev=cur}}
-    return row[n];
-  }
-  function snap(t){
-    var norm=(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
-    if(!norm)return null;
-    var i;
-    var squashed=norm.replace(/\s/g,'');
-    for(i=0;i<TERMS.length;i++){if(squashed===TERMS[i].w)return TERMS[i]}
-    for(i=0;i<TERMS.length;i++){if(squashed.indexOf(TERMS[i].w)>-1)return TERMS[i]}
-    for(i=0;i<TERMS.length;i++){if(TERMS[i].w.indexOf(squashed)>-1&&squashed.length>3)return TERMS[i]}
-    var words=norm.split(' '),cands=[];
-    for(i=0;i<words.length;i++){cands.push(words[i]);
-      if(i+1<words.length)cands.push(words[i]+words[i+1]);
-      if(i+2<words.length)cands.push(words[i]+words[i+1]+words[i+2])}
-    var best=null,bestS=0,second=0;
-    cands.forEach(function(c){if(c.length<3)return;
-      for(var k=0;k<TERMS.length;k++){var s=1-lev(c,TERMS[k].w)/Math.max(c.length,TERMS[k].w.length);
-        if(s>bestS){second=bestS;bestS=s;best=TERMS[k]}else if(s>second){second=s}}});
-    if(best&&bestS>=0.70&&(bestS-second>0.03||bestS>=0.85))return best;
-    return null;
-  }
-  b.onclick=function(){
-    try{
-      var rc=new SR();rc.lang='en-GB';rc.interimResults=false;rc.maxAlternatives=5;
-      b.classList.add('on');
-      rc.onresult=function(ev){
-        var alts=ev.results[0],hit=null,raw=alts[0].transcript,i;
-        for(i=0;i<alts.length;i++){hit=snap(alts[i].transcript);if(hit){raw=alts[i].transcript;break}}
-        $('q').value=hit?hit.to:raw;r();
-      };
-      rc.onend=function(){b.classList.remove('on')};
-      rc.onerror=function(){b.classList.remove('on')};
-      rc.start();
-    }catch(x){b.classList.remove('on')}
-  };
-})();
 
 /* ---------- dark mode ---------- */
 (function(){
