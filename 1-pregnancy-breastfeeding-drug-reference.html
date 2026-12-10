@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#0b6b57">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f5;color:#1b2a26}
 .w{max-width:980px;margin:0 auto;padding:16px}
-.hd h1{font-size:22px;margin:8px 0 2px}.by{font-size:12.5px;color:#55635e;margin-bottom:6px}
+.hd h1{font-size:16px;display:inline-block;margin:6px 0 2px;vertical-align:baseline}.by{font-size:10.5px;color:#55635e}
 .warn{background:#fff7e0;border:1px solid #ecd58a;padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0}
 input,select{font:inherit;padding:9px 10px;border:1px solid #c9d3cf;border-radius:8px;background:#fff}
 #q{width:100%}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.row label{font-size:13px;font-weight:600}
@@ -165,7 +165,7 @@ body.dark #emgclose{color:#9db0a7}
 body.dark .indc h3,body.dark .planc h3{color:#5fc9b3}
 body.dark .egroup{color:#5fc9b3}
 #emgov[hidden]{display:none!important}
-.hd .by{margin-right:72px}
+.hd .by{display:inline-block;margin:0 72px 5px 8px;vertical-align:baseline}
 /* ---- rich medical palette (chosen 10 Dec) ---- */
 body{background:#eef3f0;color:#122019}
 .card,.indc,.planc,.qbox,.alert{background:#ffffff;border-color:#d3ded8}
@@ -252,6 +252,15 @@ body.dark .ix-none{background:#161d1a}
 .updhead{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#046a52;margin:14px 0 6px}
 .alert.upd{border-left:3px solid #d4a017}
 body.dark .updhead{color:#5fc9b3}
+
+/* compact header + footer (approved); footer pins mobile font-boosting */
+.ft{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:8.5px;line-height:1.4;margin-top:10px;padding-top:5px}
+.ft .sig{font-size:8.5px}
+#glTgLink{padding-top:4px!important}
+#glTgLink>div:first-child{font-size:9px!important}
+#glTgLink a{padding:4px 6px!important;font-size:10px!important}
+#glContactBtn{padding:6px 12px!important;margin:4px auto!important;font-size:12px!important;border-radius:9px!important}
+#glCopy{font-size:9px!important;padding:3px 10px 6px!important}
 </style>
 <style>#v-calc .renal-row{display:flex;gap:10px;margin-top:8px}#v-calc .renal-row .wlab{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}#v-calc .renal-row input{width:100%;box-sizing:border-box;margin-top:2px;font-size:15px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}#v-calc .crcl-ok{color:var(--ok);font-weight:700}#v-calc .crcl-warn{color:var(--amber);font-weight:700}#v-calc .crcl-bad{color:var(--danger);font-weight:700}#v-calc button, #v-calc [role="button"], #v-calc select, #v-calc summary, #v-calc input:not([type="checkbox"], #v-calc [type="radio"]){ min-height: 2.25rem; }#v-calc *{ box-sizing: border-box; }#v-calc{
         --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#16211d; --muted:#55645d;
