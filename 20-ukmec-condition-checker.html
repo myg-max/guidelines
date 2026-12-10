@@ -204,6 +204,7 @@ var G=[
 ]},
 {g:"Neurological and mental health",c:[
  {id:"hed",n:"Headache and migraine",o:[["Non-migrainous headache (mild or severe)",[1,1,1,1,1,"1/2"]],["Migraine without aura, any age",[1,2,2,2,"1/2","2/3"]],["Migraine with aura, any age",[1,2,2,2,2,4]],["History of migraine with aura, 5 or more years ago",[1,2,2,2,2,3]]]},
+ {id:"meningioma",n:"Meningioma (current or previous)",info:"This is a formulation-specific MHRA warning, not a UKMEC category."},
  {id:"iih",n:"Idiopathic intracranial hypertension (IIH)",r:[1,1,1,1,1,2]},
  {id:"epi",n:"Epilepsy",r:A1,note:"Some anti-epileptic drugs reduce the effect of hormonal contraception. See the drug interactions section."},
  {id:"ms",n:"Multiple sclerosis",o:[["With prolonged immobility",[1,1,1,2,1,3]],["Without prolonged immobility",[1,1,1,2,1,1]]]},
@@ -361,6 +362,7 @@ var cc=fin.map(function(v,i){
  document.getElementById("summary").textContent=onlyInfo?"The selected condition has no UKMEC 2025 categories (not rated). See the note below.":its.length?("Category shown for "+(mode==="I"?"initiation":"continuation")+". The highest category across all selected conditions applies to each method."):"Choose conditions above.";
  // warnings
  var w='';
+ if(its.some(function(x){return x.id==="meningioma";})) w+='<div class="warn red"><b>MHRA safety update (7 December 2026), separate from UKMEC:</b> Do not use desogestrel or etonogestrel (including relevant pills, rings and the implant), injectable medroxyprogesterone acetate (DMPA), nomegestrol acetate or cyproterone acetate in anyone with current or previous meningioma. Stop the affected treatment if meningioma is diagnosed and arrange suitable alternative contraception. Categories from other conditions do not override this warning. <a href="https://www.gov.uk/drug-safety-update/progestogen-containing-medicines-be-aware-of-a-small-increased-risk-of-meningioma-with-certain-products" target="_blank" rel="noopener">MHRA source</a></div>';
  if(ncvd>=2) w+='<div class="warn red"><b>Multiple CVD risk factors:</b> '+vcv.join("; ")+'. The UKMEC row "multiple risk factors for CVD" (Cu-IUD 1, LNG-IUD 2, implant 2, DMPA 3, POP 2, CHC 3) was applied as a minimum. Clinical judgement must be applied. The automatic count covers listed conditions only; check other risk factors yourself (postpartum, IBD, SCD, cancer, SLE, immobility).</div>';
  if(nvte>=2) w+='<div class="warn red"><b>Multiple VTE risk factors:</b> '+vvt.join("; ")+'. The UKMEC row "multiple risk factors for VTE" (DMPA 3, CHC 4, others 1) was applied as a minimum. Clinical judgement must be applied. The automatic count covers listed conditions only; check other risk factors yourself (postpartum, IBD, SCD, cancer, SLE, immobility).</div>';
  var m2=[],m3=[];
