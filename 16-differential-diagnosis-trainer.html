@@ -85,11 +85,13 @@
 #dxroot .note{font-size:.8rem;color:var(--mut);margin-top:10px}
 #dxroot .freeall{display:block;margin:8px auto 0;background:none;border:0;color:var(--mut);font-size:.8rem;text-decoration:underline;cursor:pointer}
 </style>
+
 <script>var TG_NS="ddx",TG_NAME="Differential Diagnosis Trainer";</script>
 <script src="t-gate.js"></script>
+
 </head><body>
 <div id="dxroot">
-<header><h1>Differential Diagnosis Trainer</h1><p>185 cases. Decide early or gather more - but never miss the dangerous one.</p></header>
+<header><h1>Differential Diagnosis Trainer</h1><p>192 cases, triage sets, unifying puzzles, hallway consults and serial visits. Decide early or gather more - but never miss the dangerous one.</p></header>
 <main>
 <div class="tabs" id="tabs"></div>
 <div id="modebar"></div>
@@ -126,7 +128,7 @@ function pool(){var p=CASES.map(function(c,i){return i}).filter(function(i){var 
  return p}
 function build(){order=pool();idx=0;stage=0;picked=null;pickedMM=null;conf=null;render()}
 
-function tabs(){var T=[['cases','Cases'],['triage','Triage'],['unify','Unifying'],['hallway','Hallway']];
+function tabs(){var T=[['cases','Cases'],['triage','Triage'],['unify','Unifying'],['hallway','Hallway'],['serial','Serial']];
  $('tabs').innerHTML=T.map(function(t){return '<button class="tab '+(t[0]===mode?'on':'')+'" data-m="'+t[0]+'">'+t[1]+'</button>'}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('#dxroot .tab'),function(b){b.onclick=function(){mode=b.dataset.m;
   if(mode==='cases')build();else render()}})}
@@ -339,12 +341,44 @@ function renderHallway(){
  $('hwnext').onclick=function(){c._ord=null;hwIdx=(hwIdx+1)%HALLWAY.length;hwPicked=null;renderHallway();scrollTo(0,0)};
 }
 
+
+var serChain=0,serVisit=0,serPicked=null;
+function renderSerial(){
+ stats();
+ var ch=SERIAL[serChain];
+ var h='<div class="chips">'+SERIAL.map(function(s,i){return '<button class="chip'+(i===serChain?' on':'')+'" style="--c:#7c3aed" data-c="'+i+'">'+esc(s.title)+'</button>'}).join('')+'</div>';
+ h+='<div class="card" style="--c:#7c3aed"><span class="tag" style="background:#7c3aed">Serial visits</span><span class="num">Visit '+(serVisit+1)+' of '+ch.visits.length+'</span>';
+ for(var v=0;v<serVisit;v++){var pv=ch.visits[v];
+  h+='<div class="sec" style="--c:#7c3aed"><h4>Visit '+(v+1)+' - done</h4>'+esc(pv.h)+'<div class="res ok" style="margin-top:8px">Answer: '+esc(pv.o[pv.a])+'</div></div>'}
+ var cur=ch.visits[serVisit];
+ h+='<div class="sec" style="--c:#7c3aed"><h4>Visit '+(serVisit+1)+'</h4>'+esc(cur.h)+'</div>';
+ if(cur.e)h+='<div class="sec" style="--c:#7c3aed"><h4>Examination</h4>'+esc(cur.e)+'</div>';
+ if(cur.i)h+='<div class="sec" style="--c:#7c3aed"><h4>Investigations</h4>'+esc(cur.i)+'</div>';
+ h+='<div class="q">'+esc(cur.q)+'</div>';
+ var ord=(cur._ord=cur._ord||cur.o.map(function(_,i){return i}).sort(function(){return Math.random()-.5}));
+ ord.forEach(function(oi,k){var cl='',dis='';
+  if(serPicked!==null){dis='disabled';if(oi===cur.a)cl='ok';else if(oi===serPicked)cl='bad'}
+  h+='<button class="opt '+cl+'" '+dis+' data-o="'+oi+'"><span class="l">'+L[k]+'</span>'+esc(cur.o[oi])+'</button>'});
+ if(serPicked!==null){
+  h+='<div class="res '+(serPicked===cur.a?'ok':'bad')+'">'+(serPicked===cur.a?'Correct':'Not quite')+'. Answer: '+esc(cur.o[cur.a])+'</div>';
+  h+='<div class="whycorrect">'+esc(cur.x)+'</div>';
+ }
+ var last=serVisit===ch.visits.length-1;
+ h+='<div class="nav"><button class="skip" id="serrestart">Restart chain</button><button class="next" id="sernext" '+(serPicked===null?'disabled':'')+'>'+(last?'Finish chain':'Next visit')+'</button></div></div>';
+ $('app').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('#dxroot .chip[data-c]'),function(b){b.onclick=function(){serChain=+b.dataset.c;serVisit=0;serPicked=null;renderSerial();scrollTo(0,0)}});
+ Array.prototype.forEach.call(document.querySelectorAll('#dxroot .opt[data-o]'),function(b){b.onclick=function(){serPicked=+b.dataset.o;renderSerial()}});
+ $('sernext').onclick=function(){if(last){serChain=(serChain+1)%SERIAL.length;serVisit=0}else serVisit++;serPicked=null;renderSerial();scrollTo(0,0)};
+ $('serrestart').onclick=function(){serVisit=0;serPicked=null;renderSerial()};
+}
+
 function render(){
  tabs();modebar();
  if(mode==='cases')renderCase();
  else if(mode==='triage')renderTriage();
  else if(mode==='unify')renderUnify();
- else renderHallway();
+ else if(mode==='hallway')renderHallway();
+ else renderSerial();
 }
 tabs();modebar();build();
 if(location.hash.indexOf('#mode=')===0){mode=location.hash.slice(6);render()}
