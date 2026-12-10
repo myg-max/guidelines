@@ -1,5 +1,5 @@
 const PAGE='/guidelines/14-og-calculators.html', SCOPE=PAGE, VERSION='myog-calculator-assets-v2';
-const ASSETS=[PAGE,'/guidelines/6-calc-release-v2-content.html','/guidelines/7-calc-release-v2-gate.js','/guidelines/gl-brand.js?v=br10','/guidelines/gl-endfb.js','/guidelines/watermark.js','/guidelines/calc-release-v2-public.webmanifest','/guidelines/2-calc-release-v2-192.png','/guidelines/8-calc-release-v2-512.png'];
+const ASSETS=[PAGE,'/guidelines/1-6-calc-release-v2-content.html','/guidelines/7-calc-release-v2-gate.js','/guidelines/gl-brand.js?v=br10','/guidelines/gl-endfb.js','/guidelines/watermark.js','/guidelines/calc-release-v2-public.webmanifest','/guidelines/2-calc-release-v2-192.png','/guidelines/8-calc-release-v2-512.png'];
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{
