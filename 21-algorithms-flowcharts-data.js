@@ -2359,27 +2359,37 @@ var algos = [
                 '{c:Suspected genital herpes:} refer to a GUM physician for an {b:ulcer panel PCR} (type-specific HSV, plus VZV and syphilis) and a full STI screen - but {r:do not delay treatment}. [BASHH/RCOG 2024]',
                 '{c:Treatment:} oral aciclovir {b:400 mg three times daily} or {b:valaciclovir 500 mg twice daily}, usually for {g:5 days}; disseminated HSV needs {b:IV aciclovir 10 mg/kg} three times daily. Paracetamol and topical lidocaine {b:2%} gel for relief. Neither drug is licensed in pregnancy but both are considered safe; {r:famciclovir is not used}. [BASHH/RCOG 2024]',
                 '{c:Midwifery-led care:} refer for obstetric review, inform the neonatologist, and document a joint GUM, obstetric and neonatal birth and postnatal plan. [BASHH/RCOG 2024]',
+            ], more: [
+                {"h": "SAMPLE AND TREAT IN PARALLEL", "lines": ["Swab suspected lesions for the ulcer PCR panel and arrange a broader STI screen. Do not wait for PCR before starting treatment for a clinically suspected first episode. [BASHH/RCOG 2024]", "Document symptom onset, gestation and any prior HSV results, and let obstetric and neonatal teams know if recent acquisition could affect birth or newborn care. [BASHH/RCOG 2024]"]},
             ] },
             { k: 'route', title: 'PRIMARY: FIRST OR SECOND TRIMESTER (TO 27+6)', lines: [
                 '{c:No extra monitoring:} no increase in congenital abnormalities, no proven rise in miscarriage from first-trimester acquisition, and no extra monitoring needed. [BASHH/RCOG 2024]',
                 '{c:Manage expectantly:} anticipate vaginal birth, provided delivery does not ensue within the next {b:6 weeks} - if it would, recommend caesarean. [BASHH/RCOG 2024]',
                 '{c:Serology at diagnosis:} if she is not known to have both HSV-1 and HSV-2, take HSV serology to guide the pregnancy and birth plan. [BASHH/RCOG 2024]',
                 '{c:From 32 weeks:} daily suppressive aciclovir {b:400 mg three times daily} or valaciclovir {b:500 mg twice daily} reduces shedding and lesions at term; start at {b:22 weeks} (aciclovir 400 mg twice daily) if at high risk of preterm delivery. [BASHH/RCOG 2024]',
+            ], more: [
+                {"h": "PLAN FOR THE INTERVAL TO BIRTH", "lines": ["Infection earlier in pregnancy does not by itself require extra monitoring or caesarean birth. Revisit the plan if preterm birth might occur within six weeks of acquisition. [BASHH/RCOG 2024]", "If there is substantial preterm-birth risk, confirm the earlier suppressive regimen and the change in dose at 32 weeks with the treating team. [BASHH/RCOG 2024]"]},
             ] },
             { k: 'route', title: 'PRIMARY: THIRD TRIMESTER (FROM 28 WEEKS)', lines: [
                 '{c:Treat, then suppress:} continue treatment-dose antivirals until delivery, even if that starts suppression before 32 weeks. [BASHH/RCOG 2024]',
                 '{g:Caesarean is recommended} for all first primary or non-primary episodes in the third trimester, especially within {b:6 weeks} of expected delivery - neonatal transmission risk is {r:41%} for primary, {r:25%} for non-primary. [BASHH/RCOG 2024]',
                 '{c:Type-specific HSV IgG} can reclassify the episode: antibodies matching the swab type confirm a recurrence, and elective caesarean is then not indicated. Paired samples with booking bloods help and results go to a virologist - {r:plan as primary} until proven otherwise. [BASHH/RCOG 2024]',
+            ], more: [
+                {"h": "DO NOT CALL EVERY FIRST LESION A PRIMARY INFECTION", "lines": ["Compare the lesion PCR type with type-specific IgG at diagnosis, with virology help and booking serum if available. Plan conservatively while recent acquisition remains possible. [BASHH/RCOG 2024]", "Record the expected interval between acquisition and delivery. Recent acquisition in the third trimester changes the birth plan and neonatal risk assessment. [BASHH/RCOG 2024]"]},
             ] },
             { k: 'route', title: 'RECURRENT HERPES', lines: [
                 '{c:Reassure:} neonatal herpes risk is low even with lesions at delivery - {g:0-3%} for vaginal birth. [BASHH/RCOG 2024]',
                 '{c:Most episodes:} saline bathing, topical lidocaine and paracetamol suffice; most resolve in {g:7-10 days} without antivirals. [BASHH/RCOG 2024]',
                 '{c:Suppression for all:} recommend daily suppressive aciclovir {b:400 mg three times daily} or valaciclovir {b:500 mg twice daily} from {g:32 weeks} - whether or not recurrences occur - and from {b:22 weeks} if at high risk of preterm delivery. [BASHH/RCOG 2024]',
                 '{c:Routine HSV-2 serologic screening} of pregnant women is {r:not} recommended. [BASHH/RCOG 2024]',
+            ], more: [
+                {"h": "PREPARE FOR RECURRENCE NEAR BIRTH", "lines": ["Explain that established recurrent genital HSV has a much lower transmission risk than a first primary episode near delivery. Use the documented episode classification in labour. [BASHH/RCOG 2024]", "Review adherence, overlaps with treatment courses and whether an earlier start is indicated when writing a suppressive plan. Discuss frequent breakthrough episodes with sexual health. [BASHH/RCOG 2024]"]},
             ] },
             { k: 'route', title: 'LESIONS AT THE ONSET OF LABOUR', lines: [
-                '{c:Primary or non-primary episode:} recommend {g:caesarean} and expedite it within {b:4 hours} of membrane rupture - some benefit remains beyond that. If vaginal birth proceeds, give {b:IV aciclovir 5 mg/kg 8-hourly} to the mother intrapartum and then to the neonate. [BASHH/RCOG 2024]',
+                '{c:Primary or non-primary episode:} recommend {g:caesarean} and expedite it within {b:4 hours} of membrane rupture - some benefit remains beyond that. If vaginal birth proceeds, give maternal intrapartum {b:IV aciclovir 5 mg/kg every 8 hours}; the separate neonatal regimen in this pathway is {b:IV aciclovir 20 mg/kg every 8 hours}, managed by the neonatal team. [BASHH/RCOG 2024]',
                 '{c:Recurrent lesions:} offer {g:vaginal birth} ({g:0-3%} transmission); caesarean to reduce herpes transmission is {r:not recommended} - the mother decides, weighing surgical risks against the very low transmission risk. [BASHH/RCOG 2024]',
+            ], more: [
+                {"h": "HAND OVER THE BABY'S EXPOSURE SEPARATELY", "lines": ["With first-episode lesions in labour, record when membranes ruptured and discuss caesarean urgently. Benefit may remain beyond four hours. [BASHH/RCOG 2024]", "Alert neonatology about episode type, swab results, delivery route, duration of membrane rupture and maternal treatment. Neonatal testing and dosing are a separate pathway. [BASHH/RCOG 2024]"]},
             ] },
             { k: 'final', lines: ['Up to {b:15%} of "first" clinical episodes are actually recurrences - when in doubt in the third trimester, plan as primary and let type-specific serology correct it. A first episode up to {b:4 weeks after birth} means the baby is managed as highest risk. [BASHH/RCOG 2024]'] },
         ],
@@ -2398,7 +2408,7 @@ var algos = [
             { end: 'Recurrent lesions in labour: offer vaginal birth (0-3% risk); caesarean is not recommended for transmission risk - the mother decides. [BASHH/RCOG 2024]', tone: 'green' },
             { end: 'Recurrent, not in labour: supportive care; suppressive aciclovir 400 mg TDS or valaciclovir 500 mg BD from 32 weeks; anticipate vaginal birth. [BASHH/RCOG 2024]', tone: 'green' },
             { q: 'Primary lesions at delivery or within 6 weeks of due date?', sub: 'Third trimester primary carries a 41% transmission risk (25% non-primary). [BASHH/RCOG 2024]', yes: 8, no: 9 },
-            { end: 'Recommend caesarean, expedited within 4 hours of membrane rupture; IV aciclovir 5 mg/kg 8-hourly intrapartum if vaginal birth proceeds. Swab lesions to guide neonatal care. [BASHH/RCOG 2024]', tone: 'red' },
+            { end: 'Recommend caesarean, expedited within 4 hours of membrane rupture; If vaginal birth proceeds, give maternal IV aciclovir and alert the neonatal team to start the separate neonatal regimen. Swab lesions to guide neonatal care. [BASHH/RCOG 2024]', tone: 'red' },
             { end: 'Third trimester primary, not yet near delivery: treat, continue suppressive antivirals to delivery, and recommend caesarean. [BASHH/RCOG 2024]', tone: 'amber' },
         ],
         quiz: { q: 'A woman at 35 weeks develops first-episode genital herpes. What mode of birth is recommended?', opts: ['Vaginal birth with suppressive aciclovir', 'Caesarean section', 'Induction at 37 weeks', 'Vaginal birth after type-specific serology'], a: 1, why: 'Caesarean is recommended for first-episode genital herpes in the third trimester, particularly within 6 weeks of expected delivery - transmission risk is 41%. [BASHH/RCOG 2024]', ref: 'BASHH/RCOG 2024' },
@@ -3618,21 +3628,29 @@ var algos = [
                 '{c:From 16 weeks:} record {b:praevia} if the placenta covers the internal os, and {b:low-lying} if the leading edge is under 20 mm from it; the anomaly scan must include placental location. [GTG 27a, A and B]',
                 '{c:Asymptomatic:} outpatient care with a follow-up scan - transvaginal where needed - at {b:32 weeks} by an experienced operator. [GTG 27a]',
                 '{c:Symptomatic} (pain or bleeding): individually tailored care including hospitalisation. [GTG 27a]',
+            ], more: [
+                {"h": "FOLLOW THE PLACENTAL EDGE", "lines": ["Confirm placental edge-to-os distance with experienced transvaginal ultrasound when needed. If still low-lying at 32 weeks, a follow-up transvaginal scan around 36 weeks helps plan birth. [GTG 27a, 2026]", "For outpatient care, check access to help and prompt hospital review. Give instructions for any bleeding, contractions or pain and individualise admission if symptomatic. [GTG 27a, 2026]"]},
             ] },
             { k: 'step', chip: 'PREPARE', sub: 'ANTENATAL', lines: [
                 '{c:Steroids} between 24+0 and 34+6 weeks (magnesium sulfate up to 30+0) when preterm birth is imminent; tocolysis may be considered for {b:48 hours} to cover steroids. [GTG 27a, A and C]',
                 '{r:Cervical cerclage is not recommended} for praevia. [GTG 27a, C]',
                 '{c:Plan birth} no later than {b:37+6 weeks} for uncomplicated praevia, in a maternity unit with on-site blood transfusion and access to critical care. [GTG 27a, A and C]',
+            ], more: [
+                {"h": "DISTINGUISH LOW-LYING PLACENTA FROM PRAEVIA", "lines": ["Counsel about trial of labour for an asymptomatic low-lying placenta with the edge 11–20 mm from the internal os after 36 weeks; this does not apply when the placenta covers the os. [GTG 27a, 2026]", "Tailor timing to symptoms and haemorrhage risk. Consider steroids when preterm birth is imminent rather than routinely treating every stable patient with a low-lying placenta. [GTG 27a, 2026]"]},
             ] },
             { k: 'step', chip: 'AT BIRTH', sub: 'HAEMORRHAGE', lines: [
                 '{c:Intraoperative cell salvage} is beneficial and safe - particularly for women who decline blood products. [GTG 27a, B]',
                 '{c:Uterotonics and tranexamic acid fail:} intrauterine balloon tamponade, and consider uterine compression sutures. [GTG 27a, B]',
+            ], more: [
+                {"h": "PREPARE FOR HAEMORRHAGE BEFORE BIRTH", "lines": ["Confirm senior obstetric and anaesthetic support, immediate access to blood and critical care, and the local major haemorrhage plan. Discuss cell salvage and individual blood-product preferences beforehand. [GTG 27a, 2026]", "If bleeding persists despite initial measures, summon senior support and move to the agreed haemorrhage escalation pathway without waiting for shock. [GTG 27a, 2026]"]},
             ] },
             { k: 'route', title: 'ACCRETA (PAS)', lines: [
                 '{c:Screen at the 20-week scan:} previous caesarean birth with an anterior low-lying placenta or praevia. [GTG 27a, C]',
                 '{c:High-probability PAS:} specialist-centre multidisciplinary team; routine MRI is not recommended where expert ultrasound exists; planned birth at {b:36+1 to 37+0 weeks} without other risk factors. [GTG 27a, B and C]',
                 '{c:Surgery:} {r:do not attempt to separate the placenta} and do not intentionally incise through it for fetal extraction; no routine ureteric stents or interventional radiology. [GTG 27a, B and C]',
                 '{c:Placenta left in situ:} regular review, ultrasound follow-up and emergency access; {r:no adjuvant methotrexate}; warn of the high recurrence risk and discuss contraception. [GTG 27a, C and D]',
+            ], more: [
+                {"h": "REFER LIKELY PAS BEFORE LABOUR", "lines": ["With previous caesarean birth plus an anterior low-lying placenta or praevia, arrange expert assessment for PAS. High-probability cases need a specialist centre and a written unplanned-birth plan. [GTG 27a, 2026]", "Agree timing in the MDT based on bleeding, preterm risk and placental location. If proceeding surgically, plan an incision away from the placenta and avoid forcible placental separation. [GTG 27a, 2026]"]},
             ] },
             { k: 'final', lines: ['A live caesarean scar ectopic continuing into the second trimester: an expert consultant must explain the high risk of major complications including praevia and accreta. [GTG 27a, B]'] },
         ],
@@ -3667,26 +3685,36 @@ var algos = [
                 '{c:Continuous support} in labour reduces assisted birth. [GTG 26, A]',
                 '{c:Positions:} without an epidural, upright or lateral in the second stage; with an epidural, a lying-down lateral position increases spontaneous birth. [GTG 26, A]',
                 '{c:Nulliparous with epidural:} delay pushing {b:1-2 hours}; do not routinely discontinue the epidural for pushing. [GTG 26, A and B]',
+            ], more: [
+                {"h": "SUPPORT LABOUR BEFORE AN INSTRUMENT IS NEEDED", "lines": ["Offer continuous support and discuss positions based on epidural status and comfort. Do not stop epidural analgesia merely to encourage pushing. [GTG 26]", "Review progress and fetal condition before extending the second stage. The decision to allow more time is separate from the decision to attempt assisted birth. [GTG 26]"]},
             ] },
             { k: 'step', chip: 'ASSESS', sub: 'FIRST', lines: [
                 '{c:Confirm head position with ultrasound} when clinical examination is uncertain. [GTG 26]',
                 '{c:Consent:} verbal and documented for birth-room procedures; {b:written consent} for a trial in theatre. [GTG 26]',
                 '{c:Rotational or midpelvic births:} an operator competent at midpelvic births supervises from the outset; higher-failure-risk attempts are a trial in theatre with immediate recourse to caesarean. [GTG 26]',
+            ], more: [
+                {"h": "CHECK PREREQUISITES AND A BACKUP PLAN", "lines": ["Confirm indication, full dilatation, ruptured membranes, head station and position, analgesia and an empty bladder. When head position is uncertain, use ultrasound. [GTG 26]", "Discuss instrument, likelihood of success and alternatives. For a higher-risk attempt use theatre with immediate access to caesarean birth and an operator with the needed skills. [GTG 26]"]},
             ] },
             { k: 'step', chip: 'CHOOSE', sub: 'INSTRUMENT', lines: [
                 '{c:Vacuum fails more often} as a single instrument; forceps cause more maternal perineal trauma. Soft cups fail more but cause less scalp trauma. [GTG 26]',
                 '{r:Avoid vacuum below 32+0 weeks}; use caution between 32+0 and 36+0. [GTG 26]',
-                '{c:Contraindications:} none absolute; suspected fetal bleeding disorder or fracture predisposition are relative; maternal blood-borne viral infection is not a contraindication. [GTG 26]',
+                '{c:Contraindications:} do not attempt forceps or ventouse before full cervical dilatation; ventouse is contraindicated in face presentation. Suspected fetal bleeding or fracture predisposition is a relative contraindication in GTG 26; follow the condition-specific plan. [GTG 26; GTG 71]',
+            ], more: [
+                {"h": "CHOOSE FOR THE CLINICAL SITUATION", "lines": ["Weigh gestational age, fetal risk, head position and operator skill. The different forceps and vacuum failure and injury patterns matter more than a universal preference. [GTG 26]", "If a fetal bleeding disorder is suspected, follow the condition-specific obstetric and neonatal plan; for a fetus at risk of haemophilia avoid vacuum and midcavity forceps. [GTG 26; GTG 71]"]},
             ] },
             { k: 'step', chip: 'STOP', sub: 'LIMITS', lines: [
-                '{c:Vacuum:} stop with no progressive descent, after {b:two pop-offs} (senior review after one for the less experienced), or after 3 pulls to bring the head onto the perineum. [GTG 26]',
+                '{c:Vacuum:} stop with no progressive descent, after {b:two pop-offs} (senior review after one for the less experienced), or if the head is not brought to the perineum with the usual maximum of three pulls. Once there, up to three additional gentle pulls may ease the head out. [GTG 26]',
                 '{c:Forceps:} stop if blades cannot be applied easily, handles do not approximate, rotation fails with gentle pressure, or birth is not imminent after 3 pulls. [GTG 26]',
                 '{c:Sequential instruments} (failed vacuum then forceps) increase neonatal trauma and OASI risk - balance against caesarean, and always inform the neonatologist. [GTG 26]',
+            ], more: [
+                {"h": "SET STOP POINTS BEFORE STARTING", "lines": ["Check progressive descent with traction. Minimal descent early warrants reassessment of application, position and possible disproportion; stop and seek senior help when needed. [GTG 26]", "After a failed instrument, weigh the added risks of a second instrument against caesarean birth. Tell the neonatal team and document the failed attempt and reason. [GTG 26]"]},
             ] },
             { k: 'step', chip: 'AFTER', sub: 'CARE', lines: [
                 '{c:Single prophylactic IV amoxicillin-clavulanate} after assisted birth reduces maternal infection. [GTG 26]',
                 '{c:Mediolateral episiotomy} is individualised - OASI protection is strongest for nulliparous forceps births; cut at {b:60 degrees} as the head distends the perineum. [GTG 26]',
                 '{c:Reassess VTE risk}; routine NSAIDs plus paracetamol; monitor first void, with an indwelling catheter initially after regional analgesia for a trial in theatre. [GTG 26]',
+            ], more: [
+                {"h": "CHECK AND EXPLAIN WHAT HAPPENED", "lines": ["Document the indication, instrument, outcome, and paired cord blood samples after attempts. Arrange newborn review after failed or sequential instrumentation. [GTG 26]", "Assess maternal trauma, bladder function, pain and VTE risk. Explain the reason and course of birth and how to seek help for symptoms after discharge. [GTG 26]"]},
             ] },
             { k: 'final', lines: ['After failed forceps, be ready to disimpact the fetal head at caesarean; document the indication and course and debrief the woman. [GTG 26]'] },
         ],
@@ -3701,7 +3729,7 @@ var algos = [
             { q: 'Low, non-rotational birth expected to succeed?', sub: 'Birth-room procedure with verbal documented consent. [GTG 26]', yes: 3, no: 4 },
             { q: 'Vacuum preferred over forceps?', sub: 'Vacuum fails more often; forceps cause more perineal trauma. [GTG 26]', yes: 5, no: 6 },
             { end: 'Trial in theatre with written consent, senior supervision from the outset and immediate recourse to caesarean. [GTG 26]', tone: 'amber' },
-            { end: 'Stop after two pop-offs, no progressive descent or 3 pulls; inform the neonatologist after any failed instrument. [GTG 26]', tone: 'blue' },
+            { end: 'Stop with no progressive descent or two pop-offs. Usually, no more than three pulls should bring the head to the perineum; gentle easing pulls are separate. Inform the neonatal team after a failed attempt. [GTG 26]', tone: 'blue' },
             { end: 'Stop if blades do not apply easily, rotation fails or birth is not imminent after 3 pulls; mediolateral episiotomy at 60 degrees for nulliparous forceps births. [GTG 26]', tone: 'blue' },
             { end: 'Continue routine care; continuous support in labour reduces assisted birth. [GTG 26, A]', tone: 'green' },
             { end: 'Ultrasound to confirm fetal head position before any attempt. [GTG 26]', tone: 'teal' },
@@ -3709,7 +3737,7 @@ var algos = [
         quiz: { q: 'During a vacuum birth the cup pops off for the second time with no descent. What next?', opts: ['Apply the vacuum a third time', 'Stop - reassess and consider forceps or caesarean in theatre', 'Switch to a soft cup', 'Apply fundal pressure'], a: 1, why: 'Stop the vacuum after two pop-offs or no progressive descent; sequential instruments increase neonatal trauma and OASI risk, so further attempts belong in theatre with recourse to caesarean. [GTG 26]', ref: 'RCOG GTG 26' },
         pearls: [
             '{c:Prevent:} continuous support; delay pushing {b:1-2 hours} with epidural. [GTG 26, A and B]',
-            '{c:Vacuum limits:} {b:two pop-offs}, no descent, 3 pulls. [GTG 26]',
+            '{c:Vacuum limits:} {b:two pop-offs}, no progressive descent, or failure to reach the perineum within the usual three pulls. [GTG 26]',
             '{c:Preterm:} {r:no vacuum below 32+0 weeks}. [GTG 26]',
             '{c:After:} IV amoxicillin-clavulanate, VTE reassessment, watch the first void. [GTG 26]',
         ],
@@ -3774,23 +3802,31 @@ var algos = [
             { k: 'step', chip: 'SCREEN', sub: 'EVERY PREGNANCY', lines: [
                 '{c:Offer and recommend screening in every pregnancy} at the earliest opportunity, whatever past results or treatment. [BASHH 2024, 1A]',
                 '{c:Urgent screening} for late bookers or in labour with no reliable result; repeat with new risk - new partner, injecting drug use, sex work, partner with HIV or hepatitis, an STI or STI symptoms. [BASHH 2024]',
+            ], more: [
+                {"h": "SCREEN AGAIN IF RISK CHANGES", "lines": ["Check that a result belongs to the current pregnancy. Previous treatment or a previous negative result does not replace screening now. [BASHH 2024]", "If exposure risk or symptoms arise after a negative screen, arrange repeat testing. Expedite review if late in pregnancy or in labour. [BASHH 2024]"]},
             ] },
             { k: 'step', chip: 'CONFIRM', sub: 'STAGE', lines: [
                 '{c:Positive or discrepant screen:} urgent referral to genitourinary medicine; a discrepant screen gets a second sample {b:2 weeks} later. [BASHH 2024]',
                 '{c:Treat all confirmed positives as infected} unless adequate treatment and response are confirmed; a negative RPR does not prove past adequate treatment. [BASHH 2024]',
                 '{c:Early} means within 2 years of acquisition; with no signs and no negative serology within 2 years, assume late syphilis and treat accordingly. [BASHH 2024]',
+            ], more: [
+                {"h": "VERIFY TREATMENT AND STAGE", "lines": ["Check records for dates, actual treatment given and the serological response. Do not infer adequate treatment from a negative RPR alone. [BASHH 2024]", "If timing cannot be established and there is no evidence of early disease, use the late-syphilis pathway with sexual health. Record baseline titres for follow-up. [BASHH 2024]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'PENICILLIN', lines: [
                 '{c:Parenteral penicillin G} is the only therapy with proven efficacy; ceftriaxone is the limited-data alternative. [BASHH 2024, 1B]',
                 '{r:Macrolides must not be used} - resistance, failures and adverse outcomes. [BASHH 2024]',
                 '{c:Third-trimester early syphilis:} a second benzathine penicillin dose {b:1 week} after the first. [BASHH 2024]',
                 '{c:Jarisch-Herxheimer} occurs in about 40%, with uterine contractions and fetal heart rate changes settling within 24 hours - manage supportively; routine steroids are not recommended. [BASHH 2024, 1C]',
+            ], more: [
+                {"h": "COORDINATE TREATMENT AND PREVENT REINFECTION", "lines": ["Review a reported penicillin allergy urgently rather than substituting a macrolide. Confirmed allergy requires a specialist plan. [BASHH 2024]", "Document completion dates and involve the partner-notification team; arrange repeat maternal assessment where reinfection is possible. [BASHH 2024]"]},
             ] },
             { k: 'step', chip: 'BABY', sub: 'RISK GROUPS', lines: [
                 '{c:No risk:} treated appropriately before pregnancy with no reinfection and a normal examination - no tests needed. [BASHH 2024, 1B]',
-                '{c:Low risk:} treated in pregnancy more than {b:4 weeks} before delivery - test maternal and infant blood (not cord), review at 3 months. [BASHH 2024]',
+                '{c:Low risk:} normal newborn examination, stage-appropriate maternal treatment more than {b:4 weeks} before delivery, and no reinfection or relapse. Test maternal and infant blood (not cord) and arrange follow-up. [BASHH 2024]',
                 '{c:High risk:} treatment under {b:4 weeks} before delivery, a non-beta-lactam, or incomplete, inadequate or uncertain treatment - treat the infant for congenital syphilis at birth; about two thirds of infected infants are asymptomatic. [BASHH 2024, 1C]',
                 '{c:Infant treatment:} IV benzylpenicillin for 10 days; follow up with RPR at birth, 3, 6 and 12 months. [BASHH 2024]',
+            ], more: [
+                {"h": "WRITE A SHARED NEONATAL PLAN BEFORE BIRTH", "lines": ["Record maternal stage, treatment type, dates, response and reinfection risk. A normal newborn examination alone cannot exclude congenital syphilis after inadequate maternal treatment. [BASHH 2024]", "If neonatal testing is indicated, use infant venous blood, not cord blood, and compare with maternal serology. Put responsibility for follow-up on the birth plan. [BASHH 2024]"]},
             ] },
             { k: 'final', lines: ['Partner notification, testing and treatment are essential, with advice on abstinence; an anomaly scan suggesting congenital syphilis (non-immune hydrops, hepatosplenomegaly) goes to fetal medicine. [BASHH 2024, 1C]'] },
         ],
@@ -3804,16 +3840,16 @@ var algos = [
             { q: 'Adequately treated before this pregnancy, with confirmed response?', sub: 'Check records; a negative RPR alone does not prove it. [BASHH 2024]', yes: 6, no: 2 },
             { q: 'Early syphilis (within 2 years of acquisition)?', sub: 'Lesions, positive PCR, or negative serology within 2 years. [BASHH 2024]', yes: 3, no: 4 },
             { q: 'Penicillin allergy confirmed?', sub: 'Thorough allergy history; most reported allergies test negative. [BASHH 2024, 1C]', yes: 5, no: 8 },
-            { end: 'Treat as late syphilis with parenteral penicillin G; never macrolides. [BASHH 2024, 1B]', tone: 'blue' },
+            { end: 'Treat as late syphilis with stage-appropriate parenteral penicillin G. If allergy is reported, urgently confirm and seek specialist assessment before choosing a regimen; no macrolides. [BASHH 2024]', tone: 'blue' },
             { end: 'Urgent allergy testing; ceftriaxone if not allergic to it, or desensitisation. [BASHH 2024, 1C]', tone: 'amber' },
-            { end: 'No maternal treatment needed; check RPR at booking and later if reinfection risk; the baby needs no testing. [BASHH 2024, 1B]', tone: 'green' },
+            { end: 'Verify adequate prior treatment and no reinfection. No infant testing is needed only if these conditions hold and the newborn examination is normal. [BASHH 2024]', tone: 'green' },
             { end: 'Second sample 2 weeks later for discrepant screens; rescreen if new risk. [BASHH 2024]', tone: 'teal' },
             { end: 'Parenteral penicillin G by stage; second benzathine dose 1 week later for third-trimester early syphilis. [BASHH 2024]', tone: 'blue' },
         ],
         quiz: { q: 'A woman completes adequate benzathine penicillin treatment for early syphilis 2 weeks before delivering at term. What happens to the baby?', opts: ['Discharge without testing', 'Treat the infant for congenital syphilis at birth', 'Test cord blood and discharge if negative', 'Single IM penicillin dose and discharge'], a: 1, why: 'Maternal treatment completed less than 4 weeks before delivery makes the infant high risk: treat for congenital syphilis at birth - about two thirds of infected infants are asymptomatic at birth. [BASHH 2024, 1C]', ref: 'BASHH 2024' },
         pearls: [
             '{c:Screen:} every pregnancy, whatever the history. [BASHH 2024, 1A]',
-            '{c:Treat:} parenteral penicillin only; {r:never macrolides}. [BASHH 2024]',
+            '{c:Treat:} parenteral penicillin G is the proven treatment; confirmed allergy needs urgent specialist assessment. {r:Never macrolides}. [BASHH 2024]',
             '{c:Under 4 weeks before delivery:} treat the baby at birth. [BASHH 2024, 1C]',
             '{c:Jarisch-Herxheimer:} about 40%, settles within 24 hours; no routine steroids. [BASHH 2024, 1C]',
         ],
@@ -3827,25 +3863,35 @@ var algos = [
                 '{c:Features:} recent-onset bilateral lower abdominal pain with adnexal or cervical motion tenderness; deep dyspareunia, abnormal bleeding, purulent discharge; fever above 38 C in moderate to severe disease. [BASHH 2019]',
                 '{c:Exclude pregnancy} in every fertile woman, and weigh the differentials - ectopic pregnancy, appendicitis, ovarian cyst accidents, endometriosis. [BASHH 2019, 1D]',
                 '{c:Clinical diagnosis} is only 65-90% predictive against laparoscopy - {b:treat empirically with a low threshold}. [BASHH 2019, 1B]',
+            ], more: [
+                {"h": "TREAT ON CLINICAL SUSPICION WITHOUT MISSING EMERGENCIES", "lines": ["Assess pregnancy status early when pelvic pain is present and investigate ectopic pregnancy or a surgical emergency as indicated. [BASHH 2019]", "In a stable person with a compatible examination and no better explanation, do not delay empirical treatment for pending swabs. [BASHH 2019]"]},
             ] },
             { k: 'step', chip: 'SWABS', sub: 'INVESTIGATE', lines: [
                 '{c:Test for gonorrhoea, chlamydia and M. genitalium} - {r:a negative screen does not exclude PID}. [BASHH 2019, 1B]',
                 '{c:Supportive tests:} raised ESR, CRP or white count help but are non-specific; ultrasound is limited for uncomplicated PID but helps when abscess or hydrosalpinx is suspected. [BASHH 2019]',
+            ], more: [
+                {"h": "USE RESULTS TO REFINE TREATMENT", "lines": ["A negative lower-genital-tract test does not exclude upper-genital-tract infection. Review previous tests, antibiotics and current signs before changing course. [BASHH 2019]", "Use ultrasound when abscess or another cause is suspected rather than as a routine rule-out test for uncomplicated PID. [BASHH 2019]"]},
             ] },
             { k: 'step', chip: 'TREAT', sub: 'OUTPATIENT', lines: [
-                '{c:First line:} {b:ceftriaxone 1 g IM} single dose, then doxycycline 100 mg twice daily plus metronidazole 400 mg twice daily for {b:14 days}. [BASHH 2019, 1A]',
+                '{c:First line when not pregnant:} {b:ceftriaxone 1 g IM} single dose, then doxycycline 100 mg twice daily plus metronidazole 400 mg twice daily for {b:14 days}. [BASHH 2019, 1A]',
                 '{c:Never:} oral cefixime instead of IM ceftriaxone, or doxycycline plus metronidazole without ceftriaxone. [BASHH 2019]',
-                '{c:Quinolones are second line} (disabling tendon, muscle, joint and nerve effects) - except M. genitalium PID: moxifloxacin 400 mg once daily for 14 days. [BASHH 2019, 1A]',
+                '{c:Fluoroquinolones:} only when other commonly recommended antibiotics are inappropriate. For M. genitalium-associated PID use sexual health specialist advice. [BASHH 2019; MHRA 2024]',
+            ], more: [
+                {"h": "CHECK WHO FITS THE STANDARD OUTPATIENT PATHWAY", "lines": ["The usual nonpregnant regimen assumes clinical stability, ability to take oral treatment and safe follow-up. Choose alternatives with sexual health based on allergy, organism and local guidance. [BASHH 2019]", "Fluoroquinolones are restricted to situations where other commonly recommended antibiotics are inappropriate. Seek specialist advice rather than reflexively switching. [MHRA 2024; BASHH 2019]"]},
             ] },
             { k: 'step', chip: 'ADMIT', sub: 'SEVERE', lines: [
                 '{c:Admit when:} a surgical emergency cannot be excluded, oral therapy fails, disease is severe, tubo-ovarian abscess, intolerance of oral therapy, or pregnancy. [BASHH 2019, 1D]',
-                '{c:Inpatient:} IV ceftriaxone plus IV doxycycline, then oral therapy to complete 14 days; continue IV until {b:24 hours} after clinical improvement. [BASHH 2019, 1A and 2D]',
+                '{c:Inpatient, not pregnant:} use the local IV regimen and reassess after clinical improvement. In pregnancy, seek obstetric and infection specialist advice for parenteral cover; do not use the standard nonpregnant regimen by default. [BASHH 2019]',
                 '{c:Tubo-ovarian abscess:} image, admit, IV therapy with anaerobic cover. [BASHH 2019]',
+            ], more: [
+                {"h": "ESCALATE PREGNANCY AND ABSCESS SEPARATELY", "lines": ["Suspected PID in pregnancy needs hospital and obstetric or infection specialist assessment. The nonpregnant doxycycline-containing regimen is not the default. [BASHH 2019, Pregnancy and Breastfeeding]", "Suspected tubo-ovarian abscess needs imaging, admission and anaerobic coverage; review promptly if failing to improve. [BASHH 2019]"]},
             ] },
             { k: 'step', chip: 'REVIEW', sub: 'FOLLOW-UP', lines: [
                 '{c:Review at 72 hours} for moderate or severe disease; failure to improve means investigate, go parenteral, or surgery. [BASHH 2019, 2D]',
                 '{c:Review at 2-4 weeks:} response, adherence, partner screening, sequelae counselling, repeat pregnancy test if indicated. [BASHH 2019, 1D]',
                 '{c:IUD in mild to moderate PID:} it may stay in situ, reviewed at 48-72 hours and removed if no clear improvement. [BASHH 2019]',
+            ], more: [
+                {"h": "MAKE FOLLOW-UP ACTIONABLE", "lines": ["Explain when to return for worsening pain or fever and check early response when disease is moderate or severe. Reassess the diagnosis and need for inpatient or surgical management if improvement is absent. [BASHH 2019]", "Review adherence and test results, arrange partner management and advise avoiding sex until treatment is completed for the patient and indicated partners. [BASHH 2019]"]},
             ] },
             { k: 'final', lines: ['Partners: screen for gonorrhoea and chlamydia, trace contacts within 6 months of symptom onset, treat concurrently; no sex until index and partners complete treatment. Counsel: fertility is usually maintained, but repeat episodes raise infertility risk exponentially. [BASHH 2019, 1D and 2D]'] },
         ],
@@ -3855,18 +3901,18 @@ var algos = [
             'PID in pregnancy is uncommon but high morbidity - parenteral therapy is advised. [BASHH 2019, 2D]',
         ],
         walk: [
-            { q: 'Recent lower abdominal pain with adnexal or cervical motion tenderness?', sub: 'Pregnancy excluded and no other cause found. [BASHH 2019]', yes: 1, no: 6 },
+            { q: 'Recent lower abdominal pain with adnexal or cervical motion tenderness?', sub: 'Test for pregnancy and consider ectopic pregnancy and other emergencies. [BASHH 2019]', yes: 1, no: 6 },
             { q: 'Severe disease, abscess suspected, or pregnancy?', sub: 'Also admit if a surgical emergency cannot be excluded or oral therapy fails. [BASHH 2019, 1D]', yes: 4, no: 2 },
-            { q: 'M. genitalium detected or suspected?', sub: 'Moxifloxacin has the best activity. [BASHH 2019, 1A]', yes: 5, no: 3 },
+            { q: 'M. genitalium detected or suspected?', sub: 'Seek sexual health advice for confirmed or suspected infection. [BASHH 2019; MHRA 2024]', yes: 5, no: 3 },
             { end: 'Ceftriaxone 1 g IM once, then doxycycline plus metronidazole for 14 days; review at 72 hours. [BASHH 2019, 1A and 2D]', tone: 'blue' },
-            { end: 'Admit: IV ceftriaxone plus IV doxycycline until 24 hours after improvement, then oral to complete 14 days; image for abscess. [BASHH 2019, 1A and 2D]', tone: 'amber' },
-            { end: 'Moxifloxacin 400 mg once daily for 14 days; repeat testing about 4 weeks after starting. [BASHH 2019, 1D]', tone: 'blue' },
+            { end: 'Admit and assess for abscess or surgical emergencies. For pregnancy use a specialist-selected parenteral regimen, separate from routine nonpregnant treatment. [BASHH 2019]', tone: 'amber' },
+            { end: 'Discuss organism-directed treatment and follow-up with sexual health. Only use a fluoroquinolone when other recommended antibiotics are inappropriate. [BASHH 2019; MHRA 2024]', tone: 'blue' },
             { end: 'Consider the differentials: ectopic, appendicitis, cyst accidents, endometriosis, UTI. [BASHH 2019]', tone: 'green' },
         ],
         quiz: { q: 'A 22-year-old has 3 days of bilateral lower abdominal pain and cervical motion tenderness. Pregnancy test and chlamydia/gonorrhoea NAAT are negative. Next step?', opts: ['Await M. genitalium results before treating', 'Empirical ceftriaxone IM, then doxycycline plus metronidazole for 14 days', 'Laparoscopy before antibiotics', 'Single-dose azithromycin'], a: 1, why: 'A negative STI screen does not exclude PID; keep a low threshold for empirical treatment because delay raises infertility, ectopic pregnancy and chronic pain risk. [BASHH 2019, 1A and 1B]', ref: 'BASHH 2019' },
         pearls: [
             '{c:Treat on clinical suspicion} - a negative screen does not exclude PID. [BASHH 2019, 1B]',
-            '{c:First line:} ceftriaxone IM, then doxycycline + metronidazole for {b:14 days}. [BASHH 2019, 1A]',
+            '{c:First line when not pregnant:} ceftriaxone IM, then doxycycline + metronidazole for {b:14 days}. [BASHH 2019, 1A]',
             '{c:Admit:} severe disease, abscess, pregnancy, failed oral therapy. [BASHH 2019, 1D]',
             '{c:Review:} {b:72 hours} if moderate or severe. [BASHH 2019, 2D]',
         ],
@@ -3933,26 +3979,36 @@ var algos = [
             { k: 'step', chip: 'IDENTIFY', sub: 'CARRIERS', lines: [
                 '{c:Haemophilia is X-linked} (factor VIII in A, factor IX in B); up to 50% of severe neonatal cases have no family history - build a family tree and test at-risk females for the family mutation. [GTG 71]',
                 '{c:Carriers can have low factor levels} and bleed more with procedures, termination, miscarriage and delivery; determine the baseline factor level before pregnancy. [GTG 71, D]',
+            ], more: [
+                {"h": "MAKE A JOINT PLAN EARLY", "lines": ["Record maternal bleeding and family history even when the carrier is well. Early joint care with obstetrics and the haemophilia service can plan testing, procedures and birth. [GTG 71]", "Write down who will check levels and how to obtain treatment urgently if bleeding occurs. Use the disorder and bleeding history rather than one universal factor threshold. [GTG 71]"]},
             ] },
             { k: 'step', chip: '9 WEEKS', sub: 'FETAL SEXING', lines: [
                 '{c:Offer all carriers of severe haemophilia} fetal sex determination by cell-free fetal DNA from {b:9 weeks}. [GTG 71]',
                 '{c:Male fetus, status unknown:} offer third-trimester amniocentesis to inform delivery planning. [GTG 71]',
+            ], more: [
+                {"h": "DISCUSS WHAT TESTING CAN CHANGE", "lines": ["Fetal sex determination does not diagnose or exclude haemophilia. Offer genetic counselling about test options, uncertainty and implications for birth. [GTG 71]", "For a male fetus with unknown haemophilia status, discuss third-trimester amniocentesis for delivery planning as well as the alternative of planning for an at-risk infant. [GTG 71]"]},
             ] },
             { k: 'step', chip: 'LEVELS', sub: 'MONITOR', lines: [
                 '{c:Check factor VIII/IX} at booking, before any antenatal procedure and in the third trimester - {b:factor VIII rises in pregnancy; factor IX does not}. [GTG 71]',
                 '{c:Levels under 0.5 iu/ml} for procedures or miscarriage: combine treatment with tranexamic acid, continued until bleeding settles. [GTG 71]',
                 '{c:Raise levels for delivery:} DDAVP for factor VIII (restrict fluids to {b:1 litre} for 24 hours afterwards), recombinant factor VIII if a non-responder, factor IX concentrate for IX - aim for 1.0 iu/ml. [GTG 71]',
+            ], more: [
+                {"h": "RECHECK LEVELS AROUND TREATMENT", "lines": ["Repeat factor assays at the relevant gestations and before procedures. A rise in VIII during pregnancy does not imply a similar rise in IX. [GTG 71]", "If replacement is needed, check the measured response. After delivery, guide further treatment by assays and delivery type rather than stopping once the baby is born. [GTG 71]"]},
             ] },
             { k: 'step', chip: 'PROTECT', sub: 'DELIVERY', lines: [
                 '{c:Neuraxial anaesthesia} requires factor VIII/IX above {b:0.5 iu/ml}, with experienced clinicians and informed choice. [GTG 71]',
-                '{c:At-risk male baby:} {r:avoid ventouse and midcavity forceps}; avoid IM injections when levels are under 0.5 iu/ml unless supported. [GTG 71]',
+                '{c:At-risk male baby:} {r:avoid ventouse and midcavity forceps}. For the mother, generally avoid intramuscular injections if factor VIII/IX is below 0.5 IU/mL unless adequately covered. Agree neonatal procedures separately with the haemophilia team. [GTG 71]',
                 '{c:Continue tranexamic acid postpartum} until lochia is minimal. [GTG 71]',
+            ], more: [
+                {"h": "SEPARATE MATERNAL AND NEONATAL PLANS", "lines": ["Agree in advance with anaesthesia how factor levels will be checked for epidural placement and removal. Document treatment and escalation if labour starts early. [GTG 71]", "Plan the baby's cord testing and early observation with the neonatal and haemophilia teams. Do not use maternal factor levels to decide neonatal procedures. [GTG 71]"]},
             ] },
             { k: 'route', title: 'VON WILLEBRAND', lines: [
                 '{c:Check VWF antigen, activity and factor VIII} at booking, in the third trimester and before invasive procedures. [GTG 71]',
                 '{c:Types 2 and 3 and severe type 1:} deliver at a centre with high-risk obstetrics and a haemophilia centre with laboratory monitoring. [GTG 71]',
                 '{c:Activity or factor VIII under 0.50 iu/ml} at delivery: DDAVP if responsive (avoid in pre-eclampsia; caution in type 2B) or VWF-containing concentrate, plus tranexamic acid. [GTG 71]',
                 '{c:Fetus at risk of type 2 or 3:} {r:no fetal blood sampling, ECV, scalp monitoring, ventouse or midcavity forceps}. [GTG 71]',
+            ], more: [
+                {"h": "VWD TYPE CHANGES THE ANAESTHETIC PLAN", "lines": ["Normalised activity can permit neuraxial anaesthesia in type 1. Type 2 needs specialist confirmation of correction; avoid neuraxial anaesthesia in type 3. [GTG 71]", "Plan postpartum monitoring for delayed bleeding as VWF and factor VIII fall. Include specialist contact and advice for bleeding after discharge. [GTG 71]"]},
             ] },
             { k: 'final', lines: ['A male neonate with haemophilia risks intracranial and extracranial haemorrhage, including iatrogenic bleeding after delivery - plan cord testing and neonatal surveillance with the haemophilia centre. [GTG 71]'] },
         ],
