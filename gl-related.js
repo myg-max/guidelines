@@ -2,8 +2,8 @@
 (function(){
 var T={
  emerg:['Emergency card','14-obstetric-emergency-algorithms.html'],
- shock:['Shock Index','5-shock-index-blood-loss-calculator.html'],
- vte:['VTE risk','2-vte-risk-calculator-pregnancy.html'],
+ shock:['Shock Index','14-og-calculators.html','shock'],
+ vte:['VTE risk','14-og-calculators.html','vte'],
  calc:['Calculators','14-og-calculators.html'],
  ctg:['CTG Trainer','4-ctg-interpretation-trainer.html'],
  growth:['Growth and EDD','12-fetal-growth-edd-calculator.html'],
@@ -109,7 +109,7 @@ var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 function entriesFor(k){var o=(M[k]||[]).slice();var has=0;o.forEach(function(x){if(x[0]=='drugs')has=1});if(!has)o.push(['drugs']);return o}
 function panel(k,archived){var o=entriesFor(k);if(!o.length)return null;var d=document.createElement('div');d.className='rt';d.hidden=true;
  if(!archived&&ALGO[k])ALGO[k].forEach(function(id){var a=document.createElement('a');a.href='21-algorithms-flowcharts.html#/a/'+id;a.textContent=ALGO[k].length>1?'Algorithm: '+ALGON[id]:'Algorithm & flowchart';a.className='rt-algo';d.appendChild(a)});
- o.forEach(function(x){var t=T[x[0]];if(!t)return;var a=document.createElement('a');a.href=t[1]+(x[2]?'#'+x[2]:'');a.textContent=x[1]||t[0];d.appendChild(a)});return d}
+ o.forEach(function(x){var t=T[x[0]];if(!t)return;var a=document.createElement('a');a.href=t[1]+((x[2]||t[2])?'#'+(x[2]||t[2]):'');a.textContent=x[1]||t[0];d.appendChild(a)});return d}
 function apply(root){css();(root||document).querySelectorAll('.card:not([data-rt])').forEach(function(c){
  var b=c.querySelector('.r .b');if(!b)return;var k=b.textContent.trim();
  if(!M[k]&&c.querySelector('.sum.arch')){c.setAttribute('data-rt','0');return}
