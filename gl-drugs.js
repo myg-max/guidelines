@@ -42,3 +42,99 @@ if(typeof render==='function'){var __r=render;render=function(){__r();run()}}
 document.addEventListener('DOMContentLoaded',run);
 run();
 })();
+
+/* Cross-app tips: a small dismissible strip at the end of a guideline's expanded
+   summary, pointing to the matching drug cards (or a tool view) in My O&G Drugs.
+   Dismissal is remembered on this device (gl_tips_off). */
+(function(){
+var APP='1-pregnancy-breastfeeding-drug-reference.html';
+var TIPS={
+'gtg|GTG 69':{d:['Doxylamine + pyridoxine','Cyclizine','Ondansetron']},
+'gtg|GTG 1b':{d:['Nifedipine','Atosiban','Indomethacin']},
+'gtg|GTG 10a':{d:['Magnesium sulfate','Labetalol','Nifedipine']},
+'gtg|GTG 37a':{d:['Enoxaparin']},
+'gtg|GTG 37b':{d:['Enoxaparin']},
+'gtg|GTG 52':{d:['Oxytocin','Tranexamic acid','Misoprostol']},
+'gtg|GTG 68':{d:['Lamotrigine','Levetiracetam','Folic acid']},
+'gtg|GTG 76':{d:['Propylthiouracil','Carbimazole','Levothyroxine']},
+'gtg|GTG 74':{d:['Betamethasone (antenatal steroids)','Dexamethasone']},
+'gtg|GTG 30':{d:['Aciclovir']},
+'gtg|GTG 39':{d:['Tenofovir / emtricitabine / dolutegravir']},
+'gtg|GTG 64':{d:['Benzylpenicillin (Penicillin G)','Gentamicin','Co-amoxiclav']},
+'gtg|GTG 73':{d:['Erythromycin']},
+'gtg|GTG 17':{d:['Aspirin (low dose)','Progesterone (vaginal)']},
+'gtg|GTG 21':{d:['Methotrexate']},
+'gtg|GTG 31':{d:['Aspirin (low dose)']},
+'gtg|GTG 72':{d:['Enoxaparin']},
+'gtg|GTG 40':{d:['Combined oral contraceptive']},
+'gtg|GTG 55':{d:['Mifepristone','Misoprostol']},
+'gtg|GTG 38':{d:['Methotrexate']},
+'gtg|GTG 24':{d:['Combined oral contraceptive','Mefenamic acid']},
+'gtg|GTG 41':{d:['Amitriptyline','Gabapentin']},
+'gtg|GTG 70':{d:['Amitriptyline']},
+'gtg|GTG 58':{d:['Hydrocortisone cream','Clotrimazole']},
+'nice|NG3':{d:['Metformin','Insulin','Folic acid']},
+'nice|NG133':{d:['Labetalol','Nifedipine','Methyldopa']},
+'nice|NG25':{d:['Nifedipine','Atosiban','Betamethasone (antenatal steroids)']},
+'nice|NG207':{d:['Dinoprostone','Misoprostol','Oxytocin']},
+'nice|NG126':{d:['Mifepristone','Misoprostol','Methotrexate']},
+'nice|NG140':{d:['Mifepristone','Misoprostol']},
+'nice|CG192':{d:['Sertraline','Amitriptyline','Quetiapine']},
+'nice|NG255':{d:['Benzylpenicillin (Penicillin G)','Gentamicin','Co-amoxiclav']},
+'nice|NG158':{d:['Rivaroxaban','Warfarin','Enoxaparin']},
+'nice|NG89':{d:['Enoxaparin']},
+'nice|NG257':{d:['Letrozole','Clomifene','Metformin']},
+'nice|NG23':{d:['Oestradiol valerate','Dydrogesterone','Norethisterone']},
+'nice|NG201':{d:['Folic acid','Vitamin D']},
+'nice|NG73':{d:['Combined oral contraceptive','Mefenamic acid']},
+'cosrh|EC':{d:['Levonorgestrel (emergency contraception)']},
+'cosrh|CHC':{d:['Combined oral contraceptive']},
+'cosrh|UKMEC':{d:['Combined oral contraceptive','Progestogen-only pill']},
+'cosrh|PP':{d:['Combined oral contraceptive','Progestogen-only pill']},
+'cosrh|DDI':{d:['Combined oral contraceptive'],f:['intx','Interaction checker']}
+};
+var OFF='gl_tips_off';
+function off(){try{var o=JSON.parse(localStorage.getItem(OFF)||'[]');return o instanceof Array?o:[]}catch(e){return[]}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st=document.createElement('style');
+st.textContent='.gltip{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:6px 28px 6px 10px;border:1px dashed var(--c,#1F8A5B);border-radius:10px;background:rgba(255,255,255,.5);font-size:12px;color:#24323f}'
++'.gltip .gtlab{font-weight:600;white-space:nowrap}'
++'.gltip .gtchips{display:inline-flex;flex-wrap:wrap;gap:4px}'
++'.gltip a.gtchip{color:var(--c,#1F8A5B);font-weight:700;font-size:11.5px;text-decoration:none;border:1px solid var(--c,#1F8A5B);background:#fff;border-radius:999px;padding:1px 9px;white-space:nowrap}'
++'.gltip a.gtchip.gtf{background:var(--c,#1F8A5B);color:#fff}'
++'.gltip .gtx{position:absolute;top:3px;right:6px;border:none;background:none;color:#7d8b98;font-size:15px;line-height:1;cursor:pointer;padding:2px}'
++'body.dark .gltip{background:rgba(255,255,255,.04);color:#d7e2de}'
++'body.dark .gltip a.gtchip{background:transparent}'
++'body.dark .gltip a.gtchip.gtf{background:var(--c,#1F8A5B);color:#fff}';
+document.head.appendChild(st);
+function addTips(){
+ var list=document.getElementById('list');if(!list)return;
+ var offList=off();
+ for(var key in TIPS){
+  if(offList.indexOf(key)>-1)continue;
+  var a=document.getElementById('i-'+encodeURIComponent(key));
+  if(!a||!a.closest)continue;
+  var card=a.closest('.card');if(!card)continue;
+  var sub=card.querySelector('.r .s');if(sub&&sub.textContent.trim()==='Archived')continue;
+  var sw=card.querySelector('.sum .sw');if(!sw)continue;
+  if(sw.querySelector('.gltip'))continue;
+  var cfg=TIPS[key];
+  var h='<div class="gltip" role="note"><span class="gtlab">&#128138; Prescribing? <b>My O&amp;G Drugs</b></span><span class="gtchips">';
+  h+=cfg.d.map(function(d){return '<a class="gtchip" href="'+APP+'?drug='+encodeURIComponent(d)+'">'+esc(d)+'</a>'}).join('');
+  if(cfg.f)h+='<a class="gtchip gtf" href="'+APP+'?view='+cfg.f[0]+'">'+esc(cfg.f[1])+'</a>';
+  h+='</span><button class="gtx" type="button" aria-label="Hide this tip" data-gtx="'+esc(key)+'">&times;</button></div>';
+  var w=document.createElement('div');w.innerHTML=h;
+  sw.appendChild(w.firstChild);
+ }
+}
+document.addEventListener('click',function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest('[data-gtx]'):null;
+ if(!b)return;
+ var k=b.getAttribute('data-gtx');
+ var o=off();if(o.indexOf(k)<0){o.push(k);try{localStorage.setItem(OFF,JSON.stringify(o))}catch(e){}}
+ var t=b.closest('.gltip');if(t&&t.parentNode)t.parentNode.removeChild(t);
+});
+if(typeof render==='function'){var __rt=render;render=function(){__rt();addTips()}}
+document.addEventListener('DOMContentLoaded',addTips);
+addTips();
+})();
