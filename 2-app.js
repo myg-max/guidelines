@@ -4,8 +4,26 @@ var D=window.DATA,DATE=window.DATA_DATE;
 try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&sv.data.gtg){D=sv.data;DATE=sv.date||DATE;}}catch(e){}
 var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","CoSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
 var SM=window.SUMS||{};
+var MHRA26PREFIX="MHRA SAFETY UPDATE (7 DECEMBER 2026): ", MHRA26URL="https://www.gov.uk/drug-safety-update/progestogen-containing-medicines-be-aware-of-a-small-increased-risk-of-meningioma-with-certain-products";
+var GLP26PREFIX="MHRA GLP-1 UPDATE (23 NOVEMBER 2026): ", GLP26URL="https://www.gov.uk/government/publications/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know/glp-1-medicines-for-weight-loss-and-diabetes-what-you-need-to-know";
+var PP26PREFIX="COSRH EC UPDATE (APRIL 2026): ", PP26URL="https://cosrh.org/Common/Uploaded%20files/documents/fsrh-guideline-emergency-contraception03dec2020-amendedjuly2023-11jul.pdf";
+function safetyUpdate(x){
+ if(x.indexOf(MHRA26PREFIX)===0)return {p:MHRA26PREFIX,u:MHRA26URL,t:"MHRA safety update, 7 December 2026"};
+ if(x.indexOf(GLP26PREFIX)===0)return {p:GLP26PREFIX,u:GLP26URL,t:"MHRA GLP-1 update, 23 November 2026"};
+ if(x.indexOf(PP26PREFIX)===0)return {p:PP26PREFIX,u:PP26URL,t:"CoSRH emergency contraception update, April 2026"};
+ return null;
+}
+var MHRA26NOTES={};
+Object.keys(SM).forEach(function(u){var a=SM[u],n=Array.isArray(a)&&a.find(safetyUpdate);if(n)MHRA26NOTES[u]=n});
+function mergeSums(sums){for(var u in sums){
+ var a=sums[u],n=MHRA26NOTES[u];if(n&&Array.isArray(a)&&!a.some(safetyUpdate)){
+  // Do not reintroduce the superseded clinical advice from an older cached copy.
+  if((n.indexOf(GLP26PREFIX)===0||n.indexOf(PP26PREFIX)===0)&&SM[u].some(safetyUpdate))continue;
+  a=a.concat(n);
+ }SM[u]=a;
+}}
 function fixGtg34Summary(sums){var b=sums["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-cysts-in-postmenopausal-women-green-top-guideline-no-34/"];if(!Array.isArray(b))return;var j=b.indexOf("SURGERY WHEN INDICATED: the standard is oophorectomy (usually bilateral with hysterectomy in postmenopausal women having surgery), by laparoscopy where feasible; tissue diagnosis guides any onward oncology pathway.");if(j!==-1)b[j]="SURGERY WHEN INDICATED: women at low risk of malignancy (RMI I below 200) may be suitable for laparoscopy. Laparoscopic management should comprise bilateral salpingo-oophorectomy rather than cystectomy; discuss removal of both ovaries with the woman. Counsel before surgery that evidence of malignancy requires full staging laparotomy.";}
-try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){for(var u in ss.sums)SM[u]=ss.sums[u]}}catch(e){}
+try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){mergeSums(ss.sums)}}catch(e){}
 fixGtg34Summary(SM);
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
@@ -35,9 +53,9 @@ function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">',
  var m=SM[i.u],xd=((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'');
  if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
  var GN=(window.GLN||{notes:{},hl:{}}),hasN=!!(GN.notes&&GN.notes[i.u]);
- var rcr=m?'<div class="rcrow"><button type="button" class="rcb1" data-rcard="'+encodeURIComponent(i.key)+'">Revision card</button>'+((window.RC_AUDIO&&window.RC_AUDIO[i.u])?'<button type="button" class="rcb2a" data-rclisten="'+esc(i.u)+'"><span class="rico">\u25B6</span> Listen</button>':'')+(hasN?'<span class="gnmark" title="You have a note on this">\u270E</span>':'')+'</div>':'';
+ var rcr=m?'<div class="rcrow"><button type="button" class="rcb1" data-rcard="'+encodeURIComponent(i.key)+'" data-rcurl="'+esc(i.u)+'">Revision card</button>'+((window.RC_AUDIO&&window.RC_AUDIO[i.u])?'<button type="button" class="rcb2a" data-rclisten="'+esc(i.u)+'"><span class="rico">\u25B6</span> Listen</button>':'')+(hasN?'<span class="gnmark" title="You have a note on this">\u270E</span>':'')+'</div>':'';
  var gnw=m?'<div class="gnw"><div class="gnhint">Tap a key point to highlight it. Your notes and highlights are saved on this device.</div><textarea class="gnote" data-u="'+esc(i.u)+'" rows="2" placeholder="My notes on this guideline">'+esc((GN.notes||{})[i.u]||'')+'</textarea></div>':'';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>':'')+xd+gnw+'</div></details>'+rcr+'</div>'}
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+(safetyUpdate(x)?' <a href="'+safetyUpdate(x).u+'" target="_blank" rel="noopener">Update source</a>':'')+'</li>'}).join('')+'</ul>':'')+xd+gnw+'</div></details>'+rcr+'</div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
@@ -91,7 +109,7 @@ function syncAll(manual){
    D=j.data;DATE=j.date||DATE;localStorage.setItem("gl_data",JSON.stringify(j));ok=true;render()}catch(x){}}
   load(SUMS_URL,function(t2,e2){
    var ok2=false;
-   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);for(var u in j2.sums)SM[u]=j2.sums[u];localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
+   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
 rb.onclick=function(){syncAll(true)};
 render();
