@@ -33,7 +33,11 @@ function linkify(root){
      frag.appendChild(a);
      last=m.index+m[0].length}
    if(frag){frag.appendChild(document.createTextNode(v.slice(last)));t.parentNode.replaceChild(frag,t)}})}
-function run(){var l=document.getElementById('list');if(l)linkify(l)}
+function run(){
+ var l=document.getElementById('list');if(!l)return;
+ var cards=l.querySelectorAll('.card');
+ if(cards.length){for(var i=0;i<cards.length;i++)linkify(cards[i]);return}
+ linkify(l)}
 if(typeof render==='function'){var __r=render;render=function(){__r();run()}}
 document.addEventListener('DOMContentLoaded',run);
 run();
