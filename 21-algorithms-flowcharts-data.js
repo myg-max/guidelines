@@ -4595,31 +4595,43 @@ var algos = [
                 '{c:Exclude UTI} - a prerequisite for diagnosis; consider ureaplasma and chlamydia testing with negative cultures plus pyuria. [GTG 70, C]',
                 '{c:Baseline tools:} bladder diary (frequency-volume chart), optional food diary for flare triggers, validated symptom score, consider a VAS for pain. [GTG 70, C, B and D]',
                 '{c:Any suspicion of malignancy:} urine cytology and local cystoscopy/urology referral. [GTG 70, C]',
+            ], more: [
+                {"h": "LOOK FOR A BLADDER-RELATED PAIN PATTERN", "lines": ["Ask about pain with filling or relief after voiding, frequency, nocturia and effects on daily life. Assess for infection or another explanation before labelling the syndrome. [RCOG GTG 70; EAU 2026]", "Use a diary to establish baseline symptoms and targeted urine and other tests according to presentation. Investigate haematuria or other concerning findings through the appropriate pathway. [RCOG GTG 70; EAU 2026]"]},
             ] },
             { k: 'step', chip: 'NOT DIAGNOSTIC', sub: 'WHAT NOT TO USE', lines: [
                 '{c:Bladder biopsies and hydrodistention} are {r:not} recommended for diagnosis; cystoscopy neither confirms nor excludes BPS but excludes mimics. [GTG 70]',
                 '{c:Do not use} potassium sensitivity test, urodynamics or urinary biomarkers for diagnosis - urodynamics only when coexisting OAB, SUI or voiding dysfunction is unresponsive. [GTG 70, C]',
+            ], more: [
+                {"h": "INVESTIGATE TO EXCLUDE MIMICS AND GUIDE TREATMENT", "lines": ["A normal cystoscopic appearance does not in itself exclude bladder pain syndrome. Findings may help identify a treatable subtype, including Hunner lesions, or suggest an alternative diagnosis. [RCOG GTG 70; EAU 2026]", "Use specialist input for cystoscopy or biopsy when indicated for subtyping or exclusion of another disease. Do not use routine urodynamics or urinary biomarkers to establish the diagnosis. [RCOG GTG 70; EAU 2026]"]},
             ] },
             { k: 'step', chip: 'CONSERVATIVE', sub: 'FIRST LINE', lines: [
                 '{c:Dietary modification:} avoid caffeine, alcohol and acidic foods and drinks; stress management and regular exercise; analgesia. [GTG 70, D]',
                 '{c:Primary care} starts first-line conservative treatment; refer to secondary care if symptoms persist after {b:3-6 months}. [GTG 70, GPP]',
+            ], more: [
+                {"h": "AGREE FIRST GOALS AND MEASURE RESPONSE", "lines": ["Identify individual flare triggers rather than imposing an unnecessarily restrictive diet. Agree a trial of appropriate self-management and a follow-up date. [RCOG GTG 70; EAU 2026]", "Assess pelvic floor tenderness or overactivity and consider specialist physiotherapy. Track effects on pain, sleep, function and voiding, not frequency alone. [EAU 2026]"]},
             ] },
             { k: 'step', chip: 'ORAL', sub: 'SECOND LINE', lines: [
                 '{c:Amitriptyline or cimetidine} when conservative measures fail - cimetidine is {r:not licensed} for BPS and started only by a specialist. [GTG 70, B]',
-                '{c:Never:} oral hydroxyzine and oral pentosan polysulfate are {r:ineffective}. [GTG 70, B and A]',
+                '{c:Pentosan polysulfate:} NICE allows it in selected adults with glomerulations or Hunner lesions after adequate standard oral therapy, subject to TA610 restrictions. Discuss retinal risk and ophthalmic monitoring. [NICE TA610; BNF]',
+            ], more: [
+                {"h": "PENTOSAN IS A RESTRICTED SPECIALIST OPTION", "lines": ["Under TA610, consider only eligible adults with glomerulations or Hunner lesions, urgency and frequency, moderate to severe pain and an adequate trial of standard oral treatment without response. [NICE TA610]", "Do not combine it with instillations or offer it if prior instillations stopped for lack of response; apply the secondary-care and commercial criteria. Explain retinal risk, monitoring and when to seek help for visual changes. [NICE TA610; BNF]"]},
             ] },
             { k: 'step', chip: 'INTRAVESICAL', sub: 'SPECIALIST CENTRE', lines: [
                 '{c:After conservative and oral failure,} individualise: intravesical lidocaine, hyaluronic acid, botulinum toxin A, DMSO, heparin or chondroitin sulfate. [GTG 70, B, C and D]',
                 '{c:Refer to a specialist centre} with chronic-pain MDT expertise at this point; consider pain clinic or psychologist first. [GTG 70, GPP]',
+            ], more: [
+                {"h": "REVIEW RESPONSE AND BURDEN OF INSTILLATIONS", "lines": ["Discuss realistic goals, the uncertainty about benefit and the practical burden of repeat visits or catheterisation. Agree when to reassess or switch. [RCOG GTG 70; EAU 2026]", "Persistent pain often needs a joint plan with specialist urology or urogynaecology, pain services and pelvic health professionals. [RCOG GTG 70; EAU 2026]"]},
             ] },
             { k: 'step', chip: 'REFRACTORY', sub: 'MDT DECISIONS', lines: [
                 '{c:Hunner lesions} do not respond to oral treatment - consider cystoscopic fulguration, laser or resection. [GTG 70]',
                 '{c:Then:} posterior tibial or sacral neuromodulation, oral ciclosporin A (relapse on stopping, hypertension, gingival hyperplasia), low-pressure hydrodistension, major surgery last. [GTG 70, D]',
                 '{c:Not recommended:} long-term antibiotics, intravesical BCG or resiniferatoxin, long-term steroids, and {r:high-pressure} hydrodistension (sepsis, bladder rupture). [GTG 70, GPP]',
+            ], more: [
+                {"h": "TARGET A CONFIRMED SUBTYPE BEFORE IRREVERSIBLE TREATMENT", "lines": ["Discuss lesion-directed treatment if a Hunner lesion is present. Avoid assuming a similar endoscopic procedure will benefit non-lesion disease. [RCOG GTG 70; EAU 2026]", "Reserve invasive escalation for specialist review after less invasive options. Explain that major surgery may not remove all pain and agree follow-up. [RCOG GTG 70; EAU 2026]"]},
             ] },
-            { k: 'final', lines: ['Follow up in shared pain team and urogynaecology care until controlled; in pregnancy, oral amitriptyline and intravesical heparin are considered safe. [GTG 70, GPP and D]'] },
+            { k: 'final', lines: ['Follow up in shared pain team and urogynaecology care until controlled; in pregnancy, review each medicine and any intravesical treatment with obstetric and specialist teams. [GTG 70, GPP and D]'] },
         ],
-        trap: '{r:Oral pentosan polysulfate and hydroxyzine do not work, and high-pressure hydrodistention can rupture the bladder.} The wrong options are the exam favourites. [GTG 70, A, B and GPP]',
+        trap: '{r:High-pressure hydrodistension can rupture the bladder.} Pentosan is not an unrestricted first-line oral drug; selected adults may qualify under NICE TA610. [GTG 70; NICE TA610]',
         flags: [
             'UTI must be excluded before the BPS diagnosis. [GTG 70, C]',
             'High-pressure long-duration hydrodistension: sepsis and bladder rupture risk. [GTG 70, GPP]',
@@ -4638,11 +4650,11 @@ var algos = [
             { end: 'Amitriptyline or specialist-started cimetidine. [GTG 70, B]', tone: 'blue' },
             { end: 'Cystoscopic fulguration, laser or resection of Hunner lesions. [GTG 70]', tone: 'blue' },
         ],
-        quiz: { q: 'A woman with BPS has failed dietary measures and wants oral treatment. Which do you offer?', opts: ['Oral pentosan polysulfate', 'Oral hydroxyzine', 'Amitriptyline', 'Long-term antibiotics'], a: 2, why: 'Amitriptyline (or specialist-started cimetidine) is the evidence-based oral option; pentosan polysulfate and hydroxyzine are ineffective and long-term antibiotics are not recommended. [GTG 70, B and A]', ref: 'RCOG GTG 70' },
+        quiz: { q: 'A woman with BPS has failed dietary measures and wants oral treatment. Which do you offer?', opts: ['Oral pentosan polysulfate', 'Oral hydroxyzine', 'Amitriptyline', 'Long-term antibiotics'], a: 2, why: 'Amitriptyline is an initial oral option after conservative measures. Pentosan is a later specialist option only when all NICE TA610 criteria are met. Long-term antibiotics are not recommended. [GTG 70; NICE TA610]', ref: 'RCOG GTG 70' },
         pearls: [
             '{c:Exclude first:} UTI, then malignancy if suspected. [GTG 70, C]',
             '{c:Oral:} amitriptyline or cimetidine (unlicensed). [GTG 70, B]',
-            '{c:Ineffective:} hydroxyzine, pentosan polysulfate. [GTG 70, B and A]',
+            '{c:Pentosan:} selected adults only, under NICE TA610; counsel about retinal toxicity. [NICE TA610; BNF]',
             '{c:Hunner lesions:} fulgurate, laser or resect - oral fails. [GTG 70]',
         ],
     },
@@ -5385,7 +5397,7 @@ var algos = [
         ],
     },
     {
-        id: 77, title: 'FGM and its Management', sub: 'Ask everyone at booking; under 18 confirmed = mandatory police report; never re-infibulate', cat: 'Antenatal', code: 'GTG 53', checked: '10 Dec 2026',
+        id: 77, title: 'FGM and its Management', sub: 'Ask at booking; know the child safeguarding and police reporting rules; never re-infibulate', cat: 'Antenatal', code: 'GTG 53', checked: '10 Dec 2026',
         src: 'RCOG Green-top 53', href: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/female-genital-mutilation-and-its-management-green-top-guideline-no-53/',
         blocks: [
             { k: 'trigger', text: 'Female genital mutilation: any injury to the female genital organs for non-medical reasons. Ask every woman at booking, whatever her country of origin - and know the difference between recording (always) and reporting (sometimes mandatory).' },
@@ -5393,47 +5405,59 @@ var algos = [
                 '{c:Ask about FGM in all women at booking} and in gynaecology ask all women from communities that traditionally practise it. [GTG 53, P]',
                 '{c:WHO types:} 1 clitoridectomy; 2 excision; 3 infibulation; 4 all other harmful procedures, including genital piercings.',
                 '{c:Use a professional interpreter} - never a family member - and explain UK law at the first consultation, documented. [GTG 53, P and D]',
+            ], more: [
+                {"h": "ASK SENSITIVELY AND PRIVATELY", "lines": ["Use a professional interpreter where needed. Explain why you ask, obtain consent before examination and make space for the patient to speak without family members. [RCOG GTG 53]", "Use the patient's preferred terms, avoid repeated examinations and document relevant findings and the agreed next steps. [RCOG GTG 53]"]},
             ] },
             { k: 'step', chip: 'LAW', sub: 'REPORT VS RECORD', lines: [
-                '{c:Confirmed FGM in a girl under 18} (examination, or she or a parent says it was done): {r:mandatory report to the police}, urgently and within 1 month. [GTG 53, D]',
+                '{c:England and Wales:} a regulated professional must report to police when a girl under 18 directly discloses FGM or signs are observed in professional work. Act promptly; one month is the exceptional maximum. Third-party disclosure follows safeguarding procedures, not this automatic duty. [Home Office]',
                 '{c:Suspected FGM or a girl at risk:} refer to social services or police; every child with FGM or suspected FGM goes through safeguarding. [GTG 53, D and P]',
                 '{c:Adults:} no duty to report a non-pregnant adult unless a related child is at risk; in pregnancy, make an individual safeguarding risk assessment and report only if the unborn or a related child is at risk. [GTG 53, P]',
                 '{c:Recording is mandatory for every woman identified:} document the WHO type and complete the national FGM dataset - non-anonymised submission, anonymised analysis. [GTG 53, D]',
+            ], more: [
+                {"h": "DISTINGUISH REPORTING FROM THE SAFEGUARDING RESPONSE", "lines": ["In England and Wales, directly disclosed or professionally observed FGM in a girl under 18 triggers the relevant regulated professional's police reporting duty. Act promptly; one month is the exceptional upper limit. [Home Office]", "Third-party disclosure, suspicion or risk still requires safeguarding action under local procedures. The statutory police duty does not replace safeguarding referral or action to address an immediate threat. [Home Office]"]},
             ] },
             { k: 'step', chip: 'NEVER', sub: 'PROHIBITED ACTS', lines: [
                 '{c:Re-infibulation is illegal} with no clinical justification - never done, and she must be told this before delivery. [GTG 53, D]',
                 '{c:Clitoral reconstruction should not be offered:} unacceptable complication rates without conclusive benefit. [GTG 53, D]',
                 '{c:Female genital cosmetic surgery} may be prohibited unless necessary for physical or mental health. [GTG 53, D]',
+            ], more: [
+                {"h": "EXPLAIN LEGAL LIMITS WITHOUT WITHHOLDING CARE", "lines": ["Do not re-infibulate. Explain this sensitively in advance and offer specialist care for symptoms, concerns and appropriate birth planning. [RCOG GTG 53]", "Explain confidentiality and its safeguarding limits. Record the discussion, decisions and referrals rather than assuming a conversation alone is enough. [RCOG GTG 53; Home Office]"]},
             ] },
             { k: 'step', chip: 'GYNAE', sub: 'ASSESS AND OFFER', lines: [
                 '{c:Examine the vulva} to type the FGM, decide whether de-infibulation is indicated and look for other morbidity such as epidermoid inclusion cysts. [GTG 53, P]',
                 '{c:Offer} psychological assessment and treatment, HIV, hepatitis B and C and sexual health screening, plus psychosexual, urogynaecology or fertility referral as needed. [GTG 53, P]',
                 '{c:Type 3 can prevent vaginal examination} for smears and infection screens; de-infibulation may be needed before surgical management of miscarriage or termination. [GTG 53, C and P]',
+            ], more: [
+                {"h": "OFFER CARE FOR THE COMPLICATIONS THAT MATTER TO HER", "lines": ["Ask about urinary, menstrual and sexual symptoms, pain, distress and prior experiences of examination or childbirth. Tailor referral to the patient's goals. [RCOG GTG 53]", "Offer appropriate infection screening and psychosexual or psychological support. Avoid attributing all pelvic or sexual symptoms to FGM without assessment. [RCOG GTG 53]"]},
             ] },
             { k: 'step', chip: 'DE-INFIBULATION', sub: 'WHEN AND HOW', lines: [
                 '{c:Counsel and offer before pregnancy} - ideally before first intercourse - to women likely to benefit; usually possible under local anaesthetic in an outpatient room. [GTG 53, P]',
                 '{c:Technique:} infiltrate the scar with forceps behind it to protect underlying tissue, incise the midline anteriorly until the urethral meatus is visible, oversew edges with fine absorbable suture, paraffin gauze dressing. [GTG 53]',
                 '{c:In pregnancy} it can be done antenatally, in the first stage of labour or at birth, or perioperatively after caesarean - by a trained or supervised clinician. [GTG 53, P]',
+            ], more: [
+                {"h": "PLAN DE-INFIBULATION WITH CONSENT AND FOLLOW-UP", "lines": ["Explain possible benefits, timing choices and expected changes to appearance or function. Arrange an appropriately trained clinician if the patient chooses treatment. [RCOG GTG 53]", "Agree anaesthesia, postoperative care and a route back to the specialist service. Record the plan in the maternity notes if relevant. [RCOG GTG 53]"]},
             ] },
             { k: 'step', chip: 'PREGNANCY', sub: 'AND LABOUR', lines: [
                 '{c:Consultant-led care in general:} FGM raises prolonged labour, PPH, perineal trauma and caesarean risk; previous uncomplicated vaginal births may suit midwifery-led care. [GTG 53, P]',
                 '{c:Offer hepatitis C screening} on top of routine booking bloods, offer psychological assessment, and agree and record a plan of care. [GTG 53, D and P]',
                 '{c:If the introitus allows vaginal examination and the meatus is visible,} de-infibulation is unlikely to be needed. [GTG 53, P]',
                 '{c:Labial tears are managed as in women without FGM;} no documented plan on arrival in labour: sensitively agree one. [GTG 53, D and P]',
+            ], more: [
+                {"h": "AGREE A WRITTEN BIRTH AND POSTNATAL PLAN", "lines": ["Assess whether the introitus permits necessary examinations or catheterisation and discuss likely care needs in labour. Make the plan available to the maternity team. [RCOG GTG 53]", "Agree postnatal review, psychological or specialist support and any safeguarding steps based on individual risk and local procedures. [RCOG GTG 53; Home Office]"]},
             ] },
             { k: 'final', lines: ['After birth: record maternal FGM in the Red Book; if a girl is born, notify the designated child protection midwife, who informs the GP and health visitor. [GTG 53, P]'] },
         ],
-        trap: '{r:Pregnancy does not make reporting mandatory.} A pregnant woman with FGM gets an individual safeguarding risk assessment; report only if the unborn or a related child is at risk. Confirmed FGM in a girl under 18 is the mandatory report. [GTG 53, P and D]',
+        trap: '{r:Pregnancy does not make reporting mandatory.} A pregnant woman with FGM gets an individual safeguarding risk assessment; report only if the unborn or a related child is at risk. In England and Wales the specific police duty concerns direct disclosure by a girl under 18 or signs observed in professional work; other cases use safeguarding pathways. [Home Office; GTG 53]',
         flags: [
-            'Confirmed FGM under 18: police report within 1 month. [GTG 53, D]',
+            'England and Wales: direct disclosure by a girl under 18 or observed signs triggers police reporting; act promptly. [Home Office]',
             'Re-infibulation: never, and tell her before delivery. [GTG 53, D]',
         ],
         walk: [
             { q: 'Woman or girl with confirmed or suspected FGM', sub: 'First establish who she is and how certain the FGM is', yes: 1, no: 6 },
-            { q: 'Under 18?', sub: 'Confirmed means seen on examination, or she or a parent says it was done', yes: 2, no: 3 },
+            { q: 'Under 18?', sub: 'England and Wales: direct disclosure by the girl or observed signs trigger the personal duty; third-party concerns follow safeguarding', yes: 2, no: 3 },
             { q: 'Confirmed, or suspected / at risk?', sub: 'The duty differs sharply', yes: 4, no: 5 },
             { end: 'Adult: recording is mandatory - WHO type and the national FGM dataset. [GTG 53, D]', tone: 'blue' },
-            { end: 'Mandatory report to the police, urgently and within 1 month. [GTG 53, D]', tone: 'red' },
+            { end: 'If the statutory criteria are met in England or Wales, report to police promptly; otherwise follow the relevant local safeguarding pathway. [Home Office]', tone: 'red' },
             { end: 'Refer to social services or police; every child goes through safeguarding. [GTG 53, D and P]', tone: 'amber' },
             { q: 'Pregnant now?', sub: 'Reporting an adult is not automatic', yes: 7, no: 8 },
             { q: 'Unborn or a related child at risk on individual assessment?', sub: 'Use the FGM safeguarding risk assessment tool', yes: 9, no: 10 },
@@ -5446,7 +5470,7 @@ var algos = [
         quiz: { q: 'At booking, a woman tells you she had FGM as a child. She is now 26 and pregnant with her first baby. What is mandatory?', opts: ['An immediate police report', 'Recording the FGM and completing the national dataset, plus an individual safeguarding risk assessment', 'Reporting to social services in every case', 'De-infibulation before 20 weeks'], a: 1, why: 'Recording in the notes and the FGM Enhanced Dataset is mandatory for every woman identified. Reporting an adult in pregnancy is not automatic: it follows an individual risk assessment and happens only if the unborn or a related child is at risk. [GTG 53, D and P]', ref: 'RCOG GTG 53' },
         pearls: [
             '{c:Ask:} every woman, at booking. [GTG 53, P]',
-            '{c:Under 18 confirmed:} police, within {b:1 month}. [GTG 53, D]',
+            '{c:England and Wales:} police report for direct disclosure by a girl under 18 or observed signs; follow safeguarding separately. [Home Office]',
             '{c:Adults:} record always, report only if a child is at risk. [GTG 53, D and P]',
             '{c:Re-infibulation:} {r:never}. [GTG 53, D]',
         ],
