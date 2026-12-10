@@ -261,6 +261,12 @@ body #glTgLink>div:first-child{font-size:9px!important}
 body #glTgLink a{padding:4px 6px!important;font-size:10px!important}
 body #glContactBtn{padding:6px 12px!important;margin:4px auto!important;font-size:12px!important;border-radius:9px!important}
 body #glCopy{font-size:9px!important;padding:3px 10px 6px!important}
+/* utility filter row (favourites / formulary / notes): distinct gold so it stands out from category chips */
+#utilf{margin-top:2px}
+#utilf .chip{background:#fdf6e0;border:1px solid #d4a017;color:#7a5c00;font-weight:600}
+#utilf .chip.on{background:#d4a017;border-color:#d4a017;color:#241a00}
+body.dark #utilf .chip{background:rgba(212,160,23,.10);border-color:#d4a017;color:#eec964}
+body.dark #utilf .chip.on{background:#d4a017;border-color:#d4a017;color:#241a00}
 </style>
 <style>#v-calc .renal-row{display:flex;gap:10px;margin-top:8px}#v-calc .renal-row .wlab{flex:1;display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--muted)}#v-calc .renal-row input{width:100%;box-sizing:border-box;margin-top:2px;font-size:15px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}#v-calc .crcl-ok{color:var(--ok);font-weight:700}#v-calc .crcl-warn{color:var(--amber);font-weight:700}#v-calc .crcl-bad{color:var(--danger);font-weight:700}#v-calc button, #v-calc [role="button"], #v-calc select, #v-calc summary, #v-calc input:not([type="checkbox"], #v-calc [type="radio"]){ min-height: 2.25rem; }#v-calc *{ box-sizing: border-box; }#v-calc{
         --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#16211d; --muted:#55645d;
@@ -311,11 +317,11 @@ body #glCopy{font-size:9px!important;padding:3px 10px 6px!important}
 
 <div class="view" id="v-drugs">
 <div class="qrow"><input id="q" placeholder="Search generic or brand, e.g. paracetamol, Adol, labetalol..." aria-label="Search a drug"><button id="mic" type="button" title="Voice search" aria-label="Voice search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="row" id="utilf"><button class="chip" id="favf">&#9733; Favourites</button><button class="chip" id="formf">&#10010; My formulary</button><button class="chip" id="notef">&#128221; My notes</button></div>
 <div class="row"><label>Pregnancy <select id="fp"><option value="">All ratings</option><option>Safe</option><option>Use with caution</option><option>Avoid</option><option>Check source</option></select></label>
 <label>Breastfeeding <select id="fb"><option value="">All ratings</option><option>Compatible</option><option>Use with caution</option><option>Avoid</option><option>Check source</option></select></label>
 <button class="reset" id="rs">Reset all</button></div>
 <div class="row" id="cats"></div>
-<div class="row"><button class="chip" id="favf">&#9733; Favourites</button><button class="chip" id="formf">&#10010; My formulary</button><button class="chip" id="notef">&#128221; My notes</button></div>
 <div id="recent"></div>
 <div id="cnt" style="font-size:13px;color:#55635e"></div>
 <div class="grid" id="g"></div>
