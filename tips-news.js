@@ -45,6 +45,7 @@ function show(){
   if(seen===TN.id)return;
   items.push({TN:TN,key:key});
  });
+ if(!['1-pregnancy-breastfeeding-drug-reference.html','14-og-calculators.html','5-shock-index-blood-loss-calculator.html','2-vte-risk-calculator-pregnancy.html','signin.html'].includes(app)){var mk='tno_'+app+'_calc-merger-dec26',mse='';try{mse=localStorage.getItem(mk)||''}catch(e){}if(mse!=='calc-merger-dec26')items.unshift({TN:{id:'calc-merger-dec26',verbatim:1,text:"New ✨ Three tools are now one: My O&G Calculators\nDue date, Bishop Score, Anti-D, Apgar, VTE risk and Shock Index & Blood Loss, all in one place.\nTry every feature free for 2 days, even if you already have access to another app. Request access now.",href:'/guidelines/14-og-calculators.html',hrefText:'Request access now'},key:mk});}
  if(!items.length)return;
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
@@ -68,7 +69,7 @@ function show(){
   var row=document.createElement('div');row.className='tnrow';
   var raw=TN.text,pre=/^(Tip|New):\s*/i.test(raw)?'':'New: ';
   var t=document.createElement('div');t.dir='auto';t.className='tnrowt';t.title='Tap to read in full';t.onclick=function(){t.classList.toggle('open')};
-  var tx=pre+raw;t.textContent=tx.charAt(0).toUpperCase()+tx.slice(1);row.appendChild(t);
+  var tx=pre+raw;t.textContent=TN.verbatim?raw:tx.charAt(0).toUpperCase()+tx.slice(1);if(TN.verbatim)t.style.whiteSpace='pre-line';row.appendChild(t);
   if(TN.href){var lk=document.createElement('a');lk.href=TN.href;lk.target='_blank';lk.rel='noopener';lk.textContent=TN.hrefText||'Open link';lk.style.cssText='display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;box-sizing:border-box;border-radius:10px;background:'+(TN.hrefColor||'#229ED9')+';color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';lk.onclick=function(){try{if(window.__tgsave)window.__tgsave()}catch(e){}};row.appendChild(lk)}
   var br=document.createElement('div');br.className='btnrow';
   if(TN.go){var gb=document.createElement('button');gb.type='button';gb.className='tngo';gb.textContent='Go to it';gb.onclick=function(){goAct(TN.go)};br.appendChild(gb)}
