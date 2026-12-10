@@ -3,7 +3,6 @@
 var T={
  emerg:['Emergency card','14-obstetric-emergency-algorithms.html'],
  shock:['Shock Index','5-shock-index-blood-loss-calculator.html'],
- dose:['Drug doses','6-obstetric-drug-dose-calculator.html'],
  vte:['VTE risk','2-vte-risk-calculator-pregnancy.html'],
  calc:['Calculators','14-og-calculators.html'],
  ctg:['CTG Trainer','4-ctg-interpretation-trainer.html'],
@@ -12,14 +11,14 @@ var T={
  tests:['Tests by week','7-pregnancy-tests-by-week.html'],
  stage:['Staging','8-gynaecological-cancer-staging.html'],
  ukmec:['UKMEC','20-ukmec-condition-checker.html'],
- drugs:['Drug safety','1-pregnancy-breastfeeding-drug-reference.html']
+ drugs:['My O&G Drugs','1-pregnancy-breastfeeding-drug-reference.html']
 };
 function E(h,l){return ['emerg',l,h]}
 var M={
- 'GTG 52':[['emerg','PPH','pph'],['shock'],['dose']],
+ 'GTG 52':[['emerg','PPH','pph'],['shock'],['drugs']],
  'GTG 37a':[['vte']],
- 'GTG 37b':[['dose'],['vte']],
- 'GTG 10a':[['emerg','Eclampsia','eclampsia'],['dose']],
+ 'GTG 37b':[['drugs'],['vte']],
+ 'GTG 10a':[['emerg','Eclampsia','eclampsia'],['drugs']],
  'GTG 42':[['emerg','Shoulder dystocia','shoulder']],
  'GTG 50':[['emerg','Cord prolapse','cord']],
  'GTG 56':[['emerg','Maternal collapse','collapse']],
@@ -36,7 +35,7 @@ var M={
  'NG229':[['ctg'],['emerg','Fetal distress','fetal']],
  'NG235':[['parto'],['calc','Bishop','bishop'],['emerg','Obstructed labour','obstructed'],['emerg','Retained placenta','retained']],
  'NG201':[['calc','EDD','edd'],['tests']],
- 'NG133':[['dose']],
+ 'NG133':[['drugs']],
  'NG89':[['vte']],
  'NG158':[['vte']],
  'NG255':[['emerg','Sepsis','sepsis']],
