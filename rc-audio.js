@@ -1,0 +1,25 @@
+/* My Guidelines audio summaries: guideline URL -> audio file (same content as the revision card). */
+window.RC_AUDIO={
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-breech-presentation-green-top-guideline-no-20b/": {src:"audio/gtg20b.mp3", dur:"2:03"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/": {src:"audio/gtg21.mp3", dur:"2:02"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/assisted-vaginal-birth-green-top-guideline-no-26/": {src:"audio/gtg26.mp3", dur:"2:02"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/": {src:"audio/gtg27a.mp3", dur:"2:03"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/third-and-fourth-degree-perineal-tears-management-green-top-guideline-no-29/": {src:"audio/gtg29.mp3", dur:"2:03"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/": {src:"audio/gtg31.mp3", dur:"2:27"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/": {src:"audio/gtg37a.mp3", dur:"2:02"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/thrombosis-and-embolism-during-pregnancy-and-the-puerperium-acute-management-green-top-guideline-no-37b/": {src:"audio/gtg37b.mp3", dur:"2:03"},
+ "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/shoulder-dystocia-green-top-guideline-no-42/": {src:"audio/gtg42.mp3", dur:"2:10"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/": {src:"audio/gtg43.mp3", dur:"2:18"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/birth-after-previous-caesarean-birth-green-top-guideline-no-45/": {src:"audio/gtg45.mp3", dur:"1:59"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/blood-transfusions-in-obstetrics-green-top-guideline-no-47/": {src:"audio/gtg47.mp3", dur:"2:14"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/": {src:"audio/gtg50.mp3", dur:"2:18"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/": {src:"audio/gtg52.mp3", dur:"2:48"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-late-intrauterine-fetal-death-and-stillbirth-green-top-guideline-no-55/": {src:"audio/gtg55.mp3", dur:"2:15"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/": {src:"audio/gtg56.mp3", dur:"2:07"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reduced-fetal-movements-green-top-guideline-no-57/": {src:"audio/gtg57.mp3", dur:"1:57"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/": {src:"audio/gtg63.mp3", dur:"2:29"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/": {src:"audio/gtg64.mp3", dur:"2:07"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/epilepsy-in-pregnancy-green-top-guideline-no-68/": {src:"audio/gtg68.mp3", dur:"2:09"},
+ "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-presenting-with-suspected-preterm-prelabour-rupture-of-membranes-from-24plus0-weeks-of-gestation-green-top-guideline-no-73/": {src:"audio/gtg73.mp3", dur:"2:06"},
+ "https://www.nice.org.uk/guidance/ng133/": {src:"audio/ng133.mp3", dur:"2:14"}
+};

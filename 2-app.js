@@ -32,7 +32,10 @@ function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  var m=SM[i.u],xd=((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'');
  if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul>'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>':'')+xd+'</div></details></div>'}
+ var GN=(window.GLN||{notes:{},hl:{}}),hasN=!!(GN.notes&&GN.notes[i.u]);
+ var rcr=m?'<div class="rcrow"><button type="button" class="rcb1" data-rcard="'+encodeURIComponent(i.key)+'">Revision card</button>'+((window.RC_AUDIO&&window.RC_AUDIO[i.u])?'<button type="button" class="rcb2a" data-rclisten="'+esc(i.u)+'"><span class="rico">\u25B6</span> Listen</button>':'')+(hasN?'<span class="gnmark" title="You have a note on this">\u270E</span>':'')+'</div>':'';
+ var gnw=m?'<div class="gnw"><div class="gnhint">Tap a key point to highlight it. Your notes and highlights are saved on this device.</div><textarea class="gnote" data-u="'+esc(i.u)+'" rows="2" placeholder="My notes on this guideline">'+esc((GN.notes||{})[i.u]||'')+'</textarea></div>':'';
+ return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+'</li>'}).join('')+'</ul>':'')+xd+gnw+'</div></details>'+rcr+'</div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
