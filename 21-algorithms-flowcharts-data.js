@@ -9,8 +9,8 @@ var algos = [
             { k: 'route', title: 'PREVENTION AND PREPARATION', lines: [
                 '{c:Risk factors antenatal or intrapartum:} modify the care plan; deliver in a hospital with a blood bank. [D]',
                 'Investigate and treat antenatal anaemia. [D]',
-                '{c:Active third stage for all:} oxytocin {b:10 units} IM vaginal [A]; {b:5 units} slow IV at caesarean [B].',
-                '{c:Increased risk, no hypertension:} ergometrine-oxytocin [C]; consider TXA {b:0.5 to 1 g} IV + oxytocin at caesarean. [A]',
+                '{c:Active third stage:} discuss benefits and choices. For vaginal birth, choose prophylactic oxytocin or oxytocin with ergometrine as appropriate. At caesarean, offer carbetocin slow IV for prevention. [NICE NG235 1.10.9 to 1.10.13]',
+                '{c:Increased risk after vaginal birth:} consider oxytocin with ergometrine if not contraindicated. Treating established bleeding is a separate step. [NICE NG235]',
             ], more: [
                 { h: 'What does not work', lines: ['{r:Uterine massage is of no benefit in preventing PPH. [A]}', 'Higher doses of prophylactic oxytocin are unlikely to add benefit. [A]'] },
             ] },
@@ -57,7 +57,7 @@ var algos = [
                 'Misoprostol {b:800 micrograms} SL or PR, one dose.',
                 'Oxytocin infusion {b:40 units in 500 ml} over {g:4 hours}.',
                 'Carboprost {b:250 micrograms} IM every {g:15 min}, max {b:8 doses}. {r:Caution in asthma.}',
-                'Carbetocin {b:100 micrograms} slow IV. {r:Never repeat.}',
+                '{r:Carbetocin is not a treatment option in NICE Table 12.} Choose the uterotonic according to what was given for prophylaxis and check contraindications. [NG235]',
             ], more: [
                 { h: 'Tranexamic acid evidence', lines: ['WOMAN trial, Lancet 2017: 20,000 women in 21 countries; TXA {b:1 g} IV cut deaths from bleeding ({b:1.5%} vs {b:1.9%}) with no rise in thromboembolism.', 'Works best within {g:3 hours} of birth; no benefit shown after {g:3 hours}.', 'Second {b:1 g} if bleeding continues after {g:30 min} or restarts within {g:24 hours}.'] },
                 { h: 'How each drug works', lines: ['Oxytocin and carbetocin stimulate the myometrium to contract; carbetocin is longer acting. [GTG 52]', 'Carboprost (prostaglandin F2-alpha) and misoprostol (prostaglandin E1) contract the uterus. [GTG 52]', 'Ergometrine produces a sustained tonic contraction. [BNF]', 'Tranexamic acid is an antifibrinolytic: it stabilises the clot already forming. [BNF]', 'Count drugs already given in the third stage before repeating. [GTG 52]'] },
@@ -96,10 +96,10 @@ var algos = [
             { end: 'Controlled: MEOWS chart, HDU or ITU as needed. Document fluids, blood and products. Offer a debrief. [GTG 52]', tone: 'green' },
             { end: 'Theatre: examine under anaesthetic, empty the uterus, repair trauma. Balloon tamponade first line for atony, then B-Lynch, artery ligation or embolisation. {r:Hysterectomy sooner rather than later, with a second experienced clinician.} Over {b:1,500 ml}: consultant attends. [GTG 52]', tone: 'red' },
         ],
-        quiz: { q: 'Atonic uterus after a vaginal birth, estimated loss {b:700 ml} and bleeding continues. First-line uterotonic?', opts: ['Ergometrine {b:0.5 mg} IM', 'Oxytocin {b:5 units} by slow IV injection', 'Carboprost {b:250 micrograms} IM', 'Misoprostol {b:800 micrograms} sublingual'], a: 1, why: 'Oxytocin {b:5 units} slow IV (or {b:10 units} IM) is first line; ergometrine (avoid in hypertension), carboprost and misoprostol follow in the ladder. [GTG 52]', ref: 'RCOG GTG 52' },
+        quiz: { q: 'Atonic uterus and ongoing PPH after vaginal birth. What should guide selection of the next uterotonic?', opts: ['Always repeat the prophylactic drug', 'Use the prior prophylaxis and contraindications to choose from NICE Table 12', 'Always start carbetocin', 'Wait until blood loss reaches 1,000 ml'], a: 1, why: 'NICE Table 12 links uterotonic choice in atonic PPH to what was already given in the third stage. Check contraindications and treat promptly. [NG235]', ref: 'NICE NG235' },
         pearls: [
             'Tranexamic acid cuts deaths from bleeding ({b:1.5%} vs {b:1.9%}), greatest benefit within {g:3 hours} of birth: WOMAN trial, Lancet 2017. [A]',
-            'Never repeat ergometrine or carbetocin. [NG235]',
+            'Use the current NICE Table 12 for atony: check which uterotonic was used for prophylaxis; carbetocin is not listed for treatment. [NG235]',
             '{c:Carboprost:} caution in asthma; contraindicated in cardiac and pulmonary disease. [BNF]',
             '{c:Estimated blood loss is usually an underestimate:} watch pulse, BP and symptoms. [GTG 52]',
             'No hydroxyethyl starch; no special blood filters (they slow infusion). [GTG 52]',
@@ -148,6 +148,8 @@ var algos = [
                 'All-fours position if she is mobile, has no epidural and staff are few: {b:83%} success in one case series.',
                 'Digital axillary traction of the posterior arm when standard manoeuvres have failed. [D]',
                 '{r:Last resorts, weighing maternal morbidity [GPP]}: Zavanelli (head replaced, caesarean birth - {b:89%} success in case series), symphysiotomy, cleidotomy, abdominal rescue.',
+            ], more: [
+                {"h": "KEEP THE RESPONSE COORDINATED", "lines": ["Name shoulder dystocia clearly to the arriving team. Document the head and body birth times and which manoeuvres were used in which order. [RCOG GTG 42, 2026]", "There is no required 30-second wait at each manoeuvre. If one does not release the shoulders, move promptly to the next appropriate manoeuvre and avoid fundal pressure. [RCOG GTG 42, 2026]"]},
             ] },
             { k: 'final', lines: ['Delivered: neonatal review. Expect postpartum haemorrhage in {b:11%} and anal sphincter injury in {b:3.8%}.', 'Brachial plexus injury complicates {b:2.3% to 16%} of cases; most resolve - under {b:10%} leave permanent dysfunction beyond {g:12 months}.', 'Documentation accurate and comprehensive [GPP]: times, manoeuvres in order, which shoulder was anterior, who was present.'] },
         ],
@@ -285,10 +287,10 @@ var algos = [
                 { h: 'Why computerised', lines: ['Objective analysis beats the eye: computerised interpretation after {g:26 weeks} predicts umbilical acidosis and low Apgar scores. [B]', 'A reactive trace carries a stillbirth rate of {b:1.9 per 1000}; a non-reactive one, {b:26 per 1000}. [GTG 57]', 'An abnormal CTG at presentation multiplies the odds of adverse outcome about {b:7-fold} (pooled aOR {b:3.65}). [GTG 57]'] },
                 { h: 'Fetomaternal haemorrhage', lines: ['A non-reassuring or sinusoidal trace raises FMH: confirm with middle cerebral artery Doppler (sensitivity {b:100%}) or Kleihauer, and discuss with a senior obstetrician. [C]', 'Large FMH is rare - under {b:0.5%} of pregnancies - but RFM can be its presenting symptom. [GTG 57]'] },
             ] },
-            { k: 'route', title: 'ULTRASOUND AFTER 28+0 IF ANY APPLY', lines: [
+            { k: 'route', title: 'ULTRASOUND AFTER 28+0: CHECK INDICATION AND RECENT SCANS', lines: [
                 'RFM persists despite a normal CTG. [B]',
-                'Any additional risk factor for FGR or stillbirth. [B]',
-                'No scan in the preceding {g:2 weeks}. [B]',
+                'Additional risk factors for FGR or stillbirth also support an ultrasound assessment. [GTG 57]',
+                'Check for a suitable scan within the previous {g:2 weeks} when deciding whether to repeat it. No recent scan is not, by itself, an indication. [GTG 57]',
                 'Scan at the earliest opportunity [GPP]: growth (AC and EFW), liquor volume, umbilical artery Doppler [C]; morphology if never done. [A]',
             ], more: [
                 { h: 'Why not scan everyone', lines: ['AFFIRM ({b:385,552} women, 33 hospitals): scanning all RFM did not reduce stillbirth but did raise induction and caesarean rates; it takes {b:48} scans to find one extra SGA baby. So scan by indication. [GTG 57]'] },
@@ -299,7 +301,7 @@ var algos = [
                 r: { t: 'NO COMPROMISE', lines: ['Reassure: no indication to expedite birth. [A]', 'One episode with normal tests: adverse outcome is unlikely. [B]', 'At {g:39+0} or more, expediting birth does not appear to raise risk; decide individually with her. [A]', 'No kick charts after normal investigations - no data to support them. [C]'] } },
             { k: 'route', title: 'RECURRENT RFM (SECOND EPISODE OR MORE)', lines: [
                 'Review the case to exclude predisposing causes. [C]',
-                'Ultrasound again as part of the investigations. [B]',
+                'Review gestation, CTG, risk factors and recent ultrasound when deciding on repeat imaging. [GTG 57]',
                 '{c:Risk climbs:} stillbirth {b:1.4%} versus {b:0.6%}, FGR {b:44%} versus {b:10%} compared with a single episode. [GPP]',
                 '{c:Induction at term with normal tests:} an individual decision by an experienced obstetrician, made with her.',
             ], more: [
@@ -309,6 +311,8 @@ var algos = [
                 'Before {g:24+0}: confirm the heartbeat by Doppler. [GPP]',
                 '{g:24+0 to 26+0}: Doppler plus a full stillbirth and early-FGR risk history; no routine CTG or USS unless FGR is suspected. [GPP]',
                 'Never felt movements by {g:24 weeks}: anomaly scan if not already done, and consider fetal medicine referral - neuromuscular conditions present this way. [GPP]',
+            ], more: [
+                {"h": "BEFORE THE ROUTINE CTG THRESHOLD", "lines": ["Confirm the fetal heartbeat and review gestation and risk factors rather than using the later-pregnancy CTG pathway before 26 weeks. Escalate if the fetal heart cannot be identified. [RCOG GTG 57]", "If movements have never been felt by 24 weeks, confirm that the anomaly scan has been done and consider fetal medicine review. Give clear advice to call again if movements reduce or stop. [RCOG GTG 57]"]},
             ] },
             { k: 'route', title: 'SPECIAL SITUATIONS', lines: [
                 '{c:Multiple pregnancy:} determine chorionicity [C] - RFM can herald twin-to-twin transfusion; CTG, growth, liquor and umbilical artery Doppler. [C]',
@@ -318,24 +322,24 @@ var algos = [
             ] },
             { k: 'final', lines: ['Teach the pattern, not a number: regular movements mean wellbeing [B]; there is no evidence for counting to a set number. [A]', 'Audit standard: {b:100%} of confirmed RFM after {g:28+0} receive a CTG, and {b:100%} with persisting RFM or risk factors receive a scan. [GTG 57]'] },
         ],
-        trap: 'A normal CTG does not close the episode. If movements stay reduced after {g:28+0}, she needs a scan with Doppler - reassurance on the trace alone is the classic error. [GTG 57]',
+        trap: 'A normal CTG does not close the episode. If movements stay reduced after {g:28+0}, review indications for ultrasound with Doppler and any suitable recent scan. Do not reassure on the trace alone. [GTG 57]',
         walk: [
             { q: 'Reduced or changed fetal movements reported?', sub: 'Including a sudden frantic spell then a reduction.', yes: 1, no: 6 },
             { q: 'Fetal heart heard on handheld Doppler (checked against her pulse)?', sub: 'No Doppler or a phone contact: send her to the unit now.', yes: 2, no: 7 },
             { q: '{g:26+0 weeks} or more?', yes: 3, no: 8 },
             { q: 'Computerised CTG normal?', sub: 'History, symphysis-fundal height, blood pressure, urinalysis first. {r:Do not blame raised BMI or an anterior placenta.}', yes: 4, no: 9 },
-            { q: 'After {g:28+0}: RFM persists, extra risk factor for FGR or stillbirth, or no scan in the last {g:2 weeks}?', yes: 5, no: 11 },
+            { q: 'After {g:28+0}: is growth, fluid and Doppler ultrasound indicated after reviewing persistent RFM, additional risk factors and any suitable scan in the last {g:2 weeks}?', yes: 5, no: 11 },
             { q: 'Ultrasound shows SGA, oligohydramnios or abnormal umbilical artery Doppler?', sub: 'Growth (AC, EFW), liquor, umbilical artery Doppler.', yes: 10, no: 11 },
             { end: 'No RFM complaint. Reassure and advise her to report any change in movements. [GTG 57]', tone: 'blue' },
             { end: '{r:Urgent ultrasound to confirm or exclude fetal death.} [GTG 57]', tone: 'red' },
             { end: 'Before {g:26+0}: confirm the heartbeat. {g:24+0 to 26+0}: Doppler plus a full stillbirth and early-FGR risk history, no routine CTG or scan unless FGR suspected. Never felt movements by {g:24 weeks}: anomaly scan and consider fetal medicine. [GPP]', tone: 'amber' },
             { end: 'Abnormal CTG: discuss with a senior obstetrician. Suspected acute compromise: expedite birth. Lesser concern: continue CTG with frequent reassessment. [GPP]', tone: 'red' },
             { end: 'Compromise found: manage under GTG 31 (SGA / FGR). [GPP]', tone: 'red' },
-            { end: 'No compromise: reassure, no indication to expedite birth. [A] A second or later episode is recurrent RFM: review causes, scan again, an individual decision on induction. Stillbirth {b:1.4%} versus {b:0.6%}. [GPP]', tone: 'green' },
+            { end: 'No compromise: reassure, no indication to expedite birth. [A] Advise her to contact maternity services again if movements reduce or stop. For recurrent RFM, review causes and the need for repeat imaging; individualise decisions about birth. Stillbirth {b:1.4%} versus {b:0.6%}. [GPP]', tone: 'green' },
         ],
-        quiz: { q: 'A woman at {g:31 weeks} reports reduced movements for the second time in this pregnancy. Her CTG is normal. What next?', opts: ['Reassure and discharge - the CTG is normal', 'Ultrasound scan for growth, liquor and Doppler', 'Repeat the CTG in one week', 'A kick chart for two weeks'], a: 1, why: 'With recurrent or persisting RFM after {g:28+0}, a normal CTG is not enough: arrange ultrasound with Doppler. [B]', ref: 'RCOG GTG 57' },
+        quiz: { q: 'A woman at {g:31 weeks} reports reduced movements for the second time and has not had a recent growth scan. Her CTG is normal. What next?', opts: ['Reassure and discharge - the CTG is normal', 'Ultrasound scan for growth, liquor and Doppler', 'Repeat the CTG in one week', 'A kick chart for two weeks'], a: 1, why: 'With recurrent RFM after {g:28+0} and no suitable recent scan, a normal CTG is not enough: arrange ultrasound with Doppler. [B]', ref: 'RCOG GTG 57' },
         pearls: [
-            'From {g:26+0}: computerised CTG. After {g:28+0} with persisting RFM, risk factors or no recent scan: ultrasound with Doppler. [B]',
+            'From {g:26+0}: computerised CTG. After {g:28+0} with persisting RFM or additional risk: consider ultrasound with Doppler, taking any suitable scan in the last two weeks into account. [B]',
             '{c:A reactive CTG:} stillbirth {b:1.9 per 1000}. Non-reactive: {b:26 per 1000}. [GTG 57]',
             '{c:Recurrent RFM:} FGR risk jumps from {b:10%} to {b:44%}. [GTG 57]',
             'Movements do not decrease near term - and a frantic spell followed by quiet is a warning, not a reassurance. [B]',
@@ -424,16 +428,18 @@ var algos = [
             ] },
             { k: 'step', chip: 'MAGNESIUM', sub: 'LOADING', lines: [
                 'Loading dose {b:4 g} IV over {g:5 to 15 min}.',
-                'Then {b:1 g/hour} IV for {g:24 hours} after the last fit or after birth, whichever is later.',
+                'Then {b:1 g/hour} IV for {g:24 hours} after the last fit. [NICE NG133 1.8.4]',
                 '{t:Magnesium is first line - not diazepam or phenytoin.}',
             ], more: [
-                { h: 'The evidence', lines: ['The Collaborative Eclampsia Trial regimen: loading {b:4 g} IV over {g:5 to 15 min}, then {b:1 g/hour} for {g:24 hours}; if she has fitted, continue for {g:24 hours} after the last fit. [NG133 1.8.4]', 'GTG 10A gives the same loading dose over {g:5 to 10 min}.', 'In the trial, magnesium halved the recurrence rate versus diazepam and phenytoin, with fewer maternal deaths and better neonatal outcomes - the basis for first-line use. [Collaborative Eclampsia Trial, Lancet 1995]'] },
+                { h: 'The evidence', lines: ['The Collaborative Eclampsia Trial regimen: loading {b:4 g} IV over {g:5 to 15 min}, then {b:1 g/hour} for {g:24 hours}; if she has fitted, continue for {g:24 hours} after the last fit. [NG133 1.8.4]', 'Use the current NICE NG133 regimen and monitor for toxicity. [NG133 1.8.4]', 'In the trial, magnesium halved the recurrence rate versus diazepam and phenytoin, with fewer maternal deaths and better neonatal outcomes - the basis for first-line use. [Collaborative Eclampsia Trial, Lancet 1995]'] },
                 { h: 'Without a fit', lines: ['Critical care, severe pre-eclampsia, birth planned within {g:24 hours}: consider magnesium. [NG133 1.8.2]', 'Consider it too with any of: ongoing or recurring severe headache, visual scotomata, nausea or vomiting, epigastric pain, oliguria with severe hypertension, worsening bloods (rising creatinine or transaminases, falling platelets). [NG133 1.8.3]', 'Severe hypertension or severe pre-eclampsia with a current or previous eclamptic fit: give it. [NG133 1.8.1]', 'MHRA: prolonged or repeated use (over {g:5 to 7 days}) can cause neonatal skeletal effects and hypocalcaemia or hypermagnesaemia - monitor the neonate. [NG133]'] },
             ] },
             { k: 'step', chip: 'FITS AGAIN', sub: 'RECURRENT', lines: [
                 'Further bolus {b:2 to 4 g} IV over {g:5 to 15 min}. [NG133 1.8.4]',
-                'Or raise the infusion to {b:1.5 to 2 g/hour}. [GTG 10A / BNF, for your review]',
-                '{c:Fits continue:} single-dose diazepam or thiopentone only. Intubate if needed, intensive care. [GTG 10A, withdrawn - for your review]',
+                '{c:Do not substitute diazepam, phenytoin or another anticonvulsant for magnesium sulfate.} [NICE NG133 1.8.5]',
+                '{r:Ongoing seizures despite magnesium:} urgent senior obstetric, anaesthetic and critical care review for airway support and a refractory-seizure plan.',
+            ], more: [
+                {"h": "WHEN A SEIZURE RECURS", "lines": ["Check airway and breathing, call for anaesthetic help, and give the additional magnesium bolus recommended by NICE. Keep monitoring respiration, urine output and reflexes. [NICE NG133 1.8.4]", "If seizures persist despite magnesium, escalate urgently for airway support and senior critical care review. Do not substitute diazepam, phenytoin or another anticonvulsant for magnesium. [NICE NG133 1.8.5]"]},
             ] },
             { k: 'step', chip: 'TOXICITY', sub: 'MONITOR', lines: [
                 'Urine output, tendon reflexes, respiratory rate and SpO₂ regularly.',
@@ -449,17 +455,17 @@ var algos = [
             { q: 'Is she fitting now?', sub: 'Never leave her alone.', yes: 1, no: 2 },
             { q: 'Airway, breathing, circulation checked and magnesium loading started?', sub: 'Left lateral, oxygen, pulse oximetry, BP. Call the anaesthetist and senior obstetrician. Loading {b:4 g} IV over {g:5 to 15 min}.', yes: 3, no: 5 },
             { q: 'Severe hypertension or severe pre-eclampsia at risk of a fit?', yes: 6, no: 4 },
-            { q: 'Does she fit again?', sub: 'Magnesium infusion {b:1 g/hour} for {g:24 hours} after the last fit or after birth, whichever is later.', yes: 7, no: 8 },
+            { q: 'Does she fit again?', sub: 'Magnesium infusion {b:1 g/hour} for {g:24 hours} after the last fit. [NICE NG133 1.8.4]', yes: 7, no: 8 },
             { end: 'Not eclampsia. Treat as pre-eclampsia (Algorithm 7) and keep watching for impending eclampsia. [NG133]', tone: 'blue' },
             { end: 'Do this first: make it safe, left lateral, oxygen, check airway and breathing, then magnesium {b:4 g} IV over {g:5 to 15 min}. {t:Magnesium is first line, not diazepam or phenytoin.} [NG133]', tone: 'red' },
             { end: 'Give IV magnesium sulfate, and treat severe hypertension immediately with labetalol, oral nifedipine or IV hydralazine. Plan birth once stable. [NG133 1.8.6]', tone: 'amber' },
-            { end: 'Further bolus {b:2 to 4 g} IV over {g:5 to 15 min}. [NG133 1.8.4] Fits continue: single-dose diazepam or thiopentone only; intubate if needed, intensive care. [GTG 10A, withdrawn 2024]', tone: 'red' },
-            { end: 'Monitor urine output, tendon reflexes, respiratory rate and SpO₂. Urine output below {b:20 ml/hour} or lost reflexes: halt the infusion. Respiratory depression (under {b:16 breaths/min}): no more magnesium, calcium gluconate {b:1 g (10 ml of 10%)} IV over {g:10 min}. [WHO 2015] Treat severe hypertension; plan birth once stable. [GTG 10A, withdrawn 2024]', tone: 'green' },
+            { end: 'Further bolus {b:2 to 4 g} IV over {g:5 to 15 min}. [NG133 1.8.4] Ongoing seizures despite magnesium: urgent senior anaesthetic and critical care review for airway support and a refractory-seizure plan.', tone: 'red' },
+            { end: 'Monitor urine output, tendon reflexes, respiratory rate and SpO₂. Urine output below {b:20 ml/hour} or lost reflexes: halt the infusion. Respiratory depression (under {b:16 breaths/min}): no more magnesium, calcium gluconate {b:1 g (10 ml of 10%)} IV over {g:10 min}. [WHO 2015] Treat severe hypertension; plan birth once stable. [NICE NG133]', tone: 'green' },
         ],
         quiz: { q: 'A woman with severe pre-eclampsia has a tonic-clonic fit. First-line drug?', opts: ['Diazepam {b:10 mg} IV', 'Magnesium sulfate {b:4 g} IV over {g:5 to 15 min}', 'Phenytoin loading', 'Lorazepam {b:4 mg} IV'], a: 1, why: 'Loading {b:4 g} IV over {g:5 to 15 min}, then {b:1 g/hour} for {g:24 hours}. [NG133 1.8.4]', ref: 'NICE NG133' },
         pearls: [
             'Magnesium sulfate is the anticonvulsant of choice in eclampsia - not diazepam or phenytoin. [A]',
-            '{c:Recurrent fit:} further {b:2 g} bolus or increase the infusion. [GTG 10A / BNF]',
+            '{c:Recurrent fit:} further {b:2 to 4 g} IV over {g:5 to 15 min}. [NICE NG133 1.8.4]',
             '{c:The antidote:} calcium gluconate {b:1 g (10 ml of 10%)} IV over {g:10 min}. [WHO 2015]',
             'Urine output below {b:20 ml/hour}: stop the magnesium.',
         ],
@@ -933,7 +939,7 @@ var algos = [
                 { h: 'Mimics and HSV', lines: ['Epidural-related fever and misoprostol can both cause pyrexia without sepsis. [GTG 64]', 'An anicteric hepatitis pattern (markedly raised ALT, normal bilirubin) suggests herpetic hepatitis: send HSV PCR and discuss with an infection specialist. [GTG 64]'] },
                 { h: 'Group A strep', lines: ['GAS discharge is often watery and NOT offensive - leucocidins destroy the white cells, so a benign-looking loss can still be GAS. Ascending GAS causes endometritis, myonecrosis, peritonitis and streptococcal toxic shock; it presents fastest after birth, often within {g:12 hours}. [GTG 64]'] },
             ] },
-            { k: 'final', lines: ['Hourly urometer when indicated; intensive care input once more than {b:2 litres} of fluid has been needed. [GTG 64]', 'In labour: continuous electronic fetal monitoring; caution with fetal blood sampling; senior obstetrician decides birth, senior anaesthetist decides anaesthesia. Babies of women treated for sepsis in labour, or within {g:24 hours} before or after birth, need neonatal infection assessment. [D] Invasive group A strep: treat mother and baby, barrier nursing.'] },
+            { k: 'final', lines: ['Monitor urine output. For high-risk suspected sepsis with lactate over {b:4 mmol/L} or systolic BP {b:90 mmHg} or less, seek critical-care input promptly; do not wait for a fixed volume of fluid. [NICE NG255 1.7.4]', 'In labour: continuous electronic fetal monitoring; caution with fetal blood sampling; senior obstetrician decides birth, senior anaesthetist decides anaesthesia. Babies of women treated for sepsis in labour, or within {g:24 hours} before or after birth, need neonatal infection assessment. [D] Invasive group A strep: treat mother and baby, barrier nursing.'] },
         ],
         trap: 'Cultures come before antibiotics - {r:but never delay the antibiotics to take them.} The clock starts at suspicion, not at confirmation. [GTG 64]',
         walk: [
@@ -1458,6 +1464,8 @@ var algos = [
                 '{r:Planned VBAC is contraindicated} with previous uterine rupture or a classical caesarean scar, or any absolute contraindication to vaginal birth such as major placenta praevia. [D]',
                 'Complicated scars (inverted T or J, low vertical incision, significant extension at the primary caesarean): senior obstetrician decides case by case. [D]',
                 '{c:Previous myomectomy or uterine surgery:} manage as at least equivalent to VBAC risk. [GTG 45]',
+            ], more: [
+                {"h": "CHECK THE UTERINE INCISION, NOT THE SKIN SCAR", "lines": ["Obtain the prior operation note if possible. A classical uterine incision, previous rupture or an absolute contraindication to vaginal birth rules out planned VBAC. [RCOG GTG 45]", "Refer uncertain or complicated scars for senior obstetric assessment. Make a written plan for the chosen route and what to do if labour starts before a planned caesarean. [RCOG GTG 45]"]},
             ] },
             { k: 'step', chip: 'COUNSEL', sub: 'RISKS AND SUCCESS', lines: [
                 'Success of planned VBAC is {b:72 to 75%}. [C] With a previous vaginal birth, especially a previous VBAC, it is {b:85 to 90%}. [C]',
@@ -1489,8 +1497,10 @@ var algos = [
             { k: 'route', title: 'SUSPECT UTERINE RUPTURE', lines: [
                 '{r:Abnormal CTG} is the most consistent sign (66 to 76%). Also severe pain persisting between contractions, scar tenderness, vaginal bleeding, haematuria, stopped contractions, maternal tachycardia or shock, loss of station. [GTG 45]',
                 'The classic triad (pain, bleeding, FHR abnormality) is present in under {b:10%}. [GTG 45]',
-                'Expedite laparotomy and neonatal resuscitation. Non-hypoxic neonatal birth limit seen: about {b:18 min} from suspected rupture. [GTG 45]',
+                'Suspected uterine rupture requires immediate escalation, expeditious laparotomy and neonatal resuscitation. The 18-minute figure is observational, not a safe waiting period. [GTG 45]',
                 'Most ruptures happen in labour, peak at {g:4 to 5 cm} dilatation. [GTG 45]',
+            ], more: [
+                {"h": "ESCALATE BEFORE THE CLASSIC TRIAD APPEARS", "lines": ["A new CTG abnormality, new persistent pain, bleeding, loss of station or maternal instability can raise concern for rupture. Do not wait for all three classic features. [RCOG GTG 45]", "Call the obstetric, anaesthetic and neonatal teams immediately and prepare for laparotomy and resuscitation. Do not treat a published observational time as a safety threshold. [RCOG GTG 45]"]},
             ] },
             { k: 'step', chip: 'INDUCE', sub: 'OR AUGMENT', lines: [
                 '{c:Induction or augmentation:} {b:2 to 3 fold} more rupture and about {b:1.5 fold} more caesarean than spontaneous VBAC labour. [D]',
@@ -1571,6 +1581,8 @@ var algos = [
                 '{c:Heavy bleeding:} vaginal pack and theatre as soon as possible. Repair in the delivery room only after discussion with a senior. [P]',
                 '{c:Avoid figure of eight sutures:} they cause ischaemia. [P]',
                 'After the repair, do a rectal examination to find any suture through the mucosa; remove it. [P]',
+            ], more: [
+                {"h": "VERIFY THE REPAIR BEFORE LEAVING THEATRE", "lines": ["Use a trained clinician or direct supervision, with adequate anaesthesia, lighting and instruments. Identify and document the torn structures and the repair method. [RCOG GTG 29]", "Check the rectum after repair to identify any suture passing through anorectal mucosa and remove it if found. Agree postoperative antibiotic, laxative and follow-up arrangements. [RCOG GTG 29]"]},
             ] },
             { k: 'route', title: 'REPAIR TECHNIQUE', lines: [
                 '{c:Anorectal mucosa:} continuous or interrupted, with {b:3-0 polyglactin}; avoid PDS. [D]',
@@ -1595,6 +1607,8 @@ var algos = [
                 'Recurrent OASIS risk in the next birth is about {b:5 to 7%}. [GTG 29]',
                 '{c:Episiotomy only if clinically indicated:} its role is unknown. [P]',
                 '{c:Symptomatic, or abnormal endoanal ultrasound or manometry:} offer the option of elective caesarean. [P]',
+            ], more: [
+                {"h": "ASK DIRECTLY ABOUT FUNCTION AT FOLLOW-UP", "lines": ["Ask about bowel urgency, flatus or faecal incontinence, pain, wound problems and the impact on daily activities. Refer ongoing symptoms for specialist assessment. [RCOG GTG 29]", "Discuss future birth options antenatally. Symptoms or abnormal endoanal ultrasound/manometry warrant discussion of planned caesarean; document the patient's preferred plan. [RCOG GTG 29]"]},
             ] },
             { k: 'final', lines: ['Failure to recognise or properly repair OASIS may be substandard care; the injury itself is a known complication of vaginal birth. [GTG 29]', 'RCOG notes a fourth edition is in development.'] },
         ],
@@ -1639,6 +1653,8 @@ var algos = [
                 'Present after {g:14+0 weeks}: also use discordant fetal sex. [NG137 1.1.5]',
                 '{r:Chorionicity unclear even after referral: manage as monochorionic until proven otherwise.} [NG137 1.1.7]',
                 'Do not use 3D ultrasound to decide chorionicity. [NG137 1.1.12]',
+            ], more: [
+                {"h": "RECORD CHORIONICITY AND LABEL EACH BABY", "lines": ["Use standard first-trimester signs and record stable labels with an image, so the babies can be identified consistently during pregnancy and birth. [NICE NG137]", "Seek experienced review if chorionicity is uncertain. Manage as monochorionic until it is established otherwise, as the monitoring schedule depends on it. [NICE NG137]"]},
             ] },
             { k: 'route', title: 'CARE TEAM AND PREVENTION', lines: [
                 'Care from a core multidisciplinary team of named specialist obstetricians, midwives and sonographers; refer to the enhanced team by need. [NG137 1.3.1]',
@@ -1663,6 +1679,8 @@ var algos = [
                 'Discordance = (larger EFW minus smaller EFW) divided by larger EFW, times {b:100}. Document it. [NG137 1.4.20]',
                 'Discordance {b:20% or more} and/or any baby under the {g:10th centile}: scan at least {g:weekly} with umbilical artery Doppler for each baby. [NG137 1.4.22]',
                 '{r:Discordance 25% or more with a baby under the 10th centile:} refer to a tertiary fetal medicine centre (selective FGR). [NG137 1.4.23]',
+            ], more: [
+                {"h": "DISTINGUISH INCREASED MONITORING FROM REFERRAL", "lines": ["Discordance of 20% or more, or estimated weight below the 10th centile for any baby, triggers at least weekly monitoring with umbilical Dopplers. [NICE NG137]", "Discordance of at least 25% together with at least one baby below the 10th centile triggers tertiary fetal medicine referral. Record which baby is affected and compare serial measurements. [NICE NG137]"]},
             ] },
             { k: 'route', title: 'FFTS AND TAPS (MONOCHORIONIC)', lines: [
                 'Measure the deepest vertical pocket each side of the membrane. [NG137 1.4.26]',
@@ -1692,6 +1710,8 @@ var algos = [
                 '{r:Offer caesarean} if the first twin is not cephalic at planned birth, or in established preterm labour at {g:26 to 32 weeks} with a non-cephalic first twin. [NG137 1.10.3, 1.10.4]',
                 '{c:Monochorionic monoamniotic twins and triplets:} offer caesarean at planned birth, for any complication needing earlier delivery, or in established preterm labour with a reasonable chance of survival. [NG137 1.10.6, 1.10.7]',
                 'Preterm labour before {g:26 weeks}: individualised assessment. [NG137 1.10.5]',
+            ], more: [
+                {"h": "COUNSEL ON BOTH BABIES AND A POSSIBLE CHANGE OF ROUTE", "lines": ["For uncomplicated twins after 32 weeks, both planned routes can be safe with a cephalic first twin, no significant discordance and no obstetric contraindication. Apply individual review when those criteria are not met. [NICE NG137]", "Explain that a planned vaginal birth can become a caesarean and that, rarely, the second twin requires emergency caesarean after the first is born vaginally. [NICE NG137]"]},
             ] },
             { k: 'step', chip: 'LABOUR', sub: 'TWIN PREGNANCY', lines: [
                 '{c:Offer an epidural:} it helps assisted birth of all babies and speeds emergency caesarean. [NG137 1.12.2]',
@@ -5512,7 +5532,7 @@ var algos = [
                 '{c:England and Wales:} a regulated professional must report to police when a girl under 18 directly discloses FGM or signs are observed in professional work. Act promptly; one month is the exceptional maximum. Third-party disclosure follows safeguarding procedures, not this automatic duty. [Home Office]',
                 '{c:Suspected FGM or a girl at risk:} refer to social services or police; every child with FGM or suspected FGM goes through safeguarding. [GTG 53, D and P]',
                 '{c:Adults:} no duty to report a non-pregnant adult unless a related child is at risk; in pregnancy, make an individual safeguarding risk assessment and report only if the unborn or a related child is at risk. [GTG 53, P]',
-                '{c:Recording is mandatory for every woman identified:} document the WHO type and complete the national FGM dataset - non-anonymised submission, anonymised analysis. [GTG 53, D]',
+                '{c:Document FGM and its WHO type.} For NHS care in England, follow the FGM Enhanced Dataset submission standard. [GTG 53; NHS England DAPB2026]',
             ], more: [
                 {"h": "DISTINGUISH REPORTING FROM THE SAFEGUARDING RESPONSE", "lines": ["In England and Wales, directly disclosed or professionally observed FGM in a girl under 18 triggers the relevant regulated professional's police reporting duty. Act promptly; one month is the exceptional upper limit. [Home Office]", "Third-party disclosure, suspicion or risk still requires safeguarding action under local procedures. The statutory police duty does not replace safeguarding referral or action to address an immediate threat. [Home Office]"]},
             ] },
@@ -5556,7 +5576,7 @@ var algos = [
             { q: 'Woman or girl with confirmed or suspected FGM', sub: 'First establish who she is and how certain the FGM is', yes: 1, no: 6 },
             { q: 'Under 18?', sub: 'England and Wales: direct disclosure by the girl or observed signs trigger the personal duty; third-party concerns follow safeguarding', yes: 2, no: 3 },
             { q: 'Confirmed, or suspected / at risk?', sub: 'The duty differs sharply', yes: 4, no: 5 },
-            { end: 'Adult: recording is mandatory - WHO type and the national FGM dataset. [GTG 53, D]', tone: 'blue' },
+            { end: 'Adult: document the WHO type. For NHS care in England, follow the FGM Enhanced Dataset standard. [GTG 53; NHS England DAPB2026]', tone: 'blue' },
             { end: 'If the statutory criteria are met in England or Wales, report to police promptly; otherwise follow the relevant local safeguarding pathway. [Home Office]', tone: 'red' },
             { end: 'Refer to social services or police; every child goes through safeguarding. [GTG 53, D and P]', tone: 'amber' },
             { q: 'Pregnant now?', sub: 'Reporting an adult is not automatic', yes: 7, no: 8 },
@@ -5567,7 +5587,7 @@ var algos = [
             { end: 'Offer de-infibulation - ideally before pregnancy, local anaesthetic; never re-infibulate. [GTG 53, P and D]', tone: 'teal' },
             { end: 'De-infibulation unlikely to be needed; agree and record the plan of care. [GTG 53, P]', tone: 'green' },
         ],
-        quiz: { q: 'At booking, a woman tells you she had FGM as a child. She is now 26 and pregnant with her first baby. What is mandatory?', opts: ['An immediate police report', 'Recording the FGM and completing the national dataset, plus an individual safeguarding risk assessment', 'Reporting to social services in every case', 'De-infibulation before 20 weeks'], a: 1, why: 'Recording in the notes and the FGM Enhanced Dataset is mandatory for every woman identified. Reporting an adult in pregnancy is not automatic: it follows an individual risk assessment and happens only if the unborn or a related child is at risk. [GTG 53, D and P]', ref: 'RCOG GTG 53' },
+        quiz: { q: 'At NHS booking in England, a 26-year-old pregnant woman discloses FGM in childhood. What is required?', opts: ['An immediate police report', 'Recording the FGM and completing the national dataset, plus an individual safeguarding risk assessment', 'Reporting to social services in every case', 'De-infibulation before 20 weeks'], a: 1, why: 'Document FGM and follow the NHS England Enhanced Dataset standard. Reporting an adult in pregnancy is not automatic: it follows an individual risk assessment and happens only if the unborn or a related child is at risk. [GTG 53, D and P]', ref: 'RCOG GTG 53' },
         pearls: [
             '{c:Ask:} every woman, at booking. [GTG 53, P]',
             '{c:England and Wales:} police report for direct disclosure by a girl under 18 or observed signs; follow safeguarding separately. [Home Office]',
@@ -5738,7 +5758,7 @@ var algos = [
         blocks: [
             { k: 'trigger', text: 'Every pregnant woman with HIV takes ART: start as soon as possible, everyone treated by {g:week 24} at the latest. The {g:36-week} viral load decides the mode of birth: under {b:50} supports vaginal birth, {b:400 or more} means caesarean. Exclusive formula feeding removes all postpartum transmission risk.' },
             { k: 'step', chip: 'PRECONCEPTION', sub: 'PLANNING PREGNANCY', lines: [
-                '{c:Folic acid 400 micrograms} daily from before conception to 12 weeks; {b:5 mg} only for the usual risk factors (neural tube defect history, diabetes, epilepsy, BMI over 30, bariatric surgery) - not for HIV or ART alone. [BHIVA 5.1]',
+                '{c:Folic acid 400 micrograms} daily from before conception through 12 weeks unless a {b:5 mg} indication applies (for example NTD risk, diabetes, epilepsy or a folate antagonist such as co-trimoxazole). Obesity alone is not an indication; seek specialist advice after bariatric surgery. [BASHH/BHIVA 2026; NICE NG247]',
                 '{c:Conceiving on an effective regimen:} continue it, with a few exceptions; cobicistat boosting switches to ritonavir. [BHIVA 8.1]',
             ] },
             { k: 'step', chip: 'NEW DIAGNOSIS', sub: 'START ART', lines: [
@@ -5775,8 +5795,10 @@ var algos = [
             ] },
             { k: 'step', chip: 'NEONATE', sub: 'PROPHYLAXIS AND TESTING', lines: [
                 '{c:Low risk} (ART for 10 weeks or more, every viral load under 50 in the last 10 weeks, at least one in the last 6 weeks, good engagement): zidovudine alone for {g:2 weeks}. [BHIVA 11.1]',
-                '{c:High risk:} nevirapine for {g:2 weeks} plus zidovudine and lamivudine for {g:4 weeks}, started within {g:4 hours} of birth. [BHIVA 11.1]',
+                '{c:High risk:} nevirapine for {g:2 weeks} plus zidovudine and lamivudine for {g:4 weeks}, with the regimen agreed urgently with paediatric HIV. {r:Start all infant prophylaxis} as soon as possible and within {g:4 hours} of birth. [BHIVA 11.1]',
                 '{c:Testing (low risk, formula fed):} PCR at birth, at {g:4 to 6 weeks} and at {g:10 to 12 weeks}; antibody at {g:24 months} to confirm seroreversion. [BHIVA 11.3]',
+            ], more: [
+                {"h": "AGREE THE INFANT PLAN BEFORE BIRTH", "lines": ["Review the timing of maternal ART and recent viral loads with the HIV and neonatal teams. Record postnatal prophylaxis and infant testing in the birth plan; start prophylaxis as soon as possible and no later than four hours after birth. [BHIVA 2025 11.1]", "If low-risk criteria are not met, urgently discuss combination prophylaxis with a paediatric HIV specialist. Do not wait for a pending result to start the indicated prophylaxis. [BHIVA 2025 11.1]"]},
             ] },
             { k: 'step', chip: 'FEEDING', sub: 'FORMULA OR SUPPORTED BREASTFEEDING', lines: [
                 '{c:Exclusive formula feeding removes all postpartum transmission risk} - the recommended option. [BHIVA 12.3]',
@@ -5784,6 +5806,8 @@ var algos = [
                 '{c:Viral load under 50 with good adherence, and she chooses to breastfeed:} support her - exclusive breastfeeding, monthly maternal and infant viral load testing, stop by about {g:6 months}. [BHIVA 12.5]',
                 '{c:Detectable viral load (50 or more) while breastfeeding:} stop immediately, urgent repeat testing for mother and infant, infant PEP. [BHIVA 12.6]',
                 '{c:Not breastfeeding:} offer cabergoline to suppress lactation. [BHIVA 12.4]',
+            ], more: [
+                {"h": "IF BREASTFEEDING IS CHOSEN", "lines": ["Agree a written feeding and testing plan with the HIV and paediatric teams. Explain the residual transmission risk, including with a suppressed viral load, and arrange monthly maternal and infant monitoring. [BHIVA 2025 12.5]", "Give a direct contact and an agreed fallback feeding plan if a viral load is detectable, doses are missed or a breast or infant feeding problem occurs. Seek prompt specialist review. [BHIVA 2025 12.6]"]},
             ] },
             { k: 'final', lines: ['Lifelong ART for every mother after birth, with an HIV MDT appointment within 4 to 6 weeks covering mental health, adherence, infant feeding and contraception. [BHIVA 13.1 and 13.2]'] },
         ],
