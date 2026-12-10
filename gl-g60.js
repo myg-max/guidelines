@@ -1,13 +1,13 @@
 /* Guideline in 60 seconds: banner on My Guidelines. Add a new card at the END of L (id, guideline, title, n = number of points, img); the newest card is shown. */
 (function(){
-var L=[{id:'g60-001',gl:'GTG 57',title:'Reduced Fetal Movements',n:5,img:'g60-001-gtg57.png'}];
+var L=[{id:'g60-001',gl:'GTG 57',title:'Reduced Fetal Movements',n:5,img:'g60-001-gtg57.png',v:2},{id:'g60-002',gl:'GTG 63',title:'Antepartum Haemorrhage',n:6,img:'g60-002-gtg63.png',v:5}];
 var c=L[L.length-1],KEY='gl_g60_closed',m=document.getElementById('list');if(!m||!m.parentNode)return;
 try{if(localStorage.getItem(KEY)===c.id)return}catch(e){}
 var st=document.createElement('style');st.textContent='.g60{display:flex;gap:12px;align-items:center;margin:10px 12px 4px;padding:10px 12px 10px 10px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0003;border-left:5px solid #0e9488;color:#1c2733;position:relative}.g60 img{width:56px;height:70px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #d5dde6;flex:none}.g60 .k{font:800 10.5px system-ui,sans-serif;letter-spacing:.1em;color:#0e9488}.g60 .t{font:700 15.5px/1.25 system-ui,sans-serif;margin:2px 0}.g60 .s{font:12.5px system-ui,sans-serif;color:#5d6f84}.g60 .b{flex:none;font:700 12.5px system-ui,sans-serif;color:#fff;background:#12355B;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}.g60 .x{position:absolute;top:2px;right:6px;border:0;background:none;color:#8a98a8;font-size:18px;cursor:pointer;line-height:1}.g60o{position:fixed;inset:0;background:#000c;z-index:99999;display:flex;align-items:center;justify-content:center;padding:10px}.g60o img{max-width:100%;max-height:100%;border-radius:10px}';
 document.head.appendChild(st);
 var d=document.createElement('div');d.className='g60';
-d.innerHTML='<img alt="" src="'+c.img+'?v=2"><div style="flex:1;min-width:0"><div class="k">GUIDELINE IN 60 SECONDS</div><div class="t">'+c.title+'</div><div class="s">'+c.gl+' - the top 5 points</div></div><button type="button" class="b">View card</button><button type="button" class="x" aria-label="Close">\u00d7</button>';
-d.querySelector('.b').onclick=function(){var o=document.createElement('div');o.className='g60o';o.innerHTML='<img alt="Guideline in 60 seconds: '+c.title+'" src="'+c.img+'?v=2">';o.onclick=function(){o.remove()};document.body.appendChild(o)};
+d.innerHTML='<img alt="" src="'+c.img+'?v='+c.v+'"><div style="flex:1;min-width:0"><div class="k">GUIDELINE IN 60 SECONDS</div><div class="t">'+c.title+'</div><div class="s">'+c.gl+' - the top '+c.n+' points</div></div><button type="button" class="b">View card</button><button type="button" class="x" aria-label="Close">\u00d7</button>';
+d.querySelector('.b').onclick=function(){var o=document.createElement('div');o.className='g60o';o.innerHTML='<img alt="Guideline in 60 seconds: '+c.title+'" src="'+c.img+'?v='+c.v+'">';o.onclick=function(){o.remove()};document.body.appendChild(o)};
 d.querySelector('.x').onclick=function(){try{localStorage.setItem(KEY,c.id)}catch(e){}d.remove()};
 m.parentNode.insertBefore(d,m);
 })();
