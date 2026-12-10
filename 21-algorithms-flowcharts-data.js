@@ -185,8 +185,10 @@ var algos = [
             { k: 'route', title: 'GDM RISK FACTORS AT BOOKING', lines: [
                 'BMI {b:30} or more; previous baby {b:4.5 kg} or more; previous GDM; first-degree relative with diabetes; high-prevalence ethnicity.',
                 '{c:Any one factor:} 75-g 2-hour OGTT at {g:24 to 28 weeks}.',
-                '{c:Previous GDM:} OGTT as soon as possible after booking; repeat at {g:24 to 28 weeks} if normal.',
-                '{r:Never screen by HbA1c, fasting, random or urine glucose.}',
+                '{c:Previous GDM:} offer early glucose self-monitoring or an OGTT as soon as possible after booking. If the early OGTT is normal, repeat at {g:24 to 28 weeks}. [NG3]',
+                '{r:Do not use HbA1c or standalone glucose tests to assess risk.} Routine glycosuria of 2+ once or 1+ twice warrants consideration of further testing. [NG3]',
+            ], more: [
+                {"h": "DISTINGUISH RISK ASSESSMENT FROM DIAGNOSTIC TESTING", "lines": ["At booking, check previous GDM independently from the other risk factors. It is the group offered early glucose self-monitoring or a prompt OGTT rather than routinely waiting until 24 to 28 weeks. [NICE NG3]", "Glycosuria on routine checks is not diagnostic. Consider further testing at 2+ on one occasion or 1+ on at least two occasions. [NICE NG3]"]},
             ] },
             { k: 'split',
                 l: { t: 'PRE-EXISTING (TYPE 1 OR 2)', lines: [
@@ -221,6 +223,8 @@ var algos = [
                 'Feed within {g:30 minutes} of birth, then every {g:2 to 3 hours} until pre-feed glucose holds at {b:2.0 mmol/L} or more. [NG3 1.5.9]',
                 'Tube feeding or IV dextrose only if below {b:2.0 mmol/L} on {b:2 consecutive} readings despite feeding support, abnormal signs, or the baby cannot feed. IV dextrose at once with clinical signs of hypoglycaemia. [NG3 1.5.10-11]',
                 'Babies stay with their mothers; no community transfer before {g:24 hours} old and feeding well with maintained glucose. [NG3 1.5.6]',
+            ], more: [
+                {"h": "KEEP FEEDS AND GLUCOSE CHECKS COORDINATED", "lines": ["Start feeding early and record feeding and test times. Use a quality-controlled neonatal glucose method for the first check at two to four hours after birth. [NICE NG3]", "A symptomatic or unwell baby needs immediate assessment and treatment. Confirm stable glucose and adequate feeding before transfer to community care. [NICE NG3]"]},
             ] },
             { k: 'final', lines: ['After birth: stop GDM therapy at once [NG3 1.6.3]; pre-existing diabetes reduces insulin immediately, with a meal or snack before breastfeeds (hypoglycaemia risk). GDM: glucose before discharge, then fasting glucose at {g:6 to 13 weeks}.', 'Type 2 breastfeeding: metformin is fine immediately; avoid other oral agents. Remind GDM mothers of hyperglycaemia symptoms, recurrence risk, and testing when planning the next pregnancy. [NG3 1.6]'] },
         ],
@@ -231,16 +235,16 @@ var algos = [
             { q: 'Antenatal care in place?', sub: 'Anomaly scan at {g:20 weeks} with 4 chambers, outflow tracts and 3 vessels; growth and liquor scans every {g:4 weeks} from {g:28 to 36}; retinal review at {g:28 weeks}.', yes: 3, no: 8 },
             { q: 'Any complication (renal, retinopathy, poor control, macrosomia)?', sub: 'Uncomplicated pre-existing diabetes: elective birth {g:37+0 to 38+6}.', yes: 9, no: 10 },
             { q: 'GDM risk factor at booking?', sub: 'BMI {b:30}+, previous baby {b:4.5 kg}+, previous GDM, first-degree relative, high-prevalence ethnicity.', yes: 5, no: 14 },
-            { q: 'OGTT (75 g) fasting {b:5.6} or more, or 2-hour {b:7.8 mmol/L} or more?', sub: 'OGTT at {g:24 to 28 weeks}; previous GDM: as soon as possible after booking, repeat at {g:24 to 28} if normal.', yes: 6, no: 11 },
+            { q: 'OGTT (75 g) fasting {b:5.6} or more, or 2-hour {b:7.8 mmol/L} or more?', sub: 'OGTT at {g:24 to 28 weeks}; previous GDM: early self-monitoring or early OGTT, with repeat OGTT at {g:24 to 28} if the early OGTT is normal.', yes: 6, no: 11 },
             { q: 'Fasting {b:7.0} or more, or {b:6.0 to 6.9} with macrosomia or hydramnios?', yes: 12, no: 13 },
             { end: 'Do this first: folic acid {b:5 mg} daily, aim HbA1c below {b:48 mmol/mol}, contraception until control is good; stop ACE inhibitors, ARBs and statins; retinal and renal assessment before stopping contraception. [NG3]', tone: 'amber' },
             { end: 'Complete the antenatal checks: anomaly scan including the fetal heart, growth and liquor every {g:4 weeks}, retinal review. Isophane (NPH) is the first-choice basal insulin. [NG3]', tone: 'amber' },
             { end: 'Complicated pre-existing diabetes: individualised birth timing; consider earlier birth if there are metabolic or other maternal or fetal complications. [NG3]', tone: 'red' },
             { end: 'Uncomplicated: elective birth {g:37+0 to 38+6}. Labour: hourly glucose, keep {b:4 to 7 mmol/L}, dextrose and insulin infusion if outside. [NG3]', tone: 'green' },
-            { end: 'OGTT below both thresholds (fasting under {b:5.6}, 2-hour under {b:7.8 mmol/L}): no GDM on this test. Never screen by HbA1c, fasting, random or urine glucose. [NG3]', tone: 'blue' },
+            { end: 'OGTT below both thresholds (fasting under {b:5.6}, 2-hour under {b:7.8 mmol/L}): no GDM on this test. Repeat at 24 to 28 weeks if this was an early OGTT for previous GDM. [NG3]', tone: 'blue' },
             { end: 'Insulin at once, with or without metformin. Diet advice and exercise. Birth no later than {g:40+6}. [NG3 1.2.22-23]', tone: 'red' },
             { end: 'GDM, fasting under {b:7.0}: dietitian, {g:30-minute} walk after meals; if targets are unmet in {g:1 to 2 weeks}, metformin, then add insulin. Targets: fasting {b:5.3}, 1-hour {b:7.8}, 2-hour {b:6.4}. Birth no later than {g:40+6}. [NG3]', tone: 'amber' },
-            { end: 'No GDM risk factor at booking: no OGTT on this pathway. Never screen by HbA1c, fasting, random or urine glucose. [NG3]', tone: 'blue' },
+            { end: 'No routine risk-based OGTT if no risk factor at booking. Consider further testing if glycosuria at routine checks is 2+ once or 1+ on at least two occasions. [NG3]', tone: 'blue' },
         ],
         quiz: { q: 'A {b:75 g} OGTT at {g:24 to 28 weeks}: which result diagnoses gestational diabetes?', opts: ['Fasting {b:5.3 mmol/L}', 'Fasting {b:5.6 mmol/L}', '{g:2-hour} {b:7.0 mmol/L}', 'Only a {g:2-hour} of {b:11.1 mmol/L}'], a: 1, why: 'NG3 thresholds: fasting {b:5.6 mmol/L} or more, or {g:2-hour} {b:7.8 mmol/L} or more. [NG3 1.1]', ref: 'NICE NG3' },
         pearls: [
@@ -345,6 +349,8 @@ var algos = [
             { k: 'step', chip: 'UNSTABLE', sub: 'OR RUPTURED', lines: [
                 'Resuscitate and manage surgically.',
                 'Laparoscopy whenever her condition and the complexity of the procedure allow, by a surgeon competent in laparoscopic surgery. [NG126 1.16]',
+            ], more: [
+                {"h": "ESCALATE ON SYMPTOMS AND CIRCULATION", "lines": ["New severe or worsening pain, syncope or haemodynamic compromise during follow-up needs urgent clinical assessment. An earlier low or falling hCG does not take priority over the clinical picture. [NICE NG126]", "Provide oral and written advice on whom to contact, when to attend urgently and how follow-up will work. [NICE NG126]"]},
             ] },
             { k: 'route', title: 'SURGERY FIRST LINE IF ANY OF', lines: [
                 'Significant pain.',
@@ -360,11 +366,13 @@ var algos = [
                 'hCG below {b:1,500 IU/L}; no significant pain; unruptured; mass under {b:35 mm}; no heartbeat; able to return.',
                 '{c:Dose:} {b:50 mg/m²} IM, single dose.',
                 'hCG {b:1,500} to under {b:5,000 IU/L} with all criteria met: choice of methotrexate or surgery; warn of more chance of further intervention and urgent admission.',
+            ], more: [
+                {"h": "CONFIRM DIAGNOSIS AND FOLLOW-UP BEFORE METHOTREXATE", "lines": ["Do not give methotrexate at first presentation unless ectopic pregnancy is definitively diagnosed and viable intrauterine pregnancy has been excluded. [NICE NG126]", "Confirm that follow-up is feasible and discuss signs that need emergency assessment. At higher eligible hCG levels, discuss choice of surgery or methotrexate and the greater chance of further intervention with medical management. [NICE NG126]"]},
             ] },
             { k: 'step', chip: 'FOLLOW-UP', sub: 'AFTER METHOTREXATE', lines: [
                 'hCG on day {g:4} and day {g:7}, then {g:weekly} until a negative result. [NG126 1.15.4]',
                 'hCG plateaus or rises: reassess her condition for further treatment. [NG126 1.15.4]',
-                'hCG fall under {b:15%} between day {g:4} and {g:7}: second dose if still eligible (RCOG GTG 21 / unit protocol).',
+                'hCG fall under {b:15%} between day {g:4} and {g:7}: reassess clinically and discuss further treatment; repeat methotrexate may be an option if still eligible under the unit protocol. [NG126; GTG 21]',
                 'Surgery instead if methotrexate is not acceptable. [NG126]',
             ], more: [
                 { h: 'Before the first dose', lines: ['Methotrexate is offered only at a visit where the ectopic is definite and a viable intrauterine pregnancy has been excluded on scan. Use is off label. [NG126 1.15.1]', 'All eligibility criteria must be met: no significant pain, unruptured, mass under {b:35 mm}, no heartbeat, able to return. [NG126]'] },
@@ -376,6 +384,8 @@ var algos = [
                 'hCG on days {g:2}, {g:4} and {g:7}: a fall of {b:15%} or more from the previous value each time means weekly hCG until negative (under {b:20 IU/L}). [NG126 1.14.3]',
                 'Falls short of {b:15%}, static or rising: review her clinically and seek senior advice. [NG126 1.14.3]',
                 '{c:Advise her:} expectant and medical management show no clear difference in resolution time or future fertility, on limited evidence. [NG126]',
+            ], more: [
+                {"h": "REVIEW EXPECTANT CARE AT EACH HCG STEP", "lines": ["Expectant care needs a stable, pain-free patient who can return. Date each planned blood test and agree who will check and act on it. [NICE NG126]", "If the fall is less than 15% between scheduled tests, or the result stalls or rises, review the condition and seek senior advice. Worsening symptoms need review even before the next scheduled test. [NICE NG126]"]},
             ] },
             { k: 'final', lines: ['Next pregnancy: she can self-refer to an early pregnancy assessment service with any early concerns. [NG126]', 'Anti-D: none up to {g:11+6 weeks}; RhD-negative at {g:12+0 to 12+6} having medical or surgical management: at least {b:250 IU}. No Kleihauer for FMH. [NG126 1.18, 2026]'] },
         ],
@@ -388,12 +398,12 @@ var algos = [
             { q: 'Pain free, stable, mass under {b:35 mm}, no heartbeat, hCG {b:1,000 IU/L} or less, able to return?', sub: 'Expectant management. Consider it with hCG {b:1,000 to 1,500 IU/L} and the same other criteria.', yes: 9, no: 10 },
             { end: 'Resuscitate and manage surgically. Laparoscopy whenever her condition and the complexity of the procedure allow, by a surgeon competent in laparoscopic surgery. [NG126 1.16]', tone: 'red' },
             { end: 'Surgery first line. Laparoscopy where possible. [NG126]', tone: 'red' },
-            { end: 'Methotrexate {b:50 mg/m²} IM, single dose. hCG on day {g:4} and day {g:7}, then weekly until negative. Fall under {b:15%} between day {g:4} and {g:7}: second dose if still eligible. Plateau or rise: reassess. [NG126 1.15.4]', tone: 'amber' },
+            { end: 'Methotrexate {b:50 mg/m²} IM, single dose. hCG on day {g:4} and day {g:7}, then weekly until negative. Fall under {b:15%} between day {g:4} and {g:7}: reassess for further treatment. Repeat methotrexate is an option only if appropriate under the unit protocol. Plateau or rise also needs reassessment. [NG126 1.15.4; GTG 21]', tone: 'amber' },
             { end: 'Choice of methotrexate or surgery. Warn of more chance of further intervention and urgent admission with methotrexate. [NG126]', tone: 'amber' },
             { end: 'Expectant: hCG on days {g:2}, {g:4} and {g:7}. A fall of {b:15%} or more each time: weekly hCG until under {b:20 IU/L}. Falls short, static or rising: clinical review and senior advice. [NG126 1.14.3]', tone: 'green' },
             { end: 'Discuss surgery or methotrexate as the criteria allow; seek senior advice. Do not give methotrexate on hCG behaviour alone. [NG126]', tone: 'amber' },
         ],
-        quiz: { q: 'After methotrexate, the day {g:4} to day {g:7} hCG falls by {b:9%}. Next step?', opts: ['Continue weekly hCG - she is responding', 'A second dose if she is still eligible', 'Immediate laparoscopy', 'No further follow-up needed'], a: 1, why: 'A fall under {b:15%} between day {g:4} and {g:7}: second dose if still eligible. [RCOG GTG 21 / unit protocol]', ref: 'RCOG GTG 21' },
+        quiz: { q: 'After methotrexate, the day {g:4} to day {g:7} hCG falls by {b:9%}. Next step?', opts: ['Continue weekly hCG - she is responding', 'Reassess and consider a second dose if she remains eligible', 'Immediate laparoscopy', 'No further follow-up needed'], a: 1, why: 'An inadequate fall needs clinical reassessment and a decision on further treatment. Repeat methotrexate is an option if the patient remains eligible and the local protocol supports it. [NG126; RCOG GTG 21]', ref: 'RCOG GTG 21' },
         pearls: [
             '{c:The three numbers:} hCG {b:1,500} (methotrexate) / {b:5,000} (surgery) / {b:35 mm} mass.',
             'Methotrexate {b:50 mg/m²} IM; the day {g:4}-to-{g:7} hCG fall must be at least {b:15%}.',
@@ -463,24 +473,30 @@ var algos = [
                 'Aspirin {b:75 to 150 mg} once daily from {g:12 weeks} until birth for anyone at high risk. [NG133 1.1]',
                 '{c:High risk (any one):} hypertensive disease in a previous pregnancy, chronic kidney disease, autoimmune disease (SLE, antiphospholipid), type 1 or 2 diabetes, chronic hypertension.',
                 '{c:Moderate risk (two or more):} first pregnancy, age {b:40} or more, pregnancy interval over {b:10 years}, BMI {b:35} or more at booking, family history of pre-eclampsia, multifetal pregnancy.',
+            ], more: [
+                {"h": "MAKE THE ASPIRIN DECISION AT BOOKING", "lines": ["Check whether there is one high-risk factor or more than one moderate-risk factor, and offer 75 to 150 mg daily from 12 weeks until birth to eligible patients. [NICE NG133]", "Explain that prophylaxis reduces risk but does not rule out pre-eclampsia. Give clear advice about symptoms requiring urgent assessment, such as severe headache, visual disturbance or severe subcostal pain. [NICE NG133]"]},
             ] },
             { k: 'route', title: 'DIAGNOSIS', lines: [
-                'New hypertension after {g:20 weeks} plus proteinuria: PCR {b:30 mg/mmol} or more, or ACR {b:8 mg/mmol} or more. [NG133]',
+                'New hypertension after {g:20 weeks} plus proteinuria, maternal organ dysfunction or uteroplacental dysfunction. Proteinuria: PCR {b:30 mg/mmol} or more or ACR {b:8 mg/mmol} or more. [NG133]',
                 'Interpret proteinuria with a full clinical review; if the result is borderline or the picture does not fit, retest on a new sample. [NG133]',
                 'Offer PlGF-based testing to help rule pre-eclampsia in or out with suspected preterm pre-eclampsia, between {g:20 and 36+6 weeks}. [NG133]',
+            ], more: [
+                {"h": "DO NOT WAIT FOR PROTEINURIA WHEN ORGAN FEATURES ARE PRESENT", "lines": ["Review platelets, renal and liver function, neurological symptoms and fetal/placental findings alongside blood pressure and proteinuria. [NICE NG133]", "Use PlGF-based testing for suspected preterm disease in the recommended window as an adjunct to assessment, not a substitute for acting on severe features. [NICE NG133]"]},
             ] },
             { k: 'route', title: 'ADMIT IF ANY CONCERN', lines: [
-                'Sustained systolic {b:160 mmHg} or more.',
+                'Sustained systolic {b:160 mmHg} or diastolic {b:110 mmHg} or more.',
                 'Creatinine {b:90 micromol/L} or more, ALT over {b:70 IU/L} (or twice normal), platelets below {b:150,000/microlitre}.',
                 'Signs of impending eclampsia or pulmonary oedema; suspected fetal compromise.',
                 'fullPIERS (any gestation) or PREP-S (up to {g:34 weeks}) risk models can guide place of care - they predict maternal outcomes, not the baby\'s. [NG133 1.5.3]',
+            ], more: [
+                {"h": "ESCALATE ON THE CLINICAL PICTURE", "lines": ["Severe-range systolic or diastolic blood pressure, worsening labs, neurological symptoms or suspected fetal compromise need prompt senior assessment. [NICE NG133]", "Risk scores can help guide the place of care, but do not replace repeated clinical assessment and do not predict fetal outcomes. [NICE NG133]"]},
             ] },
             { k: 'route', title: 'SEVERE: BP 160/110 OR MORE', lines: [
                 'Admit. Treat immediately with oral or IV labetalol, IV hydralazine, or oral nifedipine. Target {b:135/85 mmHg} or less. [NG133 1.8.6]',
                 '{c:Labetalol infusion (BNF):} {b:20 mg/hour}, doubled every {g:30 min} if needed ({b:40, 80, 160}). Maximum {b:160 mg/hour}.',
                 'BP every {g:15 to 30 min} until below {b:160/110}, then at least {b:4 times daily} as an inpatient. [NG133 table 2]',
                 'Bloods (FBC, liver, renal) {b:3 times a week} while severe. Ultrasound at diagnosis, then every {g:2 weeks} if normal; CTG at diagnosis. [NG133 table 2]',
-                'IV magnesium sulfate if severe hypertension or severe pre-eclampsia (Algorithm 6).',
+                'Give IV magnesium sulfate for eclampsia; consider it for severe pre-eclampsia with birth planned within 24 hours or concerning features, per critical-care guidance. Severe BP alone is not an automatic indication. [NG133 1.8.1–3]',
                 '{r:No volume expansion unless IV hydralazine is given} - up to {b:500 ml} crystalloid with the first dose. Limit maintenance fluids to {b:80 ml/hour}.',
             ], more: [
                 { h: 'Why fluids are limited', lines: ['Fluid restriction lowers the risk of pulmonary oedema in severe pre-eclampsia; expansion is reserved for the vasodilatation that IV hydralazine causes. [NG133]'] },
@@ -496,6 +512,8 @@ var algos = [
                 'Before {g:34 weeks}: continue surveillance unless there are indications for early birth; offer IV magnesium sulfate and antenatal corticosteroids if early birth is planned. [NG133 table 3]',
                 '{g:34 to 36+6 weeks}: consider planned early birth by her and the baby\'s condition, comorbidities, twins and neonatal beds; consider corticosteroids. [NG133 table 3]',
                 '{g:37 weeks} onwards: initiate birth within {g:24 to 48 hours}. [NG133 table 3]',
+            ], more: [
+                {"h": "WRITE DOWN THRESHOLDS FOR EARLY BIRTH", "lines": ["When managing before 37 weeks, document maternal and fetal thresholds for planned early birth. Include progressive organ dysfunction, neurological features, abruption or compromise as applicable. [NICE NG133]", "Involve a senior obstetrician and the anaesthetic and neonatal teams as appropriate. Do not delay indicated birth just to complete surveillance. [NICE NG133]"]},
             ] },
             { k: 'step', chip: 'AFTER', sub: 'BIRTH', lines: [
                 'BP {b:4 times daily} as an inpatient; at least once on {g:day 3 to 5}; alternate days until normal. Start treatment if {b:150/100} or more. [NG133 1.5.13-14]',
@@ -509,7 +527,7 @@ var algos = [
             { k: 'final', lines: ['Below {b:140/90}: routine monitoring. With any hypertensive disorder, aim for {b:135/85 mmHg}.', '{r:No steroids to treat HELLP itself.} Early birth before {g:34 weeks}: consider pre-pregnancy counselling before the next pregnancy. [NG133]'] },
         ],
         flags: [
-            'Sustained systolic {b:160 mmHg} or more - admit. [NG133 1.5.2]',
+            'Sustained systolic {b:160 mmHg} or diastolic {b:110 mmHg} or more: admit. [NG133 1.5.2]',
             'New persistent rise in creatinine ({b:90 micromol/L} or more), ALT over {b:70 IU/L}, or platelets under {b:150}. [NG133 1.5.2]',
             '{c:Impending eclampsia:} ongoing or recurring severe headache, visual scotomata, nausea or vomiting, epigastric pain, oliguria with severe hypertension. [NG133 1.8.3]',
             'Impending pulmonary oedema, or suspected fetal compromise. [NG133 1.5.2]',
@@ -518,7 +536,7 @@ var algos = [
             { q: 'New hypertension at {g:20+0 weeks} or more?', sub: 'The first question in the pathway.', yes: 1, no: 6 },
             { q: 'Sustained BP {b:160/110 mmHg} or more?', sub: 'Check it is sustained, not a single reading.', yes: 7, no: 2 },
             { q: 'Proteinuria, or organ involvement, or FGR?', sub: 'PCR {b:30 mg/mmol}+, or platelets down, creatinine up, ALT up, neurological features, or fetal growth restriction.', yes: 3, no: 8 },
-            { q: 'Any severe feature right now?', sub: 'Sustained systolic {b:160+}, creatinine {b:90+}, ALT {b:70+}, platelets under {b:150}, impending eclampsia or pulmonary oedema, fetal compromise.', yes: 9, no: 4 },
+            { q: 'Any severe feature right now?', sub: 'Sustained systolic {b:160+} or diastolic {b:110+}, creatinine {b:90+}, ALT {b:70+}, platelets under {b:150}, impending eclampsia or pulmonary oedema, fetal compromise.', yes: 9, no: 4 },
             { q: '{g:37+0 weeks} or more?', yes: 10, no: 5 },
             { q: '{g:34+0 to 36+6 weeks}?', yes: 11, no: 12 },
             { end: 'Not the pre-eclampsia pathway. Confirm what it is: chronic hypertension (known, or before {g:20 weeks}) or white-coat - use ABPM or HBPM if needed. [NG133]', tone: 'blue' },
@@ -570,6 +588,8 @@ var algos = [
             { k: 'route', title: 'HER DECISION, RECORDED', lines: [
                 'She can proceed with, delay, decline or stop an induction at any point. Respect the decision even if you disagree; record it in her notes. [NG207 1.1]',
                 '{c:Pain relief during induction:} simple analgesia, labour in water, and epidural analgesia are all options - discuss them early. [NG207 1.5]',
+            ], more: [
+                {"h": "AGREE OPTIONS IF LABOUR DOES NOT START", "lines": ["Discuss before induction that it may not work. If it does not, reassess the patient, pregnancy and fetal wellbeing and agree the next step. [NICE NG207]", "Options may include a rest period and reassessment, expectant management, another attempt or caesarean birth. The clinical circumstances and patient's preference guide the choice. [NICE NG207]"]},
             ] },
             { k: 'step', chip: 'BEFORE', sub: 'YOU OFFER', lines: [
                 'Discuss why it is offered, the options, and that drugs can cause hyperstimulation.',
@@ -588,10 +608,14 @@ var algos = [
                 '{c:Discuss:} more emergency caesarean and a risk of uterine rupture.',
                 '{r:Dinoprostone and misoprostol are contraindicated on their licence with a uterine scar. A mechanical method may be suitable.}',
                 'Offer a choice of induction or planned caesarean birth.',
+            ], more: [
+                {"h": "DISCUSS A UTERINE SCAR BEFORE CHOOSING A METHOD", "lines": ["Discuss risks of rupture and emergency caesarean and compare induction with planned caesarean. Record the patient's preference. [NICE NG207]", "Discuss suitability of a mechanical method and its infection risk. Do not use dinoprostone or misoprostol contrary to the scar contraindication in their marketing authorisations. [NICE NG207]"]},
             ] },
             { k: 'step', chip: 'FGR', sub: 'COMPROMISED', lines: [
                 '{r:Fetal growth restriction with confirmed fetal compromise: do not induce - offer caesarean birth.}',
                 '{c:Breech:} induction is not generally recommended; consider it only after senior review. [NG207]',
+            ], more: [
+                {"h": "CHECK WHETHER LABOUR IS APPROPRIATE AT ALL", "lines": ["Confirmed fetal compromise with growth restriction is a reason to offer caesarean rather than induction. Reassess fetal wellbeing before starting. [NICE NG207]", "Induction for breech is generally not recommended. If considered, discuss circumstances, options and risks with the senior obstetric team. [NICE NG207]"]},
             ] },
             { k: 'split',
                 l: { t: 'BISHOP 6 OR LESS', lines: ['Vaginal dinoprostone (tablet, gel or controlled-release), or low-dose oral misoprostol {b:25 microgram} tablets.', 'Consider a balloon catheter or osmotic dilator if drugs are unsuitable or she chooses one.'] },
@@ -637,6 +661,8 @@ var algos = [
                 '{c:Only one of those risk factors:} consider vaginal progesterone, started {g:16 to 24 weeks} and continued to at least {g:34 weeks}. [NG25 1.2.2-3]',
                 'Length {b:25 mm} or less plus previous P-PROM or cervical trauma: consider cerclage. [NG25 1.2.4]',
                 'Dilated cervix with exposed, unruptured membranes at {g:16+0 to 27+6}: consider emergency cerclage; document a removal plan for any suture. [NG25 1.6]',
+            ], more: [
+                {"h": "DISTINGUISH PREVENTIVE FROM EMERGENCY CERCLAGE", "lines": ["Record prior spontaneous preterm birth or loss and measured cervical length. Discuss the preventive options when both criteria are met. [NICE NG25]", "Do not offer emergency cerclage with signs of infection, active vaginal bleeding or uterine contractions. Discuss gestation and risks with the consultant and document a removal plan. [NICE NG25]"]},
             ] },
             { k: 'step', chip: 'ASSESS', sub: 'SPECULUM FIRST', lines: [
                 '{c:Clinical assessment:} history, labour observations, speculum examination; digital only if dilatation cannot be judged. [NG25 1.7.2]',
@@ -647,7 +673,7 @@ var algos = [
             ] },
             { k: 'route', tone: 'teal', title: 'PRETERM LABOUR UNLIKELY IF', lines: [
                 '{g:30+0 weeks} or more and transvaginal cervical length over {b:15 mm} (never combine with fFN), or',
-                'fFN negative ({b:50 ng/ml} or less).',
+                'fFN negative ({b:50 ng/ml} or less) if at least {g:30+0 weeks} and transvaginal cervical length is indicated but unavailable or unacceptable. [NG25 1.7.5]',
                 '{g:29+6} or less: treat as preterm labour without these tests. Neither test available: treat as preterm labour. [NG25 1.7]',
             ], more: [
                 { h: 'After a negative test', lines: ['The tests predict birth within {g:48 hours}. Negative: think about alternative diagnoses, discuss going home versus staying for monitoring, and advise return if symptoms persist or recur. [NG25 1.7.4-5]'] },
@@ -655,6 +681,8 @@ var algos = [
             { k: 'step', chip: 'STEROIDS', sub: 'BY GESTATION', lines: [
                 '{g:22+0 to 23+6}: discuss. {g:24+0 to 33+6}: offer. {g:34+0 to 35+6}: consider. [NG25 1.9]',
                 'One repeat course under {g:34+0} if the last course was over {g:7 days} ago and birth is very likely within {g:48 hours}. Maximum {b:2 courses}. Under {g:30+0} or growth restriction: weigh the effect on fetal growth. [NG25 1.9.4-5]',
+            ], more: [
+                {"h": "CHECK GESTATION, LIKELIHOOD OF BIRTH AND PRIOR COURSES", "lines": ["Document gestational age and the indication when discussing steroids at the earliest gestations or considering them at 34+0 to 35+6. [NICE NG25]", "Before a repeat course, verify prior dates, very high likelihood of birth within 48 hours and gestation below 34+0. Do not exceed two courses. [NICE NG25]"]},
             ] },
             { k: 'step', chip: 'TOCOLYSIS', sub: 'INTACT MEMBRANES', lines: [
                 '{c:Nifedipine:} consider at {g:24+0 to 25+6}; offer at {g:26+0 to 33+6}. Intact membranes only. [NG25 1.8]',
@@ -674,9 +702,11 @@ var algos = [
             ] },
             { k: 'route', title: 'MONITORING AND MODE OF BIRTH', lines: [
                 '{c:Established labour, no other risk factors:} offer a choice of CTG or intermittent auscultation; a normal CTG is reassuring, an abnormal one does not prove hypoxia. [NG25 1.12]',
-                '{r:No fetal scalp electrode or fetal blood sampling below 34+0 weeks,} except after senior review when nothing else works; between {g:34+0 and 36+6}, discuss first. [NG25 1.12]',
+                '{r:Do not carry out fetal blood sampling before 34+0 weeks.} A scalp electrode before 34+0 is a separate exception only if external monitoring is impossible, after senior review and when benefits outweigh risks and discussed alternatives are unacceptable. At {g:34+0 to 36+6}, discuss potential use under the relevant criteria. [NG25 1.12.7–10]',
                 'Breech at {g:26+0 to 36+6}: consider caesarean. Preterm caesarean more often needs a classical incision - explain the implications for future pregnancies. [NG25 1.13]',
                 'Wait at least {g:60 seconds} before clamping the cord unless there is a reason not to; hold the baby at or below the level of the placenta. [NG25 1.14]',
+            ], more: [
+                {"h": "KEEP PRETERM MONITORING CHOICES DISTINCT", "lines": ["If established preterm labour has no other risk factors, discuss external CTG or intermittent auscultation. Record the reasons if the clinical picture changes the plan. [NICE NG25]", "Below 34+0 do not perform fetal blood sampling. A scalp electrode is only an exception after all NG25 safety conditions are met, including senior discussion and no acceptable alternative. [NICE NG25]"]},
             ] },
             { k: 'final', lines: ['P-PROM: oral erythromycin {b:250 mg} four times a day for up to {g:10 days} or until established labour; oral penicillin if erythromycin is not tolerated. [NG25 1.4]', '{r:No co-amoxiclav for P-PROM. [NG25 1.4.3]} Infection: combine clinical assessment with CRP, white cell count and CTG - no single test confirms or excludes it. [NG25 1.5]'] },
         ],
@@ -806,10 +836,14 @@ var algos = [
                 '{c:Bleeding with ruptured membranes:} think ruptured vasa praevia. [GTG 63]',
                 '{c:Tense, woody uterus:} significant abruption. Soft, non-tender: lower genital cause or praevia. [P]',
                 '{c:Cervical smear history:} a neoplastic cervical lesion can present as APH. [GTG 63]',
+            ], more: [
+                {"h": "OUTWARD BLOOD LOSS CAN UNDERSTATE SEVERITY", "lines": ["Assess symptoms, uterine tone, fetal status and circulation as well as estimated visible blood loss. Concealed abruption can be more severe than external bleeding suggests. [RCOG GTG 63]", "Bleeding associated with rupture of membranes and sudden fetal compromise raises concern for vasa praevia. Escalate immediately; do not assume a reassuring maternal circulation excludes danger to the baby. [RCOG GTG 63]"]},
             ] },
             { k: 'step', chip: 'PRAEVIA?', sub: 'NO DIGITAL EXAM', lines: [
                 '{r:Painless bleed, low placenta or high head: ultrasound before any digital vaginal examination. [D]}',
                 '{c:Otherwise speculum:} look for cervical dilatation or a lower genital cause; {a:suspicious} cervix: colposcopy referral. [GTG 63]',
+            ], more: [
+                {"h": "DOCUMENT THE PLACENTAL LOCATION BEFORE DIGITAL EXAMINATION", "lines": ["Avoid digital examination while placenta praevia remains possible. Use ultrasound to clarify placental location and seek senior review if the clinical picture is concerning. [RCOG GTG 63; GTG 27a]", "A speculum examination may identify a lower genital source when appropriate, but it must not delay maternal resuscitation or action for fetal compromise. [RCOG GTG 63]"]},
             ] },
             { k: 'step', chip: 'TESTS', sub: 'BLOODS + CTG', lines: [
                 '{c:Minor bleed:} FBC and group and save; coagulation screen only if the platelet count is abnormal. [GTG 63]',
@@ -1003,6 +1037,8 @@ var algos = [
                 'No routine coagulation testing in uncomplicated ICP. [GTG 43]',
                 'No routine hepatitis C testing. [GTG 43]',
                 'Investigate individually only for atypical symptoms, comorbidities or early-onset severe disease - first or second trimester onset, marked transaminases, rapid progression, liver failure features: discuss with a hepatologist. [C/D]',
+            ], more: [
+                {"h": "RECONSIDER THE DIAGNOSIS IF THE COURSE IS ATYPICAL", "lines": ["Investigate individually if symptoms begin unusually early, worsen rapidly, or suggest liver disease beyond ICP. Seek hepatology advice when appropriate. [RCOG GTG 43]", "Plan postnatal confirmation that symptoms and blood tests resolve. Persistent symptoms or abnormal tests need reassessment rather than automatic attribution to ICP. [RCOG GTG 43]"]},
             ] },
             { k: 'route', title: 'TIMING BY PEAK BILE ACIDS (SINGLETON, NO OTHER RISK FACTORS)', lines: [
                 'Mild {b:19 to 39}: stillbirth risk like the background rate. Consider planned birth by {g:40 weeks}, or continue usual care. [A]',
@@ -1022,7 +1058,7 @@ var algos = [
                 { h: 'Associated risks to screen', lines: ['ICP associates with pre-eclampsia (OR {b:3.7}; {b:12.2%} versus {b:3.4%}) and gestational diabetes (OR {b:2.4}; {b:13.2%} versus {b:5.9%}): keep up BP and urine checks, and GDM testing per national guidance. [B]'] },
             ] },
             { k: 'step', chip: 'ITCH', sub: 'SYMPTOMS ONLY', lines: [
-                '{r:No treatment improves pregnancy outcome or bile acid levels. [A] Do not routinely offer ursodeoxycholic acid to reduce perinatal risk. [A]}',
+                '{r:Do not routinely offer ursodeoxycholic acid to reduce adverse perinatal outcomes.} It has not been shown to prevent stillbirth; any symptom benefit is generally small. [GTG 43]',
                 '{c:For the itch itself:} topical emollients may ease discomfort. [D]',
                 'Maternal vitamin K only with steatorrhoea or an abnormal prothrombin time. [D]',
             ], more: [
@@ -1057,7 +1093,9 @@ var algos = [
             { k: 'step', chip: 'GRADE', sub: 'PUQE + WEIGHT', lines: [
                 '{c:PUQE-24 score:} mild {b:6 or less}, moderate {b:7 to 12}, severe {b:13 to 15}.',
                 '{r:Ketonuria is not an indicator of dehydration - do not use it to judge severity. [A]}',
-                'HG: protracted vomiting with the triad of {b:over 5% weight loss}, dehydration and electrolyte imbalance.',
+                'HG: severe nausea and/or vomiting beginning before 16 weeks, inability to eat or drink normally and major restriction of daily activities. Dehydration supports the diagnosis; weight loss and electrolyte imbalance are not required. [GTG 69, Windsor definition]',
+            ], more: [
+                {"h": "MEASURE IMPACT ON INTAKE AND FUNCTION", "lines": ["Ask when symptoms began, what food and fluids are tolerated and how much daily activities are limited. Do not wait for abnormal electrolytes or a measured weight-loss threshold before offering assessment. [RCOG GTG 69]", "Consider other diagnoses when onset is atypical or abdominal pain, fever, urinary symptoms or neurological findings are present. Use clinical status rather than ketonuria to assess severity. [RCOG GTG 69]"]},
             ] },
             { k: 'route', title: 'TREAT BY SETTING', lines: [
                 '{c:Mild or moderate:} community care with oral antiemetics.',
@@ -1083,6 +1121,8 @@ var algos = [
             { k: 'step', chip: 'VTE', sub: 'PROPHYLAXIS', lines: [
                 '{c:Admitted with HG:} LMWH thromboprophylaxis; stockings if LMWH is contraindicated (GTG 37a). [C]',
                 '{c:Community care:} assess VTE risk. Stop LMWH at discharge unless another indication exists.',
+            ], more: [
+                {"h": "REVIEW VTE RISK AND THE DISCHARGE PLAN", "lines": ["Assess VTE risk in community as well as inpatient care. Review contraindications to LMWH and the intended duration of prophylaxis. [RCOG GTG 69]", "Before discharge confirm medicines and oral intake are manageable and explain whom to contact if vomiting, dehydration or inability to keep medicines down recurs. [RCOG GTG 69]"]},
             ] },
             { k: 'final', lines: ['Discharge only when she tolerates antiemetics, food and fluids, with the antiemetics continued at home and clear safety-netting.', 'Every therapeutic measure should be tried before termination of pregnancy is ever considered. [C]'] },
         ],
@@ -1691,6 +1731,8 @@ var algos = [
                 'Rise of {b:20 beats/min} or more from the start of labour, or a deceleration: listen more often (after 3 contractions) and do a full review. [NG229 1.2.11]',
                 '{c:Concern confirmed:} summon help, advise continuous CTG, move to obstetric-led care if safe. [NG229 1.2.12]',
                 'Return to auscultation if the CTG is normal after {g:20 min}, unless she chooses to stay on CTG. [NG229 1.2.13]',
+            ], more: [
+                {"h": "REASSESS MONITORING AS RISK CHANGES", "lines": ["Document why auscultation or continuous CTG was selected and revisit monitoring if risk factors change. Explain reasons for recommending a change. [NICE NG229]", "If intermittent auscultation raises concern, listen more frequently and review the whole picture. If the concern persists, summon help and offer continuous CTG. [NICE NG229]"]},
             ] },
             { k: 'route', title: 'OFFER CONTINUOUS CTG: ANTENATAL RISK', lines: [
                 '{c:Maternal:} previous caesarean or other full thickness scar, hypertension needing medication, prolonged ruptured membranes, vaginal bleeding other than a show, suspected chorioamnionitis or sepsis, pre-existing diabetes or gestational diabetes needing medication. [NG229 1.3.2]',
@@ -1702,6 +1744,8 @@ var algos = [
                 'Severe hypertension ({b:160/110}), hypertension ({b:140/90} twice, {g:30 min} apart), 2+ protein with a raised reading. [NG229 1.3.8]',
                 'Confirmed delay, regional analgesia, or oxytocin. [NG229 1.3.8]',
                 'Every hourly assessment on CTG gets an in-person "fresh eyes" review before the next one. [NG229 1.3.6]',
+            ], more: [
+                {"h": "THE HOURLY CHECK IS MORE THAN A TRACE SCORE", "lines": ["Review maternal observations, contraction frequency, labour progress and evolving risks together with the trace. Arrange the in-person fresh-eyes review before the next hourly assessment. [NICE NG229]", "Consider more than one simultaneous cause, such as oxytocin-related excessive contractions and infection. Document findings and communicate changes promptly. [NICE NG229]"]},
             ] },
             { k: 'step', chip: 'SCORE', sub: 'FOUR FEATURES', lines: [
                 '{c:Contractions:} white under 5 in 10 min; amber 5 or more, or hypertonus. [NG229 1.4.12]',
@@ -1721,11 +1765,15 @@ var algos = [
                 '{c:Exclude acute events:} cord prolapse, suspected abruption, suspected uterine rupture. [NG229 1.5.7]',
                 'Start conservative measures. Still {r:pathological}: further urgent review and consider expediting birth, with a very low threshold if risk factors are evolving. [NG229 1.5.8]',
                 'Document the time urgent review was sought and the time the decision was made. [NG229 1.5.10]',
+            ], more: [
+                {"h": "ESCALATE A PATHOLOGICAL TRACE AND DOCUMENT THE DECISION", "lines": ["Obtain urgent senior midwifery and obstetric review and look for acute events requiring immediate birth. Start appropriate measures for the likely causes. [NICE NG229]", "If it remains pathological, repeat urgent review and consider expediting birth. Record the time review was requested and the decision time when expediting. [NICE NG229]"]},
             ] },
             { k: 'step', chip: 'BRADYCARDIA', sub: 'OR A 3 MINUTE DECELERATION', lines: [
                 'Seek urgent obstetric review; prepare for urgent birth and ask for neonatal support. [NG229 1.5.9]',
                 '{c:Acute event (cord prolapse, abruption, rupture):} expedite birth. [NG229 1.5.9]',
                 '{r:Expedite birth if the bradycardia lasts 9 min}, or sooner with significant risk factors. Recovery before {g:9 min}: reassess the decision. [NG229 1.5.9]',
+            ], more: [
+                {"h": "A THREE-MINUTE DECELERATION STARTS URGENT ACTION", "lines": ["At three minutes seek urgent obstetric review and prepare for birth, including neonatal support. Expedite immediately for an acute event; do not wait for nine minutes. [NICE NG229]", "If bradycardia persists to nine minutes, expedite birth, or earlier with significant risks. If it recovers sooner, reassess the birth decision in the full clinical context and discuss with the patient. [NICE NG229]"]},
             ] },
             { k: 'step', chip: 'CONSERVATIVE', sub: 'MEASURES', lines: [
                 'Change position, mobilise, avoid supine. [NG229 1.5.11]',
@@ -1740,6 +1788,8 @@ var algos = [
                 'Accelerations are most likely the maternal pulse. Decelerations: look for a rising baseline or reduced variability. [NG229 1.4.36]',
                 'A rise of {b:20 beats/min} or more is a {r:red} feature in the active second stage. [NG229 1.4.37]',
                 '{c:Concern:} obstetric review, consider discouraging pushing and stopping oxytocin unless birth is imminent; document a plan with time limits. [NG229 1.4.38]',
+            ], more: [
+                {"h": "CONFIRM THE FETAL SIGNAL IN THE SECOND STAGE", "lines": ["Distinguish the maternal pulse at least every five minutes. Ask for a second opinion early if there is uncertainty about the signal or the trace. [NICE NG229]", "If concerns arise, obtain obstetric review and document a time-limited plan. Consider pausing pushing or stopping oxytocin unless birth is imminent. [NICE NG229]"]},
             ] },
             { k: 'route', title: 'CHECK THE TRACE ITSELF', lines: [
                 'Tell maternal from fetal heartbeat hourly; use Pinard, bedside ultrasound, maternal pulse monitoring, scalp electrode (with maternal monitoring) or palpate her pulse. [NG229 1.4.5, 1.4.6]',
@@ -1797,6 +1847,8 @@ var algos = [
                 'Confirmed intrauterine pregnancy with a heartbeat, bleeding, no previous miscarriage: return if bleeding worsens or persists beyond {g:14 days}; if it stops, continue routine antenatal care. [NG126 1.9.1]',
                 'Previous miscarriage plus bleeding now, intrauterine pregnancy confirmed on scan: offer vaginal micronised progesterone {b:400 mg} twice daily. [NG126 1.9.2]',
                 '{c:Heartbeat confirmed:} continue progesterone until {g:16} completed weeks. [NG126 1.9.3]',
+            ], more: [
+                {"h": "CONFIRM LOCATION BEFORE USING PROGESTERONE", "lines": ["Offer progesterone for current early pregnancy bleeding plus a previous miscarriage only after an intrauterine pregnancy is confirmed on ultrasound. Arrange follow-up when viability is uncertain. [NICE NG126]", "If a heartbeat is confirmed, continue the prescribed progesterone until 16 completed weeks. Give return advice for worsening bleeding, pain or new symptoms. [NICE NG126]"]},
             ] },
             { k: 'step', chip: 'EXPECTANT', sub: 'FIRST LINE', lines: [
                 'Expectant management for {g:7 to 14 days} is first line for confirmed miscarriage. [NG126 1.10.1]',
@@ -1806,6 +1858,8 @@ var algos = [
                 '{c:Resolved in 7 to 14 days:} urine pregnancy test at home {g:3 weeks} after; return if positive. [NG126 1.10.5]',
                 '{c:Bleeding and pain not started, or persisting or increasing:} repeat scan and discuss all options again. [NG126 1.10.6]',
                 '{c:Continued expectant:} review at least {g:14 days} after the first follow-up. [NG126 1.10.7]',
+            ], more: [
+                {"h": "AGREE THE FOLLOW-UP BEFORE CHOOSING EXPECTANT CARE", "lines": ["Explain expected bleeding and pain, what warrants urgent care, and how to contact the team. Review whether there is a reason to choose another option first. [NICE NG126]", "If bleeding and pain have settled, give a pregnancy test for three weeks after the miscarriage. If symptoms never start, persist or increase during the initial period, repeat imaging and discuss the options again. [NICE NG126]"]},
             ] },
             { k: 'step', chip: 'MEDICAL', sub: 'MISSED VS INCOMPLETE', lines: [
                 '{c:Missed miscarriage:} mifepristone {b:200 mg} oral, then {g:48 hours} later misoprostol {b:800 micrograms} (vaginal, oral or sublingual), unless the sac has already passed. [NG126 1.11.1]',
@@ -1814,10 +1868,14 @@ var algos = [
                 '{r:Do not offer mifepristone for incomplete miscarriage.} [NG126 1.11.4]',
                 'Offer pain relief and anti-emetics as needed; explain what to expect and when to seek help. [NG126 1.11.5, 1.11.6]',
                 'Urine pregnancy test at home {g:3 weeks} after. Positive: review to rule out retained pregnancy, molar or ectopic. Negative but still bleeding heavily or other symptoms: assess for further treatment. [NG126 1.11.7, 1.11.8, 1.11.9]',
+            ], more: [
+                {"h": "SET THE CONTACT AND TESTING PLAN BEFORE MEDICINES", "lines": ["Explain when bleeding should start and arrange proactive follow-up if the person may have difficulty contacting the service. Give clear instructions for persistent heavy bleeding, pain, fever or other deterioration. [NICE NG126]", "Provide a pregnancy test for three weeks after treatment. A positive result needs review; a negative result does not rule out a complication when heavy bleeding, pelvic pain or fever continues. [NICE NG126]"]},
             ] },
             { k: 'route', title: 'SURGICAL MANAGEMENT', lines: [
                 '{c:Offer a choice:} manual vacuum aspiration under local anaesthetic in a clinic setting, or surgical management in theatre under general anaesthetic. [NG126 1.12.1]',
                 'Give oral and written information about the options and what to expect during and after. [NG126 1.12.2]',
+            ], more: [
+                {"h": "CHECK THE UPDATED ANTI-D RULE", "lines": ["Do not offer anti-D for miscarriage or threatened miscarriage through 11+6 weeks, including surgery before 12 weeks; use ultrasound dating if it conflicts with the last menstrual period. [NICE NG126, 2026]", "At 12+0 to 12+6 give RhD-negative patients at least 250 IU with medical or surgical management; consider it for heavy or recurrent threatened-miscarriage bleeding. Explain that it is a filtered plasma product. [NICE NG126, 2026]"]},
             ] },
             { k: 'final', lines: ['Explain what each option involves and support her choice. Most women with expectant management need no further treatment. [NG126 1.10.3]'] },
         ],
@@ -1859,6 +1917,8 @@ var algos = [
                 '{b:Full blood count for every woman} with HMB, in parallel with treatment. [NG88 1.2.6]',
                 'Coagulation testing (for example von Willebrand) only if HMB since her periods started plus a personal or family history suggesting a disorder. [NG88 1.2.7]',
                 '{r:No} female hormone testing. {r:No} thyroid testing unless signs of thyroid disease. [NG88 1.2.9, 1.2.10]',
+            ], more: [
+                {"h": "TREAT IMPACT AS WELL AS INVESTIGATING THE CAUSE", "lines": ["Ask what the bleeding prevents the patient from doing and how quickly relief is needed. FBC can be arranged in parallel with treatment, not as a condition for starting it. [NICE NG88]", "When there is persistent irregular or intermenstrual bleeding or other worrying symptoms, reassess the pathway rather than assuming uncomplicated heavy periods. [NICE NG88]"]},
             ] },
             { k: 'step', chip: 'INVESTIGATE', sub: 'ONLY IF A CAUSE IS LIKELY', lines: [
                 'Low risk of fibroids, cavity abnormality, histological abnormality or adenomyosis: treat pharmacologically without investigating. [NG88 1.3.1]',
@@ -1871,10 +1931,12 @@ var algos = [
                 { h: 'Hysteroscopy practicalities', lines: ['Oral analgesia beforehand, vaginoscopy with miniature hysteroscopes ({b:3.5 mm} or smaller), and see-and-treat in one setting where feasible. Declining outpatient hysteroscopy: offer it under general or regional anaesthesia; declining hysteroscopy: consider ultrasound with its limits explained. [NG88 1.3.5, 1.3.6, 1.3.8, 1.3.9]'] },
             ] },
             { k: 'step', chip: 'FIRST TREATMENT', sub: 'NO PATHOLOGY, FIBROIDS UNDER 3 CM, OR ADENOMYOSIS', lines: [
-                '{g:LNG-IUS is the first treatment.} [NG88 1.5.2]',
+                '{g:Consider an LNG-IUS first} if there is no identified pathology, fibroids under 3 cm that do not distort the cavity, or suspected or diagnosed adenomyosis. [NG88 1.5.2]',
                 'Explain the bleeding pattern changes in the first cycles, and to wait at least {g:6 cycles} for benefit. [NG88 1.4.3]',
                 '{c:Declined or unsuitable:} {b:tranexamic acid} or {b:NSAIDs} (non-hormonal), or {b:combined hormonal contraception} or {b:cyclical oral progestogens} (hormonal). [NG88 1.5.3]',
                 'Progestogen-only contraception may suppress menstruation, which can help. [NG88 1.5.5]',
+            ], more: [
+                {"h": "CHOOSE BY THE CAVITY AND THE PATIENT'S GOALS", "lines": ["Check that any small fibroid does not distort the cavity before relying on the usual first-line LNG-IUS recommendation. Discuss acceptable medical alternatives if it is unsuitable or declined. [NICE NG88]", "Explain that early bleeding changes can occur. Agree how to review benefit after enough cycles, while advising earlier review for new concerning bleeding or symptoms. [NICE NG88]"]},
             ] },
             { k: 'route', title: 'FIBROIDS 3 CM OR MORE', lines: [
                 'Refer to specialist care for further investigation and definitive options. [NG88 1.5.8]',
@@ -1883,6 +1945,8 @@ var algos = [
                 'Ulipristal acetate only when surgery and embolisation are unsuitable, failed or declined: discuss liver injury risk, check liver function before and monthly for the first {g:2 courses}; {b:5 mg}, up to {g:4 courses}. [NG88 1.5.13, 1.5.14]',
                 '{c:Before embolisation or myomectomy:} ultrasound assessment, then MRI if more detail is needed. [NG88 1.5.16]',
                 '{c:GnRH antagonists for moderate to severe fibroid symptoms:} see TA996 (linzagolix) and TA832 (relugolix combination). [NG88 1.5.4]',
+            ], more: [
+                {"h": "MATCH FIBROID MANAGEMENT TO SIZE, SITE AND FUTURE PREGNANCY", "lines": ["Review fibroid number, position and symptoms with the specialist. Explain that effectiveness of drug treatment can be limited for fibroids substantially larger than 3 cm. [NICE NG88]", "Assess fibroids by ultrasound before embolisation or myomectomy, with MRI for additional detail if needed. Discuss reproductive implications before choosing either. [NICE NG88]"]},
             ] },
             { k: 'route', title: 'UNSUCCESSFUL, DECLINED OR SEVERE', lines: [
                 '{c:Refer to specialist care:} investigate the cause if needed, try pharmacological options not already used, and discuss {b:second-generation endometrial ablation} or {b:hysterectomy}. [NG88 1.5.6]',
@@ -1890,6 +1954,8 @@ var algos = [
                 '{c:After endometrial ablation:} advise avoiding pregnancy and using effective contraception. [NG88 1.4.6]',
                 '{c:Considering hysterectomy:} discuss sexual feelings, fertility, bladder function, complications, expectations, alternatives and psychological impact. Ovaries out only with her express wish. [NG88 1.4.7, 1.5.22]',
                 '{r:Dilatation and curettage is not a treatment for HMB.} [NG88 1.5.23]',
+            ], more: [
+                {"h": "DISCUSS FERTILITY BEFORE PROCEDURAL TREATMENT", "lines": ["Consider hysteroscopic removal for submucosal fibroids. Before ablation or hysterectomy, discuss effects on fertility and what symptom relief to expect. [NICE NG88]", "Endometrial ablation does not provide contraception. Advise avoiding pregnancy afterwards and using effective contraception if needed. [NICE NG88]"]},
             ] },
             { k: 'final', lines: ['Discuss every option: benefits and risks, treatments while trying to conceive, and whether she wants to keep her fertility and her uterus. [NG88 1.4.2]'] },
         ],
@@ -1910,13 +1976,13 @@ var algos = [
             { q: 'Pharmacological treatment already tried without success, or symptoms severe?', yes: 7, no: 8 },
             { end: 'Refer to specialist care: investigate the cause; surgical options include second-generation endometrial ablation and hysterectomy; hysteroscopic removal for submucosal fibroids. [NG88 1.5.6, 1.5.7]', tone: 'amber' },
             { q: 'Is an LNG-IUS acceptable to her?', sub: 'Examine before fitting. [NG88 1.2.5]', yes: 9, no: 10 },
-            { end: 'LNG-IUS is the first treatment (no pathology, fibroids under 3 cm, or adenomyosis). Explain bleeding changes and wait at least 6 cycles. [NG88 1.5.2, 1.4.3]', tone: 'green' },
+            { end: 'LNG-IUS is the first treatment (no pathology, fibroids under 3 cm without cavity distortion, or adenomyosis). Explain bleeding changes and wait at least 6 cycles. [NG88 1.5.2, 1.4.3]', tone: 'green' },
             { end: 'Alternatives: tranexamic acid or NSAIDs (non-hormonal); combined hormonal contraception or cyclical oral progestogens (hormonal). [NG88 1.5.3]', tone: 'blue' },
         ],
         quiz: { q: 'A 38-year-old has HMB with no other symptoms and a low-risk history. What is the recommended first treatment?', opts: ['Tranexamic acid', 'LNG-IUS', 'Second-generation endometrial ablation', 'Cyclical oral progestogens'], a: 1, why: 'With no identified pathology, the LNG-IUS is the first treatment. [NG88 1.5.2]', ref: 'NICE NG88' },
         pearls: [
             '{b:FBC for all}; no routine hormone or thyroid testing. [NG88 1.2.6, 1.2.9, 1.2.10]',
-            'LNG-IUS first when there is no pathology, fibroids under {b:3 cm}, or adenomyosis. [NG88 1.5.2]',
+            'LNG-IUS first when there is no pathology, fibroids under {b:3 cm} without cavity distortion, or adenomyosis. [NG88 1.5.2]',
             '{c:Persistent intermenstrual bleeding:} hysteroscopy, not ultrasound. [NG88 1.3.4]',
             'Fibroids {b:3 cm} or more: refer; tranexamic acid or NSAIDs while waiting. [NG88 1.5.8, 1.5.9]',
         ],
@@ -1939,6 +2005,8 @@ var algos = [
                 '{c:Menopause-specific CBT:} in addition to HRT, when HRT is contraindicated, or if she prefers not to take it. [NG23 1.5.2]',
                 'Fezolinetant is an option for moderate to severe symptoms when HRT is unsuitable (TA1143). [NG23 1.5.3]',
                 '{r:Not first line for vasomotor symptoms alone:} SSRIs, SNRIs, clonidine. [NG23 1.5.4]',
+            ], more: [
+                {"h": "FEZOLINETANT NEEDS A LIVER SAFETY PLAN", "lines": ["Consider it for moderate to severe vasomotor symptoms when HRT is unsuitable, per TA1143. Review liver risk and check baseline liver tests before prescribing. [NICE NG23; MHRA]", "Check liver tests monthly during the first three months and periodically afterwards according to clinical judgement. Explain signs of liver injury and the need for urgent advice if they occur. [MHRA]"]},
             ] },
             { k: 'route', title: 'STARTING HRT', lines: [
                 '{c:Uterus present:} {b:combined HRT}. Total hysterectomy: {b:oestrogen-only}. Use the {g:lowest effective dose}. [NG23 1.8.1, 1.8.3]',
@@ -1946,6 +2014,8 @@ var algos = [
                 'Bleeding is common in the first {g:6 months}, or within {g:3 months} of a dose or preparation change; beyond that, seek help promptly. [NG23 1.8.4]',
                 'Review at {g:3 months}, then {g:annually}; refer to a menopause specialist if symptoms persist or side effects continue. [NG23 1.9.2, 1.9.3]',
                 '{c:Stopping:} offer a choice of gradually reducing or stopping immediately; long-term symptoms are the same either way. Stop systemic HRT if breast cancer is diagnosed. [NG23 1.8.6, 1.8.7, 1.8.8]',
+            ], more: [
+                {"h": "AGREE WHICH BLEEDING NEEDS AN EARLY REVIEW", "lines": ["Record the regimen, its start date and any changes. Explain the usual early bleeding window and that bleeding outside it, or concerning bleeding, needs timely assessment. [NICE NG23]", "At review assess benefit, adverse effects and whether a different route or dose suits the patient's risks and preferences. [NICE NG23]"]},
             ] },
             { k: 'route', title: 'GENITOURINARY SYMPTOMS', lines: [
                 '{g:Offer vaginal oestrogen}, including to women already on systemic HRT, alone or with moisturisers or lubricants; review regularly. [NG23 1.5.5, 1.5.8]',
@@ -1953,11 +2023,15 @@ var algos = [
                 '{c:Not effective or not tolerated:} consider vaginal prasterone; if local treatment is impractical, consider oral ospemifene. [NG23 1.5.10, 1.5.11]',
                 '{c:Personal history of breast cancer:} non-hormonal first; consider vaginal oestrogen if symptoms persist; on an aromatase inhibitor, decide with the breast specialist. [NG23 1.5.14, 1.5.15, 1.5.16]',
                 '{r:No vaginal laser} outside a randomised trial. [NG23 1.5.20]',
+            ], more: [
+                {"h": "SELECT LOCAL TREATMENT WITH BREAST CANCER HISTORY IN MIND", "lines": ["Discuss lubricants and moisturisers and, where appropriate, vaginal estrogen. Assess different symptoms separately and offer follow-up to check response. [NICE NG23]", "After breast cancer start with non-hormonal options; consider vaginal estrogen for persistent symptoms. For someone on an aromatase inhibitor, decide with the breast cancer specialist. [NICE NG23]"]},
             ] },
             { k: 'route', title: 'MOOD, SLEEP AND SEXUAL FUNCTION', lines: [
                 'Depressive symptoms starting with menopause (not meeting depression criteria): consider {b:HRT} or {b:CBT}. Diagnosed depression: follow the depression guideline alongside. [NG23 1.5.21, 1.5.22, 1.5.23]',
                 '{c:Sleep problems with vasomotor symptoms:} consider menopause-specific {b:CBT}. [NG23 1.5.24]',
                 '{c:Low sexual desire despite HRT:} consider {b:testosterone} supplementation. [NG23 1.5.25]',
+            ], more: [
+                {"h": "SEPARATE MENOPAUSAL SYMPTOMS FROM DEPRESSION", "lines": ["Assess mood symptoms and their timing. Follow the depression guideline if criteria for depression are met rather than treating with HRT alone. [NICE NG23]", "Discuss menopause-specific CBT for sleep or vasomotor symptoms and assess other contributors to low sexual desire before considering testosterone if HRT alone has not helped. [NICE NG23]"]},
             ] },
             { k: 'step', chip: 'RISKS', sub: 'WHAT TO TELL HER', lines: [
                 'Overall, HRT is unlikely to change life expectancy. [NG23 1.6.1]',
@@ -1966,6 +2040,8 @@ var algos = [
                 'Coronary heart disease risk does not increase. Fragility fracture risk falls while taking HRT. [NG23 1.6.2, 1.6.3]',
                 '{r:Never offer HRT to prevent cardiovascular disease or dementia.} [NG23 1.6.4, 1.6.5]',
                 'Contraindications, uncertainty, past breast cancer or high risk, or past coronary disease or stroke: involve a healthcare professional with expertise in menopause. [NG23 1.5.26, 1.5.30, 1.5.31]',
+            ], more: [
+                {"h": "PUT BENEFITS AND RISKS IN THE PATIENT'S CONTEXT", "lines": ["Use age, medical history and the planned route and regimen to discuss risks. Do not interpret a population risk estimate as the patient's personal risk. [NICE NG23]", "Explain why transdermal treatment may be preferred with higher clot risk and when specialist input is needed. Review risks again over time rather than applying a fixed stop date. [NICE NG23]"]},
             ] },
             { k: 'final', lines: ['Discuss the benefits and risks of every option, tailored to her age, circumstances and risk factors, and rediscuss them at every review. [NG23 1.4.1, 1.4.2, 1.4.3]'] },
         ],
@@ -5026,10 +5102,10 @@ var algos = [
         ],
     },
     {
-        id: 72, title: 'Perinatal Mental Health', sub: 'Two depression questions at booking; no valproate ever; psychosis = 4-hour assessment', cat: 'Postpartum', code: 'CG192', checked: '10 Dec 2026',
+        id: 72, title: 'Perinatal Mental Health', sub: 'Two depression questions at booking; valproate restrictions; psychosis = 4-hour assessment', cat: 'Postpartum', code: 'CG192', checked: '10 Dec 2026',
         src: 'NICE CG192 (2014, updated 2020)', href: 'https://www.nice.org.uk/guidance/cg192',
         blocks: [
-            { k: 'trigger', text: 'Ask the two depression identification questions at booking and early postnatal contacts, ask every woman about severe mental illness and family history, and never offer valproate to women of childbearing potential.' },
+            { k: 'trigger', text: 'Ask the two depression identification questions at booking and early postnatal contacts, ask every woman about severe mental illness and family history, and review valproate use against CG192 and MHRA restrictions.' },
             { k: 'step', chip: 'IDENTIFY', sub: 'AT BOOKING', lines: [
                 '{c:Two depression questions:} feeling down, depressed or hopeless, and little interest or pleasure - a positive answer prompts EPDS or PHQ-9 as part of full assessment, or referral. [CG192 1.5.4 and 1.5.5]',
                 '{c:Anxiety:} GAD-2 of 3 or more prompts GAD-7 or referral; below 3 but still concerned, ask about avoiding places or activities. [CG192 1.5.6 and 1.5.7]',
@@ -5044,9 +5120,9 @@ var algos = [
             ], more: [
                 {"h": "Assess safety directly", "lines": ["Assess self-neglect, suicidal thoughts or intent, self-harm, risk to the baby or others, substance use and domestic abuse. Follow local safeguarding protocols for suspected child maltreatment. [CG192 1.6.3, 1.6.4]", "If there is a risk of self-harm or suicide, arrange help according to urgency, check available support, inform relevant professionals and explain how to get further help if things deteriorate. [CG192 1.6.5]"]},
             ] },
-            { k: 'step', chip: 'VALPROATE', sub: 'NEVER', lines: [
-                '{c:Never offer valproate} for a mental health problem to women or girls of childbearing potential - not when planning pregnancy, pregnant or breastfeeding. [CG192 1.2.3 and 1.4.27]',
-                '{c:Already taking it and planning pregnancy:} advise gradually stopping; {c:becomes pregnant:} {r:stop it} - fetal malformation and adverse neurodevelopment. [CG192 1.4.28 and 1.4.29]',
+            { k: 'step', chip: 'VALPROATE', sub: 'STRICT RESTRICTIONS', lines: [
+                '{c:Do not offer valproate} for mental health when planning pregnancy, pregnant or considering breastfeeding. In other girls or women who could become pregnant, use only if no suitable alternative and the Pregnancy Prevention Programme is in place, subject to MHRA initiation restrictions. [CG192 1.4.27; MHRA]',
+                '{c:Already taking it and planning pregnancy:} arrange a specialist-led gradual stop before trying to conceive. If pregnant: contact the specialist urgently to arrange stopping for the mental-health indication; tell the patient not to stop on her own. [CG192 1.4.28–29; MHRA]',
                 '{c:Carbamazepine} not offered for mental health in pregnancy or breastfeeding; discuss stopping if already on it. [CG192 1.4.30 and 1.4.31]',
             ], more: [
                 {"h": "Keep the prescribing indication explicit", "lines": ["This card covers valproate prescribed for mental health. Do not apply this medication change pathway to someone taking valproate for epilepsy; use the relevant specialist pathway and current MHRA safety advice. [CG192 1.2.2, 1.4.27–1.4.29]", "If a woman with severe mental illness stops medication, discuss relapse risk and options for medication review, psychological treatment or more frequent monitoring. [CG192 1.4.13]"]},
@@ -5076,7 +5152,7 @@ var algos = [
         ],
         trap: '{r:Single-session debriefing that relives the trauma is harmful and not offered} - PTSD after traumatic birth gets trauma-focused CBT or EMDR. [CG192 1.9.5 and 1.9.6]',
         flags: [
-            'Valproate is never offered for mental health in women of childbearing potential. [CG192 1.4.27]',
+            'Valproate for mental health is not offered when planning pregnancy, pregnant or considering breastfeeding; other use requires strict MHRA safeguards. [CG192 1.4.27; MHRA]',
             'Sudden postpartum psychosis symptoms: assessment within 4 hours. [CG192 1.5.12]',
         ],
         walk: [
@@ -5087,14 +5163,14 @@ var algos = [
             { q: 'Depression moderate or severe, or history of severe?', sub: 'Risk stratifies the treatment offer. [CG192 1.8.2 and 1.8.3]', yes: 5, no: 6 },
             { end: 'High-intensity psychological intervention, or TCA/SSRI/(S)NRI with risks understood: small PPH risk, discontinuation, neonatal adaptation. [CG192 1.8.3]', tone: 'blue' },
             { end: 'Mild-moderate on medication: discuss gradual stopping with facilitated self-help; otherwise psychological intervention. [CG192 1.8.4]', tone: 'blue' },
-            { q: 'Taking valproate or carbamazepine?', sub: 'Both are contraindicated for mental health here. [CG192 1.4.27 and 1.4.30]', yes: 8, no: 9 },
-            { end: 'Valproate: stop if pregnant, gradually stop if planning; carbamazepine: discuss stopping; lithium only if antipsychotics failed, with level monitoring. [CG192 1.4.28 to 1.4.37]', tone: 'red' },
+            { q: 'Taking valproate or carbamazepine?', sub: 'Review use for mental health when planning pregnancy, pregnant or considering breastfeeding. [CG192 1.4.27 and 1.4.30]', yes: 8, no: 9 },
+            { end: 'Valproate for mental health: seek urgent specialist review if pregnant to arrange stopping; do not stop independently. If planning pregnancy, arrange gradual discontinuation with the specialist. [CG192 1.4.28–29; MHRA]', tone: 'red' },
             { end: 'Continue routine care with the two questions repeated postnatally; encourage breastfeeding unless carbamazepine, clozapine or lithium. [CG192 1.5.4 and 1.9.8]', tone: 'green' },
         ],
-        quiz: { q: 'A woman on valproate for bipolar disorder tells you she is 8 weeks pregnant. What do you advise?', opts: ['Continue - relapse risk outweighs fetal risk', 'Stop the drug because of fetal malformation and neurodevelopmental risk', 'Switch to carbamazepine', 'Halve the dose and continue'], a: 1, why: 'If a woman already taking valproate becomes pregnant, NICE says stop the drug because of the risk of fetal malformations and adverse neurodevelopmental outcomes; carbamazepine is also not offered. [CG192 1.4.29 and 1.4.30]', ref: 'NICE CG192' },
+        quiz: { q: 'A woman on valproate for bipolar disorder tells you she is 8 weeks pregnant. What do you advise?', opts: ['Continue - relapse risk outweighs fetal risk', 'Contact her specialist urgently to arrange stopping; advise against stopping it on her own', 'Switch to carbamazepine', 'Halve the dose and continue'], a: 1, why: 'For a mental health indication, NICE recommends stopping in pregnancy because of the fetal risks. MHRA advises patients not to stop without specialist advice; arrange urgent specialist management. [CG192 1.4.29; MHRA]', ref: 'NICE CG192' },
         pearls: [
             '{c:Ask:} the {b:two depression questions} at booking. [CG192 1.5.4]',
-            '{c:Valproate:} {r:never} in childbearing potential. [CG192 1.4.27]',
+            '{c:Valproate:} do not offer for mental health in pregnancy; follow MHRA safeguards for other use. [CG192 1.4.27; MHRA]',
             '{c:Psychosis:} assessment within {b:4 hours}. [CG192 1.5.12]',
             '{c:Breastfeeding:} not with carbamazepine, clozapine or lithium. [CG192 1.9.8]',
         ],
@@ -5139,7 +5215,7 @@ var algos = [
             { k: 'step', chip: 'THIRD STAGE', sub: 'ACTIVE WINS', lines: [
                 '{c:Active management lowers} PPH over 500 ml (about 68 vs 188 per 1,000), over 1 litre (13 vs 29) and transfusion (13 vs 35). [NG235 1.10.6]',
                 '{c:Uterotonics:} oxytocin {b:10 units IM} (5 units slow IV if she had oxytocin in labour) or oxytocin 5 units plus ergometrine 500 micrograms IM - better with PPH risk factors, more nausea (offer cyclizine), contraindicated in severe hypertension and pre-eclampsia; after caesarean: {b:carbetocin} slow IV. [NG235 1.10.9 to 1.10.13]',
-                '{c:Cord:} never clamp before {b:1 minute} unless cord concern or heart rate under 60; switch physiological to active if haemorrhage or no placenta by 1 hour. [NG235 1.10.14 and 1.10.17]',
+                '{c:Cord:} never clamp before {b:1 minute} unless cord integrity is in doubt or the baby’s heart rate is below 60 beats per minute and not getting faster; switch physiological to active if haemorrhage or no placenta by 1 hour. [NG235 1.10.14 and 1.10.17]',
             ], more: [
                 {"h": "Cord timing and traction are separate decisions", "lines": ["For active management clamp before five minutes to perform traction, unless the woman chooses later clamping. The heart-rate exception to waiting at least a minute is a rate below 60 that is not getting faster; concern about cord integrity is a separate exception. [NG235 1.10.14]", "In active management, use controlled cord traction after oxytocin and signs of placental separation. Record cord-clamping time in active and physiological management. [NG235 1.10.15, 1.10.16]"]},
             ] },
@@ -5345,8 +5421,8 @@ var algos = [
                 {"h": "When repeat weighing or referral helps", "lines": ["Do not routinely weigh throughout pregnancy without a clinical reason, such as gestational diabetes, hyperemesis or thromboprophylaxis. [NG247 1.2.13]", "At booking BMI of 40 kg/m² or above, discuss referral for tailored support from a specialist obesity service or practitioner. [NG247 1.2.10]"]},
             ] },
             { k: 'step', chip: 'BABY', sub: 'VITAMINS AND WEIGHING', lines: [
-                '{c:Breastfed babies 0-6 months:} vitamin D supplement; {c:formula-fed taking 500 ml or more a day:} none needed - formula is fortified. [NG247 1.1.14]',
-                '{c:From 6 months to 4 years:} vitamins A, C and D; dose 8.5-10 micrograms under 1 year, 10 micrograms from 1 year. [NG247]',
+                '{c:Birth to 6 months:} give vitamin D to breastfed babies. If taking at least 500 ml/day of formula, no supplement is needed because it is fortified. [NG247 Table 1]',
+                '{c:6 to 12 months:} vitamins A, C and D unless taking at least 500 ml/day of formula. From 1 to 4 years give A, C and D including 10 micrograms/day of vitamin D. For infants who need supplemental vitamin D, the daily dose is 8.5–10 micrograms. [NG247 Table 1]',
                 '{c:Weigh} at birth and in the first week (act if over 10% of birth weight lost), then at 8, 12 and 16 weeks and 1 year; use digital scales, not spring scales. [NG247]',
             ], more: [
                 {"h": "Check age and formula amount before advising vitamins", "lines": ["Use the vitamin table rather than carrying the newborn recommendation forward unchanged. At 6–12 months, advise A, C and D for breastfed babies; formula-fed babies taking at least 500 mL daily do not need these supplements. [NG247 1.1.13 table 1]", "At 1–4 years, advise A, C and D regardless of previous feeding type; the vitamin D dose in the table is 10 micrograms daily. [NG247 1.1.13 table 1]"]},
