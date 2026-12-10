@@ -4,7 +4,9 @@ var D=window.DATA,DATE=window.DATA_DATE;
 try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&sv.data.gtg){D=sv.data;DATE=sv.date||DATE;}}catch(e){}
 var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","CoSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
 var SM=window.SUMS||{};
+function fixGtg34Summary(sums){var b=sums["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-cysts-in-postmenopausal-women-green-top-guideline-no-34/"];if(!Array.isArray(b))return;var j=b.indexOf("SURGERY WHEN INDICATED: the standard is oophorectomy (usually bilateral with hysterectomy in postmenopausal women having surgery), by laparoscopy where feasible; tissue diagnosis guides any onward oncology pathway.");if(j!==-1)b[j]="SURGERY WHEN INDICATED: women at low risk of malignancy (RMI I below 200) may be suitable for laparoscopy. Laparoscopic management should comprise bilateral salpingo-oophorectomy rather than cystectomy; discuss removal of both ovaries with the woman. Counsel before surgery that evidence of malignancy requires full staging laparotomy.";}
 try{var ss=JSON.parse(localStorage.getItem("gl_sums")||"null");if(ss&&ss.sums){for(var u in ss.sums)SM[u]=ss.sums[u]}}catch(e){}
+fixGtg34Summary(SM);
 var AL=[];try{AL=JSON.parse(localStorage.getItem("gl_alerts")||"[]")}catch(e){}
 var tab=localStorage.getItem("gl_tab")||"gtg";
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -89,7 +91,7 @@ function syncAll(manual){
    D=j.data;DATE=j.date||DATE;localStorage.setItem("gl_data",JSON.stringify(j));ok=true;render()}catch(x){}}
   load(SUMS_URL,function(t2,e2){
    var ok2=false;
-   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;for(var u in j2.sums)SM[u]=j2.sums[u];localStorage.setItem("gl_sums",t2);ok2=true;render()}catch(x){}}
+   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);for(var u in j2.sums)SM[u]=j2.sums[u];localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
 rb.onclick=function(){syncAll(true)};
 render();
