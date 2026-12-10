@@ -31,10 +31,19 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-presenting-with-suspected-preterm-prelabour-rupture-of-membranes-from-24plus0-weeks-of-gestation-green-top-guideline-no-73/": {src:"audio/gtg73.mp3", dur:"2:06"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antenatal-corticosteroids-to-reduce-neonatal-morbidity-and-mortality-green-top-guideline-no-74/": {src:"audio/gtg74.mp3", dur:"2:11"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/cervical-cerclage-green-top-guideline-no-75/": {src:"audio/gtg75.mp3", dur:"2:06"},
+ "https://www.nice.org.uk/guidance/ng126/": {src:"audio/ng126.mp3", dur:"2:16"},
  "https://www.nice.org.uk/guidance/ng133/": {src:"audio/ng133.mp3", dur:"2:14"},
  "https://www.nice.org.uk/guidance/ng137/": {src:"audio/ng137.mp3", dur:"2:26"},
+ "https://www.nice.org.uk/guidance/ng140/": {src:"audio/ng140.mp3", dur:"2:26"},
+ "https://www.nice.org.uk/guidance/ng192/": {src:"audio/ng192.mp3", dur:"2:26"},
+ "https://www.nice.org.uk/guidance/ng194/": {src:"audio/ng194.mp3", dur:"2:25"},
  "https://www.nice.org.uk/guidance/ng201/": {src:"audio/ng201.mp3", dur:"2:19"},
  "https://www.nice.org.uk/guidance/ng207/": {src:"audio/ng207.mp3", dur:"2:44"},
+ "https://www.nice.org.uk/guidance/ng229/": {src:"audio/ng229.mp3", dur:"2:36"},
+ "https://www.nice.org.uk/guidance/ng235/": {src:"audio/ng235.mp3", dur:"2:44"},
  "https://www.nice.org.uk/guidance/ng25/": {src:"audio/ng25.mp3", dur:"2:49"},
- "https://www.nice.org.uk/guidance/ng3/": {src:"audio/ng3.mp3", dur:"2:52"}
+ "https://www.nice.org.uk/guidance/ng255/": {src:"audio/ng255.mp3", dur:"2:29"},
+ "https://www.nice.org.uk/guidance/ng3/": {src:"audio/ng3.mp3", dur:"2:52"},
+ "https://www.nice.org.uk/guidance/ng73/": {src:"audio/ng73.mp3", dur:"2:23"},
+ "https://www.nice.org.uk/guidance/ng88/": {src:"audio/ng88.mp3", dur:"2:21"}
 };
