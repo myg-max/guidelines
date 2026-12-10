@@ -176,21 +176,53 @@
       .reviewed{margin:2px 0 0;color:var(--ink-soft);font-size:.82rem}
       .source a{color:var(--accent);text-decoration:underline}
       table, .labs{font-variant-numeric:tabular-nums}
+    .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;font-size:.95rem;font-weight:600;cursor:pointer;flex:1 1 auto}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lib-search{width:100%;padding:12px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin-bottom:10px}
+.libcard{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.libcard>summary{cursor:pointer;padding:14px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:flex-start}
+.libcard>summary::before{content:"▸";color:var(--accent)}
+.libcard[open]>summary::before{content:"▾"}
+.libcard .body{padding:0 14px 14px}
+.libcard .grp{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);display:block;font-weight:700}
+.tblwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+table.lt{border-collapse:collapse;font-size:.86rem;min-width:100%}
+table.lt th,table.lt td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.lt th{background:var(--surface-2);position:sticky;top:0}
+table.lt td:first-child{font-weight:600}
+.pearl{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.92rem}
+.note{color:var(--ink-soft);font-size:.82rem}
+.gllinks{margin-top:10px;font-size:.88rem}
+.gllinks a,.srclinks a{color:var(--accent);margin-right:8px}
+.calc label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 3px}
+.calc input,.calc select{width:100%;padding:10px;font-size:16px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.calc .out{margin-top:12px;padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.calc .out.bad{background:var(--bad-soft);border-color:var(--bad)}
+.calc .out.good{background:var(--good-soft);border-color:var(--good)}
+.calcgrid{display:grid;gap:16px}
+.mglink{font-size:.85rem}
+
     </style>
   <script>var TG_NS="lab",TG_NAME="Antenatal Lab Interpretation Trainer";</script>
 <script src="t-gate.js"></script>
 </head>
   <body>
     <div class="wrap">
-      <div class="mast"><span class="kick">Antenatal laboratory medicine</span><h1>Antenatal Lab Interpretation Trainer</h1><p class="byline">By Dr. Mostafa ElGendy - MRCOG</p><p class="reviewed">Last reviewed: December 2026 · Thresholds checked against BSH 2019 (iron), NICE NG133, NG3, NG201 and RCOG Green-top Guidelines.</p></div>
-      <p class="sub">Practice cases in antenatal laboratory medicine — read the scenario and the results, pick the most likely diagnosis or the best next step, and get the reasoning straight away.</p>
+      <div class="mast"><span class="kick">Antenatal laboratory medicine</span><h1>Antenatal Lab Interpretation Trainer</h1><p class="byline">By Dr. Mostafa ElGendy - MRCOG</p><p class="reviewed">Last reviewed: December 2026 (v2) · Thresholds checked against BSH 2019 (iron), NICE NG133, NG3, NG201 and RCOG Green-top Guidelines.</p></div>
+      <p class="sub">Practice cases in antenatal laboratory medicine, plus a reference library of trimester ranges and criteria and clinical calculators. For each case, read the scenario and the results, pick the most likely diagnosis or the best next step, and get the reasoning straight away.</p>
 
       <div class="disclaimer" role="note">
         <strong>Clinician disclaimer</strong>
         This is a training aid for qualified clinicians. It is not a substitute for clinical judgement, senior review, or your local protocol, and it must not be used as the sole basis for managing an individual patient. Drug doses and thresholds should always be checked against the current guideline and local policy before acting.
       </div>
 
-      <section class="panel controls" aria-label="Quiz controls">
+      <nav class="tabs" aria-label="Sections"><button type="button" class="tab" id="tabCases" aria-pressed="true">Cases</button><button type="button" class="tab" id="tabLib" aria-pressed="false">Reference library</button><button type="button" class="tab" id="tabCalc" aria-pressed="false">Calculators</button></nav>
+
+      <section class="panel" id="libPanel" hidden aria-label="Reference library"><h2>Reference library</h2><p class="note">Trimester ranges, criteria, algorithms and tables, each with links to the guideline it comes from.</p><input id="libQ" class="lib-search" type="search" placeholder="Search the library (e.g. anti-D, bile acids, TSH)" autocomplete="off"><div class="chips" id="libChips" style="margin-bottom:12px"></div><div id="libList"></div></section>
+      <section id="calcPanel" hidden aria-label="Calculators"></section>
+
+      <section class="panel controls" id="controlsPanel" aria-label="Quiz controls">
         <h2>Choose a topic</h2>
         <div class="chips" id="topicChips" role="group" aria-label="Filter cases by topic"></div>
         <div class="modes" role="group" aria-label="Quiz mode">
@@ -228,26 +260,83 @@
 
     <script>
     "use strict";
+    var GL = {
+  gtg43: ["RCOG GTG 43 — Intrahepatic cholestasis", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/intrahepatic-cholestasis-of-pregnancy-green-top-guideline-no-43/"],
+  gtg76: ["RCOG GTG 76 — Thyroid disorders", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-thyroid-disorders-in-pregnancy-no-76/"],
+  ng3: ["NICE NG3 — Diabetes in pregnancy", "https://www.nice.org.uk/guidance/ng3/"],
+  ng201: ["NICE NG201 — Antenatal care", "https://www.nice.org.uk/guidance/ng201/"],
+  ng133: ["NICE NG133 — Hypertension in pregnancy", "https://www.nice.org.uk/guidance/ng133/"],
+  dg49: ["NICE DG49 — PlGF-based testing", "https://www.nice.org.uk/guidance/dg49"],
+  gtg52: ["RCOG GTG 52 — PPH", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/"],
+  gtg47: ["RCOG GTG 47 — Blood transfusion", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/blood-transfusions-in-obstetrics-green-top-guideline-no-47/"],
+  gtg63: ["RCOG GTG 63 — Antepartum haemorrhage", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/"],
+  gtg65: ["RCOG GTG 65 — Red cell antibodies (archived)", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-women-with-red-cell-antibodies-during-pregnancy-green-top-guideline-no-65/"],
+  gtg22: ["RCOG GTG 22 — Anti-D (archived)", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-use-of-anti-d-immunoglobulin-for-rhesus-d-prophylaxis-green-top-guideline-no-22/"],
+  gtg37a: ["RCOG GTG 37a — VTE prevention", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/"],
+  gtg37b: ["RCOG GTG 37b — VTE acute management", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/thrombosis-and-embolism-during-pregnancy-and-the-puerperium-acute-management-green-top-guideline-no-37b/"],
+  ng158: ["NICE NG158 — VTE and thrombophilia testing", "https://www.nice.org.uk/guidance/ng158/"],
+  gtg61: ["RCOG GTG 61 — Sickle cell disease (archived)", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/sickle-cell-disease-in-pregnancy-management-of-green-top-guideline-no-61/"],
+  gtg66: ["RCOG GTG 66 — Beta thalassaemia (archived)", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-beta-thalassaemia-in-pregnancy-green-top-guideline-no-66/"],
+  ng126: ["NICE NG126 — Ectopic pregnancy and miscarriage", "https://www.nice.org.uk/guidance/ng126/"],
+  gtg21: ["RCOG GTG 21 — Ectopic pregnancy", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/"],
+  gtg38: ["RCOG GTG 38 — Gestational trophoblastic disease", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/gestational-trophoblastic-disease-green-top-guideline-no-38/"],
+  gtg8: ["RCOG GTG 8 — Amniocentesis and CVS", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/amniocentesis-and-chorionic-villus-sampling-green-top-guideline-no-8/"],
+  gtg75: ["RCOG GTG 75 — Cervical cerclage", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/cervical-cerclage-green-top-guideline-no-75/"],
+  gtg64: ["RCOG GTG 64 — Maternal sepsis", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/"],
+  ng255: ["NICE NG255 — Suspected sepsis in pregnancy", "https://www.nice.org.uk/guidance/ng255/"],
+  gtg36: ["RCOG GTG 36 — Group B Strep", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-of-early-onset-group-b-streptococcal-disease-green-top-guideline-no-36/"],
+  gtg17: ["RCOG GTG 17 — Recurrent miscarriage", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/recurrent-miscarriage-green-top-guideline-no-17/"],
+  gtg31: ["RCOG GTG 31 — SGA/FGR", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/"],
+  gtg77: ["RCOG GTG 77 — Cell-free DNA screening", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/cell-free-fetal-dna-screening-for-chromosomal-anomalies-green-top-guideline-no-77/"],
+  gtg10a: ["RCOG GTG 10a — Severe pre-eclampsia (archived)", "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/severe-pre-eclampsiaeclampsia-management-green-top-guideline-no-10a/"],
+  syph: ["BASHH — Syphilis in pregnancy", "https://www.bashh.org/resources/68/syphilis_in_pregnancy"],
+  "bsh-iron": ["BSH 2019 — Iron deficiency in pregnancy", "https://doi.org/10.1111/bjh.16221"],
+  sip54: ["RCOG SIP 54 — Toxoplasmosis", "https://www.rcog.org.uk/guidance/browse-all-guidance/scientific-impact-papers/"]
+};
+
+    function GLU(k){ return GL[k][1]; }
     var SRCLINKS = [
-      [/BSH iron|UK guideline on the management of iron deficiency/, "https://doi.org/10.1111/bjh.16221"],
-      [/NICE NG201/, "https://www.nice.org.uk/guidance/ng201"],
-      [/NICE NG133/, "https://www.nice.org.uk/guidance/ng133"],
-      [/NG3\b/, "https://www.nice.org.uk/guidance/ng3"],
-      [/DG49/, "https://www.nice.org.uk/guidance/dg49"],
-      [/NG47/, "https://www.nice.org.uk/guidance/ng47"],
-      [/RCOG Green-top/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/"],
-      [/British Society for Haematology/, "https://b-s-h.org.uk/guidelines"],
-      [/BHIVA/, "https://www.bhiva.org/guidelines"],
-      [/BASHH/, "https://www.bashh.org/guidelines"]
+      [/BSH iron|UK guideline on the management of iron deficiency|British Society for Haematology — UK guideline/, "https://doi.org/10.1111/bjh.16221", "BSH 2019"],
+      [/NG201/, "https://www.nice.org.uk/guidance/ng201", "NICE NG201"],
+      [/NG133/, "https://www.nice.org.uk/guidance/ng133", "NICE NG133"],
+      [/NG3\\b/, "https://www.nice.org.uk/guidance/ng3", "NICE NG3"],
+      [/DG49/, "https://www.nice.org.uk/guidance/dg49", "NICE DG49"],
+      [/NG47/, "https://www.nice.org.uk/guidance/ng47", "NICE NG47"],
+      [/NG126/, "https://www.nice.org.uk/guidance/ng126", "NICE NG126"],
+      [/NG158/, "https://www.nice.org.uk/guidance/ng158", "NICE NG158"],
+      [/NG255/, "https://www.nice.org.uk/guidance/ng255", "NICE NG255"],
+      [/No\. 43\b/, GLU("gtg43"), "RCOG GTG 43"],
+      [/No\. 76\b/, GLU("gtg76"), "RCOG GTG 76"],
+      [/No\. 52\b/, GLU("gtg52"), "RCOG GTG 52"],
+      [/No\. 47\b/, GLU("gtg47"), "RCOG GTG 47"],
+      [/No\. 63\b/, GLU("gtg63"), "RCOG GTG 63"],
+      [/No\. 65\b/, GLU("gtg65"), "RCOG GTG 65"],
+      [/No\. 22\b/, GLU("gtg22"), "RCOG GTG 22"],
+      [/No\. 37a\b/, GLU("gtg37a"), "RCOG GTG 37a"],
+      [/No\. 37b\b/, GLU("gtg37b"), "RCOG GTG 37b"],
+      [/No\. 61\b/, GLU("gtg61"), "RCOG GTG 61"],
+      [/No\. 66\b/, GLU("gtg66"), "RCOG GTG 66"],
+      [/No\. 21\b/, GLU("gtg21"), "RCOG GTG 21"],
+      [/No\. 8\b/, GLU("gtg8"), "RCOG GTG 8"],
+      [/No\. 75\b/, GLU("gtg75"), "RCOG GTG 75"],
+      [/No\. 36\b/, GLU("gtg36"), "RCOG GTG 36"],
+      [/No\. 31\b/, GLU("gtg31"), "RCOG GTG 31"],
+      [/No\. 17\b/, GLU("gtg17"), "RCOG GTG 17"],
+      [/No\. 10a\b/, GLU("gtg10a"), "RCOG GTG 10a"],
+      [/No\. 69\b/, "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/", "RCOG GTG 69"],
+      [/Syphilis in pregnancy/, GLU("syph"), "BASHH syphilis"],
+      [/BHIVA/, "https://www.bhiva.org/guidelines", "BHIVA"],
+      [/BASHH/, "https://www.bashh.org/guidelines", "BASHH"],
+      [/British Society for Haematology|BSH guid/, "https://b-s-h.org.uk/guidelines", "BSH"]
     ];
     function srcHtml(t) {
-      var out = esc(t), links = [];
-      SRCLINKS.forEach(function (p) { if (p[0].test(t) && links.indexOf(p[1]) < 0) links.push(p[1]); });
+      var out = esc(t), links = [], seen = {};
+      SRCLINKS.forEach(function (p) { if (p[0].test(t) && !seen[p[1]]) { seen[p[1]] = 1; links.push([p[1], p[2]]); } });
+      if (!links.length && /RCOG Green-top/.test(t)) links.push(["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/", "RCOG Green-tops"]);
       if (!links.length) return out;
       return out + ' <span class="srclinks">' + links.map(function (u) {
-        var host = u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
-        return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + host + ' ↗</a>';
-      }).join(" · ") + '</span>';
+        return '<a href="' + u[0] + '" target="_blank" rel="noopener noreferrer">' + u[1] + ' ↗</a>';
+      }).join(" ") + ' <a href="https://myg-max.github.io/guidelines/" target="_blank" rel="noopener noreferrer">My Guidelines ↗</a></span>';
     }
 
     var TOPICS = [
@@ -259,7 +348,13 @@
       { id: "glucose", label: "Glucose" },
       { id: "thyroid", label: "Thyroid" },
       { id: "coagulation", label: "Coagulation" },
-      { id: "infection", label: "Infection screens" }
+      { id: "infection", label: "Infection screens" },
+      { id: "antibodies", label: "Red cell antibodies" },
+      { id: "serial", label: "Serial hCG" },
+      { id: "haemoglobinopathy", label: "Haemoglobinopathy" },
+      { id: "placental", label: "Screening biochemistry" },
+      { id: "preanalytical", label: "Pre-analytical" },
+      { id: "emergency", label: "Lab emergencies" }
     ];
 
     var CASES = [
@@ -1668,6 +1763,1536 @@
       src: "RCOG Green-top Guideline No. 36 — Prevention of Early-onset Neonatal Group B Streptococcal Disease."
     }
     ];
+/* ===== NEW CASES (upgrade) ===== */
+var NEWCASES = [
+/* ---------- GLUCOSE ---------- */
+{
+  id: "nglu1", topic: "glucose",
+  scenario: "A 31-year-old with a BMI of 33 kg/m² has a 75 g OGTT at 26 weeks because of her BMI. She is asymptomatic. The laboratory reports the results below.",
+  labs: [["Fasting plasma glucose", "5.2 mmol/L", "< 5.6 (NICE NG3)", 0], ["2-hour plasma glucose", "7.4 mmol/L", "< 7.8 (NICE NG3)", 0]],
+  q: "How should this OGTT be interpreted in a UK unit following NICE NG3?",
+  opts: [
+    "Gestational diabetes — fasting glucose is above 5.1 mmol/L",
+    "Not gestational diabetes by NICE NG3 thresholds (fasting 5.6 or above, or 2-hour 7.8 or above); she would be positive only under the IADPSG/WHO 2013 fasting cut-off of 5.1",
+    "Impaired glucose tolerance, so start metformin",
+    "Invalid test — repeat the OGTT after a 3-day carbohydrate-loaded diet"
+  ],
+  ans: 1,
+  why: "NICE NG3 diagnoses gestational diabetes when the fasting glucose is 5.6 mmol/L or above, or the 2-hour glucose is 7.8 mmol/L or above on a 75 g OGTT. This woman's results are below both. The IADPSG/WHO 2013 criteria are lower and stricter (fasting 5.1, 1-hour 10.0, 2-hour 8.5 mmol/L, any one value), so she would be classed as having GDM under those criteria but not under NICE.",
+  diffs: [
+    "NICE NG3: fasting ≥ 5.6 or 2-h ≥ 7.8 mmol/L. Both values here are below, so no GDM diagnosis.",
+    "IADPSG/WHO 2013: fasting ≥ 5.1, 1-h ≥ 10.0 or 2-h ≥ 8.5. Her fasting 5.2 would meet this — the classic 'criteria differ' trap.",
+    "A normal NICE OGTT does not remove her risk factors: she still needs good lifestyle advice and a low threshold to retest if symptoms or growth concerns appear."
+  ],
+  next: "Document the result against the criteria your unit uses. Give lifestyle advice for a BMI of 33. Re-test if there are polyhydramnios, a large-for-dates fetus, glycosuria or symptoms.",
+  manage: "No GDM treatment under NICE NG3. If your local protocol uses IADPSG/WHO criteria, she would enter the GDM pathway (self-monitoring, diet and exercise trial). Know which criteria your unit uses — examiners ask for both.",
+  src: "NICE NG3 — Diabetes in pregnancy; IADPSG consensus (Metzger 2010) and WHO 2013 criteria."
+},
+{
+  id: "nglu2", topic: "glucose",
+  scenario: "At her booking visit at 9 weeks a 36-year-old (BMI 35, South Asian origin) has an HbA1c measured because of her risk factors. She has had no previous diagnosis of diabetes.",
+  labs: [["HbA1c", "52 mmol/mol", "< 48", 1], ["Fasting glucose", "7.6 mmol/L", "< 7.0 (non-pregnant diagnostic)", 1]],
+  q: "What is the most appropriate interpretation?",
+  opts: [
+    "Gestational diabetes — repeat OGTT at 24–28 weeks",
+    "Physiological change of early pregnancy",
+    "Pre-existing (probably type 2) diabetes first detected in pregnancy — needs diabetes pathway care now, not a 24–28 week OGTT",
+    "Laboratory error — HbA1c cannot be measured in pregnancy"
+  ],
+  ans: 2,
+  why: "HbA1c ≥ 48 mmol/mol (6.5%) and fasting glucose ≥ 7.0 mmol/L meet the non-pregnant diagnostic criteria for diabetes. Detected at 9 weeks, this is almost certainly pre-existing type 2 diabetes. HbA1c is not used to diagnose GDM, but a high value at booking identifies overt diabetes.",
+  diffs: [
+    "Overt diabetes: HbA1c ≥ 48 mmol/mol and fasting glucose ≥ 7.0 at first trimester — organogenesis has already occurred, so fetal anomaly risk is raised.",
+    "GDM: by definition glucose intolerance first recognised in the second half of pregnancy, diagnosed with OGTT at 24–28 weeks (or earlier if previous GDM).",
+    "Early pregnancy lowers glucose, so a raised value at 9 weeks is even less likely to be physiological."
+  ],
+  next: "Refer to the joint diabetes-antenatal clinic. Retinal assessment (within 3–4 weeks of booking and again at 28 weeks), renal function and urine ACR, and early anomaly and cardiac scans.",
+  manage: "Folic acid 5 mg daily (until 12 weeks). Stop statins and ACE inhibitors/ARBs if still taking them; metformin may continue. Aspirin 75–150 mg from 12 weeks (NICE NG133, diabetes is a high-risk factor). Insulin as required to reach the NG3 glucose targets. HbA1c target below 48 mmol/mol if safely achievable.",
+  src: "NICE NG3 — Diabetes in pregnancy; NICE NG133 — Hypertension in pregnancy (aspirin)."
+},
+{
+  id: "nglu3", topic: "glucose",
+  scenario: "A woman diagnosed with gestational diabetes at 27 weeks has been on diet and exercise for 10 days. Her glucose diary shows the pattern below.",
+  labs: [["Fasting (mean of 10 days)", "5.9 mmol/L", "< 5.3 target", 1], ["1-hour post-meal (mean)", "7.2 mmol/L", "< 7.8 target", 0], ["Estimated fetal abdominal circumference", "88th centile", "—", 0]],
+  q: "What are the NICE capillary glucose targets and what should happen next?",
+  opts: [
+    "Targets fasting 5.3, 1-hour 7.8, 2-hour 6.4 mmol/L; offer metformin because the fasting target is not met (insulin if metformin is not enough or not tolerated)",
+    "Targets fasting 7.0, 1-hour 9.0, 2-hour 8.0 mmol/L; continue diet",
+    "Targets fasting 4.0, 1-hour 6.0 mmol/L; start insulin and admit",
+    "Stop monitoring because the 1-hour readings are normal"
+  ],
+  ans: 0,
+  why: "NICE NG3 targets for diabetes in pregnancy are fasting 5.3, 1-hour post-meal 7.8 and 2-hour post-meal 6.4 mmol/L. Diet and exercise was trialled for 1–2 weeks; her fasting readings still exceed target. NG3 advises offering metformin, then insulin if targets are still missed or metformin is not tolerated or contraindicated.",
+  diffs: [
+    "Fasting glucose above 5.3 for the trial period means diet alone has failed.",
+    "A fasting level of 7.0 mmol/L or more at diagnosis, or 6.0–6.9 with macrosomia/hydramnios, is an indication to start insulin (± metformin) immediately instead of a diet trial.",
+    "Her fetal abdominal circumference at the 88th centile supports tightening control but is not yet macrosomia."
+  ],
+  next: "Start metformin (with food, titrate), keep self-monitoring, and arrange growth scans at 28–36 weeks. Fasting target reviewed weekly.",
+  manage: "Add insulin if targets are not met in 1–2 weeks. After delivery stop hypoglycaemic drugs, check a fasting plasma glucose at 6–13 weeks (or HbA1c after 13 weeks) and offer annual HbA1c thereafter.",
+  src: "NICE NG3 — Diabetes in pregnancy (glucose targets, treatment and postnatal follow-up)."
+},
+/* ---------- THYROID ---------- */
+{
+  id: "nthy1", topic: "thyroid",
+  scenario: "A 30-year-old on levothyroxine 100 µg daily for primary hypothyroidism has a positive pregnancy test and is 6 weeks pregnant. Her pre-pregnancy TSH was 1.8 mIU/L. A TSH checked now is raised.",
+  labs: [["TSH", "6.8 mIU/L", "T1 about 0.1–2.5 (local trimester-specific ranges)", 1], ["Free T4", "12 pmol/L", "12–22", 0]],
+  q: "What is the best immediate action?",
+  opts: [
+    "Increase levothyroxine by about 25–30% now (e.g. two extra tablets a week) and recheck TFTs in 4 weeks",
+    "Continue the same dose and recheck at 20 weeks",
+    "Stop levothyroxine for the first trimester",
+    "Start carbimazole"
+  ],
+  ans: 0,
+  why: "Levothyroxine requirements rise by 25–50% in pregnancy because of rising thyroxine-binding globulin, increased volume of distribution and placental deiodinase activity. Women on replacement should increase the dose as soon as pregnancy is confirmed (typically by about 25–30%) and have TFTs every 4 weeks until mid-gestation, then at least once around 26–32 weeks.",
+  diffs: [
+    "Raised TSH on an established dose in early pregnancy is the expected pattern of inadequate replacement, not new thyroid disease.",
+    "Untreated maternal hypothyroidism is linked with miscarriage, pre-eclampsia, preterm birth and impaired neurocognitive development in the child.",
+    "Stopping levothyroxine, or doing nothing until 20 weeks, leaves the fetus reliant on maternal T4 during the critical first-trimester window."
+  ],
+  next: "Titrate to a TSH in the lower half of the trimester-specific reference range (or below 2.5 mIU/L). Separate levothyroxine from iron and calcium by at least 4 hours.",
+  manage: "After delivery return to the pre-pregnancy dose and recheck TFTs at about 6 weeks postpartum.",
+  src: "RCOG Green-top Guideline No. 76 — Management of Thyroid Disorders in Pregnancy; ATA 2017 guidelines for thyroid disease in pregnancy."
+},
+{
+  id: "nthy2", topic: "thyroid",
+  scenario: "A woman at 9 weeks with severe nausea and vomiting (5 episodes a day, weight loss of 3 kg) has TFTs. She has no goitre, no eye signs and no previous thyroid disease.",
+  labs: [["TSH", "< 0.01 mIU/L", "0.1–2.5 (T1)", 1], ["Free T4", "31 pmol/L", "12–22", 1], ["TSH receptor antibodies", "Negative", "—", 0]],
+  q: "What is the most likely diagnosis and approach?",
+  opts: [
+    "Graves' disease — start carbimazole immediately",
+    "Gestational transient thyrotoxicosis — supportive care, no antithyroid drugs",
+    "Thyroid storm — urgent admission and PTU",
+    "Subacute thyroiditis — start prednisolone"
+  ],
+  ans: 1,
+  why: "High hCG in the first trimester stimulates the TSH receptor (hCG and TSH share the alpha subunit and have a similar beta subunit structure). This causes a transient suppressed TSH, sometimes with a raised free T4, in women with hyperemesis. There is no goitre, eye disease or TSH receptor antibody, and it settles by 14–18 weeks as hCG falls.",
+  diffs: [
+    "For gestational transient thyrotoxicosis: onset at the hCG peak (8–11 weeks), vomiting, normal TRAb, no goitre, spontaneous resolution.",
+    "Against Graves': negative TRAb, no goitre/ophthalmopathy and no pre-pregnancy history.",
+    "Antithyroid drugs are not indicated and carry fetal risks (carbimazole embryopathy, PTU liver toxicity)."
+  ],
+  next: "Treat hyperemesis (fluids, anti-emetics, thiamine). Repeat TFTs in 2–4 weeks; if free T4 rises further or TRAb is positive reconsider Graves' disease.",
+  manage: "Reassess TFTs after 14–18 weeks. If Graves' disease were confirmed: PTU is preferred in the first trimester (carbimazole is teratogenic), switching to carbimazole later, using the lowest dose that keeps free T4 at the upper end of normal.",
+  src: "RCOG Green-top Guideline No. 76 — Management of Thyroid Disorders in Pregnancy; RCOG Green-top Guideline No. 69 — Nausea and vomiting of pregnancy and hyperemesis gravidarum."
+},
+{
+  id: "nthy3", topic: "thyroid",
+  scenario: "A 28-year-old at 10 weeks, with a family history of autoimmune thyroid disease, has TFTs checked after a miscarriage in the previous pregnancy.",
+  labs: [["TSH", "5.8 mIU/L", "T1 upper limit about 2.5–4.0", 1], ["Free T4", "15 pmol/L", "12–22", 0], ["Anti-TPO antibodies", "Positive (high titre)", "Negative", 1]],
+  q: "Which statement about management is correct?",
+  opts: [
+    "No treatment — free T4 is normal",
+    "Subclinical hypothyroidism with positive TPO antibodies — levothyroxine is recommended",
+    "Start liothyronine (T3)",
+    "Start selenium instead of levothyroxine"
+  ],
+  ans: 1,
+  why: "A TSH above the trimester-specific upper limit with a normal free T4 is subclinical hypothyroidism. With positive anti-TPO antibodies, levothyroxine is recommended (ATA 2017), because of the higher risk of miscarriage, preterm birth and progression to overt hypothyroidism. Selenium has not shown a clinical benefit and liothyronine is not used.",
+  diffs: [
+    "TSH > upper limit + normal FT4 = subclinical hypothyroidism; TSH > upper limit + low FT4 = overt hypothyroidism (always treat).",
+    "TPO antibody positivity (present in about 10% of pregnant women) increases the risk of the thyroid failing to meet the demands of pregnancy.",
+    "If TPO-negative with TSH between the upper limit and 10 mIU/L, treatment is optional and individualised."
+  ],
+  next: "Start levothyroxine 50 µg daily (adjust to the weight and TSH). Check TFTs every 4 weeks until mid-gestation.",
+  manage: "Aim for TSH in the lower half of the trimester-specific range. Stop or halve the dose after delivery depending on the pre-pregnancy status and recheck TFTs at 6 weeks.",
+  src: "RCOG Green-top Guideline No. 76 — Management of Thyroid Disorders in Pregnancy; ATA 2017 guidelines for thyroid disease in pregnancy."
+},
+/* ---------- LIVER ---------- */
+{
+  id: "lv1", topic: "liver",
+  scenario: "A 32-year-old at 34 weeks reports severe itching of the palms and soles, worse at night. There is no rash, her blood pressure is normal and the fetus is active.",
+  labs: [["Total bile acids (non-fasting)", "112 µmol/L", "< 10", 1], ["ALT", "168 IU/L", "< 35", 1], ["AST", "124 IU/L", "< 35", 1], ["Bilirubin", "14 µmol/L", "< 21", 0], ["Platelets", "230 ×10⁹/L", "150–400", 0]],
+  q: "What does a bile acid level of this magnitude mean, and what is the best next step?",
+  opts: [
+    "Mild ICP — reassure and review at 38 weeks",
+    "Severe ICP (bile acids ≥ 100 µmol/L) — higher risk of stillbirth, so senior review and discussion of early delivery (around 35–36 weeks) are needed",
+    "HELLP syndrome — immediate delivery",
+    "Viral hepatitis — start antivirals"
+  ],
+  ans: 1,
+  why: "ICP is diagnosed by pruritus with raised bile acids or an otherwise unexplained raised ALT with no rash. RCOG GTG 43 (2022) grades ICP as mild (19–39 µmol/L), moderate (40–99) and severe (≥ 100). Stillbirth risk is significantly increased from bile acid levels ≥ 100 µmol/L, so earlier delivery is discussed with a consultant.",
+  diffs: [
+    "For ICP: night-time palmar/plantar itch, no rash, raised bile acids, normal platelets and blood pressure, normal bilirubin.",
+    "Against HELLP: normal blood pressure and platelets, no haemolysis.",
+    "Against viral hepatitis: ALT is typically over 1000 IU/L; ICP rarely exceeds 300–500."
+  ],
+  next: "Weekly bile acids and LFTs, exclude other causes (hepatitis A/B/C/E, EBV/CMV, autoimmune screen, liver ultrasound). CTG monitoring does not predict stillbirth in ICP.",
+  manage: "Ursodeoxycholic acid can be used for itch relief (PITCHES showed no reduction in stillbirth/preterm birth). Discuss timing of birth with a consultant according to bile-acid level in GTG 43. Check LFTs 10 days or more after delivery to confirm resolution. Vitamin K only if prothrombin time is prolonged.",
+  src: "RCOG Green-top Guideline No. 43 — Intrahepatic cholestasis of pregnancy (2022)."
+},
+{
+  id: "lv2", topic: "liver",
+  scenario: "A 29-year-old primigravida at 36 weeks has 3 days of malaise, vomiting and abdominal pain. BP is 118/72. She is drowsy and has a capillary glucose of 2.6 mmol/L.",
+  labs: [["ALT", "210 IU/L", "< 35", 1], ["Bilirubin", "88 µmol/L", "< 21", 1], ["Glucose", "2.6 mmol/L", "3.5–5.5", 1], ["Urate", "520 µmol/L", "< 350", 1], ["Creatinine", "142 µmol/L", "40–75", 1], ["INR", "1.8", "< 1.2", 1], ["Fibrinogen", "1.1 g/L", "> 3.5", 1], ["White cell count", "19 ×10⁹/L", "6–16", 1], ["Platelets", "104 ×10⁹/L", "150–400", 1]],
+  q: "What is the most likely diagnosis?",
+  opts: ["Acute fatty liver of pregnancy", "Intrahepatic cholestasis of pregnancy", "HELLP syndrome", "Gestational hypertension"],
+  ans: 0,
+  why: "Acute fatty liver of pregnancy (AFLP) presents in the third trimester with nausea, vomiting, abdominal pain and malaise. It is a failure of hepatic synthetic function: hypoglycaemia, coagulopathy (raised INR, low fibrinogen), high urate, renal impairment, leucocytosis, with a moderate rise in ALT (typically 300–500 IU/L or lower). Blood pressure may be normal. The Swansea criteria (≥ 6 of 14 features) support the diagnosis.",
+  diffs: [
+    "For AFLP: hypoglycaemia, coagulopathy out of proportion to platelet count, high urate and creatinine, encephalopathy.",
+    "Against ICP: ICP gives itching, not vomiting, and does not cause synthetic failure.",
+    "Against HELLP: HELLP shows haemolysis (high LDH, schistocytes) with markedly low platelets and usually hypertension; coagulopathy and hypoglycaemia are less typical."
+  ],
+  next: "Treat as an obstetric emergency with senior obstetric, anaesthetic, hepatology and critical-care input. Correct glucose with IV dextrose, check ammonia, lactate and a film for haemolysis.",
+  manage: "Stabilise (glucose, FFP/cryoprecipitate/vitamin K as needed) and deliver once the mother is stable, with caesarean birth if the fetus is compromised or the cervix is unfavourable. Monitor in HDU/ICU; liver function usually recovers after birth. Counsel that fetal long-chain fatty acid oxidation disorders (LCHAD) can be associated.",
+  src: "Swansea criteria (Ch'ng 2002); RCOG Green-top Guideline No. 43 — Intrahepatic cholestasis of pregnancy (differential diagnosis)."
+},
+/* ---------- RENAL / PROTEINURIA ---------- */
+{
+  id: "rn1", topic: "renal",
+  scenario: "A woman at 28 weeks has BP readings of 152/98 mmHg on two occasions 4 hours apart. Dipstick shows 2+ protein. A spot urine protein:creatinine ratio (PCR) is sent.",
+  labs: [["Urine PCR", "46 mg/mmol", "< 30", 1], ["Platelets", "210 ×10⁹/L", "150–400", 0], ["ALT", "22 IU/L", "< 35", 0], ["Creatinine", "58 µmol/L", "40–75", 0]],
+  q: "What is the significance of the urine PCR?",
+  opts: [
+    "A PCR of 30 mg/mmol or above is significant proteinuria, confirming pre-eclampsia; repeating quantification is not needed",
+    "PCR is only valid on a 24-hour collection",
+    "PCR above 8 mg/mmol is significant (that is the albumin:creatinine threshold)",
+    "Proteinuria is not required to diagnose pre-eclampsia, so the result is irrelevant"
+  ],
+  ans: 0,
+  why: "NICE NG133 defines significant proteinuria as a PCR ≥ 30 mg/mmol (or ACR ≥ 8 mg/mmol). The level of proteinuria does not predict maternal or fetal outcomes in pre-eclampsia, so repeat quantification is not recommended once the diagnosis is made. Note that pre-eclampsia can also be diagnosed without proteinuria if new hypertension is accompanied by another organ dysfunction (raised creatinine, liver involvement, low platelets, neurological features or uteroplacental dysfunction).",
+  diffs: [
+    "PCR ≥ 30 mg/mmol is equivalent to about 300 mg/24 hours of protein.",
+    "ACR threshold is 8 mg/mmol — a different test with a different cut-off.",
+    "ISSHP and NICE agree that proteinuria is not mandatory for the diagnosis, but its presence makes it certain."
+  ],
+  next: "Admit/assess according to BP, symptoms and bloods (FBC, creatinine, LFTs). Begin labetalol as first-line antihypertensive (nifedipine second line). Consider a PlGF-based test if unsure about the diagnosis.",
+  manage: "Aim for BP of 135/85 or below. Four-hourly BP initially if admitted. Delivery planning at 37 weeks for pre-eclampsia that does not otherwise require earlier birth. Postnatal BP follow-up until normal.",
+  src: "NICE NG133 — Hypertension in pregnancy: diagnosis and management."
+},
+{
+  id: "rn2", topic: "renal",
+  scenario: "A woman at 31 weeks presents with headaches and BP 142/92 mmHg. Urinalysis is negative for protein and her bloods are normal. The clinician is unsure whether this is pre-eclampsia. A PlGF test (Triage PlGF) is done.",
+  labs: [["PlGF (Triage)", "245 pg/mL", "≥ 100 normal; 12–99 low; < 12 very low", 0], ["ALT", "18 IU/L", "< 35", 0], ["Platelets", "260 ×10⁹/L", "150–400", 0], ["Creatinine", "55 µmol/L", "40–75", 0]],
+  q: "How should this PlGF result be used?",
+  opts: [
+    "Pre-eclampsia is highly likely — deliver now",
+    "Normal PlGF (≥ 100 pg/mL) makes pre-eclampsia unlikely in the short term (about 1–2 weeks); continue routine hypertension care and re-test if the clinical picture changes",
+    "PlGF replaces BP monitoring, so discharge her",
+    "Repeat PlGF daily"
+  ],
+  ans: 1,
+  why: "NICE DG49 supports PlGF-based testing between 20 weeks and 34+6 weeks of pregnancy in women with suspected pre-eclampsia. With the Triage PlGF test, a value of 100 pg/mL or more is normal and makes pre-eclampsia unlikely (pre-eclampsia is unlikely over the next 1–2 weeks; the interval is assay-specific). Values of 12–99 are low and 'rule-in with risk' and < 12 are very low and highly suggest placental dysfunction and imminent need for review.",
+  diffs: [
+    "Normal PlGF: a high negative predictive value — pre-eclampsia is unlikely in the short term.",
+    "Low PlGF (12–99 pg/mL): pre-eclampsia is likely; closer monitoring and a senior plan.",
+    "A negative PlGF does not mean she can ignore symptoms — if she develops new features, re-test and reassess."
+  ],
+  next: "Treat as gestational hypertension (monitor BP, urine, bloods) and arrange fetal growth assessment. Re-test PlGF if symptoms, BP or bloods worsen.",
+  manage: "Use the test as an addition to, not a replacement for, clinical assessment (NICE DG49). Remember that the Elecsys sFlt-1/PlGF ratio of 38 or below similarly rules out pre-eclampsia in the short term.",
+  src: "NICE DG49 — PlGF-based testing to help diagnose suspected pre-eclampsia; NICE NG133."
+},
+{
+  id: "rn3", topic: "renal",
+  scenario: "A previously well 24-year-old at 20 weeks has routine bloods. The result is reported as 'within normal limits' by the laboratory's non-pregnant reference range.",
+  labs: [["Creatinine", "88 µmol/L", "45–90 (non-pregnant lab range)", 0], ["Urea", "6.2 mmol/L", "2.5–7.8", 0], ["Urine dipstick", "Negative", "—", 0]],
+  q: "What is the correct interpretation?",
+  opts: [
+    "Normal — the laboratory has reported it as normal",
+    "Abnormal for pregnancy — GFR rises by about 50%, so creatinine usually falls to about 40–70 µmol/L; 88 suggests significant renal impairment needing investigation",
+    "Pre-eclampsia",
+    "Dehydration — encourage oral fluids and ignore"
+  ],
+  ans: 1,
+  why: "Renal blood flow and GFR rise by about 50% in pregnancy, so creatinine and urea fall (creatinine is typically 40–70 µmol/L, urea 2–4.5 mmol/L). A creatinine of 88 µmol/L sits within non-pregnant limits but is high for 20 weeks. It suggests a significant reduction in GFR, and kidney disease, obstruction, pyelonephritis or early pre-eclampsia need to be considered.",
+  diffs: [
+    "Pregnancy-adjusted reasoning: a 'normal' non-pregnant creatinine can be a 50% loss of GFR.",
+    "Pre-eclampsia raises creatinine (≥ 90 µmol/L is an organ-dysfunction criterion) but also needs hypertension after 20 weeks.",
+    "eGFR equations (MDRD/CKD-EPI) are not validated in pregnancy — do not use them."
+  ],
+  next: "Repeat creatinine, urine PCR/ACR, MSU, renal ultrasound for hydronephrosis beyond the expected physiological dilatation, and BP review. Refer to nephrology if it is persistent or rising.",
+  manage: "Review nephrotoxic drugs. Treat UTI/pyelonephritis if present. Early involvement of renal obstetric medicine for CKD, with baseline growth scans and uterine artery Doppler as indicated.",
+  src: "NICE NG133; NICE NG201; Davison — renal physiology in pregnancy (Williams Obstetrics)."
+},
+/* ---------- INFECTION ---------- */
+{
+  id: "if1", topic: "infection",
+  scenario: "A 27-year-old attends booking at 9 weeks. Antenatal screening shows she is HBsAg positive. She is asymptomatic, ALT is normal and HBeAg is negative.",
+  labs: [["HBsAg", "Positive", "Negative", 1], ["HBeAg", "Negative", "Negative", 0], ["HBV DNA", "2,500 IU/mL", "—", 1], ["ALT", "24 IU/L", "< 35", 0]],
+  q: "Which action is essential for the baby regardless of maternal viral load?",
+  opts: [
+    "Elective caesarean section",
+    "Hepatitis B vaccination of the baby within 24 hours of birth (with HBIG added for higher-risk mothers, e.g. HBeAg positive or high viral load), then the full vaccine schedule and testing at 12 months",
+    "Avoid breastfeeding",
+    "Give the baby oral antivirals for 6 weeks"
+  ],
+  ans: 1,
+  why: "Mother-to-child transmission is largely preventable. All babies born to HBsAg-positive mothers get a monovalent hepatitis B vaccine at birth (within 24 hours) and complete the schedule; HBIG is added if the mother is HBeAg positive or has a high viral load or acute infection. Breastfeeding is not contraindicated and caesarean section does not reduce transmission.",
+  diffs: [
+    "Highest risk of transmission: HBeAg positive or HBV DNA ≥ 200,000 IU/mL (≈ 10⁶ copies/mL) — consider maternal tenofovir from 24–28 weeks on specialist advice.",
+    "Her low viral load (2,500 IU/mL) places her in the lower-risk group, but vaccination at birth is still essential.",
+    "Mode of delivery should follow obstetric indications only."
+  ],
+  next: "Refer to hepatology/specialist, repeat HBV DNA and LFTs, test for hepatitis D, HIV and HCV co-infection, and offer household contact vaccination. Follow local notification and health-protection pathways.",
+  manage: "Inform the neonatal team before birth, and arrange the baby's vaccination schedule and testing at 12 months. Postnatal hepatology follow-up. Avoid unnecessary invasive fetal procedures where viral load is high.",
+  src: "NICE NG201; UK Health Security Agency — Hepatitis B antenatal screening and newborn immunisation guidance; EASL hepatitis B guidelines."
+},
+{
+  id: "if2", topic: "infection",
+  scenario: "At booking a 33-year-old, who has never been treated for syphilis, has a positive screening test.",
+  labs: [["Treponemal EIA (IgG/IgM)", "Positive", "Negative", 1], ["TPPA", "Positive", "Negative", 1], ["RPR titre", "1:16", "Negative", 1]],
+  q: "What is the most appropriate management?",
+  opts: [
+    "Likely a false positive — repeat in 4 weeks",
+    "Probable active syphilis — same-day referral to GUM/ID, penicillin treatment, partner notification and neonatal planning",
+    "Treat only at 28 weeks to protect the fetus from drug exposure",
+    "Reassure: syphilis cannot cross the placenta before 20 weeks"
+  ],
+  ans: 1,
+  why: "A positive EIA confirmed by a second treponemal test (TPPA) and a raised RPR titre of 1:16 supports active infection (a high or rising RPR indicates disease activity). Untreated syphilis is transmitted to the fetus throughout pregnancy and causes stillbirth, preterm birth and congenital syphilis. Penicillin is the only recommended treatment in pregnancy and should be given promptly.",
+  diffs: [
+    "A treponemal EIA that is positive with a negative RPR/TPPA suggests a false positive or old treated infection.",
+    "A positive TPPA with a high RPR (≥ 1:8) means active or recently acquired disease.",
+    "Previously treated syphilis shows a stable low RPR titre ('serofast') and a documented treatment history."
+  ],
+  next: "Refer to GUM, take a full history (previous treatment, partner), complete STI screen including HIV, and notify partner(s).",
+  manage: "Benzathine penicillin G per BASHH (a second dose one week after the first is commonly given in pregnancy), with Jarisch-Herxheimer reaction counselling. Monitor RPR titres monthly, fetal growth/anomaly scans, and neonatal assessment at birth.",
+  src: "BASHH — Syphilis in pregnancy (positive blood test leaflet); NICE NG201; UK NSC antenatal infection screening."
+},
+{
+  id: "if3", topic: "infection",
+  scenario: "A woman at 11 weeks had contact with a child with a rash and is anxious about toxoplasmosis. Serology is sent to a reference laboratory.",
+  labs: [["Toxoplasma IgM", "Positive", "Negative", 1], ["Toxoplasma IgG", "Positive", "Negative", 1], ["IgG avidity", "High", "—", 0]],
+  q: "How should this be interpreted?",
+  opts: [
+    "Recent primary infection in pregnancy — start spiramycin",
+    "High-avidity IgG indicates the infection was acquired more than about 4 months ago, i.e. before conception — no fetal risk, but confirm with the reference laboratory",
+    "Seronegative — reassure",
+    "Terminate pregnancy"
+  ],
+  ans: 1,
+  why: "IgM can persist for a year or more, so a positive IgM alone does not date the infection. High-avidity IgG indicates that the infection was acquired at least 3–5 months earlier (kit-dependent). At 11 weeks, high avidity means infection occurred before conception, so fetal risk is negligible. Low avidity cannot prove recent infection either, because it can persist for many months.",
+  diffs: [
+    "High avidity: infection older than roughly 4 months — excludes infection within the pregnancy if testing is done in the first 16–20 weeks.",
+    "Low or borderline avidity: cannot exclude recent infection — repeat paired sera and refer to fetal medicine.",
+    "IgG-negative / IgM-negative: susceptible; give hygiene advice and consider repeat testing if exposure continues."
+  ],
+  next: "Reference laboratory confirmation, document in notes, give general food hygiene advice. UK does not screen routinely for toxoplasma.",
+  manage: "If primary infection in pregnancy is confirmed: spiramycin to reduce transmission until fetal infection is excluded or confirmed; amniotic fluid PCR from 18 weeks and 4 weeks after maternal infection; pyrimethamine-sulfadiazine with folinic acid if fetal infection is confirmed (specialist advice).",
+  src: "RCOG Scientific Impact Paper No. 54 — Toxoplasmosis in pregnancy; UK Standards for Microbiology Investigations."
+},
+{
+  id: "if4", topic: "infection",
+  scenario: "A 26-year-old nursery worker has a viral-type illness at 14 weeks. CMV serology is sent.",
+  labs: [["CMV IgM", "Positive", "Negative", 1], ["CMV IgG", "Positive", "Negative", 1], ["CMV IgG avidity", "Low", "High (past infection)", 1]],
+  q: "What does the combination suggest?",
+  opts: [
+    "Past infection long before pregnancy",
+    "Recent primary CMV infection (low avidity) — refer to fetal medicine for counselling and diagnostic work-up",
+    "Vaccine response",
+    "Laboratory error in all cases"
+  ],
+  ans: 1,
+  why: "CMV IgM positive with IgG positive and low-avidity IgG suggests primary infection within the last 3 months. Primary maternal infection carries about a 30–40% risk of vertical transmission; fetal sequelae depend on gestation of infection. Maternal reinfection or reactivation gives high avidity.",
+  diffs: [
+    "Low avidity + IgM: primary infection recently.",
+    "High avidity + IgG: infection earlier (more than 3 months ago) — transmission risk is much lower.",
+    "IgM alone can be a false positive or reflect non-primary infection."
+  ],
+  next: "Fetal medicine referral; detailed ultrasound for markers (ventriculomegaly, periventricular calcification, growth restriction); amniocentesis for CMV PCR at 21+ weeks and at least 6–8 weeks after maternal infection.",
+  manage: "Counsel on prognosis (symptomatic congenital CMV is more likely with infection in the first trimester). Antiviral treatment such as high-dose valaciclovir is off-label and offered only within specialist care. Neonatal paediatric/audiology follow-up. Hygiene advice for future pregnancies.",
+  src: "UK Health Security Agency CMV guidance; specialist fetal medicine advice."
+},
+/* ---------- ANTIBODIES ---------- */
+{
+  id: "ab1", topic: "antibodies",
+  scenario: "An RhD-negative woman received routine antenatal anti-D prophylaxis at 28 weeks. At 31 weeks a repeat antibody screen shows anti-D at a low level. She has no previous sensitising events and no previous pregnancy.",
+  labs: [["Antibody screen", "Anti-D detected", "Negative", 1], ["Anti-D quantification", "0.4 IU/mL", "—", 1]],
+  q: "What is the most likely explanation?",
+  opts: [
+    "Active sensitisation — refer to fetal medicine",
+    "Passive anti-D from prophylaxis three weeks earlier",
+    "Anti-Kell",
+    "Laboratory error — ignore all further antibody screens"
+  ],
+  ans: 1,
+  why: "Prophylactic anti-D immunoglobulin is detectable passively for weeks to months. In a woman with no previous sensitisation who received RAADP, a low level (usually under 1 IU/mL) shortly after dosing represents passive anti-D. The laboratory should be told when anti-D was given so that a low level is interpreted correctly.",
+  diffs: [
+    "Passive anti-D: temporal link to prophylaxis, low and declining titre.",
+    "Immune anti-D: rising titre, previous sensitising events, higher quantification (≥ 4 IU/mL moderate risk, ≥ 15 IU/mL high risk).",
+    "Important: she must still receive the correct prophylaxis after delivery if the baby is RhD positive."
+  ],
+  next: "Record the dose and date. Inform the transfusion laboratory. Repeat quantification if the level rises or a new sensitising event occurs.",
+  manage: "If the level is not falling as expected for a passive antibody, or exceeds 1 IU/mL, treat as possible sensitisation and manage per GTG 65 (serial quantification, fetal medicine).",
+  src: "RCOG Green-top Guideline No. 22 — Use of anti-D immunoglobulin for Rh D prophylaxis; RCOG Green-top Guideline No. 65 — Red cell antibodies in pregnancy."
+},
+{
+  id: "ab2", topic: "antibodies",
+  scenario: "A 34-year-old G3P2 RhD-negative woman had a previous baby needing intrauterine transfusion. At 22 weeks her antibody quantification is reported.",
+  labs: [["Anti-D quantification", "18 IU/mL", "< 4 low; 4–15 moderate; > 15 high risk", 1], ["Partner RhD genotype", "Heterozygous (D/d)", "—", 1]],
+  q: "What is the most appropriate management?",
+  opts: [
+    "Repeat in 4 weeks only",
+    "Refer urgently to fetal medicine for MCA Doppler surveillance and consideration of fetal RhD testing/intrauterine transfusion",
+    "Give anti-D immunoglobulin now",
+    "Induce labour at 28 weeks"
+  ],
+  ans: 1,
+  why: "Anti-D levels above 15 IU/mL carry a high risk of severe haemolytic disease of the fetus and newborn, particularly with a previous affected pregnancy. She needs fetal medicine care: middle cerebral artery peak systolic velocity (MCA-PSV) Doppler every 1–2 weeks (≥ 1.5 MoM suggests significant anaemia), fetal RHD genotyping (cell-free DNA) if the partner is heterozygous, and intrauterine transfusion if indicated.",
+  diffs: [
+    "Quantification thresholds apply to anti-D; for other antibodies (anti-c, anti-K) different thresholds apply.",
+    "Anti-D immunoglobulin is only prophylactic — it does not treat established sensitisation.",
+    "Paternal heterozygosity: 50% of fetuses are RhD-negative, so non-invasive fetal RHD testing can avoid unnecessary surveillance."
+  ],
+  next: "Fetal medicine within days; fetal RHD cell-free DNA; MCA Doppler schedule; plan delivery at a unit with neonatal intensive care.",
+  manage: "Aim for delivery by 37–38 weeks if no intervention needed; intrauterine transfusion when MCA-PSV above 1.5 MoM or fetal hydrops develops. Neonatal bilirubin and Hb surveillance.",
+  src: "RCOG Green-top Guideline No. 65 — The management of women with red cell antibodies during pregnancy (archived, check current version)."
+},
+{
+  id: "ab3", topic: "antibodies",
+  scenario: "At booking, a 30-year-old has a positive antibody screen. The lab identifies anti-Kell (anti-K) at a titre of 8. Her partner is Kell-positive.",
+  labs: [["Antibody identification", "Anti-K (Kell)", "None", 1], ["Titre", "1:8", "—", 1], ["Hb", "118 g/L", "> 110", 0]],
+  q: "What is the correct approach?",
+  opts: [
+    "Titre 1:8 is low, so routine care",
+    "Urgent fetal medicine referral — Kell antibodies can cause severe fetal anaemia at low titres, and titres/bilirubin are unreliable (Kell suppresses erythropoiesis)",
+    "Give anti-D immunoglobulin",
+    "Repeat in 6 months"
+  ],
+  ans: 1,
+  why: "Anti-K haemolytic disease behaves differently: Kell antigen is expressed on early erythroid precursors, so antibodies suppress erythropoiesis rather than just causing haemolysis. Severe fetal anaemia can occur at low titres and amniotic fluid bilirubin or maternal titre does not predict severity reliably. Any anti-K in a woman with a Kell-positive (or unknown) partner needs fetal medicine care.",
+  diffs: [
+    "Anti-D and anti-c: quantification (IU/mL) guides surveillance.",
+    "Anti-K: titre of 32 or more is considered critical, but disease can occur below this — paternal and fetal typing matters most.",
+    "Anti-Lewis and anti-I are IgM and do not cause HDFN."
+  ],
+  next: "Check partner's Kell phenotype/genotype and fetal KEL genotype by cell-free DNA. If the fetus is K-positive, begin MCA-PSV Doppler monitoring.",
+  manage: "Intrauterine transfusion if anaemia is detected. Plan delivery in a unit with neonatal expertise. Provide Kell-negative blood if she needs transfusion in future.",
+  src: "RCOG Green-top Guideline No. 65 — Red cell antibodies in pregnancy; BSH guideline on blood grouping and antibody testing in pregnancy."
+},
+{
+  id: "ab4", topic: "antibodies",
+  scenario: "An 18-week woman has a positive antibody screen. The laboratory identifies anti-Lewis (anti-Lea) only. She is RhD positive and has never been transfused.",
+  labs: [["Antibody identification", "Anti-Lewis (Le a)", "None", 1], ["Direct antiglobulin test", "Negative", "Negative", 0]],
+  q: "What is the clinical significance?",
+  opts: [
+    "High risk of severe HDFN — fetal medicine referral",
+    "Usually clinically insignificant for HDFN — Lewis antibodies are mostly IgM, and Lewis antigens are not developed on fetal red cells",
+    "She needs anti-D immunoglobulin",
+    "She must never be transfused"
+  ],
+  ans: 1,
+  why: "Lewis antigens are plasma antigens adsorbed on red cells and are poorly developed in the fetus and neonate; the antibodies are usually IgM and do not cross the placenta. They are not a cause of clinically significant HDFN. Other antibodies, such as anti-I and anti-P1, behave similarly. The transfusion laboratory should still note the finding for crossmatching.",
+  diffs: [
+    "Significant antibodies: anti-D, c, E, K, Fy(a), and Jk(a) (IgG, cross the placenta).",
+    "Insignificant: Lewis, I, P1 (IgM, no fetal antigen expression).",
+    "A negative DAT in the infant supports the absence of antibody-mediated haemolysis."
+  ],
+  next: "Record the antibody; repeat the routine screen at 28 weeks. Let the blood bank know for crossmatching.",
+  manage: "No fetal surveillance needed for this antibody alone. Check that no additional significant antibody is hidden by repeating the antibody identification at 28 weeks.",
+  src: "RCOG Green-top Guideline No. 65 — Red cell antibodies in pregnancy; BSH guidelines on pre-transfusion testing."
+},
+/* ---------- SERIAL hCG ---------- */
+{
+  id: "hc1", topic: "serial",
+  scenario: "A woman at about 5 weeks has mild pelvic pain and a pregnancy of unknown location on transvaginal scan. Serum hCG is 1,200 IU/L. Forty-eight hours later it is 1,500 IU/L. She is stable.",
+  labs: [["hCG at 0 h", "1,200 IU/L", "—", 0], ["hCG at 48 h", "1,500 IU/L", "—", 0], ["Change over 48 h", "+25%", "Rise of 63% or more suggests a viable intrauterine pregnancy (NG126)", 1]],
+  q: "What does the rise in hCG indicate?",
+  opts: [
+    "Normal viable intrauterine pregnancy",
+    "Suboptimal rise (< 63%) — ectopic pregnancy must be excluded; urgent senior/EPAU review and further monitoring",
+    "Complete miscarriage",
+    "Molar pregnancy"
+  ],
+  ans: 1,
+  why: "In a pregnancy of unknown location, NICE NG126 uses the 48-hour change in serum hCG: a rise of 63% or more is more likely a viable intrauterine pregnancy, a fall of 50% or more suggests a failing pregnancy, and a rise below 63% (or fall less than 50%) means an ectopic pregnancy cannot be excluded. Her 25% rise is inadequate, so she needs senior review, repeat scan and safety-netting.",
+  diffs: [
+    "Rise ≥ 63% in 48 hours: likely viable IUP — repeat scan in 7–14 days to confirm location.",
+    "Fall ≥ 50%: likely failing PUL (resolving) — urine pregnancy test after 14 days.",
+    "Between these (a slow rise or plateau) — treat as possible ectopic pregnancy until proven otherwise."
+  ],
+  next: "Review by a senior in the early pregnancy unit, repeat hCG at 48 hours, and repeat TVUS. Provide clear return advice (worsening pain, bleeding, shoulder-tip pain, collapse).",
+  manage: "Manage as per NG126: expectant for stable ectopic with falling hCG < 1,500 IU/L, methotrexate if hCG 1,500–5,000 IU/L and criteria met, and surgery where hCG > 5,000 IU/L, rupture or heartbeat. Avoid acting on a single hCG value.",
+  src: "NICE NG126 — Ectopic pregnancy and miscarriage; RCOG Green-top Guideline No. 21 — Ectopic pregnancy."
+},
+{
+  id: "hc2", topic: "serial",
+  scenario: "Following methotrexate for a tubal ectopic pregnancy (hCG 3,200 IU/L at presentation) she has day-4 hCG 3,350 IU/L and day-7 hCG 3,100 IU/L.",
+  labs: [["hCG day 1", "3,200 IU/L", "—", 0], ["hCG day 4", "3,350 IU/L", "—", 0], ["hCG day 7", "3,100 IU/L", "A fall of ≥ 15% between day 4 and 7 is required", 1], ["Fall from day 4 to day 7", "7.5%", "≥ 15%", 1]],
+  q: "What is the next step?",
+  opts: [
+    "Discharge as treatment successful",
+    "Give a second dose of methotrexate because the fall is less than 15% between day 4 and day 7",
+    "Proceed to salpingectomy only",
+    "Stop all follow-up"
+  ],
+  ans: 1,
+  why: "After single-dose methotrexate, hCG is measured on days 4 and 7. If the fall between day 4 and day 7 is less than 15%, a second dose is given (or surgery if she is unstable, or there are other concerns). A rise in hCG on day 4 is common and does not indicate failure. Weekly hCG is then measured until it is undetectable.",
+  diffs: [
+    "Day 4 rise is expected (trophoblast cell lysis).",
+    "Fall ≥ 15% day 4 to 7: continue weekly hCG until < 15 IU/L.",
+    "Need for surgery: rupture, rising pain, haemodynamic instability, or hCG that is not falling after two doses."
+  ],
+  next: "Second methotrexate dose, recheck LFTs, renal function and FBC before dosing. Review contraindications. Safety-netting is essential.",
+  manage: "Advise: avoid folic acid-containing supplements and NSAIDs, no alcohol, avoid pregnancy for 3 months after methotrexate, and attend weekly follow-up until hCG is negative.",
+  src: "NICE NG126 — Ectopic pregnancy and miscarriage (methotrexate monitoring); RCOG Green-top Guideline No. 21."
+},
+/* ---------- HAEMOGLOBINOPATHY ---------- */
+{
+  id: "hb1", topic: "haemoglobinopathy",
+  scenario: "A 25-year-old of Greek Cypriot origin at 9 weeks has a microcytosis. She feels well. Her partner's ancestry is also Mediterranean.",
+  labs: [["Hb", "104 g/L", "> 110 (T1)", 1], ["MCV", "64 fL", "80–100", 1], ["RBC count", "5.8 ×10¹²/L", "3.8–4.8", 1], ["Ferritin", "88 µg/L", "> 30", 0], ["HbA2 (HPLC)", "5.2%", "2.0–3.3%", 1]],
+  q: "What is the diagnosis and the most important next step?",
+  opts: [
+    "Iron deficiency — start oral iron",
+    "Beta-thalassaemia trait — offer partner testing immediately because of the risk of a baby with beta-thalassaemia major, and time-sensitive prenatal diagnosis",
+    "Alpha-thalassaemia trait — no action",
+    "Anaemia of chronic disease"
+  ],
+  ans: 1,
+  why: "Microcytosis with a high red cell count, a normal or high ferritin and an HbA2 above 3.5% is beta-thalassaemia trait. If her partner is also a carrier (beta-thal trait, HbS, HbE, HbC, δβ), each pregnancy has a 25% chance of a baby with a major haemoglobinopathy. Partner testing needs to be done quickly so that prenatal diagnosis (CVS from about 11–12 weeks) can be offered.",
+  diffs: [
+    "Beta-thalassaemia trait: high HbA2 (> 3.5%), high RBC count, low MCV with normal ferritin (Mentzer index MCV/RBC < 13).",
+    "Iron deficiency: low ferritin, low HbA2 (iron deficiency can lower HbA2 and mask thalassaemia trait).",
+    "Alpha-thalassaemia trait: normal HbA2 and normal ferritin — needs DNA analysis."
+  ],
+  next: "Same-week partner testing (FBC, HPLC) and genetic counselling. NHS Sickle Cell and Thalassaemia Screening programme target: completed by 10 weeks and results within the time-frame to offer CVS before 12 weeks.",
+  manage: "Give folic acid 5 mg if she has a haemolytic anaemia or high-risk status; do not give iron without iron deficiency. If both carriers, offer prenatal diagnosis and discuss options; baby's neonatal screening for haemoglobinopathy is routine.",
+  src: "NHS Sickle Cell and Thalassaemia Screening Programme; RCOG Green-top Guideline No. 66 — Beta thalassaemia in pregnancy (archived); BSH guidance."
+},
+{
+  id: "hb2", topic: "haemoglobinopathy",
+  scenario: "A 22-year-old of West African origin has a booking haemoglobinopathy screen. She is well, with no history of sickle crises.",
+  labs: [["Hb", "118 g/L", "> 110", 0], ["HPLC: HbA", "58%", "> 95%", 1], ["HPLC: HbS", "38%", "0%", 1], ["HbF", "< 1%", "< 1%", 0]],
+  q: "What is the correct interpretation and action?",
+  opts: [
+    "Sickle cell disease — urgent haematology admission",
+    "Sickle cell trait (HbAS) — offer partner testing; advise hydration, early UTI screening; no special obstetric intervention for the trait itself",
+    "Thalassaemia major",
+    "Normal result"
+  ],
+  ans: 1,
+  why: "HbA with HbS at about 35–40% is sickle cell trait. Trait carriers are usually asymptomatic. The major concern is reproductive: if her partner carries HbS, HbC, beta-thalassaemia or another variant, the baby has a 25% chance of a significant haemoglobinopathy. UTIs and asymptomatic bacteriuria are more frequent, so a urine culture is advised each trimester.",
+  diffs: [
+    "HbAS (HbS < 50%): trait.",
+    "HbSS (HbS > 80%, no HbA): sickle cell disease needing specialist care.",
+    "HbS/β-thal compound: HbS and microcytosis with raised HbA2/HbF."
+  ],
+  next: "Offer partner testing and genetic counselling. If the partner is a carrier, prenatal diagnosis (CVS) is discussed.",
+  manage: "No routine iron or aspirin for trait alone; treat anaemia only if iron deficient. Encourage hydration and avoid hypoxia; inform anaesthetists. Newborn screening reports carrier status.",
+  src: "NHS Sickle Cell and Thalassaemia Screening Programme; RCOG Green-top Guideline No. 61 — Sickle cell disease in pregnancy (archived)."
+},
+{
+  id: "hb3", topic: "haemoglobinopathy",
+  scenario: "A 28-year-old woman of Southeast Asian origin is microcytic but not iron deficient, and HPLC shows a normal HbA2.",
+  labs: [["Hb", "106 g/L", "> 110", 1], ["MCV", "66 fL", "80–100", 1], ["MCH", "21 pg", "27–32", 1], ["Ferritin", "70 µg/L", "> 30", 0], ["HbA2", "2.4%", "2.0–3.3%", 0]],
+  q: "What is the most likely explanation and next step?",
+  opts: [
+    "Iron deficiency — IV iron",
+    "Alpha-thalassaemia trait (or silent carrier) is possible — request DNA analysis for alpha-globin deletions and test the partner, because alpha-0 deletions risk Hb Bart's hydrops",
+    "Beta-thalassaemia trait",
+    "Hb E disease"
+  ],
+  ans: 1,
+  why: "Microcytic hypochromic indices with a normal ferritin and a normal HbA2 cannot be explained by iron deficiency or beta-thalassaemia trait. Alpha-thalassaemia trait is not detected by routine HPLC and requires alpha-globin gene analysis. The key risk is the alpha-0 deletion (--/): if both parents carry it, a fetus can have Hb Bart's hydrops fetalis, which is fatal and endangers the mother (pre-eclampsia, haemorrhage).",
+  diffs: [
+    "Alpha-thal: normal HbA2, normal ferritin, high RBC count, family origin from SE Asia, Mediterranean, Middle East or Africa.",
+    "Beta-thal: HbA2 > 3.5%.",
+    "Coexisting iron deficiency can lower the HbA2 and hide beta-thalassaemia — always correct iron deficiency and repeat."
+  ],
+  next: "Alpha-globin gene analysis and partner testing. Refer to the haemoglobinopathy counsellor.",
+  manage: "If both parents carry alpha-0 thalassaemia, early referral to fetal medicine for prenatal diagnosis and consideration of options. Folic acid 400 µg/day.",
+  src: "NHS Sickle Cell and Thalassaemia Screening Programme — laboratory handbook; BSH guidance on haemoglobinopathy testing."
+},
+/* ---------- PRE-ANALYTICAL ---------- */
+{
+  id: "pa1", topic: "preanalytical",
+  scenario: "A well 24-year-old at 16 weeks has routine bloods from a difficult venepuncture. The laboratory flags the sample as haemolysed. The result for potassium is reported as very high. She has a normal ECG and is asymptomatic.",
+  labs: [["Potassium", "7.4 mmol/L", "3.5–5.0", 1], ["Haemolysis index", "High", "Low", 1], ["Creatinine", "52 µmol/L", "40–75", 0], ["ECG", "Normal sinus rhythm", "—", 0]],
+  q: "What is the right response?",
+  opts: [
+    "Give IV calcium gluconate and insulin-dextrose immediately",
+    "Suspect pseudohyperkalaemia from in-vitro haemolysis: repeat the sample (ideally a free-flowing venepuncture, processed promptly) before treating",
+    "Start dialysis",
+    "Start oral potassium binders for 3 months"
+  ],
+  ans: 1,
+  why: "Haemolysis releases intracellular potassium (about 20-fold higher than plasma), falsely raising the measured K⁺ and also LDH and AST. An asymptomatic woman with normal renal function and a normal ECG is very likely to have pseudohyperkalaemia. Treat the patient, not the number: repeat the test urgently, and treat only if confirmed or if there are ECG changes.",
+  diffs: [
+    "True hyperkalaemia: ECG changes (peaked T waves, wide QRS), renal failure, drugs (ACEi, heparin, trimethoprim).",
+    "Pseudohyperkalaemia: haemolysis, prolonged tourniquet/fist clenching, delayed processing, EDTA contamination (high K, low Ca/Mg, low ALP), marked thrombocytosis or leucocytosis.",
+    "Contamination from EDTA tubes drawn before serum/heparin tubes (wrong order of draw)."
+  ],
+  next: "Repeat K⁺ with an ECG if any doubt exists. Draw by a free-flowing venepuncture with correct order of draw and minimal tourniquet time.",
+  manage: "Treat hyperkalaemia only when confirmed or ECG changes are present (calcium gluconate 10 mL of 10% IV, insulin-dextrose, salbutamol). Record the cause in the notes.",
+  src: "UK Kidney Association clinical practice guideline — Treatment of acute hyperkalaemia; Association for Clinical Biochemistry (ACB) pre-analytical guidance."
+},
+{
+  id: "pa2", topic: "preanalytical",
+  scenario: "At a routine 28-week check, the FBC from an automated analyser shows a markedly low platelet count. She is well, has no bruising and normal BP, and her previous count was 210 ×10⁹/L.",
+  labs: [["Platelets (EDTA, automated)", "38 ×10⁹/L", "150–400", 1], ["Hb", "112 g/L", "> 105", 0], ["Blood film comment", "Platelet clumps seen", "—", 1]],
+  q: "What is the likely explanation and action?",
+  opts: [
+    "Severe ITP — start prednisolone",
+    "EDTA-dependent pseudothrombocytopenia (platelet clumping) — repeat the platelet count in a citrate or heparin tube and check the film",
+    "HELLP syndrome",
+    "Gestational thrombocytopenia"
+  ],
+  ans: 1,
+  why: "Platelet clumping in EDTA tubes causes the analyser to count clumps as single cells or leucocytes, giving a spuriously low count. The clue is a film showing platelet clumps in a well patient with a normal previous count. Repeating in a citrate tube (correcting for the dilution) gives the true value and avoids unnecessary investigations and treatment.",
+  diffs: [
+    "Pseudothrombocytopenia: asymptomatic, clumps on film, normal in citrate.",
+    "Gestational thrombocytopenia: mild (typically > 100), gradually falling later in pregnancy, no film clumps.",
+    "ITP/HELLP: true low platelet count that persists on a repeat in another anticoagulant."
+  ],
+  next: "Request a film review, repeat the count in a citrate sample, and check BP and urine. Avoid unnecessary delivery planning on a spurious count.",
+  manage: "Document the pseudothrombocytopenia on the record so the label is not repeated at labour (epidural decisions depend on a real platelet count).",
+  src: "BSH guideline on investigation and management of thrombocytopenia in pregnancy; ICSH recommendations on pseudothrombocytopenia."
+},
+/* ---------- PLACENTAL / SCREENING BIOCHEMISTRY ---------- */
+{
+  id: "nplc1", topic: "placental",
+  scenario: "A 34-year-old has first-trimester combined screening at 12 weeks. Chromosomal risk is low, but the PAPP-A is very low.",
+  labs: [["NT", "1.4 mm", "< 3.5", 0], ["Free β-hCG", "0.9 MoM", "0.5–2.0", 0], ["PAPP-A", "0.28 MoM", "> 0.4", 1], ["Combined trisomy 21 risk", "1 in 6,200", "Lower chance (< 1 in 150)", 0]],
+  q: "What is the significance of the low PAPP-A?",
+  opts: [
+    "Trisomy 21 is confirmed",
+    "Low PAPP-A is associated with higher risk of placental complications (fetal growth restriction, pre-eclampsia, preterm birth, stillbirth); consider additional growth surveillance",
+    "No clinical relevance",
+    "Offer amniocentesis"
+  ],
+  ans: 1,
+  why: "PAPP-A is a placental protein; levels below about 0.4 MoM are associated with placental insufficiency and adverse outcomes: SGA/FGR, pre-eclampsia, preterm birth and stillbirth. It does not change her low chromosomal risk. Practice varies, but serial growth scans from about 28 weeks are commonly arranged. NICE aspirin criteria are risk-factor based, so a low PAPP-A alone is not an NG133 indication for aspirin.",
+  diffs: [
+    "Low PAPP-A with a normal NT and β-hCG: placental biochemical marker, not a chromosomal signal.",
+    "Trisomy 21: raised β-hCG, low PAPP-A, increased NT.",
+    "Trisomy 18/13: low β-hCG and low PAPP-A (increased NT in T18)."
+  ],
+  next: "Record the finding, optimise risk factors, and plan growth ultrasound with uterine artery Doppler per local protocol.",
+  manage: "RCOG GTG 31 recognises low PAPP-A as a risk marker for SGA; manage per local FGR pathway. Aspirin only if she meets NG133 criteria for other reasons.",
+  src: "RCOG Green-top Guideline No. 31 — SGA and growth-restricted fetus; NHS Fetal Anomaly Screening Programme; NICE NG133."
+},
+{
+  id: "nplc2", topic: "placental",
+  scenario: "A woman at 17 weeks has a quadruple test. The dates were based on her last menstrual period and she has had no early scan.",
+  labs: [["AFP", "3.4 MoM", "0.5–2.5", 1], ["Total hCG", "1.1 MoM", "0.5–2.0", 0], ["uE3", "0.9 MoM", "0.5–2.0", 0], ["Inhibin A", "1.0 MoM", "0.5–2.0", 0]],
+  q: "What is the right next step?",
+  opts: [
+    "Immediate amniocentesis",
+    "Check gestational age and plurality by ultrasound, then a detailed scan for neural tube defect or abdominal wall defect; offer amniocentesis only if indicated",
+    "Reassure — AFP is a Down's marker",
+    "Repeat the quad test next week"
+  ],
+  ans: 1,
+  why: "Raised maternal serum AFP (> 2.5 MoM) is associated with open neural tube defects, abdominal wall defects (gastroschisis, exomphalos), multiple pregnancy, underestimated gestation, fetal demise and some placental disorders. The first step is to confirm dates and number of fetuses by ultrasound; then arrange a detailed anomaly scan. Low AFP is the finding associated with Down's syndrome.",
+  diffs: [
+    "Common benign cause: wrong dates — a later gestation gives a lower expected AFP for the actual gestation.",
+    "High AFP and normal anomaly scan: increased risk of later placental complications (FGR, pre-eclampsia, preterm birth).",
+    "Low AFP with high hCG: Down's syndrome pattern."
+  ],
+  next: "Ultrasound for gestation, plurality and fetal anatomy; consider amniocentesis (AFP and acetylcholinesterase) only in selected cases if the scan is inconclusive.",
+  manage: "Serial growth scans if unexplained persistent elevation. Counsel on the importance of the detailed 18–20 week anomaly scan.",
+  src: "NHS Fetal Anomaly Screening Programme (FASP) handbook; NICE NG201."
+},
+/* ---------- COAGULATION / BLEEDING / DRUG MONITORING ---------- */
+{
+  id: "cg1", topic: "coagulation",
+  scenario: "A woman has a postpartum haemorrhage with 1.8 L of ongoing blood loss after a vaginal delivery. Uterotonics are given, tranexamic acid has been administered and the major haemorrhage protocol is activated.",
+  labs: [["Hb", "74 g/L", "> 100", 1], ["Platelets", "98 ×10⁹/L", "150–400", 1], ["PT / INR", "1.3", "< 1.2", 1], ["Clauss fibrinogen", "1.4 g/L", "> 2.0 in PPH", 1], ["Lactate", "3.8 mmol/L", "< 2", 1]],
+  q: "Which result most strongly predicts progression to severe haemorrhage and needs correcting first?",
+  opts: [
+    "The platelet count",
+    "A fibrinogen below 2 g/L — replace with cryoprecipitate or fibrinogen concentrate (and keep it above 2 g/L)",
+    "The haemoglobin only",
+    "The INR only"
+  ],
+  ans: 1,
+  why: "Fibrinogen falls early and disproportionately in obstetric haemorrhage. A fibrinogen below 2 g/L in established PPH is a strong predictor of progression to severe bleeding, and RCOG GTG 52 advises replacing it (cryoprecipitate or fibrinogen concentrate), with FFP if PT/APTT exceed 1.5× normal and platelets if below 50 ×10⁹/L. Don't wait for the Clauss result if bleeding is ongoing and a point-of-care test is not available.",
+  diffs: [
+    "Fibrinogen < 2 g/L: high positive predictive value for severe PPH; replace early.",
+    "Platelets 98 are adequate now but fall with large-volume bleeding; transfuse platelets if < 50 with ongoing bleeding.",
+    "INR/APTT: replace with FFP only if > 1.5× normal."
+  ],
+  next: "Continue the PPH algorithm: source control, repeat FBC and coagulation every 30–60 minutes, warm the patient, and use cell salvage where appropriate.",
+  manage: "Ensure group and save/crossmatch is current; give blood early under the MHP. Give a second dose of tranexamic acid 1 g IV if bleeding continues after 30 min. Consider ROTEM/TEG to guide replacement.",
+  src: "RCOG Green-top Guideline No. 52 — Prevention and management of postpartum haemorrhage; RCOG Green-top Guideline No. 47 — Blood transfusion in obstetrics."
+},
+{
+  id: "cg2", topic: "coagulation",
+  scenario: "A 118 kg woman at 20 weeks is on enoxaparin 1 mg/kg (120 mg) twice daily for a DVT. A peak anti-Xa level is taken 3 hours after the third dose.",
+  labs: [["Peak anti-Xa (3 h post-dose)", "1.4 IU/mL", "0.6–1.0 (twice-daily therapeutic)", 1], ["Creatinine", "58 µmol/L", "40–75", 0], ["Platelets", "250 ×10⁹/L", "150–400", 0]],
+  q: "What should be done?",
+  opts: [
+    "Increase the dose",
+    "Reduce the dose and recheck the peak level — the level is above the therapeutic range",
+    "Stop LMWH altogether",
+    "Switch to warfarin"
+  ],
+  ans: 1,
+  why: "For twice-daily therapeutic LMWH, the peak anti-Xa level 3–4 hours post-dose is aimed at 0.6–1.0 IU/mL (1.0–2.0 for once daily). Levels are not routinely monitored but can be considered at extremes of weight, with renal impairment, or recurrent VTE. A level of 1.4 is supratherapeutic and carries a higher bleeding risk, particularly around delivery and neuraxial anaesthesia.",
+  diffs: [
+    "Low level: consider non-adherence, underdosing, or increased volume of distribution.",
+    "High level: renal impairment or overdosing — reduce the dose.",
+    "Warfarin is contraindicated in pregnancy (embryopathy and fetal haemorrhage)."
+  ],
+  next: "Reduce the dose (about 20%), repeat the peak anti-Xa after 3 doses, and check renal function.",
+  manage: "Delivery planning: stop therapeutic LMWH at least 24 hours before induction/caesarean/neuraxial block (12 hours for prophylactic dose), and discuss with obstetric anaesthesia and haematology. Restart 4 hours after delivery/catheter removal.",
+  src: "RCOG Green-top Guideline No. 37b — Thrombosis and embolism during pregnancy and the puerperium: acute management."
+},
+{
+  id: "cg3", topic: "coagulation",
+  scenario: "At 24 weeks a woman with a family history of DVT has a thrombophilia screen sent. The report suggests protein S deficiency.",
+  labs: [["Free protein S", "28%", "55–125 non-pregnant", 1], ["Protein C", "92%", "70–140", 0], ["Antithrombin", "98%", "80–120", 0]],
+  q: "What is the correct interpretation?",
+  opts: [
+    "Confirmed inherited protein S deficiency — start therapeutic LMWH",
+    "Protein S falls physiologically in pregnancy, so the result is unreliable — do not label her; repeat at least 6 weeks after delivery and off anticoagulant therapy if needed",
+    "Antiphospholipid syndrome",
+    "Factor V Leiden"
+  ],
+  ans: 1,
+  why: "Total and free protein S levels fall in normal pregnancy (down to 30–40% free protein S), so protein S deficiency cannot be reliably diagnosed during pregnancy. Protein C and antithrombin remain stable. Testing is only useful if it changes management and, preferably, is done outside pregnancy and not while on anticoagulants. Genetic tests (factor V Leiden, prothrombin G20210A) are unaffected by pregnancy.",
+  diffs: [
+    "Protein S: falls in pregnancy — unreliable.",
+    "APC resistance (functional): acquired decrease in pregnancy; use the factor V Leiden genotype instead.",
+    "Antiphospholipid antibodies must be persistently positive on two occasions at least 12 weeks apart and are best interpreted away from heparin (lupus anticoagulant)."
+  ],
+  next: "Risk-assess for VTE using the RCOG GTG 37a score, and arrange thromboprophylaxis based on family history and other factors, not on this single result.",
+  manage: "Genotyping for FVL/prothrombin gene variants is valid in pregnancy. Testing for antiphospholipid antibodies is indicated in recurrent miscarriage and late fetal loss.",
+  src: "RCOG Green-top Guideline No. 37a — Reducing the risk of thrombosis and embolism; NICE NG158 — VTE diagnosis, management and thrombophilia testing; RCOG Green-top Guideline No. 17."
+},
+{
+  id: "cg4", topic: "coagulation",
+  scenario: "At 29 weeks a woman presents with pleuritic chest pain and a heart rate of 108. She has no leg symptoms. A D-dimer is sent in the emergency department.",
+  labs: [["D-dimer", "1.1 µg/mL FEU", "< 0.5 (non-pregnant cut-off)", 1], ["Oxygen saturation", "96% on air", "> 95%", 0]],
+  q: "How should the D-dimer be used?",
+  opts: [
+    "A positive D-dimer confirms PE — start treatment",
+    "D-dimer rises physiologically through pregnancy and is not a reliable rule-out test; proceed to imaging (CXR/ECG then CTPA or V/Q) while starting LMWH empirically if suspicion is high",
+    "D-dimer excludes PE as it is below 2.0",
+    "Repeat the D-dimer next week"
+  ],
+  ans: 1,
+  why: "D-dimer rises steadily in pregnancy and exceeds the non-pregnant cut-off in most women by the third trimester, so a positive result has poor specificity. A negative result still has a possible role in pregnancy-adapted algorithms (e.g. the pregnancy-adapted YEARS algorithm), but RCOG GTG 37b advises imaging when VTE is clinically suspected and does not recommend D-dimer testing. LMWH should be started while awaiting imaging unless contraindicated.",
+  diffs: [
+    "Normal pregnancy: D-dimer T1 up to about 0.95, T2 up to about 1.3, T3 up to about 1.7 µg/mL.",
+    "A positive value does not differentiate PE from physiology, pre-eclampsia, abruption, or recent surgery.",
+    "A pregnancy-specific rule-out strategy (compression ultrasound + CXR + V/Q or CTPA) is preferred."
+  ],
+  next: "ECG, CXR, leg compression ultrasound if leg signs; V/Q or CTPA per local policy (low fetal radiation either way). Start LMWH empirically.",
+  manage: "Therapeutic LMWH throughout pregnancy and for at least 6 weeks postpartum (minimum 3 months total). Delivery planning with haematology and anaesthesia.",
+  src: "RCOG Green-top Guideline No. 37b — Thrombosis and embolism: acute management; Artemis pregnancy-adapted YEARS algorithm (van der Pol, NEJM 2019)."
+},
+{
+  id: "cg5", topic: "emergency",
+  scenario: "A woman with severe pre-eclampsia at 31 weeks is on a magnesium sulfate infusion (4 g load, then 1 g/hour) after a creatinine of 160 µmol/L. Four hours later she is drowsy.",
+  labs: [["Respiratory rate", "8 /min", "≥ 12", 1], ["Patellar reflexes", "Absent", "Present", 1], ["Urine output", "10 mL/h", "≥ 25–30 mL/h", 1], ["Serum magnesium", "4.6 mmol/L", "Therapeutic 2.0–3.5", 1], ["Creatinine", "160 µmol/L", "40–75", 1]],
+  q: "What should be done immediately?",
+  opts: [
+    "Increase the infusion rate",
+    "Stop the magnesium infusion, give calcium gluconate 1 g (10 mL of 10%) IV slowly, and support airway and breathing",
+    "Give naloxone",
+    "Continue and review in 4 hours"
+  ],
+  ans: 1,
+  why: "Magnesium is cleared by the kidneys, and oliguria or a high creatinine leads to accumulation. Loss of patellar reflexes appears at about 3.5–5 mmol/L, respiratory depression at about 5–6.5 mmol/L and cardiac arrest at higher levels. Calcium gluconate 1 g IV is the antidote, along with stopping the infusion and supporting breathing and circulation.",
+  diffs: [
+    "Therapeutic range is about 2.0–3.5 mmol/L (4–7 mEq/L); routine level monitoring is not required unless there is renal impairment or toxicity is suspected.",
+    "Clinical monitoring (reflexes, respiratory rate, urine output, SpO₂) is the trigger for action, not the level alone.",
+    "In renal impairment, reduce the maintenance infusion (e.g. 0.5 g/h) and check levels."
+  ],
+  next: "Airway/ventilation support, calcium gluconate, urgent repeat level and creatinine, continuous monitoring and review of seizure prophylaxis need.",
+  manage: "Once recovered, restart at a reduced rate according to levels and urine output with senior review. Continue seizure prophylaxis for 24 hours after birth or last seizure.",
+  src: "RCOG Green-top Guideline No. 10a — Severe pre-eclampsia/eclampsia (archived); NICE NG133 (magnesium sulfate)."
+},
+{
+  id: "cg6", topic: "coagulation",
+  scenario: "A 30-week woman presents with a painful, tense abdomen, vaginal bleeding and fetal bradycardia after a fall. She is peripherally shut down.",
+  labs: [["Fibrinogen", "0.9 g/L", "> 3.5 (term range 3.7–6.2)", 1], ["Platelets", "62 ×10⁹/L", "150–400", 1], ["PT", "21 s", "11–15", 1], ["APTT", "58 s", "25–38", 1], ["D-dimer", "> 20 µg/mL", "—", 1]],
+  q: "Which diagnosis and action are correct?",
+  opts: [
+    "Isolated gestational thrombocytopenia",
+    "Placental abruption with consumptive coagulopathy (DIC) — resuscitate with blood products, give tranexamic acid and deliver urgently",
+    "Immune thrombocytopenia — IV immunoglobulin",
+    "Pre-eclampsia only"
+  ],
+  ans: 1,
+  why: "Placental abruption releases thromboplastin into the maternal circulation causing DIC, shown by a very low fibrinogen, low platelets and prolonged PT/APTT. D-dimer is too high to be informative in pregnancy. The mainstay is treating the cause: resuscitation (O-negative/group-specific blood, FFP, cryoprecipitate, platelets), early tranexamic acid and expedited delivery.",
+  diffs: [
+    "DIC: low fibrinogen, low platelets, long PT/APTT — fibrinogen is the earliest and most sensitive marker in obstetric DIC.",
+    "ITP and gestational thrombocytopenia: normal coagulation.",
+    "Other causes of obstetric DIC: amniotic fluid embolism, sepsis, HELLP, retained dead fetus, PPH."
+  ],
+  next: "Activate the major haemorrhage protocol, two large-bore IV lines, crossmatch 4–6 units, and call the consultant obstetrician, anaesthetist and haematologist.",
+  manage: "Aim: fibrinogen > 2 g/L, platelets > 50, PT/APTT < 1.5× normal. Deliver as the clinical situation dictates, avoid epidural/spinal, and arrange HDU/ICU care.",
+  src: "RCOG Green-top Guideline No. 63 — Antepartum haemorrhage; RCOG Green-top Guideline No. 52; RCOG Green-top Guideline No. 47."
+},
+/* ---------- BLOOD FILM / MAHA ---------- */
+{
+  id: "bf1", topic: "platelets",
+  scenario: "A 27-year-old at 30 weeks presents with confusion, headache and fever. BP is 118/72 and urine dipstick is negative. A blood film is requested urgently.",
+  labs: [["Platelets", "14 ×10⁹/L", "150–400", 1], ["Hb", "82 g/L", "> 105", 1], ["Film", "Many schistocytes", "None", 1], ["LDH", "1,900 IU/L", "< 250", 1], ["ALT", "38 IU/L", "< 35", 0], ["PT / fibrinogen", "Normal", "Normal", 0], ["Creatinine", "122 µmol/L", "40–75", 1], ["ADAMTS13 activity", "Sent, awaited", "> 50%", 0]],
+  q: "Which is the most likely diagnosis and the most important immediate action?",
+  opts: [
+    "HELLP syndrome — deliver today",
+    "Thrombotic thrombocytopenic purpura — urgent haematology review and plasma exchange (do not wait for ADAMTS13)",
+    "Gestational thrombocytopenia",
+    "Acute fatty liver of pregnancy"
+  ],
+  ans: 1,
+  why: "The pentad of microangiopathic haemolytic anaemia (schistocytes, high LDH), severe thrombocytopenia, neurological features and renal involvement, with a normal blood pressure, normal coagulation and near-normal ALT, points to TTP rather than HELLP. TTP is caused by severe ADAMTS13 deficiency (< 10%) and carries high mortality if untreated. Plasma exchange and steroids should start immediately on clinical suspicion.",
+  diffs: [
+    "TTP: severe thrombocytopenia (often < 30), neuro features, minimal coagulopathy, normal BP, ADAMTS13 < 10%; does not improve with delivery.",
+    "HELLP: hypertension and proteinuria usual, raised ALT/AST, resolves 48–72 h after delivery.",
+    "aHUS: predominant renal failure, often postpartum, complement dysregulation; treated with eculizumab.",
+    "AFLP: hypoglycaemia, coagulopathy, raised urate."
+  ],
+  next: "Urgent haematology: plasma exchange, steroids, send ADAMTS13 before treatment, avoid platelet transfusion unless life-threatening bleeding, and consider caplacizumab per haematology.",
+  manage: "Daily FBC, LDH and creatinine. Fetal monitoring. Early multidisciplinary planning for delivery. After remission, relapse risk is high in future pregnancies and needs pre-pregnancy counselling.",
+  src: "BSH guidelines on the diagnosis and management of thrombotic microangiopathies (TTP); RCOG/BSH guidance on thrombocytopenia in pregnancy."
+},
+/* ---------- ANAEMIA / IRON ---------- */
+{
+  id: "ir1", topic: "anaemia",
+  scenario: "A 70 kg woman at 31 weeks has symptomatic anaemia. She could not tolerate oral iron (two different preparations) and her Hb has fallen despite compliance.",
+  labs: [["Hb", "78 g/L", "> 105", 1], ["MCV", "72 fL", "80–100", 1], ["Ferritin", "6 µg/L", "> 30", 1]],
+  q: "What is the best option and what is the approximate total iron requirement by the Ganzoni formula (target Hb 110 g/L)?",
+  opts: [
+    "Continue oral iron; deficit about 300 mg",
+    "Intravenous iron in the second/third trimester; total iron requirement ≈ 1,040 mg (70 kg × [110 − 78] × 0.24 + 500 mg stores)",
+    "Blood transfusion; deficit about 5 units",
+    "IV iron is contraindicated in pregnancy"
+  ],
+  ans: 1,
+  why: "BSH 2019 recommends IV iron from the second trimester when oral iron is not tolerated, not absorbed, or has not worked, or when the woman is close to term and Hb is low. The Ganzoni formula estimates iron deficit: weight (kg) × (target Hb − actual Hb, g/L) × 0.24 + 500 mg for stores. 70 × 32 × 0.24 = 538 + 500 = about 1,038 mg. Many products allow 1,000 mg in a single visit (ferric carboxymaltose or iron isomaltoside, per SmPC), or a split dose.",
+  diffs: [
+    "IV iron is avoided in the first trimester, but is safe and effective in the second and third trimesters.",
+    "Transfusion is reserved for symptomatic/severe anaemia or near delivery with very low Hb (usually < 70 g/L) where time does not allow iron.",
+    "Check serum phosphate if repeated ferric carboxymaltose is given (hypophosphataemia)."
+  ],
+  next: "Confirm no previous hypersensitivity, give IV iron in a setting with resuscitation facilities, and monitor for reactions. Recheck FBC at 2–4 weeks and ferritin after at least 4 weeks (ferritin rises acutely after infusion).",
+  manage: "Plan delivery in a consultant unit if Hb remains low; continue oral iron after infusion if tolerated; give active management of third stage and plan postpartum Hb check.",
+  src: "British Society for Haematology — UK guideline on the management of iron deficiency in pregnancy (2019); NICE NG201."
+},
+/* ---------- PRE-PROCEDURE ---------- */
+{
+  id: "pp1", topic: "infection",
+  scenario: "An RhD-negative woman, 40 years old, is booked for amniocentesis at 16 weeks because of a high-chance NIPT result. Her booking bloods are available.",
+  labs: [["Blood group", "O RhD negative", "—", 1], ["Antibody screen", "Negative", "Negative", 0], ["HIV / HBsAg / HCV", "All negative", "Negative", 0], ["Hb", "121 g/L", "> 105", 0]],
+  q: "Which laboratory-related step is required around the procedure?",
+  opts: [
+    "No further action — antibody screen is negative",
+    "Give anti-D immunoglobulin (at least 250 IU before 20 weeks, 500 IU thereafter) within 72 hours of the procedure",
+    "Anti-D is unnecessary before 20 weeks",
+    "Repeat the antibody screen only after delivery"
+  ],
+  ans: 1,
+  why: "Invasive prenatal tests are sensitising events in RhD-negative women who are not already sensitised. Anti-D immunoglobulin should be given within 72 hours of the procedure (at least 250 IU if < 20 weeks, 500 IU if ≥ 20 weeks, according to local product doses). Documented HIV, hepatitis B and hepatitis C status are also needed beforehand, because maternal viral load influences vertical transmission risk through the needle.",
+  diffs: [
+    "Before the procedure: confirm gestation, viability, number of fetuses, placental site; consent; check maternal infection status; and blood group/antibodies.",
+    "After the procedure: anti-D within 72 hours for RhD-negative non-sensitised women.",
+    "If the woman is HIV/HBV positive with detectable viral load, invasive testing is delayed until viral load is controlled where possible."
+  ],
+  next: "Document the result of blood group, anti-D given and batch number; counsel on miscarriage risk (about 0.1–0.3% above background).",
+  manage: "The same principle applies to cerclage and other intrauterine procedures: infection markers (FBC, CRP, MSU, swabs) and blood group/antibody status are checked beforehand; in emergency cerclage exclude intrauterine infection.",
+  src: "RCOG Green-top Guideline No. 8 — Amniocentesis and chorionic villus sampling; RCOG Green-top Guideline No. 22 — Anti-D immunoglobulin; RCOG Green-top Guideline No. 75 — Cervical cerclage."
+},
+/* ---------- EMERGENCY LAB QUIZ ---------- */
+{
+  id: "em1", topic: "emergency",
+  scenario: "A woman in labour with acute kidney injury after a haemorrhage collapses. Her ECG shows peaked T waves and a widened QRS.",
+  labs: [["Potassium (non-haemolysed)", "7.2 mmol/L", "3.5–5.0", 1], ["Creatinine", "210 µmol/L", "40–75", 1], ["pH", "7.28", "7.40–7.47", 1]],
+  q: "What is the first drug to give?",
+  opts: ["IV insulin and dextrose", "IV calcium gluconate 10 mL of 10% (cardiac membrane stabilisation) over 2–5 minutes", "Salbutamol nebulisers", "Oral calcium resonium"],
+  ans: 1,
+  why: "With life-threatening hyperkalaemia and ECG changes, the first step is IV calcium to stabilise the myocardium. It does not lower potassium, so it must be followed by insulin-glucose, nebulised salbutamol and treatment of the cause (stopping potassium-raising drugs, relieving obstruction, dialysis if refractory).",
+  diffs: [
+    "Calcium: protects the heart within minutes, lasts 30–60 minutes.",
+    "Insulin 10 units with 25 g glucose and salbutamol shift potassium into cells.",
+    "Resins and loop diuretics remove potassium more slowly."
+  ],
+  next: "Continuous ECG monitoring, repeat K⁺ and glucose within 1 hour, and urgent renal opinion.",
+  manage: "Repeat the calcium dose if ECG changes persist after 5–10 minutes. Stop potassium-raising drugs (ACE inhibitors, NSAIDs, trimethoprim, heparin) if relevant.",
+  src: "UK Kidney Association — Clinical practice guideline: treatment of acute hyperkalaemia in adults."
+},
+{
+  id: "em2", topic: "emergency",
+  scenario: "A woman being induced at term on an oxytocin infusion in 5% dextrose (high volume, over 14 hours) has a seizure. Her BP is normal.",
+  labs: [["Sodium", "116 mmol/L", "130–140 in pregnancy", 1], ["Plasma osmolality", "240 mOsm/kg", "275–295 (lower in pregnancy)", 1], ["Glucose", "6.1 mmol/L", "3.5–7", 0]],
+  q: "What is the most likely cause and the correct immediate treatment?",
+  opts: [
+    "Eclampsia — give magnesium sulfate only",
+    "Oxytocin-related water intoxication (hyponatraemia) — stop the infusion, treat seizures with 3% hypertonic saline, and correct sodium slowly",
+    "Hypoglycaemia — give dextrose",
+    "Pseudohyponatraemia from hyperlipidaemia"
+  ],
+  ans: 1,
+  why: "Oxytocin has an antidiuretic effect, and when given in large volumes of hypotonic fluid (such as 5% dextrose) it causes dilutional hyponatraemia. Seizures with sodium around 116 mmol/L and a normal BP should be managed as symptomatic hyponatraemia: stop the oxytocin and give 3% hypertonic saline in small boluses, aiming to raise sodium by 4–6 mmol/L to stop seizures. Overcorrection (> 8–10 mmol/L in 24 hours) risks osmotic demyelination.",
+  diffs: [
+    "Eclampsia requires hypertension (usually) and proteinuria; here BP is normal and the sodium is critically low.",
+    "Oxytocin should be given in concentrated, isotonic solutions (e.g. 0.9% saline) in a restricted volume.",
+    "Hyponatraemia correction: aim 4–6 mmol/L increase initially, then ≤ 10 mmol/L in 24 hours."
+  ],
+  next: "ABC, stop oxytocin, 3% saline per protocol with frequent sodium checks (every 1–2 hours), and senior/ICU review.",
+  manage: "Fluid restriction once stable. Reconsider induction method and complete delivery safely. Document an incident report on infusion fluid and volume.",
+  src: "RCOG/NICE intrapartum guidance on oxytocin use; Society for Endocrinology guidance on hyponatraemia."
+},
+{
+  id: "em3", topic: "emergency",
+  scenario: "A 26-year-old with type 1 diabetes at 24 weeks presents with vomiting and abdominal pain after an infection. She has a high respiratory rate.",
+  labs: [["Glucose", "12.1 mmol/L", "—", 1], ["Capillary ketones", "5.4 mmol/L", "< 0.6", 1], ["pH", "7.12", "7.40–7.47", 1], ["Bicarbonate", "7 mmol/L", "18–22 (pregnant)", 1]],
+  q: "Which statement about DKA in pregnancy is correct?",
+  opts: [
+    "DKA does not occur at glucose below 14 mmol/L",
+    "DKA can occur at lower glucose levels in pregnancy (euglycaemic DKA); treat with IV fluids and a fixed-rate IV insulin infusion with fetal and maternal monitoring",
+    "Subcutaneous insulin alone is sufficient",
+    "Stop all insulin until the pH normalises"
+  ],
+  ans: 1,
+  why: "Pregnancy lowers bicarbonate buffer capacity (compensated respiratory alkalosis), so DKA develops faster and at lower glucose than in non-pregnant adults. Ketones ≥ 3 mmol/L with acidosis (pH < 7.3, bicarbonate < 15) is DKA regardless of glucose. Treatment: IV fluids, fixed-rate insulin infusion with potassium and dextrose as needed, treat the trigger, and give fetal monitoring (fetal compromise improves with maternal stabilisation).",
+  diffs: [
+    "DKA: ketones ≥ 3 mmol/L or ketonuria ++, acidosis (pH < 7.3 or bicarbonate < 15).",
+    "Normal pregnant bicarbonate is already low (18–22), so be alert for lower thresholds.",
+    "Fetal CTG abnormalities should not prompt immediate delivery — stabilise the mother first."
+  ],
+  next: "HDU/ICU level care, hourly ketones and glucose, potassium replacement and VTE prophylaxis. Look for infection, missed insulin or pump failure.",
+  manage: "Fixed-rate IV insulin infusion (0.1 units/kg/h), add 10% dextrose when glucose is < 14 mmol/L, and continue until ketones < 0.6 and pH > 7.3. Transition to subcutaneous insulin with diabetes team input.",
+  src: "NICE NG3 — Diabetes in pregnancy; Joint British Diabetes Societies guideline on the management of diabetic ketoacidosis."
+}
+];
+
+/* ===== LIBRARY (reference sections) ===== */
+var LIBGROUPS = [
+  ["all", "All"], ["ranges", "Reference ranges"], ["diabetes", "Glucose & diabetes"], ["thyroid", "Thyroid"], ["liver", "Liver"],
+  ["haem", "Haematology"], ["bp", "Hypertension & kidney"], ["infect", "Infection"], ["abs", "Antibodies & screening"],
+  ["early", "Early pregnancy"], ["bleed", "Bleeding & thrombosis"], ["acute", "Emergencies & drugs"], ["practical", "Practical"]
+];
+var LIB = [
+{
+  id: "ranges", group: "ranges", title: "Reference ranges: non-pregnant vs pregnant, by trimester",
+  intro: "Typical values from published pregnancy physiology data. Laboratories differ, so use your local trimester-specific ranges when they exist. Arrows show the direction of change in pregnancy.",
+  blocks: [
+    { type: "table", head: ["Test", "Non-pregnant", "T1", "T2", "T3", "Change"], rows: [
+      ["Haemoglobin (g/L)", "120–150", "≥ 110", "≥ 105", "≥ 105", "↓ (dilution)"],
+      ["MCV (fL)", "80–100", "slightly ↑", "↑ about 2–4", "↑ about 2–4", "↑"],
+      ["White cells (×10⁹/L)", "4–11", "6–14", "6–15", "6–17", "↑ (up to ~25–30 in labour)"],
+      ["Platelets (×10⁹/L)", "150–400", "150–400", "150–400", "slightly ↓ (≥ 100 usual)", "↓ mild"],
+      ["Fibrinogen (g/L)", "2–4", "2.4–5.1", "2.9–5.3", "3.7–6.2", "↑↑"],
+      ["Ferritin (µg/L)", "15–150", "falls", "falls", "lowest", "↓ (iron deficiency if < 30)"],
+      ["Creatinine (µmol/L)", "45–90", "about 40–75", "about 35–65", "about 40–73", "↓ (GFR up ~50%)"],
+      ["Urea (mmol/L)", "2.5–6.5", "2.0–4.5", "2.0–4.5", "2.0–4.5", "↓"],
+      ["Urate (µmol/L)", "150–350", "120–250", "140–290", "185–375", "↓ then ↑ to term"],
+      ["Sodium (mmol/L)", "135–145", "about 4–5 lower", "same", "same", "↓ (osmoregulation reset)"],
+      ["Bicarbonate (mmol/L)", "22–29", "18–22", "18–22", "18–22", "↓ (respiratory alkalosis)"],
+      ["pCO₂ (kPa)", "4.7–6.0", "about 4.0", "about 4.0", "about 4.0", "↓"],
+      ["Albumin (g/L)", "35–50", "31–50", "26–45", "23–42", "↓"],
+      ["ALT / AST (IU/L)", "< 35", "same", "same", "same", "no change (rise is abnormal)"],
+      ["ALP (IU/L)", "30–130", "↑ slightly", "↑", "up to 2–4×", "↑ (placental)"],
+      ["Bile acids (µmol/L)", "< 10", "< 10", "< 10", "< 10", "no change (≥ 19 is ICP-range)"],
+      ["TSH (mIU/L)", "0.4–4.0", "0.1–2.5", "0.2–3.0", "0.3–3.0", "↓ in T1 (hCG effect)"],
+      ["Total T4", "—", "↑ 1.5×", "↑ 1.5×", "↑ 1.5×", "↑ (TBG)"],
+      ["Fasting glucose (mmol/L)", "3.5–5.5", "lower", "lower", "lower", "↓ about 0.5–1"],
+      ["D-dimer (µg/mL FEU)", "< 0.5", "up to ~0.95", "up to ~1.3", "up to ~1.7", "↑↑ (not a rule-out test)"],
+      ["Urine protein (mg/24 h)", "< 150", "< 300", "< 300", "< 300", "↑ (PCR < 30 mg/mmol normal)"]
+    ], note: "Sources: Abbassi-Ghanavati et al, Obstet Gynecol 2009 (pregnancy reference ranges); BSH 2019 (Hb thresholds); ATA 2017 (TSH); NICE NG133 (proteinuria). Treat figures as typical, not as local reference limits." }
+  ],
+  pearls: ["A creatinine of 80+ µmol/L that looks normal for a non-pregnant woman is already abnormal in pregnancy.", "ALP is placental in the third trimester, so a raised ALP with normal GGT is not liver disease.", "ESR is raised in normal pregnancy and is not useful."],
+  gl: ["ng201", "ng133"]
+},
+{
+  id: "creat", group: "bp", title: "Creatinine and uric acid in pregnancy",
+  intro: "GFR rises by about 50% from early pregnancy, so creatinine, urea and (until the third trimester) uric acid fall.",
+  blocks: [
+    { type: "table", head: ["Question", "Answer"], rows: [
+      ["Normal creatinine in pregnancy", "About 40–70 µmol/L. Above about 77 µmol/L is abnormal and deserves investigation."],
+      ["Why a 'normal' non-pregnant result worries us", "88 µmol/L at 20 weeks may mean GFR is already about half of expected."],
+      ["Creatinine in severe pre-eclampsia", "≥ 90 µmol/L (or doubling) counts as organ dysfunction (ISSHP/NICE)."],
+      ["eGFR equations", "MDRD and CKD-EPI are not valid in pregnancy. Use the creatinine value and clinical context; consider 24-hour creatinine clearance only for specific questions."],
+      ["Uric acid trend", "Lower in T1–T2 because of increased clearance; rises to about non-pregnant levels at term."],
+      ["Uric acid in pre-eclampsia", "Raised above gestation-specific range and correlates with severity, but it is not a diagnostic criterion and does not decide management on its own."],
+      ["Other causes of raised urate", "AFLP, HELLP, renal impairment, diuretics, dehydration and multiple pregnancy."]
+    ] }
+  ],
+  pearls: ["Trimethoprim raises creatinine by blocking tubular secretion without changing the true GFR."],
+  gl: ["ng133"]
+},
+{
+  id: "gdm", group: "diabetes", title: "GDM diagnostic criteria: NICE NG3 vs IADPSG/WHO 2013",
+  intro: "All use a 75 g OGTT after an overnight fast (8–14 hours). The thresholds are different, which is why the same OGTT can be negative by NICE and positive by IADPSG/WHO.",
+  blocks: [
+    { type: "table", head: ["", "NICE NG3 (UK)", "IADPSG / WHO 2013"], rows: [
+      ["Fasting", "≥ 5.6 mmol/L", "≥ 5.1 mmol/L"],
+      ["1 hour", "not used", "≥ 10.0 mmol/L"],
+      ["2 hour", "≥ 7.8 mmol/L", "≥ 8.5 mmol/L"],
+      ["Rule", "Any one value", "Any one value"],
+      ["Overt diabetes (WHO)", "Fasting ≥ 7.0 or 2-h ≥ 11.1; HbA1c ≥ 48 mmol/mol", "Same"]
+    ] },
+    { type: "list", items: [
+      "Who is tested (NG3): BMI > 30, previous macrosomic baby (≥ 4.5 kg), previous GDM, first-degree relative with diabetes, or family origin with high prevalence (South Asian, Black Caribbean, Middle Eastern).",
+      "When: 24–28 weeks. Previous GDM: self-monitoring or OGTT soon after booking and again at 24–28 weeks if the first is normal.",
+      "After delivery: stop hypoglycaemic drugs, check fasting glucose at 6–13 weeks (or HbA1c after 13 weeks), then annual HbA1c."
+    ] }
+  ],
+  pearls: ["Fasting 7.0 or more at diagnosis: start insulin (± metformin) immediately. Fasting 6.0–6.9 with complications such as macrosomia or hydramnios: consider immediate insulin."],
+  gl: ["ng3"]
+},
+{
+  id: "hba1c", group: "diabetes", title: "OGTT vs HbA1c in pregnancy",
+  intro: "Use the right test at the right time.",
+  blocks: [
+    { type: "table", head: ["", "OGTT", "HbA1c"], rows: [
+      ["Role", "Diagnoses GDM at 24–28 weeks (or earlier if high risk)", "Detects pre-existing diabetes at booking; assesses long-term control in known diabetes"],
+      ["Why it is limited in pregnancy", "—", "Red-cell turnover and haemodilution lower HbA1c, and iron deficiency can raise it, so it misses mild GDM. NICE does not use it to diagnose GDM."],
+      ["Threshold", "See GDM criteria", "≥ 48 mmol/mol suggests pre-existing diabetes; target < 48 mmol/mol in known diabetes if safe"],
+      ["Practical", "Fasting overnight, 75 g glucose, sit still, no smoking", "No fasting; EDTA tube"]
+    ] }
+  ],
+  pearls: ["An HbA1c at booking in a woman with risk factors is useful, but a normal HbA1c does not exclude GDM later."],
+  gl: ["ng3"]
+},
+{
+  id: "gluctargets", group: "diabetes", title: "Glucose monitoring targets",
+  intro: "NICE NG3 capillary glucose targets for pregnant women with diabetes (gestational or pre-existing).",
+  blocks: [
+    { type: "table", head: ["Time", "Target"], rows: [
+      ["Fasting", "< 5.3 mmol/L"],
+      ["1 hour after meal", "< 7.8 mmol/L"],
+      ["2 hours after meal", "< 6.4 mmol/L"],
+      ["Hypoglycaemia", "Avoid < 4.0 mmol/L"],
+      ["HbA1c (pre-existing diabetes)", "< 48 mmol/mol if achievable without hypoglycaemia; check every 4–8 weeks"]
+    ] },
+    { type: "list", items: [
+      "Test fasting and either 1 hour or 2 hours after meals consistently; do not mix.",
+      "Diet and exercise trial for 1–2 weeks in GDM; then metformin and/or insulin if targets are missed.",
+      "Type 1 diabetes: offer real-time continuous glucose monitoring (NG3).",
+      "Ketone testing if hyperglycaemic and unwell (DKA risk at lower glucose in pregnancy)."
+    ] }
+  ],
+  pearls: [],
+  gl: ["ng3"]
+},
+{
+  id: "thyroid", group: "thyroid", title: "Thyroid function in pregnancy",
+  intro: "hCG suppresses TSH in the first trimester. Use trimester-specific ranges where available (ATA 2017: if not available, upper limit about 4.0 mIU/L).",
+  blocks: [
+    { type: "table", head: ["Pattern", "Interpretation", "Action"], rows: [
+      ["TSH ↑, FT4 ↓", "Overt hypothyroidism", "Start/increase levothyroxine; recheck 4-weekly"],
+      ["TSH ↑, FT4 normal, TPO-Ab +", "Subclinical hypothyroidism", "Levothyroxine recommended"],
+      ["TSH ↑, FT4 normal, TPO-Ab −", "Subclinical hypothyroidism", "Treat if TSH ≥ 10; otherwise individualise"],
+      ["TSH ↓, FT4 ↑, TRAb −, vomiting, 8–14 weeks", "Gestational transient thyrotoxicosis", "Supportive care, no antithyroid drugs"],
+      ["TSH ↓, FT4 ↑, TRAb +, goitre/eye signs", "Graves' disease", "PTU in T1, then carbimazole; lowest dose; monitor FT4 every 2–4 weeks"],
+      ["On levothyroxine, newly pregnant", "Requirements rise by 25–50%", "Increase by about 25–30% as soon as pregnancy is confirmed; TFTs every 4 weeks to 20 weeks"]
+    ] }
+  ],
+  pearls: ["Check TFTs postpartum in women with TPO antibodies or previous thyroid disease (postpartum thyroiditis).", "Separate levothyroxine from iron and calcium by 4 hours."],
+  gl: ["gtg76"]
+},
+{
+  id: "lftddx", group: "liver", title: "Raised liver tests in pregnancy: differential diagnosis",
+  intro: "Pattern recognition. Remember ALP is physiologically raised in late pregnancy, and AST/ALT should not rise at all.",
+  blocks: [
+    { type: "table", head: ["", "ICP", "HELLP", "AFLP", "Viral hepatitis", "TTP"], rows: [
+      ["Trimester", "T2–T3", "T3 (or postnatal)", "T3", "Any", "T2–T3"],
+      ["Key symptom", "Itch palms/soles, no rash", "RUQ/epigastric pain, headache", "Malaise, vomiting, abdominal pain", "Prodrome, jaundice", "Neuro signs, fever"],
+      ["BP", "Normal", "Often ↑", "Often normal", "Normal", "Usually normal"],
+      ["Bile acids", "↑ (≥ 19)", "Normal", "Normal/↑", "Normal", "Normal"],
+      ["ALT/AST", "↑ (up to a few hundred)", "↑ (≥ 2× ULN)", "↑ modest", "> 1,000", "Near normal"],
+      ["Bilirubin", "Normal or mild ↑", "↑ (haemolysis)", "↑↑", "↑↑", "↑ (haemolysis)"],
+      ["Platelets", "Normal", "< 100", "↓ mild", "Normal", "Very low (often < 30)"],
+      ["Glucose", "Normal", "Normal", "↓↓", "Normal", "Normal"],
+      ["Coagulation", "Normal (vitamin K if long PT)", "May be ↑ in DIC", "Prolonged, fibrinogen low", "↑ if severe", "Normal"],
+      ["Urate / creatinine", "Normal", "↑ / ↑", "↑↑ / ↑↑", "Normal", "Creatinine ↑"],
+      ["Film / LDH", "Normal", "Schistocytes, LDH ≥ 600", "Normal", "Normal", "Schistocytes, LDH very high"],
+      ["Key test", "Bile acids", "FBC, LDH, film", "Swansea criteria", "Serology (HAV/B/C/E)", "ADAMTS13"],
+      ["Action", "UDCA for itch; delivery timing by bile acid level", "Stabilise (BP, MgSO₄), deliver", "Stabilise, deliver, ICU", "Treat cause; hepatology", "Plasma exchange, haematology"]
+    ] },
+    { type: "list", items: [
+      "HELLP (Tennessee): LDH ≥ 600 IU/L, AST ≥ 70 IU/L, platelets < 100 ×10⁹/L.",
+      "ICP severity (RCOG 2022): mild 19–39, moderate 40–99, severe ≥ 100 µmol/L total bile acids.",
+      "Hepatitis E can be severe in pregnancy; ask about travel and food."
+    ] }
+  ],
+  pearls: ["Itch without rash + raised bile acids = ICP. Hypoglycaemia + coagulopathy + vomiting = AFLP. Fits with low platelets and haemolysis = HELLP."],
+  gl: ["gtg43", "ng133"]
+},
+{
+  id: "film", group: "haem", title: "Blood film: schistocytes and the differential (HELLP vs TTP vs aHUS vs AFLP)",
+  intro: "Schistocytes (≥ 1%) with a high LDH and low platelets mean microangiopathic haemolytic anaemia. The question is which one.",
+  blocks: [
+    { type: "table", head: ["", "HELLP / PE", "TTP", "aHUS", "AFLP / DIC"], rows: [
+      ["Typical timing", "Late T2–T3, postnatal 48 h", "T2–T3", "Postpartum", "T3"],
+      ["BP", "↑ usually", "Normal or ↑", "↑ common", "Normal"],
+      ["Platelets", "< 100", "< 30 often", "Variable", "↓ mild to moderate"],
+      ["Neurology", "Headache, seizures (eclampsia)", "Confusion, stroke-like", "Rare", "Encephalopathy (liver)"],
+      ["Renal", "Mild ↑", "Mild–moderate", "Severe AKI", "↑"],
+      ["Coagulation", "Usually normal (↑ in DIC)", "Normal", "Normal", "Prolonged PT, low fibrinogen"],
+      ["Specific test", "Clinical + LDH/ALT/AST", "ADAMTS13 < 10%", "Complement testing, exclude Shiga toxin", "Glucose, urate, Swansea"],
+      ["After delivery", "Resolves in 48–72 h", "Does not resolve", "Does not resolve", "Recovers after delivery"],
+      ["Treatment", "Deliver, MgSO₄, BP control", "Plasma exchange, steroids", "Eculizumab", "Supportive, deliver"]
+    ] }
+  ],
+  pearls: ["Avoid platelet transfusion in TTP unless life-threatening bleeding.", "Send ADAMTS13 before plasma exchange but do not wait for the result."],
+  gl: ["ng133"]
+},
+{
+  id: "prot", group: "bp", title: "Proteinuria and pre-eclampsia tests",
+  intro: "NICE NG133 and DG49.",
+  blocks: [
+    { type: "table", head: ["Test", "Threshold / use"], rows: [
+      ["Spot urine PCR", "≥ 30 mg/mmol = significant proteinuria. Do not repeat quantification once diagnosed."],
+      ["Spot urine ACR", "≥ 8 mg/mmol = significant"],
+      ["24-hour urine protein", "≥ 300 mg (≈ PCR 30). Rarely needed."],
+      ["Dipstick", "1+ or more needs quantification (automated reader or PCR)"],
+      ["Diagnosis of pre-eclampsia", "New hypertension ≥ 140/90 after 20 weeks plus proteinuria and/or another organ dysfunction (creatinine, liver, platelets, neurological, uteroplacental)"],
+      ["Severe hypertension", "BP ≥ 160/110 — admit and treat urgently"],
+      ["PlGF-based tests (DG49)", "Triage PlGF ≥ 100 pg/mL = normal, pre-eclampsia unlikely; 12–99 low; < 12 very low. Elecsys sFlt-1/PlGF ratio ≤ 38 rules out in the short term. Use 20 to 34+6 weeks in suspected pre-eclampsia."]
+    ] }
+  ],
+  pearls: ["Proteinuria level does not predict outcome. Serum creatinine ≥ 90 µmol/L, platelets < 100, ALT > 70 or neurological features define severity."],
+  gl: ["ng133", "dg49"]
+},
+{
+  id: "anaemia", group: "haem", title: "Anaemia work-up panel",
+  intro: "BSH 2019 thresholds: Hb < 110 g/L in T1, < 105 g/L in T2/T3, < 100 g/L postpartum.",
+  blocks: [
+    { type: "table", head: ["Pattern", "Diagnosis", "Next step"], rows: [
+      ["MCV ↓, ferritin < 30", "Iron deficiency", "Oral iron (40–80 mg elemental, daily or alternate days); recheck Hb at 2 weeks"],
+      ["MCV ↓, ferritin normal, high RBC, HbA2 > 3.5%", "Beta-thalassaemia trait", "Partner testing urgently; counselling"],
+      ["MCV ↓, ferritin normal, HbA2 normal", "Alpha-thalassaemia trait (or silent carrier)", "Alpha-globin DNA analysis; partner testing"],
+      ["HbS 35–40%, HbA present", "Sickle cell trait", "Partner testing; urine culture each trimester"],
+      ["MCV ↑ (> 100 corrected), B12 < 200 ng/L", "B12 deficiency (serum B12 falls physiologically; use MMA if borderline)", "IM hydroxocobalamin if deficient or pernicious anaemia"],
+      ["MCV ↑, folate < 3 µg/L", "Folate deficiency", "Folic acid 5 mg"],
+      ["Ferritin normal/high, MCV normal, CRP ↑", "Anaemia of chronic inflammation", "Treat the cause; iron if functional deficiency"],
+      ["Normocytic, retics ↑, LDH ↑, bilirubin ↑", "Haemolysis", "Film, DAT, G6PD, haptoglobin, haematology"]
+    ] }
+  ],
+  pearls: ["Ferritin is an acute-phase reactant; a normal ferritin in inflammation does not exclude iron deficiency (transferrin saturation < 20%).", "Folic acid 400 µg daily to 12 weeks; 5 mg if BMI > 30, diabetes, antiepileptic drugs, sickle cell or thalassaemia."],
+  gl: ["bsh-iron", "ng201"]
+},
+{
+  id: "iron", group: "haem", title: "Iron: when oral iron is not enough, and IV iron dosing",
+  intro: "BSH 2019 pathway.",
+  blocks: [
+    { type: "list", items: [
+      "Oral first line: 40–80 mg elemental iron once daily or on alternate days (better absorption and tolerability). A rise in Hb of about 10 g/L in 2 weeks confirms iron deficiency.",
+      "Consider IV iron from the second trimester when: oral iron is not tolerated or not absorbed, there is no response, Hb is falling, anaemia is significant after 34 weeks, or rapid correction is required before delivery.",
+      "Avoid IV iron in the first trimester.",
+      "Dose (Ganzoni): total iron deficit (mg) = weight (kg) × (target Hb − actual Hb, g/L) × 0.24 + 500 mg stores. Example: 70 kg, Hb 78, target 110 = about 1,040 mg.",
+      "Most products give up to 1,000 mg (≤ 20 mg/kg) per visit; check the SmPC. Have resuscitation facilities available.",
+      "Check phosphate after repeated ferric carboxymaltose (hypophosphataemia). Ferritin is falsely high for 4 weeks after infusion.",
+      "Transfusion: reserved for severe symptomatic anaemia or Hb < 70 g/L near delivery or active bleeding."
+    ] }
+  ],
+  pearls: ["Use the calculator tab for the Ganzoni estimate."],
+  gl: ["bsh-iron", "ng201", "gtg47"]
+},
+{
+  id: "hbscreen", group: "haem", title: "Sickle cell and thalassaemia screening: how to read the HPLC result",
+  intro: "NHS Sickle Cell and Thalassaemia (SCT) Screening Programme. Offered to all women; aim to complete by 10 weeks so prenatal diagnosis (CVS) can be offered before 12–13 weeks.",
+  blocks: [
+    { type: "table", head: ["Finding", "Meaning", "Action"], rows: [
+      ["HbA + HbS (35–40%)", "Sickle cell trait", "Partner test"],
+      ["HbS, no HbA", "Sickle cell disease (HbSS) or HbS/β⁰-thal", "Specialist care, folic acid 5 mg, penicillin V prophylaxis, aspirin, VTE risk assessment"],
+      ["HbA2 > 3.5%", "Beta-thalassaemia trait", "Partner test"],
+      ["HbA2 normal + microcytosis + normal ferritin", "Alpha-thalassaemia (needs DNA)", "DNA analysis, partner test"],
+      ["HbE, HbC, HbD, HbO-Arab", "Variant carriers", "Partner test; compound states with HbS or β-thal are serious"],
+      ["HbF raised", "HPFH, δβ-thal or lab artefact", "Haematology advice"],
+      ["Iron deficiency", "Lowers HbA2 and can hide beta-thal trait", "Replace iron and repeat"]
+    ] },
+    { type: "list", items: ["If both partners carry a significant variant: 25% risk per pregnancy of a major haemoglobinopathy. Offer prenatal diagnosis and genetic counselling.", "Family Origin Questionnaire decides whether HPLC is needed in low-prevalence areas."] }
+  ],
+  pearls: [],
+  gl: ["gtg61", "gtg66"]
+},
+{
+  id: "g6pd", group: "haem", title: "G6PD deficiency screening",
+  intro: "Not part of routine UK antenatal screening, but common in people from the Middle East, Africa, the Mediterranean and South-East Asia.",
+  blocks: [
+    { type: "list", items: [
+      "Test when: personal or family history of haemolysis, neonatal jaundice requiring treatment, or high-risk origin when drug exposure is planned.",
+      "Timing: do not test during an acute haemolytic episode — young red cells have high enzyme activity and give a false normal. Retest after 2–3 months.",
+      "Females may be heterozygous with variable activity (lyonisation), so a normal result does not fully exclude a mild deficiency.",
+      "Avoid triggers: fava beans, nitrofurantoin, sulfonamides, primaquine, dapsone, rasburicase, methylene blue, high-dose aspirin. Nitrofurantoin is also avoided near term.",
+      "Flag the baby: risk of neonatal jaundice and haemolysis; inform neonatal team."
+    ] }
+  ],
+  pearls: ["UTI in known G6PD deficiency: cefalexin is the usual alternative."],
+  gl: ["ng201"]
+},
+{
+  id: "infect", group: "infect", title: "Infection screening in pregnancy (UK)",
+  intro: "NICE NG201 and the UK National Screening Committee (NSC).",
+  blocks: [
+    { type: "table", head: ["Test", "When", "Key points"], rows: [
+      ["HIV", "Booking (all women offered)", "Reactive then confirmed; antiretrovirals; viral load < 50 copies/mL at 36 weeks allows vaginal birth (BHIVA)"],
+      ["Hepatitis B (HBsAg)", "Booking", "HBeAg/HBV DNA; neonatal vaccine at birth ± HBIG; tenofovir if viral load ≥ 200,000 IU/mL"],
+      ["Syphilis", "Booking", "Treponemal EIA, confirm with TPPA/RPR; penicillin; refer to GUM"],
+      ["Rubella", "Not screened routinely (NSC stopped in 2016)", "Check MMR status; vaccinate postnatally if non-immune"],
+      ["Hepatitis C", "Not offered routinely", "Test if risk factors; no treatment in pregnancy; neonatal follow-up"],
+      ["Asymptomatic bacteriuria", "MSU at booking", "Treat positive cultures with a 7-day course (pyelonephritis risk)"],
+      ["Group B Streptococcus", "Not routinely screened in the UK", "Offer intrapartum antibiotics if GBS in a previous baby or in this pregnancy (urine/swab)"],
+      ["CMV / toxoplasma", "Not routine", "Test if exposure or symptoms; see the serology section"],
+      ["Chlamydia", "Offer if aged under 25", "Test and treat; test of cure in pregnancy"]
+    ] }
+  ],
+  pearls: ["GBS in urine at any count is an indication for intrapartum prophylaxis."],
+  gl: ["ng201", "gtg36", "syph"]
+},
+{
+  id: "toxo", group: "infect", title: "Toxoplasma and CMV serology: IgM, IgG and avidity",
+  intro: "IgM can persist for a year or more, so IgM alone does not date the infection. IgG avidity is the dating tool.",
+  blocks: [
+    { type: "table", head: ["IgG", "IgM", "Avidity", "Interpretation"], rows: [
+      ["−", "−", "—", "Susceptible. Advise prevention; repeat if exposure"],
+      ["+", "−", "—", "Past infection (reassuring if first tested before 16 weeks; if tested later, infection in early pregnancy cannot be excluded)"],
+      ["−", "+", "—", "Very early infection or false-positive IgM; repeat in 2 weeks"],
+      ["+", "+", "High", "Infection more than about 3–5 months ago. If gestation < 16–20 weeks, infection pre-dated pregnancy"],
+      ["+", "+", "Low / borderline", "Possible recent infection (low avidity can persist for months). Refer to fetal medicine"]
+    ] },
+    { type: "list", items: [
+      "Toxoplasma: spiramycin to reduce transmission until fetal infection is excluded; amniotic fluid PCR from 18 weeks and ≥ 4 weeks after maternal infection; pyrimethamine-sulfadiazine with folinic acid if fetal infection is confirmed.",
+      "CMV: amniotic fluid PCR from 21 weeks and ≥ 6–8 weeks after maternal infection; valaciclovir is off-label and specialist-only.",
+      "Always send paired sera to a reference laboratory; interpret with the gestation and the time of exposure."
+    ] }
+  ],
+  pearls: ["UK does not screen routinely for either infection."],
+  gl: ["sip54"]
+},
+{
+  id: "abs", group: "abs", title: "Red cell antibodies: quantification and risk (anti-D, anti-c, anti-K, others)",
+  intro: "All women: ABO/RhD group and antibody screen at booking and 28 weeks (NG201). RhD-negative women: routine antenatal anti-D prophylaxis and sensitising-event cover.",
+  blocks: [
+    { type: "table", head: ["Antibody", "Risk", "Action"], rows: [
+      ["Anti-D < 4 IU/mL", "Low", "Repeat every 4 weeks to 28 weeks, then every 2 weeks"],
+      ["Anti-D 4–15 IU/mL", "Moderate", "Fetal medicine; MCA-PSV Doppler"],
+      ["Anti-D > 15 IU/mL", "High", "Urgent fetal medicine; consider fetal RHD typing and intrauterine transfusion"],
+      ["Anti-c ≥ 7.5 IU/mL", "Significant", "Fetal medicine referral"],
+      ["Anti-K (any titre)", "Titres unreliable (suppresses erythropoiesis)", "Fetal medicine; paternal/fetal KEL typing"],
+      ["Anti-E, Fy(a), Jk(a), others (IgG)", "Variable", "Titre and trend; fetal medicine if rising"],
+      ["Anti-Lewis, anti-I, anti-P1", "IgM, usually harmless for the fetus", "Note for crossmatching; no fetal surveillance"],
+      ["Passive anti-D after prophylaxis", "None", "Low, falling level with documented dose"]
+    ] },
+    { type: "list", items: [
+      "Sensitising events (RhD-negative): bleeding, miscarriage/termination ≥ 12 weeks (and ectopic, molar, bleeding < 12 weeks if repeated or heavy), amniocentesis/CVS, abdominal trauma, external version, delivery of an RhD-positive baby.",
+      "Anti-D within 72 hours. After 20 weeks, send a Kleihauer/flow cytometry test to quantify fetomaternal haemorrhage."
+    ] }
+  ],
+  pearls: ["Cell-free fetal DNA can determine fetal RHD status in RhD-negative women and avoid unnecessary anti-D."],
+  gl: ["gtg65", "gtg22"]
+},
+{
+  id: "kb", group: "abs", title: "Kleihauer test and anti-D dosing",
+  intro: "Quantifies fetomaternal haemorrhage (FMH) after 20 weeks so the correct anti-D dose is given.",
+  blocks: [
+    { type: "list", items: [
+      "Standard dose after a sensitising event ≥ 20 weeks: at least 500 IU anti-D, which covers an FMH of up to about 4 mL fetal red cells.",
+      "If the lab reports FMH above 4 mL: give an extra 125 IU for each additional mL of fetal red cells (the calculator tab does this).",
+      "Large doses (e.g. ≥ 5,000 IU) are usually divided over IM sites/days or given IV (product-specific).",
+      "Repeat the test about 48 hours later to confirm clearance of fetal cells; flow cytometry is more accurate than Kleihauer.",
+      "Kleihauer is unreliable if the mother has HPFH or sickle cell (HbF in maternal cells). Use flow cytometry.",
+      "A large FMH is also a cause of fetal anaemia, with a sinusoidal CTG and reduced fetal movements."
+    ] }
+  ],
+  pearls: ["Always follow your transfusion laboratory's report: the unit may add a safety margin."],
+  gl: ["gtg22"]
+},
+{
+  id: "hcg", group: "early", title: "Serial hCG and the discriminatory zone",
+  intro: "NICE NG126 and RCOG GTG 21.",
+  blocks: [
+    { type: "table", head: ["Situation", "Interpretation / action"], rows: [
+      ["Rise ≥ 63% in 48 h in PUL", "More likely a viable intrauterine pregnancy; repeat scan in 7–14 days"],
+      ["Rise < 63% in 48 h", "Ectopic cannot be excluded; senior/EPAU review"],
+      ["Fall ≥ 50% in 48 h", "Likely failing pregnancy of unknown location; repeat urine pregnancy test after 14 days"],
+      ["hCG discriminatory zone", "Classically, a gestational sac is expected on TVUS when hCG ≥ 1,500–2,000 IU/L, and ACOG advises using up to 3,500 to avoid intervening in a viable pregnancy. NICE NG126 does not rely on a discriminatory level: perform TVUS when ectopic is suspected, whatever the hCG."],
+      ["Ectopic: expectant management", "hCG < 1,500 IU/L and falling, no significant pain, mass < 35 mm, no heartbeat"],
+      ["Ectopic: methotrexate", "hCG 1,500–5,000 IU/L, no heartbeat, mass < 35 mm, able to return for follow-up"],
+      ["Methotrexate monitoring", "hCG on day 4 and day 7; give a second dose if the fall is < 15% between day 4 and 7"],
+      ["Molar pregnancy", "Register with the GTD centre; hCG until normal then follow-up (GTG 38)"],
+      ["Normal early course", "hCG roughly doubles every 48–72 h until about 6–7 weeks, peaks around 8–11 weeks"]
+    ] }
+  ],
+  pearls: ["Never decide on a single hCG value; the trend matters."],
+  gl: ["ng126", "gtg21", "gtg38"]
+},
+{
+  id: "plac", group: "abs", title: "Screening and placental biochemistry (PAPP-A, AFP, hCG, uE3, inhibin A)",
+  intro: "Combined test: 10+0 to 14+1 weeks (NT + free β-hCG + PAPP-A + maternal age). Quadruple test: 14+2 to 20+0 weeks. Higher chance cut-off is 1 in 150 in the NHS programmes; cell-free DNA is offered then.",
+  blocks: [
+    { type: "table", head: ["Marker", "Trisomy 21", "Trisomy 18", "NTD / abdominal wall", "Placental / outcome link"], rows: [
+      ["PAPP-A (T1)", "↓", "↓↓", "—", "Very low (< 0.4 MoM): SGA/FGR, pre-eclampsia, preterm birth, stillbirth"],
+      ["Free β-hCG (T1)", "↑", "↓↓", "—", "High hCG with normal karyotype: placental complications"],
+      ["AFP (T2)", "↓", "↓", "↑↑ (> 2.5 MoM)", "Unexplained raised AFP: FGR, preterm birth, abruption"],
+      ["uE3 (T2)", "↓", "↓↓", "—", "Very low: rare steroid sulfatase deficiency"],
+      ["Inhibin A (T2)", "↑", "—", "—", "Raised: pre-eclampsia, preterm birth"]
+    ] }
+  ],
+  pearls: ["Raised AFP: first confirm gestational age and number of fetuses.", "Low PAPP-A alone is not an NG133 aspirin indication; arrange growth surveillance per local pathway."],
+  gl: ["gtg31", "gtg77"]
+},
+{
+  id: "when", group: "practical", title: "Which test, when (UK schedule)",
+  intro: "Based on NICE NG201 and the NHS antenatal screening programmes. Local policy overrides.",
+  blocks: [
+    { type: "table", head: ["Visit", "Tests"], rows: [
+      ["Booking (by 10 weeks)", "FBC, blood group/RhD + antibodies, haemoglobinopathy screen (SCT, by 10 weeks), HIV, hepatitis B, syphilis, MSU; HbA1c or early OGTT if diabetes risk; consider TFT only if symptoms/history; ferritin if anaemic"],
+      ["10+0 to 14+1 weeks", "Combined screening (NT scan and bloods), or NIPT if higher chance"],
+      ["16 weeks", "Review results; BP and urine"],
+      ["18+0 to 20+6 weeks", "Fetal anomaly scan"],
+      ["24–28 weeks", "OGTT if risk factors (earlier if previous GDM)"],
+      ["28 weeks", "FBC (Hb), blood group antibodies; anti-D prophylaxis for RhD-negative women (second dose at 34 weeks if a two-dose regimen)"],
+      ["Every visit from 16 weeks", "BP and urine dipstick for protein (NG201, NG133)"],
+      ["From 20 weeks if suspected pre-eclampsia", "PlGF-based test (NICE DG49), FBC, creatinine, LFTs"],
+      ["36 weeks onward", "No routine bloods; test according to clinical indication"],
+      ["Postnatal", "Fasting glucose at 6–13 weeks if GDM; Hb if anaemic or after PPH; TFT if thyroid disease"]
+    ] }
+  ],
+  pearls: [],
+  gl: ["ng201"]
+},
+{
+  id: "panic", group: "acute", title: "Panic values and 'act now' triggers in pregnancy",
+  intro: "Indicative triggers for immediate senior review. Your laboratory's critical-value list and local policy take priority. Use the quick checker in the Calculators tab.",
+  blocks: [
+    { type: "table", head: ["Test", "Trigger", "Why it matters"], rows: [
+      ["Hb", "< 70 g/L (or symptomatic < 80)", "Transfuse/IV iron decision; delivery planning"],
+      ["Platelets", "< 100 (alert); < 50 (surgery); < 20 (spontaneous bleeding risk)", "HELLP, TTP, ITP; epidural threshold about ≥ 80"],
+      ["Potassium", "< 3.0 or ≥ 6.5 mmol/L", "Arrhythmia; check haemolysis first"],
+      ["Sodium", "< 125 symptomatic, < 120 critical", "Oxytocin water intoxication; seizures"],
+      ["Glucose", "< 4.0 treat; < 3.0 urgent", "Hypoglycaemia; AFLP"],
+      ["Ketones", "≥ 3.0 mmol/L", "DKA (can be at lower glucose in pregnancy)"],
+      ["Creatinine", "≥ 90 µmol/L in pre-eclampsia, or rising", "Severe features; AKI"],
+      ["ALT / AST", "> 70 with hypertension; > 500 any", "HELLP, AFLP, hepatitis"],
+      ["Bile acids", "≥ 100 µmol/L", "Higher stillbirth risk in ICP"],
+      ["Fibrinogen", "< 2.0 g/L in bleeding; < 1.5 g/L critical", "Predicts severe PPH, DIC"],
+      ["Lactate", "≥ 2 mmol/L; ≥ 4 = severe", "Sepsis, shock"],
+      ["Magnesium (on MgSO₄)", "> 3.5 mmol/L or absent reflexes/RR < 12", "Toxicity"],
+      ["Anti-D", "> 15 IU/mL", "High risk of severe HDFN"]
+    ] }
+  ],
+  pearls: [],
+  gl: ["gtg52", "gtg43", "ng133"]
+},
+{
+  id: "bleeding", group: "bleed", title: "Bleeding labs: when to send and what to give",
+  intro: "RCOG GTG 52 (PPH), GTG 47 (blood transfusion) and GTG 63 (APH).",
+  blocks: [
+    { type: "list", items: [
+      "On suspected major haemorrhage: send FBC, coagulation screen with Clauss fibrinogen, U&E, lactate/blood gas, and crossmatch (4 units initially) — send a fresh sample for group and screen if none within 7 days (or 3 days if recent transfusion/pregnancy).",
+      "Activate the major haemorrhage protocol: O-negative or group-specific blood without delay if exsanguinating.",
+      "Tranexamic acid 1 g IV as early as possible (within 3 hours); repeat once if bleeding continues after 30 minutes.",
+      "Fibrinogen: aim > 2.0 g/L. Below 2.0 g/L give cryoprecipitate or fibrinogen concentrate.",
+      "FFP if PT/APTT > 1.5× normal after 4 units of blood. Platelets if < 50 ×10⁹/L with active bleeding.",
+      "Repeat FBC and coagulation every 30–60 minutes during major bleeding. Consider cell salvage.",
+      "Abruption and amniotic fluid embolism cause DIC early: fibrinogen falls first."
+    ] }
+  ],
+  pearls: [],
+  gl: ["gtg52", "gtg47", "gtg63"]
+},
+{
+  id: "rotem", group: "bleed", title: "TEG / ROTEM in postpartum haemorrhage",
+  intro: "Point-of-care viscoelastic tests give a clotting profile in 10–15 minutes while Clauss fibrinogen takes 30–60 minutes.",
+  blocks: [
+    { type: "table", head: ["Trace", "Meaning", "Action"], rows: [
+      ["FIBTEM A5 ≤ 12 mm (≈ fibrinogen < 2 g/L)", "Low functional fibrinogen", "Cryoprecipitate or fibrinogen concentrate"],
+      ["EXTEM CT prolonged", "Factor deficiency", "FFP or PCC per protocol"],
+      ["EXTEM A5 low, FIBTEM normal", "Low platelets", "Platelet transfusion"],
+      ["Rapid lysis (ML high / LI30 low)", "Hyperfibrinolysis (e.g. AFE, abruption)", "Tranexamic acid"]
+    ] }
+  ],
+  pearls: ["Pregnancy is hypercoagulable so normal ranges differ from non-pregnant values; use obstetric algorithms.", "RCOG GTG 52 supports point-of-care testing where available."],
+  gl: ["gtg52"]
+},
+{
+  id: "thrombophilia", group: "bleed", title: "Thrombophilia screening: when and how to interpret",
+  intro: "RCOG GTG 37a; NICE NG158.",
+  blocks: [
+    { type: "table", head: ["Test", "Pregnancy effect", "Comment"], rows: [
+      ["Protein S", "Falls (free protein S 30–40%)", "Cannot diagnose deficiency in pregnancy; repeat ≥ 6 weeks postpartum and off anticoagulants"],
+      ["Protein C", "Unchanged", "Interpret normally; heparin does not affect"],
+      ["Antithrombin", "Unchanged or slightly ↓", "Useful in pregnancy; reduced by heparin and acute thrombosis"],
+      ["APC resistance (functional)", "Acquired fall", "Use factor V Leiden genotype instead"],
+      ["Factor V Leiden, prothrombin G20210A", "Genetic: unaffected", "Valid at any time"],
+      ["Lupus anticoagulant", "Affected by heparin and DOACs", "Repeat positive tests after ≥ 12 weeks"],
+      ["Anticardiolipin, anti-β2GPI", "Unaffected by heparin", "Medium/high titre IgG/IgM; persistent on two occasions ≥ 12 weeks apart"]
+    ] },
+    { type: "list", items: [
+      "Test for antiphospholipid antibodies in recurrent first-trimester loss (≥ 3), late fetal loss or severe early pre-eclampsia/FGR.",
+      "For recurrent miscarriage, screen for inherited thrombophilia (FVL, FII, protein S) only if there has been a second-trimester loss (GTG 17).",
+      "Routine thrombophilia screening before starting prophylaxis is not recommended; it should only change management."
+    ] }
+  ],
+  pearls: [],
+  gl: ["gtg37a", "ng158", "gtg17"]
+},
+{
+  id: "dd", group: "bleed", title: "D-dimer in pregnancy",
+  intro: "Why a positive D-dimer is not helpful, and what to do instead.",
+  blocks: [
+    { type: "list", items: [
+      "D-dimer rises with gestation and exceeds the standard cut-off (0.5 µg/mL FEU) in most women by T3. It is also raised after surgery, in pre-eclampsia, abruption and infection.",
+      "RCOG GTG 37b does not recommend D-dimer testing; use clinical probability plus imaging.",
+      "Suspected DVT: compression ultrasound. Suspected PE: ECG, CXR, then CTPA or V/Q (both acceptable, with low fetal dose). Start LMWH while waiting unless contraindicated.",
+      "Pregnancy-adapted YEARS (Artemis study) uses D-dimer thresholds of 1,000 ng/mL (no YEARS item) or 500 ng/mL (≥ 1 item), and is an emerging option with local protocol support.",
+      "A raised D-dimer is useful in obstetric DIC only with fibrinogen, platelets and PT/APTT."
+    ] }
+  ],
+  pearls: [],
+  gl: ["gtg37b"]
+},
+{
+  id: "antixa", group: "acute", title: "Anti-Xa monitoring on LMWH",
+  intro: "Routine monitoring is not needed. Consider it at extremes of weight (< 50 kg or ≥ 90–100 kg), renal impairment, recurrent VTE, or very high-risk situations.",
+  blocks: [
+    { type: "table", head: ["Regimen", "Peak anti-Xa target (3–4 h post-dose)"], rows: [
+      ["Prophylactic dose", "About 0.2–0.6 IU/mL (local range; commonly 0.35–0.7)"],
+      ["Treatment dose, twice daily", "0.6–1.0 IU/mL"],
+      ["Treatment dose, once daily", "1.0–2.0 IU/mL"]
+    ] },
+    { type: "list", items: [
+      "Level too high: reduce the dose, check renal function.",
+      "Level too low: check adherence, weight changes and timing.",
+      "Delivery: stop therapeutic LMWH ≥ 24 h (prophylactic 12 h) before neuraxial block or induction/caesarean; restart ≥ 4 h after catheter removal.",
+      "Platelet count: HIT is rare with LMWH in pregnancy; monitor if previous UFH/surgery."
+    ] }
+  ],
+  pearls: ["Check the laboratory's own therapeutic range, as assays and calibrators differ."],
+  gl: ["gtg37b"]
+},
+{
+  id: "mg", group: "acute", title: "Magnesium levels during MgSO₄ therapy",
+  intro: "Standard regimen: 4 g IV loading over 5–10 minutes, then 1 g/hour for 24 hours (renal impairment: reduce the maintenance infusion).",
+  blocks: [
+    { type: "table", head: ["Level (mmol/L)", "mEq/L", "Effect"], rows: [
+      ["2.0–3.5", "4–7", "Therapeutic range"],
+      ["3.5–5.0", "7–10", "Loss of patellar reflexes"],
+      ["5.0–6.5", "10–13", "Respiratory depression"],
+      ["> 6.5", "> 13", "Cardiac conduction block, arrest at higher levels"]
+    ] },
+    { type: "list", items: [
+      "Do not routinely measure Mg levels (NICE NG133); monitor clinically: reflexes, respiratory rate (≥ 12/min), urine output (≥ 100 mL/4 h), SpO₂.",
+      "Measure levels if renal impairment, oliguria or toxicity signs.",
+      "Antidote: calcium gluconate 1 g (10 mL of 10%) IV over 10 minutes, and support breathing."
+    ] }
+  ],
+  pearls: ["Convert: mmol/L × 2 = mEq/L; mmol/L × 2.43 = mg/dL."],
+  gl: ["ng133", "gtg10a"]
+},
+{
+  id: "sepsis", group: "acute", title: "Sepsis work-up: lactate, cultures and procalcitonin",
+  intro: "Sepsis is a leading cause of maternal death. Act within 1 hour (NICE NG255; RCOG GTG 64a/b).",
+  blocks: [
+    { type: "list", items: [
+      "Sepsis Six within 1 hour: oxygen, blood cultures, IV broad-spectrum antibiotics, IV fluids, serial lactate, measure urine output.",
+      "Send: blood cultures ×2 (before antibiotics, but do not delay), FBC, CRP, U&E, LFT, clotting, lactate/gas, MSU, high vaginal and throat swabs (group A streptococcus), wound or placenta swabs, viral PCR as indicated.",
+      "Lactate: normal pregnancy < 2 mmol/L. ≥ 2 means hyperlactataemia; ≥ 4 is severe and suggests shock.",
+      "WCC is raised in labour, after steroids and postpartum, and CRP rises after caesarean (peak day 2–3), so trend values rather than single readings.",
+      "Procalcitonin: adjunct only; not validated in pregnancy. Do not delay treatment while waiting.",
+      "Group A streptococcus: treat as an emergency, add clindamycin, and consider IV immunoglobulin."
+    ] }
+  ],
+  pearls: ["Use MEOWS and escalate early."],
+  gl: ["gtg64", "ng255"]
+},
+{
+  id: "druglab", group: "acute", title: "Drug-laboratory interactions in pregnancy",
+  intro: "Know what a drug does to the test before acting on the result.",
+  blocks: [
+    { type: "table", head: ["Drug", "Effect on laboratory result"], rows: [
+      ["Antenatal corticosteroids (betamethasone, dexamethasone)", "WCC ↑ (neutrophilia) for up to about 5 days, glucose ↑ in diabetes for 3–5 days; can mask infection"],
+      ["Methyldopa", "DAT (Coombs) may be positive; ALT ↑; haemolytic anaemia"],
+      ["Labetalol", "Can mask hypoglycaemia; may cause mild ALT ↑"],
+      ["Heparin (UFH)", "APTT ↑; K⁺ ↑ (aldosterone suppression); platelets ↓ (HIT)"],
+      ["LMWH", "Anti-Xa ↑; APTT usually unaffected"],
+      ["Trimethoprim", "Creatinine ↑ without GFR change; folate antagonist"],
+      ["Nitrofurantoin", "Haemolysis in G6PD deficiency; false urine glucose"],
+      ["Metformin (long-term)", "B12 ↓"],
+      ["Oxytocin in dextrose", "Sodium ↓ (water intoxication)"],
+      ["Salbutamol/terbutaline/ritodrine", "K⁺ ↓, glucose ↑"],
+      ["Magnesium sulfate", "Mg ↑; Ca ↓ mildly"],
+      ["Oral iron", "Dark stools; stool occult blood tests unaffected; IV iron: ferritin falsely high for about 4 weeks"],
+      ["Biotin supplements (high dose)", "Immunoassays: TSH/FT4, hCG, troponin may be falsely abnormal; stop 48 hours before sampling"],
+      ["Levothyroxine absorption", "Reduced by iron and calcium; separate by 4 hours"],
+      ["Antiepileptics (phenytoin, carbamazepine, valproate)", "Folate ↓; valproate: platelets ↓"]
+    ] }
+  ],
+  pearls: [],
+  gl: ["ng201"]
+},
+{
+  id: "preproc", group: "practical", title: "Pre-procedure laboratory checks",
+  intro: "Check before the procedure, not after.",
+  blocks: [
+    { type: "table", head: ["Procedure", "Laboratory checks"], rows: [
+      ["Amniocentesis / CVS (GTG 8)", "Blood group and antibodies; anti-D within 72 h if RhD-negative; HIV, HBV, HCV status known (viral load influences transmission risk)"],
+      ["Cervical cerclage (GTG 75)", "FBC, CRP, MSU, vaginal swabs where infection is suspected; exclude chorioamnionitis before rescue cerclage; group and screen"],
+      ["Neuraxial anaesthesia", "Platelets: ≥ 80 ×10⁹/L generally acceptable if stable; 70–80 individualised; < 70 senior anaesthetic decision. Therapeutic LMWH: ≥ 24 h"],
+      ["Caesarean birth", "FBC; group and screen (crossmatch if high bleeding risk, e.g. previa, abruption, anaemia)"],
+      ["Induction / delivery with ICP", "LFTs and bile acids; vitamin K only if PT prolonged"],
+      ["External cephalic version", "Group and screen/RhD status; Kleihauer after if RhD-negative"]
+    ] }
+  ],
+  pearls: [],
+  gl: ["gtg8", "gtg75"]
+},
+{
+  id: "sample", group: "practical", title: "Sample handling: tubes, fasting and timing",
+  intro: "Typical UK tube colours; confirm with your laboratory.",
+  blocks: [
+    { type: "table", head: ["Test", "Tube", "Notes"], rows: [
+      ["FBC, HbA1c, haemoglobinopathy (HPLC)", "Purple (EDTA)", "Fill to line; mix gently"],
+      ["Group and screen / crossmatch", "Pink (EDTA), hand-written labels", "Never pre-labelled; wrong-blood-in-tube risk (BSH)"],
+      ["U&E, LFT, TFT, ferritin, bile acids, B12, CRP", "Gold/yellow (serum gel)", "Process within a few hours; bile acids: non-fasting acceptable in most laboratories"],
+      ["Coagulation (PT, APTT, Clauss fibrinogen), D-dimer", "Light blue (citrate)", "Must be filled exactly to the line (9:1 ratio); underfilling falsely prolongs times"],
+      ["Glucose, OGTT samples", "Grey (fluoride oxalate)", "Glycolysis lowers glucose by about 5–7% per hour in other tubes"],
+      ["Blood cultures", "Culture bottles (aerobic then anaerobic)", "Before antibiotics; skin preparation"],
+      ["Kleihauer / FMH", "Purple (EDTA)", "Send promptly; state gestation and dose"],
+      ["Blood gas / lactate", "Heparinised syringe, on ice if delayed", "Analyse within 15 minutes"],
+      ["Urine PCR/ACR", "Spot sample in a sterile container", "Early morning not required"],
+      ["MSU", "Mid-stream clean-catch", "Refrigerate if delayed"]
+    ] },
+    { type: "list", items: [
+      "OGTT: fast overnight (8–14 h), 75 g glucose load, sample at fasting and 2 hours (± 1 hour per local protocol); sit still, no smoking or food.",
+      "Order of draw: culture bottles, citrate (blue), serum (gold), heparin (green), EDTA (purple), fluoride (grey).",
+      "Ferritin: stop oral iron 24 hours before if timing matters; do not test within 4 weeks of IV iron."
+    ] }
+  ],
+  pearls: [],
+  gl: ["ng201"]
+},
+{
+  id: "preanalytical", group: "practical", title: "Pre-analytical traps (haemolysis, contamination, clumping)",
+  intro: "Many 'abnormal' results are sample problems.",
+  blocks: [
+    { type: "table", head: ["Problem", "Effect", "Fix"], rows: [
+      ["Haemolysis (difficult draw, small needle, shaking)", "K⁺ ↑, LDH ↑, AST ↑", "Repeat with free-flowing draw before treating hyperkalaemia"],
+      ["Prolonged tourniquet / fist clenching", "K⁺ ↑, protein ↑, calcium ↑", "Release tourniquet within 1 minute"],
+      ["Delayed processing or cold storage", "Pseudohyperkalaemia, glucose ↓", "Process within 4 hours; use grey tube for glucose"],
+      ["EDTA contamination (wrong order of draw)", "K⁺ ↑↑, Ca ↓↓, Mg ↓, ALP ↓", "Follow order of draw; repeat"],
+      ["Drip-arm contamination", "Dilution (Hb ↓, electrolytes shifted) or glucose ↑ if dextrose", "Draw from the opposite arm"],
+      ["Underfilled citrate tube", "PT/APTT falsely prolonged", "Fill exactly to the line"],
+      ["Platelet clumping in EDTA", "Pseudothrombocytopenia", "Citrate repeat; film"],
+      ["Lipaemia or icterus", "Interference with immunoassays and some chemistry", "Ask the laboratory for alternative method"],
+      ["Wrong blood in tube", "Mislabelled group and screen", "Always bedside labelling, two checks"]
+    ] }
+  ],
+  pearls: ["If the result does not fit the patient, suspect the sample first."],
+  gl: ["ng201"]
+},
+{
+  id: "emerg", group: "acute", title: "Lab emergencies cheat-sheet",
+  intro: "Practise these in the 'Emergencies' quiz topic.",
+  blocks: [
+    { type: "table", head: ["Emergency", "Key numbers", "First actions"], rows: [
+      ["Hyperkalaemia", "K⁺ ≥ 6.5 or ECG changes", "Calcium gluconate 10 mL 10% IV; insulin 10 units + 25 g glucose; salbutamol; find cause"],
+      ["DIC (abruption, AFE, sepsis)", "Fibrinogen < 2, platelets low, PT/APTT ↑", "Treat cause, deliver, cryoprecipitate/FFP/platelets, tranexamic acid"],
+      ["Severe hyponatraemia", "Na < 120 or seizures", "Stop oxytocin/hypotonic fluids; 3% saline in small boluses; limit rise to ≤ 10 mmol/L per day"],
+      ["DKA", "Ketones ≥ 3, pH < 7.3, bicarbonate < 15", "Fluids, fixed-rate insulin, potassium, HDU, fetal monitoring"],
+      ["Magnesium toxicity", "Absent reflexes, RR < 12, oliguria", "Stop infusion, calcium gluconate 1 g IV, support breathing"],
+      ["Hypoglycaemia (AFLP, insulin)", "Glucose < 4.0", "Oral/IV glucose; look for AFLP if liver tests abnormal"],
+      ["Eclampsia", "Fit with hypertension", "Magnesium sulfate 4 g load then 1 g/h; control BP; deliver when stable"]
+    ] }
+  ],
+  pearls: [],
+  gl: ["ng133", "gtg52"]
+}
+];
+
+
+    CASES = CASES.concat(NEWCASES);
 
     /* ================= APP LOGIC ================= */
     var state = {
@@ -1886,6 +3511,139 @@
       buildChips();
       startSession();
     });
+
+    /* ================= UPGRADE: LIBRARY, CALCULATORS, TABS ================= */
+    var GLLABEL = null;
+    function glLinks(keys) {
+      if (!keys || !keys.length) return "";
+      return '<div class="gllinks"><strong>Guidelines:</strong> ' + keys.map(function (k) {
+        var g = GL[k]; if (!g) return "";
+        return '<a href="' + g[1] + '" target="_blank" rel="noopener noreferrer">' + esc(g[0]) + ' ↗</a>';
+      }).join("") + ' <a href="https://myg-max.github.io/guidelines/" target="_blank" rel="noopener noreferrer">Browse My Guidelines ↗</a></div>';
+    }
+    function renderBlock(b) {
+      if (b.type === "table") {
+        var h = '<div class="tblwrap"><table class="lt"><thead><tr>' + b.head.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        b.rows.forEach(function (r) { h += "<tr>" + r.map(function (x) { return "<td>" + esc(x) + "</td>"; }).join("") + "</tr>"; });
+        h += "</tbody></table></div>";
+        if (b.note) h += '<p class="note">' + esc(b.note) + "</p>";
+        return h;
+      }
+      if (b.type === "list") return "<ul>" + b.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      return "<p>" + esc(b.text) + "</p>";
+    }
+    var libState = { group: "all", q: "" };
+    function libText(s) { return (s.title + " " + s.intro + " " + JSON.stringify(s.blocks) + " " + s.pearls.join(" ")).toLowerCase(); }
+    function groupLabel(id) { for (var i = 0; i < LIBGROUPS.length; i++) if (LIBGROUPS[i][0] === id) return LIBGROUPS[i][1]; return id; }
+    function renderLib() {
+      var chips = $("libChips"); chips.innerHTML = "";
+      LIBGROUPS.forEach(function (g) {
+        var n = LIB.filter(function (s) { return g[0] === "all" || s.group === g[0]; }).length;
+        var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+        b.textContent = g[1] + " (" + n + ")"; b.setAttribute("aria-pressed", libState.group === g[0] ? "true" : "false");
+        b.addEventListener("click", function () { libState.group = g[0]; renderLib(); });
+        chips.appendChild(b);
+      });
+      var terms = libState.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var list = LIB.filter(function (s) {
+        if (libState.group !== "all" && s.group !== libState.group) return false;
+        var t = libText(s); return terms.every(function (w) { return t.indexOf(w) >= 0; });
+      });
+      var out = $("libList");
+      if (!list.length) { out.innerHTML = '<p class="empty-note">Nothing matches. Try a shorter word.</p>'; return; }
+      out.innerHTML = list.map(function (s) {
+        var open = (terms.length && list.length <= 3) ? " open" : "";
+        return '<details class="libcard" id="lib-' + s.id + '"' + open + '><summary><span><span class="grp">' + esc(groupLabel(s.group)) + "</span>" + esc(s.title) + '</span></summary><div class="body"><p>' + esc(s.intro) + "</p>" +
+          s.blocks.map(renderBlock).join("") + s.pearls.map(function (p) { return '<div class="pearl">' + esc(p) + "</div>"; }).join("") + glLinks(s.gl) + "</div></details>";
+      }).join("");
+    }
+
+    /* ---- calculators ---- */
+    function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? null : v; }
+    function setOut(id, html, cls) { var o = $(id); o.className = "out" + (cls ? " " + cls : ""); o.innerHTML = html; o.hidden = false; }
+    function calcOgtt() {
+      var f = num("og_f"), h1 = num("og_1"), h2 = num("og_2");
+      if (f === null && h2 === null) { setOut("og_out", "Enter at least the fasting or the 2-hour value.", ""); return; }
+      var nice = (f !== null && f >= 5.6) || (h2 !== null && h2 >= 7.8);
+      var iad = (f !== null && f >= 5.1) || (h1 !== null && h1 >= 10.0) || (h2 !== null && h2 >= 8.5);
+      var overt = (f !== null && f >= 7.0) || (h2 !== null && h2 >= 11.1);
+      var h = "<p><b>NICE NG3:</b> " + (nice ? "meets GDM criteria (fasting ≥ 5.6 or 2-h ≥ 7.8)" : "does not meet GDM criteria") + "</p>" +
+        "<p><b>IADPSG / WHO 2013:</b> " + (iad ? "meets GDM criteria (fasting ≥ 5.1, 1-h ≥ 10.0 or 2-h ≥ 8.5)" : "does not meet GDM criteria") + "</p>";
+      if (overt) h += "<p><b>Diabetes range:</b> fasting ≥ 7.0 or 2-h ≥ 11.1 mmol/L suggests overt diabetes. Manage as diabetes in pregnancy (consider insulin now if fasting ≥ 7.0).</p>";
+      if (nice !== iad) h += "<p class='note'>The criteria disagree, so follow your unit's protocol.</p>";
+      setOut("og_out", h, (nice || iad) ? "bad" : "good");
+    }
+    function calcHcg() {
+      var a = num("hc_a"), b = num("hc_b"), t = num("hc_t") || 48;
+      if (a === null || b === null || a <= 0) { setOut("hc_out", "Enter both hCG values.", ""); return; }
+      var pct = (b - a) / a * 100, p = Math.round(pct * 10) / 10, msg, cls;
+      if (pct >= 63) { msg = "Rise of 63% or more: more likely a viable intrauterine pregnancy. Repeat scan in 7–14 days to confirm location."; cls = "good"; }
+      else if (pct <= -50) { msg = "Fall of 50% or more: likely a failing pregnancy of unknown location. Repeat a urine pregnancy test after 14 days."; cls = "good"; }
+      else { msg = "Between a 63% rise and a 50% fall: ectopic pregnancy cannot be excluded. Senior/EPAU review, repeat hCG and TVUS, and safety-net."; cls = "bad"; }
+      var w = Math.abs(t - 48) > 6 ? "<p class='note'>The NICE NG126 thresholds assume a 48-hour interval. Your interval is " + t + " hours, so use judgement.</p>" : "";
+      setOut("hc_out", "<p><b>Change:</b> " + (p > 0 ? "+" : "") + p + "% over " + t + " h</p><p>" + msg + "</p>" + w + "<p class='note'>Do not decide on hCG alone. NG126 does not rely on a discriminatory level: scan when ectopic is suspected.</p>", cls);
+    }
+    function calcKb() {
+      var f = num("kb_f"); if (f === null || f < 0) { setOut("kb_out", "Enter the FMH reported by the laboratory (mL fetal red cells).", ""); return; }
+      var dose = f <= 4 ? 500 : Math.ceil(f * 125 / 125) * 125;
+      var split = dose >= 5000 ? "<p>Large dose: give IV (if the product allows) or split over IM sites/days per the product and your transfusion laboratory.</p>" : "";
+      setOut("kb_out", "<p><b>Anti-D dose:</b> " + dose + " IU</p><p class='note'>500 IU covers up to 4 mL fetal red cells; add 125 IU per extra mL. Many laboratories add a safety margin. Follow the transfusion laboratory's advice.</p>" + split, "");
+    }
+    function calcIron() {
+      var w = num("ir_w"), a = num("ir_a"), t = num("ir_t") || 110, s = num("ir_s");
+      if (s === null) s = 500;
+      if (w === null || a === null) { setOut("ir_out", "Enter weight and current Hb.", ""); return; }
+      var d = Math.max(0, w * (t - a) * 0.24 + s);
+      setOut("ir_out", "<p><b>Estimated total iron requirement:</b> about " + Math.round(d / 10) * 10 + " mg</p><p class='note'>Ganzoni: weight × (target Hb − actual Hb, g/L) × 0.24 + stores. Most products allow up to 1,000 mg (≤ 20 mg/kg) per visit, so a larger deficit is split over visits. Check the product SmPC. Avoid in the first trimester.</p>", "");
+    }
+    function calcMg() {
+      var v = num("mg_v"), u = $("mg_u").value; if (v === null) { setOut("mg_out", "Enter a level.", ""); return; }
+      var mm = u === "mmol" ? v : u === "meq" ? v / 2 : v / 2.43;
+      var band = mm < 2.0 ? "Below the therapeutic range" : mm <= 3.5 ? "Therapeutic range (2.0–3.5 mmol/L)" : mm <= 5 ? "Above range: expect loss of patellar reflexes. Stop/reduce infusion, check renal function." : mm <= 6.5 ? "Respiratory depression range. Stop infusion, calcium gluconate 1 g IV, support breathing." : "Dangerous: cardiac conduction block risk. Emergency treatment.";
+      setOut("mg_out", "<p>" + (Math.round(mm * 100) / 100) + " mmol/L = " + (Math.round(mm * 2 * 100) / 100) + " mEq/L = " + (Math.round(mm * 2.43 * 100) / 100) + " mg/dL</p><p>" + band + "</p>", mm > 3.5 ? "bad" : mm >= 2 ? "good" : "");
+    }
+    var PANIC = {
+      hb: ["Haemoglobin (g/L)", function (v) { return v < 70 ? "Critical: transfusion/senior review" : v < 80 ? "Low: symptomatic anaemia, plan IV iron/transfusion" : v < 105 ? "Anaemic (BSH T2/T3 < 105)" : "Not in trigger range"; }],
+      plt: ["Platelets (×10⁹/L)", function (v) { return v < 20 ? "Critical: spontaneous bleeding risk" : v < 50 ? "Below surgical threshold: urgent haematology/obstetric review" : v < 80 ? "Below usual neuraxial threshold (≈ 80); check trend, BP, film" : v < 100 ? "Low: HELLP/TTP/ITP screen if hypertensive or symptomatic" : "Not in trigger range"; }],
+      k: ["Potassium (mmol/L)", function (v) { return v >= 6.5 ? "Critical: ECG and treat; check haemolysis" : v < 3.0 ? "Critical low: replace, check Mg" : v > 5.5 ? "Raised: repeat, check haemolysis and ECG" : "Not in trigger range"; }],
+      na: ["Sodium (mmol/L)", function (v) { return v < 120 ? "Critical: seizure risk; stop hypotonic fluids/oxytocin, 3% saline if symptomatic" : v < 125 ? "Low: review fluids and oxytocin" : v > 150 ? "High: check fluid balance" : "Not in trigger range"; }],
+      glu: ["Glucose (mmol/L)", function (v) { return v < 3.0 ? "Urgent hypoglycaemia: treat; consider AFLP if liver tests abnormal" : v < 4.0 ? "Treat hypoglycaemia" : v >= 11.1 ? "Diabetes range/hyperglycaemia: check ketones" : "Not in trigger range"; }],
+      ket: ["Capillary ketones (mmol/L)", function (v) { return v >= 3.0 ? "DKA likely: urgent medical/obstetric review" : v >= 1.5 ? "Raised: recheck, insulin review" : "Not in trigger range"; }],
+      cr: ["Creatinine (µmol/L)", function (v) { return v >= 90 ? "Severe-feature range in pre-eclampsia; AKI if rising" : v > 77 ? "Abnormal for pregnancy: investigate" : "Not in trigger range"; }],
+      alt: ["ALT (IU/L)", function (v) { return v > 500 ? "Very high: hepatitis, AFLP, HELLP, ischaemia" : v > 70 ? "Raised (HELLP threshold with hypertension)" : v > 40 ? "Raised: bile acids, pre-eclampsia screen" : "Not in trigger range"; }],
+      ba: ["Total bile acids (µmol/L)", function (v) { return v >= 100 ? "Severe ICP: senior review, discuss early delivery" : v >= 40 ? "Moderate ICP" : v >= 19 ? "Mild ICP" : "Below ICP range"; }],
+      fib: ["Fibrinogen (g/L)", function (v) { return v < 1.5 ? "Critical: replace (cryoprecipitate/fibrinogen concentrate)" : v < 2.0 ? "Below 2.0 in bleeding predicts severe PPH: replace" : "Not in trigger range"; }],
+      lac: ["Lactate (mmol/L)", function (v) { return v >= 4 ? "Severe: septic shock/major haemorrhage pathway" : v >= 2 ? "Raised: sepsis six, repeat in 2 h" : "Not in trigger range"; }],
+      adx: ["Anti-D (IU/mL)", function (v) { return v > 15 ? "High risk: urgent fetal medicine" : v >= 4 ? "Moderate: fetal medicine" : "Low: serial monitoring"; }]
+    };
+    function calcPanic() {
+      var k = $("pn_k").value, v = num("pn_v"); if (v === null) { setOut("pn_out", "Enter a value.", ""); return; }
+      var m = PANIC[k][1](v); setOut("pn_out", "<p><b>" + esc(PANIC[k][0]) + " = " + v + "</b></p><p>" + m + "</p><p class='note'>Indicative only. Local critical-value policy takes priority.</p>", /Critical|Urgent|Severe|DKA|High risk|Dangerous|Very high/.test(m) ? "bad" : "");
+    }
+    function buildCalc() {
+      var opts = Object.keys(PANIC).map(function (k) { return '<option value="' + k + '">' + esc(PANIC[k][0]) + "</option>"; }).join("");
+      $("calcPanel").innerHTML = '<div class="calcgrid">' +
+        '<section class="panel calc"><h2>OGTT classifier: NICE vs IADPSG</h2><label>Fasting (mmol/L)</label><input id="og_f" type="number" step="0.1" inputmode="decimal"><label>1-hour (mmol/L, optional)</label><input id="og_1" type="number" step="0.1" inputmode="decimal"><label>2-hour (mmol/L)</label><input id="og_2" type="number" step="0.1" inputmode="decimal"><div class="navrow"><button class="btn" type="button" id="og_b">Classify</button></div><div id="og_out" class="out" hidden></div></section>' +
+        '<section class="panel calc"><h2>Serial hCG (48 hours)</h2><label>First hCG (IU/L)</label><input id="hc_a" type="number" inputmode="decimal"><label>Second hCG (IU/L)</label><input id="hc_b" type="number" inputmode="decimal"><label>Interval (hours)</label><input id="hc_t" type="number" value="48" inputmode="decimal"><div class="navrow"><button class="btn" type="button" id="hc_btn">Interpret</button></div><div id="hc_out" class="out" hidden></div></section>' +
+        '<section class="panel calc"><h2>Kleihauer / FMH and anti-D dose</h2><label>FMH reported by the laboratory (mL fetal red cells)</label><input id="kb_f" type="number" step="0.1" inputmode="decimal"><div class="navrow"><button class="btn" type="button" id="kb_b">Calculate dose</button></div><div id="kb_out" class="out" hidden></div></section>' +
+        '<section class="panel calc"><h2>Iron requirement (Ganzoni)</h2><label>Weight (kg)</label><input id="ir_w" type="number" inputmode="decimal"><label>Current Hb (g/L)</label><input id="ir_a" type="number" inputmode="decimal"><label>Target Hb (g/L)</label><input id="ir_t" type="number" value="110" inputmode="decimal"><label>Iron stores (mg)</label><input id="ir_s" type="number" value="500" inputmode="decimal"><div class="navrow"><button class="btn" type="button" id="ir_b">Calculate</button></div><div id="ir_out" class="out" hidden></div></section>' +
+        '<section class="panel calc"><h2>Magnesium level converter</h2><label>Level</label><input id="mg_v" type="number" step="0.1" inputmode="decimal"><label>Unit</label><select id="mg_u"><option value="mmol">mmol/L</option><option value="meq">mEq/L</option><option value="mgdl">mg/dL</option></select><div class="navrow"><button class="btn" type="button" id="mg_b">Interpret</button></div><div id="mg_out" class="out" hidden></div></section>' +
+        '<section class="panel calc"><h2>Panic value checker</h2><label>Test</label><select id="pn_k">' + opts + '</select><label>Value</label><input id="pn_v" type="number" step="0.1" inputmode="decimal"><div class="navrow"><button class="btn" type="button" id="pn_b">Check</button></div><div id="pn_out" class="out" hidden></div></section></div>';
+      $("og_b").onclick = calcOgtt; $("hc_btn").onclick = calcHcg; $("kb_b").onclick = calcKb; $("ir_b").onclick = calcIron; $("mg_b").onclick = calcMg; $("pn_b").onclick = calcPanic;
+    }
+    function showTab(t) {
+      ["Cases", "Lib", "Calc"].forEach(function (n) { $("tab" + n).setAttribute("aria-pressed", n === t ? "true" : "false"); });
+      var cases = t === "Cases";
+      $("controlsPanel").hidden = !cases; $("libPanel").hidden = t !== "Lib"; $("calcPanel").hidden = t !== "Calc";
+      if (cases) { $("quizPanel").hidden = !$("resultsPanel").hidden; } else { $("quizPanel").hidden = true; $("resultsPanel").hidden = true; }
+      window.scrollTo(0, 0);
+    }
+    $("tabCases").addEventListener("click", function () { showTab("Cases"); });
+    $("tabLib").addEventListener("click", function () { showTab("Lib"); });
+    $("tabCalc").addEventListener("click", function () { showTab("Calc"); });
+    $("libQ").addEventListener("input", function () { libState.q = this.value; renderLib(); });
+    document.querySelectorAll(".jumplib").forEach(function () {});
+    buildCalc(); renderLib();
 
     buildChips();
     startSession();
