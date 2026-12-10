@@ -883,11 +883,52 @@ $('rxlist').innerHTML=PLANS.map(function(p,i){
   var b=$('mic');
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){b.hidden=true;return}
+  /* drug vocabulary for snapping misheard names */
+  var TERMS=[];
+  D.forEach(function(d){
+    var names=[d.name].concat((d.alias||'').split('\u00b7'));
+    names.forEach(function(n){
+      n=n.replace(/\(.*?\)/g,'').trim();
+      var w=n.toLowerCase().replace(/[^a-z]/g,'');
+      if(w.length>2)TERMS.push({w:w,to:d.name});
+    });
+  });
+  function lev(a,b){
+    var m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+    var row=[],i,j;
+    for(j=0;j<=n;j++)row[j]=j;
+    for(i=1;i<=m;i++){var prev=row[0];row[0]=i;
+      for(j=1;j<=n;j++){var cur=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,prev+(a.charAt(i-1)===b.charAt(j-1)?0:1));prev=cur}}
+    return row[n];
+  }
+  function snap(t){
+    var norm=(t||'').toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
+    if(!norm)return null;
+    var i;
+    var squashed=norm.replace(/\s/g,'');
+    for(i=0;i<TERMS.length;i++){if(squashed===TERMS[i].w)return TERMS[i]}
+    for(i=0;i<TERMS.length;i++){if(squashed.indexOf(TERMS[i].w)>-1)return TERMS[i]}
+    for(i=0;i<TERMS.length;i++){if(TERMS[i].w.indexOf(squashed)>-1&&squashed.length>3)return TERMS[i]}
+    var words=norm.split(' '),cands=[];
+    for(i=0;i<words.length;i++){cands.push(words[i]);
+      if(i+1<words.length)cands.push(words[i]+words[i+1]);
+      if(i+2<words.length)cands.push(words[i]+words[i+1]+words[i+2])}
+    var best=null,bestS=0,second=0;
+    cands.forEach(function(c){if(c.length<3)return;
+      for(var k=0;k<TERMS.length;k++){var s=1-lev(c,TERMS[k].w)/Math.max(c.length,TERMS[k].w.length);
+        if(s>bestS){second=bestS;bestS=s;best=TERMS[k]}else if(s>second){second=s}}});
+    if(best&&bestS>=0.70&&(bestS-second>0.03||bestS>=0.85))return best;
+    return null;
+  }
   b.onclick=function(){
     try{
-      var rc=new SR();rc.lang='en-GB';rc.interimResults=false;rc.maxAlternatives=1;
+      var rc=new SR();rc.lang='en-GB';rc.interimResults=false;rc.maxAlternatives=5;
       b.classList.add('on');
-      rc.onresult=function(ev){var t=ev.results[0][0].transcript;$('q').value=t;r()};
+      rc.onresult=function(ev){
+        var alts=ev.results[0],hit=null,raw=alts[0].transcript,i;
+        for(i=0;i<alts.length;i++){hit=snap(alts[i].transcript);if(hit){raw=alts[i].transcript;break}}
+        $('q').value=hit?hit.to:raw;r();
+      };
       rc.onend=function(){b.classList.remove('on')};
       rc.onerror=function(){b.classList.remove('on')};
       rc.start();
