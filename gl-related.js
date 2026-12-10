@@ -87,11 +87,12 @@ s.textContent='.rt-b{flex:none;align-self:center;display:flex;flex-direction:col
 +'.rt a:active{background:#e6f2f6}';
 document.head.appendChild(s)}
 var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>';
-function panel(k){var o=M[k];if(!o)return null;var d=document.createElement('div');d.className='rt';d.hidden=true;
+function entriesFor(k){var o=(M[k]||[]).slice();var has=0;o.forEach(function(x){if(x[0]=='drugs')has=1});if(!has)o.push(['drugs']);return o}
+function panel(k){var o=entriesFor(k);if(!o.length)return null;var d=document.createElement('div');d.className='rt';d.hidden=true;
  o.forEach(function(x){var t=T[x[0]];if(!t)return;var a=document.createElement('a');a.href=t[1]+(x[2]?'#'+x[2]:'');a.textContent=x[1]||t[0];d.appendChild(a)});return d}
 function apply(root){css();(root||document).querySelectorAll('.card:not([data-rt])').forEach(function(c){
  var b=c.querySelector('.r .b');if(!b)return;var k=b.textContent.trim();
- if(!M[k]){c.setAttribute('data-rt','0');return}
+ if(!M[k]&&c.querySelector('.sum.arch')){c.setAttribute('data-rt','0');return}
  var w=c.querySelector('.fv-wrap');if(!w)return;
  var p=panel(k);if(!p)return;c.setAttribute('data-rt','1');
  var btn=document.createElement('button');btn.type='button';btn.className='rt-b';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Related tools');btn.innerHTML=ICO+'Tools';
