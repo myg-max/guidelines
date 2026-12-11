@@ -231,5 +231,12 @@ render();
 })();
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-</script><script src="/guidelines/gl-brand.js" async></script>
+</script><script>
+if(window.self===window.top){
+  var sharedBrand=document.createElement('script');
+  sharedBrand.src='/guidelines/gl-brand.js';
+  sharedBrand.async=true;
+  document.head.appendChild(sharedBrand);
+}
+</script>
 </body></html>

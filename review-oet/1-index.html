@@ -14,7 +14,11 @@
 #oetbar button.on{background:#fff;color:#0B2A4A}
 .oetpane{display:none}
 .oetpane.on{display:block}
-.oetpane iframe{display:block;width:100%;border:0;height:calc(100vh - 46px);height:calc(100dvh - 46px);background:#F2F6FB}
+body.oet-embedded-pane{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden}
+body.oet-embedded-pane > :not(.oetpane){flex-shrink:0}
+body.oet-embedded-pane > .oetpane.on{flex:1 1 auto;min-height:0}
+body.oet-embedded-pane #glContactBox{max-height:24vh;overflow:auto}
+.oetpane iframe{display:block;width:100%;height:100%;border:0;background:#F2F6FB}
 #glgate h1{color:#fff!important}
 </style>
 </head>
@@ -31,15 +35,16 @@
 <script>
 (function(){
   var tabs={hub:1,reading:1,writing:1};
-  function show(t){
-    if(!tabs[t])t='hub';
+  function show(t,writeHash){
+    if(!Object.hasOwn(tabs,t))t='hub';
+    document.body.classList.toggle('oet-embedded-pane',t!=='hub');
     document.querySelectorAll('#oetbar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
     document.querySelectorAll('.oetpane').forEach(function(p){p.classList.toggle('on',p.id==='pane-'+t)});
     if(t==='reading'||t==='writing'){
       var f=document.getElementById('fr-'+t);
-      if(f&&!f.src)f.src=f.dataset.src;
+      if(f&&!f.hasAttribute('src'))f.src=f.dataset.src;
     }
-    if(history.replaceState)history.replaceState(null,'','#'+t);
+    if(writeHash!==false && history.replaceState)history.replaceState(null,'','#'+t);
     window.scrollTo(0,0);
   }
   document.querySelectorAll('#oetbar button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
@@ -51,8 +56,9 @@
     if(/oet-reading\/1-index\.html/.test(h)){e.preventDefault();show('reading')}
     else if(/oet-writing\/1-index\.html/.test(h)){e.preventDefault();show('writing')}
   },true);
-  var h=(location.hash||'').replace('#','');
-  if(h==='reading'||h==='writing')show(h);
+  function syncHash(){show(location.hash.slice(1) || 'hub',false)}
+  window.addEventListener('hashchange',syncHash);
+  syncHash();
 })();
 </script>
 <script src="app.js"></script>
