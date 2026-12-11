@@ -3,6 +3,7 @@
 var T={
  emerg:['Emergency card','14-obstetric-emergency-algorithms.html'],
  shock:['Shock Index','14-og-calculators.html','shock'],
+ apgar:['APGAR','14-og-calculators.html','apgar'],
  vte:['VTE risk','14-og-calculators.html','vte'],
  calc:['Calculators','14-og-calculators.html'],
  ctg:['CTG Trainer','4-ctg-interpretation-trainer.html'],
@@ -28,6 +29,7 @@ var M={
  'GTG 27b':[['emerg','Vasa praevia','vasa']],
  'GTG 63':[['shock'],['emerg','APH','aph']],
  'GTG 47':[['shock']],
+ 'SIP 78':[['apgar']],
  'GTG 22':[['calc','Anti-D','antid']],
  'GTG 31':[['growth']],
  'GTG 57':[['ctg']],
