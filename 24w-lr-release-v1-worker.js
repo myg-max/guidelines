@@ -1,4 +1,4 @@
-const PAGE='/guidelines/24-my-labour-room.html', SCOPE=PAGE, VERSION='myog-labour-room-assets-v3';
+const PAGE='/guidelines/24-my-labour-room.html', SCOPE=PAGE, VERSION='myog-labour-room-assets-v4';
 const ASSETS=[PAGE,'/guidelines/24a-lr-release-v1-content.html','/guidelines/24c-lr-release-v1-lcg.js','/guidelines/24g-lr-release-v1-gate.js','/guidelines/watermark.js','/guidelines/24m-lr-release-v1-public.webmanifest','/guidelines/24h-lr-release-v1-192.png','/guidelines/24i-lr-release-v1-512.png'];
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

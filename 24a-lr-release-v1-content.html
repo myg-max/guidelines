@@ -115,12 +115,25 @@ html.dark #ctg{--accent-soft:#3a2b12;--green:#5fce8f;--green-bg:#173528;--red:#f
 #ctg .mgmt h4{margin:0 0 6px;font-size:1rem}
 #ctg .src{font-size:.85rem;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){#ctg .scorebar .bar i{transition:none}}
+
+.dpbox{border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;margin:8px 0}
+.dpbox b{display:block;margin-bottom:3px}
+.dpbox.green{background:#e2f3e6;border:1px solid #b7e0c2;color:#1c6b34}
+.dpbox.blue{background:#e3edfb;border:1px solid #c3d6f2;color:#1d4e9e}
+.dpbox.amber{background:#fdf0d5;border:1px solid #e3c07a;color:#7a4b00}
+.dpbox.red{background:#fbe7e4;border:1px solid #f0b8b2;color:#a01d1d}
+html.dark .dpbox.green{background:#173528;border-color:#245c3f;color:#5fce8f}
+html.dark .dpbox.blue{background:#1a2942;border-color:#2c4a7c;color:#9cc0ff}
+html.dark .dpbox.amber{background:#3a2f14;border-color:#7c611f;color:#f2c063}
+html.dark .dpbox.red{background:#3d1f1c;border-color:#7f2a2a;color:#ff9d94}
+#dp-rf .hint{font-size:12.5px;color:var(--mut);font-weight:400}
+#dp-rf .pill.bad{display:inline-block;font-size:11px;font-weight:800;background:#a01d1d;color:#fff;border-radius:99px;padding:1px 7px;margin-left:4px}
 </style></head><body><div id="lr-secure-content"><main class="wrap">
 <header class="head"><a class="toolslink" href="https://myg-max.github.io/#tools">🧰 More Tools by Dr. Mostafa ElGendy</a><div class="brand">Dr. Mostafa ElGendy - MRCOG</div><h1>My Labour Room</h1><p>The WHO Labour Care Guide, digital - and the whole labour ward in one place.</p></header>
 
 <div id="home">
 <div class="eyebrow"><span>Choose a tool</span><small>01&ndash;05</small></div>
-<a class="tile" id="tile-lcg"><span class="icon">01</span><span><b>Labour Care Guide</b><em>The digital partograph: plot, alerts, plan - WHO 2021</em></span><span class="arrow">&rsaquo;</span></a>
+<a class="tile" id="tile-lcg"><span class="icon">01</span><span><b>Labour Care Guide</b><em>The digital partograph: plot, read, red flags, plan - WHO 2021</em></span><span class="arrow">&rsaquo;</span></a>
 <a class="tile" id="tile-calc"><span class="icon">02</span><span><b>Calculators &amp; timers</b><em>Oxytocin, MgSO4, misoprostol - Bishop, PROM, FBS</em></span><span class="arrow">&rsaquo;</span></a>
 <div class="tile soon"><span class="icon">03</span><span><b>Emergency protocols</b><em>HELPERR, PPH, eclampsia - one tap, with timers (stage 3)</em></span></div>
 <a class="tile" id="tile-ctg"><span class="icon">04</span><span><b>CTG trainer</b><em>12 NG229 traces: classify each feature, act on the category</em></span><span class="arrow">&rsaquo;</span></a>
@@ -130,12 +143,21 @@ html.dark #ctg{--accent-soft:#3a2b12;--green:#5fce8f;--green-bg:#173528;--red:#f
 
 <div id="lcg" class="hidden">
 <div class="toprow"><button class="back" id="lcg-back">&lsaquo; My Labour Room</button><button class="ghost" id="lcg-new">+ New chart</button></div>
+<div id="lcg-list-view">
 <div id="lcg-list"></div>
+<div class="card" id="dp-mcq-card"><h3>Self-test: reading the partograph</h3><div id="dp-mcq"></div>
+<div class="cite">WHO LCG 2020/2021 + NICE NG235. Answers and explanations included. Saved on this device only.</div></div>
+</div>
 <div id="lcg-chart-view" class="hidden">
  <div class="card"><h3 id="lcg-title">Labour Care Guide</h3><div id="lcg-meta" style="font-size:13px;color:var(--mut)"></div></div>
  <div id="lcg-alerts"></div>
+ <div id="dp-start"></div>
  <div class="card"><h3>Chart</h3><canvas id="chart" width="720" height="560"></canvas>
  <div class="cite">Cervix plotted as &times;, descent as O, P = pushing started. Alert line: WHO lag-time per dilatation. Beyond 12 h, start a new chart. Source: WHO Labour Care Guide, 2021.</div></div>
+ <div class="card" id="dp-read-card"><h3>Plot, then read the chart</h3><div id="dp-read"></div>
+ <div class="cite">WHO LCG 2020 lag times + NICE NG235 (2023) delay steps. Last reviewed 11 Dec 2026.</div></div>
+ <div class="card" id="dp-rf-card"><h3>Red flags</h3><div id="dp-rf"></div>
+ <div class="cite">WHO LCG alerts + NICE NG235. Fresh bleeding is ticked by hand - it cannot be read from the chart.</div></div>
  <div class="card"><h3>Timers</h3>
   <div id="tm-secondstage"></div>
   <div id="tm-abx"></div>
@@ -184,6 +206,21 @@ html.dark #ctg{--accent-soft:#3a2b12;--green:#5fce8f;--green-bg:#173528;--red:#f
   <div><label>Oral fluid</label><select id="sc-fluid"><option>Y</option><option>N</option></select></div></div>
   <div style="margin-top:8px"><button class="ghost" id="sc-save">Save supportive care</button></div>
  </div>
+ <div class="card" id="dp-sup-card"><h3>Support checks</h3>
+  <div class="row3">
+   <div><label>Hours since diagnosis</label><input id="sup-hours" type="number" step="0.25" min="0" max="12"></div>
+   <div><label>Companion</label><select id="sup-comp"><option value="Y">Yes</option><option value="N">No</option><option value="D">Declines</option></select></div>
+   <div><label>Fluids</label><select id="sup-fluid"><option value="Y">Yes</option><option value="N">No</option></select></div>
+  </div>
+  <div class="row3">
+   <div><label>Mobility</label><select id="sup-mob"><option value="MO">Mobile</option><option value="SP">Supine</option></select></div>
+   <div><label>Pain relief</label><select id="sup-pain"><option value="Y">Given</option><option value="N">None yet</option></select></div>
+   <div><label>&nbsp;</label><button class="ghost" id="sup-add" style="width:100%">Add support check</button></div>
+  </div>
+  <div id="dp-sup-out" style="margin-top:8px"></div>
+ </div>
+ <div class="card" id="dp-p3-card"><h3>Before oxytocin: the 3 Ps</h3><div id="dp-p3-list"></div><div id="dp-p3-out" style="margin-top:8px"></div>
+ <div class="cite">Power, passenger, passage - checked before any oxytocin start. NICE NG235 oxytocin review points.</div></div>
  <div class="card"><h3>Medication</h3>
   <div class="row3">
    <div><label>Hours</label><input id="md-hours" type="number" step="0.25" min="0" max="12"></div>
@@ -384,14 +421,14 @@ function save(){localStorage.setItem(LS,JSON.stringify(DB))}
 var DB=load(), cur=null;
 var $=function(id){return document.getElementById(id)};
 function show(id){['home','lcg','calc','ctg'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
-function showLcg(id){['lcg-list','lcg-chart-view','lcg-form'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function showLcg(id){['lcg-list-view','lcg-chart-view','lcg-form'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 
 $('tile-lcg').onclick=function(){show('lcg');renderList()};
 $('lcg-back').onclick=function(){show('home')};
 $('lcg-new').onclick=function(){showLcg('lcg-form')};
 
 function renderList(){
- showLcg('lcg-list');
+ showLcg('lcg-list-view');
  var h='<div class="card"><h3>Charts on this device</h3>';
  if(!DB.charts.length)h+='<p style="color:var(--mut);font-size:14px">No charts yet. Start one for the woman in front of you.</p>';
  DB.charts.forEach(function(c,i){
@@ -602,6 +639,190 @@ $('ho-copy').onclick=function(){
 var _renderAll=renderAll;
 renderAll=function(){_renderAll();renderTimers();renderPP();renderHandover()};
 setInterval(function(){if(cur&&!$('lcg-chart-view').classList.contains('hidden'))renderTimers()},30000);
+/* ---- Digital Partograph fold (tile 01): reading card, red flags, support checks, 3Ps, self-test ---- */
+var DP_LAG={5:6,6:5,7:3,8:2.5,9:2};
+function dpbox(l,t,m){return '<div class="dpbox '+l+'"><b>'+t+'</b>'+m+'</div>'}
+function dpFmtH(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+' h '+String(mm).padStart(2,'0')+' min'}
+
+/* 1. Start prompt (LCG 5 cm / NICE 4 cm) */
+function dpStart(){
+ var elx=$('dp-start');if(!elx)return;
+ if(!cur||!cur.obs){elx.innerHTML='';return}
+ var hasCx=cur.obs.some(function(o){return o.cervix!=null});
+ if(hasCx){elx.innerHTML='';return}
+ elx.innerHTML=dpbox('blue','When to start charting','WHO Labour Care Guide 2020: begin the record when she reaches the active first stage, 5 cm or more, whatever her parity or membrane status. NICE NG235 calls it established first stage from 4 cm with regular contractions and progressive dilatation - follow your unit\'s protocol on when to begin.');
+}
+
+/* 2. Plot, then read the chart */
+function dpRead(){
+ var host=$('dp-read');if(!host)return;
+ if(!cur){host.innerHTML='';return}
+ var pts=cur.obs.filter(function(o){return o.cervix!=null}).sort(function(a,b){return a.hours-b.hours});
+ if(!pts.length){host.innerHTML=dpbox('blue','Nothing to read yet','Add an observation with a cervical dilatation.');return}
+ var last=pts[pts.length-1],tL=last.hours,lvl='green',head='Normal',msg=[],steps='';
+ var cm=Math.floor(last.cervix),lag=false;
+ if(cm>=5&&cm<=9){var i=pts.length-1;while(i>0&&Math.floor(pts[i-1].cervix)===cm)i--;
+  var el0=tL-pts[i].hours;
+  if(el0>=DP_LAG[cm]){lag=true;msg.push('At '+cm+' cm for at least '+el0.toFixed(1)+' h by the last observation. The WHO LCG alert for '+cm+' cm is '+DP_LAG[cm]+' h or more.')}
+  else msg.push('At '+cm+' cm for about '+el0.toFixed(1)+' h by the last observation. The WHO LCG alert for '+cm+' cm is '+DP_LAG[cm]+' h or more, so no alert.');
+ }else if(cm>=10)msg.push('Fully dilated. The first-stage lag times no longer apply.');
+ else msg.push('Below 5 cm. The WHO LCG lag times start at 5 cm.');
+ function refAt(h){var r=null;pts.forEach(function(p){if(p.hours<=h)r=p});return r}
+ var ref=refAt(tL-4),suspect=false;
+ if(cm<10){if(ref){var g=last.cervix-ref.cervix;var rh=(tL-ref.hours).toFixed(1);
+   if(g<2){suspect=true;msg.push('Since the exam '+rh+' h earlier ('+(+rh>=4?'4 h or more back':'')+') dilatation went from '+ref.cervix+' to '+last.cervix+' cm, a rise of '+g+' cm. NICE NG235: less than 2 cm in 4 h means suspect delay.')}
+   else msg.push('Since the exam '+rh+' h earlier dilatation rose '+g+' cm, which meets the NICE 2 cm in 4 h mark.')}
+  else msg.push('Not yet 4 h of plotted history, so the NICE 2 cm in 4 h check cannot be made.')}
+ var conf=null;
+ pts.forEach(function(p1){var r1=refAt(p1.hours-4);if(!r1||p1.cervix>=10||p1.cervix-r1.cervix>=2)return;
+  for(var j=0;j<pts.length;j++){if(pts[j].hours>=p1.hours+2){if(pts[j].cervix-p1.cervix<1)conf={a:p1,b:pts[j]};break}}});
+ if(conf){lvl='red';head='No progress: delay confirmed by the NICE steps';msg.push('After suspected delay at '+conf.a.hours+' h ('+conf.a.cervix+' cm), the exam at '+conf.b.hours+' h ('+conf.b.cervix+' cm) was less than 1 cm further on.');
+  steps='Obstetrician full assessment (abdominal palpation, vaginal examination, consider oxytocin). Consider amniotomy if membranes are intact, after explaining it. Discuss options and decide with the woman. Support, hydration and effective pain relief. Alert a senior care provider and follow your unit\'s guideline.'}
+ else if(lag||suspect){lvl='amber';head='Slow';
+  steps='Alert the senior midwife or doctor. Look at everything: parity, dilatation and rate of change, contractions (strength, length, frequency), station and position. Offer support, drinks and pain relief. NICE NG235: advise a repeat vaginal examination 2 hours later, and diagnose delay if progress is less than 1 cm. If delay is then diagnosed, consider amniotomy for intact membranes after explaining it, and repeat the examination 2 hours later. No progress after that: transfer to obstetric-led care.'}
+ else steps='Keep monitoring and supporting. Next vaginal examination as planned (NICE NG235 offers one every 4 hours). Judge the whole picture, not the dilatation alone.';
+ host.innerHTML=dpbox(lvl,head,msg.join('<br>')+'<br><br>'+steps);
+}
+
+/* 3. Red flags */
+function dpRFitems(){
+ var lastOf=function(k){var r=null;cur.obs.forEach(function(o){if(o[k]!=null&&o[k]!=='')r=o});return r};
+ var f=lastOf('fhr'),t=lastOf('temp'),c=lastOf('contr'),lq=lastOf('fluid'),pu=lastOf('pulse'),b=null;
+ cur.obs.forEach(function(o){if(o.sbp!=null&&o.dbp!=null)b=o});
+ return [
+ {k:'fhr',l:'Fetal heart rate concern: below 110 or 160 and above, or late decelerations',a:(!!f&&(f.fhr<110||f.fhr>=160))||(!!lastOf('decel')&&/L/.test(lastOf('decel').decel)),w:f?'Latest '+f.fhr+' bpm at '+dpFmtH(f.hours):''},
+ {k:'mec',l:'Thick meconium or blood-stained liquor',a:!!lq&&/B|M\+\+\+/.test(lq.fluid),w:lq?'Latest fluid: '+esc(lq.fluid)+'. Grade meconium: only thick (+++) is an LCG alert, and NICE advises continuous CTG for significant meconium.':''},
+ {k:'fev',l:'Fever: 37.5 \u00b0C or above',a:!!t&&t.temp>=37.5,w:t?'Latest '+t.temp+' \u00b0C at '+dpFmtH(t.hours)+'. NICE: 38 \u00b0C once, or 37.5 \u00b0C twice 1 h apart.':''},
+ {k:'ble',l:'Fresh vaginal bleeding',a:false,w:'Tick it yourself. NICE advises continuous CTG for fresh bleeding in labour.'},
+ {k:'hyp',l:'Raised blood pressure: 140 or above, or 90 or above',a:!!b&&(b.sbp>=140||b.dbp>=90),w:b?'Latest '+b.sbp+'/'+b.dbp+' at '+dpFmtH(b.hours)+(b.sbp>=160||b.dbp>=110?'. Severe range (160 or 110 and above on one reading).':''):''},
+ {k:'tac',l:'Contractions: more than 5 in 10 minutes (tachysystole)',a:!!c&&c.contr>5,w:c?'Latest '+c.contr+' in 10 min at '+dpFmtH(c.hours)+'. NICE: 5 or more in 10 min, for at least 20 min, is tachysystole.':''},
+ {k:'pul',l:'Maternal pulse: below 60 or 120 and above',a:!!pu&&(pu.pulse<60||pu.pulse>=120),w:pu?'Latest '+pu.pulse+' bpm at '+dpFmtH(pu.hours):''}];
+}
+function dpRF(){
+ var host=$('dp-rf');if(!host)return;
+ if(!cur){host.innerHTML='';return}
+ cur.rfMan=cur.rfMan||{};
+ var items=dpRFitems(),n=0;
+ host.innerHTML=items.map(function(i){var on=i.a||!!cur.rfMan[i.k];if(on)n++;
+  return '<label class="rf" style="border:1px solid '+(on?'#e9a3a3':'var(--line)')+';background:'+(on?'#fde8e8':'var(--card)')+';display:block;border-radius:9px;padding:8px 10px;margin:6px 0;font-size:14px"><input type="checkbox" data-rf="'+i.k+'" '+(on?'checked':'')+(i.a?' disabled':'')+' style="width:auto"> <b>'+i.l+'</b>'+(i.a?' <span class="pill bad">from your entries</span>':'')+(i.w?'<br><span class="hint">'+i.w+'</span>':'')+'</label>'}).join('')+
+  (n?dpbox('red','Red flag present','Tell a senior care provider now. Record the finding, the time and the action. For a fetal heart rate concern, ask the woman to turn onto her left side first (WHO LCG).'):'');
+ host.querySelectorAll('[data-rf]').forEach(function(c){c.onchange=function(){cur.rfMan[c.dataset.rf]=c.checked;save();dpRF()}});
+}
+
+/* 4. Support checks (time series, per chart) */
+function dpSup(){
+ var host=$('dp-sup-out');if(!host)return;
+ if(!cur){host.innerHTML='';return}
+ cur.sup=cur.sup||[];
+ var SUP={Y:'Yes',N:'No',D:'Declines',MO:'Mobile',SP:'Supine'};
+ var rows=cur.sup,last=rows.length?rows[rows.length-1]:null,out='';
+ if(last){var a=[];
+  if(last.comp==='N')a.push('No companion: offer to find a companion of her choice.');
+  if(last.fluid==='N')a.push('Not drinking: encourage a light diet and drinks as she wishes.');
+  if(last.mob==='SP')a.push('Supine: encourage her to move around freely and choose her own position.');
+  if(last.pain==='N')a.push('No pain relief yet: offer it according to her wishes, what is available and local practice.');
+  out+=a.length?dpbox('amber','Offer at the last check ('+dpFmtH(last.hours)+')',a.join('<br>')):dpbox('green','Last check ('+dpFmtH(last.hours)+')','Nothing to offer from the recorded answers.')}
+ if(rows.length)out+='<table class="obs"><thead><tr><th>Hours</th><th>Companion</th><th>Fluids</th><th>Mobility</th><th>Pain relief</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+dpFmtH(r.hours)+'</td><td>'+(SUP[r.comp]||'-')+'</td><td>'+(SUP[r.fluid]||'-')+'</td><td>'+(SUP[r.mob]||'-')+'</td><td>'+(SUP[r.pain]||'-')+'</td></tr>'}).join('')+'</tbody></table>';
+ host.innerHTML=out;
+}
+
+/* 5. 3 Ps before oxytocin */
+var DP_P3=[['Power',[['pw1','Contractions assessed: how often, how long, how strong. All plotted.'],['pw2','No tachysystole now: 4 or fewer in 10 minutes before starting (NICE oxytocin review: reduce or stop oxytocin if contractions go above 4 in 10).']]],
+['Passenger',[['ps1','Position known: occiput anterior, or posterior or transverse noted.'],['ps2','Station and descent assessed, moulding and caput noted.'],['ps3','Fetal heart rate normal. Oxytocin needs continuous CTG.']]],
+['Passage',[['pa1','Pelvis and the vaginal examination findings reviewed. No sign of obstruction.'],['pa2','Previous uterine scar checked. If present, the obstetrician decides.']]],
+['Before starting',[['bf1','Delay diagnosed (the NICE steps), and the obstetrician has done a full assessment.'],['bf2','Use of oxytocin discussed with the woman and she agrees. She can stop or restart it.']]]];
+function dpP3(){
+ var host=$('dp-p3-list'),out=$('dp-p3-out');if(!host)return;
+ if(!cur){host.innerHTML='';out.innerHTML='';return}
+ cur.p3=cur.p3||{};
+ var n=0,t=0;
+ host.innerHTML=DP_P3.map(function(g){return '<div style="margin:8px 0"><b>'+g[0]+'</b>'+g[1].map(function(i){t++;var on=!!cur.p3[i[0]];if(on)n++;return '<label style="display:block;padding:4px 0;font-size:14px"><input type="checkbox" data-p3="'+i[0]+'" '+(on?'checked':'')+' style="width:auto"> '+i[1]+'</label>'}).join('')+'</div>'}).join('');
+ out.innerHTML=n===t?dpbox('green','All checked','Oxytocin is a decision for the obstetrician with the woman. Use your unit\'s oxytocin protocol and dose.'):dpbox('amber',n+' of '+t+' checked','Do not start oxytocin until each item is checked or you have decided it does not apply.');
+ host.querySelectorAll('[data-p3]').forEach(function(c){c.onchange=function(){cur.p3[c.dataset.p3]=c.checked;save();dpP3()}});
+}
+
+/* 6. Self-test (device-wide) */
+var DP_Q=[
+['At what dilatation does the WHO Labour Care Guide say to start the record?',['4 cm','5 cm or more','6 cm or more'],1,'The LCG starts at 5 cm or more, whatever the parity or membrane status.'],
+['WHO LCG alert for a woman who has stayed at 6 cm with no progress?',['2 hours or more','3 hours or more','5 hours or more'],2,'LCG lag times: 5 cm 6 h, 6 cm 5 h, 7 cm 3 h, 8 cm 2.5 h, 9 cm 2 h.'],
+['NICE NG235: in a first labour, which finding makes you suspect delay?',['Less than 2 cm in 4 hours','Less than 1 cm in 1 hour','Less than 3 cm in 6 hours'],0,'NG235 says less than 2 cm in 4 hours for first labours.'],
+['After amniotomy for diagnosed delay, when is the repeat vaginal examination advised?',['1 hour later','2 hours later','4 hours later'],1,'NG235: repeat 2 hours after the amniotomy. No progress then means delay: transfer to obstetric-led care.'],
+['Which fetal heart rate triggers a WHO LCG alert?',['Below 110 or 160 and above','Below 100 or above 180','Below 120 or above 150'],0,'LCG alert: below 110 or 160 and above. Turn her onto her left side and call a senior.'],
+['NICE NG235: which contraction pattern advises continuous CTG?',['3 in 10 minutes','4 in 10 minutes','5 or more in 10 minutes'],2,'NG235 advises it for 5 or more in 10 minutes, or any contraction over 2 minutes.'],
+['Case. Para 0 at 7 cm. She reached 7 cm 3.5 hours ago and is still 7 cm. Clear liquor, FHR 140, BP 118/70. What does the LCG say?',['No alert, keep going','Alert: lag time for 7 cm is 3 hours, call a senior and review the whole picture','Start oxytocin now'],1,'The lag time at 7 cm is 3 hours or more, so it is an alert. It prompts senior review and an overall assessment, not automatic oxytocin.'],
+['Case. Labouring woman, one BP reading of 164/112 between contractions. Which is right?',['Severe hypertension: continuous CTG, call a senior, treat per the hypertension guideline','Repeat in 4 hours','Normal in labour'],0,'A single reading of 160 systolic or 110 diastolic or above is severe hypertension (NICE). It is also an LCG alert.']];
+function dpMcqLoad(){try{return JSON.parse(localStorage.getItem('lr_dp_mcq_v1')||'{}')}catch(e){return {}}}
+function dpMCQ(){
+ var host=$('dp-mcq');if(!host)return;
+ var d=dpMcqLoad();
+ host.innerHTML=DP_Q.map(function(q,qi){var a=d[qi];
+  return '<div style="margin:12px 0"><b>'+(qi+1)+'. '+q[0]+'</b>'+q[1].map(function(o,oi){var st='';if(a!=null&&a===oi)st=oi===q[2]?'background:#e3f4e8;border-color:#7cc294':'background:#fde8e8;border-color:#e9a3a3';
+   return '<button class="ghost" style="display:block;width:100%;text-align:left;margin:5px 0;'+st+'" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>'}).join('')+(a!=null?'<div class="hint" style="font-size:13px;color:var(--mut);margin-top:3px">'+(a===q[2]?'Correct. ':'Not quite. The answer is "'+q[1][q[2]]+'". ')+q[3]+'</div>':'')+'</div>'}).join('');
+ host.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var s=dpMcqLoad();s[b.dataset.q]=+b.dataset.o;localStorage.setItem('lr_dp_mcq_v1',JSON.stringify(s));dpMCQ()}});
+}
+
+/* 7. Migration: Digital Partograph chart + side-state (copy-once, old keys untouched) */
+(function dpMigrate(){
+ try{
+  if(localStorage.getItem('lr_dp_migrated_v1'))return;
+  var raw=localStorage.getItem('partograph.v1');
+  if(raw){
+   var S=JSON.parse(raw);
+   if(S&&S.started&&S.start){
+    var t0=new Date(S.start);
+    var pad=function(x){return String(x).padStart(2,'0')};
+    var c={name:(S.woman?S.woman+' (imported)':'Imported from Digital Partograph'),parity:'-',onset:'',risk:'',
+     romDate:'',romTime:'',dxDate:t0.getFullYear()+'-'+pad(t0.getMonth()+1)+'-'+pad(t0.getDate()),
+     dxTime:pad(t0.getHours())+':'+pad(t0.getMinutes()),obs:[],plan:S.plan||'',pushingH:null};
+    var extras=[];
+    var liqMap={'Clear':'C','Meconium-stained':'M','Blood-stained':'B (alert)','Absent':null};
+    (S.obs||[]).forEach(function(o){
+     var ot=new Date(o.t),h=(ot-t0)/3600000;
+     var desN=null;if(o.des){var dm=String(o.des).match(/^(\d)\/5/);if(dm)desN=+dm[1]}
+     var cap=null;if(o.mould){if(o.mould.charAt(0)==='+')cap='moulding '+o.mould.split(' ')[0]+(o.mould.indexOf('+++')===0?' (alert)':'');}
+     var urine=null;
+     if(o.prot==='+')urine='P+';else if(o.prot==='++'||o.prot==='+++')urine='P++ (alert)';
+     if(o.ket==='+')urine=urine||'A+';else if(o.ket==='++'||o.ket==='+++')urine='A++ (alert)';
+     var x={hours:+h.toFixed(2),time:pad(ot.getHours())+':'+pad(ot.getMinutes()),
+      cervix:o.dil!=null?o.dil:null,descent:desN,fhr:o.fhr!=null?o.fhr:null,
+      pulse:o.pulse!=null?o.pulse:null,sbp:o.sys!=null?o.sys:null,dbp:o.dia!=null?o.dia:null,
+      temp:o.temp!=null?o.temp:null,contr:o.conN!=null?o.conN:null,dur:o.conD!=null?o.conD:null,
+      decel:null,fluid:(o.liq&&liqMap[o.liq]!==undefined)?liqMap[o.liq]:null,urine:urine,position:null,eff:null,caput:cap,flags:[]};
+     var ux=[];if(o.conS)ux.push('strength '+o.conS);if(o.mould)ux.push('moulding '+o.mould);
+     if(o.urine)ux.push('urine output: '+o.urine);if(o.ket)ux.push('ketones '+o.ket);if(o.prot)ux.push('protein '+o.prot);
+     if(o.oxy)ux.push('oxytocin: '+o.oxy);if(o.drugs)ux.push('drugs: '+o.drugs);
+     if(o.liq)ux.push('liquor: '+o.liq);
+     if(ux.length)extras.push(dpFmtH(h)+': '+ux.join(', '));
+     try{flagAll(x)}catch(e){}
+     c.obs.push(x);
+    });
+    c.obs.sort(function(a,b){return a.hours-b.hours});
+    if(extras.length)c.plan=(c.plan?c.plan+'\n':'')+'--- Imported observation detail ---\n'+extras.join('\n');
+    DB.charts.push(c);
+   }
+  }
+  var side=localStorage.getItem('partograph.lcg.v1');
+  if(side)localStorage.setItem('lr_dp_side_orig_v1',side);
+  localStorage.setItem('lr_dp_migrated_v1',new Date().toISOString());
+  save();
+ }catch(e){}
+})();
+
+$('sup-add').onclick=function(){
+ if(!cur)return;
+ var h=+$('sup-hours').value;
+ if(isNaN(h)){alert('Hours since diagnosis is required for a support check.');return}
+ cur.sup=cur.sup||[];
+ cur.sup.push({hours:h,comp:$('sup-comp').value,fluid:$('sup-fluid').value,mob:$('sup-mob').value,pain:$('sup-pain').value});
+ cur.sup.sort(function(a,b){return a.hours-b.hours});
+ save();dpSup();
+};
+
+/* wire DP panels into the chart render cycle */
+var _renderAllDp=renderAll;
+renderAll=function(){_renderAllDp();try{dpStart();dpRead();dpRF();dpSup();dpP3()}catch(e){}};
+dpMCQ();
+
 show('home');
 })();
 </script>
