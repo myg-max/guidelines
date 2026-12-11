@@ -23,7 +23,9 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 .tab{padding:5px 10px;font-size:12px;border-radius:14px}
 .tab small{font-size:10px;padding:1px 5px}
 #glacct{font-size:11px!important;padding:4px 8px!important;margin:0 0 6px!important;border-radius:8px!important}
-</style></head><body>
+</style><link rel="stylesheet" href="gl-changes.css?v=1">
+<link rel="stylesheet" href="gl-recent.css?v=1">
+</head><body>
 <header><h1>My Guidelines</h1><div id="sub"></div>
 <input id="q" type="search" placeholder="Search all by name or number" autocomplete="off">
 <div style="margin:4px 2px 0;font-size:12px;display:flex;justify-content:space-between;gap:10px"><a href="emerg.html" style="color:inherit;font-weight:700">Emergency cards &rarr;</a><a href="search.html" style="color:inherit">Search apps, drugs &amp; questions &rarr;</a></div>
@@ -63,4 +65,7 @@ if(window.render)render();
 (function(){try{var p=new URLSearchParams(location.search).get('q');if(p){var q=document.getElementById('q');if(q){q.value=p;q.dispatchEvent(new Event('input'));}}}catch(x){}})();
 </script>
 <script src="rc-audio.js?v=rc3"></script><script src="rc.js?v=rc3"></script><script src="gl-drugs.js?v=d3"></script>
+<script defer src="gl-changes-data.js?v=1"></script>
+<script defer src="gl-changes.js?v=1"></script>
+<script defer src="gl-recent.js?v=1"></script>
 </body></html>
