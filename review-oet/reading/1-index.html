@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OET Reading Trainer</title>
+<style>
+:root{--navy:#0B2A4A;--teal:#0F8B8D;--purple:#7C4DBE;--orange:#E8734A;--green:#2E9E63;--rose:#D4506B;--bg:#F2F6FB}
+*{box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:#1c2b3a}
+header{background:linear-gradient(135deg,#0B2A4A,#0F8B8D);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+nav{display:flex;background:#fff;border-bottom:2px solid #e3eaf2;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{flex:1;min-width:64px;padding:12px 4px;border:0;background:none;font-size:13px;font-weight:600;color:#5a6b7d;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--teal);border-color:var(--teal)}
+main{padding:14px;max-width:860px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,42,74,.07)}
+.card h3{margin:0 0 10px;font-size:16px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid #e3eaf2;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.item:hover{border-color:var(--teal)}.item small{color:#75859a;display:block;margin-top:2px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;color:#fff;white-space:nowrap}
+.pA{background:var(--teal)}.pB{background:var(--purple)}.pC{background:var(--orange)}
+button.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+button.btn.alt{background:#fff;color:var(--navy);border:2px solid #dbe5ee}button.btn.red{background:var(--rose)}
+.passage{white-space:pre-wrap;line-height:1.6;font-size:15px;background:#fbfdff;border:1px solid #e3eaf2;border-radius:10px;padding:12px;max-height:46vh;overflow:auto}
+.q{border-top:1px solid #e3eaf2;padding:10px 0}.q b{display:block;margin-bottom:6px}
+.opt{display:block;padding:8px 10px;border:1px solid #dbe5ee;border-radius:8px;margin:4px 0;cursor:pointer;font-size:14.5px}
+.opt.sel{border-color:var(--teal);background:#e8f6f6}.opt.ok{border-color:var(--green);background:#e6f5ec}.opt.bad{border-color:var(--rose);background:#fbe9ed}
+input.t,textarea.t{width:100%;border:2px solid #dbe5ee;border-radius:10px;padding:10px;font-size:15px;margin:4px 0}
+textarea.t{min-height:120px}
+#timer{position:sticky;top:46px;z-index:4;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px;display:flex;justify-content:space-between;font-weight:700}
+#timer.low{background:var(--rose)}
+.bar{height:10px;border-radius:5px;background:#dbe5ee;margin:2px 0 8px}.bar i{display:block;height:10px;border-radius:5px;background:var(--teal)}
+.mut{color:#75859a;font-size:13px}
+</style></head><body>
+<script src="/guidelines/oet-closed.js"></script>
+<header><h1>OET Reading Trainer</h1><p>Dr Mostafa ElGendy · private practice</p></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+var TABS=[["practice","Practice"],["skills","Skills"],["import","Import"],["mist","Mistakes"],["vocab","Vocab"],["stats","Stats"],["common","Common mistakes"]];
+var SAMPLE=[{id:"s1",title:"Sample: Part C style (hypertension review)",part:"C",day:0,minutes:15,
+passage:"A 2019 audit of 412 primary care patients with hypertension found that home blood pressure monitoring led to a mean reduction of 4.3 mmHg in systolic pressure at six months, compared with clinic-only monitoring. The authors caution that the benefit was largest in patients who also received a structured review of their readings by a nurse, and was not seen when readings were simply recorded and not discussed.\n\nThe audit's weakness is that patients were not randomised. Those who chose home monitoring were younger and more likely to be employed, so some of the difference may reflect better adherence in general rather than the monitoring itself.",
+questions:[{q:"What do the authors suggest about home monitoring?",options:["It works for every patient.","It helps most when readings are reviewed with a clinician.","It is no better than clinic readings.","It should replace nurse reviews."],answer:"B"},
+{q:"The writer's comment on the audit design is that",options:["the sample was too small.","the results were not statistically significant.","the groups may not be comparable.","the follow-up was too short."],answer:"C"}]}];
+var S=load("oetr_state",{results:[],mist:[],vocab:[],packs:[]});
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(){localStorage.setItem("oetr_state",JSON.stringify(S))}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var app=document.getElementById("app"),tab="practice",cur=null,tm=null;
+function sets(){return SAMPLE.concat(S.packs)}
+function nav(){var n=document.getElementById("nav");n.innerHTML="";TABS.forEach(function(t){var b=el("button",t[0]==tab?"on":"",t[1]);b.onclick=function(){stopT();cur=null;tab=t[0];render()};n.appendChild(b)})}
+function stopT(){if(tm){clearInterval(tm);tm=null}}
+function render(){nav();app.innerHTML="";({practice:vPractice,import:vImport,mist:vMist,vocab:vVocab,stats:vStats,common:vCommon,skills:vSkills})[tab]()}
+function vPractice(){
+ if(cur)return vSet();
+ var c=el("div","card");c.appendChild(el("h3",0,"Reading sets"));
+ var l=sets().slice().sort(function(a,b){return (a.day||0)-(b.day||0)});
+ if(!l.length)c.appendChild(el("p","mut","No sets yet."));
+ l.forEach(function(s){var d=el("div","item"),i=el("div");i.appendChild(el("b",0,s.title));
+  var done=S.results.filter(function(r){return r.id==s.id}).slice(-1)[0];
+  i.appendChild(el("small",0,(s.day?"Day "+s.day+" · ":"")+s.minutes+" min"+(done?" · last: "+done.score+"/"+done.total:"")));
+  d.appendChild(i);d.appendChild(el("span","badge p"+s.part,"Part "+s.part));d.onclick=function(){start(s)};c.appendChild(d)});
+ app.appendChild(c);
+ var pl=el("div","card");pl.appendChild(el("h3",0,"Today's plan"));plan().forEach(function(x){pl.appendChild(el("div",0,"• "+x))});
+ var q5=el("button","btn","Quick 5 minutes");q5.onclick=quick5;var mk=el("button","btn alt","Full timed mock (15 + 45 min)");mk.onclick=function(){startMock(0)};var rd=el("button","btn alt","Redo my open mistakes");rd.onclick=redoMist;pl.appendChild(q5);pl.appendChild(mk);pl.appendChild(rd);app.appendChild(pl);
+ var c2=el("div","card");c2.appendChild(el("p","mut","Tip: Part A is 15 minutes, Parts B and C are 45 minutes together. Timed mode ends the set when the clock runs out."));app.appendChild(c2)}
+function plan(){var out=[],by={};S.results.forEach(function(r){by[r.part]=by[r.part]||{s:0,t:0};by[r.part].s+=r.score;by[r.part].t+=r.total});
+ var w=null,wp=101;Object.keys(by).forEach(function(k){var p=100*by[k].s/by[k].t;if(p<wp){wp=p;w=k}});
+ var op=S.mist.filter(function(m){return !m.fixed}).length;
+ out.push(w?"Weakest so far: Part "+w+" ("+Math.round(wp)+"%). Do one timed Part "+w+" set.":"Do one timed set first so the plan can find your weak part.");
+ out.push(op?"Review "+Math.min(op,10)+" open mistakes (Vocab tab, flashcards).":"No open mistakes. Do a Quick 5 minutes.");
+ out.push("Skills tab: 5 paraphrase questions and 5 meaning-from-context questions.");return out}
+function redoMist(){var qs=[],pas="",seen={};S.mist.filter(function(m){return !m.fixed}).slice(-15).forEach(function(m){var st=sets().filter(function(x){return x.id==m.id})[0];if(!st)return;
+ var q=st.questions.filter(function(x){return x.q==m.q})[0];if(!q)return;if(!seen[st.id]){seen[st.id]=1;pas+="=== "+st.title+" ===\n"+st.passage+"\n\n"}qs.push(JSON.parse(JSON.stringify(q)))});
+ if(!qs.length){alert("No open mistakes to redo (mistakes from sets that were removed are skipped).");return}
+ start({id:"redo",title:"Redo my mistakes",part:"A",day:0,minutes:Math.max(5,qs.length),passage:pas,questions:qs})}
+function quick5(){var l=sets().filter(function(s){return s.questions.length});if(!l.length)return;var s=l[Math.floor(Math.random()*l.length)];
+ start({id:s.id,title:"Quick 5: "+s.title,part:s.part,day:s.day,minutes:5,quick:true,passage:s.passage,questions:s.questions.slice(0,3)})}
+var MOCK=[{label:"Part A",parts:["A"],mins:15,n:1},{label:"Parts B and C",parts:["B","C"],mins:45,n:3}];
+function startMock(i){var m=MOCK[i],l=sets().filter(function(s){return m.parts.indexOf(s.part)>=0&&s.questions.length});
+ if(!l.length){alert("No "+m.label+" sets yet. Import the course pack first.");return}
+ l=l.sort(function(){return Math.random()-.5}).slice(0,m.n);var pas="",qs=[];
+ l.forEach(function(s){pas+="=== "+s.title+" ===\n"+s.passage+"\n\n";s.questions.forEach(function(q){var c=JSON.parse(JSON.stringify(q));c.q="["+s.title.slice(0,24)+"] "+q.q;qs.push(c)})});
+ start({id:"mock"+i,title:"Mock: "+m.label,part:m.parts[0],day:0,minutes:m.mins,passage:pas,questions:qs});
+ cur.mock={next:MOCK[i+1]?{i:i+1,label:MOCK[i+1].label}:null}}
+function start(s){cur={s:s,ans:{},qt:{},last:Date.now(),done:false,left:s.minutes*60,t0:Date.now(),timed:true};render();
+ tm=setInterval(function(){if(cur.done){stopT();return}cur.left--;var t=document.getElementById("tv");if(t)t.textContent=fmt(cur.left);var b=document.getElementById("timer");if(b&&cur.left<=120)b.className="low";if(cur.left<=0)finish()},1000)}
+function tq(i){var n=Date.now();cur.qt[i]=(cur.qt[i]||0)+Math.round((n-cur.last)/1000);cur.last=n}
+function fmt(n){n=Math.max(0,n);return Math.floor(n/60)+":"+("0"+n%60).slice(-2)}
+function vSet(){
+ var s=cur.s,w=el("div");
+ var tb=el("div");tb.id="timer";tb.className="";var a=el("span",0,"Part "+s.part+" · "+s.title.slice(0,30));var b=el("span",0,cur.done?"Done":fmt(cur.left));b.id="tv";tb.appendChild(a);tb.appendChild(b);w.appendChild(tb);
+ var c=el("div","card");c.appendChild(el("h3",0,"Text"));var p=el("div","passage",s.passage);p.id="pass";c.appendChild(p);
+ var vb=el("button","btn alt","Save selected word to Vocab");vb.onclick=function(){var t=String(window.getSelection()).trim();if(!t||t.length>60){alert("Select a word or short phrase in the text first.");return}
+  var m=prompt("Meaning / note for: "+t,"");if(m===null)return;S.vocab.push({w:t,m:m,from:s.title,d:Date.now()});save();alert("Saved")};c.appendChild(vb);w.appendChild(c);
+ var q=el("div","card");q.appendChild(el("h3",0,"Questions"));
+ s.questions.forEach(function(x,i){var d=el("div","q");d.appendChild(el("b",0,(i+1)+". "+x.q));
+  if(x.options){x.options.forEach(function(o,j){var L="ABCDEFGH"[j];var lab=el("label","opt"+(cur.ans[i]==L?" sel":""),(o.length<=1?L:L+". "+o.replace(/^[A-H][\.\)]\s*/,"")));
+   if(cur.done){if(L==x.answer)lab.className+=" ok";else if(cur.ans[i]==L)lab.className+=" bad"}
+   lab.onclick=function(){if(cur.done)return;tq(i);cur.ans[i]=L;render()};d.appendChild(lab)})}
+  else{var inp=el("input","t");inp.value=cur.ans[i]||"";inp.placeholder="Your answer";inp.disabled=cur.done;inp.oninput=function(){tq(i);cur.ans[i]=inp.value};d.appendChild(inp);
+   if(cur.done){d.appendChild(el("div","mut","Key: "+x.answer.split(" / ").join("  |  ")));}}
+  if(cur.done)d.appendChild(el("div","mut","Time on this question: "+(cur.qt[i]||0)+"s"+(s.part=="A"&&(cur.qt[i]||0)>90?" (too slow for Part A: aim under 60s)":"")));
+  if(cur.done&&x.explain)d.appendChild(el("div","mut","Why: "+x.explain));
+  q.appendChild(d)});
+ if(!cur.done){var f=el("button","btn","Finish and mark");f.onclick=finish;q.appendChild(f)}
+ else{q.appendChild(el("p",0,"Score: "+cur.score+" / "+s.questions.length));
+  s.questions.forEach(function(x,i){if(!x.options&&!cur.mark[i]){var b=el("button","btn alt","Q"+(i+1)+": my answer was correct");b.onclick=function(){fixShort(i)};q.appendChild(b)}});
+  var bk=el("button","btn alt","Back");bk.onclick=function(){cur=null;render()};q.appendChild(bk);
+  if(cur.mock&&cur.mock.next){var nx=el("button","btn","Next: "+cur.mock.next.label);nx.onclick=function(){startMock(cur.mock.next.i)};q.appendChild(nx)}}
+ w.appendChild(q);app.appendChild(w)}
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i]}for(j=1;j<=b.length;j++)m[0][j]=j;for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]}
+function same1(a,b){a=norm(a);b=norm(b);if(!a)return false;if(a==b)return true;return b.length>=6&&lev(a,b)<=2}
+function same(a,k){return String(k).split(' / ').some(function(x){return same1(a,x)})}
+function norm(x){return String(x||"").toLowerCase().replace(/[^a-z0-9 ]/g,"").trim()}
+function finish(){if(cur.done)return;var s=cur.s;cur.done=true;stopT();cur.mark={};var sc=0;
+ s.questions.forEach(function(x,i){var ok=x.options?cur.ans[i]==x.answer:same(cur.ans[i],x.answer);cur.mark[i]=ok;if(ok)sc++;
+  else{S.mist.push({id:s.id,title:s.title,part:s.part,q:x.q,mine:cur.ans[i]||"(blank)",key:x.answer,why:x.explain||"",d:Date.now(),fixed:false})}});
+ cur.score=sc;S.results.push({mock:!!cur.mock,quick:!!s.quick,id:s.id,title:s.title,part:s.part,day:s.day||0,score:sc,total:s.questions.length,secs:Math.round((Date.now()-cur.t0)/1000),d:Date.now()});save();render()}
+function fixShort(i){var s=cur.s;cur.mark[i]=true;cur.score++;var r=S.results[S.results.length-1];r.score=cur.score;
+ for(var k=S.mist.length-1;k>=0;k--){if(S.mist[k].id==s.id&&S.mist[k].q==s.questions[i].q){S.mist.splice(k,1);break}}save();render()}
+function cards(){var a=S.vocab.map(function(v){return {f:v.w,b:v.m||"(no note)"}});S.mist.filter(function(m){return !m.fixed}).forEach(function(m){a.push({f:m.q,b:"Key: "+m.key+(m.why?" - "+m.why:"")})});return a}
+function vFlash(){var c=el("div","card");var x=fc.l[fc.i];if(!x){c.appendChild(el("p",0,"Done."));var b=el("button","btn","Finish");b.onclick=function(){fc=null;render()};c.appendChild(b);app.appendChild(c);return}
+ c.appendChild(el("p","mut","Card "+(fc.i+1)+" of "+fc.l.length));c.appendChild(el("h3",0,x.f));if(fc.show)c.appendChild(el("p",0,x.b));
+ var f=el("button","btn alt",fc.show?"Hide":"Show answer");f.onclick=function(){fc.show=!fc.show;render()};c.appendChild(f);
+ var n=el("button","btn","Next");n.onclick=function(){fc.i++;fc.show=false;render()};c.appendChild(n);var e=el("button","btn alt","Stop");e.onclick=function(){fc=null;render()};c.appendChild(e);app.appendChild(c)}
+function vMist(){var c=el("div","card");c.appendChild(el("h3",0,"Mistake tracker ("+S.mist.filter(function(m){return !m.fixed}).length+" open)"));
+ if(!S.mist.length)c.appendChild(el("p","mut","No mistakes yet."));
+ S.mist.slice().reverse().forEach(function(m){var d=el("div","q");d.appendChild(el("b",0,"Part "+m.part+" · "+m.title));d.appendChild(el("div",0,m.q));
+  d.appendChild(el("div","mut","You: "+m.mine+" · Key: "+m.key+(m.why?" · "+m.why:"")));
+  var b=el("button","btn alt",m.fixed?"Mark open":"Mark understood");b.onclick=function(){m.fixed=!m.fixed;save();render()};d.appendChild(b);c.appendChild(d)});
+ app.appendChild(c)}
+var fc=null;
+function vVocab(){if(fc)return vFlash();var c=el("div","card");var fb=el("button","btn","Flashcards ("+cards().length+")");fb.onclick=function(){fc={l:cards().sort(function(){return Math.random()-.5}),i:0,show:false};render()};c.appendChild(fb);c.appendChild(el("p","mut","Cards come from your saved words and your open mistakes."));app.appendChild(c);c=el("div","card");c.appendChild(el("h3",0,"Vocabulary ("+S.vocab.length+")"));
+ c.appendChild(el("p","mut","While reading, select a word in the text and press Save selected word."));
+ S.vocab.slice().reverse().forEach(function(v,i){var d=el("div","q");d.appendChild(el("b",0,v.w));d.appendChild(el("div",0,v.m||""));d.appendChild(el("div","mut","From: "+v.from));
+  var b=el("button","btn alt","Delete");b.onclick=function(){S.vocab.splice(S.vocab.length-1-i,1);save();render()};d.appendChild(b);c.appendChild(d)});
+ app.appendChild(c)}
+function vStats(){var c=el("div","card");c.appendChild(el("h3",0,"Progress"));
+ if(!S.results.length){c.appendChild(el("p","mut","Finish a set to see stats."));app.appendChild(c);return}
+ ["A","B","C"].forEach(function(p){var r=S.results.filter(function(x){return x.part==p});if(!r.length)return;
+  var sc=0,tt=0,sec=0;r.forEach(function(x){sc+=x.score;tt+=x.total;sec+=x.secs});var pc=Math.round(100*sc/tt);
+  c.appendChild(el("div",0,"Part "+p+": "+pc+"% ("+r.length+" sets, avg "+fmt(Math.round(sec/r.length))+" per set)"));var b=el("div","bar"),i=el("i");i.style.width=pc+"%";b.appendChild(i);c.appendChild(b)});
+ var cv=document.createElement("canvas");cv.width=640;cv.height=240;cv.style.cssText="width:100%;border:1px solid #e3eaf2;border-radius:10px;margin:8px 0";c.appendChild(el("h3",0,"Score curve"));c.appendChild(cv);drawCurve(cv);
+ var open=S.mist.filter(function(m){return !m.fixed}).length;c.appendChild(el("p","mut","Open mistakes: "+open+". Weakest part is the one with the lowest % above; redo its sets from the Mistakes tab."));
+ var days={};S.results.forEach(function(r){days[new Date(r.d).toDateString()]=1});var st=0,dd=new Date();if(!days[dd.toDateString()])dd.setDate(dd.getDate()-1);while(days[dd.toDateString()]){st++;dd.setDate(dd.getDate()-1)}
+ c.appendChild(el("p",0,"Practice streak: "+st+" day"+(st==1?"":"s")+" in a row ("+Object.keys(days).length+" days practised in total)."));
+ var rs=el("button","btn alt","Restore from backup file");var rf=document.createElement("input");rf.type="file";rf.accept=".json";rf.style.display="none";rf.onchange=function(){var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.results)||!Array.isArray(o.mist)||!Array.isArray(o.vocab))throw 0;if(!confirm("Replace the data on this device with this backup?"))return;S={results:o.results,mist:o.mist,vocab:o.vocab,packs:Array.isArray(o.packs)?o.packs:[]};save();render()}catch(e){alert("Not a valid backup file.")}};r.readAsText(rf.files[0])};rs.onclick=function(){rf.click()};
+ var bk=el("button","btn alt","Export my data");bk.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="oet-reading-data.json";a.click()};c.appendChild(bk);c.appendChild(rs);c.appendChild(rf);
+ app.appendChild(c)}
+function drawCurve(cv){var g=cv.getContext("2d"),W=cv.width,H=cv.height,p=30,r=S.results,n=r.length;g.fillStyle="#fff";g.fillRect(0,0,W,H);g.strokeStyle="#e3eaf2";g.fillStyle="#75859a";g.font="12px sans-serif";
+ for(var y=0;y<=100;y+=25){var yy=H-p-(H-2*p)*y/100;g.beginPath();g.moveTo(p,yy);g.lineTo(W-10,yy);g.stroke();g.fillText(y+"%",2,yy+4)}
+ var X=function(i){return n<2?W/2:p+(W-p-10)*i/(n-1)},Y=function(v){return H-p-(H-2*p)*v/100};
+ var pc=r.map(function(x){return 100*x.score/x.total});
+ g.strokeStyle="#0F8B8D";g.lineWidth=2;g.beginPath();pc.forEach(function(v,i){i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))});g.stroke();
+ pc.forEach(function(v,i){g.fillStyle="#0F8B8D";g.beginPath();g.arc(X(i),Y(v),4,0,7);g.fill()});
+ g.strokeStyle="#E8734A";g.setLineDash([6,4]);g.beginPath();pc.forEach(function(v,i){var a=pc.slice(Math.max(0,i-2),i+1),m=a.reduce(function(s,x){return s+x},0)/a.length;i?g.lineTo(X(i),Y(m)):g.moveTo(X(i),Y(m))});g.stroke();g.setLineDash([]);
+ g.fillStyle="#75859a";g.fillText("Teal: each attempt. Orange dashed: trend (average of last 3). Aim for a steady upward trend.",p,H-8)}
+var TIPS=[["A","Reading the question first and the texts second wastes time. Scan the text for the keyword family (synonyms, numbers, units) before reading in detail."],
+["A","Copying a word from the text that is close but not exact. Short answers must fit the sentence grammatically and be spelt as in the text."],
+["A","Spending more than 15 minutes. Part A is a hard stop: leave a blank-free guess and move on."],
+["B","Choosing the option that repeats words from the text. The right option usually paraphrases; the repeated-word option often changes one detail."],
+["B","Missing the purpose of the short text (to remind, to warn, to request) because you read only for facts."],
+["C","Picking an option that is true in the text but does not answer the question asked. Re-read the question stem word by word."],
+["C","Over-reading the writer's attitude. Look for hedging words (may, appears, suggests) before choosing a strong option."],
+["C","Reading the whole passage before the questions. Read the stem, find the paragraph, then decide."],
+["All","Time: Part A 15 min; Parts B and C 45 min together. Check the clock at the end of Part B."],
+["All","Leaving blanks. There is no penalty, so always answer."]];
+function vCommon(){var c=el("div","card");c.appendChild(el("h3",0,"Typical pitfalls"));
+ TIPS.forEach(function(t){var d=el("div","q");d.appendChild(el("span","badge "+(t[0]=="All"?"pB":"p"+t[0]),"Part "+t[0]));d.appendChild(el("div",0,t[1]));c.appendChild(d)});app.appendChild(c);
+ var m=el("div","card");m.appendChild(el("h3",0,"Your most-missed"));var by={};S.mist.forEach(function(x){by[x.part]=(by[x.part]||0)+1});
+ var ks=Object.keys(by);if(!ks.length)m.appendChild(el("p","mut","Nothing yet. Your mistakes from the tracker will be summarised here."));
+ ks.sort(function(a,b){return by[b]-by[a]}).forEach(function(k){m.appendChild(el("div",0,"Part "+k+": "+by[k]+" missed questions"))});
+ var rep={};S.mist.forEach(function(x){rep[x.q]=(rep[x.q]||0)+1});Object.keys(rep).filter(function(q){return rep[q]>1}).forEach(function(q){m.appendChild(el("div","mut","Missed "+rep[q]+" times: "+q))});
+ app.appendChild(m)}
+var PARA=[["The patient was reluctant to start the new medication.","The patient was unwilling to begin the new drug.","The patient was eager to begin the new drug.","The patient forgot the new drug.",0],
+["Symptoms subsided within two days.","Symptoms got worse in two days.","Symptoms eased within two days.","Symptoms appeared after two days.",1],
+["The clinic has a backlog of referrals.","The clinic has stopped taking referrals.","The clinic has a pile of referrals not yet dealt with.","The clinic sends many referrals.",1],
+["Her blood pressure has remained stable.","Her blood pressure has not changed much.","Her blood pressure has dropped.","Her blood pressure is hard to measure.",0],
+["He was advised to refrain from driving.","He was told to avoid driving.","He was told to drive carefully.","He was told to learn driving.",0]];
+var CTX=[["The rash was transient and had gone by the next morning.","lasting a short time","severe","itchy",0],
+["The surgeon was meticulous, checking every suture twice.","careless","very careful and exact","slow",1],
+["Adherence to the regimen has been poor, so the dose was simplified.","following instructions","cost","side effects",0],
+["The wound showed no sign of exacerbation after dressing.","healing","infection","worsening",2],
+["Her symptoms were insidious, developing so gradually that she ignored them.","sudden","painful","slow and hidden",2]];
+function vSkills(){var vd=el("div","card");vd.appendChild(el("h3",0,"Videos (external)"));
+ [["Rahma playlist: OET Speaking criteria, role-play demo, Listening/Reading Part B and C tips","https://www.youtube.com/playlist?list=PLzeyexxtTSLN-LN4rHhLHOrHSXFaljVEM"],["EduSkills OET: Reading Tips and Reading Mock Test playlists","https://www.youtube.com/@eduskills/playlists"]].forEach(function(v){var a=document.createElement("a");a.href=v[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=v[0];a.style.cssText="display:block;margin:6px 0";vd.appendChild(a)});
+ vd.appendChild(el("p","mut","Opens YouTube. Nothing is copied here."));app.appendChild(vd);var vd=el("div","card");vd.appendChild(el("h3",0,"Videos (external)"));
+ [["Rahma playlist: OET Speaking criteria, role-play demo, Listening/Reading Part B and C tips","https://www.youtube.com/playlist?list=PLzeyexxtTSLN-LN4rHhLHOrHSXFaljVEM"],["EduSkills OET: Reading Tips and Reading Mock Test playlists","https://www.youtube.com/@eduskills/playlists"]].forEach(function(v){var a=document.createElement("a");a.href=v[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=v[0];a.style.cssText="display:block;margin:6px 0";vd.appendChild(a)});
+ vd.appendChild(el("p","mut","Opens YouTube. Nothing is copied here."));app.appendChild(vd);var c=el("div","card");c.appendChild(el("h3",0,"Paraphrase: pick the sentence with the same meaning"));
+ PARA.forEach(function(p){c.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(c);
+ var d=el("div","card");d.appendChild(el("h3",0,"Meaning from context: what does the key word mean here?"));
+ CTX.forEach(function(p){d.appendChild(quiz(p[0],[p[1],p[2],p[3]],p[4]))});app.appendChild(d)}
+function quiz(q,opts,ans){var d=el("div","q");d.appendChild(el("b",0,q));var ok=opts[ans];
+ opts.map(function(o){return [Math.random(),o]}).sort(function(x,y){return x[0]-y[0]}).forEach(function(t){var l=el("label","opt",t[1]);l.onclick=function(){l.className="opt "+(t[1]==ok?"ok":"bad")};d.appendChild(l)});return d}
+function vImport(){var c=el("div","card");c.appendChild(el("h3",0,"Import course sets"));
+ c.appendChild(el("p","mut","Private: the file is read in your browser and stored only on this device. Nothing is uploaded."));
+ var f=document.createElement("input");f.type="file";f.accept=".json,.txt";c.appendChild(f);
+ var ta=el("textarea","t");ta.placeholder="or paste the pack text here";c.appendChild(ta);
+ var pv=el("div","mut");c.appendChild(pv);var pend=null;
+ function parse(t){pend=null;try{var o=JSON.parse(t);if(o.app!="oetr-pack"||!Array.isArray(o.sets))throw 0;
+  var ok=o.sets.filter(function(s){return s&&typeof s.title=="string"&&typeof s.passage=="string"&&Array.isArray(s.questions)});
+  ok=ok.map(function(s,i){return {id:"p"+Date.now()+"_"+i,title:String(s.title).slice(0,120),part:"ABC".indexOf(s.part)>=0?s.part:"C",day:+s.day||0,minutes:+s.minutes||(s.part=="A"?15:20),passage:String(s.passage),
+   questions:s.questions.map(function(q){return {q:String(q.q||""),options:Array.isArray(q.options)?q.options.map(String):null,answer:String(q.answer||""),explain:String(q.explain||"")}})}});
+  pend=ok;pv.textContent=ok.length+" sets, "+ok.reduce(function(a,s){return a+s.questions.length},0)+" questions. Nothing uploaded."}catch(e){pv.textContent="Not a valid pack."}}
+ f.onchange=function(){var r=new FileReader();r.onload=function(){ta.value=r.result;parse(r.result)};r.readAsText(f.files[0])};
+ ta.oninput=function(){parse(ta.value)};
+ var b=el("button","btn","Confirm import");b.onclick=function(){if(!pend||!pend.length){alert("Nothing to import");return}S.packs=S.packs.concat(pend);save();tab="practice";render()};c.appendChild(b);
+ var d=el("button","btn alt red","Remove all imported sets");d.onclick=function(){if(confirm("Remove imported sets?")){S.packs=[];save();render()}};c.appendChild(d);
+ app.appendChild(c)}
+render();
+/* help button */
+(function(){
+ var b=document.createElement("button");b.id="helpfab";b.type="button";b.textContent="?";b.setAttribute("aria-label","Ask for help");
+ b.style.cssText="position:fixed;right:14px;bottom:18px;width:52px;height:52px;border-radius:50%;border:0;background:#0F8B8D;color:#fff;font-size:28px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:9999;cursor:pointer";
+ var t=document.createElement("div");t.id="helptoast";t.style.cssText="position:fixed;left:12px;right:12px;bottom:80px;background:#0B2A4A;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;z-index:9999;display:none";
+ function cut(x,n){x=String(x||"").replace(/\s+/g," ").trim();return x.length>n?x.slice(0,n)+"...":x}
+ function ctx(){var L=["OET Reading help"],nb=document.querySelector("nav button.on");L.push("Screen: "+cut(nb?nb.textContent:"",30));
+  try{if(cur&&cur.s){var s=cur.s;L.push("Set: "+cut(s.title,70)+" (Part "+s.part+")");
+   var a=[],un=null;s.questions.forEach(function(q,i){var v=cur.ans[i];if(v)a.push((i+1)+"="+cut(v,40));else if(un===null)un=i});
+   if(cur.done)L.push("Finished: score "+cur.score+"/"+s.questions.length);
+   if(a.length)L.push("My answers: "+a.join(", "));else L.push("(no answers yet)");
+   if(!cur.done&&un!==null)L.push("Next unanswered: Q"+(un+1)+" "+cut(s.questions[un].q,140))}
+   else if(tab=="mist"&&S.mist.length){var m=S.mist[S.mist.length-1];L.push("Latest mistake: "+cut(m.q,140));L.push("My answer: "+cut(m.mine,60)+" | key: "+cut(m.key,60))}}catch(e){}
+  return L.join("\n")}
+ b.onclick=function(){var txt=ctx();
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt)}catch(e){}
+  t.textContent="Opening your email app. If the message is empty, paste the text (copied). Attach your screenshot and send.";t.style.display="block";setTimeout(function(){t.style.display="none"},6000);
+  location.href="mailto:mostafa.elgendy.obgyn@gmail.com?subject="+encodeURIComponent("OET Reading help")+"&body="+encodeURIComponent(txt)};
+ document.body.appendChild(b);document.body.appendChild(t);
+ window.__helpCtx=ctx;
+})();
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script><script src="/guidelines/gl-brand.js" async></script>
+</body></html>

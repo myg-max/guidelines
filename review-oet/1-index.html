@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OET study hub</title>
+<script src="/guidelines/oet-closed.js"></script>
+<link rel="stylesheet" href="app.css">
+<style>
+#oetbar{position:sticky;top:0;z-index:900;display:flex;gap:6px;align-items:center;background:linear-gradient(135deg,#0B2A4A,#0F8B8D);padding:8px 10px;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+#oetbar .brand{color:#fff;font-size:13px;font-weight:700;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oetbar button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.16);color:#eaf6f6}
+#oetbar button.on{background:#fff;color:#0B2A4A}
+.oetpane{display:none}
+.oetpane.on{display:block}
+.oetpane iframe{display:block;width:100%;border:0;height:calc(100vh - 46px);height:calc(100dvh - 46px);background:#F2F6FB}
+#glgate h1{color:#fff!important}
+</style>
+</head>
+<body>
+<div id="oetbar">
+  <span class="brand">Mostafa's OET study hub</span>
+  <button type="button" data-tab="hub" class="on">Hub</button>
+  <button type="button" data-tab="reading">Reading</button>
+  <button type="button" data-tab="writing">Writing</button>
+</div>
+<section id="pane-hub" class="oetpane on"><div id="root"></div></section>
+<section id="pane-reading" class="oetpane"><iframe id="fr-reading" title="OET Reading Trainer" data-src="reading/1-index.html"></iframe></section>
+<section id="pane-writing" class="oetpane"><iframe id="fr-writing" title="OET Writing Trainer" data-src="writing/1-index.html"></iframe></section>
+<script>
+(function(){
+  var tabs={hub:1,reading:1,writing:1};
+  function show(t){
+    if(!tabs[t])t='hub';
+    document.querySelectorAll('#oetbar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+    document.querySelectorAll('.oetpane').forEach(function(p){p.classList.toggle('on',p.id==='pane-'+t)});
+    if(t==='reading'||t==='writing'){
+      var f=document.getElementById('fr-'+t);
+      if(f&&!f.src)f.src=f.dataset.src;
+    }
+    if(history.replaceState)history.replaceState(null,'','#'+t);
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('#oetbar button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab)})});
+  // Hub tiles that used to open the standalone Reading/Writing apps now switch tabs.
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(/oet-reading\/1-index\.html/.test(h)){e.preventDefault();show('reading')}
+    else if(/oet-writing\/1-index\.html/.test(h)){e.preventDefault();show('writing')}
+  },true);
+  var h=(location.hash||'').replace('#','');
+  if(h==='reading'||h==='writing')show(h);
+})();
+</script>
+<script src="app.js"></script>
+<script src="/guidelines/gl-brand.js" async></script>
+</body>
+</html>
