@@ -128,6 +128,16 @@ html.dark .dpbox.amber{background:#3a2f14;border-color:#7c611f;color:#f2c063}
 html.dark .dpbox.red{background:#3d1f1c;border-color:#7f2a2a;color:#ff9d94}
 #dp-rf .hint{font-size:12.5px;color:var(--mut);font-weight:400}
 #dp-rf .pill.bad{display:inline-block;font-size:11px;font-weight:800;background:#a01d1d;color:#fff;border-radius:99px;padding:1px 7px;margin-left:4px}
+
+.emtimer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--alert)}
+.emstep{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer;font:inherit;color:var(--ink)}
+.emstep .em-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--page);color:var(--mut);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.emstep.next{border-left-color:var(--alert);background:#fef2f2}
+html.dark .emstep.next{background:#3f1d1d}
+.emstep.done{border-left-color:#1c6b34;opacity:.75}
+.emstep.done .em-n{background:#1c6b34;color:#fff}
+.emstep .em-d{font-size:13px;color:var(--mut)}
+.emstep .em-ts{font-size:12px;font-weight:800;color:#1c6b34;margin-left:6px}
 </style></head><body><div id="lr-secure-content"><main class="wrap">
 <header class="head"><a class="toolslink" href="https://myg-max.github.io/#tools">🧰 More Tools by Dr. Mostafa ElGendy</a><div class="brand">Dr. Mostafa ElGendy - MRCOG</div><h1>My Labour Room</h1><p>The WHO Labour Care Guide, digital - and the whole labour ward in one place.</p></header>
 
@@ -135,9 +145,9 @@ html.dark .dpbox.red{background:#3d1f1c;border-color:#7f2a2a;color:#ff9d94}
 <div class="eyebrow"><span>Choose a tool</span><small>01&ndash;05</small></div>
 <a class="tile" id="tile-lcg"><span class="icon">01</span><span><b>Labour Care Guide</b><em>The digital partograph: plot, read, red flags, plan - WHO 2021</em></span><span class="arrow">&rsaquo;</span></a>
 <a class="tile" id="tile-calc"><span class="icon">02</span><span><b>Calculators &amp; timers</b><em>Oxytocin, MgSO4, misoprostol - Bishop, PROM, FBS</em></span><span class="arrow">&rsaquo;</span></a>
-<div class="tile soon"><span class="icon">03</span><span><b>Emergency protocols</b><em>HELPERR, PPH, eclampsia - one tap, with timers (stage 3)</em></span></div>
+<a class="tile" id="tile-emerg"><span class="icon">03</span><span><b>Emergency protocols</b><em>Shoulder dystocia, PPH, eclampsia, instrumental checklist - one tap, timed steps</em></span><span class="arrow">&rsaquo;</span></a>
 <a class="tile" id="tile-ctg"><span class="icon">04</span><span><b>CTG trainer</b><em>12 NG229 traces: classify each feature, act on the category</em></span><span class="arrow">&rsaquo;</span></a>
-<div class="tile soon"><span class="icon">05</span><span><b>Shift board</b><em>Handover, voice entry, daily pearls (stage 5)</em></span></div>
+<a class="tile" id="tile-board"><span class="icon">05</span><span><b>Shift board</b><em>Your ward board, one-tap handover, voice notes, pearl of the day</em></span><span class="arrow">&rsaquo;</span></a>
 <p class="note">For clinicians. Works offline after the first open. Reconnect every 2 days to stay up to date.</p>
 </div>
 
@@ -350,6 +360,32 @@ html.dark .dpbox.red{background:#3d1f1c;border-color:#7f2a2a;color:#ff9d94}
 </div>
 
 
+<div id="board" class="hidden">
+<div class="toprow"><button class="back" id="board-back">&lsaquo; My Labour Room</button></div>
+<div id="bd-pearl"></div>
+<div class="card"><h3>Add to the board</h3>
+ <div class="row2"><div><label>Label (room / initials)</label><input id="bd-label" placeholder="Room 4 - FA"></div>
+ <div><label>Parity</label><input id="bd-parity" placeholder="P0 / P1+1"></div></div>
+ <label>Note</label><input id="bd-note" placeholder="6 cm, epidural, oxytocin running...">
+ <label>Risk flags (optional)</label><input id="bd-risk" placeholder="GBS+, BMI 42, previous PPH...">
+ <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="bd-add">Add to the board</button><button class="ghost" id="bd-voice">Dictate the note</button></div>
+</div>
+<div id="bd-list"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="bd-copy">Copy board for handover</button><button class="ghost" id="bd-clear" style="color:var(--alert)">Clear board</button></div>
+<div class="cite" style="margin-top:8px">Everything stays on this device. Clear the board at handover - it is not a record.</div>
+</div>
+<div id="emerg" class="hidden">
+<div class="toprow"><button class="back" id="emerg-back">&lsaquo; My Labour Room</button></div>
+<div id="em-picker">
+<div class="card"><h3>Emergency protocols</h3>
+<p style="font-size:14px;color:var(--mut);margin:4px 0 0">One tap starts the clock. Tick each step as you do it - every tick is timestamped. Copy the timeline into the notes afterwards. For clinicians; always follow your unit's guideline.</p></div>
+<div id="em-list"></div>
+</div>
+<div id="em-proto" class="hidden">
+<div class="toprow"><button class="back" id="em-back-picker">&lsaquo; Protocols</button><h3 id="em-title" style="margin:0;align-self:center"></h3></div>
+<div id="em-body"></div>
+</div>
+</div>
 <div id="ctg" class="hidden">
 <div class="toprow"><button class="back" id="ctg-back">&lsaquo; My Labour Room</button></div>
 <div class="disclaimer" role="alert">
@@ -420,7 +456,7 @@ function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"charts":[]}')
 function save(){localStorage.setItem(LS,JSON.stringify(DB))}
 var DB=load(), cur=null;
 var $=function(id){return document.getElementById(id)};
-function show(id){['home','lcg','calc','ctg'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function show(id){['home','lcg','calc','ctg','emerg','board'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 function showLcg(id){['lcg-list-view','lcg-chart-view','lcg-form'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 
 $('tile-lcg').onclick=function(){show('lcg');renderList()};
@@ -849,8 +885,8 @@ function n2(x){return Math.round(x*100)/100}
 function fmtCount(ms){if(ms<0)ms=0;var m=Math.floor(ms/60000),h=Math.floor(m/60);m=m%60;return h+' h '+m+' min'}
 
 /* nav */
-$('tile-calc').onclick=function(){['home','lcg','calc','ctg'].forEach(function(x){$(x).classList.toggle('hidden',x!=='calc')});renderCalc()};
-$('calc-back').onclick=function(){['home','lcg','calc','ctg'].forEach(function(x){$(x).classList.toggle('hidden',x!=='home')})};
+$('tile-calc').onclick=function(){['home','lcg','calc','ctg','emerg','board'].forEach(function(x){$(x).classList.toggle('hidden',x!=='calc')});renderCalc()};
+$('calc-back').onclick=function(){['home','lcg','calc','ctg','emerg','board'].forEach(function(x){$(x).classList.toggle('hidden',x!=='home')})};
 
 /* Bishop */
 function bs(){
@@ -1288,6 +1324,265 @@ var _$=function(id){return document.getElementById(id)};
 var _showV=function(id){["home","lcg","calc","ctg"].forEach(function(x){_$(x).classList.toggle("hidden",x!==id)})};
 _$("tile-ctg").onclick=function(){_showV("ctg")};
 _$("ctg-back").onclick=function(){_showV("home")};
+</script>
+
+<script>
+(function(){
+/* ---- Stage 3: Emergency protocols + instrumental checklist (tile 03) ---- */
+var EMERG={
+ dystocia:{title:'Shoulder dystocia',sub:'Head delivered, shoulders stuck - call for help and run the sequence',
+  steps:[
+   ['Call for help NOW','Senior midwife, obstetrician, anaesthetist, neonatal team. Declare "shoulder dystocia". Note the time.'],
+   ['McRoberts manoeuvre','Hyperflex and abduct her thighs onto her abdomen. This resolves most cases.'],
+   ['Suprapubic pressure','An assistant applies pressure above the symphysis, from the side of the fetal back, in a downward and lateral direction. NEVER fundal pressure.'],
+   ['Consider episiotomy','To make room for internal manoeuvres (it does not release the bony impaction itself).'],
+   ['Internal manoeuvres','Deliver the posterior arm, or rotate the shoulders (Rubin / Woods screw).'],
+   ['All fours','Turn her onto hands and knees and repeat the manoeuvres.'],
+   ['If all fail','Senior decision: Zavanelli (cephalic replacement) with caesarean, or symphysiotomy. Keep oxygen running and keep calling.']],
+  drugs:[],
+  notes:['Document: time head delivered, time body delivered, manoeuvres used and their order, cord gases, neonatal condition.','Review the baby for brachial plexus injury and the mother for trauma and PPH.'],
+  source:'RCOG Green-top Guideline No. 42, Shoulder Dystocia (2012). Last reviewed 11 Dec 2026.'},
+ pph:{title:'Postpartum haemorrhage',sub:'Blood loss 500 ml or more, or any bleeding with shock',
+  steps:[
+   ['Call for help','Senior midwife, obstetrician, anaesthetist; major haemorrhage protocol if heavy.'],
+   ['Find the cause: the 4 Ts','Tone (atony is most common), Trauma (tract, uterus, retained placenta = Tissue), Thrombin (coagulopathy).'],
+   ['Bimanual uterine compression','Rub up the fundus to stimulate contraction.'],
+   ['Empty the bladder','Insert a Foley catheter, leave in place.'],
+   ['Access and bloods','Two wide-bore cannulas; FBC, coagulation, crossmatch; consider cell salvage.'],
+   ['First-line uterotonic','Oxytocin 5 units by slow IV injection (may repeat once).'],
+   ['Escalate the uterotonics','See drug cards below, in order, until the bleeding stops.'],
+   ['Mechanical/surgical escalation','Balloon tamponade; theatre: B-Lynch suture, uterine artery embolisation or ligation; hysterectomy as a last resort.'],
+   ['Keep her warm, monitor closely','Warm fluids and blankets; continuous observations; strict input/output.']],
+  drugs:[
+   ['Oxytocin','5 units slow IV (may repeat once); then infusion 40 units in 500 ml Hartmann\u2019s at 125 ml/hour unless fluid restriction is needed.'],
+   ['Ergometrine','0.5 mg (500 micrograms) by slow IV or IM injection. CONTRAINDICATED in hypertension.'],
+   ['Carboprost','0.25 mg (250 micrograms) IM, repeated at intervals of not less than 15 minutes to a maximum of 8 doses. CONTRAINDICATED in asthma.'],
+   ['Misoprostol','1000 micrograms rectally.'],
+   ['Tranexamic acid','1 g IV over 10 minutes, started within 3 hours of birth (WOMAN trial / WHO 2017). A second 1 g dose if bleeding continues after 30 minutes or restarts within 24 hours.']],
+  notes:['TXA is for TREATMENT of established PPH within 3 hours of birth - not routine prophylaxis.','Watch for coagulopathy: send fibrinogen, give blood products per major haemorrhage protocol.'],
+  source:'RCOG Green-top Guideline No. 52, Prevention and Management of Postpartum Haemorrhage (2016); WHO 2017 TXA recommendation (WOMAN trial). Last reviewed 11 Dec 2026.'},
+ eclampsia:{title:'Eclampsia and severe pre-eclampsia',sub:'Seizure, or severe hypertension with features - magnesium sulfate now',
+  steps:[
+   ['Call for help','Obstetrician, anaesthetist, senior midwife. Most eclamptic fits self-terminate within 1-2 minutes.'],
+   ['ABCDE, left lateral','Protect the airway, oxygen, left lateral position, do not restrain or force anything into the mouth.'],
+   ['Magnesium sulfate loading','4 g IV over 5 to 15 minutes.'],
+   ['Magnesium sulfate maintenance','Infusion 1 g/hour for 24 hours - if she has had a fit, continue for 24 hours after the LAST fit.'],
+   ['Recurrent fit','A further 2 g to 4 g IV over 5 to 15 minutes.'],
+   ['Treat severe hypertension','Immediately, with one of: labetalol (oral or IV), oral nifedipine, or IV hydralazine - per your unit protocol.'],
+   ['Restrict fluids','Limit maintenance fluids to 80 ml/hour unless other ongoing losses (e.g. haemorrhage).'],
+   ['Monitor','Continuous CTG; urine output (catheter, hourly); reflexes, respiratory rate and oxygen saturation while on MgSO4; watch for Mg toxicity (loss of reflexes, respiratory depression) - antidote calcium gluconate per protocol.'],
+   ['Plan birth after stabilisation','Do not rush to deliver during or straight after a fit; stabilise first, then decide mode with senior input.']],
+  drugs:[
+   ['Magnesium sulfate','Loading 4 g IV over 5-15 min, then 1 g/hour for 24 h (24 h after the last fit). Recurrent fit: further 2-4 g IV over 5-15 min. Collaborative Eclampsia Trial regimen (NG133 1.8.4).'],
+   ['Labetalol / nifedipine / hydralazine','For severe hypertension (160/110 or above) treat immediately with one of: labetalol (oral or IV), oral nifedipine, or IV hydralazine (NG133 1.8.6). Use your unit\u2019s dose protocol.']],
+  notes:['MHRA: prolonged or repeated MgSO4 in pregnancy (over 5-7 days) is associated with neonatal skeletal adverse effects.','Consider magnesium sulfate for severe pre-eclampsia in a critical care setting if birth is planned within 24 hours (NG133 1.8.2-1.8.3).'],
+  source:'NICE NG133, Hypertension in pregnancy (2019, updated 2023), recs 1.8.1-1.8.6 + fluid limit 80 ml/hour. Last reviewed 11 Dec 2026.'},
+ instrumental:{title:'Instrumental birth checklist',sub:'Before a forceps or ventouse delivery - run the list',checklist:true,
+  steps:[
+   ['Indication and consent','Clear indication recorded; the woman consents to the instrument and the place (room or theatre).'],
+   ['Cervix fully dilated','Confirmed on examination; membranes ruptured.'],
+   ['Head engaged','At or below the ischial spines; no more than one-fifth palpable abdominally.'],
+   ['Position known','Occiput position confirmed - if uncertain, ultrasound before traction.'],
+   ['Analgesia adequate','Epidural topped up, or pudendal block + local perineal infiltration.'],
+   ['Bladder empty','Catheterise in/out (or indwelling for theatre).'],
+   ['Oxytocin running if delay','For second-stage delay with inadequate contractions, per unit protocol.'],
+   ['Senior backup and trial plan','If any doubt: trial of instrumental in theatre with immediate recourse to caesarean; senior operator or supervision.'],
+   ['Anticipate complications','Active third stage planned (PPH risk); neonatal team informed; be ready for shoulder dystocia.'],
+   ['Afterwards','Check for vaginal/cervical/perineal trauma, repair, estimate blood loss, document the indication, position, station, rotations and pulls.']],
+  drugs:[],
+  notes:['GTG 26: caesarean in the second stage carries its own risks - the checklist supports a safe trial, not automatic instrumental.'],
+  source:'RCOG Green-top Guideline No. 26, Assisted Vaginal Birth (2020). Last reviewed 11 Dec 2026.'}
+};
+var EM_KEY='lr_emerg_v1';
+function emLoad(){try{return JSON.parse(localStorage.getItem(EM_KEY)||'{}')}catch(e){return {}}}
+function emSave(d){try{localStorage.setItem(EM_KEY,JSON.stringify(d))}catch(e){}}
+var emRun=null, emTick=null, emCur=null;
+function emFmt(ms){var s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function emRenderHome(){
+ var h=document.getElementById('em-list');if(!h)return;
+ var d=emLoad();
+ h.innerHTML=Object.keys(EMERG).map(function(k){
+  var p=EMERG[k];var last=d[k]&&d[k].ended?'<em style="display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:3px">Last run: '+emFmt(d[k].elapsed||0)+' - '+new Date(d[k].ended).toLocaleString()+'</em>':'';
+  return '<a class="tile" data-em="'+k+'"><span class="icon">&#9888;</span><span><b>'+p.title+'</b><em>'+p.sub+'</em>'+last+'</span><span class="arrow">&rsaquo;</span></a>';
+ }).join('');
+ h.querySelectorAll('[data-em]').forEach(function(t){t.onclick=function(){emOpen(t.dataset.em)}});
+}
+function emOpen(k){
+ var p=EMERG[k],d=emLoad();
+ emCur=k;
+ emRun=d[k]&&d[k].log?{k:k,started:d[k].started,log:d[k].log,ended:d[k].ended}:null;
+ document.getElementById('em-picker').classList.add('hidden');
+ document.getElementById('em-proto').classList.remove('hidden');
+ document.getElementById('em-title').textContent=p.title;
+ var drugHtml=p.drugs.length?'<div class="card"><h3>Drug cards</h3>'+p.drugs.map(function(x){return '<div class="dpbox blue" style="margin:6px 0"><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('')+'</div>':'';
+ var noteHtml=p.notes.map(function(n){return '<div class="dpbox amber" style="margin:6px 0">'+n+'</div>'}).join('');
+ document.getElementById('em-body').innerHTML=
+  '<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><button class="btn" id="em-start">Start</button><span class="emtimer" id="em-timer">00:00</span><button class="ghost" id="em-copy">Copy timeline</button><button class="ghost" id="em-reset">Reset</button></div>'
+  +'<div id="em-steps"></div>'+drugHtml+noteHtml
+  +'<div class="cite" style="margin-top:8px">'+p.source+'</div>';
+ document.getElementById('em-start').onclick=function(){emStart()};
+ document.getElementById('em-reset').onclick=function(){emReset()};
+ document.getElementById('em-copy').onclick=function(){emCopy()};
+ document.getElementById('em-back-picker').onclick=function(){emStopTick();document.getElementById('em-proto').classList.add('hidden');document.getElementById('em-picker').classList.remove('hidden');emRenderHome()};
+ emPaint();
+ if(emRun&&!emRun.ended)emStartTick();
+}
+function emStart(){
+ if(!emCur)return;
+ emRun={k:emCur,started:Date.now(),log:[],ended:null};
+ emPersist();emStartTick();emPaint();
+}
+function emStartTick(){emStopTick();emTick=setInterval(function(){var t=document.getElementById('em-timer');if(t&&emRun)t.textContent=emFmt(Date.now()-emRun.started)},500)}
+function emStopTick(){if(emTick){clearInterval(emTick);emTick=null}}
+function emPersist(){var d=emLoad();if(emRun&&emRun.k){d[emRun.k]={started:emRun.started,log:emRun.log,ended:emRun.ended,elapsed:(emRun.ended||Date.now())-emRun.started};emSave(d)}}
+function emPaint(){
+ var p=EMERG[emCur]||null;
+ var s=document.getElementById('em-steps');if(!s||!p)return;
+ var doneIdx=emRun?emRun.log.length:0;
+ s.innerHTML=p.steps.map(function(st,i){
+  var done=i<doneIdx;var isNext=i===doneIdx&&emRun&&!emRun.ended;
+  var ts=done?(' <span class="em-ts">'+emFmt(emRun.log[i]-emRun.started)+'</span>'):'';
+  return '<button class="emstep'+(done?' done':'')+(isNext?' next':'')+'" data-i="'+i+'" '+(emRun?'':'disabled')+'><span class="em-n">'+(i+1)+'</span><span><b>'+st[0]+'</b>'+ts+'<br><span class="em-d">'+st[1]+'</span></span></button>';
+ }).join('')+(emRun&&doneIdx===p.steps.length?'<div class="dpbox green"><b>Sequence complete</b>All steps ticked. Tap any step to untick back to it, Copy timeline for the notes, then Reset.</div>':'');
+ s.querySelectorAll('.emstep').forEach(function(b){b.onclick=function(){emTap(+b.dataset.i)}});
+ var t=document.getElementById('em-timer');if(t&&emRun)t.textContent=emFmt((emRun.ended||Date.now())-emRun.started);
+ var sb=document.getElementById('em-start');if(sb)sb.textContent=emRun?'Restart timer':'Start';
+}
+function emTap(i){
+ if(!emRun)return;
+ if(i===emRun.log.length){emRun.log.push(Date.now())}
+ else{emRun.log=emRun.log.slice(0,i)}
+ if(emRun.log.length===EMERG[emRun.k].steps.length){emRun.ended=Date.now();emStopTick()}
+ emPersist();emPaint();
+}
+function emReset(){emStopTick();if(emCur){var d=emLoad();delete d[emCur];emSave(d)}emRun=null;emPaint();var t=document.getElementById('em-timer');if(t)t.textContent='00:00';var sb=document.getElementById('em-start');if(sb)sb.textContent='Start'}
+function emCopy(){
+ if(!emRun||!emRun.log.length){alert('Nothing to copy yet - start the protocol and tick steps.');return}
+ var p=EMERG[emRun.k];
+ var lines=[p.title+' - run started '+new Date(emRun.started).toLocaleString()];
+ emRun.log.forEach(function(t,i){lines.push(emFmt(t-emRun.started)+'  '+p.steps[i][0])});
+ if(emRun.ended)lines.push('Total: '+emFmt(emRun.ended-emRun.started));
+ var txt=lines.join('\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('Timeline copied - paste it into the notes.')},function(){alert(txt)})}else{alert(txt)}
+}
+var _emShow=function(id){["home","lcg","calc","ctg","emerg","board"].forEach(function(x){document.getElementById(x).classList.toggle("hidden",x!==id)})};
+document.getElementById("tile-emerg").onclick=function(){_emShow("emerg");emRenderHome()};
+document.getElementById("emerg-back").onclick=function(){_emShow("home")};
+
+})();
+</script>
+
+
+<script>
+(function(){
+/* ---- Stage 5: Shift board + voice entry + daily pearls (tile 05) ---- */
+var BD_KEY='lr_board_v1';
+function bdLoad(){try{return JSON.parse(localStorage.getItem(BD_KEY)||'{"women":[]}')}catch(e){return {women:[]}}}
+function bdSave(d){try{localStorage.setItem(BD_KEY,JSON.stringify(d))}catch(e){}}
+var BD=bdLoad();
+var BD_PEARLS=[
+ ['The partograph is a decision tool, not a form. Plot, then read, then act.','WHO LCG 2020'],
+ ['At 5 cm the LCG lag time is 6 hours - but judge the whole picture, not the clock alone.','WHO LCG 2020'],
+ ['Less than 2 cm in 4 hours in a first labour means suspect delay; confirm with less than 1 cm at the repeat exam 2 hours later.','NICE NG235'],
+ ['Tachysystole is 5 or more contractions in 10 minutes over 20 minutes: reduce or stop the oxytocin before anything else.','NICE NG235'],
+ ['One reading of 160/110 or above is severe hypertension - treat immediately, do not wait for a second reading.','NICE NG133'],
+ ['Magnesium sulfate: 4 g loading, 1 g/hour for 24 hours - and 24 hours after the last fit, not the first.','NICE NG133'],
+ ['TXA treats established PPH within 3 hours of birth. It is not routine prophylaxis.','WHO 2017 / WOMAN trial'],
+ ['Carboprost is contraindicated in asthma; ergometrine is contraindicated in hypertension. Know why before you need it.','RCOG GTG 52'],
+ ['In shoulder dystocia, suprapubic pressure helps; fundal pressure harms.','RCOG GTG 42'],
+ ['A single prolonged deceleration over 3 minutes is a red feature - act, do not watch.','NICE NG229'],
+ ['Fetal blood sampling: NG229 makes no recommendation - follow FIGO thresholds and your local protocol.','NICE NG229 / FIGO 2015'],
+ ['Before oxytocin, check the 3 Ps: power, passenger, passage - and that she agrees.','NICE NG235'],
+ ['Fresh bleeding in labour means continuous CTG and a senior review, whatever the volume looks like.','NICE NG235'],
+ ['The fourth stage is a stage too: pulse, BP, bleeding and uterine tone every 15 minutes for the first 2 hours.','WHO postnatal care'],
+ ['Oxytocin is a high-alert drug: independent double-check of the drug, the concentration and the pump settings.','ISMP high-alert medications'],
+ ['An epidural top-up can drop the FHR through the mother\u2019s blood pressure - check her BP before blaming the baby.','NICE NG229'],
+ ['Meconium plus an abnormal trace is not one risk factor - it is two, and they multiply.','NICE NG229'],
+ ['If you would document it differently at 3 am than at 3 pm, write the 3 pm version.','MDU/MPS guidance'],
+ ['GBS prophylaxis: the clock runs from the first dose - penicillin every 4 hours until delivery.','ACOG/RCOG'],
+ ['When the cervix will not dilate and the story does not add up, re-examine the position before reaching for oxytocin.','NICE NG235'],
+ ['A reassuring CTG needs the whole picture: risk factors, progress, and how the trace is evolving - not this minute alone.','NICE NG229'],
+ ['PROM: note the time, the liquor colour, and her temperature - infection risk climbs after 24 hours.','NICE NG235'],
+ ['Misoprostol for induction: 25 micrograms orally 2-hourly - more is not faster, it is tachysystole.','NICE NG207 / BNF'],
+ ['Bishop score 6 or less: the cervix, not the calendar, chooses the induction method.','NICE NG207'],
+ ['Ask her. Most intrapartum disasters were first reported by the woman, not the monitor.','Each Baby Counts, RCOG'],
+ ['Handover is a clinical procedure: SBAR, out loud, with the numbers - not a chat at the desk.','WHO patient safety'],
+ ['The best time to plan for PPH is before the bleeding starts: risk-assess on admission.','RCOG GTG 52'],
+ ['A normal lactate after FBS does not clear a pathological trace - trend the trace, resample if it worsens.','FIGO 2015'],
+ ['Instrumental birth: if you cannot name the position, you cannot choose the instrument.','RCOG GTG 26'],
+ ['Write the plan with the woman, not about her - shared decisions read better in court and work better in labour.','Montgomery v Lanarkshire 2015']
+];
+function bdPearl(){
+ var now=new Date();
+ var dayIdx=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
+ var p=BD_PEARLS[dayIdx%BD_PEARLS.length];
+ var el=document.getElementById('bd-pearl');
+ if(el)el.innerHTML='<div class="card"><h3>Pearl of the day</h3><p style="font-size:14.5px;margin:4px 0">'+p[0]+'</p><div class="cite">'+p[1]+'</div></div>';
+}
+function bdRender(){
+ var h=document.getElementById('bd-list');if(!h)return;
+ if(!BD.women.length){h.innerHTML='<div class="card"><p style="margin:0;color:var(--mut);font-size:14px">The board is empty. Add the women on your shift; clear it at handover.</p></div>'}
+ else h.innerHTML=BD.women.map(function(w,i){
+  return '<div class="card" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>'+bdEsc(w.label)+'</b><span style="font-size:12px;color:var(--mut)">'+bdEsc(w.parity||'')+'</span></div>'+
+  (w.note?'<p style="margin:4px 0;font-size:14px">'+bdEsc(w.note)+'</p>':'')+
+  (w.risk?'<div class="dpbox amber" style="margin:6px 0 2px"><b>Risk</b>'+bdEsc(w.risk)+'</div>':'')+
+  '<div style="display:flex;gap:8px;margin-top:6px"><button class="ghost" data-bd-edit="'+i+'">Edit</button><button class="ghost" data-bd-del="'+i+'" style="color:var(--alert)">Off the board</button></div></div>';
+ }).join('');
+ h.querySelectorAll('[data-bd-del]').forEach(function(b){b.onclick=function(){if(confirm('Take this woman off the board?')){BD.women.splice(+b.dataset.bdDel,1);bdSave(BD);bdRender()}}});
+ h.querySelectorAll('[data-bd-edit]').forEach(function(b){b.onclick=function(){bdFill(+b.dataset.bdEdit)}});
+}
+function bdEsc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bdFill(i){
+ var w=BD.women[i];if(!w)return;
+ document.getElementById('bd-label').value=w.label||'';
+ document.getElementById('bd-parity').value=w.parity||'';
+ document.getElementById('bd-note').value=w.note||'';
+ document.getElementById('bd-risk').value=w.risk||'';
+ document.getElementById('bd-add').textContent='Save changes';
+ document.getElementById('bd-add').dataset.editing=i;
+}
+function bdWire(){
+ var add=document.getElementById('bd-add');if(!add||add.dataset.wired)return;add.dataset.wired='1';
+ add.onclick=function(){
+  var label=document.getElementById('bd-label').value.trim();
+  if(!label){alert('Give the entry a label - room or initials.');return}
+  var w={label:label,parity:document.getElementById('bd-parity').value.trim(),note:document.getElementById('bd-note').value.trim(),risk:document.getElementById('bd-risk').value.trim()};
+  if(add.dataset.editing!=null&&add.dataset.editing!==''){BD.women[+add.dataset.editing]=w;delete add.dataset.editing;add.textContent='Add to the board'}
+  else BD.women.push(w);
+  bdSave(BD);
+  document.getElementById('bd-label').value='';document.getElementById('bd-parity').value='';document.getElementById('bd-note').value='';document.getElementById('bd-risk').value='';
+  bdRender();
+ };
+ var copy=document.getElementById('bd-copy');
+ copy.onclick=function(){
+  if(!BD.women.length){alert('The board is empty.');return}
+  var lines=['Labour ward board - '+new Date().toLocaleString()];
+  BD.women.forEach(function(w,i){lines.push((i+1)+'. '+w.label+(w.parity?' ('+w.parity+')':'')+(w.note?' - '+w.note:'')+(w.risk?' [RISK: '+w.risk+']':''))});
+  var txt=lines.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert('Board copied for handover.')},function(){alert(txt)})}else{alert(txt)}
+ };
+ var clear=document.getElementById('bd-clear');
+ clear.onclick=function(){if(BD.women.length&&confirm('Clear the whole board? Do this at handover, after the next shift has it.')){BD.women=[];bdSave(BD);bdRender()}};
+ /* voice entry for the note field */
+ var vb=document.getElementById('bd-voice');
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){vb.style.display='none'}
+ else{
+  vb.onclick=function(){
+   var rec=new SR();rec.lang='en-GB';rec.interimResults=false;
+   vb.textContent='Listening...';
+   rec.onresult=function(e){var t=e.results[0][0].transcript;var n=document.getElementById('bd-note');n.value=(n.value?n.value+' ':'')+t};
+   rec.onend=function(){vb.textContent='Dictate the note'};
+   rec.onerror=function(){vb.textContent='Dictate the note'};
+   try{rec.start()}catch(e){vb.textContent='Dictate the note'}
+  };
+ }
+}
+function bdInit(){bdWire();bdRender();bdPearl()}
+var _bdShow=function(id){["home","lcg","calc","ctg","emerg","board"].forEach(function(x){document.getElementById(x).classList.toggle("hidden",x!==id)})};
+document.getElementById("tile-board").onclick=function(){_bdShow("board");bdInit()};
+document.getElementById("board-back").onclick=function(){_bdShow("home")};
+})();
 </script>
 <script>window.TG_NS='labourroom';window.TG_NAME='My Labour Room';</script>
 <script id="lr-gate-script" src="/guidelines/lr-gate.js"></script>
