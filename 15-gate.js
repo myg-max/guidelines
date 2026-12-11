@@ -1,6 +1,7 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
 var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
+var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5,FREE_SBA=50,FREE_EMQ_THEMES=0,NS='&ns=p1';
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
@@ -105,7 +106,7 @@ function handle(r){
   unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
-  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>To renew for the next exam session, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes',r.email)+'<button class="sec" id="gx">Use a different email</button>'));
+  clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>To renew for the next exam session, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes',r.email)+offlineTip+'<button class="sec" id="gx">Use a different email</button>'));
   $('#gx').onclick=function(){['p1_tok','p1_email','p1_plan'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
  if(r.status==='declined'){
@@ -138,7 +139,7 @@ function checkMe(){
    unoverlay();acctBar({email:LS.p1_email||'',plan:full?'full':'free',exam:+LS.p1_exam});
    offlineTimer=setTimeout(checkMe,end-now);return;
   }
-  overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
+  overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p>'+offlineTip+'<button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
 }
@@ -163,7 +164,7 @@ function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'c
 function lockScreen(kind,sect){
  var msg=kind==='days'?'Your free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
  var sw=(kind==='sect')?'<button id="gsw">'+(sect==='s'?'Go to EMQ':'Go to SBA')+'</button>':'';
- overlay(head('<p>'+msg+'</p><p>To continue with the full bank, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes','')+''+sw+'<button class="sec" id="gdf">Use a different email</button>'));
+ overlay(head('<p>'+msg+'</p><p>To continue with the full bank, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes','')+(kind==='days'?offlineTip:'')+''+sw+'<button class="sec" id="gdf">Use a different email</button>'));
  var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
  $('#gdf').onclick=signOutLocal;
 }

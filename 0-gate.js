@@ -1,6 +1,7 @@
 /* My Guidelines access gate. Loads before the app; covers it until access is confirmed. */
 (function(){
 var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
+var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5;
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
@@ -76,7 +77,7 @@ function showSignIn(note){
 function showExpired(email){
  var subject=encodeURIComponent('Access request: My Guidelines');
  var body=encodeURIComponent('I would like to renew my access to My Guidelines.\n\nThe Gmail address I use is: '+(email||''));
- overlay(head('<p>Your access for <b>'+esc(email||'this account')+'</b> ended.</p><p>Tap Request renewal to open an email draft. Send it to request renewal, then tap Check again after your access is renewed.</p><a class="gl-renew" href="mailto:mostafa.elgendy.obgyn@gmail.com?subject='+subject+'&amp;body='+body+'">Request renewal</a><button id="gc">Check again</button>'));
+ overlay(head('<p>Your access for <b>'+esc(email||'this account')+'</b> ended.</p><p>Tap Request renewal to open an email draft. Send it to request renewal, then tap Check again after your access is renewed.</p><a class="gl-renew" href="mailto:mostafa.elgendy.obgyn@gmail.com?subject='+subject+'&amp;body='+body+'">Request renewal</a>'+offlineTip+'<button id="gc">Check again</button>'));
  $('#gc').onclick=function(){showChecking();checkMe()};
 }
 var offlineTimer;
@@ -124,7 +125,7 @@ function checkMe(){
    unoverlay();acctBar({email:LS.gl_email||'',plan:plan,exp:exp,daysLeft:plan==='full'?null:Math.ceil((exp-now)/864e5)});
    offlineTimer=setTimeout(checkMe,end-now);return;
   }
-  overlay(head('<p>No internet connection.</p><p>The app needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
+  overlay(head('<p>No internet connection.</p><p>The app needs a connection every few days to confirm your access.</p>'+offlineTip+'<button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
 }
