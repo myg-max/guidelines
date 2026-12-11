@@ -1,7 +1,7 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
 var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
-var GRACE=7*864e5,FREE_SBA=50,FREE_EMQ_THEMES=0,NS='&ns=p1';
+var GRACE=2*864e5,FREE_SBA=50,FREE_EMQ_THEMES=0,NS='&ns=p1';
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
 function devId(){try{if(!LS.gl_dev){LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}}catch(e){}return LS.gl_dev||'d0'}
@@ -92,13 +92,17 @@ function showSignIn(note){
 function handle(r){
  if(r.token){LS.p1_tok=r.token;LS.p1_email=r.email||LS.p1_email;delete LS.p1_out}
  clearTimeout(pollT);
+ if(r.status!=='active')LS.removeItem('p1_okts');
  if(r.status==='free_end'){freeEnd(r);return}
  if(r.status==='active'){
   var plan=r.plan==='full'?'full':'free';
   LS.p1_okts=Date.now();LS.p1_plan=plan;LS.p1_exam=r.exam||LS.p1_exam||0;
   if(plan==='full'&&limited){if(reloadOnce())return}
   if(plan!=='full'&&!limited){if(reloadOnce())return}
-  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
+  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}
+  var expiry=plan==='full'?+LS.p1_exam:+LS[PF+'fexp'];
+  clearTimeout(offlineTimer);offlineTimer=setTimeout(checkMe,Math.max(1000,Math.min(GRACE,expiry>0?expiry-Date.now():GRACE)));
+  unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
   clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>To renew for the next exam session, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes',r.email)+'<button class="sec" id="gx">Use a different email</button>'));
@@ -115,14 +119,25 @@ function handle(r){
  }
  showSignIn('Something went wrong. Try again.');
 }
+var offlineTimer;
 function checkMe(){
+ clearTimeout(offlineTimer);
  if(!tok()){showSignIn();return}
  api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())).then(function(r){
   if(r&&r.ok){handle(r)}
   else{['p1_tok','p1_email','p1_plan'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
-  var okts=+LS.p1_okts||0;
-  if(tok()&&Date.now()-okts<GRACE&&!(+LS[PF+'fexp']&&Date.now()>+LS[PF+'fexp'])&&!(LS.p1_plan==='full'&&+LS.p1_exam&&Date.now()>+LS.p1_exam)){unoverlay();acctBar({email:LS.p1_email||'',plan:LS.p1_plan==='full'?'full':'free',exam:+LS.p1_exam});return}
+  var okts=+LS.p1_okts||0, now=Date.now(), full=LS.p1_plan==='full';
+  var expiry=full?+LS.p1_exam:+LS[PF+'fexp'];
+  var end=Math.min(okts+GRACE,expiry>0?expiry:Infinity);
+  if(expiry>0&&now>=expiry){
+   if(full)handle({status:'expired',email:LS.p1_email||'',exam:expiry});else freeEnd({reason:'days'});
+   return;
+  }
+  if(tok()&&okts>0&&now<end){
+   unoverlay();acctBar({email:LS.p1_email||'',plan:full?'full':'free',exam:+LS.p1_exam});
+   offlineTimer=setTimeout(checkMe,end-now);return;
+  }
   overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
