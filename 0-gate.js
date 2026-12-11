@@ -20,6 +20,7 @@ st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;d
 +'#glgate p{font-size:15px;line-height:1.5;margin:8px 0}'
 +'#glgate .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}'
 +'#glgate button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;padding:14px 16px;width:100%;margin:8px 0;background:#12355B;color:#fff;cursor:pointer}'
++'#glgate .gl-renew{display:block;margin:12px 0 6px;text-align:center;font-size:16px;font-weight:700;border:1.5px solid #1f8f4e;border-radius:30px;padding:12px 14px;text-decoration:none;color:#12355B;background:#fff}'
 +'#glgate button.sec{background:#e2e8f0;color:#12355B;font-weight:600;font-size:14px;padding:11px 14px}'
 +'#glgate .days{display:inline-block;background:#E2F4EB;color:#1F8A5B;font-weight:700;border-radius:9px;padding:2px 10px;font-size:13px;margin-top:6px}'
 +'#glacct{font-size:12px;color:#5d6b7a;background:#eef3f8;border-radius:10px;padding:6px 10px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}'
@@ -72,10 +73,19 @@ function showSignIn(note){
  pollT=setTimeout(poll,3000);
  openF();
 }
+function showExpired(email){
+ var subject=encodeURIComponent('Access request: My Guidelines');
+ var body=encodeURIComponent('I would like to renew my access to My Guidelines.\n\nThe Gmail address I use is: '+(email||''));
+ overlay(head('<p>Your access for <b>'+esc(email||'this account')+'</b> ended.</p><p>Tap Request renewal to open an email draft. Send it to request renewal, then tap Check again after your access is renewed.</p><a class="gl-renew" href="mailto:mostafa.elgendy.obgyn@gmail.com?subject='+subject+'&amp;body='+body+'">Request renewal</a><button id="gc">Check again</button>'));
+ $('#gc').onclick=function(){showChecking();checkMe()};
+}
+var offlineTimer;
 function handle(r){
  if(r.token){LS.gl_tok=r.token;LS.gl_email=r.email||LS.gl_email;LS.gl_plan=r.plan||'trial';LS.gl_exp=r.exp||0}
  clearTimeout(pollT);
  if(r.status==='active'){
+  LS.gl_plan=r.plan||'trial';
+  if(Number.isFinite(Number(r.exp))&&r.exp!=null)LS.gl_exp=String(r.exp);else LS.removeItem('gl_exp');
   LS.gl_okts=Date.now();
   unoverlay();acctBar(r);return;
  }
@@ -90,8 +100,9 @@ function handle(r){
   $('#gd').onclick=function(){['gl_tok','gl_email'].forEach(function(k){LS.removeItem(k)});showSignIn()};return;
  }
  if(r.status==='expired'){
-  overlay(head('<p>Your access for <b>'+esc(r.email)+'</b> ended.</p><p>To renew, contact the admin. After the admin extends it, tap Check again.</p><button id="gc">Check again</button>'));
-  $('#gc').onclick=function(){showChecking();checkMe()};return;
+  if(Number.isFinite(Number(r.exp))&&Number(r.exp)>0)LS.gl_exp=String(r.exp);
+  LS.removeItem('gl_okts');
+  showExpired(r.email||LS.gl_email);return;
  }
  if(r.status==='device_limit'){
   overlay(head('<p><b>'+esc(r.email)+'</b> is already used on '+(r.devices||2)+' devices.</p><p>Ask the admin to reset the devices for this account, then tap Check again.</p><button id="gc">Check again</button>'));
@@ -100,13 +111,19 @@ function handle(r){
  showSignIn('Something went wrong. Try again.');
 }
 function checkMe(){
+ clearTimeout(offlineTimer);
  if(!tok()){showSignIn();return}
  api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
   if(r&&r.ok){handle(r)}
   else{['gl_tok','gl_email','gl_plan','gl_exp'].forEach(function(k){LS.removeItem(k)});showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
-  var okts=+LS.gl_okts||0;
-  if(tok()&&Date.now()-okts<GRACE){unoverlay();acctBar({email:LS.gl_email||'',plan:LS.gl_plan||'trial',exp:+LS.gl_exp||0,daysLeft:null});return}
+  var okts=+LS.gl_okts||0, now=Date.now(), exp=Number(LS.gl_exp), plan=LS.gl_plan||'trial';
+  if(Number.isFinite(exp)&&exp>0&&now>=exp){showExpired(LS.gl_email);return}
+  var end=exp>0?Math.min(okts+GRACE,exp):plan==='full'&&LS.gl_exp==='0'?okts+GRACE:0;
+  if(tok()&&okts>0&&now<end){
+   unoverlay();acctBar({email:LS.gl_email||'',plan:plan,exp:exp,daysLeft:plan==='full'?null:Math.ceil((exp-now)/864e5)});
+   offlineTimer=setTimeout(checkMe,end-now);return;
+  }
   overlay(head('<p>No internet connection.</p><p>The app needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
