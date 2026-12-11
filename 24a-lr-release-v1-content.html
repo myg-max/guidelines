@@ -52,7 +52,7 @@ pre.handover{white-space:pre-wrap;font:12.5px/1.5 system-ui,sans-serif;backgroun
 <div id="home">
 <div class="eyebrow"><span>Choose a tool</span><small>01&ndash;05</small></div>
 <a class="tile" id="tile-lcg"><span class="icon">01</span><span><b>Labour Care Guide</b><em>The digital partograph: plot, alerts, plan - WHO 2021</em></span><span class="arrow">&rsaquo;</span></a>
-<div class="tile soon"><span class="icon">02</span><span><b>Calculators &amp; timers</b><em>Oxytocin, MgSO4, misoprostol - Bishop, PROM, FBS (next stage)</em></span></div>
+<a class="tile" id="tile-calc"><span class="icon">02</span><span><b>Calculators &amp; timers</b><em>Oxytocin, MgSO4, misoprostol - Bishop, PROM, FBS</em></span><span class="arrow">&rsaquo;</span></a>
 <div class="tile soon"><span class="icon">03</span><span><b>Emergency protocols</b><em>HELPERR, PPH, eclampsia - one tap, with timers (stage 3)</em></span></div>
 <div class="tile soon"><span class="icon">04</span><span><b>CTG trainer</b><em>Real traces, MRCOG Part 3 scenarios (stage 4)</em></span></div>
 <div class="tile soon"><span class="icon">05</span><span><b>Shift board</b><em>Handover, voice entry, daily pearls (stage 5)</em></span></div>
@@ -178,6 +178,71 @@ pre.handover{white-space:pre-wrap;font:12.5px/1.5 system-ui,sans-serif;backgroun
 </div>
 </div>
 
+<div id="calc" class="hidden">
+<div class="toprow"><button class="back" id="calc-back">&lsaquo; My Labour Room</button></div>
+
+<div class="card"><h3>Bishop score</h3>
+ <div class="row2"><div><label>Dilatation (cm)</label><select id="bs-dil"><option value="0">0</option><option value="1">1-2</option><option value="2">3-4</option><option value="3">5+</option></select></div>
+ <div><label>Effacement (%)</label><select id="bs-eff"><option value="0">0-30</option><option value="1">40-50</option><option value="2">60-70</option><option value="3">80+</option></select></div></div>
+ <div class="row2"><div><label>Station</label><select id="bs-sta"><option value="0">-3</option><option value="1">-2</option><option value="2">-1 / 0</option><option value="3">+1 / +2</option></select></div>
+ <div><label>Consistency</label><select id="bs-con"><option value="0">Firm</option><option value="1">Medium</option><option value="2">Soft</option></select></div></div>
+ <div class="row2"><div><label>Position</label><select id="bs-pos"><option value="0">Posterior</option><option value="1">Mid</option><option value="2">Anterior</option></select></div>
+ <div><label>&nbsp;</label><div id="bs-out" style="font-weight:800;font-size:17px;color:var(--amb);padding-top:6px">Score: 0</div></div></div>
+ <div id="bs-note" style="font-size:13.5px;margin-top:6px;line-height:1.55"></div>
+ <div class="cite">Scoring per the modified Bishop score. Induction method for a score of 6 or less: dinoprostone (vaginal tablet, gel or controlled-release) or low-dose (25 microgram) oral misoprostol. Source: <a href="https://www.nice.org.uk/guidance/ng207/chapter/recommendations" target="_blank" rel="noopener">NICE NG207 Inducing labour (2021), rec 1.3.7</a>. Last reviewed 11 Dec 2026.</div>
+</div>
+
+<div class="card"><h3>Oxytocin infusion</h3>
+ <div class="row2"><div><label>Bag</label><select id="ox-bag"><option value="20">10 IU in 500 ml (20 mU/ml)</option><option value="60">30 IU in 500 ml (60 mU/ml)</option><option value="10">10 IU in 1000 ml (10 mU/ml)</option><option value="custom">Custom...</option></select></div>
+ <div><label>Target rate (mU/min)</label><input id="ox-rate" type="number" step="0.5" min="0" placeholder="4"></div></div>
+ <div class="row2 hidden" id="ox-custom-row"><div><label>Custom: IU in bag</label><input id="ox-iu" type="number" step="1" min="0"></div>
+ <div><label>Bag volume (ml)</label><input id="ox-ml" type="number" step="50" min="0"></div></div>
+ <div class="row2"><div><label>Drop factor (drops/ml)</label><select id="ox-df"><option value="20">20 (standard)</option><option value="60">60 (paediatric/micro)</option><option value="15">15</option></select></div>
+ <div><label>&nbsp;</label><div id="ox-out" style="font-weight:800;font-size:16px;color:var(--amb);padding-top:6px"></div></div></div>
+ <div id="ox-table" style="margin-top:8px"></div>
+ <div style="font-size:13.5px;margin-top:10px;line-height:1.6"><b>NICE titration rules:</b> increase no more often than every 30 minutes; titrate to 3-4 contractions in 10 minutes. More than 4 in 10: reduce or stop until 4 or fewer. Stop immediately if the CTG is pathological and get urgent obstetric or senior midwife review. Offer an epidural before starting. VE 4 hours after regular contractions: under 2 cm progress needs obstetric review about caesarean.</div>
+ <div class="cite">Source: <a href="https://www.nice.org.uk/guidance/ng235/chapter/recommendations" target="_blank" rel="noopener">NICE NG235 Intrapartum care (2023), recs 1.8.51-1.8.58</a>. NICE does not set fixed mU/min doses - the rate table is arithmetic for your chosen bag; follow your local protocol. Last reviewed 11 Dec 2026.</div>
+</div>
+
+<div class="card"><h3>Magnesium sulfate (severe pre-eclampsia / eclampsia)</h3>
+ <div style="font-size:13.5px;line-height:1.6"><b>Regimen (Collaborative Eclampsia Trial):</b> loading 4 g IV over 5-15 minutes, then infusion 1 g/hour for 24 hours (24 hours after the last fit). Recurrent fits: further 2-4 g IV over 5-15 minutes. Do not use diazepam, phenytoin or other anticonvulsants instead.</div>
+ <div class="row2" style="margin-top:8px"><div><label>Loading: 4 g made up to (ml)</label><input id="mg-loadml" type="number" step="10" min="0" placeholder="100"></div>
+ <div><label>Over (minutes)</label><input id="mg-loadmin" type="number" step="1" min="5" max="15" placeholder="10"></div></div>
+ <div id="mg-loadout" style="font-weight:800;color:var(--amb);font-size:15px"></div>
+ <div class="row2" style="margin-top:6px"><div><label>Maintenance bag: (g)</label><input id="mg-g" type="number" step="1" min="0" placeholder="10"></div>
+ <div><label>in (ml)</label><input id="mg-ml" type="number" step="50" min="0" placeholder="500"></div></div>
+ <div id="mg-mainout" style="font-weight:800;color:var(--amb);font-size:15px"></div>
+ <div style="font-size:12.5px;color:var(--mut);margin-top:6px">MHRA warning: prolonged or repeated use (over 5-7 days) is linked to neonatal skeletal adverse effects and calcium/magnesium abnormalities - monitor the neonate if use is prolonged.</div>
+ <div class="cite">Source: <a href="https://www.nice.org.uk/guidance/ng133/chapter/Recommendations" target="_blank" rel="noopener">NICE NG133 Hypertension in pregnancy (2019, updated 2023), recs 1.8.1-1.8.5</a>. Pump rates are arithmetic for your bag; follow your local protocol. Last reviewed 11 Dec 2026.</div>
+</div>
+
+<div class="card"><h3>Misoprostol for induction</h3>
+ <div style="font-size:13.5px;line-height:1.6"><b>Dose:</b> 25 micrograms orally every 2 hours (or 50 micrograms every 4 hours), maximum 200 micrograms per day. For a Bishop score of 6 or less, NICE offers dinoprostone or low-dose oral misoprostol. <b>Contraindicated with a uterine scar</b> (rupture risk) - dinoprostone is also contraindicated there; consider mechanical methods.</div>
+ <div class="row2" style="margin-top:8px"><div><label>Interval</label><select id="miso-int"><option value="2">25 mcg - every 2 h</option><option value="4">50 mcg - every 4 h</option></select></div>
+ <div><label>&nbsp;</label><button class="ghost" id="miso-now" style="width:100%">Dose given now</button></div></div>
+ <div id="miso-out" style="margin-top:8px;font-size:14px;line-height:1.7"></div>
+ <div class="cite">Dose per Angusta SmPC via <a href="https://bnf.nice.org.uk/drugs/misoprostol/" target="_blank" rel="noopener">BNF</a>; indication per <a href="https://www.nice.org.uk/guidance/ng207/chapter/recommendations" target="_blank" rel="noopener">NICE NG207 (2021), rec 1.3.7 and 1.3.1 (uterine scar)</a>. Last reviewed 11 Dec 2026.</div>
+</div>
+
+<div class="card"><h3>PROM timer (prelabour rupture of membranes, term)</h3>
+ <div class="row2"><div><label>Rupture date</label><input id="prom-date" type="date"></div>
+ <div><label>Rupture time</label><input id="prom-time" type="time"></div></div>
+ <div class="row2"><div><label>GBS status</label><select id="prom-gbs"><option value="neg">Negative / unknown</option><option value="pos">Positive (this pregnancy or previous affected baby)</option></select></div>
+ <div><label>&nbsp;</label><button class="ghost" id="prom-save" style="width:100%">Start / update timer</button></div></div>
+ <div id="prom-out" style="margin-top:8px;font-size:14px;line-height:1.7"></div>
+ <div style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.55">Term PROM choices: expectant up to 24 hours, or induce as soon as possible. GBS positive: offer immediate induction. 60% labour within 24 hours. If over 24 hours: birth where neonatal services are available and stay at least 12 hours after. While waiting: temperature every 4 waking hours; avoid digital VE without contractions.</div>
+ <div class="cite">Source: <a href="https://www.nice.org.uk/guidance/ng235/chapter/recommendations" target="_blank" rel="noopener">NICE NG235 Intrapartum care (2023), recs 1.7.1-1.7.11</a>. Last reviewed 11 Dec 2026.</div>
+</div>
+
+<div class="card"><h3>Fetal blood sampling - pH / lactate</h3>
+ <div class="row2"><div><label>Analyte</label><select id="fbs-type"><option value="lactate">Lactate (mmol/L)</option><option value="ph">pH</option></select></div>
+ <div><label>Value</label><input id="fbs-val" type="number" step="0.01" min="0" placeholder="4.2"></div></div>
+ <div id="fbs-out" style="margin-top:6px;font-size:14px;line-height:1.65"></div>
+ <div style="font-size:13px;color:var(--mut);margin-top:6px;line-height:1.55">Use for a suspicious or pathological CTG. Not when an acute severe event needs immediate action - sampling would delay birth. Needs ruptured membranes and at least 3 cm dilatation. Contraindications: active genital herpes, hepatitis B/C/D/E or HIV seropositivity, suspected fetal blood disorder, uncertain presenting part.</div>
+ <div class="cite">Thresholds and actions per <a href="https://obgyn.onlinelibrary.wiley.com/doi/full/10.1016/j.ijgo.2015.06.021" target="_blank" rel="noopener">FIGO consensus guidelines on intrapartum fetal monitoring: adjunctive technologies (2015), Table 1</a>. Note: <a href="https://www.nice.org.uk/guidance/ng229/chapter/Recommendations" target="_blank" rel="noopener">NICE NG229 (2022), rec 1.7</a> makes no recommendation on FBS because of limited evidence. Last reviewed 11 Dec 2026.</div>
+</div>
+</div>
+
 </main></div>
 <script src="/guidelines/24c-lr-release-v1-lcg.js"></script>
 <script>
@@ -187,7 +252,7 @@ function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"charts":[]}')
 function save(){localStorage.setItem(LS,JSON.stringify(DB))}
 var DB=load(), cur=null;
 var $=function(id){return document.getElementById(id)};
-function show(id){['home','lcg'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function show(id){['home','lcg','calc'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 function showLcg(id){['lcg-list','lcg-chart-view','lcg-form'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
 
 $('tile-lcg').onclick=function(){show('lcg');renderList()};
@@ -421,6 +486,130 @@ show('home');
  if(document.getElementById('glacct'))ready();
 })();
 </script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var LSC='lr_calc_v1';
+function cload(){try{return JSON.parse(localStorage.getItem(LSC)||'{}')}catch(e){return {}}}
+function csave(){localStorage.setItem(LSC,JSON.stringify(CDB))}
+var CDB=cload();
+function n2(x){return Math.round(x*100)/100}
+function fmtCount(ms){if(ms<0)ms=0;var m=Math.floor(ms/60000),h=Math.floor(m/60);m=m%60;return h+' h '+m+' min'}
+
+/* nav */
+$('tile-calc').onclick=function(){['home','lcg','calc'].forEach(function(x){$(x).classList.toggle('hidden',x!=='calc')});renderCalc()};
+$('calc-back').onclick=function(){['home','lcg','calc'].forEach(function(x){$(x).classList.toggle('hidden',x!=='home')})};
+
+/* Bishop */
+function bs(){
+ var t=+$('bs-dil').value+ +$('bs-eff').value+ +$('bs-sta').value+ +$('bs-con').value+ +$('bs-pos').value;
+ $('bs-out').textContent='Score: '+t+' / 13';
+ $('bs-note').innerHTML=t<=6?'<b>6 or less - unfavourable cervix.</b> For induction, offer dinoprostone (vaginal tablet, gel or controlled-release) or low-dose (25 microgram) oral misoprostol.':'<b>Over 6 - favourable cervix.</b> If induction is needed, amniotomy with or without oxytocin is an option; see NICE NG207 for the full method table.';
+}
+['bs-dil','bs-eff','bs-sta','bs-con','bs-pos'].forEach(function(i){$(i).onchange=bs});
+
+/* Oxytocin */
+function oxConc(){
+ if($('ox-bag').value!=='custom')return +$('ox-bag').value;
+ var iu=+$('ox-iu').value,ml=+$('ox-ml').value;
+ return (iu>0&&ml>0)?(iu*1000/ml):NaN; /* mU per ml */
+}
+function ox(){
+ $('ox-custom-row').classList.toggle('hidden',$('ox-bag').value!=='custom');
+ var c=oxConc(),rv=$('ox-rate').value,r=rv===''?NaN:+$('ox-rate').value,df=+$('ox-df').value;
+ if(!c){$('ox-out').textContent='';$('ox-table').innerHTML='';return}
+ $('ox-out').textContent=isNaN(r)?'':(n2(r/c*60)+' ml/h  ('+n2(r/c*60*df/60)+' drops/min)');
+ var h='<table style="width:100%;font-size:12.5px;border-collapse:collapse"><tr style="text-align:left;color:var(--mut)"><th style="padding:3px 6px">mU/min</th><th style="padding:3px 6px">ml/h</th><th style="padding:3px 6px">drops/min</th></tr>';
+ [1,2,4,6,8,10,12,16,20,24,32].forEach(function(x){
+  h+='<tr style="border-top:1px solid var(--line)"><td style="padding:3px 6px">'+x+'</td><td style="padding:3px 6px">'+n2(x/c*60)+'</td><td style="padding:3px 6px">'+n2(x/c*60*df/60)+'</td></tr>';
+ });
+ $('ox-table').innerHTML=h+'</table>';
+}
+['ox-bag','ox-rate','ox-iu','ox-ml','ox-df'].forEach(function(i){$(i).oninput=ox});
+
+/* MgSO4 */
+function mg(){
+ var lm=+$('mg-loadml').value,lmin=+$('mg-loadmin').value;
+ $('mg-loadout').textContent=(lm>0&&lmin>0)?('Loading pump rate: '+n2(lm/lmin*60)+' ml/h for '+lmin+' min (4 g)'):'';
+ var g=+$('mg-g').value,ml=+$('mg-ml').value;
+ $('mg-mainout').textContent=(g>0&&ml>0)?('Maintenance (1 g/h): '+n2(ml/g)+' ml/h for '+(g)+' hours per bag'):'';
+}
+['mg-loadml','mg-loadmin','mg-g','mg-ml'].forEach(function(i){$(i).oninput=mg});
+
+/* Misoprostol tracker */
+function misoRender(){
+ var d=CDB.miso;
+ if(!d||!d.doses||!d.doses.length){$('miso-out').innerHTML='<span style="color:var(--mut)">No doses recorded. Tap "Dose given now" at each dose.</span>';return}
+ var today=new Date().toDateString();
+ var todays=d.doses.filter(function(t){return new Date(t).toDateString()===today});
+ var perDose=d.interval===4?50:25;
+ var tot=todays.length*perDose;
+ var last=d.doses[d.doses.length-1];
+ var next=last+d.interval*3600000;
+ var now=Date.now();
+ var h='<b>'+todays.length+' dose(s) today = '+tot+' micrograms</b> (max 200/day). Last dose '+new Date(last).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'. ';
+ if(tot>=200){h+='<span style="color:#b91c1c;font-weight:800">Daily maximum reached - no further doses today.</span> '}
+ else if(now>=next){h+='<span style="color:#b91c1c;font-weight:800">Next dose DUE NOW ('+perDose+' mcg).</span> '}
+ else{h+='Next dose in <b>'+fmtCount(next-now)+'</b>. '}
+ h+='<button class="ghost" id="miso-reset" style="font-size:12px;padding:4px 10px;margin-left:6px">Reset</button>';
+ $('miso-out').innerHTML=h;
+ $('miso-reset').onclick=function(){if(confirm('Clear all recorded misoprostol doses?')){CDB.miso=null;csave();misoRender()}};
+}
+$('miso-now').onclick=function(){
+ var d=CDB.miso||{interval:+$('miso-int').value,doses:[]};
+ d.interval=+$('miso-int').value;
+ d.doses.push(Date.now());CDB.miso=d;csave();misoRender();
+};
+$('miso-int').onchange=function(){if(CDB.miso){CDB.miso.interval=+$('miso-int').value;csave()}misoRender()};
+
+/* PROM timer */
+function promRender(){
+ var p=CDB.prom;
+ if(!p||!p.rom){$('prom-out').innerHTML='<span style="color:var(--mut)">Set the rupture date and time to start the timer.</span>';return}
+ var t=new Date(p.rom).getTime(),now=Date.now(),el=now-t;
+ var h='Ruptured <b>'+fmtCount(el)+'</b> ago ('+new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'). ';
+ if(p.gbs==='pos'){
+  h+='<div style="color:#b91c1c;font-weight:800;margin-top:4px">GBS positive: offer immediate induction of labour (or planned caesarean), plus intrapartum antibiotics.</div>';
+ }else if(el>=24*3600000){
+  h+='<div style="color:#b91c1c;font-weight:800;margin-top:4px">24 hours passed: offer induction now if labour has not started. Birth where neonatal services are available; stay at least 12 hours after birth.</div>';
+ }else{
+  h+='<div style="margin-top:4px">Within the expectant window - <b>'+fmtCount(24*3600000-el)+'</b> to the 24-hour mark. Offer induction if not in labour by then.</div>';
+ }
+ $('prom-out').innerHTML=h;
+}
+$('prom-save').onclick=function(){
+ var d=$('prom-date').value,t=$('prom-time').value;
+ if(!d||!t){alert('Rupture date and time are needed.');return}
+ CDB.prom={rom:d+'T'+t,gbs:$('prom-gbs').value};csave();promRender();
+};
+$('prom-gbs').onchange=function(){if(CDB.prom){CDB.prom.gbs=$('prom-gbs').value;csave();promRender()}};
+
+/* FBS */
+function fbs(){
+ var v=parseFloat($('fbs-val').value);
+ if(isNaN(v)){$('fbs-out').innerHTML='';return}
+ var type=$('fbs-type').value,cls,txt;
+ if(type==='lactate'){
+  if(v<4.2){cls='#166534';txt='<b>Normal (under 4.2).</b> No action usually needed. If the CTG remains grossly abnormal, repeat within 60 minutes.'}
+  else if(v<=4.8){cls='#92400e';txt='<b>Intermediate (4.2-4.8).</b> Take measures to improve fetal oxygenation. If the CTG abnormality persists or worsens, repeat FBS within 20-30 minutes.'}
+  else{cls='#b91c1c';txt='<b>Abnormal (over 4.8).</b> Intervention indicated: act to normalise the CTG or move to rapid birth.'}
+ }else{
+  if(v>7.25){cls='#166534';txt='<b>Normal (over 7.25).</b> No action usually needed. If the CTG remains grossly abnormal, repeat within 60 minutes.'}
+  else if(v>=7.20){cls='#92400e';txt='<b>Intermediate (7.20-7.25).</b> Improve fetal oxygenation; if the CTG abnormality persists or worsens, repeat FBS within 20-30 minutes.'}
+  else{cls='#b91c1c';txt='<b>Abnormal (under 7.20).</b> Intervention indicated: act to normalise the CTG or move to rapid birth.'}
+ }
+ $('fbs-out').innerHTML='<div style="border-left:4px solid '+cls+';padding-left:10px;color:'+cls+'">'+txt+'</div>';
+}
+['fbs-type','fbs-val'].forEach(function(i){$(i).oninput=fbs});
+
+function renderCalc(){bs();ox();mg();misoRender();promRender();fbs();
+ if(CDB.prom&&CDB.prom.rom){var dt=new Date(CDB.prom.rom);$('prom-date').value=dt.toISOString().slice(0,10);$('prom-time').value=('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2);$('prom-gbs').value=CDB.prom.gbs||'neg'}
+ if(CDB.miso){$('miso-int').value=String(CDB.miso.interval||2)}
+}
+setInterval(function(){if(!$('calc').classList.contains('hidden')){misoRender();promRender()}},30000);
+})();
+</script>
+
 <script>window.TG_NS='labourroom';window.TG_NAME='My Labour Room';</script>
 <script id="lr-gate-script" src="/guidelines/lr-gate.js"></script>
 </body></html>
