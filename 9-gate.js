@@ -1,7 +1,7 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
 var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
-var GRACE=7*864e5,FREE_SBA=50,FREE_EMQ_THEMES=2,NS='&ns=qb';
+var GRACE=2*864e5,FREE_SBA=50,FREE_EMQ_THEMES=2,NS='&ns=qb';
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
 function dtInfo(){try{var u=navigator.userAgent||'',p=navigator.platform||'',t=navigator.maxTouchPoints||0;var os=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(p)&&t>1)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'Other';var ty=/iPad/.test(u)||(/Mac/.test(p)&&t>1)||/Tablet|PlayBook/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))?'tablet':/Mobi|iPhone|iPod|Android/.test(u)?'phone':(os==='Other'?'other':'pc');var br=/FBAN|FBAV|Instagram|Telegram|Line\//.test(u)?'In-app':/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Other';return ty+'|'+os+'|'+br}catch(e){return ''}}
@@ -92,13 +92,17 @@ function showSignIn(note){
 function handle(r){
  if(r.token){LS.qb_tok=r.token;LS.qb_email=r.email||LS.qb_email;delete LS.qb_out}
  clearTimeout(pollT);
+ if(r.status!=='active')LS.removeItem('qb_okts');
  if(r.status==='free_end'){freeEnd(r);return}
  if(r.status==='active'){
   var plan=r.plan==='full'?'full':'free';
   LS.qb_okts=Date.now();LS.qb_plan=plan;LS.qb_exam=r.exam||LS.qb_exam||0;
   if(plan==='full'&&limited){if(reloadOnce())return}
   if(plan!=='full'&&!limited){if(reloadOnce())return}
-  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
+  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}
+  var expiry=plan==='full'?+LS.qb_exam:+LS[PF+'fexp'], now=Date.now();
+  clearTimeout(offlineTimer);offlineTimer=setTimeout(checkMe,Math.min(GRACE,expiry>now?expiry-now:GRACE));
+  unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
  }
  if(r.status==='expired'){
   clearTimeout(pollT);overlay(head('<p>Your subscription ended after the exam date ('+esc(fmtExam(r.exam))+').</p><p>To renew for the next exam session, tap Request access.</p>'+rqBtn('MRCOG Question Bank',r.email)+'<button class="sec" id="gx">Use a different email</button>'));
@@ -115,14 +119,25 @@ function handle(r){
  }
  showSignIn('Something went wrong. Try again.');
 }
+var offlineTimer;
 function checkMe(){
+ clearTimeout(offlineTimer);
  if(!tok()){showSignIn();return}
  api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
   if(r&&r.ok){handle(r)}
   else{['qb_tok','qb_email','qb_plan'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
-  var okts=+LS.qb_okts||0;
-  if(tok()&&Date.now()-okts<GRACE&&!(+LS[PF+'fexp']&&Date.now()>+LS[PF+'fexp'])&&!(LS.qb_plan==='full'&&+LS.qb_exam&&Date.now()>+LS.qb_exam)){unoverlay();acctBar({email:LS.qb_email||'',plan:LS.qb_plan==='full'?'full':'free',exam:+LS.qb_exam});return}
+  var okts=+LS.qb_okts||0, now=Date.now(), full=LS.qb_plan==='full';
+  var expiry=full?+LS.qb_exam:+LS[PF+'fexp'];
+  var end=Math.min(okts+GRACE,expiry>0?expiry:Infinity);
+  if(expiry>0&&now>=expiry){
+   if(full)handle({status:'expired',email:LS.qb_email||'',exam:expiry});else freeEnd({reason:'days'});
+   return;
+  }
+  if(tok()&&okts>0&&now<end){
+   unoverlay();acctBar({email:LS.qb_email||'',plan:full?'full':'free',exam:+LS.qb_exam});
+   offlineTimer=setTimeout(checkMe,end-now);return;
+  }
   overlay(head('<p>No internet connection.</p><p>The bank needs a connection every few days to confirm your access.</p><button id="gc">Try again</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
  });
