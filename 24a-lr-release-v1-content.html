@@ -1,0 +1,426 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Labour Room</title><link rel="manifest" href="/guidelines/lr.webmanifest"><link rel="icon" href="/guidelines/lr-192.png"><meta name="theme-color" content="#92400e"><style>
+:root{--amb:#b45309;--amb2:#92400e;--ink:#1c2733;--mut:#5c6a7c;--page:#faf7f2;--card:#fff;--line:#eadfd2;--alert:#b91c1c}
+html.dark{--page:#191310;--card:#261c16;--ink:#f5ece2;--mut:#c9b3a1;--line:#4a382c}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--page);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.head{background:linear-gradient(160deg,var(--amb),var(--amb2));color:#fff;border-radius:0 0 22px 22px;padding:22px 18px 20px;margin:0 -14px 16px;padding-left:22px;padding-right:22px}
+.head .toolslink{display:inline-block;color:#fff;opacity:.9;font-size:12px;font-weight:700;letter-spacing:.02em;text-decoration:none;margin:0 0 3px}
+.brand{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.02em}
+.head h1{margin:6px 0 4px;font-size:26px;line-height:1.15}
+.head p{margin:0;font-size:14px;opacity:.92}
+.eyebrow{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 8px}
+.eyebrow span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.eyebrow small{color:var(--mut);font-weight:700}
+.tile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amb);border-radius:12px;padding:13px 14px;margin:0 0 10px;cursor:pointer;color:var(--ink);text-decoration:none}
+.tile .icon{flex:none;width:40px;height:40px;border-radius:10px;background:#fdf0dd;color:var(--amb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tile b{display:block;font-size:15.5px}
+.tile em{display:block;font-style:normal;font-size:12.5px;color:var(--mut)}
+.tile .arrow{margin-left:auto;color:var(--mut);font-size:20px}
+.tile.soon{opacity:.55;cursor:default}
+.note{font-size:12.5px;color:var(--mut);text-align:center;margin:16px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--amb2)}
+html.dark .card h3{color:#fbbf24}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button.btn{background:var(--amb);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:none;border:1.5px solid var(--line);color:var(--mut);border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.alertline{background:#fef2f2;border:1px solid #fecaca;color:var(--alert);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;margin:6px 0}
+html.dark .alertline{background:#3f1d1d;border-color:#7f2a2a;color:#fca5a5}
+canvas#chart{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table.obs{width:100%;border-collapse:collapse;font-size:13px}
+table.obs th,table.obs td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+table.obs th{background:var(--page);font-size:11.5px;color:var(--mut)}
+tr.flagged td{background:#fef2f2;color:var(--alert);font-weight:600}
+.back{display:inline-block;margin:0 0 10px;color:var(--amb);font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.cite{font-size:11.5px;color:var(--mut);margin-top:10px}
+.timerline{background:#fdf0dd;border:1px solid #f0dcc0;color:#7c2d12;border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;margin:6px 0}
+html.dark .timerline{background:#3a2a16;border-color:#6b4a24;color:#fcd9a8}
+.timerline.over{background:#fef2f2;border-color:#fecaca;color:var(--alert)}
+html.dark .timerline.over{background:#3f1d1d;border-color:#7f2a2a;color:#fca5a5}
+details.ref summary{cursor:pointer;font-weight:700;color:var(--amb2);font-size:14px}
+html.dark details.ref summary{color:#fbbf24}
+pre.handover{white-space:pre-wrap;font:12.5px/1.5 system-ui,sans-serif;background:var(--page);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.hidden{display:none}
+</style></head><body><div id="lr-secure-content"><main class="wrap">
+<header class="head"><a class="toolslink" href="https://myg-max.github.io/#tools">🧰 More Tools by Dr. Mostafa ElGendy</a><div class="brand">Dr. Mostafa ElGendy - MRCOG</div><h1>My Labour Room</h1><p>The WHO Labour Care Guide, digital - and the whole labour ward in one place.</p></header>
+
+<div id="home">
+<div class="eyebrow"><span>Choose a tool</span><small>01&ndash;05</small></div>
+<a class="tile" id="tile-lcg"><span class="icon">01</span><span><b>Labour Care Guide</b><em>The digital partograph: plot, alerts, plan - WHO 2021</em></span><span class="arrow">&rsaquo;</span></a>
+<div class="tile soon"><span class="icon">02</span><span><b>Calculators &amp; timers</b><em>Oxytocin, MgSO4, misoprostol - Bishop, PROM, FBS (next stage)</em></span></div>
+<div class="tile soon"><span class="icon">03</span><span><b>Emergency protocols</b><em>HELPERR, PPH, eclampsia - one tap, with timers (stage 3)</em></span></div>
+<div class="tile soon"><span class="icon">04</span><span><b>CTG trainer</b><em>Real traces, MRCOG Part 3 scenarios (stage 4)</em></span></div>
+<div class="tile soon"><span class="icon">05</span><span><b>Shift board</b><em>Handover, voice entry, daily pearls (stage 5)</em></span></div>
+<p class="note">For clinicians. Works offline after the first open. Reconnect every 2 days to stay up to date.</p>
+</div>
+
+<div id="lcg" class="hidden">
+<div class="toprow"><button class="back" id="lcg-back">&lsaquo; My Labour Room</button><button class="ghost" id="lcg-new">+ New chart</button></div>
+<div id="lcg-list"></div>
+<div id="lcg-chart-view" class="hidden">
+ <div class="card"><h3 id="lcg-title">Labour Care Guide</h3><div id="lcg-meta" style="font-size:13px;color:var(--mut)"></div></div>
+ <div id="lcg-alerts"></div>
+ <div class="card"><h3>Chart</h3><canvas id="chart" width="720" height="560"></canvas>
+ <div class="cite">Cervix plotted as &times;, descent as O, P = pushing started. Alert line: WHO lag-time per dilatation. Beyond 12 h, start a new chart. Source: WHO Labour Care Guide, 2021.</div></div>
+ <div class="card"><h3>Timers</h3>
+  <div id="tm-secondstage"></div>
+  <div id="tm-abx"></div>
+  <div class="row3" style="margin-top:8px">
+   <div><label>Antibiotic</label><input id="abx-drug" placeholder="Penicillin G"></div>
+   <div><label>Interval</label><select id="abx-interval"><option value="4">4 h (GBS prophylaxis)</option><option value="6">6 h</option></select></div>
+   <div><label>&nbsp;</label><button class="ghost" id="abx-now" style="width:100%">Dose given now</button></div>
+  </div>
+  <div class="cite">GBS intrapartum prophylaxis: penicillin/ampicillin every 4 h until delivery (ACOG/RCOG). Second stage limits: NICE NG235 (2023) / WHO LCG - nullip 2 h active pushing (3 h with epidural), multip 1 h (2 h with epidural).</div>
+ </div>
+ <div class="card"><h3>Add observation</h3>
+  <div class="row2"><div><label>Hours since active labour diagnosis</label><input id="ob-hours" type="number" step="0.25" min="0" max="12"></div>
+  <div><label>Time</label><input id="ob-time" type="time"></div></div>
+  <div class="row3">
+   <div><label>Cervix (cm)</label><input id="ob-cervix" type="number" min="0" max="10" step="1"></div>
+   <div><label>Descent (0-5)</label><input id="ob-descent" type="number" min="0" max="5" step="1"></div>
+   <div><label>FHR baseline</label><input id="ob-fhr" type="number" min="60" max="200"></div>
+  </div>
+  <div class="row3">
+   <div><label>Position</label><select id="ob-position"><option value="">-</option><option>OA</option><option>LOT</option><option>ROA</option><option>LOA</option><option>ROT</option><option>OP</option><option>LOP</option><option>ROP</option></select></div>
+   <div><label>Effacement %</label><input id="ob-eff" type="number" min="0" max="100" step="5"></div>
+   <div><label>Caput / moulding</label><select id="ob-caput"><option value="">none</option><option>caput</option><option>moulding +</option><option>moulding ++</option><option>moulding +++ (alert)</option></select></div>
+  </div>
+  <div class="row3">
+   <div><label>Pulse</label><input id="ob-pulse" type="number"></div>
+   <div><label>BP systolic</label><input id="ob-sbp" type="number"></div>
+   <div><label>BP diastolic</label><input id="ob-dbp" type="number"></div>
+  </div>
+  <div class="row3">
+   <div><label>Temp &deg;C</label><input id="ob-temp" type="number" step="0.1"></div>
+   <div><label>Contractions /10 min</label><input id="ob-contr" type="number"></div>
+   <div><label>Contraction secs</label><input id="ob-dur" type="number"></div>
+  </div>
+  <label>FHR deceleration / amniotic fluid / urine (if flagged)</label>
+  <div class="row3">
+   <div><select id="ob-decel"><option value="">Decel: none</option><option>E</option><option>V</option><option>L (alert)</option></select></div>
+   <div><select id="ob-fluid"><option value="">Fluid: intact/clear</option><option>C</option><option>M</option><option>M++</option><option>M+++ (alert)</option><option>B (alert)</option></select></div>
+   <div><select id="ob-urine"><option value="">Urine: normal</option><option>P+</option><option>P++ (alert)</option><option>A+</option><option>A++ (alert)</option></select></div>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="ob-add">Add observation</button><button class="ghost" id="ob-pushing">Mark pushing (P)</button><label style="display:flex;align-items:center;gap:5px;margin:0;font-size:13px;font-weight:600;color:var(--mut)"><input type="checkbox" id="ob-epi" style="width:auto"> epidural in situ</label></div>
+ </div>
+ <div class="card"><h3>Supportive care</h3>
+  <div class="row2"><div><label>Companion</label><select id="sc-comp"><option>Y</option><option>N</option><option>D (declined)</option></select></div>
+  <div><label>Posture</label><select id="sc-posture"><option>MO (mobile)</option><option>SP (supine)</option></select></div></div>
+  <div class="row2"><div><label>Pain relief</label><input id="sc-pain" placeholder="none / Entonox / epidural..."></div>
+  <div><label>Oral fluid</label><select id="sc-fluid"><option>Y</option><option>N</option></select></div></div>
+  <div style="margin-top:8px"><button class="ghost" id="sc-save">Save supportive care</button></div>
+ </div>
+ <div class="card"><h3>Medication</h3>
+  <div class="row3">
+   <div><label>Hours</label><input id="md-hours" type="number" step="0.25" min="0" max="12"></div>
+   <div><label>Oxytocin U/L</label><input id="md-oxu" type="number" step="0.5" min="0"></div>
+   <div><label>Drops/min</label><input id="md-oxd" type="number" min="0"></div>
+  </div>
+  <div class="row2"><div><label>Medicine</label><input id="md-med" placeholder="name + dose"></div>
+  <div><label>IV fluids</label><input id="md-iv" placeholder="type + rate"></div></div>
+  <div style="margin-top:10px"><button class="btn" id="md-add">Add medication entry</button></div>
+  <div id="md-table" style="margin-top:8px"></div>
+ </div>
+ <div class="card"><h3>Assessment &amp; plan (shared decision-making)</h3>
+  <textarea id="lcg-plan" rows="3" placeholder="Assessment and plan, agreed with the woman..."></textarea>
+  <div style="margin-top:8px"><button class="ghost" id="lcg-saveplan">Save plan</button></div>
+ </div>
+ <div class="card"><h3>Fourth stage (after delivery)</h3>
+  <div id="pp-status"></div>
+  <div id="pp-form" class="hidden">
+   <div class="row3">
+    <div><label>Pulse</label><input id="pp-pulse" type="number"></div>
+    <div><label>BP systolic</label><input id="pp-sbp" type="number"></div>
+    <div><label>BP diastolic</label><input id="pp-dbp" type="number"></div>
+   </div>
+   <div class="row3">
+    <div><label>Bleeding</label><select id="pp-bleed"><option>normal</option><option>heavy (alert)</option></select></div>
+    <div><label>Uterus</label><select id="pp-uterus"><option>well contracted</option><option>relaxed (alert)</option></select></div>
+    <div><label>EBL (ml, cumulative)</label><input id="pp-ebl" type="number" min="0"></div>
+   </div>
+   <div style="margin-top:10px"><button class="btn" id="pp-add">Add postpartum check</button></div>
+  </div>
+  <div id="pp-table" style="margin-top:8px"></div>
+  <div id="pp-alerts"></div>
+  <div class="cite">Fourth stage: check pulse, BP, bleeding and uterine tone every 15 min for the first 2 h. Alerts: SBP &lt; 90, pulse &ge; 120, heavy bleeding, relaxed uterus, EBL &ge; 500 ml vaginal. Source: WHO recommendations on postnatal care / PPH prevention.</div>
+ </div>
+ <div class="card"><h3>Handover (SBAR)</h3>
+  <pre class="handover" id="ho-text"></pre>
+  <button class="ghost" id="ho-copy">Copy handover text</button>
+ </div>
+ <div class="card"><details class="ref"><summary>WHO alert thresholds - quick reference</summary>
+  <div style="font-size:13px;margin-top:8px;line-height:1.7">
+   FHR &lt; 110 or &gt; 160 &bull; Maternal pulse &ge; 120 &bull; SBP &lt; 90 or &ge; 140 &bull; DBP &ge; 90 &bull; Temp &ge; 37.5 &deg;C &bull; Contractions &lt; 2 or &gt; 5 per 10 min, or &gt; 60 s &bull; Late decelerations &bull; Meconium M+++ or blood-stained fluid &bull; Urine protein or acetone ++ &bull; Cervix: no progress beyond WHO lag time for the current dilatation.
+  </div>
+  <div class="cite">Source: WHO Labour Care Guide, 2021.</div>
+ </details></div>
+ <div class="card"><h3>Recorded observations</h3><div id="lcg-table"></div></div>
+</div>
+
+<div id="lcg-form" class="hidden">
+ <div class="card"><h3>Start of chart - admission</h3>
+  <div class="row2"><div><label>Name / label</label><input id="ad-name" placeholder="Woman A"></div>
+  <div><label>Parity</label><input id="ad-parity" placeholder="P1"></div></div>
+  <div class="row2"><div><label>Labour onset</label><select id="ad-onset"><option>Spontaneous</option><option>Induced</option></select></div>
+  <div><label>Risk factors</label><input id="ad-risk" placeholder="none"></div></div>
+  <div class="row2"><div><label>Membranes ruptured (date)</label><input id="ad-rom-date" type="date"></div>
+  <div><label>Membranes ruptured (time)</label><input id="ad-rom-time" type="time"></div></div>
+  <div class="row2"><div><label>Active labour diagnosed (date)</label><input id="ad-dx-date" type="date"></div>
+  <div><label>Active labour diagnosed (time)</label><input id="ad-dx-time" type="time"></div></div>
+  <div style="margin-top:12px"><button class="btn" id="ad-save">Start chart</button></div>
+  <div class="cite">Form fields follow the WHO Labour Care Guide (2021) admission section.</div>
+ </div>
+</div>
+</div>
+
+</main></div>
+<script src="/guidelines/24c-lr-release-v1-lcg.js"></script>
+<script>
+(function(){
+var LS='lr_lcg_v1';
+function load(){try{return JSON.parse(localStorage.getItem(LS)||'{"charts":[]}')}catch(e){return {charts:[]}}}
+function save(){localStorage.setItem(LS,JSON.stringify(DB))}
+var DB=load(), cur=null;
+var $=function(id){return document.getElementById(id)};
+function show(id){['home','lcg'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+function showLcg(id){['lcg-list','lcg-chart-view','lcg-form'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)})}
+
+$('tile-lcg').onclick=function(){show('lcg');renderList()};
+$('lcg-back').onclick=function(){show('home')};
+$('lcg-new').onclick=function(){showLcg('lcg-form')};
+
+function renderList(){
+ showLcg('lcg-list');
+ var h='<div class="card"><h3>Charts on this device</h3>';
+ if(!DB.charts.length)h+='<p style="color:var(--mut);font-size:14px">No charts yet. Start one for the woman in front of you.</p>';
+ DB.charts.forEach(function(c,i){
+  h+='<button class="tile" data-i="'+i+'"><span class="icon">'+c.parity+'</span><span><b>'+esc(c.name)+'</b><em>Active labour diagnosed '+c.dxDate+' '+c.dxTime+' - '+c.obs.length+' observations</em></span><span class="arrow">&rsaquo;</span></button>';
+ });
+ h+='</div>'; $('lcg-list').innerHTML=h;
+ $('lcg-list').querySelectorAll('.tile').forEach(function(t){t.onclick=function(){openChart(+t.dataset.i)}});
+}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+$('ad-save').onclick=function(){
+ var c={name:$('ad-name').value||'Woman',parity:$('ad-parity').value||'-',onset:$('ad-onset').value,risk:$('ad-risk').value,
+  romDate:$('ad-rom-date').value,romTime:$('ad-rom-time').value,dxDate:$('ad-dx-date').value,dxTime:$('ad-dx-time').value,
+  obs:[],plan:'',pushingH:null};
+ if(!c.dxDate||!c.dxTime){alert('Active labour diagnosis date and time are required - the chart clock starts there.');return}
+ DB.charts.push(c);save();openChart(DB.charts.length-1);
+};
+
+function openChart(i){cur=DB.charts[i];cur._i=i;showLcg('lcg-chart-view');
+ $('lcg-title').textContent=cur.name+' ('+cur.parity+')';
+ $('lcg-meta').textContent=cur.onset+' onset - ROM '+(cur.romDate||'?')+' '+(cur.romTime||'')+' - active labour '+cur.dxDate+' '+cur.dxTime+(cur.risk?(' - Risk: '+cur.risk):'');
+ $('lcg-plan').value=cur.plan||'';
+ if(cur.sc){$('sc-comp').value=cur.sc.comp;$('sc-posture').value=cur.sc.posture;$('sc-pain').value=cur.sc.pain||'';$('sc-fluid').value=cur.sc.fluid}
+ renderAll();
+}
+$('lcg-saveplan').onclick=function(){cur.plan=$('lcg-plan').value;save()};
+$('sc-save').onclick=function(){cur.sc={comp:$('sc-comp').value,posture:$('sc-posture').value,pain:$('sc-pain').value,fluid:$('sc-fluid').value};save()};
+$('md-add').onclick=function(){
+ var m={hours:+$('md-hours').value,oxu:num('md-oxu'),oxd:num('md-oxd'),med:val('md-med'),iv:val('md-iv')};
+ if(isNaN(m.hours)){alert('Hours is required for a medication entry.');return}
+ cur.meds=cur.meds||[];cur.meds.push(m);cur.meds.sort(function(a,b){return a.hours-b.hours});save();renderAll();
+};
+
+function val(id){var v=$(id).value;return v===''?null:v}
+$('ob-add').onclick=function(){
+ var o={hours:+$('ob-hours').value,time:val('ob-time'),
+  cervix:num('ob-cervix'),descent:num('ob-descent'),fhr:num('ob-fhr'),
+  pulse:num('ob-pulse'),sbp:num('ob-sbp'),dbp:num('ob-dbp'),temp:num('ob-temp'),
+  contr:num('ob-contr'),dur:num('ob-dur'),
+  decel:val('ob-decel'),fluid:val('ob-fluid'),urine:val('ob-urine'),
+  position:val('ob-position'),eff:num('ob-eff'),caput:val('ob-caput'),flags:[]};
+ if(isNaN(o.hours)){alert('Hours since active labour diagnosis is required.');return}
+ flagAll(o);
+ cur.obs.push(o);cur.obs.sort(function(a,b){return a.hours-b.hours});save();renderAll();
+};
+$('ob-pushing').onclick=function(){
+ cur.pushingH=+$('ob-hours').value||0;
+ if(!cur.pushingAt)cur.pushingAt=Date.now();
+ if($('ob-epi').checked)cur.epidural=true;
+ save();renderAll();
+};
+function num(id){var v=$(id).value;return v===''?null:+v}
+function flagAll(o){
+ var A=LCG.ALERTS,C=LCG.CHOICE_ALERTS;
+ if(o.fhr!=null&&A.fhr(o.fhr))o.flags.push('FHR '+o.fhr);
+ if(o.pulse!=null&&A.pulse(o.pulse))o.flags.push('Pulse '+o.pulse);
+ if(o.sbp!=null&&A.sbp(o.sbp))o.flags.push('SBP '+o.sbp);
+ if(o.dbp!=null&&A.dbp(o.dbp))o.flags.push('DBP '+o.dbp);
+ if(o.temp!=null&&A.temp(o.temp))o.flags.push('Temp '+o.temp);
+ if(o.contr!=null&&A.contractions(o.contr))o.flags.push('Contractions '+o.contr+'/10min');
+ if(o.dur!=null&&A.duration(o.dur))o.flags.push('Duration '+o.dur+'s');
+ if(o.decel&&C.fhrDecel.indexOf(o.decel.replace(' (alert)',''))>=0)o.flags.push('Late deceleration');
+ if(o.fluid&&C.fluid.indexOf(o.fluid.replace(' (alert)',''))>=0)o.flags.push('Amniotic fluid '+o.fluid);
+ if(o.urine&&C.urine.indexOf(o.urine.replace(' (alert)',''))>=0)o.flags.push('Urine '+o.urine);
+ if(o.caput&&o.caput.indexOf('(alert)')>=0)o.flags.push('Moulding +++');
+ if(o.cervix!=null&&LCG.cervixAlert(cur.obs,o.cervix,o.hours))o.flags.push('Cervix: no progress beyond lag time');
+}
+function renderAll(){
+ // alerts panel
+ var al=[];cur.obs.forEach(function(o){o.flags.forEach(function(f){al.push('h'+o.hours+(o.time?(' '+o.time):'')+': '+f)})});
+ $('lcg-alerts').innerHTML=al.map(function(a){return '<div class="alertline">ALERT - '+esc(a)+' - alert the senior midwife or doctor and record the plan.</div>'}).join('');
+ // table
+ var h='<table class="obs"><tr><th>h</th><th>Cx</th><th>Desc</th><th>FHR</th><th>P</th><th>BP</th><th>T</th><th>Ctr</th></tr>';
+ cur.obs.forEach(function(o){
+  h+='<tr class="'+(o.flags.length?'flagged':'')+'"><td>'+o.hours+'</td><td>'+nn(o.cervix)+'</td><td>'+nn(o.descent)+'</td><td>'+nn(o.fhr)+'</td><td>'+nn(o.pulse)+'</td><td>'+(o.sbp||'-')+'/'+(o.dbp||'-')+'</td><td>'+nn(o.temp)+'</td><td>'+nn(o.contr)+'</td></tr>';
+ });
+ $('lcg-table').innerHTML=h+'</table>';
+ var mh='<table class="obs"><tr><th>h</th><th>Oxy U/L</th><th>drops/min</th><th>Medicine</th><th>IV fluids</th></tr>';
+ (cur.meds||[]).forEach(function(m){mh+='<tr><td>'+m.hours+'</td><td>'+nn(m.oxu)+'</td><td>'+nn(m.oxd)+'</td><td>'+esc(m.med||'-')+'</td><td>'+esc(m.iv||'-')+'</td></tr>'});
+ $('md-table').innerHTML=(cur.meds&&cur.meds.length)?mh+'</table>':'';
+ draw();
+}
+function nn(v){return v==null?'-':v}
+
+// ---- chart ----
+function draw(){
+ var cv=$('chart'),ctx=cv.getContext('2d');var W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);
+ var L=44,R=14,T=18,B=30,pw=W-L-R,ph=H-B-24;
+ var maxH=Math.max(4,Math.ceil(Math.max.apply(null,[1].concat(cur.obs.map(function(o){return o.hours})))));
+ var hours=Math.min(12,Math.max(6,maxH+1));
+ function X(h){return L+pw*h/hours}
+ function Yc(cm){return T+ph*(1-cm/10)}       // cervix 0-10 upper zone
+ var split=T+ph*0.62;                          // cervix zone / descent zone
+ function Yd(d){return split+(H-B-split)*(1-d/5)}
+ ctx.strokeStyle='#e5d9cc';ctx.fillStyle='#8a7a6a';ctx.font='11px system-ui';ctx.textAlign='center';
+ for(var h=0;h<=hours;h++){ctx.beginPath();ctx.moveTo(X(h),T);ctx.lineTo(X(h),H-B);ctx.stroke();ctx.fillText(h+'h',X(h),H-B+16)}
+ ctx.textAlign='right';
+ for(var cm=0;cm<=10;cm+=2){var y=T+(split-T)*(1-cm/10);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.fillText(cm,L-6,y+4)}
+ for(var d=0;d<=5;d++){var y2=Yd(d);ctx.beginPath();ctx.moveTo(L,y2);ctx.lineTo(W-R,y2);ctx.stroke();ctx.fillText(d,L-6,y2+4)}
+ ctx.fillText('cm',L-6,T-6);ctx.fillText('descent',L-4,split+14);
+ // alert lag curve (stepped): from each cm>=5, lag hours ahead
+ // alert zone: shade beyond lag time for each dilatation band
+ ctx.fillStyle='rgba(220,38,38,.07)';
+ for(var c=5;c<=10;c++){var lag=LCG.lagFor(c);var y3=T+(split-T)*(1-c/10);var y4=T+(split-T)*(1-(c+1)/10);
+  ctx.fillRect(X(Math.min(hours,lag)),y4,X(hours)-X(Math.min(hours,lag)),y3-y4);}
+ ctx.strokeStyle='#dc2626';ctx.setLineDash([5,4]);ctx.beginPath();
+ for(var c2=5;c2<=10;c2++){var lag2=LCG.lagFor(c2);var y5=T+(split-T)*(1-c2/10);var xa=X(Math.min(hours,lag2));
+  if(c2===5)ctx.moveTo(X(0),y5);ctx.lineTo(xa,y5);ctx.lineTo(xa,T+(split-T)*(1-(c2+1)/10));}
+ ctx.stroke();ctx.setLineDash([]);
+ // cervix X marks + line, descent O marks
+ ctx.strokeStyle='#92400e';ctx.lineWidth=2;ctx.beginPath();var prev=false;
+ cur.obs.forEach(function(o){
+  if(o.cervix==null){prev=false;return}
+  var x=X(o.hours),y=T+(split-T)*(1-o.cervix/10);
+  if(prev)ctx.lineTo(x,y);else ctx.moveTo(x,y);prev=true;
+ });
+ ctx.stroke();ctx.lineWidth=1;
+ cur.obs.forEach(function(o){
+  if(o.cervix!=null){var x=X(o.hours),y=T+(split-T)*(1-o.cervix/10);
+   ctx.strokeStyle=o.flags.length?'#dc2626':'#92400e';ctx.beginPath();
+   ctx.moveTo(x-6,y-6);ctx.lineTo(x+6,y+6);ctx.moveTo(x+6,y-6);ctx.lineTo(x-6,y+6);ctx.stroke();}
+  if(o.descent!=null){var x2=X(o.hours),y4=Yd(o.descent);
+   ctx.strokeStyle='#1d4ed8';ctx.beginPath();ctx.arc(x2,y4,6,0,7);ctx.stroke();}
+ });
+ if(cur.pushingH!=null){var xp=X(cur.pushingH);ctx.fillStyle='#7c3aed';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('P',xp,split-6)}
+}
+// ---- timers, fourth stage, handover (added ideas v1.1) ----
+function isNullip(c){var p=String(c.parity||'').toUpperCase().replace(/[^P0-9+]/g,'');var m=p.match(/^(?:P)?(\d+)/);return m?(+m[1]===0):true}
+function fmtDur(ms){if(ms<0)ms=0;var m=Math.floor(ms/60000);var h=Math.floor(m/60);m=m%60;return (h?(h+' h '):'')+m+' min'}
+function renderTimers(){
+ if(!cur)return;
+ // second stage
+ var ss='';
+ if(cur.deliveredAt){ss='<div class="timerline">Second stage complete - delivered '+new Date(cur.deliveredAt).toLocaleTimeString()+'</div>'}
+ else if(cur.pushingAt){
+  var lim=(isNullip(cur)?(cur.epidural?180:120):(cur.epidural?120:60))*60000;
+  var el=Date.now()-cur.pushingAt;
+  var over=el>lim;
+  ss='<div class="timerline'+(over?' over':'')+'">Second stage: pushing for '+fmtDur(el)+' ('+(isNullip(cur)?'nullip':'multip')+(cur.epidural?', epidural':'')+', limit '+fmtDur(lim)+')'+(over?' - PROLONGED SECOND STAGE: alert the senior midwife or doctor and record the plan.':'')+'</div>';
+ } else {ss='<div class="timerline" style="opacity:.7">Second stage not started - mark pushing on the observation card.</div>'}
+ $('tm-secondstage').innerHTML=ss;
+ // antibiotic
+ var ab='';
+ if(cur.abx&&cur.abx.lastISO){
+  var iv=(cur.abx.intervalH||4)*3600000;
+  var next=cur.abx.lastISO+iv, rem=next-Date.now();
+  ab='<div class="timerline'+(rem<=0?' over':'')+'">'+(cur.abx.drug||'Antibiotic')+': last dose '+new Date(cur.abx.lastISO).toLocaleTimeString()+' - next due '+(rem<=0?('NOW ('+fmtDur(-rem)+' overdue)'):('in '+fmtDur(rem)))+'</div>';
+ } else {ab='<div class="timerline" style="opacity:.7">No antibiotic timer running (GBS prophylaxis if indicated).</div>'}
+ $('tm-abx').innerHTML=ab;
+ // fourth stage status
+ var ps='';
+ if(cur.deliveredAt){
+  var elp=Date.now()-cur.deliveredAt;
+  ps='<div class="timerline'+(elp>7200000?'':'')+'">Delivered '+new Date(cur.deliveredAt).toLocaleTimeString()+' - fourth stage '+fmtDur(elp)+(elp<7200000?' (checks every 15 min until 2 h)':' complete')+'</div>';
+  $('pp-form').classList.remove('hidden');
+ } else {
+  ps='<button class="ghost" id="pp-delivered">Mark delivered</button>';
+  $('pp-form').classList.add('hidden');
+ }
+ $('pp-status').innerHTML=ps;
+ var db=$('pp-delivered');if(db)db.onclick=function(){cur.deliveredAt=Date.now();save();renderAll()};
+}
+$('abx-now').onclick=function(){
+ cur.abx={drug:val('abx-drug')||'Penicillin G',intervalH:+$('abx-interval').value||4,lastISO:Date.now()};
+ save();renderAll();
+};
+$('pp-add').onclick=function(){
+ var p={atISO:Date.now(),pulse:num('pp-pulse'),sbp:num('pp-sbp'),dbp:num('pp-dbp'),bleed:$('pp-bleed').value,uterus:$('pp-uterus').value,ebl:num('pp-ebl'),flags:[]};
+ if(p.sbp!=null&&p.sbp<90)p.flags.push('SBP '+p.sbp);
+ if(p.pulse!=null&&p.pulse>=120)p.flags.push('Pulse '+p.pulse);
+ if(p.bleed.indexOf('alert')>=0)p.flags.push('Heavy bleeding');
+ if(p.uterus.indexOf('alert')>=0)p.flags.push('Relaxed uterus');
+ if(p.ebl!=null&&p.ebl>=500)p.flags.push('EBL '+p.ebl+' ml');
+ cur.pp=cur.pp||[];cur.pp.push(p);save();renderAll();
+};
+function renderPP(){
+ var h='';
+ (cur.pp||[]).forEach(function(p){
+  h+='<tr class="'+(p.flags.length?'flagged':'')+'"><td>'+new Date(p.atISO).toLocaleTimeString()+'</td><td>'+nn(p.pulse)+'</td><td>'+(p.sbp||'-')+'/'+(p.dbp||'-')+'</td><td>'+esc(p.bleed)+'</td><td>'+esc(p.uterus)+'</td><td>'+nn(p.ebl)+'</td></tr>';
+ });
+ $('pp-table').innerHTML=h?('<table class="obs"><tr><th>Time</th><th>P</th><th>BP</th><th>Bleeding</th><th>Uterus</th><th>EBL</th></tr>'+h+'</table>'):'';
+ var al=[];
+ (cur.pp||[]).forEach(function(p){p.flags.forEach(function(f){al.push(new Date(p.atISO).toLocaleTimeString()+': '+f)})});
+ $('pp-alerts').innerHTML=al.map(function(a){return '<div class="alertline">PP ALERT - '+esc(a)+' - reassess, alert the senior midwife or doctor, record the plan.</div>'}).join('');
+}
+function renderHandover(){
+ if(!cur)return;
+ var last=cur.obs.length?cur.obs[cur.obs.length-1]:null;
+ var al=[];cur.obs.forEach(function(o){o.flags.forEach(function(f){al.push('h'+o.hours+': '+f)})});
+ var t=[];
+ t.push('SBAR handover - '+(cur.name||'Woman')+' ('+(cur.parity||'-')+')');
+ t.push('S: '+(cur.onset||'')+' onset, active labour diagnosed '+(cur.dxDate||'?')+' '+(cur.dxTime||'')+', ROM '+(cur.romDate||'?')+' '+(cur.romTime||'')+(cur.risk?('. Risk: '+cur.risk):''));
+ if(last){t.push('B: latest obs h'+last.hours+(last.time?' '+last.time:'')+': Cx '+nn(last.cervix)+' cm, descent '+nn(last.descent)+'/5'+(last.position?(', '+last.position):'')+(last.eff!=null?(', eff '+last.eff+'%'):'')+', FHR '+nn(last.fhr)+', BP '+(last.sbp||'-')+'/'+(last.dbp||'-')+', P '+nn(last.pulse)+', T '+nn(last.temp))}
+ if(cur.pushingAt&&!cur.deliveredAt)t.push('B: second stage - pushing for '+fmtDur(Date.now()-cur.pushingAt));
+ if(cur.deliveredAt)t.push('B: delivered '+new Date(cur.deliveredAt).toLocaleTimeString()+(cur.pp&&cur.pp.length?(', last PP check '+new Date(cur.pp[cur.pp.length-1].atISO).toLocaleTimeString()):''));
+ t.push('A: alerts fired: '+(al.length?al.join('; '):'none'));
+ var meds=(cur.meds||[]).map(function(m){return 'h'+m.hours+': '+[m.oxu!=null?('oxytocin '+m.oxu+' U/L'):'',m.med||'',m.iv||''].filter(Boolean).join(', ')}).filter(function(x){return x.length>5});
+ if(meds.length)t.push('A: medication - '+meds.join('; '));
+ t.push('R: '+(cur.plan||'(plan to be recorded)'));
+ $('ho-text').textContent=t.join('\n');
+}
+$('ho-copy').onclick=function(){
+ var txt=$('ho-text').textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){$('ho-copy').textContent='Copied'},function(){$('ho-copy').textContent='Select and copy manually'})}
+ else{$('ho-copy').textContent='Select and copy manually'}
+};
+var _renderAll=renderAll;
+renderAll=function(){_renderAll();renderTimers();renderPP();renderHandover()};
+setInterval(function(){if(cur&&!$('lcg-chart-view').classList.contains('hidden'))renderTimers()},30000);
+show('home');
+})();
+</script>
+<p id="lr-offline-note" class="note" style="margin-top:18px"></p>
+<script>
+(function(){
+ var note=document.getElementById('lr-offline-note'),asked=false;
+ function onmsg(e){if(!e.data)return;if(e.data.type==='myog-lr-ready'&&note)note.textContent='Ready to reopen offline for 2 days on this browser. Access is checked again when you reconnect.';if(e.data.type==='myog-lr-unavailable'&&note)note.textContent='Offline access could not be prepared on this browser.'}
+ function ready(){if(asked)return;asked=true;if(!('serviceWorker' in navigator))return;navigator.serviceWorker.register('/guidelines/lr-sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){if(r.active)r.active.postMessage({type:'myog-lr-cache'})}).catch(function(){})}
+ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',onmsg);
+ var mo=new MutationObserver(function(){if(document.getElementById('glacct')){ready();mo.disconnect()}});
+ mo.observe(document.documentElement,{childList:true,subtree:true});
+ if(document.getElementById('glacct'))ready();
+})();
+</script>
+<script>window.TG_NS='labourroom';window.TG_NAME='My Labour Room';</script>
+<script id="lr-gate-script" src="/guidelines/lr-gate.js"></script>
+</body></html>
