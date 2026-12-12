@@ -80,7 +80,9 @@ function showSignIn(note){
  $('#gs').onclick=openF;
  var tries=0;
  var poll=function(){
-  if(done)return;tries++;
+  if(done)return;
+  if(LS.qb_tok&&!LS.qb_out){done=true;clearTimeout(pollT);showChecking();checkMe();return}
+  tries++;
   api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
    if(done)return;
    if(r&&r.ok){done=true;try{LS.removeItem('qb_code')}catch(e){}handle(r);return}
@@ -88,7 +90,6 @@ function showSignIn(note){
   if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the sign-in page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
  };
  pollT=setTimeout(poll,3000);
- openF();
 }
 function handle(r){
  if(r.token){LS.qb_tok=r.token;LS.qb_email=r.email||LS.qb_email;delete LS.qb_out}
@@ -123,11 +124,14 @@ function handle(r){
 var offlineTimer;
 function checkMe(){
  clearTimeout(offlineTimer);
- if(!tok()){showSignIn();return}
- api('a=me&token='+encodeURIComponent(tok())+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
+ var checkedToken=tok();
+ if(!checkedToken){showSignIn();return}
+ api('a=me&token='+encodeURIComponent(checkedToken)+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
+  if(checkedToken!==tok())return;
   if(r&&r.ok){handle(r)}
   else{['qb_tok','qb_email','qb_plan'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;showSignIn('Your sign-in session ended. Sign in again.')}
  }).catch(function(){
+  if(checkedToken!==tok())return;
   var okts=+LS.qb_okts||0, now=Date.now(), full=LS.qb_plan==='full';
   var expiry=full?+LS.qb_exam:+LS[PF+'fexp'];
   var end=Math.min(okts+GRACE,expiry>0?expiry:Infinity);
@@ -192,6 +196,13 @@ function hook(){
  if(oER)window.emqRenderStem=function(){if(F.on&&F.lim.e>0&&(expired()||F.all||F.sec.e)){guard('e');return}return oER.apply(this,arguments)};
 }
 function freeEnd(r){clearTimeout(pollT);F.on=false;lockScreen(r.reason==='days'?'days':'quota')}
+/* Other tabs share localStorage. Re-check through the existing Part 2 gate. */
+window.addEventListener('storage',function(e){
+ if(e.storageArea!==LS)return;
+ if(e.key==='qb_tok'&&e.newValue&&!LS.qb_out){done=true;clearTimeout(pollT);showChecking();checkMe();return}
+ if(e.key==='qb_out'&&e.newValue&&!LS.qb_tok){done=true;clearTimeout(pollT);showSignIn();return}
+ if(e.key==='qb_out'&&!e.newValue&&LS.qb_tok){done=true;clearTimeout(pollT);showChecking();checkMe()}
+});
 /* ---------- go ---------- */
 if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
 else{showChecking();checkMe()}
