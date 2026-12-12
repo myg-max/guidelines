@@ -74,7 +74,7 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'#list .card a.r{background:transparent;box-shadow:none;border-radius:0;border-left:0;margin:0}'
 +'#list .card a.r:active{background:var(--t)}'
 +'#list .card>details.sum,#list .card>.sum.soon{background:transparent;border-left:0;border-radius:0;box-shadow:none;margin:0;border-top:1px solid #e8eef4}'
-+'#list .card>.fc-trow{display:grid;grid-template-columns:65px 70px 51px 72px 84px;align-items:center;gap:3px;overflow-x:auto;min-width:0;padding:5px 6px 7px;border-top:1px solid #e8eef4;scrollbar-width:thin}'
++'#list .card>.fc-trow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 0 minmax(0,1fr) minmax(0,1.17fr);align-items:center;column-gap:0;overflow-x:visible;min-width:0;padding:5px 5px 7px;border-top:1px solid #e8eef4;scrollbar-width:thin}'
 +'#list .card>.fc-trow>.fc-chip{display:inline-flex;align-items:center;justify-content:center;position:static;transform:none;min-width:0;min-height:34px;box-sizing:border-box;gap:4px;padding:0 3px;border:1px solid #c9e1e7;border-radius:7px;background:#edf7f8;color:#124658;text-decoration:none;text-align:center;white-space:normal;letter-spacing:0;font:700 11px/1.05 system-ui,-apple-system,sans-serif;cursor:pointer}'
 +'#list .card>.fc-trow>.fc-chip[data-fc-slot="1"]{grid-column:1;grid-row:1}'
 +'#list .card>.fc-trow>.fc-chip[data-fc-slot="2"]{grid-column:2;grid-row:1}'
@@ -83,6 +83,10 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'#list .card>.fc-trow>.fc-chip[data-fc-slot="5"]{grid-column:5;grid-row:1;font-size:10px;gap:2px}'
 +'#list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible){border-color:#287a89;background:#d5eef0;color:#122f42}'
 +'#list .card>.fc-trow>.fc-chip:focus-visible{outline:2px solid #124658;outline-offset:-2px}'
++'#list .card>.fc-trow>.fc-chip{margin:0 2px;white-space:normal;min-height:38px;line-height:1.15;letter-spacing:-.12px;overflow-wrap:normal}'
++'#list .card>.fc-trow>.fc-chip[data-rc-combined]{gap:3px;font-weight:800}'
++'#list .card>.fc-trow>.fc-chip[data-rc-combined]>span{max-width:100%}'
++'@media(max-width:350px){#list .card>.fc-trow>.fc-chip{gap:2px;padding:0 2px;font-size:9.5px}#list .card>.fc-trow>.fc-chip>svg{width:9px;height:9px}#list .card>.fc-trow>.fc-chip[data-fc-slot="5"]{font-size:9px}}'
 +'#list .card>.fc-trow>.fc-chip>svg{display:block;flex:none;width:12px;height:12px;color:#147484}'
 +'#list .card>details.fc-controlled>summary{display:none}'
 +'#list .card>details.fc-controlled:not([open]){display:none}'
@@ -221,6 +225,7 @@ var topicIcons=[
 ];
 function action(row,el,slot){
  var oldIcon=el.querySelector('.rico');if(oldIcon)oldIcon.remove();
+ if(el.hasAttribute('data-rc-combined')){var lab=document.createElement('span');lab.textContent=el.textContent;el.replaceChildren(lab);}
  el.setAttribute('data-fc-slot',String(slot));el.classList.add('fc-chip');
  el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+topicIcons[slot-1]+'</svg>');
  var next=Array.from(row.children).find(function(child){return Number(child.dataset.fcSlot)>slot});
