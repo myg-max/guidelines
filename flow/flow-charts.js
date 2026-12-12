@@ -67,7 +67,30 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'.fc-tip{margin:0 0 10px;padding:12px 14px;background:#FFF7ED;border:2px solid #FB923C;border-radius:10px;font-size:14px;line-height:1.5;color:#7c2d12}'
 +'.fc-tip button{display:block;margin:10px 0 0;border:0;border-radius:10px;background:#EA580C;color:#fff;font:700 14px system-ui;padding:10px 20px;cursor:pointer;min-height:44px}'
 +'#tabs .tab[data-flowtab]{background:#7B1FA2!important;color:#fff!important}'
-+'.fc-entry{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:13px 16px;border:0;border-radius:12px;background:#0B5394;color:#fff;font:700 15px system-ui;cursor:pointer;text-align:center;min-height:48px}';
++'.fc-entry{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:13px 16px;border:0;border-radius:12px;background:#0B5394;color:#fff;font:700 15px system-ui;cursor:pointer;text-align:center;min-height:48px}'
+/* unified topic card: each topic reads as ONE rounded box - title, chips, revision card and ask pane inside it, no separate strips (his direction 2026-12-12) */
++'#list .card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(18,53,91,.10);overflow:hidden}'
++'#list .card a.r{background:transparent;box-shadow:none;border-radius:0;border-left:0;margin:0}'
++'#list .card a.r:active{background:var(--t)}'
++'#list .card>details.sum,#list .card>.sum.soon{background:transparent;border-left:0;border-radius:0;box-shadow:none;margin:0;border-top:1px solid #e8eef4}'
++'#list .card>.fc-trow{display:grid;grid-template-columns:65px 70px 51px 72px 84px;align-items:center;gap:3px;overflow-x:auto;min-width:0;padding:5px 6px 7px;border-top:1px solid #e8eef4;scrollbar-width:thin}'
++'#list .card>.fc-trow>.fc-chip{display:inline-flex;align-items:center;justify-content:center;position:static;transform:none;min-width:0;min-height:34px;box-sizing:border-box;gap:4px;padding:0 3px;border:1px solid #c9e1e7;border-radius:7px;background:#edf7f8;color:#124658;text-decoration:none;text-align:center;white-space:normal;letter-spacing:0;font:700 11px/1.05 system-ui,-apple-system,sans-serif;cursor:pointer}'
++'#list .card>.fc-trow>.fc-chip[data-fc-slot="1"]{grid-column:1;grid-row:1}'
++'#list .card>.fc-trow>.fc-chip[data-fc-slot="2"]{grid-column:2;grid-row:1}'
++'#list .card>.fc-trow>.fc-chip[data-fc-slot="3"]{grid-column:3;grid-row:1;font-size:10px;gap:2px}'
++'#list .card>.fc-trow>.fc-chip[data-fc-slot="4"]{grid-column:4;grid-row:1}'
++'#list .card>.fc-trow>.fc-chip[data-fc-slot="5"]{grid-column:5;grid-row:1;font-size:10px;gap:2px}'
++'#list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible){border-color:#287a89;background:#d5eef0;color:#122f42}'
++'#list .card>.fc-trow>.fc-chip:focus-visible{outline:2px solid #124658;outline-offset:-2px}'
++'#list .card>.fc-trow>.fc-chip>svg{display:block;flex:none;width:12px;height:12px;color:#147484}'
++'#list .card>details.fc-controlled>summary{display:none}'
++'#list .card>details.fc-controlled:not([open]){display:none}'
++'#list .card>details.fc-controlled.sum{padding:3px 10px 10px}'
++'#list .card .gl-ask-local{display:none!important}'
++'#gl-recent{width:calc(100% - 24px);margin:4px auto 5px;border:1px solid #d6e1ec;border-radius:8px}'
++'#gl-recent>summary{padding:5px 10px;min-height:29px;font-size:12px;line-height:18px}'
++'#list>h2,#list[data-fc-browse]>h3{color:#6940a2;font-weight:750}'
++'#list>h3.k-gtg:first-child{margin-top:3px}';
 
 function ensureCSS(){if(!document.getElementById('fc-css')){var st=document.createElement('style');st.id='fc-css';st.textContent=CSS;document.head.appendChild(st)}}
 
@@ -173,25 +196,77 @@ document.addEventListener('click',function(ev){
 });
 
 
-/* My Guidelines: inline the full chart image inside every matching guideline card */
+/* Keep native detail panels under one uninterrupted row of actions. */
+var panelSequence=0;
+function actionRow(card){
+ var row=card.querySelector(':scope > .fc-trow');if(row)return row;
+ row=document.createElement('div');row.className='fc-trow';
+ var a=card.querySelector('a.r[href]');if(!a)return null;
+ var host=a.closest('.fv-wrap')||a;host.insertAdjacentElement('afterend',row);return row;
+}
+var topicIcons=[
+ '<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+ '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 16h4"/>',
+ '<path d="M4 14v-2a8 8 0 0116 0v2M4 14a2 2 0 012-2h1v7H6a2 2 0 01-2-2zM20 14a2 2 0 00-2-2h-1v7h1a2 2 0 002-2z"/>',
+ '<path d="M12 3l9 9-4 1-3 5-8-8 5-3 1-4zM10 14l-6 6"/>',
+ '<path d="M12 19c-3-2-6-2-9-2V5c3 0 6 0 9 2 3-2 6-2 9-2v12c-3 0-6 0-9 2zM12 7v12"/>'
+];
+function action(row,el,slot){
+ var oldIcon=el.querySelector('.rico');if(oldIcon)oldIcon.remove();
+ el.setAttribute('data-fc-slot',String(slot));el.classList.add('fc-chip');
+ el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+topicIcons[slot-1]+'</svg>');
+ var next=Array.from(row.children).find(function(child){return Number(child.dataset.fcSlot)>slot});
+ row.insertBefore(el,next||null);
+}
+function panelAction(row,pane,label){
+ if(!pane||pane.classList.contains('fc-controlled'))return;
+ var original=pane.querySelector(':scope > summary');if(!original)return;
+ var b=document.createElement('button');b.type='button';b.textContent=label;
+ if(!pane.id)pane.id='fc-topic-panel-'+(++panelSequence);
+ b.setAttribute('aria-controls',pane.id);
+ if(pane.classList.contains('fc-sum'))b.classList.add('fc-chart-chip');
+ else if(pane.classList.contains('sum'))b.classList.add('fc-key-chip');
+ function sync(){b.setAttribute('aria-expanded',String(pane.open))}
+ function toggle(){pane.open=!pane.open;sync()}
+ b.addEventListener('click',toggle);pane.addEventListener('toggle',sync);sync();
+ action(row,b,pane.classList.contains('fc-sum')?4:1);pane.classList.add('fc-controlled');
+}
 function decorate(){
  var M=window.FLOW_BY_URL||{};var list=document.getElementById('list');if(!list)return;
- var cards=list.querySelectorAll('.card:not([data-fcdec])');
- cards.forEach(function(c){
-  c.setAttribute('data-fcdec','1');
-  var a=c.querySelector('a.r[href]');if(!a)return;
-  var es=M[a.href];if(!es||!es.length)return;
-  var d=document.createElement('details');d.className='sum fc-sum';
-  var sm=document.createElement('summary');sm.textContent=es.length>1?'Flow charts':'Flow chart';d.appendChild(sm);
-  var w=document.createElement('div');w.className='sw';
-  es.forEach(function(e){
-   var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
-   b.innerHTML='<img loading="lazy" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - tap for full size</span>';
-   w.appendChild(b);
-  });
-  d.appendChild(w);
-  var host=(a.parentElement&&a.parentElement.classList.contains('fv-wrap'))?a.parentElement:a;
-  host.parentNode.insertBefore(d,host.nextSibling);
+ var q=document.getElementById('q');list.toggleAttribute('data-fc-browse',!q||!q.value.trim());
+ list.querySelectorAll('.card:not([data-fcdec])').forEach(function(card){
+  card.setAttribute('data-fcdec','1');
+  var a=card.querySelector('a.r[href]');if(!a)return;
+  var es=M[a.href]||[];
+  var kp=card.querySelector(':scope > details.sum');
+  var rc=card.querySelector(':scope > .rcrow');
+  if(!es.length&&!kp&&!rc)return;
+  var row=actionRow(card);if(!row)return;
+  if(es.length){
+   var d=document.createElement('details');d.className='sum fc-sum';
+   var sm=document.createElement('summary');sm.textContent='Sticky note';d.appendChild(sm);
+   var w=document.createElement('div');w.className='sw';
+   es.forEach(function(e){
+    var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
+    b.innerHTML='<img loading="lazy" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - tap for full size</span>';
+    w.appendChild(b);
+   });
+   d.appendChild(w);panelAction(row,d,sm.textContent);
+   // External topic add-ons identify Key points as the first details.sum.
+   // The chart panel stays after Key points independently of the action order.
+   if(kp)kp.insertAdjacentElement('afterend',d);else row.insertAdjacentElement('afterend',d);
+  }
+  if(kp)panelAction(row,kp,kp.querySelector('summary').firstChild.textContent.trim());
+  if(rc){Array.from(rc.children).forEach(function(el){
+   if(el.matches('button'))action(row,el,el.hasAttribute('data-rclisten')?3:2);
+   else {var title=card.querySelector('.fv-wrap');(title||card).appendChild(el)}
+  });rc.remove()}
+ });
+ // Related tools, Mnemonics and Ask are injected after the card renderer.
+ list.querySelectorAll('.card > .gl-ask-local').forEach(function(pane){pane.remove()});
+ list.querySelectorAll('.card .mnb:not(.fc-chip)').forEach(function(el){
+  var card=el.closest('.card'),row=actionRow(card);if(!row)return;
+  action(row,el,5);
  });
 }
 
@@ -201,7 +276,7 @@ function mgInit(){
  if(!list)return;
  ensureCSS();
  decorate();
- new MutationObserver(function(){decorate()}).observe(list,{childList:true});
+ new MutationObserver(function(){decorate()}).observe(list,{childList:true,subtree:true});
  /* Android in-app back closes the overlay first */
  var old=window.appBack;
  window.appBack=function(){if(isOpen()){close();return true}return old?old():false};
