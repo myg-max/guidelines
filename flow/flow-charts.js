@@ -26,6 +26,7 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'#fcOv[hidden]{display:none}'
 +'.fc-hd{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0B5394;color:#fff;flex:none}'
 +'.fc-hd .fc-tt{flex:1;min-width:0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
++'#fcPage .fc-hd.fc-detail .fc-tt,#fcOv .fc-hd.fc-detail .fc-tt{white-space:normal;overflow-wrap:anywhere;line-height:1.25}'
 +'.fc-hd button{flex:none;border:0;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;font:700 14px/1 system-ui;padding:9px 12px;cursor:pointer;min-height:40px}'
 +'.fc-hd button.fc-star.on{background:#FFC107;color:#4e3300}'
 +'.fc-bd{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px}'
@@ -41,9 +42,15 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'.fc-card .fc-fst{position:absolute;top:6px;right:6px;border:0;background:rgba(255,255,255,.92);border-radius:999px;width:30px;height:30px;font-size:15px;cursor:pointer;color:#9aa4ae}'
 +'.fc-card .fc-fst.on{color:#E0A800}'
 +'.fc-none{color:#5a6572;font-size:14px;padding:24px 4px;text-align:center}'
-+'.fc-dimgw{text-align:center;overflow:auto;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:6px}'
-+'.fc-dimg{width:100%;height:auto;display:block;border-radius:8px;cursor:zoom-in}'
-+'.fc-dimg.zoom{width:1200px;max-width:none;cursor:zoom-out}'
++'#fcPage .fc-bd.fc-detail,#fcOv .fc-bd.fc-detail{min-width:0;overflow-wrap:anywhere}'
++'#fcPage .fc-dimgw,#fcOv .fc-dimgw{box-sizing:border-box;width:100%;min-width:0;max-width:100%;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:6px}'
++'#fcPage .fc-dimg,#fcOv .fc-dimg{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:100%;height:auto;margin:0;border-radius:8px}'
++'.fc-dimgw.fc-enlarged{max-height:60vh;max-height:60dvh;overflow:auto;overscroll-behavior:contain;text-align:left}'
++'#fcPage .fc-dimgw.fc-enlarged .fc-dimg,#fcOv .fc-dimgw.fc-enlarged .fc-dimg{width:200%;max-width:none;cursor:zoom-out}'
++'#fcPage .fc-dimgw:not(.fc-enlarged) .fc-dimg,#fcOv .fc-dimgw:not(.fc-enlarged) .fc-dimg{cursor:zoom-in}'
++'.fc-zoom-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px}'
++'.fc-zoom-btn{min-height:44px;padding:5px 10px;border:1px solid #0B5394;border-radius:8px;background:#fff;color:#0B5394;font:700 13px system-ui;cursor:pointer}'
++'.fc-zoom-hint{font:12px/1.35 system-ui;color:#405365}'
 +'.fc-dt{font:700 17px/1.3 system-ui;color:#1c2733;margin:12px 2px 2px}'
 +'.fc-ds{font:400 13.5px/1.4 system-ui;color:#5a6572;margin:2px 2px 8px}'
 +'.fc-src{font-size:12.5px;color:#5a6572;margin:8px 2px}'
@@ -99,7 +106,7 @@ View.prototype.render=function(){
 };
 View.prototype.renderList=function(){
  var self=this;
- this.mode='list';
+ this.mode='list';this.hd.classList.remove('fc-detail');this.bd.classList.remove('fc-detail');
  var items=MAN.filter(function(e){return match(e,self.q)});
  if(this.favOnly)items=items.filter(function(e){return isFav(e.slug)});
  var h='<input class="fc-sr" type="search" placeholder="Search flow charts..." value="'+esc(this.q)+'" aria-label="Search flow charts">'
@@ -117,10 +124,11 @@ View.prototype.renderList=function(){
 };
 View.prototype.renderDetail=function(restoreScroll){
  var self=this,e=bySlug(this.slug);if(!e){this.renderList();return}
- this.mode='detail';
+ this.mode='detail';this.hd.classList.add('fc-detail');this.bd.classList.add('fc-detail');
  var fav=isFav(e.slug);
  var src=e.source_urls&&e.source_urls[0];
- var h='<div class="fc-dimgw"><img class="fc-dimg" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'" ></div>'
+ var h='<div class="fc-zoom-controls"><button type="button" class="fc-zoom-btn" aria-pressed="false">Enlarge chart</button><span class="fc-zoom-hint" hidden>Swipe inside the chart to see the rest.</span></div>'
+ +'<div class="fc-dimgw"><img class="fc-dimg" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"></div>'
  +'<div class="fc-dt">'+esc(e.title)+' '+this.chip(e)+'</div>'
  +'<div class="fc-ds">'+esc(e.subtitle)+' · '+esc(e.guideline_title)+'</div>'
  +'<div class="fc-src">'+esc(e.source_line)+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">Open the source guideline</a>':'')+'</div>';
@@ -130,7 +138,13 @@ View.prototype.renderDetail=function(restoreScroll){
   h+='</div>'}
  h+='<div class="fc-embed-note">Educational companion, not a replacement for the guideline or local clinical protocols.</div>';
  this.bd.innerHTML=h;
- var img=this.bd.querySelector('.fc-dimg');img.onclick=function(){img.classList.toggle('zoom')};
+ var img=this.bd.querySelector('.fc-dimg'),frame=img.parentElement,zoom=this.bd.querySelector('.fc-zoom-btn'),hint=this.bd.querySelector('.fc-zoom-hint');
+ function toggleZoom(){
+  var on=frame.classList.toggle('fc-enlarged');
+  zoom.textContent=on?'Fit to screen':'Enlarge chart';zoom.setAttribute('aria-pressed',String(on));hint.hidden=!on;
+  frame.scrollLeft=0;frame.scrollTop=0;
+ }
+ zoom.onclick=toggleZoom;img.onclick=toggleZoom;
  if(this.back)this.back.style.display='';if(this.hdTitle)this.hdTitle.style.display='';if(restoreScroll!=null)this.bd.scrollTop=restoreScroll;else this.bd.scrollTop=0;
  this.hdTitle.textContent=e.title;this.star.style.display='';this.setStar(fav);
 };
