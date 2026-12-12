@@ -1343,19 +1343,19 @@
         {
           id: 'hg',
           cat: 'gyn',
-          prov: 'GTG 69 · 2nd edition, 2024',
+          prov: 'GTG 69 · 2nd edition, 2024; prochlorperazine route corrected in 2025',
           alerts: [],
           tag: 'Early pregnancy',
           name: 'Hyperemesis Gravidarum',
           ref: 'RCOG Green-top Guideline No. 69',
           color: 'var(--amber)', soft: 'var(--amber-soft)',
           src: 'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.17739',
-          first: 'IV normal saline with potassium, thiamine, and a regular antiemetic. Avoid dextrose.',
+          first: 'IV sodium chloride 0.9% with potassium, thiamine, and a regular antiemetic. Avoid dextrose.',
           recognise: 'Nausea and vomiting starting in early pregnancy, severe enough that she cannot eat and drink normally and daily life is strongly limited, with signs of dehydration. Grade it with PUQE or HELP. Ketonuria can mislead and should not be used to judge hydration or severity. Admit if she cannot keep down oral antiemetics; has dehydration or weight loss over 5% despite oral antiemetics; or has a comorbidity (for example UTI and cannot take oral antibiotics).',
           call: 'Call the obstetric registrar for admission. Arrange an ultrasound scan to confirm viability and gestation and to look for multiple or trophoblastic disease.',
           phases: [
             { title: 'Rehydrate', steps: [
-              { t: 'Normal saline (0.9% NaCl) with potassium chloride in each bag, guided by daily electrolytes' },
+              { t: 'Sodium chloride 0.9% with potassium chloride in each bag, guided by daily electrolytes' },
               { t: 'Avoid dextrose-containing fluids: they can precipitate Wernicke encephalopathy in thiamine-deficient women. If dextrose is given, give high-dose parenteral thiamine (e.g. ' + DOSE('100 mg') + ') with it. Dextrose is appropriate for nausea and vomiting in the third trimester' }
             ]},
             { title: 'Thiamine', steps: [
@@ -1364,7 +1364,7 @@
             { title: 'Antiemetics — first line', steps: [
               { t: 'Doxylamine + pyridoxine ' + DOSE('20/20 mg') + ' PO at night; add ' + DOSE('10/10 mg') + ' in the morning and at lunchtime if required' },
               { t: 'Cyclizine ' + DOSE('50 mg') + ' PO, IM or IV 8-hourly' },
-              { t: 'Prochlorperazine ' + DOSE('5–10 mg') + ' 6–8-hourly PO (or ' + DOSE('3 mg') + ' buccal); ' + DOSE('12.5 mg') + ' 8-hourly IM/IV; ' + DOSE('25 mg') + ' PR daily' },
+              { t: 'Prochlorperazine ' + DOSE('5–10 mg') + ' 6–8-hourly PO (or ' + DOSE('3 mg') + ' buccal); ' + DOSE('12.5 mg') + ' 8-hourly IM; ' + DOSE('25 mg') + ' PR daily. Do not administer intravenously (RCOG 2025 correction)' },
               { t: 'Promethazine ' + DOSE('12.5–25 mg') + ' 4–8-hourly PO, IM or IV' },
               { t: 'Chlorpromazine ' + DOSE('10–25 mg') + ' 4–6-hourly PO, IM or IV' },
               { t: 'Use a different class if the first drug fails; combine drugs if one is not enough. Ask about previous adverse reactions' }
