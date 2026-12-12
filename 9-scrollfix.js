@@ -1,46 +1,34 @@
-/* Keep the active question / results / mock card in view after every change.
-   The app calls window.scrollTo({top:0}) (some smooth) after Next, Previous, new quiz,
-   mock navigation and results. That sends phones to the page top, far above the card.
-   We redirect those calls to the visible card and re-assert after layout settles. */
+/* Part 2: start at the bank header, and align only explicit question navigation. */
 (function(){
-  var orig=window.scrollTo.bind(window), userMoved=false, timers=[];
-  function vis(el){return !!el&&el.getClientRects().length>0;}
-  function pick(){
-    var ids=['mockSection','notesSection'],i,e;
-    for(i=0;i<ids.length;i++){e=document.getElementById(ids[i]);if(vis(e))return e;}
-    e=document.getElementById('quizCard');if(vis(e))return e;
-    e=document.getElementById('resultsCard');if(vis(e)&&e.classList.contains('show'))return e;
-    return null;
-  }
-  function toCard(){
-    var el=pick();if(!el)return false;
-    var top=el.getBoundingClientRect().top;
-    if(Math.abs(top-8)>6){orig({top:Math.max(0,(window.pageYOffset||0)+top-8),behavior:'instant'});}
-    return true;
-  }
-  function settle(){
-    timers.forEach(clearTimeout);timers=[];userMoved=false;
-    if(!toCard())return;
-    requestAnimationFrame(function(){if(!userMoved)toCard();});
-    [80,250,600].forEach(function(ms){timers.push(setTimeout(function(){if(!userMoved)toCard();},ms));});
-  }
-  ['touchstart','wheel','keydown','mousedown'].forEach(function(ev){
-    document.addEventListener(ev,function(e){
-      /* a tap on a nav button starts a change; only later scrolls by the user count as manual */
-      if(e.target&&e.target.closest&&e.target.closest('button'))return;
-      userMoved=true;
-    },{passive:true,capture:true});
-  });
-  window.scrollTo=function(a,b){
-    var top=(a&&typeof a==='object')?a.top:b;
-    if(top===0&&pick()){settle();return;}
-    return orig.apply(window,arguments);
-  };
-  window.__p1Settle=settle;
-  try{
-    if(typeof render==='function'){
-      var r0=render;
-      render=function(){var r=r0.apply(this,arguments);settle();return r;};
-    }
-  }catch(e){}
+'use strict';
+var orig=window.scrollTo.bind(window), entered=false;
+function get(id){return document.getElementById(id)}
+function shown(el){return el&&el.getClientRects().length>0}
+function top(){orig({top:0,behavior:'instant'})}
+function align(el,offset){
+ if(!shown(el)||get('glgate'))return;
+ orig({top:Math.max(0,window.scrollY+el.getBoundingClientRect().top-(offset||8)),behavior:'instant'});
+}
+// The gate mounts first and removes its overlay when the bank is ready. Only
+// reset the initial entry, not later account refreshes during a session.
+function onEntry(){
+ if(entered||get('glgate')||!get('qbacct'))return;
+ entered=true;watch.disconnect();top();
+}
+var watch=new MutationObserver(onEntry);
+watch.observe(document.body,{childList:true,subtree:true});onEntry();
+// The bank has already rendered by the time these clicks reach the document.
+// This leaves tab navigation, scrolling, favourites and summary controls alone.
+document.addEventListener('click',function(e){
+ var target=e.target.closest&&e.target.closest('button');if(!target)return;
+ var id=target.id,el=null,offset=8;
+ if(id==='nextBtn')el=get('quizCard');
+ else if(id==='finishBtn')el=get('resultsCard');
+ else if(id==='emqNextBtn')el=shown(get('emqResults'))?get('emqResults'):get('emqStemMeta');
+ else if(id==='mkNext'||id==='mkPrev'||target.matches('#mockSection .mk-map button')){
+  el=document.querySelector('#mockSection .mk-bar + .mk-card');
+  var bar=document.querySelector('#mockSection .mk-bar');if(bar)offset=bar.getBoundingClientRect().height+8;
+ }
+ if(el)align(el,offset);
+});
 })();
