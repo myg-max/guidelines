@@ -74,4 +74,65 @@ if(window.render)render();
 <script defer src="gl-changes.js?v=2"></script>
 <script defer src="gl-recent.js?v=1"></script>
 <script defer src="gl-ask-local.js?v=1"></script>
+<script>
+/* Keep guideline tabs, search and revision cards in the browser/WebView Back stack. */
+(function(){
+'use strict';
+var KEY='glBack1', q=document.getElementById('q'), tabs=document.getElementById('tabs');
+if(!q||!tabs||!window.RC||typeof window.render!=='function')return;
+var baseBack=window.appBack, restoring=false, pending=false, serial=0, views=Object.create(null), run=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2), active;
+function current(){var s=history.state&&history.state[KEY];return s&&s.run===run?s:null}
+function save(method,depth,v){
+ var id=String(++serial), s=Object.assign({},history.state);s[KEY]={run:run,id:id,depth:depth};
+ history[method](s,'');views[id]=v;active=s[KEY];
+}
+function view(card){return {tab:window.tab||'gtg',query:q.value,card:card||null,y:window.scrollY}}
+function rememberScroll(){if(active&&views[active.id])views[active.id].y=window.scrollY}
+function back(){var s=current();if(!s||!s.depth)return false;if(!pending){pending=true;history.back()}return true}
+function sameCard(a,b){return a&&b&&a.key===b.key&&a.url===b.url}
+function open(v){
+ var b=Array.prototype.find.call(document.querySelectorAll('[data-rcard]'),function(el){return el.getAttribute('data-rcard')===v.key&&el.getAttribute('data-rcurl')===v.url});
+ if(b)b.click();
+}
+function restore(v){
+ if(!v)return;
+ window.RC.close();
+ if(window.tab!==v.tab||q.value!==v.query){window.tab=v.tab;q.value=v.query;window.render()}
+ if(v.card)open(v.card);
+ window.scrollTo(0,v.y||0);
+}
+save('replaceState',0,view());
+// Text lives in this page's memory only, never in a URL, persisted history state or storage.
+q.addEventListener('input',function(){
+ if(restoring)return;var s=current(), p=s&&views[s.id];if(!p||p.query===q.value)return;
+ var v=view(); if(!p.query&&v.query){rememberScroll();save('pushState',s.depth+1,v)}
+ else save('replaceState',s.depth,v);
+},true);
+document.addEventListener('click',function(e){
+ if(restoring||!e.target.closest)return;
+ var s=current();if(!s)return;
+ if(document.querySelector('#rcov')&&(e.target.id==='rcov'||e.target.closest('[data-rcclose]'))&&views[s.id].card&&back()){
+  e.preventDefault();e.stopImmediatePropagation();return;
+ }
+ var b=e.target.closest('[data-rcard]');
+ if(b){var card={key:b.getAttribute('data-rcard'),url:b.getAttribute('data-rcurl')};rememberScroll();
+  setTimeout(function(){if(restoring||!current()||current().id!==s.id||!document.querySelector('#rcov'))return;var p=views[s.id];if(!p||sameCard(p.card,card))return;save(p.card?'replaceState':'pushState',s.depth+(p.card?0:1),view(card))});return;
+ }
+ var t=e.target.closest('#tabs [data-t]');
+ if(t){rememberScroll();setTimeout(function(){var p=views[s.id],v=view();if(!restoring&&p&&(p.tab!==v.tab||p.query!==v.query)&&current()&&current().id===s.id)save('pushState',s.depth+1,v)});}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('#rcov')&&current()&&views[current().id].card&&back()){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('popstate',function(){
+ var s=current();pending=false;if(!s||!views[s.id])return;active=s;restoring=true;
+ try{restore(views[s.id])}finally{restoring=false}
+});
+window.appBack=function(){
+ var s=current();
+ if(document.querySelector('#rcov')){if(s&&views[s.id]&&views[s.id].card&&back())return true;window.RC.close();return true}
+ if(window.FlowCharts&&window.FlowCharts.isOpen())return !!(baseBack&&baseBack());
+ if(back())return true;
+ return !!(baseBack&&baseBack());
+};
+})();
+</script>
 </body></html>
