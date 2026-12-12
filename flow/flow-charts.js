@@ -58,6 +58,7 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'.fc-xr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 2px 18px}'
 +'.fc-xr button{border:1px solid #0B5394;background:#fff;color:#0B5394;border-radius:999px;padding:8px 14px;font:600 13px system-ui;cursor:pointer;min-height:40px}'
 +'.fc-embed-note{font-size:12px;color:#8a94a0;margin:14px 2px 0}'
++'.fc-sum:not([open])>.sw{display:none!important}'
 +'.fc-inline{display:block;margin:8px 0 2px;border:0;background:none;padding:0;width:100%;cursor:zoom-in;text-align:center}'
 +'.fc-inline img{width:100%;height:auto;border:1px solid #d7dce2;border-radius:10px;display:block}'
 +'.fc-inline .fc-icap{display:block;font-size:11.5px;font-weight:600;color:#0B5394;margin:4px 0 8px;text-align:left}'
@@ -180,13 +181,17 @@ function decorate(){
   c.setAttribute('data-fcdec','1');
   var a=c.querySelector('a.r[href]');if(!a)return;
   var es=M[a.href];if(!es||!es.length)return;
-  var frag=document.createElement('div');
+  var d=document.createElement('details');d.className='sum fc-sum';
+  var sm=document.createElement('summary');sm.textContent=es.length>1?'Flow charts':'Flow chart';d.appendChild(sm);
+  var w=document.createElement('div');w.className='sw';
   es.forEach(function(e){
    var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
-   b.innerHTML='<img loading="lazy" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - flow chart (tap for full size)</span>';
-   frag.appendChild(b);
+   b.innerHTML='<img loading="lazy" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - tap for full size</span>';
+   w.appendChild(b);
   });
-  a.parentNode.insertBefore(frag,a.nextSibling);
+  d.appendChild(w);
+  var host=(a.parentElement&&a.parentElement.classList.contains('fv-wrap'))?a.parentElement:a;
+  host.parentNode.insertBefore(d,host.nextSibling);
  });
 }
 
