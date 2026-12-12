@@ -103,31 +103,49 @@ function handoffApp(){
   if(!Object.prototype.hasOwnProperty.call(routes,ns)||routes[ns].indexOf(file)<0)return '';
   return ns==='qb'||ns==='p1'?ns:'tg_'+ns;
 }
+var handoffTimer=0,handoffStopped=false;
+function stopHandoff(){handoffStopped=true;clearTimeout(handoffTimer)}
+function recovery(t){
+  stopHandoff();t.replaceChildren();
+  t.appendChild(document.createTextNode('This tab could not finish opening the app. Switch back to the original app tab to continue.'));
+  if(!handoffApp())return;
+  var a=document.createElement('a');a.className='backbtn';
+  var dest=new URL(back,location.href);dest.search='';dest.hash='';
+  a.href=dest.href;a.textContent='Open app';
+  t.appendChild(document.createElement('br'));t.appendChild(a);
+}
+function startHandoffTimer(t){
+  if(!handoffTimer)handoffTimer=setTimeout(function(){recovery(t)},12000);
+}
 function handoff(t){
   var app=handoffApp();if(!app)return false;
-  if(lsg(app+'_code')!==code&&!lsg(app+'_tok')){t.textContent='Open the original app tab to finish signing in. If it was closed, start sign-in again from the app in this browser.';return true}
+  if(handoffStopped)return true;
+  startHandoffTimer(t);
+  if(lsg(app+'_code')!==code&&!lsg(app+'_tok')){recovery(t);return true}
   t.textContent='Finishing sign-in…';
   var token=lsg(app+'_tok');
   if(!token||((app==='qb'||app==='p1')&&lsg(app+'_out'))){nextPoll();return true}
   fetch(API+'?a=me&token='+encodeURIComponent(token)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){
+    if(handoffStopped)return;
     if(token!==lsg(app+'_tok')||!r||!r.ok||r.status!=='active'||!signinEmail||r.email!==signinEmail){nextPoll();return}
-    if(!((app==='qb'||app==='p1')&&lsg(app+'_out'))){t.textContent='Opening the app…';location.replace(back)}
+    if(!((app==='qb'||app==='p1')&&lsg(app+'_out'))){stopHandoff();t.textContent='Opening the app…';location.replace(back)}
   }).catch(nextPoll);
   return true;
 }
 var signinEmail='';
-function nextPoll(){if(++tries<450)setTimeout(poll,4000)}
+function nextPoll(){if(!handoffStopped&&++tries<450)setTimeout(poll,4000)}
 function poll(){
+  if(handoffStopped)return;
   var t=document.getElementById('bst'), app=handoffApp();
   if(t&&app&&signinEmail&&lsg(app+'_tok')&&!((app==='qb'||app==='p1')&&lsg(app+'_out'))){handoff(t);return}
   fetch(API+'?a=check&code='+encodeURIComponent(code)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'})
     .then(function(r){return r.json()})
     .then(function(r){
       var s=r&&r.state,t=document.getElementById('bst');
-      if(!t)return;
+      if(!t||handoffStopped)return;
       if(s==='active'){if(!handoff(t))t.textContent='Return to the original app to finish sign-in. This return link does not match the app.';return}
-      if(s==='declined'){t.textContent='This request was not approved.';return}
-      if(s==='expired'){t.textContent='Your access has ended. Use Contact us above.';return}
+      if(s==='declined'){stopHandoff();t.textContent='This request was not approved.';return}
+      if(s==='expired'){stopHandoff();t.textContent='Your access has ended. Use Contact us above.';return}
       if(s==='pending'){t.textContent='Waiting for approval. The app will open automatically once access is approved.'}
       nextPoll();
     })
@@ -157,7 +175,8 @@ function bioCheck(){
 }
 function ownerDone(v){
   signinEmail=v;
-  main.innerHTML='<p>&#9989; Signed in<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This phone is now verified for owner sign-in.</p>';
+  main.innerHTML='<p>Device verified<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This phone is now verified for owner sign-in.</p>';
+  startHandoffTimer(document.getElementById('bst'));
   bioCreate(v).then(function(){tries=0;poll()});
 }
 function recoverLink(v){
