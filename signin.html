@@ -70,7 +70,8 @@ document.getElementById('fbbtn').onclick=function(){
 var API="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
 var code=new URLSearchParams(location.search).get('c')||'';
 var back=new URLSearchParams(location.search).get('r')||'';
-if(back.indexOf('https://myg-max.github.io/')!==0)back='https://myg-max.github.io/';
+var returnUrl;try{returnUrl=new URL(back,location.href)}catch(e){}
+if(!returnUrl||returnUrl.origin!==location.origin||!returnUrl.pathname.startsWith('/guidelines/'))back=location.origin+'/guidelines/';
 var ns=new URLSearchParams(location.search).get('ns')||'';
 if(!/^[a-z0-9]{1,10}$/.test(ns))ns='';
 
@@ -86,17 +87,48 @@ if(/^[0-9a-f]{32}$/.test(apT)){
   }).catch(function(){mm.innerHTML='<p>No connection. Try again.</p>'});
 }
 var tries=0;
+function handoffApp(){
+  var target=new URL(back,location.href), path=target.pathname, routes={
+    qb:['9-mrcog-question-bank.html'],p1:['15-mrcog-part1-question-bank.html'],
+    drugs:['1-pregnancy-breastfeeding-drug-reference.html'],stage:['8-gynaecological-cancer-staging.html'],
+    obem:['14-obstetric-emergency-algorithms.html'],saudi:['17-saudi-board-question-bank.html'],
+    caselog:['19-case-log.html'],ukmec:['20-ukmec-condition-checker.html'],algo:['21-algorithms-flowcharts.html'],
+    calc:['14-og-calculators.html','1-calc-release-v2-content.html','6-calc-release-v2-content.html','1-6-calc-release-v2-content.html'],
+    inv:['22-og-investigations.html','22a-inv-release-v1-content.html'],dec:['23-og-decisions.html','23a-dec-release-v1-content.html'],
+    labourroom:['24-my-labour-room.html','24a-lr-release-v1-content.html'],osceviva:['25-mrcog-part3-osce-and-viva.html','25a-ov-release-v1-content.html']
+  };
+  if(target.origin!==location.origin||!path.startsWith('/guidelines/'))return '';
+  var file=path.slice('/guidelines/'.length);
+  if(!ns)return ['','index.html','emerg.html','search.html'].indexOf(file)>=0?'gl':'';
+  if(!Object.prototype.hasOwnProperty.call(routes,ns)||routes[ns].indexOf(file)<0)return '';
+  return ns==='qb'||ns==='p1'?ns:'tg_'+ns;
+}
+function handoff(t){
+  var app=handoffApp();if(!app)return false;
+  if(lsg(app+'_code')!==code&&!lsg(app+'_tok')){t.textContent='Open the original app tab to finish signing in. If it was closed, start sign-in again from the app in this browser.';return true}
+  t.textContent='Finishing sign-in…';
+  var token=lsg(app+'_tok');
+  if(!token||((app==='qb'||app==='p1')&&lsg(app+'_out'))){nextPoll();return true}
+  fetch(API+'?a=me&token='+encodeURIComponent(token)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){
+    if(token!==lsg(app+'_tok')||!r||!r.ok||r.status!=='active'||!signinEmail||r.email!==signinEmail){nextPoll();return}
+    if(!((app==='qb'||app==='p1')&&lsg(app+'_out'))){t.textContent='Opening the app…';location.replace(back)}
+  }).catch(nextPoll);
+  return true;
+}
+var signinEmail='';
 function nextPoll(){if(++tries<450)setTimeout(poll,4000)}
 function poll(){
+  var t=document.getElementById('bst'), app=handoffApp();
+  if(t&&app&&signinEmail&&lsg(app+'_tok')&&!((app==='qb'||app==='p1')&&lsg(app+'_out'))){handoff(t);return}
   fetch(API+'?a=check&code='+encodeURIComponent(code)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'})
     .then(function(r){return r.json()})
     .then(function(r){
-      var s=r&&r.state,b=document.getElementById('back'),t=document.getElementById('bst');
-      if(!b)return;
-      if(s==='active'){if(r.token){lss('gl_tok',r.token);lss('gl_email',r.email||'')}b.href=back;b.className='backbtn';b.removeAttribute('aria-disabled');b.textContent='Now you can open the app';t.textContent='Approved.';return}
-      if(s==='declined'){b.textContent='Not approved';t.textContent='This request was not approved.';return}
-      if(s==='expired'){b.textContent='Access ended';t.textContent='Your access has ended. Use Contact us above.';return}
-      if(s==='pending'){b.textContent='Waiting for approval';t.textContent='Your request has been sent to the admin. This page updates by itself when you are approved.'}
+      var s=r&&r.state,t=document.getElementById('bst');
+      if(!t)return;
+      if(s==='active'){if(!handoff(t))t.textContent='Return to the original app to finish sign-in. This return link does not match the app.';return}
+      if(s==='declined'){t.textContent='This request was not approved.';return}
+      if(s==='expired'){t.textContent='Your access has ended. Use Contact us above.';return}
+      if(s==='pending'){t.textContent='Waiting for approval. The app will open automatically once access is approved.'}
       nextPoll();
     })
     .catch(nextPoll);
@@ -124,7 +156,8 @@ function bioCheck(){
     .then(function(){return true}).catch(function(){return false});
 }
 function ownerDone(v){
-  main.innerHTML='<p>&#9989; Signed in<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Opening...</a><p class="st" id="bst">This phone is now verified for owner sign-in.</p>';
+  signinEmail=v;
+  main.innerHTML='<p>&#9989; Signed in<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This phone is now verified for owner sign-in.</p>';
   bioCreate(v).then(function(){tries=0;poll()});
 }
 function recoverLink(v){
@@ -174,7 +207,8 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$
       .then(function(r){return r.json()})
       .then(function(r){
         if(r&&r.ok){
-          main.innerHTML='<p>&#9989; Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><a id="back" class="backbtn off" aria-disabled="true">Checking&hellip;</a><p class="st" id="bst">This page updates by itself in a few seconds.</p>';
+          signinEmail=v;
+          main.innerHTML='<p>&#9989; Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This page updates by itself in a few seconds.</p>';
           poll();
         }else{
           if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent='Something went wrong. Try again.';
