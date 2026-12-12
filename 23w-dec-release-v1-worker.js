@@ -1,5 +1,5 @@
 const PAGE='/guidelines/23-og-decisions.html', SCOPE=PAGE, VERSION='myog-decisions-assets-v2';
-const ASSETS=[PAGE,'/guidelines/23a-dec-release-v1-content.html','/guidelines/23g-dec-release-v1-gate.js','/guidelines/watermark.js','/guidelines/23m-dec-release-v1-public.webmanifest','/guidelines/23h-dec-release-v1-192.png','/guidelines/23i-dec-release-v1-512.png','/guidelines/23d-dec-release-v1-ddx-data.js','/guidelines/flow/flow-manifest.js','/guidelines/flow/flow-charts.js'];
+const ASSETS=[PAGE,'/guidelines/23a-dec-release-v1-content.html','/guidelines/23g-dec-release-v1-gate.js','/guidelines/watermark.js','/guidelines/23m-dec-release-v1-public.webmanifest','/guidelines/23h-dec-release-v1-192.png','/guidelines/23i-dec-release-v1-512.png','/guidelines/23d-dec-release-v1-ddx-data.js'];
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{
