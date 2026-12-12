@@ -8,15 +8,9 @@
 var MAN=window.FLOW_MANIFEST||[];
 if(!MAN.length)return;
 var BASE='/guidelines/flow/release/';
-function surface(){
- if(window.FLOW_SURFACE)return window.FLOW_SURFACE;
- var p=location.pathname;
- if(/21-algorithms-flowcharts/.test(p))return 'algorithms';
- if(/9-mrcog-question-bank/.test(p))return 'part2';
- if(/25-mrcog-part3/.test(p))return 'part3';
- return 'guidelines';
-}
-var SURF=surface();
+var path=location.pathname;
+var SURF=/^\/guidelines(?:\/|\/index\.html)?$/.test(path)?'guidelines':path==='/guidelines/9-mrcog-question-bank.html'?'part2':path==='/guidelines/21-algorithms-flowcharts.html'?'algorithms':null;
+if(!SURF)return;
 var CATC={nice:'#005EB8',gtg:'#00703C',cosrh:'#7B1FA2',sip:'#E65100'};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function bySlug(s){for(var i=0;i<MAN.length;i++)if(MAN[i].slug===s)return MAN[i];return null}
