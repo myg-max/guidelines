@@ -461,6 +461,7 @@
             { title: 'Escalate if bleeding continues', steps: [
               { t: 'Bimanual uterine compression while preparing theatre; move to theatre for examination under anaesthesia' },
               { t: 'Activate the major haemorrhage protocol: red cells and blood products. Targets (GTG 52): Hb above ' + DOSE('80 g/L') + ', fibrinogen above ' + DOSE('2 g/L') + ' (cryoprecipitate or fibrinogen concentrate), platelets above ' + DOSE('50 × 10⁹/L') + '; transfuse platelets while bleeding if the count is below ' + DOSE('75 × 10⁹/L') },
+              { t: 'Open the Major Haemorrhage & Transfusion card for the protocol mechanics, monitoring rhythm and component guidance' },
               { t: 'Intrauterine balloon tamponade if atony persists' },
               { t: 'Surgery: brace (B-Lynch) suture → stepwise uterine devascularisation / internal iliac ligation → hysterectomy. Do not delay hysterectomy if bleeding is life-threatening — involve a second consultant' },
               { t: 'Consider uterine artery embolisation (interventional radiology) if the woman is stable enough' },
@@ -590,11 +591,11 @@
         {
           id: 'cord',
           cat: 'obs',
-          prov: 'GTG 50 · 2014',
+          prov: 'GTG 50 · 2nd ed. 2014 (reviewed 2024)',
           alerts: [{ label: '30 min decision-to-delivery aim', secs: 1800 }],
           tag: 'Fetal emergency',
           name: 'Umbilical Cord Prolapse',
-          ref: 'RCOG Green-top Guideline No. 50',
+          ref: 'RCOG Green-top Guideline No. 50 (2nd ed. 2014, reviewed 2024)',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/',
           first: 'Push the presenting part up and keep it there. Call for help.',
@@ -710,6 +711,7 @@
               { t: 'Repeat FBC and coagulation through the bleed — an early normal result does not reassure' },
               { t: 'Fresh frozen plasma ' + DOSE('12–15 ml/kg') + ' (typically 4 units if no clotting results yet) when clotting is abnormal and bleeding continues, then guided by results (GTG 52)' },
               { t: 'Give cryoprecipitate early in abruption — keep fibrinogen above ' + DOSE('2 g/L') + ' per GTG 52. Pregnancy levels are normally 3.5–6.5 g/L, so a “normal” 2 g/L is already low' },
+              { t: 'Major or ongoing bleeding: activate the major haemorrhage protocol — see the Major Haemorrhage & Transfusion card' },
               { t: 'Keep platelets above ' + DOSE('50 × 10⁹/L') + ' while bleeding — the transfusion trigger is ' + DOSE('75 × 10⁹/L') }
             ]},
             { title: 'Find the cause', steps: [
@@ -842,11 +844,11 @@
         {
           id: 'afe',
           cat: 'obs',
-          prov: 'GTG 56 · 2019 (reviewed Dec 2024) (+ standard practice items noted)',
+          prov: 'SMFM AFE Checklist 2026 + GTG 56 · 2019 (reviewed Dec 2024) (+ standard practice items noted)',
           alerts: [],
           tag: 'Collapse in labour',
           name: 'Amniotic Fluid Embolism',
-          ref: 'Covered in RCOG Green-top Guideline No. 56',
+          ref: 'SMFM AFE Checklist (2026) · RCOG Green-top Guideline No. 56',
           color: 'var(--teal)', soft: 'var(--teal-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/',
           first: 'ABCDE, high-flow oxygen, early intubation — activate massive transfusion early.',
@@ -866,10 +868,10 @@
               { t: 'Keep platelets above ' + DOSE('50 × 10⁹/L') + ' and haemoglobin above ' + DOSE('70 g/L') },
               { t: 'Point-of-care coagulation testing (e.g. ROTEM/TEG) if available, with early haematology advice' },
               { t: 'Recombinant factor VIIa only if coagulopathy cannot be corrected by massive transfusion; outcomes were worse in AFE treated with it (GTG 56)' },
-              { t: 'Note: the 1:1:1 ratio, fibrinogen, platelet and haemoglobin targets, ECMO and the incidence figure on this card are standard practice from the obstetric literature (e.g. SMFM 2016); GTG 56 does not specify them', p: 'Standard practice' }
+              { t: 'Note: the 1:1:1 ratio, fibrinogen, platelet and haemoglobin targets and the incidence figure on this card are standard practice from the obstetric literature; GTG 56 does not specify them. SMFM 2026 published a correction to its vasoactive-drug units (norepinephrine, dobutamine, milrinone are mcg/kg/min) - use the corrected checklist, not older prints', p: 'Standard practice' }
             ]},
             { title: 'Support and deliver', steps: [
-              { t: 'Vasopressors and inotropes for cardiovascular collapse and right ventricular failure; echocardiography helps guide this' },
+              { t: 'Vasopressors and inotropes for cardiovascular collapse and right ventricular failure; echocardiography guides the choice (SMFM 2026). Avoid fluid overload: use blood products for volume resuscitation rather than crystalloid or colloid' },
               { t: 'Consider ECMO early if she is refractory — discuss with the regional centre before she is too unstable to transfer' },
               { t: 'If undelivered and in arrest at 20 weeks or more, follow the perimortem caesarean rules in the Maternal Collapse algorithm; delivery aids maternal resuscitation' },
               { t: 'ICU care after stabilisation; document timings and products given; arrange debrief for family and team' }
@@ -898,7 +900,7 @@
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/birth-after-previous-caesarean-birth-green-top-guideline-no-45/',
           first: 'Stop the oxytocin, call the consultant — straight to laparotomy.',
-          recognise: 'The earliest and commonest sign is a sudden prolonged fetal bradycardia. Also: constant severe abdominal pain that persists between contractions, contractions suddenly stopping, recession or loss of station of the presenting part, fetal parts easily palpable through the abdomen, vaginal bleeding, haematuria, maternal tachycardia or shock. A Bandl’s ring is a late warning of impending rupture. Risk is highest with a previous caesarean scar (VBAC), obstructed labour, and excessive oxytocin or prostaglandins. Peak incidence in labour is at 4–5 cm dilatation; one study put an upper limit of 18 minutes from suspected rupture to delivery for a non-hypoxic baby.',
+          recognise: 'The earliest and commonest sign is a sudden prolonged fetal bradycardia. Also: constant severe abdominal pain that persists between contractions, contractions suddenly stopping, recession or loss of station of the presenting part, fetal parts easily palpable through the abdomen, vaginal bleeding, haematuria, maternal tachycardia or shock. A Bandl’s ring is a late warning of impending rupture. Risk is highest with a previous caesarean scar (VBAC), obstructed labour, and excessive oxytocin or prostaglandins. Peak incidence in labour is at 4–5 cm dilatation; one study put an upper limit of 18 minutes from suspected rupture to delivery for a non-hypoxic baby. Signs vary widely and CTG abnormalities are the commonest (55–87% in the NHS Scotland v4 review); quoted rupture risk after one previous caesarean is about 1 in 200 in spontaneous labour and 1 in 90 with induction or augmentation.',
           call: 'Call for help now: consultant obstetrician, anaesthetist, theatre and the neonatal team. This is a category 1 emergency — minutes matter for the baby.',
           phases: [
             { title: 'Call and resuscitate', steps: [
@@ -1070,15 +1072,15 @@
           id: 'pe',
           cat: 'obs',
           calc: true,
-          prov: 'GTG 37b · 2015',
+          prov: 'GTG 37b · 2015 (update in development)',
           alerts: [],
           tag: 'Clot / VTE',
-          name: 'Acute Pulmonary Embolism',
+          name: 'VTE in Pregnancy — DVT & PE',
           ref: 'RCOG Green-top Guideline No. 37b',
           color: 'var(--purple)', soft: 'var(--purple-soft)',
           src: 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/thrombosis-and-embolism-during-pregnancy-and-the-puerperium-acute-management-green-top-guideline-no-37b/',
           first: 'Start therapeutic LMWH on suspicion — do not wait for imaging.',
-          recognise: 'Sudden breathlessness, pleuritic chest pain, tachycardia, tachypnoea, hypoxia, haemoptysis or collapse, in pregnancy or the puerperium. Leg swelling or pain points to a deep vein thrombosis as the source. Treatment starts on clinical suspicion — imaging confirms, it does not gate-keep.',
+          recognise: 'PE: sudden breathlessness, pleuritic chest pain, tachycardia, tachypnoea, hypoxia, haemoptysis or collapse, in pregnancy or the puerperium. DVT: unilateral leg swelling, pain or tenderness. Treatment starts on clinical suspicion — imaging confirms, it does not gate-keep.',
           call: 'Call for help now: consultant obstetrician, anaesthetist, haematologist and physician. Massive PE is a multidisciplinary emergency.',
           phases: [
             { title: 'Resuscitate and start treatment', steps: [
@@ -1087,6 +1089,17 @@
               { t: 'Investigations: ECG and chest X-ray; arterial blood gas; FBC, coagulation screen, U&E and LFTs before anticoagulation' },
               { t: 'If there are leg symptoms, compression duplex ultrasound first — a confirmed DVT means no further imaging is needed to treat' },
               { t: 'Otherwise CT pulmonary angiography or a V/Q scan — CTPA in preference if the chest X-ray is abnormal' }
+            ]},
+            { title: 'Diagnose — the DVT branch', steps: [
+              { t: 'Leg symptoms: compression duplex ultrasound is the test — a confirmed DVT is enough to treat, no further imaging needed' },
+              { t: 'Ultrasound negative and LOW suspicion: stop the anticoagulation' },
+              { t: 'Ultrasound negative and HIGH suspicion: stop anticoagulation but repeat the scan on ' + DOSE('days 3 and 7') }
+            ]},
+            { title: 'Diagnose — the PE branch', steps: [
+              { t: 'ECG and chest X-ray first; with no DVT signs, go to ' + DOSE('V/Q scan or CTPA') + ' — CTPA in preference if the chest X-ray is abnormal' },
+              { t: 'V/Q or CTPA normal but suspicion remains: arrange alternative or repeat testing, and keep anticoagulating until PE is definitively excluded' },
+              { t: 'D-dimer has NO role in investigating acute VTE in pregnancy' },
+              { t: 'Counsel on the imaging choice: V/Q carries a slightly higher childhood cancer risk, CTPA a higher maternal breast-cancer risk — both absolute risks are very small (GTG 37b)' }
             ]},
             { title: 'Therapeutic LMWH — by booking weight', steps: [
               { t: 'Enoxaparin ' + DOSE('1 mg/kg twice daily') + ' (or ' + DOSE('1.5 mg/kg once daily') + ')' },
@@ -1097,19 +1110,28 @@
             { title: 'Massive, life-threatening PE', steps: [
               { t: 'Intravenous unfractionated heparin is preferred — rapid onset, and readily adjustable if thrombolysis follows' },
               { t: 'Arrange urgent echocardiography or CTPA within 1 hour of presentation; if massive PE with haemodynamic instability is confirmed (or in extreme circumstances), consider immediate thrombolysis as a senior multidisciplinary decision (GTG 37b)' },
-              { t: 'A temporary IVC filter can be considered peripartum for iliac vein VTE, or proven DVT with recurrent PE despite adequate anticoagulation (GTG 37b)' }
+              { t: 'A temporary IVC filter can be considered peripartum for iliac vein VTE, or proven DVT with recurrent PE despite adequate anticoagulation (GTG 37b)' },
+              { t: 'Not suitable for thrombolysis, or moribund: urgent cardiothoracic discussion about thoracotomy and surgical embolectomy (GTG 37b)' }
+            ]},
+            { title: 'Around birth and procedures', steps: [
+              { t: 'Once she thinks she is in labour: no further heparin injections' },
+              { t: 'Planned birth (induction or elective caesarean): stop maintenance LMWH ' + DOSE('24 hours') + ' before' },
+              { t: 'No regional anaesthesia or analgesia until at least ' + DOSE('24 hours') + ' after the last therapeutic LMWH dose' },
+              { t: 'No LMWH for ' + DOSE('4 hours') + ' after a spinal or after epidural catheter removal; never remove the catheter within ' + DOSE('12 hours') + ' of the last injection' }
             ]}
           ],
           never: [
             'Use warfarin or a direct oral anticoagulant in pregnancy.',
             'Delay LMWH while waiting for imaging — treat on suspicion.',
-            'Give thrombolysis for a haemodynamically stable PE.'
+            'Give thrombolysis for a haemodynamically stable PE.',
+            'Order a D-dimer to investigate suspected acute VTE in pregnancy.'
           ],
           keynums: [
             { v: '1 mg/kg BD', k: 'Enoxaparin treatment dose' },
             { v: '≥3 months', k: 'Minimum total treatment duration' },
             { v: '≥6 weeks', k: 'Continue at least this long postnatally' },
-            { v: '<50 / ≥90 kg', k: 'Anti-Xa check only at weight extremes' }
+            { v: '<50 / ≥90 kg', k: 'Anti-Xa check only at weight extremes' },
+            { v: '24 h', k: 'Stop therapeutic LMWH before planned birth or regional block' }
           ]
         },
         {
@@ -1343,11 +1365,11 @@
         {
           id: 'hg',
           cat: 'gyn',
-          prov: 'GTG 69 · 2nd edition, 2024',
+          prov: 'GTG 69 · 2nd ed. 2024, with 2025 and 2026 corrections applied',
           alerts: [],
           tag: 'Early pregnancy',
           name: 'Hyperemesis Gravidarum',
-          ref: 'RCOG Green-top Guideline No. 69',
+          ref: 'RCOG Green-top Guideline No. 69 (2024, corrected 2025/2026)',
           color: 'var(--amber)', soft: 'var(--amber-soft)',
           src: 'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.17739',
           first: 'IV normal saline with potassium, thiamine, and a regular antiemetic. Avoid dextrose.',
@@ -1355,7 +1377,7 @@
           call: 'Call the obstetric registrar for admission. Arrange an ultrasound scan to confirm viability and gestation and to look for multiple or trophoblastic disease.',
           phases: [
             { title: 'Rehydrate', steps: [
-              { t: 'Normal saline (0.9% NaCl) with potassium chloride in each bag, guided by daily electrolytes' },
+              { t: 'Sodium chloride 0.9% with potassium chloride in each bag, guided by daily electrolytes (corrected GTG 69 terminology). Corrected appendix Vb regimen: sodium chloride 0.9% + ' + DOSE('20 mmol KCl') + ' over ' + DOSE('2 hours') + ' (2026 correction)' },
               { t: 'Avoid dextrose-containing fluids: they can precipitate Wernicke encephalopathy in thiamine-deficient women. If dextrose is given, give high-dose parenteral thiamine (e.g. ' + DOSE('100 mg') + ') with it. Dextrose is appropriate for nausea and vomiting in the third trimester' }
             ]},
             { title: 'Thiamine', steps: [
@@ -1364,7 +1386,7 @@
             { title: 'Antiemetics — first line', steps: [
               { t: 'Doxylamine + pyridoxine ' + DOSE('20/20 mg') + ' PO at night; add ' + DOSE('10/10 mg') + ' in the morning and at lunchtime if required' },
               { t: 'Cyclizine ' + DOSE('50 mg') + ' PO, IM or IV 8-hourly' },
-              { t: 'Prochlorperazine ' + DOSE('5–10 mg') + ' 6–8-hourly PO (or ' + DOSE('3 mg') + ' buccal); ' + DOSE('12.5 mg') + ' 8-hourly IM/IV; ' + DOSE('25 mg') + ' PR daily' },
+              { t: 'Prochlorperazine ' + DOSE('5–10 mg') + ' 6–8-hourly PO (or ' + DOSE('3 mg') + ' buccal); ' + DOSE('12.5 mg') + ' 8-hourly IM; ' + DOSE('25 mg') + ' PR daily. Never IV (GTG 69 correction, 2025)' },
               { t: 'Promethazine ' + DOSE('12.5–25 mg') + ' 4–8-hourly PO, IM or IV' },
               { t: 'Chlorpromazine ' + DOSE('10–25 mg') + ' 4–6-hourly PO, IM or IV' },
               { t: 'Use a different class if the first drug fails; combine drugs if one is not enough. Ask about previous adverse reactions' }
@@ -1400,7 +1422,7 @@
           alerts: [],
           tag: 'Fertility treatment',
           name: 'Ovarian Hyperstimulation Syndrome (OHSS)',
-          ref: 'RCOG Green-top Guideline No. 5',
+          ref: 'RCOG Green-top Guideline No. 5 (4th ed. 2026)',
           color: 'var(--blue)', soft: 'var(--blue-soft)',
           src: 'https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.70195',
           first: 'Grade it. Drink to thirst, paracetamol not NSAIDs, stockings and LMWH if severe, admit if she cannot cope.',
@@ -1424,7 +1446,7 @@
             ]},
             { title: 'Fluids, ascites and effusions', steps: [
               { t: 'Oral fluids guided by thirst is the most physiological. Acute dehydration: IV crystalloid first, then oral fluids' },
-              { t: 'Persistent haemoconcentration despite crystalloid: human albumin 20% may be used, ' + DOSE('50–100 g') + ' infused over ' + DOSE('4 h') + ', repeated 4–12-hourly (as written in GTG 5, which also states "100 mL"; check against local albumin protocol)' },
+              { t: 'Persistent haemoconcentration despite crystalloid: human albumin 20% may be used for volume expansion. GTG 5 (4th ed. 2026) gives no fixed dose - albumin or electrolyte infusions are for volume expansion, not replacement of apparent losses; follow the local albumin protocol' },
               { t: 'Diuretics only in a multidisciplinary setting with central venous monitoring, if oliguria persists despite fluids and drainage' },
               { t: 'Keep strict fluid balance records' },
               { t: 'Paracentesis (ultrasound guided, abdominal or vaginal) for severe distension and pain, breathlessness, or oliguria despite volume replacement; consider IV colloid after large-volume drainage' }
@@ -1543,7 +1565,8 @@
               { t: 'ABCDE; high-flow oxygen; left lateral tilt; keep her warm; continuous monitoring' },
               { t: 'Two large-bore IV cannulae ' + DOSE('14 G') + '; bloods for FBC, coagulation including fibrinogen, U&E, LFTs; crossmatch ' + DOSE('4–6 units') },
               { t: 'Kleihauer test if she is RhD-negative' },
-              { t: 'Start warmed fluids and move early to blood products if she is shocked; watch for DIC, which abruption triggers early' }
+              { t: 'Start warmed fluids and move early to blood products if she is shocked; watch for DIC, which abruption triggers early' },
+              { t: 'Major bleeding or shock: activate the major haemorrhage protocol — see the Major Haemorrhage & Transfusion card' }
             ]},
             { title: 'Assess the fetus and the bleed', steps: [
               { t: 'CTG once the mother is stable; the CTG is abnormal in about 69% of abruptions, so a normal trace does not exclude it' },
@@ -1693,6 +1716,170 @@
             { v: '50–100 mcg', k: 'Phenylephrine IV boluses' },
             { v: '600 mcg IV', k: 'Atropine for bradycardia' },
             { v: '100% O₂', k: 'From the first moment' }
+          ]
+        },
+        {
+ id:'newborn',cat:'obs',prov:'RCUK Newborn Life Support · Oct 2025 + ACOG/AAP Committee Opinion 644 (2015)',alerts:[],tag:'Newborn',
+ name:'Newborn Resuscitation & Apgar',ref:'Resuscitation Council UK 2025 · ACOG/AAP No. 644',color:'var(--blue)',soft:'var(--blue-soft)',
+ src:'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/newborn-resuscitation-and-support-transition-infants-birth',
+ first:'Dry, warm, assess breathing and heart rate; start ventilation within 60 seconds if not breathing effectively. Never wait for an Apgar score.',
+ recognise:'Assess breathing, heart rate and muscle tone - act if the baby is apnoeic, gasping or not breathing effectively, or the heart rate is low. First heart-rate check by stethoscope; add pulse oximetry or ECG once interventions start. The Apgar score describes the condition and the response to resuscitation - it is never the trigger to start it (ACOG/AAP 644), and a score given during resuscitation is not equivalent to one in a spontaneously breathing baby.',
+ call:'Call the neonatal or paediatric team early for any baby needing more than brief airway and breathing support. Note the time of birth.',
+ phases:[
+  {title:'Dry, warm, assess',steps:[
+   {t:'Keep temperature between '+DOSE('36.5–37.5 °C')+': dry, wrap, hat, warm room; monitor temperature regularly after birth'},
+   {t:'If the baby is well, delay cord clamping at least '+DOSE('60 s')+' and assess during it with the airway open'},
+   {t:'If resuscitation is needed, clamp the cord quickly (under '+DOSE('30 s')+') and start without delay'},
+   {t:'Assess breathing, heart rate and tone; reassess breathing and heart rate every '+DOSE('30 s')+' during stabilisation'}]},
+  {title:'Airway',steps:[
+   {t:'On the back, head in a neutral position; support the jaw forward (jaw thrust) to open the airway'},
+   {t:'If the chest does not move with breaths, reapply the mask and repeat airway-opening steps before moving on'}]},
+  {title:'Breathing - inflation then ventilation',steps:[
+   {t:'If apnoeic, gasping or not breathing effectively: give '+DOSE('5 inflation breaths')+' of '+DOSE('2–3 s')+' each, ideally starting within 60 s of birth'},
+   {t:'No chest rise: reapply the face mask, repeat the 5 inflation breaths and reassess; increase inflation pressure if the chest still does not move, reduce it once movement and improvement are seen'},
+   {t:'Chest rising: give '+DOSE('15 ventilation breaths over 30 s')+' (about 1 s each) with a face mask or nasal interface'},
+   {t:'Confirm effective ventilation by observed chest movement; if a respiratory function monitor is used, target expired tidal volume '+DOSE('4–8 mL/kg')+''}]},
+  {title:'Circulation - if the heart rate stays low',steps:[
+   {t:'Start chest compressions if the heart rate is '+DOSE('<60/min')+' after at least 30 s of effective ventilation: synchronised '+DOSE('3:1')+' ratio, aiming for 90 compressions and 30 ventilations per minute'},
+   {t:'Once compressions start, secure the airway with a supraglottic airway or tracheal tube if competent, with minimal interruption'},
+   {t:'Stop compressions once the heart rate is above 60/min; check for output and signs of life'}]},
+  {title:'Vascular access and drugs',steps:[
+   {t:'Drugs only if the heart rate stays below 60/min despite an open airway, effective ventilation and at least 30 s of compressions'},
+   {t:'Umbilical venous catheter is the preferred emergency access (clean rather than fully sterile to save time); intraosseous if UVC is not possible'},
+   {t:'Adrenaline '+DOSE('20 micrograms/kg IV/IO')+' ('+DOSE('0.2 mL/kg')+' of 1:10,000), repeated every '+DOSE('4 min')+'; '+DOSE('100 micrograms/kg')+' via the tracheal tube only while access is being obtained'},
+   {t:'Glucose '+DOSE('200 mg/kg')+' ('+DOSE('2 mL/kg of 10% glucose')+') only if blood glucose is low (a common threshold is 2.6 mmol/L) - check first, do not treat empirically'},
+   {t:'If blood loss is suspected or the baby is unresponsive to other measures: '+DOSE('10 mL/kg')+' group O Rh-negative blood or isotonic crystalloid'}]},
+  {title:'Apgar and afterwards',steps:[
+   {t:'Score Apgar at '+DOSE('1 and 5 min')+' and keep scoring separate from action'},
+   {t:'After stabilisation: check blood glucose, keep temperature in range, document times and interventions, hand over to the neonatal team and debrief the parents'}]}],
+ never:[
+  'Delay ventilation to assign an Apgar score or wait for the 1-minute score.',
+  'Give glucose empirically during resuscitation - check the level first and treat only if low.',
+  'Milk the cord in babies under 28 weeks; delayed clamping is preferred (cut cord milking is an alternative only at 28 weeks and over when clamping is impossible).'],
+ keynums:[{v:'60 s',k:'Start ventilation within'},{v:'5 × 2–3 s',k:'Inflation breaths'},{v:'3:1 · 90+30/min',k:'Compressions : ventilations'},{v:'20 mcg/kg IV',k:'Adrenaline, every 4 min'}]
+},
+        {
+ id:'dka',cat:'obs',prov:'NICE NG3 · 2015 + JBDS 02 · 2023 (pregnancy section)',alerts:[],tag:'Metabolic',
+ name:'Diabetic Ketoacidosis in Pregnancy',ref:'NICE Guideline NG3 · JBDS 02 (2023)',color:'var(--amber)',soft:'var(--amber-soft)',
+ src:'https://www.nice.org.uk/guidance/ng3/chapter/recommendations#diabetic-ketoacidosis',
+ first:'Urgent blood ketones, then immediate level 2 critical-care admission with medical and obstetric teams together.',
+ recognise:'Suspect DKA in any pregnant woman with diabetes who is hyperglycaemic or unwell - test blood ketones urgently whatever the type of diabetes (NICE NG3). It can occur with only modest glucose elevation (euglycaemic DKA, under 13.9 mmol/L) and can present as abdominal pain mimicking labour. Nausea, vomiting, polyuria, polydipsia, leg cramps, dehydration, tachypnoea, pear-drop breath. Precipitants: infection, vomiting, steroid treatment, medication errors. Ketones are toxic to the fetus; UK data found 16% fetal mortality and improvable care in most cases (MBRRACE).',
+ call:'Admit immediately to the delivery suite or HDU (level 2 critical care) where she receives both medical and obstetric care (NICE NG3 1.3.24); call senior obstetric help immediately and involve the diabetes team as soon as possible.',
+ phases:[
+  {title:'Confirm and grade',steps:[
+   {t:'Diagnosis needs all three: glucose above '+DOSE('11 mmol/L')+' (test at any level in pregnancy), capillary ketones above '+DOSE('3 mmol/L')+' or urine ++, and venous pH below '+DOSE('7.3')+' and/or bicarbonate below '+DOSE('15 mmol/L')},
+   {t:'Severe if any of: ketones over 6, bicarbonate under 5, pH under 7.0, potassium under 3.5, GCS under 12, saturation under 92% on air, systolic under 90 mmHg, pulse over 100 or under 60, anion gap over 16'}]},
+  {title:'First hour',steps:[
+   {t:'Start '+DOSE('0.9% sodium chloride')+' by infusion pump. If systolic is under 90 mmHg: '+DOSE('500 mL over 10–15 min')+', repeat once if still low while awaiting senior input, and involve critical care'},
+   {t:'Otherwise: 1 L over the first 60 minutes. Fluid rate caution in pregnancy: slower replacement, consider HDU and central line'},
+   {t:'Start the fixed-rate insulin infusion (FRIII): '+DOSE('0.1 unit/kg/h')+' using her PRESENT weight - 50 units human soluble insulin (Actrapid or Humulin S) in 50 mL sodium chloride 0.9%. IM '+DOSE('0.1 unit/kg')+' only if the infusion is delayed'},
+   {t:'Continue her usual basal insulin (glargine, detemir, degludec or isophane) at the usual dose and time'}]},
+  {title:'Potassium',steps:[
+   {t:'Potassium above '+DOSE('5.5 mmol/L')+': add none. '+DOSE('3.5–5.5 mmol/L')+': add '+DOSE('40 mmol/L')+' to the infusion. Below 3.5: urgent senior review - additional potassium needed'},
+   {t:'Venous blood gas for pH, bicarbonate and potassium at 60 min, 2 h, then every 2 h; recheck potassium hourly if abnormal'}]},
+  {title:'Monitor the response',steps:[
+   {t:'Hourly capillary glucose and ketones (lab glucose if the meter reads HI)'},
+   {t:'Targets: ketones fall at least '+DOSE('0.5 mmol/L/h')+', bicarbonate rises '+DOSE('3 mmol/L/h')+', glucose falls '+DOSE('3 mmol/L/h')},
+   {t:'Fluids: 1 L with potassium over 2 h, another over 2 h, then over 4 h. When glucose falls below '+DOSE('14 mmol/L')+': add '+DOSE('10% glucose 125 mL/h')+' and consider reducing the insulin to '+DOSE('0.05 unit/kg/h')+''}]},
+  {title:'The fetus and the cause',steps:[
+   {t:'Continuous CTG once the mother is stabilising; the trace often improves as her metabolism corrects'},
+   {t:'Find and treat the precipitant: infection, vomiting, steroids, medication error'},
+   {t:'Birth is a separate obstetric decision, not a treatment for the DKA - stabilise the mother first; steroids and magnesium for the preterm fetus per the preterm guidance'}]},
+  {title:'Resolution and after',steps:[
+   {t:'Resolved when ketones are below '+DOSE('0.6 mmol/L')+' and venous pH is above 7.3 and/or bicarbonate above 18 - stop the infusion only once she is eating and drinking and subcutaneous insulin is restarted'},
+   {t:'Debrief, reinforce sick-day rules and home ketone testing, document; MBRRACE found improvable care in most pregnancy DKA cases - report and review locally'}]}],
+ never:[
+  'Dismiss it as pregnancy sickness or simple ketosis of pregnancy - the ketone level decides.',
+  'Stop the insulin infusion because glucose normalises - add 10% glucose and keep treating the ketones.',
+  'Use her booking weight for the infusion rate - JBDS says use her present weight.'],
+ keynums:[{v:'0.1 unit/kg/h',k:'Fixed-rate insulin, present weight'},{v:'14 mmol/L',k:'Add 10% glucose below'},{v:'40 mmol/L',k:'KCl if K 3.5–5.5'},{v:'<0.6 mmol/L',k:'Ketones for resolution'}]
+},
+        {
+ id:'torsion',cat:'gyn',prov:'TOG review · 2025 + NHS Borders pathway (local comparator)',alerts:[],tag:'Acute gynaecology',
+ name:'Adnexal Torsion / Cyst Accident',ref:'The Obstetrician & Gynaecologist (TOG) 2025 · NHS Borders comparator',color:'var(--purple)',soft:'var(--purple-soft)',
+ src:'https://obgyn.onlinelibrary.wiley.com/doi/10.1111/tog.12985',
+ first:'Urgent gynaecology assessment - a normal or non-diagnostic ultrasound does not exclude torsion.',
+ recognise:'Acute unilateral pelvic pain, often with nausea or vomiting; it can be intermittent as the ovary torts and untorts. Pregnancy carries extra risk (12–18% of cases, most at 10–17 weeks; assisted reproduction raises it about 11-fold) and a cyst of 50–100 mm is the highest-risk finding. It is a clinical diagnosis: ultrasound helps when positive (whirlpool sign, enlarged or displaced ovary) but Doppler flow is normal in over half of cases and a normal scan does not exclude it. No fixed time from onset to necrosis is known, so treat it as a surgical emergency. CT has no role; MRI can help in pregnancy when the picture is unclear.',
+ call:'Urgent gynaecology review with early consultant involvement. Keep nil by mouth pending the surgical decision; secure IV access, give analgesia and antiemetics.',
+ phases:[
+  {title:'Assess',steps:[
+   {t:'Full history and abdominal and pelvic examination; urine hCG in everyone of childbearing age'},
+   {t:'Bloods: FBC, U&E, LFT, CRP - note white cells and CRP are raised in only about half of torsion cases'},
+   {t:'Urgent transvaginal (or transabdominal) ultrasound with Doppler; do not delay management for out-of-hours scanning - the on-call consultant can scan at the bedside (NHS Borders)'},
+   {t:'Look for mimics: cyst haemorrhage or rupture, ectopic pregnancy, pelvic infection, appendicitis, renal colic'}]},
+  {title:'Decide - it is a clinical diagnosis',steps:[
+   {t:'A convincing clinical picture goes to laparoscopy even if the scan is normal or unavailable'},
+   {t:'Symmetrical ovaries of normal volume and appearance make torsion very unlikely - step back and reconsider'}]},
+  {title:'Surgery - preserve the ovary',steps:[
+   {t:'Laparoscopic detorsion is the mainstay in premenopausal women even when the ovary looks blue-black: over 96% show normal size and follicular activity at follow-up'},
+   {t:'Consent for detorsion plus possible cystectomy and possible oophorectomy; do not consent for a specific side - compare with the unaffected ovary at surgery'},
+   {t:'Cystectomy if a cyst is present (send histology); oophorectomy only for suspected malignancy or clearly non-viable tissue after untwisting'},
+   {t:'Consider oophoropexy for recurrent torsion or PCOS'},
+   {t:'In pregnancy the same approach applies; involve the obstetric team'}]},
+  {title:'After',steps:[
+   {t:'Standard post-operative care: analgesia, antiemetics, VTE risk assessment'},
+   {t:'Follow-up ultrasound if the ovary was conserved; document times from onset to theatre'},
+   {t:'Counsel on recurrence and on presenting early with future pain'}]}],
+ never:[
+  'Exclude torsion because the ultrasound or the Doppler flow looks normal.',
+  'Delay theatre to chase a specific scan finding when the clinical picture fits.',
+  'Consent for removal of a specific ovary before laparoscopy - assess both sides at surgery.'],
+ keynums:[{v:'2–3%',k:'Of gynaecological emergencies'},{v:'50–100 mm',k:'Highest-risk cyst size'},{v:'82%',k:'Whirlpool sign sensitivity'},{v:'>50%',k:'Normal Doppler in torsion'}]
+}
+,
+        {
+          id: 'mhp',
+          cat: 'obs',
+          prov: 'BSH major haemorrhage guideline · 2022 + RCOG GTG 47 · 2015 (update in development)',
+          alerts: [],
+          tag: 'Bleeding',
+          name: 'Major Haemorrhage & Transfusion',
+          ref: 'BSH 2022 · RCOG Green-top Guideline No. 47',
+          color: 'var(--red)', soft: 'var(--red-soft)',
+          src: 'https://b-s-h.org.uk/guidelines/guidelines/haematological-management-of-major-haemorrhage-2022',
+          first: 'Activate the major haemorrhage protocol by name and speak to the blood bank directly — do not manage major bleeding informally.',
+          recognise: 'Major haemorrhage is a clinical emergency and delayed recognition worsens outcomes (SHOT). In obstetrics: blood loss over 500 mL after vaginal birth or over 1,000 mL at caesarean; severe over 1,500 mL. Coagulopathy develops in a minority of PPH but is hard to predict — and because clotting factors rise in pregnancy, even a mildly prolonged PT or APTT can mean a significant deficit. Fibrinogen normally runs at 4–6 g/L at delivery, so a “normal-looking” level is already a warning.',
+          call: 'Use the local MHP activation wording and numbers (via switchboard): the protocol gives agreed communication with the transfusion laboratory without escalating for approval. Tell the laboratory if she moves between theatre, radiology or another hospital — and stand the MHP down when bleeding is controlled.',
+          phases: [
+            { title: 'Activate and communicate', steps: [
+              { t: 'Activate the named local MHP; nominate a coordinator and a named contact for the laboratory' },
+              { t: 'Structured communication with the blood bank: identity, location, components requested, urgency; document everything transfused — traceability is a legal requirement' },
+              { t: 'Emergency stock: prompt access to group O red cells; ask about pre-thawed plasma and remote blood fridges' },
+              { t: 'Control the cause in parallel — the MHP supports, it does not replace, obstetric and surgical haemostasis' }
+            ]},
+            { title: 'First components, before results', steps: [
+              { t: 'Avoid a marked red-cell excess over plasma: do not let the empirical RBC:FFP ratio exceed ' + DOSE('2:1') },
+              { t: 'FFP dose ' + DOSE('15–20 mL/kg') + ' when plasma is indicated' },
+              { t: 'Keep platelets above ' + DOSE('50 × 10⁹/L') + ' — thrombocytopenia is usually late (after about 1.5 blood volumes lost)' },
+              { t: 'Critical hypofibrinogenaemia (' + DOSE('<1 g/L') + '): cryoprecipitate or fibrinogen concentrate — FFP cannot raise fibrinogen fast enough. In PPH, supplementation is unlikely to help above ' + DOSE('2 g/L') },
+              { t: 'Tranexamic acid early per the obstetric protocol: benefit falls about 10% for every 15 minutes of delay, with no benefit after 3 hours' }
+            ]},
+            { title: 'Monitor and correct', steps: [
+              { t: 'Coagulation tests and platelet count every ' + DOSE('30–60 min') + ' until bleeding stops; use Clauss fibrinogen, not PT-derived estimates' },
+              { t: 'Repeated testing beats a single point-of-care result; never use viscoelastic tests to withhold TXA' },
+              { t: 'Correct the killers of clotting: hypothermia, acidosis, hypocalcaemia — monitor calcium and supplement' },
+              { t: 'Take a reliable anticoagulant and antiplatelet history early' }
+            ]},
+            { title: 'Obstetric specifics', steps: [
+              { t: 'The optimal RBC:plasma ratio in PPH is unknown — follow the general guidance above and the local MHP packs' },
+              { t: 'Cell salvage did not reduce transfusion in a large PPH trial and is not routinely cost-effective; in RhD-negative mothers it increases fetal-blood exposure' },
+              { t: 'Recombinant factor VIIa: off-label, inconsistent benefit and increased arterial thromboembolism — last-resort senior decision only' }
+            ]},
+            { title: 'Stand down and review', steps: [
+              { t: 'Stand the MHP down promptly once controlled — delays waste blood and block other laboratory work' },
+              { t: 'Document all components, review the response, debrief the team and the woman' }
+            ]}
+          ],
+          never: [
+            'Wait for coagulation results before activating the MHP or giving first components.',
+            'Let the empirical red-cell to plasma ratio exceed 2:1 in major bleeding.',
+            'Forget to stand the MHP down once bleeding is controlled.'
+          ],
+          keynums: [
+            { v: 'q30–60 min', k: 'Coagulation and platelet recheck' },
+            { v: '15–20 mL/kg', k: 'FFP dose' },
+            { v: '>50 × 10⁹/L', k: 'Platelet target' },
+            { v: '2 g/L', k: 'Fibrinogen threshold in PPH' }
           ]
         }
       ];
@@ -2018,6 +2205,7 @@
 (()=>{'use strict';
 /* In-app Back: algorithm -> list, exit only at the page root (same contract as My Guidelines). */
 const algoPane=document.getElementById('algo-view'),algoBackBtn=document.getElementById('back-btn');
+let algoEntry=false; /* true while the current history entry is one we pushed for an open algorithm */
 function algoBack(){if(!algoPane||algoPane.hidden)return false;
  if(history.state&&history.state.emergencyAlgoV1){history.back()}
  else if(algoBackBtn)algoBackBtn.click();
@@ -2025,9 +2213,11 @@ function algoBack(){if(!algoPane||algoPane.hidden)return false;
 const prior=window.appBack;
 window.appBack=()=>algoBack()||!!(prior&&prior());
 const priorOpenAlgo=window.openAlgo;
-if(typeof priorOpenAlgo==='function')window.openAlgo=function(a){history.pushState(Object.assign({},history.state,{emergencyAlgoV1:{id:a&&a.id}}),'');priorOpenAlgo(a)};
+if(typeof priorOpenAlgo==='function')window.openAlgo=function(a){algoEntry=true;history.pushState(Object.assign({},history.state,{emergencyAlgoV1:{id:a&&a.id}}),'');priorOpenAlgo(a)};
 if(algoBackBtn)algoBackBtn.addEventListener('click',()=>{if(history.state&&history.state.emergencyAlgoV1)history.back()});
-window.addEventListener('popstate',()=>{if(algoPane&&!algoPane.hidden&&algoBackBtn&&!(history.state&&history.state.emergencyAlgoV1))algoBackBtn.click()});
+window.addEventListener('popstate',()=>{const marker=history.state&&history.state.emergencyAlgoV1;
+ if(marker){algoEntry=true;if(algoPane&&algoPane.hidden&&window.ALGOS&&typeof priorOpenAlgo==='function'){const a=ALGOS.find(x=>x.id===marker.id);if(a)priorOpenAlgo(a)}return}
+ if(algoEntry){algoEntry=false;if(algoPane&&!algoPane.hidden&&algoBackBtn)algoBackBtn.click()}});
 })();
 
 </script>
