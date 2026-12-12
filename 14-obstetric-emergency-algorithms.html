@@ -2076,13 +2076,27 @@ function show(i){const name=names[i];if(!name)return;
  if(dose)add(note,'p',dose,'dose-reference');const ul=add(note,'ul');for(const [label,url] of refs){const a=add(add(ul,'li'),'a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
  home.hidden=true;pane.hidden=false;window.scrollTo(0,0);el('detail-title').focus({preventScroll:true});
 }
-function back(){if(pane.hidden)return false;if(!wentBack){wentBack=true;history.back()}return true}
-el('case-back').onclick=back;const prior=window.appBack;window.appBack=()=>back()||!!(prior&&prior());
-window.addEventListener('popstate',()=>{wentBack=false;const state=history.state?.[key];if(state){show(state.i);return}if(pane.hidden)return;
- pane.hidden=true;home.hidden=false;if(last){const b=home.querySelector('[data-case-index="'+last.i+'"]');b?.focus({preventScroll:true});window.scrollTo(0,last.y)}});
+/* In-app Back: case -> list, algorithm -> list, exit only at root (same contract as My Guidelines). */
+const algoPane=el('algo-view'),algoBackBtn=el('back-btn');
+function restoreCase(){pane.hidden=true;home.hidden=false;if(last){const b=home.querySelector('[data-case-index="'+last.i+'"]');b?.focus({preventScroll:true});window.scrollTo(0,last.y)}}
+function back(){if(pane.hidden)return false;
+ if(history.state&&history.state[key]){if(!wentBack){wentBack=true;history.back()}}
+ else restoreCase();
+ return true}
+function algoBack(){if(!algoPane||algoPane.hidden)return false;
+ if(history.state&&history.state.emergencyAlgoV1){history.back()}
+ else if(algoBackBtn)algoBackBtn.click();
+ return true}
+el('case-back').onclick=back;const prior=window.appBack;window.appBack=()=>back()||algoBack()||!!(prior&&prior());
+const priorOpenAlgo=window.openAlgo;
+if(typeof priorOpenAlgo==='function')window.openAlgo=function(a){history.pushState(Object.assign({},history.state,{emergencyAlgoV1:{id:a&&a.id}}),'');priorOpenAlgo(a)};
+if(algoBackBtn)algoBackBtn.addEventListener('click',()=>{if(history.state&&history.state.emergencyAlgoV1)history.back()});
+window.addEventListener('popstate',()=>{wentBack=false;const state=history.state?.[key];if(state){show(state.i);return}
+ if(!pane.hidden){restoreCase();return}
+ if(algoPane&&!algoPane.hidden&&algoBackBtn)algoBackBtn.click()});
 if(history.state?.[key]){const state=Object.assign({},history.state);delete state[key];history.replaceState(state,'')}
 })();
 
 </script>
 </body>
-  </html>
+                </html>
