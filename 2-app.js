@@ -111,9 +111,48 @@ function syncAll(manual){
    var ok2=false;
    if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
+/* Optional web summary batches. Bundled/cached/refreshed summaries always take precedence. */
+function loadSummaryAddOns(){
+ if(window.Android||!window.fetch||!window.crypto||!window.crypto.subtle||typeof TextDecoder!=='function'||typeof AbortController!=='function')return;
+ var root='/guidelines/sum-addons/', limit=256*1024, own=Object.prototype.hasOwnProperty;
+ function bytes(file){
+  var ctrl=new AbortController(), timer=setTimeout(function(){ctrl.abort()},5000);
+  return fetch(root+file,{cache:'no-cache',credentials:'same-origin',redirect:'error',signal:ctrl.signal}).then(function(r){
+   if(!r.ok||Number(r.headers.get('content-length'))>limit)throw Error('summary file unavailable');
+   return r.arrayBuffer();
+  }).then(function(b){if(!b.byteLength||b.byteLength>limit)throw Error('invalid summary file size');return b}).finally(function(){clearTimeout(timer)});
+ }
+ function json(b){return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b))}
+ function batch(item){
+  if(!item||typeof item.file!=='string'||!/^[a-z0-9][a-z0-9-]{0,79}\.json$/.test(item.file)||item.file==='manifest.json'||typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/.test(item.sha256))return Promise.resolve(null);
+  return bytes(item.file).then(function(b){return crypto.subtle.digest('SHA-256',b).then(function(hash){
+   var hex=Array.from(new Uint8Array(hash),function(v){return ('0'+v.toString(16)).slice(-2)}).join('');
+   if(hex!==item.sha256)throw Error('summary file checksum mismatch');
+   var d=json(b);
+   if(!d||typeof d!=='object'||Array.isArray(d))throw Error('invalid summary file');
+   var keys=Object.keys(d);
+   if(!keys.length||!keys.every(function(u){
+    var url;try{url=new URL(u)}catch(e){return false}
+    var a=d[u];return url.protocol==='https:'&&!url.username&&!url.password&&Array.isArray(a)&&a.length>0&&a.every(function(x){return typeof x==='string'&&x.trim().length>0});
+   }))throw Error('invalid summary entry');
+   return d;
+  })}).catch(function(){return null});
+ }
+ bytes('manifest.json').then(json).then(function(m){
+  if(!m||m.version!==1||!Array.isArray(m.batches)||m.batches.length>32)return [];
+  return Promise.all(m.batches.map(batch));
+ }).then(function(list){
+  var changed=false;
+  list.forEach(function(d){if(!d)return;Object.keys(d).forEach(function(u){if(!own.call(SM,u)){SM[u]=d[u];changed=true}})});
+  // Updating the data must not close an open topic, overlay or active input.
+  // The next ordinary render will include add-ons when there is an active view.
+  if(changed&&!document.querySelector('#list details[open],#list [aria-expanded="true"],#fcOv:not([hidden])')&&!document.activeElement.closest('#list'))render();
+ }).catch(function(){});
+}
 rb.onclick=function(){syncAll(true)};
 render();
 syncAll(false);
+loadSummaryAddOns();
 
 (function(){var h=document.querySelector("header"),t=document.getElementById("tabs");if(!h||!t)return;
 var c=document.createElement("details");c.id="calc";
