@@ -1,0 +1,32 @@
+{
+  "https://www.rcog.org.uk/guidance/browse-all-guidance/scientific-impact-papers/evaluating-new-screening-methodologies-scientific-impact-paper-no-20/": [
+    "SOURCE NOTE: Archived RCOG Scientific Advisory Committee Opinion Paper No. 20 (April 2010), summarised from the full authorised Polish translation. Historical methods paper; it does not endorse a current screening programme.",
+    "PURPOSE OF SCREENING: Test people without symptoms to identify disease or increased risk before it presents clinically. Earlier detection only helps if it leads to a worthwhile intervention.",
+    "TEST PERFORMANCE: Sensitivity is the proportion of affected people who test positive. Specificity is the proportion of unaffected people who test negative. Neither alone describes what a positive result means to an individual.",
+    "PREDICTIVE VALUE: The chance that a positive result represents disease depends on how common the condition is in the population being screened. For a rare condition, false positives can outnumber true positives even with a good test.",
+    "THRESHOLDS: A cut-off on a continuous measure changes sensitivity and the proportion who screen positive. A threshold cannot be chosen from test discrimination alone.",
+    "TEST VERSUS PROGRAMME: Assess separately whether the test identifies a high-risk group and whether acting on the result improves outcomes. The authors discussed randomisation among screen-positive people when testing the intervention.",
+    "GENERALISABILITY: Test performance in a specialist high-risk cohort can be misleading when applied to routine screening. Study the intended population and measure uptake as well as accuracy.",
+    "WHAT THESE KEY POINTS LEAVE OUT: Worked likelihood ratios, historical examples and the full discussion of trial design and economics."
+  ],
+  "https://www.rcog.org.uk/guidance/browse-all-guidance/scientific-impact-papers/endometrial-cancer-in-obese-women-scientific-impact-paper-no-32/": [
+    "SOURCE NOTE: Archived RCOG Scientific Impact Paper No. 32 (May 2012), summarised from a complete transcription of the RCOG paper. Historical review, not a current surgical pathway. Use current endometrial cancer guidance and specialist advice.",
+    "RISK ASSOCIATION: The paper linked higher body mass index to endometrial cancer, especially endometrioid disease. It used the pathology classifications and UK population figures available in 2012.",
+    "PERIOPERATIVE ASSESSMENT: The authors discussed anaesthetic, surgical and nursing challenges. They highlighted the need to assess comorbidity and plan theatre resources, positioning and postoperative support.",
+    "SURGICAL ROUTE: The paper favoured laparoscopy for fewer wound complications and earlier discharge. It noted that conversion and feasibility depend on patient factors and the team's experience.",
+    "ROBOTICS IN 2012: The paper reported insufficient evidence at the time to judge the clinical or cost effectiveness of robotic surgery for this group. That is a historical evidence statement, not a judgement about current practice.",
+    "SPECIALIST TEAM: The authors encouraged cancer networks to build or refer into teams experienced in managing the perioperative needs of patients with obesity.",
+    "SURVIVORSHIP: The paper identified follow-up as an opportunity to discuss lifestyle and other long-term health needs alongside cancer care.",
+    "WHAT THESE KEY POINTS LEAVE OUT: The older operative details, population estimates and historical comparisons. Use current specialist guidance for staging, route and perioperative care."
+  ],
+  "https://www.rcog.org.uk/guidance/browse-all-guidance/scientific-impact-papers/fertility-sparing-treatments-in-gynaecological-cancers-scientific-impact-paper-no-35/": [
+    "SOURCE NOTE: Archived RCOG Scientific Impact Paper No. 35 (February 2013), summarised from a complete transcription of the RCOG paper. Historical evidence, not present-day eligibility criteria for fertility-sparing treatment.",
+    "MAIN DECISION: Consider fertility goals early when discussing treatment for a gynaecological cancer. The paper stressed that preserving fertility can trade off against the certainty of cancer control.",
+    "CERVICAL CANCER: The paper reviewed fertility-preserving techniques including radical trachelectomy in selected early disease. The older case series do not establish current eligibility or prognosis.",
+    "ENDOMETRIAL CANCER: The paper reviewed conservative hormonal approaches in carefully selected cases. It treated this as specialist management requiring reliable diagnosis, response assessment and follow-up.",
+    "OVARIAN TUMOURS: The paper discussed selected fertility-sparing approaches separately by tumour type. It did not apply one approach to all borderline, epithelial and non-epithelial tumours.",
+    "SPECIALIST COUNSELLING: The authors called for joint input from gynaecological oncology, fertility specialists and specialist nurses. Discuss uncertainties, reproductive prospects and implications for cancer treatment.",
+    "EVIDENCE LIMITS: Much of the evidence came from selected case series and the authors called for prospective data. Current tumour-specific guidance should determine eligibility and surveillance.",
+    "WHAT THESE KEY POINTS LEAVE OUT: Historical stage and size cut-offs, operative steps and treatment schedules."
+  ]
+}
