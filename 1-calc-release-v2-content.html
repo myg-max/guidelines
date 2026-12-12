@@ -181,4 +181,8 @@ search.addEventListener('input',render);render();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void probe()});window.addEventListener('online',probe);
  new MutationObserver(probe).observe(document.body,{childList:true});for(const ms of [100,800,2500,6500,13000])setTimeout(probe,ms);
 })();
-</script></body></html>
+</script><script>window.FLOW_SURFACE="calculators"</script>
+<script src="/guidelines/flow/flow-manifest.js"></script>
+<script src="/guidelines/flow/flow-tip.js"></script>
+<script src="/guidelines/flow/flow-charts.js?v=fl1"></script>
+</body></html>

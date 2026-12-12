@@ -1,5 +1,5 @@
-const PAGE='/guidelines/22-og-investigations.html', SCOPE=PAGE, VERSION='myog-investigations-assets-v1';
-const ASSETS=[PAGE,'/guidelines/22a-inv-release-v1-content.html','/guidelines/22g-inv-release-v1-gate.js','/guidelines/watermark.js','/guidelines/22m-inv-release-v1-public.webmanifest','/guidelines/22h-inv-release-v1-192.png','/guidelines/22i-inv-release-v1-512.png','/guidelines/22u-inv-us-img-1.js','/guidelines/22u-inv-us-img-2.js','/guidelines/22u-inv-us-img-3.js','/guidelines/22u-inv-us-img-4.js','/guidelines/22u-inv-us-img-5.js','/guidelines/22u-inv-us-img-6.js'];
+const PAGE='/guidelines/22-og-investigations.html', SCOPE=PAGE, VERSION='myog-investigations-assets-v2';
+const ASSETS=[PAGE,'/guidelines/22a-inv-release-v1-content.html','/guidelines/22g-inv-release-v1-gate.js','/guidelines/watermark.js','/guidelines/22m-inv-release-v1-public.webmanifest','/guidelines/22h-inv-release-v1-192.png','/guidelines/22i-inv-release-v1-512.png','/guidelines/22u-inv-us-img-1.js','/guidelines/22u-inv-us-img-2.js','/guidelines/22u-inv-us-img-3.js','/guidelines/22u-inv-us-img-4.js','/guidelines/22u-inv-us-img-5.js','/guidelines/22u-inv-us-img-6.js','/guidelines/flow/flow-manifest.js','/guidelines/flow/flow-charts.js'];
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('message',e=>{

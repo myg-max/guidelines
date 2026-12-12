@@ -58,6 +58,9 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'.fc-xr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 2px 18px}'
 +'.fc-xr button{border:1px solid #0B5394;background:#fff;color:#0B5394;border-radius:999px;padding:8px 14px;font:600 13px system-ui;cursor:pointer;min-height:40px}'
 +'.fc-embed-note{font-size:12px;color:#8a94a0;margin:14px 2px 0}'
++'.fc-inline{display:block;margin:8px 0 2px;border:0;background:none;padding:0;width:100%;cursor:zoom-in;text-align:center}'
++'.fc-inline img{width:100%;height:auto;border:1px solid #d7dce2;border-radius:10px;display:block}'
++'.fc-inline .fc-icap{display:block;font-size:11.5px;font-weight:600;color:#0B5394;margin:4px 0 8px;text-align:left}'
 +'#fcBridge{margin:8px 0;padding:10px 14px;background:#E8F0FE;border:2px solid #0B5394;border-radius:10px;font-size:14px;color:#0B5394}'
 +'#fcBridge button{margin-left:8px;border:0;border-radius:8px;background:#0B5394;color:#fff;font:700 13px system-ui;padding:8px 14px;cursor:pointer;min-height:40px}'
 +'.fc-tip{margin:0 0 10px;padding:12px 14px;background:#FFF7ED;border:2px solid #FB923C;border-radius:10px;font-size:14px;line-height:1.5;color:#7c2d12}'
@@ -168,77 +171,101 @@ document.addEventListener('click',function(ev){
  ev.preventDefault();open(a.getAttribute('data-flow'));
 });
 
-/* ---- My Guidelines: Flow Charts tab + search bridge ---- */
-function mgInit(){
- var tabs=document.getElementById('tabs'),list=document.getElementById('list');
- if(!tabs||!list)return;
- ensureCSS();
- var panel=document.createElement('div');panel.id='fcPanel';panel.hidden=true;
- list.parentNode.insertBefore(panel,list.nextSibling);
- var pv=new View(panel,{inline:true});
- var built=false;
- function ensurePanel(){if(built)return;built=true;
-  panel.innerHTML='<div class="fc-bd" style="padding:12px 0"></div>';
-  var bd=panel.querySelector('.fc-bd');
-  var hd=document.createElement('div');hd.style.display='none';
-  hd.innerHTML='<div class="fc-tt">Flow Charts</div><button type="button" class="fc-bk">‹ Back</button><button type="button" class="fc-star" style="display:none">☆</button>';
-  panel.insertBefore(hd,panel.firstChild);hd.hidden=false;
-  var bk=hd.querySelector('.fc-bk');bk.style.cssText='margin:0 8px 8px 0;border:1px solid #0B5394;background:#fff;color:#0B5394;border-radius:8px;font:700 13px system-ui;padding:8px 14px;cursor:pointer;min-height:40px';
-  var st=hd.querySelector('.fc-star');st.style.cssText='display:none;border:1px solid #c9d2da;background:#fff;border-radius:8px;font-size:16px;padding:8px 12px;cursor:pointer;min-height:40px;color:#9aa4ae';
-  var tt=hd.querySelector('.fc-tt');tt.style.cssText='font:700 16px system-ui;color:#1c2733;margin:0 0 8px';
-  pv.attach(hd,bd,bk,st,tt);
-  pv.entered='list';pv.renderList();
-  hd.style.display='block';
- }
- var btn=null;
- function activate(){ensurePanel();
-  document.querySelectorAll('#tabs .tab').forEach(function(b){b.classList.remove('on')});
-  btn.classList.add('on');list.hidden=true;panel.hidden=false;window.scrollTo(0,0)}
- function deactivate(){if(btn)btn.classList.remove('on');panel.hidden=true;list.hidden=false}
- function ensureTab(){
-  if(btn&&btn.isConnected)return;
-  btn=document.createElement('button');btn.className='tab k-flow';btn.setAttribute('data-flowtab','1');
-  btn.innerHTML='Flow Charts<small>'+MAN.length+'</small>';
-  btn.onclick=function(){var q=document.getElementById('q');if(q)q.value='';activate()};
-  tabs.appendChild(btn);
- }
- ensureTab();
- new MutationObserver(ensureTab).observe(tabs,{childList:true});
- tabs.addEventListener('click',function(ev){var t=ev.target.closest('.tab');if(t&&t!==btn)deactivate()});
- var q=document.getElementById('q');
- if(q)q.addEventListener('input',function(){
-  deactivate();
-  var br=document.getElementById('fcBridge');
-  if(matchAll(q.value)){if(!br){br=document.createElement('div');br.id='fcBridge';
-   br.innerHTML='<b>'+MAN.length+' flow charts</b> match this search.<button type="button">Open the Flow Charts tab</button>';
-   br.querySelector('button').onclick=function(){q.value='';q.dispatchEvent(new Event('input'));activate()};
-   list.parentNode.insertBefore(br,list)}}
-  else if(br)br.remove();
+
+/* My Guidelines: inline the full chart image inside every matching guideline card */
+function decorate(){
+ var M=window.FLOW_BY_URL||{};var list=document.getElementById('list');if(!list)return;
+ var cards=list.querySelectorAll('.card:not([data-fcdec])');
+ cards.forEach(function(c){
+  c.setAttribute('data-fcdec','1');
+  var a=c.querySelector('a.r[href]');if(!a)return;
+  var es=M[a.href];if(!es||!es.length)return;
+  var frag=document.createElement('div');
+  es.forEach(function(e){
+   var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
+   b.innerHTML='<img loading="lazy" src="'+BASE+e.slug+'.png" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - flow chart (tap for full size)</span>';
+   frag.appendChild(b);
+  });
+  a.parentNode.insertBefore(frag,a.nextSibling);
  });
+}
+
+/* ---- My Guidelines: charts live inline inside their guideline topics (no separate tab, by his direction) ---- */
+function mgInit(){
+ var list=document.getElementById('list');
+ if(!list)return;
+ ensureCSS();
+ decorate();
+ new MutationObserver(function(){decorate()}).observe(list,{childList:true});
  /* Android in-app back closes the overlay first */
  var old=window.appBack;
  window.appBack=function(){if(isOpen()){close();return true}return old?old():false};
 }
 
-/* ---- entry points on the other three surfaces ---- */
+/* ---- first-class "Flow Charts" tab on every other surface ---- */
+var fcPage=null,fcView=null,hiddenEls=[];
+function tabButton(text,cls){
+ var b=document.createElement('button');b.type='button';b.id='fcTabBtn';b.textContent=text;if(cls)b.className=cls;
+ return b;
+}
+function keepVisible(el){
+ if(!el||el===fcPage)return true;
+ var t=el.tagName;
+ if(t==='SCRIPT'||t==='STYLE'||t==='LINK')return true;
+ if(el.id==='tnbox'||el.id==='fcOv')return true;
+ var cs=getComputedStyle(el);
+ if(cs.position==='fixed'||cs.position==='sticky')return true;
+ return false;
+}
+function activate(){
+ var cont=window.FC_TABCONT;
+ document.querySelectorAll('body>*').forEach(function(el){
+  if(el===cont||keepVisible(el))return;
+  hiddenEls.push([el,el.style.display]);el.style.display='none';
+ });
+ if(cont){
+  cont.querySelectorAll('.tab,.tab-btn,button').forEach(function(b){if(b.id!=='fcTabBtn'){b.classList.remove('active','on');b.setAttribute('aria-selected','false')}});
+  var me=document.getElementById('fcTabBtn');if(me){me.classList.add(cont.className.indexOf('tabs')>=0?'active':'on');me.setAttribute('aria-selected','true')}
+ }
+ if(!fcPage){
+  fcPage=document.createElement('div');fcPage.id='fcPage';
+  fcPage.innerHTML='<div class="fc-hd" style="position:sticky;top:0;z-index:50"><button type="button" class="fc-bk">‹ Back</button><div class="fc-tt">Flow Charts</div><button type="button" class="fc-star" style="display:none" aria-label="Favourite">☆</button></div><div class="fc-bd"></div>';
+  document.body.appendChild(fcPage);
+  var hd=fcPage.querySelector('.fc-hd');
+  fcView=new View(fcPage.querySelector('.fc-bd'),{inline:true,onClose:deactivate});
+  fcView.attach(hd,fcPage.querySelector('.fc-bd'),hd.querySelector('.fc-bk'),hd.querySelector('.fc-star'),hd.querySelector('.fc-tt'));
+  fcView.entered='list';fcView.renderList();
+ }else{fcPage.style.display='';fcView.entered='list';fcView.stack=[];fcView.renderList();fcView.hdTitle.textContent='Flow Charts';fcView.star.style.display='none'}
+ window.scrollTo(0,0);
+}
+function deactivate(){
+ while(hiddenEls.length){var h=hiddenEls.pop();h[0].style.display=h[1]}
+ if(fcPage)fcPage.style.display='none';
+ var me=document.getElementById('fcTabBtn');if(me){me.classList.remove('active','on');me.setAttribute('aria-selected','false')}
+}
 function entryInit(){
  ensureCSS();
- if(SURF==='part2'){
-  var tabs=document.querySelector('.tabs');
-  if(tabs){var b=document.createElement('button');b.type='button';b.id='fcTabBtn';b.textContent='Flow Charts — 77 guideline diagrams';
-   b.addEventListener('click',function(ev){ev.stopPropagation();open()});tabs.appendChild(b)}
- }else if(SURF==='part3'){
-  var ref=document.getElementById('tab-stations');
-  if(ref&&ref.parentElement){var b2=document.createElement('button');b2.type='button';b2.className='tab-btn';b2.id='fcTabBtn';
-   b2.setAttribute('aria-selected','false');
-   b2.innerHTML='Flow Charts<span class="t-sub">77 guideline diagrams</span>';
-   b2.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault();open()},true);
-   ref.parentElement.appendChild(b2)}
- }else if(SURF==='algorithms'){
-  var root=document.getElementById('alroot');
-  if(root&&root.parentElement){var b3=document.createElement('button');b3.type='button';b3.className='fc-entry';b3.id='fcTabBtn';
-   b3.textContent='Flow Charts — 77 redrawn guideline diagrams';
-   b3.onclick=function(){open()};root.parentElement.insertBefore(b3,root)}
+ var cont=null,btn=null;
+ if(SURF==='part2'||SURF==='part1')cont=document.querySelector('.tabs');
+ else if(SURF==='part3'){var r=document.getElementById('tab-stations');cont=r&&r.parentElement}
+ if(cont){
+  window.FC_TABCONT=cont;
+  var sib=cont.querySelector('button');
+  btn=tabButton('Flow Charts',SURF==='part3'?'tab-btn':'');
+  btn.setAttribute('role','tab');btn.setAttribute('aria-selected','false');
+  cont.appendChild(btn);
+  cont.addEventListener('click',function(ev){var t=ev.target.closest('button');if(t&&t!==btn)deactivate()});
+  btn.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault();activate()},true);
+ }else{
+  /* slim tab bar of its own, above the app content (Algorithms and the single-page apps) */
+  var bar=document.createElement('div');bar.id='fcBar';
+  bar.style.cssText='display:flex;gap:8px;padding:8px 10px;background:#0B5394;position:sticky;top:0;z-index:40';
+  btn=tabButton('Flow Charts','');
+  btn.style.cssText='flex:1;border:0;border-radius:8px;background:#fff;color:#0B5394;font:700 14px system-ui;padding:10px;cursor:pointer;min-height:44px';
+  bar.appendChild(btn);
+  var hdr=document.querySelector('header');
+  if(hdr&&hdr.parentNode)hdr.parentNode.insertBefore(bar,hdr.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);
+  btn.addEventListener('click',function(){activate()});
  }
 }
 function tipInit(){
@@ -256,11 +283,10 @@ function tipInit(){
  window.scrollTo(0,0);
 }
 function init(){
- if(SURF==='guidelines'){mgInit();entryInitNoop()}
+ if(SURF==='guidelines')mgInit();
  else entryInit();
  tipInit();
 }
-function entryInitNoop(){}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.FlowCharts={open:open,close:close,isOpen:isOpen};
 })();
