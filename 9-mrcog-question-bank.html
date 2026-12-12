@@ -173,6 +173,20 @@ footer{margin-top:32px;text-align:center;color:var(--muted);font-size:13px;line-
 .revline{font-size:12.5px;margin-top:2px}
 .hidden{display:none!important}
 </style>
+<style>
+/* Keep the question bank inside the mobile layout viewport. */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+@media(max-width:520px){
+.wrap{width:100%;padding-inline:12px}
+.wrap>.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:100%}
+.wrap>.tabs>button{min-width:0;padding:6px 2px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.wrap>.note,.wrap>#qbacct{max-width:100%;overflow-wrap:anywhere}
+.wrap>#qbacct>span{min-width:0}
+.wrap>.tgstrip,.tgstrip{flex-wrap:wrap;max-width:100%}
+.tgstrip>a{min-width:0;white-space:normal;text-align:center}
+.controls select{max-width:100%;min-width:min(170px,100%)}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
