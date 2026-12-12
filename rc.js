@@ -1,7 +1,7 @@
 /* My Guidelines: one-page revision cards + audio summaries.
    Builds a standardized revision card per guideline from its official key points
    (window.SUMS, sourced from the guideline text itself), ranks the recommendations,
-   pulls numbers/doses/thresholds into a table, and prints on one page.
+   and pulls numbers/doses/thresholds into a table.
    Audio: window.RC_AUDIO maps a guideline URL to its audio file; a play button
    appears on the guideline row and inside the card when audio exists. */
 (function(){
@@ -28,7 +28,6 @@ function parseG(u){
  return {src:src,safety:safety,items:items};
 }
 function cleanHdr(h){return h.replace(/\s*\((?:[A-D]|GPP|P)\)$/,"")}
-var IN_PREVIEW=/instinct\.com$|\.instinct\.com$/.test(location.hostname);
 var STRONG=/\b(do not|must not|never|contraindicated|avoid|urgent(?:ly)?|immediate(?:ly)?|life-threatening|emergency|not recommended|should not|NOT)\b/;
 function sents(t){return t.split(/(?<=[.;])\s+(?=[A-Z0-9])/).map(function(x){return x.trim()}).filter(Boolean)}
 function cut(x,n){x=x.replace(/\s+/g," ").trim();if(x.length<=n)return x;var c=x.slice(0,n),k=Math.max(c.lastIndexOf(", "),c.lastIndexOf(" "));return c.slice(0,k>n*0.6?k:n).replace(/[,;:\s]+$/,"")+"\u2026"}
@@ -50,7 +49,6 @@ function cardHTML(it){
  h+='<h2 class="rct">'+esc(it.t)+'</h2>';
  if(p.src)h+='<div class="rcsrc">'+esc(cut(p.src,230))+'</div>';
  h+='<div class="rcbar"><a class="rcfull" href="'+esc(it.u)+'" target="_blank" rel="noopener">Full guideline \u2197</a>'
-   +(IN_PREVIEW?'':'<button type="button" class="rcp" data-rcprint>Print / save as PDF</button>')
    +(AUD[it.u]?'<button type="button" class="rcplay" data-rcaud="'+esc(it.u)+'"><span class="rico">\u25B6</span> Listen ('+(AUD[it.u].dur||"audio")+')</button>':'')
    +'<button type="button" class="rcclose" data-rcclose>Close</button></div>';
  if(p.safety)h+='<div class="rcsec rcf"><h3>'+esc(p.safety.title)+'</h3><div>'+esc(p.safety.body)+' <a href="'+esc(p.safety.url)+'" target="_blank" rel="noopener">Update source</a></div></div>';
@@ -186,7 +184,6 @@ st.textContent=[
 '.rcbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #e3e9ef}',
 '.rcbar a,.rcbar button{font-family:inherit;font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;border:0}',
 '.rcfull{background:var(--c);color:#fff}',
-'.rcp{background:#12243a;color:#fff}',
 '.rcplay{background:var(--t);color:var(--c)}',
 '.rcplay.on{background:var(--c);color:#fff}',
 '.rcplay.err{opacity:.5;text-decoration:line-through}',
@@ -227,19 +224,6 @@ st.textContent=[
 '.wnd{font-size:10.5px;color:#7d8b98}',
 '.wnnone{font-size:12.5px;color:#5b6b7a;padding:10px 2px}',
 '.wnclose{width:100%;font-family:inherit;font-size:12px;font-weight:700;border:0;border-radius:9px;padding:8px;background:#eef2f6;color:#3d4c5c;cursor:pointer}',
-'@media print{',
-' body>*:not(#rcov){display:none!important}',
-' body.rcopen{overflow:visible}',
-' #rcov{position:static;padding:0;background:#fff;overflow:visible}',
-' .rcc{box-shadow:none;border-radius:0;border-top-width:3px;max-width:none;padding:0;font-size:9.5pt;line-height:1.3}',
-' .rcbar,.rcclose,.rcplayer{display:none!important}',
-' .rct{font-size:13pt;margin-bottom:3px}',
-' .rcsrc{font-size:8pt;margin-bottom:5px}',
-' .rcsec{margin-bottom:7px}.rcsec h3{font-size:9pt;margin-bottom:3px}',
-' .rcf{padding:5px 7px}.rcf li,.rcr li{font-size:9pt;margin-bottom:2px}',
-' .rcn th,.rcn td{font-size:8.5pt;padding:3px 5px}',
-' .rcfoot{font-size:7.5pt}',
-'}'
 ].join("\n");
 document.head.appendChild(st);
 /* wire up: remember flattened items so buttons can find their guideline */
@@ -254,8 +238,6 @@ document.addEventListener("click",function(e){
  if(b){e.preventDefault();var it=(window.__rcurl||{})[b.getAttribute("data-rcurl")]||findItem(decodeURIComponent(b.getAttribute("data-rcard")));if(it)openCard(it);return}
  var c=t.closest("[data-rcclose]");
  if(c){closeCard();return}
- var pr=t.closest("[data-rcprint]");
- if(pr){window.print();return}
  var pl=t.closest("[data-rcaud]");
  if(pl){playAudio(pl.getAttribute("data-rcaud"),pl);return}
  var rl=t.closest("[data-rclisten]");
