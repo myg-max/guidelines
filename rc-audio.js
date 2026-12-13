@@ -30,7 +30,6 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-diagnosis-and-treatment-of-malaria-in-pregnancy-green-top-guideline-no-54b/": {src:"audio/gtg54b.mp3", dur:"1:34"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-late-intrauterine-fetal-death-and-stillbirth-green-top-guideline-no-55/": {src:"audio/gtg55.mp3", dur:"2:15"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/maternal-collapse-in-pregnancy-and-the-puerperium-green-top-guideline-no-56/": {src:"audio/gtg56.mp3", dur:"2:07"},
- "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reduced-fetal-movements-green-top-guideline-no-57/": {src:"audio/gtg57.mp3", dur:"1:57"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/outpatient-hysteroscopy-green-top-guideline-no-59/": {src:"audio/gtg59.mp3", dur:"1:55"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-masses-in-premenopausal-women-management-of-suspected-green-top-guideline-no-62/": {src:"audio/gtg62.mp3", dur:"1:54"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/": {src:"audio/gtg63.mp3", dur:"2:29"},
