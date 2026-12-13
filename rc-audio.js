@@ -6,7 +6,6 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-breech-presentation-green-top-guideline-no-20b/": {src:"audio/gtg20b.mp3", dur:"2:03"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/diagnosis-and-management-of-ectopic-pregnancy-green-top-guideline-no-21/": {src:"audio/gtg21.mp3", dur:"2:02"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/assisted-vaginal-birth-green-top-guideline-no-26/": {src:"audio/gtg26.mp3", dur:"2:02"},
- "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/": {src:"audio/gtg27a.mp3", dur:"2:03"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/third-and-fourth-degree-perineal-tears-management-green-top-guideline-no-29/": {src:"audio/gtg29.mp3", dur:"2:03"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/": {src:"audio/gtg31.mp3", dur:"2:27"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-of-early-onset-group-b-streptococcal-disease-green-top-guideline-no-36/": {src:"audio/gtg36.mp3", dur:"2:11"},
