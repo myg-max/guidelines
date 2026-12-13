@@ -206,24 +206,6 @@ footer .credit{font-weight:700;color:var(--ink)}
 .cr i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
 footer p{margin:4px 0}
 @media(max-width:680px){.table-scroll{overflow-x:auto}.scoretable td:first-child{white-space:normal}.group-head{flex-wrap:wrap;gap:4px 10px}.group-head .gsub{flex-basis:100%}}
-
-.sel-launch{display:block;width:100%;margin:4px 0 0;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:var(--shadow)}
-.selpanel{margin-top:8px}
-.selbar{display:flex;align-items:center;gap:12px;margin:8px 0}
-.selbar h2{font-family:"Archivo",sans-serif;font-size:1.25rem;margin:0}
-.selhint{color:var(--ink2);font-size:.9rem}
-.selrow{display:block;font-weight:700;margin:12px 0}
-.selrow select,.selopt select{display:block;width:100%;font:inherit;margin-top:4px;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px}
-.selopt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
-.selopt legend{font-weight:700;font-size:.95rem;padding:0 4px}
-.selopt label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:.93rem;color:var(--ink2)}
-.selopt input[type=checkbox]{margin-top:4px;width:1.15rem;height:1.15rem;min-height:0}
-.selgo{display:block;width:100%;margin:12px 0;border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
-.selresult{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:6px 0 20px}
-.selresult:empty{display:none}
-.selresult .sr-stage{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.5rem;color:var(--accent)}
-.selresult p{margin:6px 0;font-size:.93rem;color:var(--ink2)}
-.selresult a{font-weight:700}
 </style>
 <script>var TG_NS="stage",TG_NAME="Gynaecological Cancer Staging";</script>
 <script src="t-gate-offline48-tip.js"></script>
@@ -253,31 +235,10 @@ footer p{margin:4px 0}
     <p class="resultline" id="resultLine" aria-live="polite"></p>
   </div>
 
-  <button class="sel-launch" id="selLaunch" type="button">Find the stage from the findings &rarr;</button>
-
   <div class="layout">
   <nav class="tabs" id="tabs" aria-label="Choose a cancer"></nav>
 
   <main id="main"></main>
-  </div>
-
-  <div class="selpanel hidden" id="selPanel">
-    <div class="selbar"><button class="clearbtn show" id="selBack" type="button">&larr; Back to staging</button><h2>Findings to stage</h2></div>
-    <p class="selhint">Answer the findings for one cancer; the selector applies the FIGO rules from the highest stage down, exactly as the stage cards define them. It is a reading aid - confirm against the full FIGO text and the patient's complete picture.</p>
-    <label class="selrow">Cancer
-      <select id="selCancer">
-        <option value="cervix">Cervical cancer (FIGO 2018)</option>
-        <option value="vagina">Vaginal cancer (FIGO 2021)</option>
-        <option value="sarcoma">Uterine sarcoma (FIGO 2009)</option>
-        <option value="gtn">GTN - anatomical stage (FIGO/WHO 2000)</option>
-        <option value="endometrium">Endometrial cancer (FIGO 2023)</option>
-        <option value="ovary">Ovary / tube / peritoneum (FIGO 2014)</option>
-        <option value="vulva">Vulval cancer (FIGO 2021)</option>
-      </select>
-    </label>
-    <div id="selQuestions"></div>
-    <button class="selgo" id="selGo" type="button">Show the stage</button>
-    <div id="selResult" class="selresult" role="status"></div>
   </div>
 
   <div class="noresults hidden" id="noResults">
@@ -339,19 +300,7 @@ var CANCERS = [
       {s:"IVA", c:"Spread to <strong>adjacent pelvic organs</strong> — carcinoma has extended beyond the true pelvis or involved (<strong>biopsy-proven</strong>) the <strong>mucosa of the bladder or rectum</strong>. Bullous oedema alone does not qualify."},
       {s:"IVB", c:"Spread to <strong>distant organs</strong> — e.g. lung, liver, bone, intraperitoneal disease and inguinal lymph nodes."}
     ]}
-  ],
-  treatment:{
-    sourceLabel:"ESGO/ESTRO/ESP Guidelines for the management of patients with cervical cancer - update 2023",
-    sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10176411/",
-    rows:[
-      ["Stage IA1","Conization alone can be the definitive treatment - hysterectomy does not improve outcomes, and radical surgery is overtreatment at this stage. No nodal staging without LVSI; sentinel node biopsy can be considered with LVSI. Fertility: conization or simple trachelectomy."],
-      ["Stage IA2","Sentinel node biopsy first; pelvic lymphadenectomy if negative, then hysterectomy tailored to risk factors. Fertility: conization or simple trachelectomy are adequate regardless of LVSI. Any later pregnancy is managed as high-risk."],
-      ["Stage IB1","Sentinel node biopsy first; if nodes are positive, abandon surgery and move to definitive chemoradiation. If negative: radical hysterectomy with pelvic lymphadenectomy. Fertility (tumour 2 cm or less): conization or simple trachelectomy if LVSI-negative, radical trachelectomy if LVSI-positive."],
-      ["Stages IB2, IB3, IIA","Definitive chemoradiation with image-guided brachytherapy, or radical surgery only in selected patients not expected to need adjuvant treatment. If the risk factors known at diagnosis would mean adjuvant treatment after surgery, go straight to definitive chemoradiation."],
-      ["Stages IIB to IVA","Definitive radiotherapy with concomitant chemotherapy whenever possible. Image-guided brachytherapy is an essential component and must not be replaced by an external beam boost - refer on if it is not available locally."],
-      ["Stage IVB, recurrent or metastatic","Platinum-based chemotherapy (carboplatin/paclitaxel or cisplatin/paclitaxel preferred). Add bevacizumab after assessing gastrointestinal and genitourinary toxicity risk; add pembrolizumab when PD-L1 CPS is 1 or more."]
-    ]
-  }
+  ]
 },
 {
   id:"endometrium", name:"Endometrial cancer", edition:"FIGO 2023",
@@ -543,19 +492,7 @@ var CANCERS = [
       {s:"IV", c:"<strong>All other metastatic sites</strong> — e.g. liver, brain, kidney, spleen, gastrointestinal tract."}
     ]}
   ],
-  gtnScore:true,
-  followup:[
-    "Register every molar pregnancy with a trophoblastic centre and follow <strong>serial serum hCG</strong>. <strong>Partial mole:</strong> samples every 2 weeks until hCG is normal, then one confirmatory normal sample at least 4 weeks later ends follow-up (RCOG GTG 38, 2020; UK trophoblastic centre practice).",
-    "<strong>Complete mole:</strong> if hCG normalises within 56 days of the pregnancy event, follow-up runs <strong>6 months from uterine removal</strong>; if it does not normalise within 56 days, follow-up runs <strong>6 months from the date hCG normalises</strong> (RCOG GTG 38, 2020).",
-    "A pregnancy after a previous mole that never needed GTN treatment does <strong>not</strong> need a post-pregnancy hCG sample (RCOG GTG 38, 2020).",
-    "Contraceptive hormones after evacuation do not increase the risk of progression; oestrogen therapy and fertility drugs can be used once hCG is normal (RCOG GTG 38; Charing Cross).",
-    "<strong>Treat when hCG behaves badly:</strong> plateau (4 values within ±10% over 3 weeks), rise (more than 10% across 3 values over 2 weeks), or persistence beyond 6 months after evacuation, even if still falling (FIGO criteria, Charing Cross).",
-    "The score decides the regimen, not the stage: <strong>0-6 low risk</strong> = single-agent intramuscular methotrexate with folinic acid; <strong>7 or more high risk</strong> = multi-agent chemotherapy (RCOG GTG 38)."
-  ],
-  followupSources:[
-    ["RCOG Green-top Guideline No. 38: The Management of Gestational Trophoblastic Disease (2020)","https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/gestational-trophoblastic-disease-green-top-guideline-no-38/"],
-    ["Charing Cross Hospital trophoblastic centre - information for clinicians","https://www.hmole-chorio.org.uk/info-for-clinicians/clinicians_info_pre_cxh/"]
-  ]
+  gtnScore:true
 },
 {
   id:"sarcoma", name:"Uterine sarcoma", edition:"FIGO 2009",
@@ -1049,38 +986,6 @@ CANCERS.forEach(function(cancer){
     sec.appendChild(buildScoreSection());
   }
 
-  if(cancer.followup){
-    var fu = el('<div class="note" style="margin-top:14px"><h3>hCG follow-up and when treatment is needed</h3></div>');
-    var ulf = document.createElement("ul");
-    cancer.followup.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ulf.appendChild(li); });
-    fu.appendChild(ulf);
-    if(cancer.followupSources){
-      var sp = document.createElement("p");
-      sp.appendChild(document.createTextNode("Sources: "));
-      cancer.followupSources.forEach(function(pair, i){
-        if(i) sp.appendChild(document.createTextNode(" · "));
-        var la = document.createElement("a"); la.href=pair[1]; la.target="_blank"; la.rel="noopener"; la.textContent=pair[0]+" ↗";
-        sp.appendChild(la);
-      });
-      fu.appendChild(sp);
-    }
-    sec.appendChild(fu);
-  }
-
-  if(cancer.treatment){
-    var tb = el('<div class="note" style="margin-top:14px"><h3>Treatment by stage</h3></div>');
-    tb.appendChild(el('<p style="font-size:.86rem;color:var(--ink3);margin:0 0 8px">Usual approach per stage group for clinicians - the full guideline and the MDT discussion govern.</p>'));
-    var ult = document.createElement("ul");
-    cancer.treatment.rows.forEach(function(r){ var li=document.createElement("li"); li.innerHTML="<strong>"+r[0]+".</strong> "+r[1]; ult.appendChild(li); });
-    tb.appendChild(ult);
-    var tp = document.createElement("p");
-    tp.appendChild(document.createTextNode("Source: "));
-    var ta = document.createElement("a"); ta.href=cancer.treatment.sourceUrl; ta.target="_blank"; ta.rel="noopener"; ta.textContent=cancer.treatment.sourceLabel+" ↗";
-    tp.appendChild(ta);
-    tb.appendChild(tp);
-    sec.appendChild(tb);
-  }
-
   var srcNote = el('<p style="font-size:.85rem;color:var(--ink3);margin-top:14px"></p>');
   srcNote.innerHTML = "Source: ";
   var a = document.createElement("a"); a.href=cancer.sourceUrl; a.target="_blank"; a.rel="noopener"; a.textContent=cancer.sourceLabel;
@@ -1208,254 +1113,4 @@ document.querySelectorAll('a[href^="http"]').forEach(fix);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
 </script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
-<script>(function(){
-"use strict";
-var panel=document.getElementById("selPanel"),launch=document.getElementById("selLaunch"),layout=document.querySelector(".layout");
-var cancerSel=document.getElementById("selCancer"),qBox=document.getElementById("selQuestions"),go=document.getElementById("selGo"),out=document.getElementById("selResult");
-/* Each cancer: findings checkboxes (id,label), selects (id,label,options), and ordered rules.
-   The first matching rule wins, so rules run from the highest stage down, exactly as staged clinically. */
-var TREES={
-cervix:{
- checks:[
-  ["distant","Spread to distant organs (e.g. lung, liver, bone, intraperitoneal disease, inguinal nodes)"],
-  ["bladderRectum","Biopsy-proven involvement of bladder or rectal mucosa"],
-  ["paraAortic","Para-aortic lymph node metastasis"],
-  ["pelvicNodes","Pelvic lymph node metastasis"],
-  ["wallHydro","Extension to the pelvic wall, or hydronephrosis / non-functioning kidney from the tumour"],
-  ["lowerVagina","Involvement of the lower third of the vagina"],
-  ["parametrium","Parametrial involvement, not reaching the pelvic wall"],
-  ["upperVagina","Involvement limited to the upper two-thirds of the vagina, without parametrial involvement"]
- ],
- selects:[
-  ["micro","How was it diagnosed when confined to the cervix?",["Not confined / not applicable","Invasive only by microscopy","Clinically visible (or deeper than 5 mm)"]],
-  ["depth","If microscopic only: deepest stromal invasion",["Not applicable","3 mm or less","More than 3 mm, up to 5 mm"]],
-  ["size","Greatest tumour dimension",["Not applicable","2 cm or less","More than 2 cm, up to 4 cm","More than 4 cm"]]
- ],
- rules:[
-  ["distant","IVB","Distant organ spread is stage IVB."],
-  ["bladderRectum","IVA","Biopsy-proven bladder or rectal mucosal involvement is stage IVA (bullous oedema alone does not qualify)."],
-  ["paraAortic","IIIC2","Para-aortic node metastasis is stage IIIC2, regardless of tumour size or local extent."],
-  ["pelvicNodes","IIIC1","Pelvic node metastasis is stage IIIC1, regardless of tumour size or local extent. Record r (imaging) or p (pathology)."],
-  ["wallHydro","IIIB","Pelvic wall extension, or hydronephrosis / non-functioning kidney from the tumour, is stage IIIB."],
-  ["lowerVagina","IIIA","Lower-third vaginal involvement without pelvic wall extension is stage IIIA."],
-  ["parametrium","IIB","Parametrial involvement short of the pelvic wall is stage IIB."],
-  ["upperVagina","SIZE4_IIA","Upper two-thirds vaginal involvement without parametrial invasion splits at 4 cm."],
-  ["CONFINED","CONFINED","Confined to the cervix: microscopy, depth and size decide stage I."]
- ]
-},
-vagina:{
- checks:[
-  ["distant","Spread to distant organs"],
-  ["bladderRectum","Bladder or rectal mucosa involvement, or direct extension beyond the true pelvis (bullous oedema alone does not count)"],
-  ["wall","Extension to the pelvic wall"],
-  ["subvaginal","Subvaginal tissue involvement beyond the vaginal wall, not reaching the pelvic wall"]
- ],
- selects:[],
- rules:[]
-},
-sarcoma:{
- checks:[
-  ["distant","Distant metastasis"],
-  ["bladderRectum","Tumour invades the bladder and/or rectum"],
-  ["nodes","Metastasis to pelvic and/or para-aortic lymph nodes"],
-  ["abdMany","Tumour invades abdominal tissues at more than one site (invasion, not just protrusion)"],
-  ["abdOne","Tumour invades abdominal tissues at one site"],
-  ["pelvicOther","Involvement of other pelvic tissues (beyond adnexa)"],
-  ["adnexa","Adnexal involvement"]
- ],
- selects:[
-  ["histo","Histological type",["Leiomyosarcoma or endometrial stromal sarcoma","Adenosarcoma"]],
-  ["size","Greatest tumour dimension (LMS and ESS)",["5 cm or less","More than 5 cm"]],
-  ["invasion","Myometrial invasion (adenosarcoma)",["None - limited to endometrium/endocervix","Half or less of the myometrium","More than half of the myometrium"]]
- ],
- rules:[]
-},
-endometrium:{
- checks:[
-  ["distantMets","Distant metastasis - including nodes above the renal vessels, lung, liver, brain or bone"],
-  ["abdomPeritoneal","Abdominal peritoneal metastasis beyond the pelvis"],
-  ["bladderBowel","Invasion of the bladder mucosa and/or bowel mucosa"],
-  ["paraAortic","Para-aortic node metastasis up to the renal vessels (with or without pelvic nodes)"],
-  ["pelvicNodes","Pelvic lymph node metastasis only"],
-  ["pelvicPeritoneum","Metastasis to the pelvic peritoneum"],
-  ["vaginaParametria","Spread to the vagina and/or parametria"],
-  ["serosa","Involvement of the uterine subserosa, or spread through the serosa"],
-  ["adnexa","Spread to the ovary or fallopian tube (direct extension or metastasis)"],
-  ["ia3","Synchronous low-grade endometrioid of uterus and ovary meeting ALL IA3 criteria (superficial invasion only, no substantial LVSI, no other metastases, unilateral intact ovarian tumour)"]
- ],
- selects:[
-  ["histo","Histological type",["Non-aggressive (low-grade endometrioid)","Aggressive (serous, high-grade endometrioid, clear cell, carcinosarcoma, undifferentiated, mixed)"]],
-  ["lvsi","LVSI (lymphovascular space invasion)",["None or focal","Substantial (5 or more vessels)"]],
-  ["invasion","Myometrial invasion",["None - confined to a polyp or the endometrium","Less than half of the myometrium","Half or more of the myometrium"]],
-  ["stroma","Cervical stromal invasion",["No cervical stromal invasion","Cervical stromal invasion present"]],
-  ["pole","POLE-mutated molecular class",["No / not known","POLE-mutated"]],
-  ["p53","p53-abnormal molecular class",["No / not known","p53-abnormal"]]
- ],
- rules:[]
-},
-ovary:{
- checks:[
-  ["distantParenchymal","Parenchymal metastases or extra-abdominal metastases (including inguinal nodes, transmural bowel involvement)"],
-  ["pleural","Pleural effusion with positive cytology"],
-  ["peritoBig","Macroscopic peritoneal metastasis beyond the pelvis, more than 2 cm (includes liver/spleen capsule)"],
-  ["peritoSmall","Macroscopic peritoneal metastasis beyond the pelvis, 2 cm or less"],
-  ["nodesOnly","Positive retroperitoneal lymph nodes only, no extrapelvic peritoneal disease"],
-  ["microExtra","Microscopic extrapelvic (above the pelvic brim) peritoneal involvement, with or without nodes"],
-  ["pelvicOther","Extension to other pelvic intraperitoneal tissues"],
-  ["uterusTubes","Extension and/or implants on the uterus, fallopian tubes or ovaries"]
- ],
- selects:[
-  ["nodeSize","If nodes only: largest nodal metastasis",["10 mm or less","More than 10 mm"]],
-  ["laterality","Tumour limited to",["One ovary or tube","Both ovaries or tubes"]],
-  ["capsule","Capsule / surface status",["Capsule intact, no surface tumour","Surgical spill (capsule ruptured during surgery)","Capsule ruptured before surgery, or tumour on the surface"]],
-  ["cytology","Ascites or peritoneal washings",["No malignant cells","Malignant cells present"]]
- ],
- rules:[]
-},
-vulva:{
- checks:[
-  ["distant","Distant metastases (including pelvic lymph node metastasis)"],
-  ["fixedBone","Disease fixed to the pelvic bone, or fixed or ulcerated regional lymph nodes"],
-  ["nodesExtra","Regional lymph node metastases with extracapsular spread"],
-  ["nodesLarge","Regional lymph node metastases more than 5 mm"],
-  ["upperOrSmallNodes","Extension to the upper two-thirds of the urethra or vagina, or bladder or rectal mucosa - or regional node metastases 5 mm or less"],
-  ["lowerThirds","Extension to the lower one-third of the urethra, vagina or anus, with negative nodes"]
- ],
- selects:[
-  ["size","Greatest tumour dimension",["2 cm or less","More than 2 cm"]],
-  ["invasion","Stromal invasion",["1 mm or less","More than 1 mm"]]
- ],
- rules:[]
-},
-gtn:{
- checks:[
-  ["otherDistant","Metastases to other distant sites (liver, brain, kidney, spleen, gastrointestinal tract)"],
-  ["lung","Lung metastases, with or without genital tract involvement"],
-  ["genital","GTN outside the uterus but limited to the genital structures (adnexa, vagina, broad ligament)"]
- ],
- selects:[],
- rules:[]
-}};
-function val(id){var e=document.getElementById("sel-"+id);return e?e.selectedIndex:0}
-function checked(id){var e=document.getElementById("sel-"+id);return !!(e&&e.checked)}
-function computeVagina(){
- if(checked("distant"))return{stage:"IVB",why:"Spread to distant organs is stage IVB."};
- if(checked("bladderRectum"))return{stage:"IVA",why:"Bladder or rectal mucosa involvement, or direct extension beyond the true pelvis, is stage IVA. Bullous oedema alone does not qualify."};
- if(checked("wall"))return{stage:"III",why:"Extension to the pelvic wall is stage III."};
- if(checked("subvaginal"))return{stage:"II",why:"Subvaginal tissue involvement beyond the vaginal wall, short of the pelvic wall, is stage II."};
- return{stage:"I",why:"Carcinoma limited to the vaginal wall is stage I."};
-}
-function computeSarcoma(){
- if(checked("distant"))return{stage:"IVB",why:"Distant metastasis is stage IVB."};
- if(checked("bladderRectum"))return{stage:"IVA",why:"Invasion of the bladder and/or rectum is stage IVA."};
- if(checked("nodes"))return{stage:"IIIC",why:"Pelvic and/or para-aortic nodal metastasis is stage IIIC."};
- if(checked("abdMany"))return{stage:"IIIB",why:"Invasion of abdominal tissues at more than one site is stage IIIB."};
- if(checked("abdOne"))return{stage:"IIIA",why:"Invasion of abdominal tissues at one site is stage IIIA. Protrusion into the abdomen alone does not qualify."};
- if(checked("pelvicOther"))return{stage:"IIB",why:"Involvement of other pelvic tissues is stage IIB."};
- if(checked("adnexa"))return{stage:"IIA",why:"Adnexal involvement is stage IIA."};
- if(val("histo")===0)return val("size")===0?{stage:"IA",why:"LMS or ESS limited to the uterus, 5 cm or less, is stage IA."}:{stage:"IB",why:"LMS or ESS limited to the uterus, more than 5 cm, is stage IB."};
- var inv=val("invasion");
- return inv===0?{stage:"IA",why:"Adenosarcoma limited to the endometrium/endocervix without myometrial invasion is stage IA."}:inv===1?{stage:"IB",why:"Adenosarcoma invading half or less of the myometrium is stage IB."}:{stage:"IC",why:"Adenosarcoma invading more than half of the myometrium is stage IC."};
-}
-function computeGtn(){
- if(checked("otherDistant"))return{stage:"IV",why:"Metastases to other distant sites (liver, brain, kidney, spleen, gastrointestinal tract) is stage IV."};
- if(checked("lung"))return{stage:"III",why:"Lung metastases make stage III, with or without genital tract involvement."};
- if(checked("genital"))return{stage:"II",why:"GTN outside the uterus but limited to the genital structures is stage II."};
- return{stage:"I",why:"GTN confined to the uterus is stage I."};
-}
-function computeEndometrium(){
- if(checked("distantMets"))return{stage:"IVC",why:"Distant metastasis, including nodes above the renal vessels, is stage IVC."};
- if(checked("abdomPeritoneal"))return{stage:"IVB",why:"Abdominal peritoneal metastasis beyond the pelvis is stage IVB."};
- if(checked("bladderBowel"))return{stage:"IVA",why:"Bladder and/or bowel mucosal invasion is stage IVA."};
- if(checked("paraAortic"))return{stage:"IIIC2",why:"Para-aortic nodal metastasis up to the renal vessels is stage IIIC2 (record i for micrometastasis, ii for macrometastasis)."};
- if(checked("pelvicNodes"))return{stage:"IIIC1",why:"Pelvic nodal metastasis is stage IIIC1 (record i for micrometastasis, ii for macrometastasis)."};
- if(checked("pelvicPeritoneum"))return{stage:"IIIB2",why:"Metastasis to the pelvic peritoneum is stage IIIB2."};
- if(checked("vaginaParametria"))return{stage:"IIIB1",why:"Spread to the vagina and/or parametria is stage IIIB1."};
- if(checked("serosa"))return{stage:"IIIA2",why:"Subserosal involvement or spread through the serosa is stage IIIA2."};
- if(checked("adnexa")&&!checked("ia3"))return{stage:"IIIA1",why:"Spread to the ovary or fallopian tube is stage IIIA1 unless all IA3 criteria are met."};
- if(checked("ia3"))return{stage:"IA3",why:"Synchronous low-grade endometrioid tumours of uterus and ovary meeting all IA3 criteria stay IA3."};
- if(val("pole")===1)return{stage:"IA",why:"A POLE-mutated cancer confined to the uterine corpus, or with cervical extension, is stage IA regardless of LVSI or histological type - record it as IAm(POLEmut)."};
- if(val("p53")===1&&val("invasion")>=1)return{stage:"IIC",why:"A p53-abnormal cancer confined to the corpus with any myometrial invasion is stage IIC - record it as IICm(p53abn)."};
- if(val("histo")===1)return val("invasion")===0?{stage:"IC",why:"An aggressive histological type with no myometrial invasion is stage IC."}:{stage:"IIC",why:"An aggressive histological type with any myometrial invasion is stage IIC."};
- if(val("stroma")===1)return{stage:"IIA",why:"Cervical stromal invasion by a non-aggressive type is stage IIA."};
- if(val("lvsi")===1)return{stage:"IIB",why:"Substantial LVSI in a non-aggressive type is stage IIB."};
- if(val("invasion")===0)return{stage:"IA1",why:"A non-aggressive type limited to a polyp or the endometrium is stage IA1."};
- if(val("invasion")===1)return{stage:"IA2",why:"A non-aggressive type invading less than half of the myometrium with no or focal LVSI is stage IA2."};
- return{stage:"IB",why:"A non-aggressive type invading half or more of the myometrium with no or focal LVSI is stage IB."};
-}
-function computeOvary(){
- if(checked("distantParenchymal"))return{stage:"IVB",why:"Parenchymal or extra-abdominal metastases (including inguinal nodes) are stage IVB."};
- if(checked("pleural"))return{stage:"IVA",why:"Pleural effusion with positive cytology is stage IVA."};
- if(checked("peritoBig"))return{stage:"IIIC",why:"Macroscopic extrapelvic peritoneal metastasis over 2 cm (with or without nodes) is stage IIIC."};
- if(checked("peritoSmall"))return{stage:"IIIB",why:"Macroscopic extrapelvic peritoneal metastasis of 2 cm or less (with or without nodes) is stage IIIB."};
- if(checked("nodesOnly"))return val("nodeSize")===0?{stage:"IIIA1(i)",why:"Positive retroperitoneal nodes only, largest 10 mm or less, is stage IIIA1(i)."}:{stage:"IIIA1(ii)",why:"Positive retroperitoneal nodes only, largest over 10 mm, is stage IIIA1(ii)."};
- if(checked("microExtra"))return{stage:"IIIA2",why:"Microscopic extrapelvic peritoneal involvement, with or without nodes, is stage IIIA2."};
- if(checked("pelvicOther"))return{stage:"IIB",why:"Extension to other pelvic intraperitoneal tissues is stage IIB."};
- if(checked("uterusTubes"))return{stage:"IIA",why:"Extension or implants on the uterus, tubes or ovaries is stage IIA."};
- if(val("cytology")===1)return{stage:"IC3",why:"Malignant cells in ascites or peritoneal washings make stage IC3."};
- if(val("capsule")===2)return{stage:"IC2",why:"Capsule rupture before surgery, or tumour on the surface, is stage IC2."};
- if(val("capsule")===1)return{stage:"IC1",why:"Surgical spill (capsule ruptured during surgery) is stage IC1."};
- return val("laterality")===0?{stage:"IA",why:"Tumour limited to one ovary or tube, capsule intact, no surface tumour, no malignant cells, is stage IA."}:{stage:"IB",why:"Tumour limited to both ovaries or tubes, capsules intact, is stage IB."};
-}
-function computeVulva(){
- if(checked("distant"))return{stage:"IVB",why:"Distant metastases, including pelvic lymph nodes, are stage IVB."};
- if(checked("fixedBone"))return{stage:"IVA",why:"Disease fixed to the pelvic bone, or fixed or ulcerated regional nodes, is stage IVA."};
- if(checked("nodesExtra"))return{stage:"IIIC",why:"Regional node metastases with extracapsular spread are stage IIIC."};
- if(checked("nodesLarge"))return{stage:"IIIB",why:"Regional node metastases over 5 mm are stage IIIB."};
- if(checked("upperOrSmallNodes"))return{stage:"IIIA",why:"Upper two-thirds urethral or vaginal extension, bladder or rectal mucosa, or regional nodes up to 5 mm, is stage IIIA."};
- if(checked("lowerThirds"))return{stage:"II",why:"Extension to the lower third of the urethra, vagina or anus with negative nodes is stage II."};
- return (val("size")===0&&val("invasion")===0)?{stage:"IA",why:"Tumour 2 cm or less with stromal invasion of 1 mm or less is stage IA."}:{stage:"IB",why:"Tumour over 2 cm, or stromal invasion over 1 mm, is stage IB."};
-}
-var COMPUTE={cervix:computeCervix,vagina:computeVagina,sarcoma:computeSarcoma,gtn:computeGtn,endometrium:computeEndometrium,ovary:computeOvary,vulva:computeVulva};
-var GTN_NOTE=" Write the anatomical stage with the WHO prognostic score, e.g. III:7 - the score, not the stage, decides treatment intensity.";
-function computeCervix(){
- for(var i=0;i<7;i++){var r=TREES.cervix.rules[i];if(checked(r[0]))return{stage:r[1],why:r[2]}}
- if(checked("upperVagina"))return val("size")===3?{stage:"IIA2",why:"Upper vaginal involvement, tumour more than 4 cm, is stage IIA2."}:{stage:"IIA1",why:"Upper vaginal involvement with tumour up to 4 cm is stage IIA1."};
- if(val("micro")===1){
-  if(val("depth")===1)return{stage:"IA1",why:"Microscopic invasion 3 mm or less in depth is stage IA1."};
-  return{stage:"IA2",why:"Microscopic invasion more than 3 mm and up to 5 mm in depth is stage IA2."};
- }
- if(val("micro")===2){
-  if(val("size")===1)return{stage:"IB1",why:"Invasive carcinoma limited to the cervix, 2 cm or less, is stage IB1."};
-  if(val("size")===2)return{stage:"IB2",why:"Tumour more than 2 cm and up to 4 cm is stage IB2."};
-  if(val("size")===3)return{stage:"IB3",why:"Tumour more than 4 cm is stage IB3."};
-  return{stage:"",why:"Add the greatest tumour dimension to separate IB1, IB2 and IB3."};
- }
- return{stage:"",why:"Tick the findings that apply, or say how a cervix-confined tumour was diagnosed (microscopy and depth, or size)."};
-}
-function renderQuestions(){
- qBox.innerHTML="";
- var t=TREES[cancerSel.value];if(!t){qBox.innerHTML='<p class="selhint">This cancer joins the selector in a later update.</p>';return}
- var fs=document.createElement("fieldset");fs.className="selopt";
- var lg=document.createElement("legend");lg.textContent="Findings present (tick all that apply)";fs.appendChild(lg);
- t.checks.forEach(function(c){var lb=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.id="sel-"+c[0];lb.appendChild(cb);lb.appendChild(document.createTextNode(c[1]));fs.appendChild(lb)});
- qBox.appendChild(fs);
- t.selects.forEach(function(se){var wrap=document.createElement("div");wrap.className="selopt";var lb=document.createElement("label");lb.className="selrow";lb.textContent=se[1];var sel=document.createElement("select");sel.id="sel-"+se[0];se[2].forEach(function(o){var op=document.createElement("option");op.textContent=o;sel.appendChild(op)});lb.appendChild(sel);wrap.appendChild(lb);qBox.appendChild(wrap)});
- out.textContent="";
-}
-cancerSel.addEventListener("change",renderQuestions);
-launch.addEventListener("click",function(){
- layout.classList.add("hidden");panel.classList.remove("hidden");
- document.querySelector(".searchbar").classList.add("hidden");launch.classList.add("hidden");
- window.scrollTo(0,0);renderQuestions();
-});
-document.getElementById("selBack").addEventListener("click",function(){
- panel.classList.add("hidden");layout.classList.remove("hidden");
- document.querySelector(".searchbar").classList.remove("hidden");launch.classList.remove("hidden");
-});
-go.addEventListener("click",function(){
- var fn=COMPUTE[cancerSel.value];
- var r=fn?fn():{stage:"",why:"This cancer joins the selector in a later update."};
- if(r.stage&&cancerSel.value==="gtn")r.why+=GTN_NOTE;
- var h=r.stage?'<div class="sr-stage">'+r.stage+'</div><p>'+r.why+'</p>':'<p>'+r.why+'</p>';
- if(r.stage)h+='<p><a href="#" id="selOpenCard">Open the '+r.stage+' stage card ↗</a></p>';
- out.innerHTML=h;
- var link=document.getElementById("selOpenCard");
- if(link)link.addEventListener("click",function(e){e.preventDefault();
-  document.getElementById("selBack").click();
-  var tab=document.querySelector('.tab[data-id="'+cancerSel.value+'"]');if(tab)tab.click();
- });
-});
-})();
-</script>
 </body></html>
