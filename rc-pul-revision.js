@@ -251,3 +251,30 @@ if(typeof render==="function"){var __r=render;render=function(){__r();indexItems
 indexItems();gnApply();wnApply();
 window.RC={open:function(key){var it=findItem(key);if(it)openCard(it)},close:closeCard};
 })();
+/* GTG34 chunked text-asset prototype: lazy-load, verify exact bytes, then hand to the normal player. */
+(function(){
+var KEY="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-cysts-in-postmenopausal-women-green-top-guideline-no-34/";
+var SHA="6c4eec860ad48cc51098724e830925b4ac26917edd30a91f4b5d0f4f601c0126";
+var PARTS=10,BASE="audio/gtg34.mp3.b64.",V="?v="+SHA.slice(0,12);
+function load(){
+ var ps=[];for(var i=0;i<PARTS;i++){ps.push(fetch(BASE+("0"+i).slice(-2)+V).then(function(r){if(!r.ok)throw new Error("chunk "+r.status);return r.text()}))}
+ return Promise.all(ps).then(function(ts){
+  var s=ts.join("").replace(/\s+/g,""),bin=atob(s),n=bin.length,u=new Uint8Array(n);
+  for(var j=0;j<n;j++)u[j]=bin.charCodeAt(j);
+  return crypto.subtle.digest("SHA-256",u).then(function(h){
+   var hex="";new Uint8Array(h).forEach(function(x){hex+=(x<16?"0":"")+x.toString(16)});
+   if(hex!==SHA)throw new Error("audio integrity mismatch");
+   return URL.createObjectURL(new Blob([u],{type:"audio/mp3"}));
+  });
+ });
+}
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest('[data-rcaud="'+KEY+'"],[data-rclisten="'+KEY+'"]'):null;
+ if(!t)return;
+ var a=(window.RC_AUDIO||{})[KEY];
+ if(!a||a.src)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(t.dataset.ld)return;t.dataset.ld="1";
+ load().then(function(u){a.src=u;delete t.dataset.ld;t.click()},function(err){delete t.dataset.ld;t.classList.add("err");if(window.console)console.warn("GTG34 audio load failed",err&&err.message)});
+},true);
+})();
