@@ -21,7 +21,6 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-ovarian-hyperstimulation-syndrome-green-top-guideline-no-5/": {src:"audio/gtg5.mp3", dur:"1:59"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/": {src:"audio/gtg50.mp3", dur:"2:18"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-monochorionic-twin-pregnancy-green-top-guideline-no-51/": {src:"audio/gtg51.mp3", dur:"2:30"},
- "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/": {src:"audio/gtg52.mp3", dur:"2:48"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/female-genital-mutilation-and-its-management-green-top-guideline-no-53/": {src:"audio/gtg53.mp3", dur:"2:30"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/malaria-in-pregnancy-prevention-green-top-guideline-no-54a/": {src:"audio/gtg54a.mp3", dur:"1:27"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-diagnosis-and-treatment-of-malaria-in-pregnancy-green-top-guideline-no-54b/": {src:"audio/gtg54b.mp3", dur:"1:34"},
