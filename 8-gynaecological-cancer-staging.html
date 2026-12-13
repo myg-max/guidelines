@@ -206,6 +206,24 @@ footer .credit{font-weight:700;color:var(--ink)}
 .cr i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
 footer p{margin:4px 0}
 @media(max-width:680px){.table-scroll{overflow-x:auto}.scoretable td:first-child{white-space:normal}.group-head{flex-wrap:wrap;gap:4px 10px}.group-head .gsub{flex-basis:100%}}
+
+.sel-launch{display:block;width:100%;margin:4px 0 0;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:var(--shadow)}
+.selpanel{margin-top:8px}
+.selbar{display:flex;align-items:center;gap:12px;margin:8px 0}
+.selbar h2{font-family:"Archivo",sans-serif;font-size:1.25rem;margin:0}
+.selhint{color:var(--ink2);font-size:.9rem}
+.selrow{display:block;font-weight:700;margin:12px 0}
+.selrow select,.selopt select{display:block;width:100%;font:inherit;margin-top:4px;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px}
+.selopt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:10px 0;box-shadow:var(--shadow)}
+.selopt legend{font-weight:700;font-size:.95rem;padding:0 4px}
+.selopt label{display:flex;gap:9px;align-items:flex-start;padding:6px 0;font-size:.93rem;color:var(--ink2)}
+.selopt input[type=checkbox]{margin-top:4px;width:1.15rem;height:1.15rem;min-height:0}
+.selgo{display:block;width:100%;margin:12px 0;border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.selresult{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:6px 0 20px}
+.selresult:empty{display:none}
+.selresult .sr-stage{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.5rem;color:var(--accent)}
+.selresult p{margin:6px 0;font-size:.93rem;color:var(--ink2)}
+.selresult a{font-weight:700}
 </style>
 <script>var TG_NS="stage",TG_NAME="Gynaecological Cancer Staging";</script>
 <script src="t-gate-offline48-tip.js"></script>
@@ -235,10 +253,25 @@ footer p{margin:4px 0}
     <p class="resultline" id="resultLine" aria-live="polite"></p>
   </div>
 
+  <button class="sel-launch" id="selLaunch" type="button">Find the stage from the findings &rarr;</button>
+
   <div class="layout">
   <nav class="tabs" id="tabs" aria-label="Choose a cancer"></nav>
 
   <main id="main"></main>
+  </div>
+
+  <div class="selpanel hidden" id="selPanel">
+    <div class="selbar"><button class="clearbtn show" id="selBack" type="button">&larr; Back to staging</button><h2>Findings to stage</h2></div>
+    <p class="selhint">Answer the findings for one cancer; the selector applies the FIGO rules from the highest stage down, exactly as the stage cards define them. It is a reading aid - confirm against the full FIGO text and the patient's complete picture.</p>
+    <label class="selrow">Cancer
+      <select id="selCancer">
+        <option value="cervix">Cervical cancer (FIGO 2018)</option>
+      </select>
+    </label>
+    <div id="selQuestions"></div>
+    <button class="selgo" id="selGo" type="button">Show the stage</button>
+    <div id="selResult" class="selresult" role="status"></div>
   </div>
 
   <div class="noresults hidden" id="noResults">
@@ -1143,4 +1176,89 @@ document.querySelectorAll('a[href^="http"]').forEach(fix);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
 </script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
+<script>(function(){
+"use strict";
+var panel=document.getElementById("selPanel"),launch=document.getElementById("selLaunch"),layout=document.querySelector(".layout");
+var cancerSel=document.getElementById("selCancer"),qBox=document.getElementById("selQuestions"),go=document.getElementById("selGo"),out=document.getElementById("selResult");
+/* Each cancer: findings checkboxes (id,label), selects (id,label,options), and ordered rules.
+   The first matching rule wins, so rules run from the highest stage down, exactly as staged clinically. */
+var TREES={
+cervix:{
+ checks:[
+  ["distant","Spread to distant organs (e.g. lung, liver, bone, intraperitoneal disease, inguinal nodes)"],
+  ["bladderRectum","Biopsy-proven involvement of bladder or rectal mucosa"],
+  ["paraAortic","Para-aortic lymph node metastasis"],
+  ["pelvicNodes","Pelvic lymph node metastasis"],
+  ["wallHydro","Extension to the pelvic wall, or hydronephrosis / non-functioning kidney from the tumour"],
+  ["lowerVagina","Involvement of the lower third of the vagina"],
+  ["parametrium","Parametrial involvement, not reaching the pelvic wall"],
+  ["upperVagina","Involvement limited to the upper two-thirds of the vagina, without parametrial involvement"]
+ ],
+ selects:[
+  ["micro","How was it diagnosed when confined to the cervix?",["Not confined / not applicable","Invasive only by microscopy","Clinically visible (or deeper than 5 mm)"]],
+  ["depth","If microscopic only: deepest stromal invasion",["Not applicable","3 mm or less","More than 3 mm, up to 5 mm"]],
+  ["size","Greatest tumour dimension",["Not applicable","2 cm or less","More than 2 cm, up to 4 cm","More than 4 cm"]]
+ ],
+ rules:[
+  ["distant","IVB","Distant organ spread is stage IVB."],
+  ["bladderRectum","IVA","Biopsy-proven bladder or rectal mucosal involvement is stage IVA (bullous oedema alone does not qualify)."],
+  ["paraAortic","IIIC2","Para-aortic node metastasis is stage IIIC2, regardless of tumour size or local extent."],
+  ["pelvicNodes","IIIC1","Pelvic node metastasis is stage IIIC1, regardless of tumour size or local extent. Record r (imaging) or p (pathology)."],
+  ["wallHydro","IIIB","Pelvic wall extension, or hydronephrosis / non-functioning kidney from the tumour, is stage IIIB."],
+  ["lowerVagina","IIIA","Lower-third vaginal involvement without pelvic wall extension is stage IIIA."],
+  ["parametrium","IIB","Parametrial involvement short of the pelvic wall is stage IIB."],
+  ["upperVagina","SIZE4_IIA","Upper two-thirds vaginal involvement without parametrial invasion splits at 4 cm."],
+  ["CONFINED","CONFINED","Confined to the cervix: microscopy, depth and size decide stage I."]
+ ]
+}};
+function val(id){var e=document.getElementById("sel-"+id);return e?e.selectedIndex:0}
+function checked(id){var e=document.getElementById("sel-"+id);return !!(e&&e.checked)}
+function computeCervix(){
+ for(var i=0;i<7;i++){var r=TREES.cervix.rules[i];if(checked(r[0]))return{stage:r[1],why:r[2]}}
+ if(checked("upperVagina"))return val("size")===3?{stage:"IIA2",why:"Upper vaginal involvement, tumour more than 4 cm, is stage IIA2."}:{stage:"IIA1",why:"Upper vaginal involvement with tumour up to 4 cm is stage IIA1."};
+ if(val("micro")===1){
+  if(val("depth")===1)return{stage:"IA1",why:"Microscopic invasion 3 mm or less in depth is stage IA1."};
+  return{stage:"IA2",why:"Microscopic invasion more than 3 mm and up to 5 mm in depth is stage IA2."};
+ }
+ if(val("micro")===2){
+  if(val("size")===1)return{stage:"IB1",why:"Invasive carcinoma limited to the cervix, 2 cm or less, is stage IB1."};
+  if(val("size")===2)return{stage:"IB2",why:"Tumour more than 2 cm and up to 4 cm is stage IB2."};
+  if(val("size")===3)return{stage:"IB3",why:"Tumour more than 4 cm is stage IB3."};
+  return{stage:"",why:"Add the greatest tumour dimension to separate IB1, IB2 and IB3."};
+ }
+ return{stage:"",why:"Tick the findings that apply, or say how a cervix-confined tumour was diagnosed (microscopy and depth, or size)."};
+}
+function renderQuestions(){
+ qBox.innerHTML="";
+ var t=TREES[cancerSel.value];if(!t){qBox.innerHTML='<p class="selhint">This cancer joins the selector in a later update.</p>';return}
+ var fs=document.createElement("fieldset");fs.className="selopt";
+ var lg=document.createElement("legend");lg.textContent="Findings present (tick all that apply)";fs.appendChild(lg);
+ t.checks.forEach(function(c){var lb=document.createElement("label");var cb=document.createElement("input");cb.type="checkbox";cb.id="sel-"+c[0];lb.appendChild(cb);lb.appendChild(document.createTextNode(c[1]));fs.appendChild(lb)});
+ qBox.appendChild(fs);
+ t.selects.forEach(function(se){var wrap=document.createElement("div");wrap.className="selopt";var lb=document.createElement("label");lb.className="selrow";lb.textContent=se[1];var sel=document.createElement("select");sel.id="sel-"+se[0];se[2].forEach(function(o){var op=document.createElement("option");op.textContent=o;sel.appendChild(op)});lb.appendChild(sel);wrap.appendChild(lb);qBox.appendChild(wrap)});
+ out.textContent="";
+}
+cancerSel.addEventListener("change",renderQuestions);
+launch.addEventListener("click",function(){
+ layout.classList.add("hidden");panel.classList.remove("hidden");
+ document.querySelector(".searchbar").classList.add("hidden");launch.classList.add("hidden");
+ window.scrollTo(0,0);renderQuestions();
+});
+document.getElementById("selBack").addEventListener("click",function(){
+ panel.classList.add("hidden");layout.classList.remove("hidden");
+ document.querySelector(".searchbar").classList.remove("hidden");launch.classList.remove("hidden");
+});
+go.addEventListener("click",function(){
+ var r=cancerSel.value==="cervix"?computeCervix():{stage:"",why:"This cancer joins the selector in a later update."};
+ var h=r.stage?'<div class="sr-stage">'+r.stage+'</div><p>'+r.why+'</p>':'<p>'+r.why+'</p>';
+ if(r.stage)h+='<p><a href="#" id="selOpenCard">Open the '+r.stage+' stage card ↗</a></p>';
+ out.innerHTML=h;
+ var link=document.getElementById("selOpenCard");
+ if(link)link.addEventListener("click",function(e){e.preventDefault();
+  document.getElementById("selBack").click();
+  var tab=document.querySelector('.tab[data-id="cervix"]');if(tab)tab.click();
+ });
+});
+})();
+</script>
 </body></html>
