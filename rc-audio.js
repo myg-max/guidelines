@@ -34,7 +34,6 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/epilepsy-in-pregnancy-green-top-guideline-no-68/": {src:"audio/gtg68.mp3", dur:"2:09"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/": {src:"audio/gtg69.mp3", dur:"2:36"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-bladder-pain-syndrome-green-top-guideline-no-70/": {src:"audio/gtg70.mp3", dur:"1:58"},
- "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-inherited-bleeding-disorders-in-pregnancy-green-top-guideline-no-71/": {src:"audio/gtg71.mp3", dur:"2:00"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-with-obesity-in-pregnancy-green-top-guideline-no-72/": {src:"audio/gtg72.mp3", dur:"1:55"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/care-of-women-presenting-with-suspected-preterm-prelabour-rupture-of-membranes-from-24plus0-weeks-of-gestation-green-top-guideline-no-73/": {src:"audio/gtg73.mp3", dur:"2:06"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antenatal-corticosteroids-to-reduce-neonatal-morbidity-and-mortality-green-top-guideline-no-74/": {src:"audio/gtg74.mp3", dur:"2:11"},
