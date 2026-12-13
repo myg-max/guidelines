@@ -97,3 +97,5 @@ window.RC_AUDIO={
  "https://www.cosrh.org/Public/Public/Documents/fsrh-ceu-guidance-progestogen-only-injectables.aspx": {src:"audio/cosrh-injectables.mp3", dur:"1:54"},
  "https://www.cosrh.org/Public/Public/Documents/ceu-guideline-progestogen-only-pills.aspx": {src:"audio/cosrh-pop.mp3", dur:"2:08"}
 };
+
+window.RC_AUDIO["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-cysts-in-postmenopausal-women-green-top-guideline-no-34/"]={src:"",parts:10,dur:"2:33"};
