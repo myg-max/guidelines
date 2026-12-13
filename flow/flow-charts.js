@@ -257,7 +257,7 @@ function decorate(){
   var row=actionRow(card);if(!row)return;
   if(es.length){
    var d=document.createElement('details');d.className='sum fc-sum';
-   var sm=document.createElement('summary');sm.textContent='Sticky note';d.appendChild(sm);
+   var sm=document.createElement('summary');sm.textContent='CLINICAL PEARL';d.appendChild(sm);
    var w=document.createElement('div');w.className='sw';
    es.forEach(function(e){
     var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
