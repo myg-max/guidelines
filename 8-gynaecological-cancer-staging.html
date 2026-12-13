@@ -406,7 +406,20 @@ var CANCERS = [
       {s:"IVB", c:"<strong>Abdominal peritoneal metastasis beyond the pelvis</strong>."},
       {s:"IVC", c:"<strong>Distant metastasis</strong> — including lymph nodes <strong>above the renal vessels</strong> (extra- or intra-abdominal), lung, liver, brain or bone."}
     ]}
-  ]
+  ],
+  treatment:{
+    sourceLabel:"ESGO/ESTRO/ESP endometrial carcinoma guidelines (IJGC 2021) and the 2025 update (Lancet Oncology)",
+    sourceUrl:"https://www.international-journal-of-gynecological-cancer.com/article/S1048-891X(24)02602-1/pdf",
+    rows:[
+      ["Stage I-II surgery","Total hysterectomy with bilateral salpingo-oophorectomy, minimally invasive, without vaginal cuff resection. Sentinel node biopsy for staging in low/intermediate risk - it can be omitted without myometrial invasion, and systematic lymphadenectomy is not recommended in this group. Serous, carcinosarcoma and undifferentiated types add a staging infracolic omentectomy. Premenopausal patients under 45 with low-grade endometrioid, under-50% invasion and no extra-uterine disease can consider ovarian preservation."],
+      ["Fertility-sparing (atypical hyperplasia / EIN or grade 1 endometrioid, no myometrial invasion)","Refer to a specialised centre. Hysteroscopic resection, then progestin: medroxyprogesterone acetate 400-600 mg/day or megestrol acetate 160-320 mg/day; a levonorgestrel IUD can be combined. Fertility clinic review before and after."],
+      ["Adjuvant by risk group","Low risk, including stage I-II POLE-mutated without residual disease: no adjuvant treatment. Intermediate: adjuvant vaginal brachytherapy to reduce vaginal recurrence; omission can be considered in selected patients. High-intermediate and high: adjuvant radiotherapy with or without chemotherapy, set by the guideline's risk table and the MDT."],
+      ["Stage III-IVA (resectable)","MDT-planned multimodality treatment; surgery when complete resection is feasible, otherwise systemic treatment first. Mismatch-repair testing guides every first-line choice, and all patients are tested to triage for Lynch syndrome."],
+      ["Unresectable stage III-IV or recurrent","Carboplatin/paclitaxel is the first-line backbone; mismatch-repair-deficient tumours add an immune checkpoint inhibitor (dostarlimab, durvalumab or pembrolizumab) followed by ICI maintenance. Recurrence after prior chemotherapy: pembrolizumab plus lenvatinib. HER2 3+ tumours add trastuzumab."]
+    ],
+    source2Label:"2025 update (Lancet Oncology) ↗",
+    source2Url:"https://doi.org/10.1016/s1470-2045(25)00167-6"
+  }
 },
 {
   id:"ovary", name:"Ovary, fallopian tube & peritoneum", edition:"FIGO 2014 revision — current (FIGO Cancer Report)",
@@ -1077,6 +1090,7 @@ CANCERS.forEach(function(cancer){
     tp.appendChild(document.createTextNode("Source: "));
     var ta = document.createElement("a"); ta.href=cancer.treatment.sourceUrl; ta.target="_blank"; ta.rel="noopener"; ta.textContent=cancer.treatment.sourceLabel+" ↗";
     tp.appendChild(ta);
+    if(cancer.treatment.source2Url){ tp.appendChild(document.createTextNode(" · ")); var ta2=document.createElement("a"); ta2.href=cancer.treatment.source2Url; ta2.target="_blank"; ta2.rel="noopener"; ta2.textContent=cancer.treatment.source2Label; tp.appendChild(ta2); }
     tb.appendChild(tp);
     sec.appendChild(tb);
   }
