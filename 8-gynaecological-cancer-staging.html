@@ -270,6 +270,9 @@ footer p{margin:4px 0}
         <option value="vagina">Vaginal cancer (FIGO 2021)</option>
         <option value="sarcoma">Uterine sarcoma (FIGO 2009)</option>
         <option value="gtn">GTN - anatomical stage (FIGO/WHO 2000)</option>
+        <option value="endometrium">Endometrial cancer (FIGO 2023)</option>
+        <option value="ovary">Ovary / tube / peritoneum (FIGO 2014)</option>
+        <option value="vulva">Vulval cancer (FIGO 2021)</option>
       </select>
     </label>
     <div id="selQuestions"></div>
@@ -1241,6 +1244,63 @@ sarcoma:{
  ],
  rules:[]
 },
+endometrium:{
+ checks:[
+  ["distantMets","Distant metastasis - including nodes above the renal vessels, lung, liver, brain or bone"],
+  ["abdomPeritoneal","Abdominal peritoneal metastasis beyond the pelvis"],
+  ["bladderBowel","Invasion of the bladder mucosa and/or bowel mucosa"],
+  ["paraAortic","Para-aortic node metastasis up to the renal vessels (with or without pelvic nodes)"],
+  ["pelvicNodes","Pelvic lymph node metastasis only"],
+  ["pelvicPeritoneum","Metastasis to the pelvic peritoneum"],
+  ["vaginaParametria","Spread to the vagina and/or parametria"],
+  ["serosa","Involvement of the uterine subserosa, or spread through the serosa"],
+  ["adnexa","Spread to the ovary or fallopian tube (direct extension or metastasis)"],
+  ["ia3","Synchronous low-grade endometrioid of uterus and ovary meeting ALL IA3 criteria (superficial invasion only, no substantial LVSI, no other metastases, unilateral intact ovarian tumour)"]
+ ],
+ selects:[
+  ["histo","Histological type",["Non-aggressive (low-grade endometrioid)","Aggressive (serous, high-grade endometrioid, clear cell, carcinosarcoma, undifferentiated, mixed)"]],
+  ["lvsi","LVSI (lymphovascular space invasion)",["None or focal","Substantial (5 or more vessels)"]],
+  ["invasion","Myometrial invasion",["None - confined to a polyp or the endometrium","Less than half of the myometrium","Half or more of the myometrium"]],
+  ["stroma","Cervical stromal invasion",["No cervical stromal invasion","Cervical stromal invasion present"]],
+  ["pole","POLE-mutated molecular class",["No / not known","POLE-mutated"]],
+  ["p53","p53-abnormal molecular class",["No / not known","p53-abnormal"]]
+ ],
+ rules:[]
+},
+ovary:{
+ checks:[
+  ["distantParenchymal","Parenchymal metastases or extra-abdominal metastases (including inguinal nodes, transmural bowel involvement)"],
+  ["pleural","Pleural effusion with positive cytology"],
+  ["peritoBig","Macroscopic peritoneal metastasis beyond the pelvis, more than 2 cm (includes liver/spleen capsule)"],
+  ["peritoSmall","Macroscopic peritoneal metastasis beyond the pelvis, 2 cm or less"],
+  ["nodesOnly","Positive retroperitoneal lymph nodes only, no extrapelvic peritoneal disease"],
+  ["microExtra","Microscopic extrapelvic (above the pelvic brim) peritoneal involvement, with or without nodes"],
+  ["pelvicOther","Extension to other pelvic intraperitoneal tissues"],
+  ["uterusTubes","Extension and/or implants on the uterus, fallopian tubes or ovaries"]
+ ],
+ selects:[
+  ["nodeSize","If nodes only: largest nodal metastasis",["10 mm or less","More than 10 mm"]],
+  ["laterality","Tumour limited to",["One ovary or tube","Both ovaries or tubes"]],
+  ["capsule","Capsule / surface status",["Capsule intact, no surface tumour","Surgical spill (capsule ruptured during surgery)","Capsule ruptured before surgery, or tumour on the surface"]],
+  ["cytology","Ascites or peritoneal washings",["No malignant cells","Malignant cells present"]]
+ ],
+ rules:[]
+},
+vulva:{
+ checks:[
+  ["distant","Distant metastases (including pelvic lymph node metastasis)"],
+  ["fixedBone","Disease fixed to the pelvic bone, or fixed or ulcerated regional lymph nodes"],
+  ["nodesExtra","Regional lymph node metastases with extracapsular spread"],
+  ["nodesLarge","Regional lymph node metastases more than 5 mm"],
+  ["upperOrSmallNodes","Extension to the upper two-thirds of the urethra or vagina, or bladder or rectal mucosa - or regional node metastases 5 mm or less"],
+  ["lowerThirds","Extension to the lower one-third of the urethra, vagina or anus, with negative nodes"]
+ ],
+ selects:[
+  ["size","Greatest tumour dimension",["2 cm or less","More than 2 cm"]],
+  ["invasion","Stromal invasion",["1 mm or less","More than 1 mm"]]
+ ],
+ rules:[]
+},
 gtn:{
  checks:[
   ["otherDistant","Metastases to other distant sites (liver, brain, kidney, spleen, gastrointestinal tract)"],
@@ -1277,7 +1337,50 @@ function computeGtn(){
  if(checked("genital"))return{stage:"II",why:"GTN outside the uterus but limited to the genital structures is stage II."};
  return{stage:"I",why:"GTN confined to the uterus is stage I."};
 }
-var COMPUTE={cervix:computeCervix,vagina:computeVagina,sarcoma:computeSarcoma,gtn:computeGtn};
+function computeEndometrium(){
+ if(checked("distantMets"))return{stage:"IVC",why:"Distant metastasis, including nodes above the renal vessels, is stage IVC."};
+ if(checked("abdomPeritoneal"))return{stage:"IVB",why:"Abdominal peritoneal metastasis beyond the pelvis is stage IVB."};
+ if(checked("bladderBowel"))return{stage:"IVA",why:"Bladder and/or bowel mucosal invasion is stage IVA."};
+ if(checked("paraAortic"))return{stage:"IIIC2",why:"Para-aortic nodal metastasis up to the renal vessels is stage IIIC2 (record i for micrometastasis, ii for macrometastasis)."};
+ if(checked("pelvicNodes"))return{stage:"IIIC1",why:"Pelvic nodal metastasis is stage IIIC1 (record i for micrometastasis, ii for macrometastasis)."};
+ if(checked("pelvicPeritoneum"))return{stage:"IIIB2",why:"Metastasis to the pelvic peritoneum is stage IIIB2."};
+ if(checked("vaginaParametria"))return{stage:"IIIB1",why:"Spread to the vagina and/or parametria is stage IIIB1."};
+ if(checked("serosa"))return{stage:"IIIA2",why:"Subserosal involvement or spread through the serosa is stage IIIA2."};
+ if(checked("adnexa")&&!checked("ia3"))return{stage:"IIIA1",why:"Spread to the ovary or fallopian tube is stage IIIA1 unless all IA3 criteria are met."};
+ if(checked("ia3"))return{stage:"IA3",why:"Synchronous low-grade endometrioid tumours of uterus and ovary meeting all IA3 criteria stay IA3."};
+ if(val("pole")===1)return{stage:"IA",why:"A POLE-mutated cancer confined to the uterine corpus, or with cervical extension, is stage IA regardless of LVSI or histological type - record it as IAm(POLEmut)."};
+ if(val("p53")===1&&val("invasion")>=1)return{stage:"IIC",why:"A p53-abnormal cancer confined to the corpus with any myometrial invasion is stage IIC - record it as IICm(p53abn)."};
+ if(val("histo")===1)return val("invasion")===0?{stage:"IC",why:"An aggressive histological type with no myometrial invasion is stage IC."}:{stage:"IIC",why:"An aggressive histological type with any myometrial invasion is stage IIC."};
+ if(val("stroma")===1)return{stage:"IIA",why:"Cervical stromal invasion by a non-aggressive type is stage IIA."};
+ if(val("lvsi")===1)return{stage:"IIB",why:"Substantial LVSI in a non-aggressive type is stage IIB."};
+ if(val("invasion")===0)return{stage:"IA1",why:"A non-aggressive type limited to a polyp or the endometrium is stage IA1."};
+ if(val("invasion")===1)return{stage:"IA2",why:"A non-aggressive type invading less than half of the myometrium with no or focal LVSI is stage IA2."};
+ return{stage:"IB",why:"A non-aggressive type invading half or more of the myometrium with no or focal LVSI is stage IB."};
+}
+function computeOvary(){
+ if(checked("distantParenchymal"))return{stage:"IVB",why:"Parenchymal or extra-abdominal metastases (including inguinal nodes) are stage IVB."};
+ if(checked("pleural"))return{stage:"IVA",why:"Pleural effusion with positive cytology is stage IVA."};
+ if(checked("peritoBig"))return{stage:"IIIC",why:"Macroscopic extrapelvic peritoneal metastasis over 2 cm (with or without nodes) is stage IIIC."};
+ if(checked("peritoSmall"))return{stage:"IIIB",why:"Macroscopic extrapelvic peritoneal metastasis of 2 cm or less (with or without nodes) is stage IIIB."};
+ if(checked("nodesOnly"))return val("nodeSize")===0?{stage:"IIIA1(i)",why:"Positive retroperitoneal nodes only, largest 10 mm or less, is stage IIIA1(i)."}:{stage:"IIIA1(ii)",why:"Positive retroperitoneal nodes only, largest over 10 mm, is stage IIIA1(ii)."};
+ if(checked("microExtra"))return{stage:"IIIA2",why:"Microscopic extrapelvic peritoneal involvement, with or without nodes, is stage IIIA2."};
+ if(checked("pelvicOther"))return{stage:"IIB",why:"Extension to other pelvic intraperitoneal tissues is stage IIB."};
+ if(checked("uterusTubes"))return{stage:"IIA",why:"Extension or implants on the uterus, tubes or ovaries is stage IIA."};
+ if(val("cytology")===1)return{stage:"IC3",why:"Malignant cells in ascites or peritoneal washings make stage IC3."};
+ if(val("capsule")===2)return{stage:"IC2",why:"Capsule rupture before surgery, or tumour on the surface, is stage IC2."};
+ if(val("capsule")===1)return{stage:"IC1",why:"Surgical spill (capsule ruptured during surgery) is stage IC1."};
+ return val("laterality")===0?{stage:"IA",why:"Tumour limited to one ovary or tube, capsule intact, no surface tumour, no malignant cells, is stage IA."}:{stage:"IB",why:"Tumour limited to both ovaries or tubes, capsules intact, is stage IB."};
+}
+function computeVulva(){
+ if(checked("distant"))return{stage:"IVB",why:"Distant metastases, including pelvic lymph nodes, are stage IVB."};
+ if(checked("fixedBone"))return{stage:"IVA",why:"Disease fixed to the pelvic bone, or fixed or ulcerated regional nodes, is stage IVA."};
+ if(checked("nodesExtra"))return{stage:"IIIC",why:"Regional node metastases with extracapsular spread are stage IIIC."};
+ if(checked("nodesLarge"))return{stage:"IIIB",why:"Regional node metastases over 5 mm are stage IIIB."};
+ if(checked("upperOrSmallNodes"))return{stage:"IIIA",why:"Upper two-thirds urethral or vaginal extension, bladder or rectal mucosa, or regional nodes up to 5 mm, is stage IIIA."};
+ if(checked("lowerThirds"))return{stage:"II",why:"Extension to the lower third of the urethra, vagina or anus with negative nodes is stage II."};
+ return (val("size")===0&&val("invasion")===0)?{stage:"IA",why:"Tumour 2 cm or less with stromal invasion of 1 mm or less is stage IA."}:{stage:"IB",why:"Tumour over 2 cm, or stromal invasion over 1 mm, is stage IB."};
+}
+var COMPUTE={cervix:computeCervix,vagina:computeVagina,sarcoma:computeSarcoma,gtn:computeGtn,endometrium:computeEndometrium,ovary:computeOvary,vulva:computeVulva};
 var GTN_NOTE=" Write the anatomical stage with the WHO prognostic score, e.g. III:7 - the score, not the stage, decides treatment intensity.";
 function computeCervix(){
  for(var i=0;i<7;i++){var r=TREES.cervix.rules[i];if(checked(r[0]))return{stage:r[1],why:r[2]}}
