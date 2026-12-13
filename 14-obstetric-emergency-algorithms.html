@@ -352,7 +352,7 @@
 
       <main id="em-tools" hidden>
         <header class="tool-nav"><button type="button" class="back-btn" id="em-tools-back">← All</button><h1 id="em-tools-title" tabindex="-1">Tools</h1></header>
-        <details id="em-feature-tips"><summary>Tips: what you can do in Tools</summary><ul><li><button class="back-btn" type="button" data-tip-target="drug">Drug cards</button><p>Find drug reference cards and their linked sources.</p></li><li><button class="back-btn" type="button" data-tip-target="case">Case</button><p>Find the timer, blood-loss log, Apgar record, pathways, team roles and handover tools. Use End Case to clear the session.</p></li><li><button class="back-btn" type="button" data-tip-target="listen">Listen</button><p>Choose an algorithm to read aloud on a supported device.</p></li><li><button class="back-btn" type="button" data-tip-target="print">Print</button><p>Open a printable algorithm checklist. Save as PDF if your browser supports it.</p></li><li><button class="back-btn" type="button" data-tip-target="contacts">Hospital contacts</button><p>Add your own local numbers. They stay in this browser on this device.</p></li><li><button class="back-btn" type="button" data-tip-target="support">Staff support</button><p>Find practical suggestions and links for staff after an emergency.</p></li><li><button class="back-btn" type="button" data-tip-target="policy">Local policy</button><p>Keep device-local notes separate from the linked national guideline.</p></li><li><button class="back-btn" type="button" data-tip-target="changes">Changes</button><p>See selected dated updates and open their sources.</p></li></ul></details>
+        <details id="em-feature-tips"><summary>Tips: what you can do in Tools</summary><ul><li><button class="back-btn" type="button" data-tip-target="drug">Drug cards</button><p>Find drug reference cards and their linked sources.</p></li><li><button class="back-btn" type="button" data-tip-target="case">Case</button><p>Find the timer, blood-loss log, APGAR record, pathways, team roles and handover tools. Use End Case to clear the session.</p></li><li><button class="back-btn" type="button" data-tip-target="listen">Listen</button><p>Choose an algorithm to read aloud on a supported device.</p></li><li><button class="back-btn" type="button" data-tip-target="print">Print</button><p>Open a printable algorithm checklist. Save as PDF if your browser supports it.</p></li><li><button class="back-btn" type="button" data-tip-target="contacts">Hospital contacts</button><p>Add your own local numbers. They stay in this browser on this device.</p></li><li><button class="back-btn" type="button" data-tip-target="support">Staff support</button><p>Find practical suggestions and links for staff after an emergency.</p></li><li><button class="back-btn" type="button" data-tip-target="policy">Local policy</button><p>Keep device-local notes separate from the linked national guideline.</p></li><li><button class="back-btn" type="button" data-tip-target="changes">Changes</button><p>See selected dated updates and open their sources.</p></li></ul></details>
         <nav class="tabs" aria-label="Emergency tools" id="em-tool-sections"><button type="button" aria-pressed="true" data-section="drug">Drug cards</button><button type="button" aria-pressed="false" data-section="contacts">Hospital contacts</button><button type="button" aria-pressed="false" data-section="support">Staff support</button><button type="button" aria-pressed="false" data-section="listen">Listen</button><button type="button" aria-pressed="false" data-section="print">Print</button><button type="button" aria-pressed="false" data-section="case">Case</button><button type="button" aria-pressed="false" data-section="policy">Local policy</button><button type="button" aria-pressed="false" data-section="changes">Changes</button></nav>
         <section id="em-drug-section">
         <p class="tool-note">Reference for trained teams. Check the indication, product, concentration and local protocol before use. This page does not calculate or prescribe doses.</p>
@@ -406,7 +406,7 @@
           <form id="em-loss-form" class="em-case-inline"><label class="em-sr" for="em-loss-input">Measured blood loss in ml</label><input id="em-loss-input" inputmode="numeric" maxlength="5" placeholder="Measured loss, ml" autocomplete="off"><button class="back-btn" type="submit">Add</button></form>
           <p class="em-case-clock"><span id="em-loss-total">0 ml</span> <span id="em-loss-band" class="tool-note"></span></p>
           <ul id="em-loss-list" class="em-contact-list" aria-label="Blood loss entries"></ul>
-          <h3>Apgar timer and score</h3>
+          <h3>APGAR timer and score</h3>
           <p class="tool-note">AAP/ACOG: score at 1 and 5 minutes after birth; if the 5-minute score is below 7, repeat every 5 minutes up to 20 minutes. 7-10 reassuring, 4-6 moderately abnormal, 0-3 low. The score does not predict an individual infant's outcome.</p>
           <p class="em-case-clock" id="em-apgar-elapsed">00:00</p>
           <p id="em-apgar-next" class="tool-note"></p>
@@ -414,7 +414,7 @@
           <div id="em-apgar-rows"></div>
           <div class="em-contact-actions"><button class="back-btn" type="button" id="em-apgar-record">Record score</button></div>
           <p id="em-apgar-status" class="tool-note" role="status"></p>
-          <ul id="em-apgar-log" class="em-contact-list" aria-label="Recorded Apgar scores"></ul>
+          <ul id="em-apgar-log" class="em-contact-list" aria-label="Recorded APGAR scores"></ul>
           <h3>Maternal sepsis timeline</h3>
           <p class="tool-note">Use alongside your maternal sepsis pathway for pregnancy and the recent postpartum period. Record actions taken; this tracker does not assess risk, prescribe treatment or replace escalation. Start on suspicion for the timeline; note when your local pathway's high-risk criteria are first identified.</p>
           <p class="em-case-clock" id="em-sepsis-elapsed">--:--</p>
@@ -1842,10 +1842,10 @@
         },
         {
  id:'newborn',cat:'obs',prov:'RCUK Newborn Life Support · Oct 2025 + ACOG/AAP Committee Opinion 644 (2015)',alerts:[],tag:'Newborn',
- name:'Newborn Resuscitation & Apgar',ref:'Resuscitation Council UK 2025 · ACOG/AAP No. 644',color:'var(--blue)',soft:'var(--blue-soft)',
+ name:'Newborn Resuscitation & APGAR',ref:'Resuscitation Council UK 2025 · ACOG/AAP No. 644',color:'var(--blue)',soft:'var(--blue-soft)',
  src:'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/newborn-resuscitation-and-support-transition-infants-birth',
- first:'Dry, warm, assess breathing and heart rate; start ventilation as soon as possible, ideally within 60 seconds, if not breathing effectively. Never wait for an Apgar score.',
- recognise:'Assess breathing, heart rate and muscle tone - act if the baby is apnoeic, gasping or not breathing effectively, or the heart rate is low. First heart-rate check by stethoscope; add pulse oximetry or ECG once interventions start. The Apgar score describes the condition and the response to resuscitation - it is never the trigger to start it (ACOG/AAP 644), and a score given during resuscitation is not equivalent to one in a spontaneously breathing baby.',
+ first:'Dry, warm, assess breathing and heart rate; start ventilation as soon as possible, ideally within 60 seconds, if not breathing effectively. Never wait for an APGAR score.',
+ recognise:'Assess breathing, heart rate and muscle tone - act if the baby is apnoeic, gasping or not breathing effectively, or the heart rate is low. First heart-rate check by stethoscope; add pulse oximetry or ECG once interventions start. The APGAR score describes the condition and the response to resuscitation - it is never the trigger to start it (ACOG/AAP 644), and a score given during resuscitation is not equivalent to one in a spontaneously breathing baby.',
  call:'Call the neonatal or paediatric team early for any baby needing more than brief airway and breathing support. Note the time of birth.',
  phases:[
   {title:'Dry, warm, assess',steps:[
@@ -1871,11 +1871,11 @@
    {t:'Adrenaline '+DOSE('20 micrograms/kg IV/IO')+' ('+DOSE('0.2 mL/kg')+' of 1:10,000), repeat every '+DOSE('4 min')+' only if heart rate remains below 60/min; '+DOSE('100 micrograms/kg')+' via the tracheal tube if intubated and vascular access is unavailable. If heart rate remains below 60/min when access is obtained, give the vascular dose immediately regardless of when the tracheal dose was given'},
    {t:'Glucose '+DOSE('200 mg/kg')+' ('+DOSE('2 mL/kg of 10% glucose')+') only if blood glucose is low (a common threshold is 2.6 mmol/L) - check first, do not treat empirically'},
    {t:'If blood loss is suspected or the baby is unresponsive to other measures: '+DOSE('10 mL/kg')+' group O Rh-negative blood or isotonic crystalloid'}]},
-  {title:'Apgar and afterwards',steps:[
-   {t:'Score Apgar at '+DOSE('1 and 5 min')+' and keep scoring separate from action'},
+  {title:'APGAR and afterwards',steps:[
+   {t:'Score APGAR at '+DOSE('1 and 5 min')+' and keep scoring separate from action'},
    {t:'After stabilisation: check blood glucose, keep temperature in range, document times and interventions, hand over to the neonatal team and debrief the parents'}]}],
  never:[
-  'Delay ventilation to assign an Apgar score or wait for the 1-minute score.',
+  'Delay ventilation to assign an APGAR score or wait for the 1-minute score.',
   'Give glucose empirically during resuscitation - check the level first and treat only if low.',
   'Milk the cord in babies under 28 weeks; delayed clamping is preferred (cut cord milking is an alternative only at 28 weeks and over when delayed clamping cannot be performed).'],
  keynums:[{v:'60 s',k:'Aim to start ventilation by this point when indicated'},{v:'5 × 2–3 s',k:'Inflation breaths'},{v:'3:1 · 90+30/min',k:'Compressions : ventilations'},{v:'20 mcg/kg IV',k:'Adrenaline, every 4 min'}]
@@ -2524,8 +2524,8 @@ for(const [name,...opts] of SIGNS){const row=document.createElement('div');row.c
 startBtn.onclick=()=>{if(caseStart)return;caseStart=Date.now();startBtn.disabled=true;status.textContent='Case timer running.';render()};
 logForm.addEventListener('submit',e=>{e.preventDefault();if(!caseStart){status.textContent='Start the case timer first.';return}const t=logInput.value.trim();if(!t)return;log.push({text:t,at:Date.now()});logInput.value='';render()});
 lossForm.addEventListener('submit',e=>{e.preventDefault();const n=Number(lossInput.value);if(!Number.isFinite(n)||n<=0||n>20000||!/^\d+$/.test(lossInput.value.trim())){status.textContent='Enter the measured loss in ml as a whole number.';return}loss.push({ml:n,at:Date.now()});lossInput.value='';status.textContent='';render()});
-apStart.onclick=()=>{if(apgarStart)return;apgarStart=Date.now();apStart.disabled=true;apStatus.textContent='Apgar timer running.';render()};
-apRecord.onclick=()=>{if(!apgarStart){apStatus.textContent='Start the Apgar timer first.';return}let total=0,detail=[];for(const row of apRows.children){const b=row.querySelector('[aria-pressed=true]');if(!b){apStatus.textContent='Score all five signs first.';return}total+=Number(b.dataset.v);detail.push(row.dataset.sign+' '+b.dataset.v)}
+apStart.onclick=()=>{if(apgarStart)return;apgarStart=Date.now();apStart.disabled=true;apStatus.textContent='APGAR timer running.';render()};
+apRecord.onclick=()=>{if(!apgarStart){apStatus.textContent='Start the APGAR timer first.';return}let total=0,detail=[];for(const row of apRows.children){const b=row.querySelector('[aria-pressed=true]');if(!b){apStatus.textContent='Score all five signs first.';return}total+=Number(b.dataset.v);detail.push(row.dataset.sign+' '+b.dataset.v)}
  apScores.push({total,at:Date.now(),detail:detail.join(', ')});for(const row of apRows.children)for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed','false');apStatus.textContent='Score recorded.';render()};
 function endCase(){caseStart=null;apgarStart=null;log=[];loss=[];apScores=[];startBtn.disabled=false;apStart.disabled=false;logInput.value='';lossInput.value='';for(const row of apRows.children)for(const b of row.querySelectorAll('button'))b.setAttribute('aria-pressed','false');status.textContent='Case ended. All case entries were cleared from this tab.';document.dispatchEvent(new Event('em-case-reset'));apStatus.textContent='';render()}
 function bindEnd(){endBox.replaceChildren();const b=document.createElement('button');b.className='back-btn';b.type='button';b.id='em-case-end';b.textContent='End case and clear';b.onclick=endFlow;endBox.append(b)}
@@ -2567,7 +2567,7 @@ function sessionLines(){const d=window.emCaseData?window.emCaseData():{};const L
  for(const id of opened){const a=algoById(id);if(!a)continue;const done=(tickMap[id]||[]).filter(Boolean).length;L.push(a.name+': '+done+' of '+stepsOf(a)+' steps done')}
  if(d.log&&d.log.length){L.push('Actions:');for(const x of d.log)L.push('- '+x.text+' ('+(d.caseStart?fmt(x.at-d.caseStart)+' elapsed, ':'')+new Date(x.at).toLocaleTimeString('en-GB')+')')}
  const total=(d.loss||[]).reduce((a,b)=>a+b.ml,0);if(total)L.push('Measured blood loss: '+total.toLocaleString('en-GB')+' ml');
- for(const x of d.apScores||[])L.push('Apgar '+x.total+'/10 at '+(d.apgarStart?fmt(x.at-d.apgarStart):'')+' after birth');
+ for(const x of d.apScores||[])L.push('APGAR '+x.total+'/10 at '+(d.apgarStart?fmt(x.at-d.apgarStart):'')+' after birth');
  const team=Object.entries(roleState).filter(([,v])=>v&&v.trim());if(team.length)L.push('Team: '+team.map(([k,v])=>k+': '+v.trim()).join('; '));
  return {d,L}}
 async function copyBox(t,statusEl){t.select();try{await navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(x){}}statusEl.textContent='Copied. Paste it into your own handover or call note.'}
