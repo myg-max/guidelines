@@ -492,7 +492,19 @@ var CANCERS = [
       {s:"IV", c:"<strong>All other metastatic sites</strong> — e.g. liver, brain, kidney, spleen, gastrointestinal tract."}
     ]}
   ],
-  gtnScore:true
+  gtnScore:true,
+  followup:[
+    "Register every molar pregnancy with a trophoblastic centre and follow <strong>serial serum hCG</strong>. <strong>Partial mole:</strong> samples every 2 weeks until hCG is normal, then one confirmatory normal sample at least 4 weeks later ends follow-up (RCOG GTG 38, 2020; UK trophoblastic centre practice).",
+    "<strong>Complete mole:</strong> if hCG normalises within 56 days of the pregnancy event, follow-up runs <strong>6 months from uterine removal</strong>; if it does not normalise within 56 days, follow-up runs <strong>6 months from the date hCG normalises</strong> (RCOG GTG 38, 2020).",
+    "A pregnancy after a previous mole that never needed GTN treatment does <strong>not</strong> need a post-pregnancy hCG sample (RCOG GTG 38, 2020).",
+    "Contraceptive hormones after evacuation do not increase the risk of progression; oestrogen therapy and fertility drugs can be used once hCG is normal (RCOG GTG 38; Charing Cross).",
+    "<strong>Treat when hCG behaves badly:</strong> plateau (4 values within ±10% over 3 weeks), rise (more than 10% across 3 values over 2 weeks), or persistence beyond 6 months after evacuation, even if still falling (FIGO criteria, Charing Cross).",
+    "The score decides the regimen, not the stage: <strong>0-6 low risk</strong> = single-agent intramuscular methotrexate with folinic acid; <strong>7 or more high risk</strong> = multi-agent chemotherapy (RCOG GTG 38)."
+  ],
+  followupSources:[
+    ["RCOG Green-top Guideline No. 38: The Management of Gestational Trophoblastic Disease (2020)","https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/gestational-trophoblastic-disease-green-top-guideline-no-38/"],
+    ["Charing Cross Hospital trophoblastic centre - information for clinicians","https://www.hmole-chorio.org.uk/info-for-clinicians/clinicians_info_pre_cxh/"]
+  ]
 },
 {
   id:"sarcoma", name:"Uterine sarcoma", edition:"FIGO 2009",
@@ -984,6 +996,24 @@ CANCERS.forEach(function(cancer){
 
   if(cancer.gtnScore){
     sec.appendChild(buildScoreSection());
+  }
+
+  if(cancer.followup){
+    var fu = el('<div class="note" style="margin-top:14px"><h3>hCG follow-up and when treatment is needed</h3></div>');
+    var ulf = document.createElement("ul");
+    cancer.followup.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ulf.appendChild(li); });
+    fu.appendChild(ulf);
+    if(cancer.followupSources){
+      var sp = document.createElement("p");
+      sp.appendChild(document.createTextNode("Sources: "));
+      cancer.followupSources.forEach(function(pair, i){
+        if(i) sp.appendChild(document.createTextNode(" · "));
+        var la = document.createElement("a"); la.href=pair[1]; la.target="_blank"; la.rel="noopener"; la.textContent=pair[0]+" ↗";
+        sp.appendChild(la);
+      });
+      fu.appendChild(sp);
+    }
+    sec.appendChild(fu);
   }
 
   var srcNote = el('<p style="font-size:.85rem;color:var(--ink3);margin-top:14px"></p>');
