@@ -470,7 +470,7 @@ var CANCERS = [
   sourceUrl:"https://obgyn.onlinelibrary.wiley.com/doi/10.1002/ijgo.12615",
   changed:[
     "GTN is the exception: it is staged <strong>anatomically (I–IV)</strong> <em>and</em> given a <strong>WHO prognostic score</strong>. The two are written together, separated by a colon — e.g. <strong>Stage III:7</strong>.",
-    "The score, not the anatomical stage alone, decides treatment intensity: <strong>0–6 = low risk</strong> (single-agent chemotherapy), <strong>≥7 = high risk</strong> (multi-agent chemotherapy)."
+    "Interpret the anatomical stage and prognostic score together with the specialist centre. The numerical score alone does not select treatment."
   ],
   keypoints:[
     "<strong>Lung metastases = stage III</strong> however extensive the genital tract disease — lungs are scored 0 in the WHO system, the most favourable metastatic site.",
@@ -492,7 +492,19 @@ var CANCERS = [
       {s:"IV", c:"<strong>All other metastatic sites</strong> — e.g. liver, brain, kidney, spleen, gastrointestinal tract."}
     ]}
   ],
-  gtnScore:true
+  gtnScore:true,
+  followup:[
+    "<strong>After a molar pregnancy:</strong> refer to a specialist trophoblastic disease centre and follow its hCG testing schedule. FIGO 2025 recommends testing every 1–2 weeks while hCG remains elevated; if a rise or plateau is seen during fortnightly monitoring, repeat after 1 week under the centre's guidance.",
+    "<strong>Partial mole:</strong> FIGO 2025 recommends one confirmatory test 1 month after the first normal hCG result. RCOG GTG 38 (2020) specifies two normal samples at least 4 weeks apart.",
+    "<strong>Complete mole:</strong> FIGO 2025 recommends monthly monitoring for 6 months after hCG first normalises. RCOG GTG 38 (2020) uses a different schedule: 6 months from uterine evacuation if hCG normalises within 56 days, otherwise 6 months from normalisation. Follow the assigned centre's protocol.",
+    "<strong>When to refer for assessment of post-molar GTN:</strong> FIGO 2025 lists an hCG plateau across four measurements over at least 3 weeks, a rise across three consecutive weekly measurements over at least 2 weeks, or histological choriocarcinoma. The centre should interpret results and decide on treatment. Persistent elevation also warrants specialist review; persistence for 6 months alone is not listed in FIGO 2025 Box 1.",
+    "<strong>After GTN treatment:</strong> FIGO 2025 recommends monthly hCG for at least 12 months and reliable contraception during this interval. Follow the specialist centre's plan.",
+    "<strong>Risk score:</strong> stage, score and tumour type must be interpreted together by the specialist team. The standard prognostic score does not guide management of placental-site or epithelioid trophoblastic tumours."
+  ],
+  followupSources:[
+    ["FIGO Cancer Report: Diagnosis and management of gestational trophoblastic disease, 2025 update","https://pmc.ncbi.nlm.nih.gov/articles/PMC12411817/"],
+    ["RCOG Green-top Guideline No. 38 (2020)","https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/gestational-trophoblastic-disease-green-top-guideline-no-38/"]
+  ]
 },
 {
   id:"sarcoma", name:"Uterine sarcoma", edition:"FIGO 2009",
@@ -543,7 +555,7 @@ var WHO_FACTORS = [
   {name:"Interval from index pregnancy", opts:[["< 4 months",0],["4 – <7 months",1],["7 – <13 months",2],["≥ 13 months",4]]},
   {name:"Pre-treatment serum hCG", opts:[["< 10³ IU/L",0],["10³ – <10⁴ IU/L",1],["10⁴ – <10⁵ IU/L",2],["≥ 10⁵ IU/L",4]]},
   {name:"Largest tumour size (incl. uterus)", opts:[["< 3 cm",0],["3 – <5 cm",1],["≥ 5 cm",2]]},
-  {name:"Site of metastases", opts:[["Lung",0],["Spleen, kidney",1],["Gastrointestinal tract",2],["Liver, brain",4]]},
+  {name:"Site of metastases", opts:[["No metastases",0],["Lung",0],["Spleen, kidney",1],["Gastrointestinal tract",2],["Liver, brain",4]]},
   {name:"Number of metastases", opts:[["None",0],["1 – 4",1],["5 – 8",2],["> 8",4]]},
   {name:"Previous failed chemotherapy", opts:[["None",0],["Single drug",2],["Two or more drugs",4]]}
 ];
@@ -986,6 +998,24 @@ CANCERS.forEach(function(cancer){
     sec.appendChild(buildScoreSection());
   }
 
+  if(cancer.followup){
+    var fu = el('<div class="note" style="margin-top:14px"><h3>hCG follow-up and specialist referral</h3></div>');
+    var ulf = document.createElement("ul");
+    cancer.followup.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ulf.appendChild(li); });
+    fu.appendChild(ulf);
+    if(cancer.followupSources){
+      var sp = document.createElement("p");
+      sp.appendChild(document.createTextNode("Sources: "));
+      cancer.followupSources.forEach(function(pair, i){
+        if(i) sp.appendChild(document.createTextNode(" · "));
+        var la = document.createElement("a"); la.href=pair[1]; la.target="_blank"; la.rel="noopener"; la.textContent=pair[0]+" ↗";
+        sp.appendChild(la);
+      });
+      fu.appendChild(sp);
+    }
+    sec.appendChild(fu);
+  }
+
   var srcNote = el('<p style="font-size:.85rem;color:var(--ink3);margin-top:14px"></p>');
   srcNote.innerHTML = "Source: ";
   var a = document.createElement("a"); a.href=cancer.sourceUrl; a.target="_blank"; a.rel="noopener"; a.textContent=cancer.sourceLabel;
@@ -998,17 +1028,18 @@ CANCERS.forEach(function(cancer){
 function buildScoreSection(){
   var wrap = el('<div class="score-wrap" id="whoScore"></div>');
   wrap.appendChild(el('<h3>WHO prognostic score — calculator</h3>'));
-  wrap.appendChild(el('<p class="hint">Pick one option per factor. The total is the number written after the colon in the FIGO stage (e.g. Stage III:7). Score 0–6 = low risk · ≥7 = high risk.</p>'));
+  wrap.appendChild(el('<p class="hint">Select all eight known factors to calculate the numerical score. Record it alongside the anatomical stage (e.g. Stage III:7). Do not use this score for placental-site or epithelioid trophoblastic tumours.</p>'));
   WHO_FACTORS.forEach(function(f, i){
     var row = el('<div class="scorerow"></div>');
     var lab = el('<label></label>'); lab.textContent = f.name; lab.htmlFor = "who-"+i; row.appendChild(lab);
     var sel = document.createElement("select"); sel.id="who-"+i; sel.dataset.factor=f.name;
+    var none=document.createElement("option"); none.textContent="Choose a known finding"; none.value=""; sel.appendChild(none);
     f.opts.forEach(function(o){ var op=document.createElement("option"); op.textContent=o[0]+"  ·  "+o[1]; op.value=o[1]; sel.appendChild(op); });
     sel.addEventListener("change", updateScore);
     row.appendChild(sel);
     wrap.appendChild(row);
   });
-  var tot = el('<div class="scoretotal"><span>Total score</span><span class="num" id="scoreNum">0</span><span class="riskbadge risk-low" id="scoreRisk">Low risk — single-agent chemotherapy is the usual approach</span></div>');
+  var tot = el('<div class="scoretotal"><span>Total score</span><span class="num" id="scoreNum">Not calculated</span><span id="scoreRisk" role="status">Choose all eight factors</span></div>');
   wrap.appendChild(tot);
 
   /* Full scoring table for reference */
@@ -1033,16 +1064,17 @@ function buildScoreSection(){
   });
   tblWrap.appendChild(tbl);
   wrap.appendChild(tblWrap);
-  wrap.appendChild(el('<p class="hint" style="margin-top:10px">There is no score of 3 — the scale runs 0, 1, 2, 4. Low risk: total 0–6. High risk: total ≥7.</p>'));
+  wrap.appendChild(el('<p class="hint" style="margin-top:10px">Individual factors score 0, 1, 2 or 4. Use the full FIGO guidance and the specialist centre to interpret the total.</p>'));
   return wrap;
 }
 function updateScore(){
-  var total = 0;
-  WHO_FACTORS.forEach(function(f,i){ total += parseInt(document.getElementById("who-"+i).value,10); });
-  document.getElementById("scoreNum").textContent = total;
-  var badge = document.getElementById("scoreRisk");
-  if(total >= 7){ badge.className="riskbadge risk-high"; badge.textContent="High risk — multi-agent chemotherapy is the usual approach"; }
-  else { badge.className="riskbadge risk-low"; badge.textContent="Low risk — single-agent chemotherapy is the usual approach"; }
+  var picks=WHO_FACTORS.map(function(f,i){return document.getElementById("who-"+i);});
+  var score=document.getElementById("scoreNum"), status=document.getElementById("scoreRisk");
+  score.textContent="Not calculated";
+  if(picks.some(function(p){return p.value==="";})){status.textContent="Choose all eight factors";return;}
+  if((picks[5].selectedIndex===1)!==(picks[6].value==="0")){status.textContent="Check the metastasis site and count: the entries conflict.";return;}
+  score.textContent=picks.reduce(function(sum,p){return sum+Number(p.value);},0);
+  status.textContent="Confirm the stage and interpretation with the specialist centre.";
 }
 
 /* ============ TABS + SEARCH ============ */
