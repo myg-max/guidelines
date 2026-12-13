@@ -267,6 +267,9 @@ footer p{margin:4px 0}
     <label class="selrow">Cancer
       <select id="selCancer">
         <option value="cervix">Cervical cancer (FIGO 2018)</option>
+        <option value="vagina">Vaginal cancer (FIGO 2021)</option>
+        <option value="sarcoma">Uterine sarcoma (FIGO 2009)</option>
+        <option value="gtn">GTN - anatomical stage (FIGO/WHO 2000)</option>
       </select>
     </label>
     <div id="selQuestions"></div>
@@ -1210,9 +1213,72 @@ cervix:{
   ["upperVagina","SIZE4_IIA","Upper two-thirds vaginal involvement without parametrial invasion splits at 4 cm."],
   ["CONFINED","CONFINED","Confined to the cervix: microscopy, depth and size decide stage I."]
  ]
+},
+vagina:{
+ checks:[
+  ["distant","Spread to distant organs"],
+  ["bladderRectum","Bladder or rectal mucosa involvement, or direct extension beyond the true pelvis (bullous oedema alone does not count)"],
+  ["wall","Extension to the pelvic wall"],
+  ["subvaginal","Subvaginal tissue involvement beyond the vaginal wall, not reaching the pelvic wall"]
+ ],
+ selects:[],
+ rules:[]
+},
+sarcoma:{
+ checks:[
+  ["distant","Distant metastasis"],
+  ["bladderRectum","Tumour invades the bladder and/or rectum"],
+  ["nodes","Metastasis to pelvic and/or para-aortic lymph nodes"],
+  ["abdMany","Tumour invades abdominal tissues at more than one site (invasion, not just protrusion)"],
+  ["abdOne","Tumour invades abdominal tissues at one site"],
+  ["pelvicOther","Involvement of other pelvic tissues (beyond adnexa)"],
+  ["adnexa","Adnexal involvement"]
+ ],
+ selects:[
+  ["histo","Histological type",["Leiomyosarcoma or endometrial stromal sarcoma","Adenosarcoma"]],
+  ["size","Greatest tumour dimension (LMS and ESS)",["5 cm or less","More than 5 cm"]],
+  ["invasion","Myometrial invasion (adenosarcoma)",["None - limited to endometrium/endocervix","Half or less of the myometrium","More than half of the myometrium"]]
+ ],
+ rules:[]
+},
+gtn:{
+ checks:[
+  ["otherDistant","Metastases to other distant sites (liver, brain, kidney, spleen, gastrointestinal tract)"],
+  ["lung","Lung metastases, with or without genital tract involvement"],
+  ["genital","GTN outside the uterus but limited to the genital structures (adnexa, vagina, broad ligament)"]
+ ],
+ selects:[],
+ rules:[]
 }};
 function val(id){var e=document.getElementById("sel-"+id);return e?e.selectedIndex:0}
 function checked(id){var e=document.getElementById("sel-"+id);return !!(e&&e.checked)}
+function computeVagina(){
+ if(checked("distant"))return{stage:"IVB",why:"Spread to distant organs is stage IVB."};
+ if(checked("bladderRectum"))return{stage:"IVA",why:"Bladder or rectal mucosa involvement, or direct extension beyond the true pelvis, is stage IVA. Bullous oedema alone does not qualify."};
+ if(checked("wall"))return{stage:"III",why:"Extension to the pelvic wall is stage III."};
+ if(checked("subvaginal"))return{stage:"II",why:"Subvaginal tissue involvement beyond the vaginal wall, short of the pelvic wall, is stage II."};
+ return{stage:"I",why:"Carcinoma limited to the vaginal wall is stage I."};
+}
+function computeSarcoma(){
+ if(checked("distant"))return{stage:"IVB",why:"Distant metastasis is stage IVB."};
+ if(checked("bladderRectum"))return{stage:"IVA",why:"Invasion of the bladder and/or rectum is stage IVA."};
+ if(checked("nodes"))return{stage:"IIIC",why:"Pelvic and/or para-aortic nodal metastasis is stage IIIC."};
+ if(checked("abdMany"))return{stage:"IIIB",why:"Invasion of abdominal tissues at more than one site is stage IIIB."};
+ if(checked("abdOne"))return{stage:"IIIA",why:"Invasion of abdominal tissues at one site is stage IIIA. Protrusion into the abdomen alone does not qualify."};
+ if(checked("pelvicOther"))return{stage:"IIB",why:"Involvement of other pelvic tissues is stage IIB."};
+ if(checked("adnexa"))return{stage:"IIA",why:"Adnexal involvement is stage IIA."};
+ if(val("histo")===0)return val("size")===0?{stage:"IA",why:"LMS or ESS limited to the uterus, 5 cm or less, is stage IA."}:{stage:"IB",why:"LMS or ESS limited to the uterus, more than 5 cm, is stage IB."};
+ var inv=val("invasion");
+ return inv===0?{stage:"IA",why:"Adenosarcoma limited to the endometrium/endocervix without myometrial invasion is stage IA."}:inv===1?{stage:"IB",why:"Adenosarcoma invading half or less of the myometrium is stage IB."}:{stage:"IC",why:"Adenosarcoma invading more than half of the myometrium is stage IC."};
+}
+function computeGtn(){
+ if(checked("otherDistant"))return{stage:"IV",why:"Metastases to other distant sites (liver, brain, kidney, spleen, gastrointestinal tract) is stage IV."};
+ if(checked("lung"))return{stage:"III",why:"Lung metastases make stage III, with or without genital tract involvement."};
+ if(checked("genital"))return{stage:"II",why:"GTN outside the uterus but limited to the genital structures is stage II."};
+ return{stage:"I",why:"GTN confined to the uterus is stage I."};
+}
+var COMPUTE={cervix:computeCervix,vagina:computeVagina,sarcoma:computeSarcoma,gtn:computeGtn};
+var GTN_NOTE=" Write the anatomical stage with the WHO prognostic score, e.g. III:7 - the score, not the stage, decides treatment intensity.";
 function computeCervix(){
  for(var i=0;i<7;i++){var r=TREES.cervix.rules[i];if(checked(r[0]))return{stage:r[1],why:r[2]}}
  if(checked("upperVagina"))return val("size")===3?{stage:"IIA2",why:"Upper vaginal involvement, tumour more than 4 cm, is stage IIA2."}:{stage:"IIA1",why:"Upper vaginal involvement with tumour up to 4 cm is stage IIA1."};
@@ -1249,14 +1315,16 @@ document.getElementById("selBack").addEventListener("click",function(){
  document.querySelector(".searchbar").classList.remove("hidden");launch.classList.remove("hidden");
 });
 go.addEventListener("click",function(){
- var r=cancerSel.value==="cervix"?computeCervix():{stage:"",why:"This cancer joins the selector in a later update."};
+ var fn=COMPUTE[cancerSel.value];
+ var r=fn?fn():{stage:"",why:"This cancer joins the selector in a later update."};
+ if(r.stage&&cancerSel.value==="gtn")r.why+=GTN_NOTE;
  var h=r.stage?'<div class="sr-stage">'+r.stage+'</div><p>'+r.why+'</p>':'<p>'+r.why+'</p>';
  if(r.stage)h+='<p><a href="#" id="selOpenCard">Open the '+r.stage+' stage card ↗</a></p>';
  out.innerHTML=h;
  var link=document.getElementById("selOpenCard");
  if(link)link.addEventListener("click",function(e){e.preventDefault();
   document.getElementById("selBack").click();
-  var tab=document.querySelector('.tab[data-id="cervix"]');if(tab)tab.click();
+  var tab=document.querySelector('.tab[data-id="'+cancerSel.value+'"]');if(tab)tab.click();
  });
 });
 })();
