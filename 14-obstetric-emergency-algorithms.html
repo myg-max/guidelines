@@ -326,6 +326,7 @@
   <script>var TG_NS="obem",TG_NAME="Obstetric and Gynaecological Emergencies";</script>
 <script src="t-gate-offline48-tip.js"></script>
 <style>@media(max-width:400px){#algo-view .algo-title,#algo-view .knum{overflow-wrap:anywhere}#algo-view .keynums .grid{grid-template-columns:repeat(2,minmax(0,1fr))}#algo-view .dose{white-space:normal}}</style>
+<style>#em-tools-launch{display:block;margin:0 0 10px auto}#em-tools{padding:0 16px 24px;max-width:900px;margin:auto}#em-tools .tool-nav{display:flex;align-items:center;gap:14px;margin:12px 0}#em-tools h1{font-size:1.45rem;margin:0}#em-tools .tool-note{color:var(--ink-2);font-size:.9rem}#em-tools .drugs{display:grid;gap:10px}#em-tools details{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;background:var(--surface);padding:12px;overflow-wrap:anywhere}#em-tools summary{cursor:pointer;font-weight:780;min-height:30px}#em-tools summary small{display:block;margin:4px 0 0 15px;color:var(--ink-2);font-weight:500}#em-tools details p{margin:9px 0}#em-tools a{display:inline-block;padding:6px 0;color:var(--navy);font-weight:700}@media(min-width:640px){#em-tools .drugs{grid-template-columns:1fr 1fr;align-items:start}}</style>
 </head>
   <body>
     <div class="wrap">
@@ -342,12 +343,18 @@
           <div id="qc-body"></div>
         </section>
 
+        <button id="em-tools-launch" class="back-btn" type="button" aria-controls="em-tools">Tools</button>
         <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" data-cat="obs">Obstetric</button><button type="button" role="tab" data-cat="gyn">Gynaecological</button><button type="button" role="tab" data-cat="fav">★ Favourites</button></div>
         <div class="em-list" id="em-list"></div>
 
         <p class="home-note">An aide-memoire for trained labour-ward teams. It summarises the guidelines linked on each page — your local protocol and senior clinical judgement always take precedence.</p>
       </main>
 
+      <main id="em-tools" hidden>
+        <header class="tool-nav"><button type="button" class="back-btn" id="em-tools-back">← All</button><h1 id="em-tools-title" tabindex="-1">Emergency drug cards</h1></header>
+        <p class="tool-note">Reference for trained teams. Check the indication, product, concentration and local protocol before use. This page does not calculate or prescribe doses.</p>
+        <div id="em-drugs" class="drugs"></div>
+      </main>
       <!-- ============ ALGORITHM ============ -->
       <main id="algo-view" hidden>
         <div class="algo-bar">
@@ -2293,6 +2300,37 @@ if(algoBackBtn)algoBackBtn.addEventListener('click',()=>{if(history.state&&histo
 window.addEventListener('popstate',()=>{if(algoPane&&!algoPane.hidden&&algoBackBtn&&!(history.state&&history.state.emergencyAlgoV1))algoBackBtn.click()});
 })();
 
+</script>
+<script>(()=>{'use strict';
+const who='https://www.ncbi.nlm.nih.gov/books/NBK619236/table/fm-ch2.tab1/';
+const nice='https://www.nice.org.uk/guidance/ng133/chapter/recommendations';
+const rcuk='https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/';
+const gtg50='https://www.rcog.org.uk/media/3wykswng/gtg-50-umbilicalcordprolapse-2014.pdf';
+const rows=[
+ ['Oxytocin','Treatment of postpartum haemorrhage','WHO 2025 recommends IV oxytocin as the first-line uterotonic. The exact administration and infusion regimen follows local policy.','WHO 2025 · Rec. 24',who],
+ ['Ergometrine','Treatment of postpartum haemorrhage','WHO lists IV ergometrine as an option if IV oxytocin is unavailable or bleeding does not respond. Check local dosing, contraindications and product before use.','WHO 2025 · Rec. 25',who],
+ ['Carboprost','Treatment of postpartum haemorrhage','Check local indication, dose, repeat and maximum. Review asthma and other contraindications.','RCOG GTG 52', 'https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/'],
+ ['Misoprostol','Treatment of postpartum haemorrhage','WHO includes 800 micrograms sublingually as a prostaglandin option if IV oxytocin is unavailable or bleeding does not respond. Check prior prophylaxis and local policy.','WHO 2025 · Rec. 25',who],
+ ['Tranexamic acid','Treatment of postpartum haemorrhage','Start IV TXA as early as possible within 3 hours of birth, in addition to standard care. WHO reference: 1 g IV over 10 minutes; a second 1 g if bleeding continues after 30 minutes or restarts within 24 hours of completing the first dose. Avoid when there is a clear contraindication to antifibrinolytic therapy. Verify the product and preparation locally.','WHO 2025 · Rec. 27',who],
+ ['Magnesium sulfate','Eclampsia in critical care','NICE reference: 4 g IV over 5–15 minutes, then 1 g/hour. After an eclamptic fit, continue for 24 hours after the last fit. For recurrent fits, NICE specifies an additional 2–4 g IV over 5–15 minutes. Check local preparation, monitoring and escalation.','NICE NG133 · 1.8.1–1.8.5',nice],
+ ['Labetalol','Severe hypertension in critical care','NICE lists oral or IV labetalol as one option for immediate treatment. Use the local dose, formulation and titration protocol.','NICE NG133 · 1.8.6–1.8.7',nice],
+ ['Nifedipine','Severe hypertension in critical care','NICE lists oral nifedipine as one option for immediate treatment. Verify the formulation, local dosing and response monitoring.','NICE NG133 · 1.8.6–1.8.7',nice],
+ ['Hydralazine','Severe hypertension in critical care','NICE lists IV hydralazine as one option for immediate treatment. Use the local dose, titration and monitoring protocol.','NICE NG133 · 1.8.6–1.8.8',nice],
+ ['Terbutaline','Cord prolapse with persistent fetal heart-rate abnormality','RCOG discusses tocolysis while preparing for caesarean if abnormalities persist after mechanical relief, especially if birth may be delayed. RCOG suggests terbutaline 250 micrograms subcutaneously in this setting. Do not let tocolysis delay birth. Verify contraindications and product locally.','RCOG GTG 50',gtg50],
+ ['Adrenaline · adult cardiac arrest','Adult ALS only','RCUK reference: 1 mg as soon as possible for a non-shockable rhythm, or after the third shock for a shockable rhythm. Repeat 1 mg every 3–5 minutes while ALS continues. Check access route and preparation against ALS and local guidance. Not the anaphylaxis dose.','RCUK Adult ALS 2025',rcuk+'adult-advanced-life-support-guidelines'],
+ ['Adrenaline · adult anaphylaxis','Adult anaphylaxis only','RCUK reference: 500 micrograms IM at first suspicion of anaphylaxis, repeated after 5 minutes if there is no improvement. Not the cardiac arrest or newborn dose.','RCUK Special Circumstances 2025',rcuk+'special-circumstances-guidelines']
+];
+const el=id=>document.getElementById(id),panel=el('em-tools'),home=el('home-view'),entry=el('em-tools-launch'),root=el('em-drugs'),key='emergencyToolsV1';
+for(const [name,context,text,label,url] of rows){const d=document.createElement('details'),k=document.createElement('summary'),small=document.createElement('small'),p=document.createElement('p'),a=document.createElement('a');k.textContent=name;small.textContent=context;k.append(small);p.textContent=text;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';d.append(k,p,a);root.append(d)}
+const show=()=>{home.hidden=true;panel.hidden=false;window.scrollTo(0,0);el('em-tools-title').focus({preventScroll:true})};
+const close=()=>{panel.hidden=true;home.hidden=false;entry.focus()};
+entry.onclick=()=>{history.pushState({...history.state,[key]:true},'');show()};
+let pending=false;
+const back=()=>{if(panel.hidden)return false;if(history.state?.[key]){if(!pending){pending=true;history.back()}}else close();return true};
+el('em-tools-back').onclick=back;const prior=window.appBack;window.appBack=()=>back()||!!prior?.();
+window.addEventListener('popstate',()=>{pending=false;if(history.state?.[key])show();else if(!panel.hidden)close()});
+if(history.state?.[key])show();
+})();
 </script>
 </body>
                 </html>
