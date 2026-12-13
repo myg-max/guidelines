@@ -9,7 +9,9 @@ var GLP26PREFIX="MHRA GLP-1 UPDATE (23 NOVEMBER 2026): ", GLP26URL="https://www.
 var PP26PREFIX="COSRH EC UPDATE (APRIL 2026): ", PP26URL="https://cosrh.org/Common/Uploaded%20files/documents/fsrh-guideline-emergency-contraception03dec2020-amendedjuly2023-11jul.pdf";
 var PAS26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/", PAS26PREFIX="RCOG GTG 27A UPDATE (JUNE 2026): ";
 var VTE26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/", VTE26PDF="https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf", VTE26PREFIX="RCOG GTG 37A INTERIM UPDATE (SEPTEMBER 2026): ";
+var FGR26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/", FGR26NEWS="https://www.rcog.org.uk/news/rcog-the-investigation-and-management-of-the-small-for-gestational-age-fetus-green-top-guideline-update/", FGR26PREFIX="RCOG GTG 31 UPDATE (JULY 2026): ";
 function safetyUpdate(x){
+ if(x.indexOf(FGR26PREFIX)===0)return {p:FGR26PREFIX,u:FGR26NEWS,t:"RCOG growth-chart update, July 2026"};
  if(x.indexOf(VTE26PREFIX)===0)return {p:VTE26PREFIX,u:VTE26PDF,t:"Current RCOG interim guidance, September 2026"};
  if(x.indexOf(PAS26PREFIX)===0)return {p:PAS26PREFIX,u:PAS26URL,t:"Current RCOG guideline, June 2026"};
  if(x.indexOf(MHRA26PREFIX)===0)return {p:MHRA26PREFIX,u:MHRA26URL,t:"MHRA safety update, 7 December 2026"};
@@ -35,6 +37,8 @@ function redirectGtg27a(sums){sums[PAS26URL]=["SOURCE NOTE: RCOG Green-top Guide
 redirectGtg27a(SM);
 function redirectGtg37a(sums){sums[VTE26URL]=["SOURCE NOTE: RCOG Green-top Guideline No. 37a (2015), with interim amendments in the September 2026 position statement pending a full update.", "RCOG GTG 37A INTERIM UPDATE (SEPTEMBER 2026): Use the current position statement for risk scoring and LMWH dosing. The old in-app table, pathway and recording are under review. Follow the NHS England Maternal Care Bundle for the first trimester, miscarriage or termination, and for dosing before the first midwife booking appointment. From booking onwards use the amended RCOG Appendix I and Table 1.", "BOOKING BMI 50 KG/M² OR MORE: Offer LMWH thromboprophylaxis during pregnancy and for six weeks postpartum. This is not the older 10-day rule.", "HOSPITAL ADMISSION WITH PROLONGED IMMOBILITY: For hyperemesis or another transient cause of prolonged immobility requiring admission, continue LMWH through the increased-risk period and for one further week after the factor resolves. Assess bleeding risk and refer to the statement and local protocol."];}
 redirectGtg37a(SM);
+function addGtg31Update(sums){var r=sums[FGR26URL];if(Array.isArray(r)&&!r.some(function(t){return typeof t==="string"&&t.indexOf(FGR26PREFIX)===0}))r.splice(1,0,FGR26PREFIX+"In England, NHS maternity units were asked to stop using INTERGROWTH-21st estimated fetal weight charts. RCOG recognizes Hadlock, WHO, FMF and GROW without endorsing one over the others. Check local chart policy.");}
+addGtg31Update(SM);
 if(window.DIAGS)delete window.DIAGS[VTE26URL];
 if(window.TABLES)delete window.TABLES[VTE26URL];
 if(window.DIAGS)delete window.DIAGS[PAS26URL];
@@ -126,7 +130,7 @@ function syncAll(manual){
    D=j.data;DATE=j.date||DATE;localStorage.setItem("gl_data",JSON.stringify(j));ok=true;render()}catch(x){}}
   load(SUMS_URL,function(t2,e2){
    var ok2=false;
-   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);fixGtg57Summary(j2.sums);redirectGtg27a(j2.sums);redirectGtg37a(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
+   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);fixGtg57Summary(j2.sums);redirectGtg27a(j2.sums);redirectGtg37a(j2.sums);addGtg31Update(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
 /* Optional web summary batches. Bundled/cached/refreshed summaries always take precedence. */
 function loadSummaryAddOns(){
