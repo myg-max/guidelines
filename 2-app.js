@@ -11,7 +11,9 @@ var PAS26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-gui
 var VTE26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/reducing-the-risk-of-thrombosis-and-embolism-during-pregnancy-and-the-puerperium-green-top-guideline-no-37a/", VTE26PDF="https://www.rcog.org.uk/media/bzkdicre/position-statement-gtg37a-final-version.pdf", VTE26PREFIX="RCOG GTG 37A INTERIM UPDATE (SEPTEMBER 2026): ";
 var FGR26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/", FGR26NEWS="https://www.rcog.org.uk/news/rcog-the-investigation-and-management-of-the-small-for-gestational-age-fetus-green-top-guideline-update/", FGR26PREFIX="RCOG GTG 31 UPDATE (JULY 2026): ";
 var PPH52URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/", PPHWHOURl="https://www.who.int/publications/i/item/9789240115637", PPHNICEURL="https://www.nice.org.uk/guidance/ng235/resources/intrapartum-care-pdf-66143897812933", PPHWHOPREFIX="WHO POSTPARTUM HAEMORRHAGE GUIDANCE (2025): ", PPHNICEPREFIX="NICE NG235 POSTPARTUM HAEMORRHAGE GUIDANCE: ";
+var SEPS64URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/", SEPS64NICE="https://www.nice.org.uk/guidance/ng255/chapter/Managing-suspected-sepsis", SEPS64PREFIX="NICE NG255 MATERNAL SEPSIS SAFETY NOTE: ";
 function safetyUpdate(x){
+ if(x.indexOf(SEPS64PREFIX)===0)return {p:SEPS64PREFIX,u:SEPS64NICE,t:"NICE NG255: managing suspected maternal sepsis"};
  if(x.indexOf(PPHWHOPREFIX)===0)return {p:PPHWHOPREFIX,u:PPHWHOURl,t:"WHO consolidated postpartum haemorrhage guidance, 2025"};
  if(x.indexOf(PPHNICEPREFIX)===0)return {p:PPHNICEPREFIX,u:PPHNICEURL,t:"NICE NG235, recommendation 1.10.35"};
  if(x.indexOf(FGR26PREFIX)===0)return {p:FGR26PREFIX,u:FGR26NEWS,t:"RCOG growth-chart update, July 2026"};
@@ -44,6 +46,10 @@ function addGtg31Update(sums){var r=sums[FGR26URL];if(Array.isArray(r)&&!r.some(
 addGtg31Update(SM);
 function redirectGtg52(sums){sums[PPH52URL]=["SOURCE NOTE: RCOG Green-top Guideline No. 52, second edition (2016/2017). RCOG is developing replacement guidance (52a and 52b).", "NICE NG235 POSTPARTUM HAEMORRHAGE GUIDANCE: For UK intrapartum care, see recommendation 1.10.35 for treatment of continuing postpartum haemorrhage.", "WHO POSTPARTUM HAEMORRHAGE GUIDANCE (2025): The in-app recording, treatment summary and pathways are under review. Use current WHO guidance and your local emergency protocol; the older RCOG text predates the WOMAN trial. WHO recommends early tranexamic acid as part of first-response treatment, within 3 hours of birth. Do not use the old trauma infusion schedule for postpartum haemorrhage."];}
 redirectGtg52(SM);
+function redirectGtg64(sums){sums[SEPS64URL]=["SOURCE NOTE: RCOG Green-top Guideline No. 64, Identification and Management of Maternal Sepsis during and following Pregnancy, second edition.", "NICE NG255 MATERNAL SEPSIS SAFETY NOTE: The older in-app treatment summary, inline pathway and recording are under review. For suspected sepsis in pregnancy or after a recent pregnancy, use the current NICE NG255 risk-based pathway and your local obstetric sepsis protocol. Do not use the old in-app wording to decide antibiotic or fluid timing. Use the RCOG topic link for the separate Green-top guideline."];}
+redirectGtg64(SM);
+if(window.DIAGS)delete window.DIAGS[SEPS64URL];
+if(window.TABLES)delete window.TABLES[SEPS64URL];
 if(window.DIAGS)delete window.DIAGS[PPH52URL];
 if(window.TABLES)delete window.TABLES[PPH52URL];
 if(window.DIAGS)delete window.DIAGS[VTE26URL];
@@ -137,7 +143,7 @@ function syncAll(manual){
    D=j.data;DATE=j.date||DATE;localStorage.setItem("gl_data",JSON.stringify(j));ok=true;render()}catch(x){}}
   load(SUMS_URL,function(t2,e2){
    var ok2=false;
-   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);fixGtg57Summary(j2.sums);redirectGtg27a(j2.sums);redirectGtg37a(j2.sums);addGtg31Update(j2.sums);redirectGtg52(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
+   if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);fixGtg57Summary(j2.sums);redirectGtg27a(j2.sums);redirectGtg37a(j2.sums);addGtg31Update(j2.sums);redirectGtg52(j2.sums);redirectGtg64(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
 /* Optional web summary batches. Bundled/cached/refreshed summaries always take precedence. */
 function loadSummaryAddOns(){
