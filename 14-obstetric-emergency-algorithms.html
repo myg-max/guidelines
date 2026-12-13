@@ -401,7 +401,7 @@
           <form id="em-case-log-form" class="em-case-inline"><label class="em-sr" for="em-case-log-input">Log an action</label><input id="em-case-log-input" maxlength="80" placeholder="Log an action, e.g. TXA given" autocomplete="off"><button class="back-btn" type="submit">Log</button></form>
           <ul id="em-case-log-list" class="em-contact-list" aria-label="Case action log"></ul>
           <h3>PPH blood loss</h3>
-          <p class="tool-note">Add measured loss only (weighed swabs, calibrated drapes). Visual estimates underestimate blood loss.</p>
+          <p class="tool-note">Add measured loss only (weighed swabs, calibrated drapes). Visual estimates underestimate blood loss. The volume band is a descriptive RCOG Green-top 52 reference, not an activation threshold. Follow the current PPH pathway for ongoing bleeding or clinical concern; do not wait for a volume band.</p>
           <form id="em-loss-form" class="em-case-inline"><label class="em-sr" for="em-loss-input">Measured blood loss in ml</label><input id="em-loss-input" inputmode="numeric" maxlength="5" placeholder="Measured loss, ml" autocomplete="off"><button class="back-btn" type="submit">Add</button></form>
           <p class="em-case-clock"><span id="em-loss-total">0 ml</span> <span id="em-loss-band" class="tool-note"></span></p>
           <ul id="em-loss-list" class="em-contact-list" aria-label="Blood loss entries"></ul>
@@ -2510,7 +2510,7 @@ const item=(main,sub)=>{const li=document.createElement('li'),h=document.createE
 function render(){elapsed.textContent=caseStart?fmt(Date.now()-caseStart):'00:00';
  logList.replaceChildren(...log.map(x=>item(x.text,'at '+fmt(x.at-caseStart)+' elapsed · '+new Date(x.at).toLocaleTimeString('en-GB'))));
  const total=loss.reduce((a,b)=>a+b.ml,0);lossTotal.textContent=total.toLocaleString('en-GB')+' ml';
- lossBand.textContent=total>=1000?'Major PPH range (over 1,000 ml): check the PPH algorithm':total>=500?'Minor PPH range (500-1,000 ml)':'';
+ lossBand.textContent=total>1000?'Major PPH range (over 1,000 ml)':total>=500?'Minor PPH range (500-1,000 ml)':'';
  lossList.replaceChildren(...loss.map(x=>item(x.ml.toLocaleString('en-GB')+' ml','at '+fmt(x.at-(caseStart||x.at))+' elapsed · '+new Date(x.at).toLocaleTimeString('en-GB'))));
  apElapsed.textContent=apgarStart?fmt(Date.now()-apgarStart):'00:00';
  if(apgarStart){const s=(Date.now()-apgarStart)/1000;apNext.textContent=s<60?'First score at 1:00':s<300?'Next score at 5:00':s<1200?'If the 5-minute score was below 7, repeat every 5 minutes up to 20:00':'20:00 reached'}
