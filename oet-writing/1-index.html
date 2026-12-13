@@ -212,12 +212,14 @@ function renderPractice(app){
  app.appendChild(tb); tick();
  // case notes (exam workspace)
  var nc=el('<div class="card"><h3>Case notes \u2014 '+esc(S.task.title)+'</h3></div>');
- var zb=el('<div class="exambar"><button class="btn sec zbtn" id="nview">'+(S.nview==='text'?'Text':'Image')+' view</button><span class="muted" style="font-size:12.5px">'+(S.nview==='image'?'Practice sheet rendered from the typed notes. Pinch or use zoom.':(S.phase==='read'?'Reading time: highlighting unlocks when writing starts.':'Select any text in the notes to highlight it; tap a highlight to remove it.'))+'</span><span style="flex:1"></span><button class="btn sec zbtn">\u2212</button><button class="btn sec zbtn" style="min-width:56px">'+S.zoom+'%</button><button class="btn sec zbtn">+</button></div>');
+ var hlBtn=(S.phase==='write'&&S.nview==='text')?'<button class="btn sec zbtn" id="hlbtn" style="font-weight:700">Highlight</button>':'';
+ var zb=el('<div class="exambar"><button class="btn sec zbtn" id="nview">'+(S.nview==='text'?'Text':'Image')+' view</button>'+hlBtn+'<span class="muted" style="font-size:12.5px">'+(S.nview==='image'?'Practice sheet rendered from the typed notes. Pinch or use zoom.':(S.phase==='read'?'Reading time: highlighting unlocks when writing starts.':'Select text, then tap Highlight. Tap a highlight to remove it.'))+'</span><span style="flex:1"></span><button class="btn sec zbtn">\u2212</button><button class="btn sec zbtn" style="min-width:56px">'+S.zoom+'%</button><button class="btn sec zbtn">+</button></div>');
+ if(zb.querySelector('#hlbtn'))zb.querySelector('#hlbtn').onclick=function(){applySavedOrLive()};
  zb.querySelector('#nview').onclick=function(){S.nview=S.nview==='text'?'image':'text';render()};
- var zbtns=zb.querySelectorAll('button');
- zbtns[1].onclick=function(){S.zoom=Math.max(70,S.zoom-10);render()};
- zbtns[2].onclick=function(){S.zoom=100;render()};
- zbtns[3].onclick=function(){S.zoom=Math.min(160,S.zoom+10);render()};
+ var zbtns=[...zb.querySelectorAll('button')].filter(function(b){return b.id!=='nview'&&b.id!=='hlbtn'});
+ zbtns[0].onclick=function(){S.zoom=Math.max(70,S.zoom-10);render()};
+ zbtns[1].onclick=function(){S.zoom=100;render()};
+ zbtns[2].onclick=function(){S.zoom=Math.min(160,S.zoom+10);render()};
  nc.appendChild(zb);
  if(S.nview==='image'){
   var iw=el('<div class="examnotes" style="text-align:center;background:#e8e4da;padding:10px"></div>');
@@ -260,7 +262,7 @@ function renderPractice(app){
  if(S.eval)app.appendChild(resultCard(S.eval));
  if(S.busy)app.appendChild(el('<div class="card"><span class="spin"></span>'+esc(S.busyMsg||'Working\u2026')+'</div>'));
 }
-function startTask(t){S.drill=null;S.task=t;S.phase='read';S.eval=null;S.model=null;S.photo=null;S.review=false;S.letter='';S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
+function startTask(t){S.drill=null;S.task=t;S.phase='read';S.eval=null;S.model=null;S.photo=null;S.review=false;S.letter='';lastSel=null;S.deadline=Date.now()+CFG.READ_MIN*60000;startTimer();render();}
 function startTimer(){stopTimer();S.timer=setInterval(tick,1000)}
 function stopTimer(){if(S.timer)clearInterval(S.timer);S.timer=null}
 function tick(){var d=document.getElementById('tleft');if(!d||!S.task){return}
@@ -300,10 +302,38 @@ function notesSvg(task){
  parts.push('</svg>');
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(parts.join(""));
 }
+var lastSel=null;
+function saveSel(panel){
+ var sel=window.getSelection();
+ if(!sel||!sel.rangeCount||sel.isCollapsed)return;
+ var r=sel.getRangeAt(0);
+ if(!panel.contains(r.commonAncestorContainer))return;
+ var pre=document.createRange();pre.selectNodeContents(panel);pre.setEnd(r.startContainer,r.startOffset);
+ var start=pre.toString().length;var len=sel.toString().length;
+ if(len>0)lastSel={start:start,end:start+len};
+}
+document.addEventListener('selectionchange',function(){
+ if(!S.task||S.phase!=='write')return;
+ var panel=document.querySelector('.examnotes');
+ if(panel&&!panel.classList.contains('ro'))saveSel(panel);
+});
+function applySavedOrLive(){
+ var panel=document.querySelector('.examnotes');
+ if(!panel||panel.classList.contains('ro'))return;
+ var sel=window.getSelection();
+ if(sel&&sel.rangeCount&&!sel.isCollapsed&&panel.contains(sel.getRangeAt(0).commonAncestorContainer)){applyHighlight(panel);lastSel=null;return}
+ if(!lastSel)return;
+ var w=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT),nodes=[],pos=0,n;
+ while(n=w.nextNode()){nodes.push({n:n,s:pos});pos+=n.textContent.length}
+ function at(off){for(var i=nodes.length-1;i>=0;i--){if(nodes[i].s<=off)return {node:nodes[i].n,off:Math.min(off-nodes[i].s,nodes[i].n.textContent.length)}}return null}
+ var a=at(lastSel.start),b=at(lastSel.end);
+ if(!a||!b)return;
+ var r=document.createRange();r.setStart(a.node,a.off);r.setEnd(b.node,b.off);
+ var s2=window.getSelection();s2.removeAllRanges();s2.addRange(r);
+ applyHighlight(panel);lastSel=null;
+}
 function wireExamNotes(panel){
  if(S.phase!=='write'){panel.classList.add('ro');return}
- panel.addEventListener('mouseup',function(){applyHighlight(panel)});
- panel.addEventListener('touchend',function(){setTimeout(function(){applyHighlight(panel)},60)});
  panel.addEventListener('click',function(e){var m=e.target.closest('mark.hl');if(m){m.replaceWith.apply(m,m.childNodes);hlSave(S.task.title,panel.innerHTML)}});
 }
 function shrink(file,cb){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var cv=document.createElement('canvas');var sc=Math.min(1,1600/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.82).split(',')[1])};img.src=r.result};r.readAsDataURL(file)}
