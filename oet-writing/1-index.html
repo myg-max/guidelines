@@ -65,6 +65,12 @@ input[type=file]{display:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .flagbar{background:#FFF4E8;border:1px solid #F5C99B;border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
 .rsec h4{margin:16px 0 6px;font-size:15px;color:var(--navy);border-bottom:2px solid #e3eaf2;padding-bottom:4px}
+
+.exambar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.exambar .zbtn{padding:6px 12px;font-size:13px}
+.examnotes{max-height:340px;overflow-y:auto;background:#fff;border:2px solid #0B2A4A;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:15px;line-height:1.65;box-shadow:0 2px 10px rgba(11,42,74,.08)}
+.examnotes mark.hl{background:#FFF176;border-radius:2px;padding:0 1px;cursor:pointer}
+.examnotes.ro{opacity:.92}
 </style>
 </head>
 <body>
@@ -148,7 +154,7 @@ var REF={
  lay:[["heart attack","myocardial infarction"],["water tablets","diuretics"],["blood thinner","anticoagulant"],["fits / seizures","seizures"],["sugar","glucose"],["wind / gas","flatulence"],["can't breathe","dyspnoea"],["passing water","micturition"]]
 };
 /* ================= STATE ================= */
-var S={tab:'practice',task:null,phase:null,deadline:0,timer:null,letter:'',photo:null,eval:null,busy:false};
+var S={tab:'practice',task:null,phase:null,deadline:0,timer:null,letter:'',photo:null,eval:null,busy:false,zoom:100};
 function show(tab,btn){S.tab=tab;document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');render()}
 /* ================= AI ================= */
 var PROMPT=function(task,hasImage){return "You are an experienced OET (Occupational English Test, Medicine) Writing assessor.\n\n"+(hasImage?"Step 1: Transcribe the handwritten letter in this image exactly as written, including any spelling/grammar errors. Do not correct anything.\nStep 2: ":"")+"Assess the letter against the official OET Writing criteria (Purpose, Content, Conciseness & Clarity, Genre & Style, Organisation & Layout, Language Resource), for this task:\n\""+task.notes.split('TASK:')[1]+"\"\nContext (case notes summary): "+task.notes.split('TASK:')[0].slice(0,700)+"\n\nAlso flag any of these recurring candidate weak spots if present: missing final 'e' (headache/therefore), article misuse (a/the), and wrong position of 'also'.\n\nIMPORTANT: every \"wrong\" value in corrections MUST be copied verbatim, character for character, from the candidate's letter (or its transcription). Never invent, paraphrase or correct the phrase inside \"wrong\". If you cannot find the exact phrase in the letter, skip that correction.\n\nReturn JSON only:\n{"+(hasImage?"\"transcription\":\"...full text...\",":"")+"\n\"scores\":{\"Purpose\":\"A|B|C+|C|D|E\",\"Content\":\"...\",\"Conciseness & Clarity\":\"...\",\"Genre & Style\":\"...\",\"Organisation & Layout\":\"...\",\"Language Resource\":\"...\"},\n\"overall_band\":\"A|B|C+|C|D|E\",\n\"corrections\":[{\"wrong\":\"exact phrase from the letter\",\"right\":\"corrected phrase\",\"why\":\"short reason\"}],\n\"weak_spots\":[\"...short note...\"],\n\"model_rewrite\":\"the candidate's own letter rewritten to Grade B/A standard, keeping their content\"}";};
@@ -204,8 +210,18 @@ function renderPractice(app){
  var tb=el('<div class="timerbar"><div id="tleft">--:--<span class="phase">'+(S.phase==='read'?'reading time':'writing time')+'</span></div></div>');
  if(S.phase==='read'){var sk=el('<button class="btn sec" style="padding:6px 12px;font-size:13px;margin-left:12px">Start writing now</button>');sk.onclick=function(){S.phase='write';S.deadline=Date.now()+CFG.WRITE_MIN*60000;render()};tb.appendChild(sk)}
  app.appendChild(tb); tick();
- // case notes
- var nc=el('<div class="card"><h3>Case notes \u2014 '+esc(S.task.title)+'</h3><div class="notes">'+esc(S.task.notes)+'</div></div>');
+ // case notes (exam workspace)
+ var nc=el('<div class="card"><h3>Case notes \u2014 '+esc(S.task.title)+'</h3></div>');
+ var zb=el('<div class="exambar"><span class="muted" style="font-size:12.5px">'+(S.phase==='read'?'Reading time: highlighting unlocks when writing starts.':'Select any text in the notes to highlight it; tap a highlight to remove it.')+'</span><span style="flex:1"></span><button class="btn sec zbtn">\u2212</button><button class="btn sec zbtn" style="min-width:56px">'+S.zoom+'%</button><button class="btn sec zbtn">+</button></div>');
+ var zbtns=zb.querySelectorAll('button');
+ zbtns[0].onclick=function(){S.zoom=Math.max(70,S.zoom-10);render()};
+ zbtns[1].onclick=function(){S.zoom=100;render()};
+ zbtns[2].onclick=function(){S.zoom=Math.min(160,S.zoom+10);render()};
+ nc.appendChild(zb);
+ var notesHtml=hlLoad(S.task.title);
+ var pn=el('<div class="examnotes" style="font-size:'+(S.zoom*0.15)+'px">'+(notesHtml||esc(S.task.notes))+'</div>');
+ wireExamNotes(pn);
+ nc.appendChild(pn);
  var db=el('<button class="btn sec" style="margin-top:8px">'+(S.drill?'Hide relevance drill':'Relevance drill: which notes matter?')+'</button>');db.onclick=function(){S.drill=S.drill?null:{picks:{},res:null};render()};nc.appendChild(db);
  var pb=pairedBlock(S.task);if(pb)nc.appendChild(pb);
  app.appendChild(nc);
@@ -249,6 +265,23 @@ function tick(){var d=document.getElementById('tleft');if(!d||!S.task){return}
  d.innerHTML=(m<10?'0':'')+m+':'+(s<10?'0':'')+s+'<span class="phase">'+(S.phase==='read'?'reading time':'writing time')+'</span>';
 }
 function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator();var g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(function(){o.stop()},400)}catch(e){} if(navigator.vibrate)navigator.vibrate(200)}
+
+function hlKey(){return 'oetw_hl'}
+function hlLoad(t){try{var m=JSON.parse(localStorage.getItem(hlKey())||'{}');return m[t]||''}catch(e){return ''}}
+function hlSave(t,h){try{var m=JSON.parse(localStorage.getItem(hlKey())||'{}');if(h)m[t]=h;else delete m[t];localStorage.setItem(hlKey(),JSON.stringify(m))}catch(e){}}
+function applyHighlight(panel){
+ var sel=window.getSelection();if(!sel||sel.isCollapsed)return;
+ var r=sel.getRangeAt(0);if(!panel.contains(r.commonAncestorContainer))return;
+ var mark=document.createElement('mark');mark.className='hl';
+ try{r.surroundContents(mark)}catch(e){try{mark.appendChild(r.extractContents());r.insertNode(mark)}catch(e2){sel.removeAllRanges();return}}
+ sel.removeAllRanges();hlSave(S.task.title,panel.innerHTML);
+}
+function wireExamNotes(panel){
+ if(S.phase!=='write'){panel.classList.add('ro');return}
+ panel.addEventListener('mouseup',function(){applyHighlight(panel)});
+ panel.addEventListener('touchend',function(){setTimeout(function(){applyHighlight(panel)},60)});
+ panel.addEventListener('click',function(e){var m=e.target.closest('mark.hl');if(m){m.replaceWith.apply(m,m.childNodes);hlSave(S.task.title,panel.innerHTML)}});
+}
 function shrink(file,cb){var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var cv=document.createElement('canvas');var sc=Math.min(1,1600/Math.max(img.width,img.height));cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.82).split(',')[1])};img.src=r.result};r.readAsDataURL(file)}
 function submitLetter(){
  if(!S.letter.trim()&&!S.photo){alert('Write your letter or attach a photo first.');return}
