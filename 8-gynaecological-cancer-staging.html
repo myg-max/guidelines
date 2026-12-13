@@ -339,7 +339,19 @@ var CANCERS = [
       {s:"IVA", c:"Spread to <strong>adjacent pelvic organs</strong> — carcinoma has extended beyond the true pelvis or involved (<strong>biopsy-proven</strong>) the <strong>mucosa of the bladder or rectum</strong>. Bullous oedema alone does not qualify."},
       {s:"IVB", c:"Spread to <strong>distant organs</strong> — e.g. lung, liver, bone, intraperitoneal disease and inguinal lymph nodes."}
     ]}
-  ]
+  ],
+  treatment:{
+    sourceLabel:"ESGO/ESTRO/ESP Guidelines for the management of patients with cervical cancer - update 2023",
+    sourceUrl:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10176411/",
+    rows:[
+      ["Stage IA1","Conization alone can be the definitive treatment - hysterectomy does not improve outcomes, and radical surgery is overtreatment at this stage. No nodal staging without LVSI; sentinel node biopsy can be considered with LVSI. Fertility: conization or simple trachelectomy."],
+      ["Stage IA2","Sentinel node biopsy first; pelvic lymphadenectomy if negative, then hysterectomy tailored to risk factors. Fertility: conization or simple trachelectomy are adequate regardless of LVSI. Any later pregnancy is managed as high-risk."],
+      ["Stage IB1","Sentinel node biopsy first; if nodes are positive, abandon surgery and move to definitive chemoradiation. If negative: radical hysterectomy with pelvic lymphadenectomy. Fertility (tumour 2 cm or less): conization or simple trachelectomy if LVSI-negative, radical trachelectomy if LVSI-positive."],
+      ["Stages IB2, IB3, IIA","Definitive chemoradiation with image-guided brachytherapy, or radical surgery only in selected patients not expected to need adjuvant treatment. If the risk factors known at diagnosis would mean adjuvant treatment after surgery, go straight to definitive chemoradiation."],
+      ["Stages IIB to IVA","Definitive radiotherapy with concomitant chemotherapy whenever possible. Image-guided brachytherapy is an essential component and must not be replaced by an external beam boost - refer on if it is not available locally."],
+      ["Stage IVB, recurrent or metastatic","Platinum-based chemotherapy (carboplatin/paclitaxel or cisplatin/paclitaxel preferred). Add bevacizumab after assessing gastrointestinal and genitourinary toxicity risk; add pembrolizumab when PD-L1 CPS is 1 or more."]
+    ]
+  }
 },
 {
   id:"endometrium", name:"Endometrial cancer", edition:"FIGO 2023",
@@ -1053,6 +1065,20 @@ CANCERS.forEach(function(cancer){
       fu.appendChild(sp);
     }
     sec.appendChild(fu);
+  }
+
+  if(cancer.treatment){
+    var tb = el('<div class="note" style="margin-top:14px"><h3>Treatment by stage</h3></div>');
+    tb.appendChild(el('<p style="font-size:.86rem;color:var(--ink3);margin:0 0 8px">Usual approach per stage group for clinicians - the full guideline and the MDT discussion govern.</p>'));
+    var ult = document.createElement("ul");
+    cancer.treatment.rows.forEach(function(r){ var li=document.createElement("li"); li.innerHTML="<strong>"+r[0]+".</strong> "+r[1]; ult.appendChild(li); });
+    tb.appendChild(ult);
+    var tp = document.createElement("p");
+    tp.appendChild(document.createTextNode("Source: "));
+    var ta = document.createElement("a"); ta.href=cancer.treatment.sourceUrl; ta.target="_blank"; ta.rel="noopener"; ta.textContent=cancer.treatment.sourceLabel+" ↗";
+    tp.appendChild(ta);
+    tb.appendChild(tp);
+    sec.appendChild(tb);
   }
 
   var srcNote = el('<p style="font-size:.85rem;color:var(--ink3);margin-top:14px"></p>');
