@@ -297,6 +297,23 @@ html,body{margin:0;background:#f1f5f9;font-family:system-ui,-apple-system,'Segoe
    Uses globals from 21-algorithms-flowcharts-data.js: algos, cats, catSection, sectionNames. */
 (function(){
 var root=document.getElementById('alroot');
+/* GTG 27a PAS timing safety notice: app card 51 only. */
+var pasCard=algos.find(function(a){return a.id===51;});
+var pasNotice='For high-probability placenta accreta spectrum, plan the timing of birth with the specialist multidisciplinary team. The published summary and detailed recommendation give different windows. Use the current RCOG guideline rather than a single in-app timing window.';
+var pasSource='https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/';
+if(pasCard){
+ pasCard.sub='Distinguish uncomplicated placenta praevia from suspected PAS at scan';
+ pasCard.href=pasSource;
+ pasCard.src='RCOG GTG 27a (June 2026), PAS timing notice';
+ pasCard.blocks[0].text='At scan, distinguish placenta praevia from a low-lying placenta. The 37+6 ceiling below is for uncomplicated placenta praevia, not high-probability PAS.';
+ pasCard.blocks[4].lines[1]='{c:High-probability PAS:} routine MRI is not recommended where expert ultrasound exists. '+pasNotice;
+ pasCard.walk[3].end='For uncomplicated placenta praevia: outpatient care, rescan at 32 weeks, and plan birth by 37+6 weeks in a unit with on-site blood and critical care. [GTG 27a]';
+ pasCard.walk[4].end=pasNotice+' Do not attempt placental separation. [GTG 27a]';
+ pasCard.quiz.opts[1]='Refer to a specialist-centre MDT to plan birth using the current RCOG guideline';
+ pasCard.quiz.why=pasNotice;
+ pasCard.pearls[1]='{c:Uncomplicated placenta praevia:} birth no later than {b:37+6 weeks}; blood and critical care on site. This is not a PAS timing recommendation. [GTG 27a]';
+}
+
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function rich(t){return esc(t).replace(/\{([gbrtac]):([^}]*)\}/g,'<span class="al-$1">$2</span>');}
 function stripRich(t){return t.replace(/\{[gbrtac]:([^}]*)\}/g,'$1');}
@@ -491,6 +508,7 @@ function cardHTML(a){
  +'<div class="al-featrow"><button type="button" class="al-feat'+(C.mode==='card'?' on':'')+'" data-act="feat" data-m="card">ALGORITHM</button>'
  +(a.walk?'<button type="button" class="al-feat'+(C.mode==='walk'?' on':'')+'" data-act="feat" data-m="walk">FLOWCHART</button>':'')
  +'<button type="button" class="al-feat'+(C.mode==='revise'?' on':'')+'" data-act="feat" data-m="revise">REVISION</button></div>';
+ if(a===pasCard)h+='<div class="al-trap" role="note" aria-label="PAS timing safety notice"><div class="al-trapt">RCOG GTG 27a update (June 2026): PAS timing</div><p class="al-trapline">'+esc(pasNotice)+' <a href="'+esc(pasSource)+'" target="_blank" rel="noopener noreferrer">Current RCOG guideline, June 2026</a></p></div>';
  if(C.mode==='walk'&&a.walk)h+=walkHTML(a,C.walk);
  else if(C.mode==='revise')h+=revHTML(a,C.rstep,C.rpeek,C.ro,C.rp);
  else{
