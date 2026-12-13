@@ -78,6 +78,7 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
 .tab[data-id="vulva"]{--tc:#a21c5b}
 .tab[data-id="vagina"]{--tc:#c2410c}
 .tab[data-id="gtn"]{--tc:#8a6d00}
+.tab[data-id="sarcoma"]{--tc:#4d7c0f}
 .tab::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc);margin-right:7px}
 .tab[aria-selected="true"]{background:var(--tc);border-color:var(--tc);color:#fff}
 .tab[aria-selected="true"]::before{background:#fff}
@@ -87,6 +88,7 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
 #sec-vulva{--accent:#a21c5b;--accent-soft:#f7e2ee}
 #sec-vagina{--accent:#c2410c;--accent-soft:#fdeadd}
 #sec-gtn{--accent:#8a6d00;--accent-soft:#f5eed7}
+#sec-sarcoma{--accent:#4d7c0f;--accent-soft:#eef3dd}
 @media (prefers-color-scheme: dark){
   .tab[data-id="cervix"]{--tc:#2cb79b}
   .tab[data-id="endometrium"]{--tc:#c9a2ef}
@@ -94,6 +96,7 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
   .tab[data-id="vulva"]{--tc:#f06ba8}
   .tab[data-id="vagina"]{--tc:#fb923c}
   .tab[data-id="gtn"]{--tc:#e3c566}
+  .tab[data-id="sarcoma"]{--tc:#b5d36b}
   .tab[aria-selected="true"]{color:#10201b}
   .tab[aria-selected="true"]::before{background:#10201b}
   #sec-cervix{--accent:#2cb79b;--accent-soft:#173b32}
@@ -102,6 +105,7 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
   #sec-vulva{--accent:#f06ba8;--accent-soft:#40182c}
   #sec-vagina{--accent:#fb923c;--accent-soft:#3d2412}
   #sec-gtn{--accent:#e3c566;--accent-soft:#39301a}
+  #sec-sarcoma{--accent:#b5d36b;--accent-soft:#2c3517}
 }
 
 /* Cancer section */
@@ -129,6 +133,8 @@ header .sub{color:var(--ink2);margin:0;font-size:.98rem;max-width:62ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 @media(max-width:680px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow)}
+#sec-sarcoma .note li,#sec-sarcoma .card .crit,#sec-sarcoma .card .extra{overflow-wrap:anywhere}
+.ktag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;margin-top:4px}
 .card .stage{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.35rem;letter-spacing:.01em}
 .g1 .card .stage{color:var(--s1)} .g2 .card .stage{color:var(--s2)} .g3 .card .stage{color:var(--s3)} .g4 .card .stage{color:var(--s4)}
 .card .crit{margin:5px 0 0;font-size:.95rem;color:var(--ink2)}
@@ -215,7 +221,7 @@ footer p{margin:4px 0}
   <header>
     <h1>Gynaecological Cancer Staging</h1>
     <p class="byline">Made by <strong>Dr. Mostafa ElGendy</strong> - MRCOG &middot; Last reviewed 2 December 2026</p>
-    <p class="sub">Every FIGO stage and sub-stage for cervix, endometrium, ovary / fallopian tube / peritoneum, vulva, vagina and gestational trophoblastic neoplasia — with the exact criteria, what changed between editions, and the distinctions that matter most.</p>
+    <p class="sub">Every FIGO stage and sub-stage for cervix, endometrium, ovary / fallopian tube / peritoneum, vulva, vagina, gestational trophoblastic neoplasia and uterine sarcoma — with the exact criteria, what changed between editions, and the distinctions that matter most.</p>
   </header>
 
   <div class="searchbar">
@@ -487,6 +493,46 @@ var CANCERS = [
     ]}
   ],
   gtnScore:true
+},
+{
+  id:"sarcoma", name:"Uterine sarcoma", edition:"FIGO 2009",
+  sourceLabel:"FIGO staging for uterine sarcomas, 2009 — Prat, FIGO Committee on Gynecologic Oncology, Int J Gynaecol Obstet",
+  sourceUrl:"https://doi.org/10.1016/j.ijgo.2008.12.008",
+  changed:[
+    "Before 2009, uterine sarcomas were staged with the <strong>1988 endometrial carcinoma</strong> system. FIGO 2009 gave them their own system, reflecting their different biology.",
+    "Two stage I schemes: <strong>leiomyosarcoma (LMS) and endometrial stromal sarcoma (ESS)</strong> split by tumour <strong>size</strong>; <strong>adenosarcoma</strong> splits by depth of <strong>myometrial invasion</strong>. Stages II–IV are shared.",
+    "<strong>Carcinosarcoma is not staged here</strong> — stage it as a carcinoma of the endometrium (the FIGO corpus system, on the Endometrial tab).",
+    "Simultaneous tumours of the uterine corpus and ovary/pelvis associated with ovarian/pelvic endometriosis are classified as <strong>independent primary tumours</strong>."
+  ],
+  keypoints:[
+    "<strong>5 cm is the stage I boundary for LMS and ESS:</strong> IA is 5 cm or less, IB is more than 5 cm.",
+    "<strong>Adenosarcoma ignores size in stage I:</strong> IA has no myometrial invasion (confined to endometrium/endocervix), IB invades half or less, IC more than half.",
+    "Stage III requires tumour to <strong>invade</strong> abdominal tissues — simply protruding into the abdomen does not count. One site = IIIA, more than one = IIIB.",
+    "Nodes: metastasis to <strong>pelvic and/or para-aortic</strong> nodes = IIIC for all three types.",
+    "Do not apply this table to <strong>carcinosarcoma</strong>, and do not confuse ESS with adenosarcoma — ESS is staged by size with LMS, adenosarcoma by invasion."
+  ],
+  groups:[
+    {n:1, title:"Stage I — limited to the uterus", sub:"Two schemes: by size (LMS, ESS) or by myometrial invasion (adenosarcoma)", cards:[
+      {s:"IA", k:"LMS & ESS", c:"Tumour limited to the uterus, <strong>5 cm or less</strong> in greatest dimension."},
+      {s:"IB", k:"LMS & ESS", c:"Tumour limited to the uterus, <strong>more than 5 cm</strong> in greatest dimension."},
+      {s:"IA", k:"Adenosarcoma", c:"Tumour limited to the <strong>endometrium/endocervix</strong> — <strong>no myometrial invasion</strong>."},
+      {s:"IB", k:"Adenosarcoma", c:"Invasion of <strong>half or less</strong> of the myometrium."},
+      {s:"IC", k:"Adenosarcoma", c:"Invasion of <strong>more than half</strong> of the myometrium."}
+    ]},
+    {n:2, title:"Stage II — beyond the uterus, within the pelvis", sub:"All three types", cards:[
+      {s:"IIA", k:"All types", c:"Tumour extends beyond the uterus, within the pelvis — <strong>adnexal involvement</strong>."},
+      {s:"IIB", k:"All types", c:"Involvement of <strong>other pelvic tissues</strong>."}
+    ]},
+    {n:3, title:"Stage III — invades abdominal tissues or nodes", sub:"Invasion, not just protrusion", cards:[
+      {s:"IIIA", k:"All types", c:"Tumour invades abdominal tissues — <strong>one site</strong>. Protruding into the abdomen without invasion does not qualify."},
+      {s:"IIIB", k:"All types", c:"Tumour invades abdominal tissues — <strong>more than one site</strong>."},
+      {s:"IIIC", k:"All types", c:"Metastasis to <strong>pelvic and/or para-aortic lymph nodes</strong>."}
+    ]},
+    {n:4, title:"Stage IV — bladder/rectum or distant spread", sub:"All three types", cards:[
+      {s:"IVA", k:"All types", c:"Tumour invades the <strong>bladder and/or rectum</strong>."},
+      {s:"IVB", k:"All types", c:"<strong>Distant metastasis</strong>."}
+    ]}
+  ]
 }
 ];
 
@@ -925,8 +971,9 @@ CANCERS.forEach(function(cancer){
     var cards = el('<div class="cards"></div>');
     g.cards.forEach(function(card){
       var cd = el('<article class="card"></article>');
-      cd.dataset.search = (cancer.name+" "+card.s+" "+card.c+" "+(card.x||"")).replace(/<[^>]+>/g," ").toLowerCase();
+      cd.dataset.search = (cancer.name+" "+card.s+" "+(card.k||"")+" "+card.c+" "+(card.x||"")).replace(/<[^>]+>/g," ").toLowerCase();
       cd.appendChild(el('<div class="stage">'+card.s+'</div>'));
+      if(card.k){ var kt=el('<div class="ktag"></div>'); kt.textContent=card.k; cd.appendChild(kt); }
       var p = el('<p class="crit"></p>'); p.innerHTML = card.c; cd.appendChild(p);
       if(card.x){ var px = el('<p class="extra"></p>'); px.innerHTML = card.x; cd.appendChild(px); }
       cards.appendChild(cd);
