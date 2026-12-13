@@ -29,7 +29,6 @@ window.RC_AUDIO={
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/outpatient-hysteroscopy-green-top-guideline-no-59/": {src:"audio/gtg59.mp3", dur:"1:55"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/ovarian-masses-in-premenopausal-women-management-of-suspected-green-top-guideline-no-62/": {src:"audio/gtg62.mp3", dur:"1:54"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/antepartum-haemorrhage-green-top-guideline-no-63/": {src:"audio/gtg63.mp3", dur:"2:29"},
- "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/": {src:"audio/gtg64.mp3", dur:"2:07"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-endometrial-hyperplasia-green-top-guideline-no-67/": {src:"audio/gtg67.mp3", dur:"1:54"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/epilepsy-in-pregnancy-green-top-guideline-no-68/": {src:"audio/gtg68.mp3", dur:"2:09"},
  "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/the-management-of-nausea-and-vomiting-of-pregnancy-and-hyperemesis-gravidarum-green-top-guideline-no-69/": {src:"audio/gtg69.mp3", dur:"2:36"},
