@@ -206,6 +206,7 @@ footer .credit{font-weight:700;color:var(--ink)}
 .cr i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
 footer p{margin:4px 0}
 @media(max-width:680px){.table-scroll{overflow-x:auto}.scoretable td:first-child{white-space:normal}.group-head{flex-wrap:wrap;gap:4px 10px}.group-head .gsub{flex-basis:100%}}
+#onc-tips{margin:8px 0 0}#onc-tips summary{font-weight:700;cursor:pointer}#onc-tips ul{margin-top:8px}#onc-tips li+li{margin-top:6px}#onc-tips button{font:inherit;font-weight:700;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 8px;cursor:pointer;min-height:36px}#whoScore,#gtn-followup{scroll-margin-top:105px}
 </style>
 <script>var TG_NS="stage",TG_NAME="Gynaecological Cancer Staging";</script>
 <script src="t-gate-offline48-tip.js"></script>
@@ -224,6 +225,15 @@ footer p{margin:4px 0}
     <p class="sub">Every FIGO stage and sub-stage for cervix, endometrium, ovary / fallopian tube / peritoneum, vulva, vagina, gestational trophoblastic neoplasia and uterine sarcoma — with the exact criteria, what changed between editions, and the distinctions that matter most.</p>
   </header>
 
+  <details id="onc-tips" class="note">
+    <summary>Tips: using Cancer Staging</summary>
+    <ul>
+      <li><button type="button" data-tip="search">Search stages</button> by stage label or keyword across all seven sections.</li>
+      <li><button type="button" data-tip="tabs">Choose a cancer</button> to see its stage cards and the edition used. Open the source link for the full FIGO reference.</li>
+      <li><button type="button" data-tip="score">GTN score</button>: enter all eight known factors to see the numerical score.</li>
+      <li><button type="button" data-tip="follow">hCG follow-up</button>: find the source-linked FIGO and RCOG references in the GTN section.</li>
+    </ul>
+  </details>
   <div class="searchbar">
     <div class="searchbox">
       <div class="field">
@@ -999,7 +1009,7 @@ CANCERS.forEach(function(cancer){
   }
 
   if(cancer.followup){
-    var fu = el('<div class="note" style="margin-top:14px"><h3>hCG follow-up and specialist referral</h3></div>');
+    var fu = el('<div id="gtn-followup" class="note" style="margin-top:14px"><h3>hCG follow-up and specialist referral</h3></div>');
     var ulf = document.createElement("ul");
     cancer.followup.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ulf.appendChild(li); });
     fu.appendChild(ulf);
@@ -1145,4 +1155,5 @@ document.querySelectorAll('a[href^="http"]').forEach(fix);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');fix(a);},true);})();
 </script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
+<script>(()=>{const panel=document.getElementById('onc-tips');panel.addEventListener('click',event=>{const button=event.target.closest('button[data-tip]');if(!button)return;const tip=button.dataset.tip;panel.open=false;if(tip==='search'){document.getElementById('search').focus();return;}if(tip==='tabs'){document.querySelector('#tabs .tab[aria-selected="true"]').focus();return;}document.querySelector('#tabs .tab[data-id="gtn"]').click();const target=document.getElementById(tip==='score'?'whoScore':'gtn-followup');target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});});})();</script>
 </body></html>
