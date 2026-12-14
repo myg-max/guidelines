@@ -100,7 +100,7 @@ function handle(r){
   LS.p1_okts=Date.now();LS.p1_plan=plan;LS.p1_exam=r.exam||LS.p1_exam||0;
   if(plan==='full'&&limited){if(reloadOnce())return}
   if(plan!=='full'&&!limited){if(reloadOnce())return}
-  if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}
+  if(r.prev||r.wasFull||r.previous||r.history){window.P1_PREV_SUBSCRIBER=true;try{LS.p1_prev='1'}catch(e){}} if(plan==='free')setFree(r);else{try{LS.removeItem(PF+'fexp')}catch(x){}}
   var expiry=plan==='full'?+LS.p1_exam:+LS[PF+'fexp'];
   clearTimeout(offlineTimer);offlineTimer=setTimeout(checkMe,Math.max(1000,Math.min(GRACE,expiry>0?expiry-Date.now():GRACE)));
   unoverlay();acctBar({email:r.email,plan:plan,exam:r.exam});if(plan==='free'){updBar();hook()}return;
@@ -159,7 +159,7 @@ function setFree(r,merge){
 }
 function daysLeft(){return F.exp?Math.max(0,Math.ceil((F.exp-Date.now())/864e5)):null}
 function updBar(){var n=$('#qblock');if(!n||!F.on)return;var d=daysLeft();
- n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. To unlock the full bank, tap Request access.'+rqBtn('MRCOG Part 1: Questions and Study Notes','')}
+ n.innerHTML='<b>Free trial:</b> SBA '+cnt('s')+'/'+F.lim.s+(F.lim.e?' · EMQ '+cnt('e')+'/'+F.lim.e:'')+(d!==null?' · '+d+' day'+(d===1?'':'s')+' left':'')+'. Trial: 50 SBA + 3 study-note topics for 2 days. To unlock the full bank, tap Request access.'+rqBtn('MRCOG Part 1: Questions and Study Notes','')}
 function signOutLocal(){[PF+'tok',PF+'email',PF+'plan',PF+'okts',PF+'code',PF+'codeT',PF+'fexp'].forEach(function(k){LS.removeItem(k)});LS[PF+'out']=1;try{sessionStorage.removeItem(PF+'rl')}catch(x){}location.reload()}
 function lockScreen(kind,sect){
  var msg=kind==='days'?'Your free trial has ended.':(kind==='quota'?'You have used all the free questions.':'You have used all the free '+(sect==='s'?'SBA questions':'EMQ stems')+'.');
