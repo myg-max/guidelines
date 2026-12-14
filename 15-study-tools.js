@@ -275,7 +275,10 @@ function renderCards(){
   var box=$("p1xCards"),cards=load(K.cards,{});
   var keys=Object.keys(cards);
   if(!keys.length){box.innerHTML='<p class="muted">Questions you answer wrongly will appear here as flashcards.</p>';return}
-  box.innerHTML=keys.slice(0,50).map(function(k){var c=cards[k];
+  // Use current content for accessible questions so clinical corrections also reach existing cards.
+  var live=Object.create(null);QUESTIONS.forEach(function(q){live[keyOf(q)]=q});
+  box.innerHTML=keys.slice(0,50).map(function(k){var c=cards[k],q=live[k];
+    if(q)c={topic:topicOf(q),stem:stemOf(q),answer:q.o[q.a],point:keyPointOf(q)||String(q.e||"").split(/(?<=[.!?])\s/)[0]||""};
     return '<details><summary>'+esc(c.topic||"")+' — '+esc(String(c.stem||"").slice(0,110))+'</summary>'+
       '<p><strong>Answer:</strong> '+esc(c.answer||"")+'</p><p>'+esc(c.point||"")+'</p></details>'}).join("")+
       '<div class="row" style="margin-top:8px"><button type="button" id="p1xCardsClear">Clear mistake cards</button></div>';
