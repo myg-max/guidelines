@@ -133,6 +133,16 @@ $("p1xKpBox").addEventListener("toggle",function(){if(this.open)renderKeyPoints(
 /* ---------- highlights + notes + My notes ---------- */
 var COLORS=[["y","#fff3a3","Yellow"],["g","#c8f2c8","Green"],["p","#ffd6e7","Pink"],["b","#c9e4ff","Blue"]];
 function currentQ(){try{return QUESTIONS[order[idx]]}catch(e){return null}}
+var lastSel={text:"",at:0};
+function captureSel(){
+  try{var sel=window.getSelection();if(!sel||sel.isCollapsed)return;
+    var t=String(sel).trim();if(!t)return;
+    var node=sel.anchorNode,el=node&&(node.nodeType===1?node:node.parentElement);
+    if(el&&(el.closest("#qStem")||el.closest("#feedback")))lastSel={text:t.slice(0,300),at:Date.now()};
+  }catch(e){}
+}
+document.addEventListener("selectionchange",captureSel);
+document.addEventListener("touchend",function(){setTimeout(captureSel,50)},{passive:true});
 function ensureNoteUI(){
   var fb=$("feedback");if(!fb||$("p1xNoteUI"))return;
   var why=document.createElement("div");why.id="p1xWhy";
@@ -146,13 +156,21 @@ function ensureNoteUI(){
    '<div class="row" style="margin-top:8px"><button type="button" id="p1xNoteSave" class="primary">Save note</button>'+
    '<span class="muted" id="p1xNoteMsg"></span></div><div id="p1xRelated"></div>';
   fb.parentNode.insertBefore(d,fb.nextSibling);
-  d.querySelectorAll("[data-hl]").forEach(function(b){b.addEventListener("click",function(){
+  d.querySelectorAll("[data-hl]").forEach(function(b){
+    /* pointerdown fires before tap clears the text selection on mobile */
+    b.addEventListener("pointerdown",function(e){captureSel();e.preventDefault()});
+    b.addEventListener("touchstart",function(e){captureSel()},{passive:true});
+    b.addEventListener("click",function(){
     var q=currentQ();if(!q)return;var k=keyOf(q);notes[k]=notes[k]||{};
-    var sel=String(window.getSelection&&window.getSelection()||"").trim();
-    notes[k].hl=b.getAttribute("data-hl");notes[k].hlText=sel.slice(0,300);
+    captureSel();
+    var sel=String(window.getSelection&&window.getSelection()||"").trim()||lastSel.text;
+    notes[k].hl=b.getAttribute("data-hl");notes[k].hlText=notes[k].hl?sel.slice(0,300):"";
     notes[k].topic=topicOf(q);notes[k].stem=String(stemOf(q)).slice(0,160);
     if(!notes[k].note&&!notes[k].hl)delete notes[k];
-    save(K.notes,notes);$("p1xNoteMsg").textContent="Highlight saved on this device.";applyHighlight();
+    save(K.notes,notes);applyHighlight();
+    var msg=$("p1xNoteMsg");if(msg)msg.textContent=notes[k]&&notes[k].hl?(notes[k].hlText?"Highlighted: “"+notes[k].hlText.slice(0,60)+"”":"Whole question highlighted."):"Highlight cleared.";
+    try{window.getSelection().removeAllRanges()}catch(e){}
+    lastSel={text:"",at:0};
   })});
   $("p1xNoteSave").addEventListener("click",function(){
     var q=currentQ();if(!q)return;var k=keyOf(q);notes[k]=notes[k]||{};
@@ -162,13 +180,35 @@ function ensureNoteUI(){
     save(K.notes,notes);$("p1xNoteMsg").textContent="Saved on this device.";
   });
 }
+function unwrapMarks(root){
+  if(!root)return;root.querySelectorAll("mark.p1xhl").forEach(function(m){
+    m.parentNode.replaceChild(document.createTextNode(m.textContent),m)});
+  root.normalize();
+}
+function markText(root,text,col){
+  if(!root||!text)return false;
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
+  while(node=walker.nextNode()){
+    var i=node.nodeValue.indexOf(text);
+    if(i>=0){
+      var range=document.createRange();range.setStart(node,i);range.setEnd(node,i+text.length);
+      var mark=document.createElement("mark");mark.className="p1xhl";
+      mark.style.background=col;mark.style.color="#16202a";mark.style.borderRadius="3px";mark.style.padding="0 2px";
+      try{range.surroundContents(mark);return true}catch(e){return false}
+    }
+  }
+  return false;
+}
 function applyHighlight(){
   var q=currentQ(),stem=$("qStem");if(!q||!stem)return;
+  var fb=$("feedback");unwrapMarks(stem);unwrapMarks(fb);
   var n=notes[keyOf(q)],col=n&&n.hl?({y:"#fff3a3",g:"#c8f2c8",p:"#ffd6e7",b:"#c9e4ff"}[n.hl]||""):"";
-  stem.style.background=col;stem.style.color=col?"#16202a":"";
-  stem.style.borderRadius="8px";stem.style.padding=col?"6px":"";
-  var ta=$("p1xNoteText");if(ta)ta.value=(n&&n.note)||"";
-  var msg=$("p1xNoteMsg");if(msg)msg.textContent="";
+  var done=false;
+  if(col&&n.hlText)done=markText(stem,n.hlText,col)||markText(fb,n.hlText,col);
+  /* whole-question fallback only when no specific text was selected/found */
+  stem.style.background=(col&&!done)?col:"";stem.style.color=(col&&!done)?"#16202a":"";
+  stem.style.borderRadius="8px";stem.style.padding=(col&&!done)?"6px":"";
+  var ta=$("p1xNoteText");if(ta&&document.activeElement!==ta)ta.value=(n&&n.note)||"";
 }
 function findByKey(k){for(var i=0;i<QUESTIONS.length;i++)if(keyOf(QUESTIONS[i])===k)return i;return -1}
 function renderNotesList(){
@@ -261,7 +301,7 @@ paceText();
 var origRender=window.render,origAnswer=window.answer;
 if(typeof origRender==="function"){
   window.render=function(){var r=origRender.apply(this,arguments);
-    confidence=null;qStart=Date.now();ensureConfUI();ensureNoteUI();applyHighlight();
+    confidence=null;qStart=Date.now();lastSel={text:"",at:0};ensureConfUI();ensureNoteUI();applyHighlight();
     var d=$("p1xConfUI");if(d)d.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});
     var rel=$("p1xRelated");if(rel)rel.innerHTML="";var why=$("p1xWhy");if(why)why.innerHTML="";
     try{var q=currentQ();if(q)save(K.pos,{k:keyOf(q),at:Date.now()})}catch(e){}
@@ -288,7 +328,7 @@ if(typeof origAnswer==="function"){
           answer:(q.o&&q.o[q.a])||"",point:keyPointOf(q)||String(q.e||"").split(/(?<=[.!?])\s/)[0]||""};
         save(K.cards,cards);
       }
-      ensureNoteUI();
+      ensureNoteUI();applyHighlight();
       /* why the other options are wrong */
       var why=$("p1xWhy"),rat=rationaleOf(q);
       if(why){
