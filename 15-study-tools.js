@@ -141,6 +141,20 @@ function captureSel(){
     if(el&&(el.closest("#qStem")||el.closest("#feedback")))lastSel={text:t.slice(0,300),at:Date.now()};
   }catch(e){}
 }
+/* multiple highlights per question: notes[k].hls=[{c:"y",t:"text"},...]
+   t:"" means whole-question mark. Migrates legacy single hl/hlText. */
+function hlsOf(n){
+  if(!n)return[];
+  if(!Array.isArray(n.hls)){
+    n.hls=n.hl?[{c:n.hl,t:n.hlText||""}]:[];
+  }
+  return n.hls;
+}
+function syncLegacy(n){
+  var first=n.hls&&n.hls[0];
+  n.hl=first?first.c:"";n.hlText=first?(first.t||""):"";
+}
+function hasHl(n){return hlsOf(n).length>0}
 document.addEventListener("selectionchange",captureSel);
 document.addEventListener("touchend",function(){setTimeout(captureSel,50)},{passive:true});
 function ensureNoteUI(){
@@ -150,8 +164,8 @@ function ensureNoteUI(){
   var d=document.createElement("div");d.id="p1xNoteUI";d.className="p1x";
   d.innerHTML='<h3>My note &amp; highlight</h3>'+
    '<div class="row">'+COLORS.map(function(c){return '<button type="button" class="sw" data-hl="'+c[0]+'" style="background:'+c[1]+'" aria-label="Highlight '+c[2]+'"></button>'}).join("")+
-   '<button type="button" data-hl="">Clear highlight</button></div>'+
-   '<p class="muted">Select text in the question or explanation first, then tap a colour — or just pick a colour to mark the whole question.</p>'+
+   '<button type="button" data-hl="">Clear highlights</button></div>'+
+   '<p class="muted">Select text in the question or explanation, then tap a colour. Repeat for more highlights — each one is kept. Tap a highlighted part to remove just that one, or pick a colour with nothing selected to mark the whole question.</p>'+
    '<textarea id="p1xNoteText" placeholder="Write your note for this question…"></textarea>'+
    '<div class="row" style="margin-top:8px"><button type="button" id="p1xNoteSave" class="primary">Save note</button>'+
    '<span class="muted" id="p1xNoteMsg"></span></div><div id="p1xRelated"></div>';
@@ -164,11 +178,20 @@ function ensureNoteUI(){
     var q=currentQ();if(!q)return;var k=keyOf(q);notes[k]=notes[k]||{};
     captureSel();
     var sel=String(window.getSelection&&window.getSelection()||"").trim()||lastSel.text;
-    notes[k].hl=b.getAttribute("data-hl");notes[k].hlText=notes[k].hl?sel.slice(0,300):"";
+    var col=b.getAttribute("data-hl"),list=hlsOf(notes[k]),added=null;
+    if(!col){list.length=0}
+    else{
+      added={c:col,t:sel.slice(0,300)};
+      /* same text again = recolour it, don't duplicate */
+      var dup=-1;for(var i=0;i<list.length;i++)if(list[i].t===added.t){dup=i;break}
+      if(dup>=0)list[dup]=added;else list.push(added);
+    }
+    syncLegacy(notes[k]);
     notes[k].topic=topicOf(q);notes[k].stem=String(stemOf(q)).slice(0,160);
-    if(!notes[k].note&&!notes[k].hl)delete notes[k];
+    if(!notes[k].note&&!list.length)delete notes[k];
     save(K.notes,notes);applyHighlight();
-    var msg=$("p1xNoteMsg");if(msg)msg.textContent=notes[k]&&notes[k].hl?(notes[k].hlText?"Highlighted: “"+notes[k].hlText.slice(0,60)+"”":"Whole question highlighted."):"Highlight cleared.";
+    var msg=$("p1xNoteMsg");if(msg)msg.textContent=!col?"Highlights cleared.":
+      (added.t?"Highlighted: “"+added.t.slice(0,60)+"” ("+list.length+" highlight"+(list.length===1?"":"s")+")":"Whole question highlighted.");
     try{window.getSelection().removeAllRanges()}catch(e){}
     lastSel={text:"",at:0};
   })});
@@ -176,7 +199,7 @@ function ensureNoteUI(){
     var q=currentQ();if(!q)return;var k=keyOf(q);notes[k]=notes[k]||{};
     notes[k].note=$("p1xNoteText").value.trim();notes[k].topic=topicOf(q);
     notes[k].stem=String(stemOf(q)).slice(0,160);
-    if(!notes[k].note&&!notes[k].hl)delete notes[k];
+    if(!notes[k].note&&!hasHl(notes[k]))delete notes[k];
     save(K.notes,notes);$("p1xNoteMsg").textContent="Saved on this device.";
   });
 }
@@ -185,15 +208,18 @@ function unwrapMarks(root){
     m.parentNode.replaceChild(document.createTextNode(m.textContent),m)});
   root.normalize();
 }
-function markText(root,text,col){
+var HL_COLS={y:"#fff3a3",g:"#c8f2c8",p:"#ffd6e7",b:"#c9e4ff"};
+function markText(root,text,col,idx){
   if(!root||!text)return false;
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),node;
   while(node=walker.nextNode()){
+    if(node.parentElement&&node.parentElement.closest("mark.p1xhl"))continue;
     var i=node.nodeValue.indexOf(text);
     if(i>=0){
       var range=document.createRange();range.setStart(node,i);range.setEnd(node,i+text.length);
       var mark=document.createElement("mark");mark.className="p1xhl";
-      mark.style.background=col;mark.style.color="#16202a";mark.style.borderRadius="3px";mark.style.padding="0 2px";
+      mark.setAttribute("data-hl-idx",idx);mark.title="Tap to remove this highlight";
+      mark.style.background=col;mark.style.color="#16202a";mark.style.borderRadius="3px";mark.style.padding="0 2px";mark.style.cursor="pointer";
       try{range.surroundContents(mark);return true}catch(e){return false}
     }
   }
@@ -202,14 +228,28 @@ function markText(root,text,col){
 function applyHighlight(){
   var q=currentQ(),stem=$("qStem");if(!q||!stem)return;
   var fb=$("feedback");unwrapMarks(stem);unwrapMarks(fb);
-  var n=notes[keyOf(q)],col=n&&n.hl?({y:"#fff3a3",g:"#c8f2c8",p:"#ffd6e7",b:"#c9e4ff"}[n.hl]||""):"";
-  var done=false;
-  if(col&&n.hlText)done=markText(stem,n.hlText,col)||markText(fb,n.hlText,col);
-  /* whole-question fallback only when no specific text was selected/found */
-  stem.style.background=(col&&!done)?col:"";stem.style.color=(col&&!done)?"#16202a":"";
-  stem.style.borderRadius="8px";stem.style.padding=(col&&!done)?"6px":"";
+  var n=notes[keyOf(q)],list=hlsOf(n),whole="";
+  list.forEach(function(h,i){
+    var col=HL_COLS[h.c]||"";if(!col)return;
+    if(h.t){if(!markText(stem,h.t,col,i))markText(fb,h.t,col,i)}
+    else whole=col;
+  });
+  /* whole-question mark only when explicitly chosen (t:"") */
+  stem.style.background=whole;stem.style.color=whole?"#16202a":"";
+  stem.style.borderRadius="8px";stem.style.padding=whole?"6px":"";
   var ta=$("p1xNoteText");if(ta&&document.activeElement!==ta)ta.value=(n&&n.note)||"";
 }
+/* tap a highlighted part to remove just that highlight */
+document.addEventListener("click",function(e){
+  var m=e.target&&e.target.closest?e.target.closest("mark.p1xhl"):null;if(!m)return;
+  var q=currentQ();if(!q)return;var k=keyOf(q),n=notes[k];if(!n)return;
+  var list=hlsOf(n),i=+m.getAttribute("data-hl-idx");
+  if(i<0||i>=list.length)return;
+  list.splice(i,1);syncLegacy(n);
+  if(!n.note&&!list.length)delete notes[k];
+  save(K.notes,notes);applyHighlight();
+  var msg=$("p1xNoteMsg");if(msg)msg.textContent="Highlight removed.";
+});
 function findByKey(k){for(var i=0;i<QUESTIONS.length;i++)if(keyOf(QUESTIONS[i])===k)return i;return -1}
 function renderNotesList(){
   var box=$("p1xNotesList"),keys=Object.keys(notes);
@@ -217,9 +257,10 @@ function renderNotesList(){
   var html="";
   if(keys.length)html+=keys.map(function(k){var n=notes[k];
     var qi=findByKey(k);
+    var list=hlsOf(n);
     return '<button type="button" class="res" data-qi="'+qi+'"'+(qi<0?" disabled":"")+'><strong>'+esc(n.topic||"")+'</strong> '+
-      (n.hl?'<span class="hl-'+esc(n.hl)+'">&nbsp;highlight&nbsp;</span>':"")+'<br>'+esc(n.stem||"")+
-      (n.hlText?'<br><em>“'+esc(n.hlText)+'”</em>':"")+(n.note?'<br>'+esc(n.note):"")+
+      list.map(function(h){return '<span class="hl-'+esc(h.c)+'">&nbsp;highlight&nbsp;</span>'}).join(" ")+'<br>'+esc(n.stem||"")+
+      list.filter(function(h){return h.t}).map(function(h){return '<br><em>“'+esc(h.t)+'”</em>'}).join("")+(n.note?'<br>'+esc(n.note):"")+
       (qi<0?'<br><span class="muted">Not in the questions available on your current plan.</span>':"")+"</button>"}).join("");
   var favIdx=QUESTIONS.map(function(q,i){return i}).filter(function(i){return fav[keyOf(QUESTIONS[i])]});
   if(favIdx.length)html+='<p><strong>Starred ('+favIdx.length+')</strong></p>'+favIdx.slice(0,30).map(function(i){
