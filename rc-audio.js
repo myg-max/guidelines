@@ -92,7 +92,6 @@ window.RC_AUDIO={
  "https://www.cosrh.org/Public/Public/Documents/fsrh-ceu-statement-contraceptive-choices-and-sexual-health-for-non-binary-people.aspx": {src:"audio/cosrh-trans.mp3", dur:"1:56"},
  "https://www.cosrh.org/Public/Public/Standards-and-Guidance/Contraception-After-Pregnancy.aspx": {src:"audio/cosrh-after-pregnancy.mp3", dur:"2:01"},
  "https://www.cosrh.org/Public/Public/Documents/fsrh-guideline-combined-hormonal-contraception.aspx": {src:"audio/cosrh-chc.mp3", dur:"2:20"},
- "https://www.cosrh.org/Common/Uploaded%20files/documents/CEU-statement-GLP-1-agonists-and-contraception.pdf": {src:"audio/cosrh-glp1.mp3", dur:"1:50"},
  "https://www.cosrh.org/Public/Public/Documents/clinical-guidance-progestogen-only-implants.aspx": {src:"audio/cosrh-implant.mp3", dur:"2:03"},
  "https://www.cosrh.org/Public/Public/Documents/fsrh-ceu-guidance-progestogen-only-injectables.aspx": {src:"audio/cosrh-injectables.mp3", dur:"1:54"},
  "https://www.cosrh.org/Public/Public/Documents/ceu-guideline-progestogen-only-pills.aspx": {src:"audio/cosrh-pop.mp3", dur:"2:08"}
