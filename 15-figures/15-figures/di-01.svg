@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="135" viewBox="0 0 360 135">
+<rect width="360" height="135" rx="10" fill="#f0fdfa"/>
+<g fill="#133838" font-family="system-ui,sans-serif" font-size="14">
+<text x="12" y="26" font-weight="700">Test result</text><text x="180" y="26" text-anchor="middle" font-weight="700">Present</text><text x="300" y="26" text-anchor="middle" font-weight="700">Absent</text>
+<path d="M12 39H348M12 85H348" fill="none" stroke="#82b6ac"/>
+<text x="12" y="68">Positive</text><text x="180" y="68" text-anchor="middle">60</text><text x="300" y="68" text-anchor="middle">90</text>
+<text x="12" y="113">Negative</text><text x="180" y="113" text-anchor="middle">20</text><text x="300" y="113" text-anchor="middle">830</text>
+</g></svg>
