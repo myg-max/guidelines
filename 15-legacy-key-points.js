@@ -997,7 +997,7 @@ window.P1_LEGACY_KEYS={
   "qmoygmq": "Expectant management of a tubal ectopic pregnancy is limited to carefully selected stable patients who can return for hCG follow-up.",
   "qd5engw": "NICE recommends a calcium-channel blocker at step 1 for adults of Black African or African–Caribbean family origin without type 2 diabetes.",
   "qmwbefo": "First-response PPH treatment is a bundle; give uterotonics and early tranexamic acid as appropriate rather than waiting for sequential failure.",
-  "q9cbjpv": "A late deceleration is delayed in relation to the contraction, with the nadir after the contraction peak.",
+  "q9cbjpv": "A late deceleration starts in the middle or near the end of a contraction, reaches its nadir more than 20 seconds after the contraction peak, and ends after the contraction. All late decelerations are red.",
   "qsyi3ov": "Near term, consider the neonatal risks of sulfonamides and choose treatment using the indication, susceptibilities and specialist advice.",
   "q133hpnc": "BASHH lists several pregnancy-compatible regimens for chlamydia; arrange a test of cure in pregnancy after treatment.",
   "qsdvdpf": "Chlamydia is an important cause of cervicitis and PID, but PID may also be polymicrobial.",

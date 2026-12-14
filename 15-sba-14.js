@@ -16,16 +16,17 @@ var P1_CTG_EXTRA=[
    "Abnormal because accelerations are present"
   ],
   "a": 2,
-  "e": "All four features are white: contractions fewer than 5 in 10 minutes, stable baseline 110-160, variability 5-25 and no decelerations. A trace with no amber or red feature is normal; accelerations are reassuring.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
+  "e": "All four features are white, so this is a normal trace. Confirmed fetal accelerations are reassuring; their absence alone on an otherwise normal trace does not indicate acidosis. In second stage, apparent accelerations are most likely maternal pulse: distinguish fetal and maternal rates at least every 5 minutes, and follow NICE escalation if they cannot be distinguished.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
   "k": "Normal CTG = all four NG229 features white.",
   "why": [
    "Pathological needs a red feature or two amber features; none is present.",
    "Suspicious needs one amber feature; none is present.",
    "Correct: all four features are white, so the trace is normal.",
    "Fetal blood sampling is not needed to classify a normal trace.",
-   "Accelerations are reassuring, not abnormal."
-  ]
+   "Confirmed fetal accelerations in this first-stage trace are reassuring, not an abnormal feature."
+  ],
+  "revisedStem": "In first-stage labour, the CTG shows 3 contractions in 10 minutes, a fetal baseline of 138 bpm, variability 9 bpm and fetal accelerations, with no decelerations. How is the trace categorised overall?"
  },
  {
   "t": "Labour & Fetal Physiology",
@@ -38,16 +39,17 @@ var P1_CTG_EXTRA=[
    "155 beats/minute, stable"
   ],
   "a": 3,
-  "e": "Baseline below 100 or above 160 beats/minute is red. A stable 110-160 is white; 100-109, a rise of 20 or more, or an undeterminable baseline is amber.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
+  "e": "A first-stage baseline below 100 or above 160 bpm is red. A stable 110-160 bpm is white; 100-109 bpm, a rise of at least 20 bpm since labour started or the previous hourly review, or an undetermined baseline is amber. With a stable 100-109 bpm throughout labour, usual care can continue only if variability is normal and there are no variable or late decelerations. A rise of at least 20 bpm is red in active second stage.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
   "k": "Baseline red: below 100 or above 160 beats/minute.",
   "why": [
    "112 stable is within the white 110-160 range.",
    "100-109 is amber, not red.",
-   "145 is white and a 10 beat rise is below the amber threshold of 20.",
+   "In first stage, a baseline of 145 bpm after a rise of 10 bpm does not meet the 20 bpm amber rise criterion.",
    "Correct: above 160 beats/minute is a red baseline feature.",
    "155 stable is white."
-  ]
+  ],
+  "revisedStem": "In the first stage of labour, which baseline fetal heart rate finding is categorised red under NICE NG229?"
  },
  {
   "t": "Labour & Fetal Physiology",
@@ -148,16 +150,17 @@ var P1_CTG_EXTRA=[
    "Unclassifiable without scalp stimulation"
   ],
   "a": 2,
-  "e": "Repetitive late decelerations for less than 30 minutes are amber; for more than 30 minutes they are red, making the overall trace pathological. Late decelerations reflect uteroplacental insufficiency.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
-  "k": "Repetitive late decelerations over 30 minutes are red.",
+  "e": "A late deceleration starts in the middle or near the end of a contraction, reaches its nadir more than 20 seconds after the contraction peak, and ends after the contraction. NICE NG229 classifies all late decelerations as red, regardless of duration or repetition. Time and repetition thresholds for concerning variable decelerations do not apply to late decelerations.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
+  "k": "All late decelerations are red, regardless of duration or repetition.",
   "why": [
    "White decelerations are none, early, or variable without concerning characteristics.",
-   "Amber applies to repetitive late decelerations for less than 30 minutes.",
-   "Correct: repetitive late decelerations beyond 30 minutes are red.",
+   "Amber timing rules for concerning variable decelerations do not apply to late decelerations.",
+   "Correct: a clearly late deceleration is red even if seen only once.",
    "Preserved variability does not downgrade the decelerations feature.",
    "The feature is categorised from the trace; scalp stimulation informs management."
-  ]
+  ],
+  "revisedStem": "During labour, one clearly late deceleration is seen on a short section of CTG. How is the decelerations feature categorised under NICE NG229?"
  },
  {
   "t": "Labour & Fetal Physiology",
@@ -214,9 +217,9 @@ var P1_CTG_EXTRA=[
    "Continue oxytocin and review in an hour"
   ],
   "a": 1,
-  "e": "Five or more contractions in 10 minutes is an amber contractions feature. Reduce contraction frequency by reducing or stopping oxytocin, consider a tocolytic, and assess the whole picture. Maternal oxygen and routine fluids are not recommended for CTG abnormalities alone.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
-  "k": "Excessive contractions: reduce or stop oxytocin first.",
+  "e": "At least 5 contractions in 10 minutes with reduced resting time, or hypertonus, is amber. At least 5 contractions in 10 minutes calls for full risk assessment and action to reduce frequency. Reduce or stop oxytocin if in use; for excessive contraction frequency offer a tocolytic as indicated (NICE suggests subcutaneous terbutaline 0.25 mg). Do not give maternal oxygen for fetal heart rate abnormalities alone; maternal hypoxia or preoxygenation are separate indications.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
+  "k": "At least 5 contractions in 10 minutes: assess and reduce frequency. Reduce or stop oxytocin if in use and offer tocolysis for excessive contractions as indicated.",
   "why": [
    "NG229 says do not offer maternal facial oxygen for fetal heart rate abnormalities.",
    "Correct: reducing or stopping oxytocin treats the likely cause.",
@@ -258,16 +261,17 @@ var P1_CTG_EXTRA=[
    "Sign of maternal pulse recording"
   ],
   "a": 1,
-  "e": "An acceleration after digital fetal scalp stimulation with sustained improvement is reassuring. No acceleration is worrying and expedited birth may be necessary. Document the outcome.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
-  "k": "Acceleration after scalp stimulation is reassuring; none is worrying.",
+  "e": "For a suspicious trace with antenatal or intrapartum risk factors for fetal compromise, consider digital fetal scalp stimulation. An acceleration with sustained CTG improvement supports continued monitoring of fetal heart rate and the clinical picture. No acceleration is concerning and expedited birth may be necessary. For a pathological trace, obtain urgent obstetric and senior midwifery review, exclude acute events and start indicated conservative measures. If it remains pathological, obtain further urgent review and consider expediting birth, with a very low threshold when risk factors are evolving.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
+  "k": "On a suspicious CTG with risk factors, acceleration with sustained improvement supports continued monitoring. No acceleration is concerning.",
   "why": [
    "An acceleration argues against significant acidosis, not for it.",
-   "Correct: acceleration with sustained improvement is reassuring, with continued monitoring.",
-   "A reassuring response does not mandate immediate caesarean birth.",
+   "Correct: in this setting, continue monitoring the fetal heart rate and the clinical picture after an acceleration with sustained improvement.",
+   "The response supports continued monitoring in this scenario; a persistently pathological trace requires separate urgent escalation.",
    "NG229 uses the stimulation response itself; blood sampling has no NICE recommendation.",
    "Scalp stimulation response is a fetal response, not maternal pulse artefact."
-  ]
+  ],
+  "revisedStem": "A woman has a suspicious intrapartum CTG and risk factors for fetal compromise. Digital fetal scalp stimulation gives a fetal heart rate acceleration with sustained improvement in the trace. How should this be interpreted?"
  },
  {
   "t": "Labour & Fetal Physiology",
@@ -280,15 +284,15 @@ var P1_CTG_EXTRA=[
    "Only recommended before 34 weeks"
   ],
   "a": 2,
-  "e": "NG229 states NICE is unable to make a recommendation about fetal blood sampling because of limited evidence, so use follows local policy and must not delay birth in acute compromise.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
+  "e": "NG229 1.7.1 makes no general recommendation on fetal blood sampling because evidence is limited. NG25 1.12.9-1.12.11 says not to sample below 34+0 weeks. At 34+0 to 36+6 weeks, discuss possible use if benefits are likely to outweigh risks. When offering sampling, explain that caesarean birth is likely if a sample cannot be obtained. Sampling must not delay acutely indicated birth.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
   "k": "Fetal blood sampling: no NICE recommendation, limited evidence.",
   "why": [
    "It is not mandated for every pathological trace.",
    "It is not recommended against either.",
    "Correct: limited evidence means no recommendation either way.",
    "Expedited birth must not wait for sampling in acute compromise.",
-   "Prematurity is a caution or contraindication where sampling is used, not an indication."
+   "NG25 says not to sample below 34+0 weeks; at 34+0 to 36+6 weeks discuss possible use only if benefits are likely to outweigh risks."
   ]
  },
  {
@@ -296,18 +300,18 @@ var P1_CTG_EXTRA=[
   "q": "A single prolonged deceleration has lasted 4 minutes. What is the appropriate response?",
   "o": [
    "Routine hourly review",
-   "Urgent obstetric help, conservative measures, exclude acute events and prepare to expedite birth if it persists",
+   "Urgent obstetric review, assess for acute events, start indicated measures and prepare urgent birth",
    "Maternal oxygen and reassess in 30 minutes",
    "Increase oxytocin",
    "Document and continue usual care"
   ],
   "a": 1,
-  "e": "A single prolonged deceleration of 3 minutes or more is a red feature. Seek urgent obstetric help, start conservative measures, exclude cord prolapse, abruption and uterine rupture, and expedite birth if bradycardia persists, reassessing if it recovers.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
-  "k": "Prolonged deceleration 3 minutes or more: urgent help and prepare to expedite.",
+  "e": "For acute bradycardia or a single prolonged deceleration lasting 3 minutes or more, urgently seek obstetric review. Expedite birth if an acute event is found (such as cord prolapse, suspected abruption or suspected rupture). Address likely causes, start indicated conservative measures and prepare urgent birth with paediatric or neonatal support. Expedite if bradycardia persists for 9 minutes, or earlier with significant risk factors. If FHR recovers within 9 minutes, reassess the decision in light of other risk factors and discuss it with the woman.",
+  "s": "https://www.nice.org.uk/guidance/ng229/chapter/Recommendations",
+  "k": "At 3 minutes seek urgent obstetric review and prepare urgent birth. Expedite for an acute event, or for ongoing bradycardia at 9 minutes or earlier with significant risk factors.",
   "why": [
    "This is a red feature needing urgent action, not routine review.",
-   "Correct: urgent review, conservative measures, exclude acute events, prepare to expedite.",
+   "Correct: get urgent review and prepare for birth. Expedite if there is an acute event or if bradycardia persists for 9 minutes, sooner with significant risk factors.",
    "Oxygen is not recommended and 30 minutes is too long to wait.",
    "Increasing oxytocin could worsen fetal compromise.",
    "Usual care is unsafe with a prolonged deceleration."
@@ -318,22 +322,23 @@ var P1_CTG_EXTRA=[
   "q": "At 30 weeks a CTG shows baseline 155 beats/minute, variability 4 beats/minute and no accelerations. What is the best interpretation?",
   "o": [
    "Definitely pathological; expedite birth",
-   "Apply term thresholds cautiously: preterm traces have higher baseline, less variability and fewer accelerations, so involve senior decision-makers",
+   "Confirm the fetal signal, assess the clinical picture and trend, and involve a senior decision-maker",
    "Normal because preterm traces need no review",
    "Maternal pulse until proven otherwise",
    "Sinusoidal pattern"
   ],
   "a": 1,
-  "e": "Before term the baseline tends to be higher and variability and accelerations are less developed, so NG229 term categories must be applied cautiously with senior input and the whole clinical picture, rather than triggering automatic expedited birth.",
-  "s": "Source: NICE Guideline NG229, Fetal monitoring in labour",
-  "k": "Preterm CTG: higher baseline, lower variability, fewer accelerations \u2014 interpret cautiously.",
+  "e": "NG25 1.12.3 says evidence on individual CTG features as signs of hypoxia or acidosis in preterm labour is limited and broadly consistent with term evidence. An abnormal trace does not by itself prove hypoxia or acidosis. Distinguish fetal from maternal heart rate, assess the whole picture and trend, and seek senior review for persistent or evolving concerns. Do not dismiss low variability simply because the baby is preterm.",
+  "s": "https://www.nice.org.uk/guidance/ng25/chapter/Recommendations",
+  "k": "In preterm labour, verify the fetal signal and assess the whole picture and trend. Do not dismiss persistent or worsening low variability as prematurity.",
   "why": [
    "These values alone at 30 weeks do not mandate expedited birth.",
-   "Correct: preterm physiology changes the trace; senior, contextual interpretation is needed.",
+   "Correct: check signal and trends and seek senior review; evidence on individual CTG signs in preterm labour is limited.",
    "Preterm traces still need review and documentation.",
-   "Maternal pulse should be checked, but this pattern fits preterm physiology.",
+   "Check and distinguish maternal and fetal heart rates; the pattern alone neither proves maternal artefact nor makes the trace normal.",
    "No sinusoidal pattern is described."
-  ]
+  ],
+  "revisedStem": "A woman is in labour at 30 weeks. Over the past 20 minutes CTG variability has fallen to 4 bpm; baseline is 155 bpm and there are no accelerations. What is the best next interpretation or action?"
  }
 ];
 if(typeof QUESTIONS!=="undefined"&&typeof EMQ_THEMES!=="undefined"&&QUESTIONS.length>50){QUESTIONS.push.apply(QUESTIONS,P1_CTG_EXTRA);}
