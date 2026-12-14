@@ -55,7 +55,7 @@
       if(t) t.textContent=t.textContent.replace(/\d+(\s+questions)/,n+'$1');
       var sel=document.getElementById('topicFilter');
       var o=sel&&sel.querySelector('option[value="ALL"]');
-      if(o) o.textContent=(full()||!window.P1_LOCKED)?'All topics ('+n+' questions)':'Open topics ('+QUESTIONS.length+' questions)';
+      if(o) o.textContent=(full()||!window.P1_LOCKED)?'All modules ('+n+' questions)':'Open modules ('+QUESTIONS.length+' questions)';
       if(sel&&!full()&&window.P1_LOCKED&&!sel.querySelector('option[data-lk]')){
         window.P1_LOCKED.forEach(function(x){var op=document.createElement('option');op.value='LOCK:'+x.t;op.setAttribute('data-lk','1');op.textContent='\uD83D\uDD12 '+x.t+' ('+x.n+') - locked';sel.appendChild(op)});
         var nt=document.createElement('div');nt.id='lkNote';nt.style.cssText='margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff7e6;border:1px solid #f0b429;color:#5c3b00;font-size:13.5px;line-height:1.4';
