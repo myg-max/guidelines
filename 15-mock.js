@@ -21,7 +21,7 @@ function trialState(){try{return LS[TRIAL_KEY]||''}catch(e){return ''}}
 function loadFull(){
   if(FULLB)return Promise.resolve(FULLB);
   var srcs=[].slice.call(document.scripts).map(function(x){return x.getAttribute('src')||''});
-  var all=srcs.filter(function(u){return /15-sba-\d+\.js/.test(u)}).concat([]);
+  var all=srcs.filter(function(u){return /^15-sba-\d+\.js(?:\?.*)?$/.test(u)}).concat([]);
   return Promise.all(all.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()})})).then(function(t){
     var r=(new Function(t.join('\n;')+';var EMQ_THEMES=[];return [QUESTIONS,EMQ_THEMES]'))();FULLB={q:r[0],t:r[1]};return FULLB;
   });
@@ -108,9 +108,30 @@ tabBtn.addEventListener('click',function(){
 });
 
 /* ---------- state ---------- */
-var M=null,tick=null;
-function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,min:M.min||MIN,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,nS:QUESTIONS.length,nT:EMQ_THEMES.length})}catch(e){} }
-function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(!s.trial&&(s.nS!==QUESTIONS.length||s.nT!==EMQ_THEMES.length))return null;return s}catch(e){return null} }
+var M=null,tick=null,restartNotice=false;
+// Stable IDs with revised stems, options or correct keys since the pre-upgrade bank.
+var revisedMockIds=new Set(["q14qiozd","q17znw06","q18188rb","q18pr2wl","q18zx0z9","q1aw2ail","q1bnr1oi","q1bydaag","q1cg2vb4","q1d4h7zu","q1h4m1jn","q1lqjei7","q1m1n246","q1mtn6nw","q1nff7hm","q1w9cfwg","q1wr0gbh","q1y4scce","q1zlj7l","q36zc6x","q5hnpc8","qd5engw","qdtl3jf","qfr38go","qhqharv","qhwg57i","qj6n1le","qmwbefo","qtegrq","qwhoy3z","qx4n5ez","qzskwwf"]);
+function rubric(q){return JSON.stringify([p1Stem(q),q.o,q.a]);}
+function invalidate(s){clearSaved();restartNotice=true;if(s.trial&&trialState()==='started'){try{LS.removeItem(TRIAL_KEY)}catch(e){}}}
+function markRestart(){return '<div class="mk-card mk-lock" role="status">Your saved mock included questions that have changed. To avoid scoring earlier answers against different choices, start a new mock. Your practice history is unchanged.</div>';}
+function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,min:M.min||MIN,label:M.label,sba:M.sba,sbaKeys:M.sba.map(function(i){return qKey(QUESTIONS[i]);}),sbaRubrics:M.sba.map(function(i){return rubric(QUESTIONS[i]);}),emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,nS:QUESTIONS.length,nT:EMQ_THEMES.length})}catch(e){} }
+function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;if(!s.trial&&!resolveSba(s,QUESTIONS,EMQ_THEMES)){invalidate(s);return null;}return s}catch(e){return null} }
+function resolveSba(s,bank,themes){
+  if(s.nT!==themes.length||!Array.isArray(s.sba))return false;
+  if(Array.isArray(s.sbaKeys)){
+    var idx=Object.create(null);bank.forEach(function(q,i){var k=qKey(q);idx[k]=idx[k]===undefined?i:-1;});
+    var remapped=s.sbaKeys.map(function(k){return idx[k];});
+    if(remapped.length!==s.sba.length||remapped.some(function(i){return !Number.isInteger(i)||i<0;}))return false;
+    s.sba=remapped;return unchanged(s,bank);
+  }
+  // Existing full papers at 1032 items keep the exact original ordering in this append-only change.
+  if(s.nS!==bank.length&&(s.trial||s.nS!==1032||bank[1032]?.t!=='Data Interpretation'))return false;
+  return s.sba.every(function(i){return Number.isInteger(i)&&i>=0&&i<s.nS&&i<bank.length;})&&unchanged(s,bank);
+}
+function unchanged(s,bank){
+  if(Array.isArray(s.sbaRubrics))return s.sbaRubrics.length===s.sba.length&&s.sba.every(function(i,p){return rubric(bank[i])===s.sbaRubrics[p];});
+  return s.sba.every(function(i){return !revisedMockIds.has(qKey(bank[i]));});
+}
 function clearSaved(){ try{LS.removeItem(STATE_KEY)}catch(e){} }
 
 function buildPaper(n){ /* n = 1..4 fixed papers (non-overlapping), 0 = random */
@@ -131,7 +152,7 @@ function startPaper(n,trial){
 function resume(s){
   function go(){ M={mode:'exam',id:s.id,min:s.min||MIN,label:s.label,sba:s.sba,emq:s.emq,ans:s.ans||{},flag:s.flag||{},start:s.start,end:s.end,pos:s.pos||0,trial:!!s.trial}; runExam(); }
   if(!s.trial){go();return}
-  loadFull().then(function(){ if(FULLB.q.length!==s.nS||FULLB.t.length!==s.nT){clearSaved();renderHome();return} swapFull(); go(); }).catch(function(){ alert('Could not load the trial paper. Check your connection and try again.') });
+  loadFull().then(function(){ if(!resolveSba(s,FULLB.q,FULLB.t)){invalidate(s);renderHome();return} swapFull(); go(); }).catch(function(){ alert('Could not load the trial paper. Check your connection and try again.') });
 }
 function startTrial(){
   loadFull().then(function(){ swapFull(); try{LS[TRIAL_KEY]='started'}catch(e){} startPaper(1,true); }).catch(function(){ alert('Could not load the trial paper. Check your connection and try again.') });
@@ -143,6 +164,7 @@ function fmt(ms){ if(ms<0)ms=0;var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=
 function renderHome(){
   M={mode:'home'};clearInterval(tick);restoreTrim();
   var full=isFull(), ts=trialState(), saved=(full||ts==='started')?loadSaved():null, h='';
+  if(restartNotice)h+=markRestart();
   h+='<div class="mk-card"><h2>Full-length mock papers</h2>'
    +'<p class="mk-sub">Built on the real MRCOG Part 1 structure: a computer-based exam of <b>two papers</b>, each <b>2.5 hours (150 minutes)</b> with <b>100 SBA</b> questions, both papers counting equally. Each mock here is one full paper with the same count and the same 150-minute clock.</p>'
    +'<p class="mk-sub">No feedback during the paper, as in the real exam. Answers, scores and explanations appear when you submit or time runs out. A mock paper in progress is saved on this device if you leave.</p>'
@@ -196,7 +218,7 @@ function renderExam(){
   var cur=M.ans[it.key];
   if(isS){
     var q=QUESTIONS[it.qi];
-    h+='<p class="stem" style="margin:10px 0">'+esc(q.q)+'</p>';
+    h+='<p class="stem" style="margin:10px 0">'+esc(p1Stem(q))+'</p>'+p1Figure(q);
     q.o.forEach(function(o,i){ h+='<button type="button" class="mk-opt'+(cur===i?' sel':'')+'" data-c="'+i+'"><span class="letter">'+'ABCDE'[i]+'</span><span>'+esc(o)+'</span></button>'; });
   }else{
     var t=EMQ_THEMES[it.ti], s=t.stems[it.si];
@@ -238,11 +260,11 @@ function submit(auto){
   var rows=[],sOk=0,eOk=0,sAns=0,eAns=0;
   for(var p=0;p<total();p++){
     var it=item(p),c=M.ans[it.key],ok,q,corr,txt,opts,why,src,title;
-    if(it.type==='sba'){q=QUESTIONS[it.qi];corr=q.a;opts=q.o;why=q.e;src=q.s;title=q.t;txt=q.q;}
+    if(it.type==='sba'){q=QUESTIONS[it.qi];corr=q.a;opts=q.o;why=q.e;src=q.s;title=q.t;txt=p1Stem(q);}
     else{var t=EMQ_THEMES[it.ti],s=t.stems[it.si];corr=s.a;opts=t.options;why=s.why;src=t.source;title=t.title;txt=s.q;}
     ok=(c!=null&&c===corr);
     if(it.type==='sba'){if(c!=null)sAns++;if(ok)sOk++;}else{if(c!=null)eAns++;if(ok)eOk++;}
-    rows.push({fk:qKey(it.type==='sba'?QUESTIONS[it.qi]:EMQ_THEMES[it.ti].stems[it.si]),p:p,type:it.type,ok:ok,c:c,corr:corr,opts:opts,why:why,src:src,title:title,txt:txt});
+    rows.push({fk:qKey(it.type==='sba'?QUESTIONS[it.qi]:EMQ_THEMES[it.ti].stems[it.si]),p:p,type:it.type,ok:ok,c:c,corr:corr,opts:opts,why:why,src:src,title:title,txt:txt,fig:it.type==='sba'?q.fig:null,alt:it.type==='sba'?q.alt:null,k:it.type==='sba'?p1Takeaway(q):null});
   }
   var wasTrial=!!M.trial;var sp=sOk/M.sba.length*100, ep=0, w=sp;
   M={mode:'results',label:M.label,rows:rows,sOk:sOk,eOk:eOk,sN:M.sba.length,eN:M.emq.length,sp:sp,ep:ep,w:w,used:used,auto:auto,unans:rows.filter(function(r){return r.c==null}).length,trial:wasTrial};
@@ -260,10 +282,10 @@ function renderResults(filter){
   var shown=0;
   R.rows.forEach(function(r){
     if(filter==='wrong'&&r.ok)return; shown++;
-    h+='<div class="mk-rev" data-fk="'+r.fk+'"><div class="tag">'+(r.type==='sba'?'SBA':'EMQ')+' · Q'+(r.p+1)+' · '+esc(r.title)+'</div><p style="margin:6px 0">'+esc(r.txt)+'</p>'
+    h+='<div class="mk-rev" data-fk="'+r.fk+'"><div class="tag">'+(r.type==='sba'?'SBA':'EMQ')+' · Q'+(r.p+1)+' · '+esc(r.title)+'</div><p style="margin:6px 0">'+esc(r.txt)+'</p>'+p1Figure(r)
      +'<div class="'+(r.ok?'yes':'no')+'">'+(r.c==null?'Not answered':'Your answer: '+(r.type==='sba'?'ABCDE':'ABCDEFGHIJKL')[r.c]+'. '+esc(r.opts[r.c]))+'</div>'
      +(r.ok?'':'<div class="yes">Correct: '+(r.type==='sba'?'ABCDE':'ABCDEFGHIJKL')[r.corr]+'. '+esc(r.opts[r.corr])+'</div>')
-     +'<p class="mk-sub" style="margin-top:6px">'+lin(r.why)+'</p><div class="mk-meta">Source: '+linSrc(r.src)+'</div></div>';
+     +'<p class="mk-sub" style="margin-top:6px">'+lin(r.why)+'</p>'+p1KeyPoint(r)+'<div class="mk-meta">Source: '+linSrc(r.src)+'</div></div>';
   });
   if(!shown)h+='<div class="mk-card"><b class="yes">No wrong answers. Excellent work.</b></div>';
   sec.innerHTML=h;
