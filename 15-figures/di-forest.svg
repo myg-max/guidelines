@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="172" viewBox="0 0 360 172">
+<rect width="360" height="172" rx="10" fill="#f0fdfa"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#133838">
+<text x="14" y="23" font-weight="700">Study</text><text x="338" y="23" text-anchor="end" font-weight="700">Risk ratio (95% CI)</text>
+<path d="M243.4 34v95" stroke="#548c83" stroke-dasharray="4 3"/>
+<path d="M92 130H332" stroke="#133838"/>
+<text x="23" y="54">A</text><path d="M116.8 50H260.2" stroke="#133838" stroke-width="2"/><rect x="185.1" y="46" width="8" height="8"/>
+<text x="23" y="85">B</text><path d="M135.4 81H225.2" stroke="#133838" stroke-width="2"/><rect x="176.6" y="77" width="8" height="8"/>
+<text x="23" y="116">C</text><path d="M189.1 112H300.7" stroke="#133838" stroke-width="2"/><rect x="241.6" y="108" width="8" height="8"/>
+<path d="M92.0 130v5" stroke="#133838"/><text x="92.0" y="154" text-anchor="middle">0.5</text>
+<path d="M180.6 130v5" stroke="#133838"/><text x="180.6" y="154" text-anchor="middle">0.75</text>
+<path d="M243.4 130v5" stroke="#133838"/><text x="243.4" y="154" text-anchor="middle">1</text>
+<path d="M332.0 130v5" stroke="#133838"/><text x="332.0" y="154" text-anchor="middle">1.5</text>
+</g></svg>
