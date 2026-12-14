@@ -110,7 +110,7 @@ tabBtn.addEventListener('click',function(){
 /* ---------- state ---------- */
 var M=null,tick=null,restartNotice=false;
 // Conservative fallback for old saves lacking rubrics: stable IDs of edited stems, options or keys.
-var revisedMockIds=new Set(["q11m7bgo","q14qiozd","q17znw06","q18188rb","q18ma4ib","q18pr2wl","q18zx0z9","q1aw2ail","q1bnr1oi","q1bydaag","q1cg2vb4","q1d4h7zu","q1h4m1jn","q1lqjei7","q1m1n246","q1mtn6nw","q1mu2q72","q1nff7hm","q1rflmgf","q1w9cfwg","q1wr0gbh","q1y4scce","q1zlj7l","q36zc6x","q5hnpc8","q9cbjpv","qd5engw","qdtl3jf","qdtvxbu","qfr38go","qhqharv","qhwg57i","qj6n1le","qmwbefo","qtegrq","qvsp0lj","qwhoy3z","qx4n5ez","qz47yav","qzskwwf"]);
+var revisedMockIds=new Set(["q11m7bgo","q14qiozd","q17z22eq","q17znw06","q18188rb","q18ma4ib","q18pr2wl","q18zx0z9","q1aw2ail","q1bnr1oi","q1bydaag","q1cg2vb4","q1d4h7zu","q1h4m1jn","q1lqjei7","q1m1n246","q1mtn6nw","q1mu2q72","q1nff7hm","q1rflmgf","q1w9cfwg","q1wr0gbh","q1y4scce","q1zlj7l","q36zc6x","q5hnpc8","q9cbjpv","qd5engw","qdtl3jf","qdtvxbu","qfr38go","qhqharv","qhwg57i","qj6n1le","qmwbefo","qtegrq","qvsp0lj","qwhoy3z","qx4n5ez","qz47yav","qzskwwf"]);
 function rubric(q){return JSON.stringify([p1Stem(q),q.o,q.a]);}
 function invalidate(s){clearSaved();restartNotice=true;if(s.trial&&trialState()==='started'){try{LS.removeItem(TRIAL_KEY)}catch(e){}}}
 function markRestart(){return '<div class="mk-card mk-lock" role="status">Your saved mock included questions that have changed. To avoid scoring earlier answers against different choices, start a new mock. Your practice history is unchanged.</div>';}
