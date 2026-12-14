@@ -20,7 +20,7 @@ var P1_DI_EXTRA=[
   ],
   "a": 0,
   "e": "LR- = (1 - sensitivity) / specificity = (1 - 0.90)/0.80 = 0.10/0.80 = 0.125. A negative result substantially reduces the odds of disease.",
-  "s": "Source: Bland M. An Introduction to Medical Statistics, 4th edition, Oxford University Press — diagnostic tests and measures of association",
+  "s": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11838712/",
   "k": "LR− = (1 − sensitivity) / specificity; values well below 1 lower the odds after a negative result.",
   "why": [
    "Correct: (1-0.90)/0.80=0.10/0.80=0.125.",
@@ -63,9 +63,9 @@ var P1_DI_EXTRA=[
    "150"
   ],
   "a": 1,
-  "e": "Absolute risk increase = 3% - 1% = 2% = 0.02. NNH = 1/0.02 = 50. One extra harm occurs for every 50 women treated.",
-  "s": "Source: Altman DG. Practical Statistics for Medical Research, Chapman and Hall — statistical inference, survival and meta-analysis",
-  "k": "Number needed to harm = 1 / absolute risk increase.",
+  "e": "Absolute risk increase = 3% minus 1% = 2 percentage points (0.02). NNH = 1/0.02 = 50: one expected additional harm per 50 women treated instead of receiving control over the same follow-up period.",
+  "s": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+  "k": "NNH = 1 / absolute risk increase. State the comparator and follow-up period.",
   "why": [
    "This is 1/0.03, ignoring the background risk in controls.",
    "Correct: 1/(0.03-0.01)=1/0.02=50.",
@@ -86,7 +86,7 @@ var P1_DI_EXTRA=[
   ],
   "a": 3,
   "e": "Length-time bias: screening is more likely to catch disease with a long preclinical detectable phase, i.e. slow-growing disease with intrinsically better prognosis, making screening look more effective than it is.",
-  "s": "Source: Gordis L. Epidemiology, 5th edition, Elsevier — screening, bias and study design",
+  "s": "https://www.cancer.gov/about-cancer/screening/research/what-screening-statistics-mean",
   "k": "Length-time bias: screening preferentially detects slow-growing disease with a better prognosis.",
   "why": [
    "Lead-time bias is earlier diagnosis without changed death date.",
@@ -108,7 +108,7 @@ var P1_DI_EXTRA=[
   ],
   "a": 4,
   "e": "SEM = SD / sqrt(n) = 20 / sqrt(100) = 20/10 = 2. The SEM describes precision of the sample mean, whereas the SD describes spread of individual values.",
-  "s": "Source: Bland M. An Introduction to Medical Statistics, 4th edition, Oxford University Press — diagnostic tests and measures of association",
+  "s": "https://itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
   "k": "Standard error of the mean = standard deviation / √n.",
   "why": [
    "This is the SD itself, not the SEM.",
@@ -130,7 +130,7 @@ var P1_DI_EXTRA=[
   ],
   "a": 1,
   "e": "For a normal distribution about 95% of values lie within mean +/- 2 SD (more precisely 1.96 SD). Here 100 +/- 2x15 = 100 +/- 30, i.e. 70 to 130. Mean +/- 1 SD (85 to 115) contains about 68%.",
-  "s": "Source: Bland M. An Introduction to Medical Statistics, 4th edition, Oxford University Press — diagnostic tests and measures of association",
+  "s": "https://itl.nist.gov/div898/handbook/pmc/section5/pmc51.htm",
   "k": "About 95% of a normal distribution lies within mean ± 2 standard deviations.",
   "why": [
    "This is mean +/- 1 SD, containing about 68% of values.",
@@ -151,9 +151,9 @@ var P1_DI_EXTRA=[
    "The positive predictive value is 85%"
   ],
   "a": 0,
-  "e": "The ROC curve plots sensitivity against 1-specificity across thresholds. AUC summarises discrimination: 0.5 is chance (diagonal line), 1.0 is perfect, and 0.85 indicates good discrimination. It is not PPV and does not fix sensitivity/specificity at one threshold.",
-  "s": "Source: Bland M. An Introduction to Medical Statistics, 4th edition, Oxford University Press — diagnostic tests and measures of association",
-  "k": "ROC AUC: 0.5 is chance discrimination and 1.0 is perfect; it is not predictive value.",
+  "e": "ROC AUC summarises ranking across thresholds. It equals the probability that a randomly chosen person with the condition scores higher than one without it, plus half the probability of a tie. An AUC of 0.5 is chance-level aggregate discrimination in the stated direction, 1.0 is perfect and values below 0.5 are possible when ranking tends in the opposite direction. An AUC of 0.85 indicates good discrimination, not calibration, predictive value or percent correct.",
+  "s": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11838712/",
+  "k": "ROC AUC measures ranking, not calibration or percent correct: probability of correctly ordered pairs plus half the tie probability.",
   "why": [
    "Correct: AUC 0.85 is good discrimination and 0.5 is chance.",
    "AUC is a ranking/discrimination measure, not overall percent correct in a population.",
@@ -174,13 +174,13 @@ var P1_DI_EXTRA=[
   ],
   "a": 4,
   "e": "In Kaplan-Meier plots the curve steps down at each event time; censored patients (alive/lost at last follow-up) are shown as ticks and leave the risk set without an event. The log-rank test compares whole survival curves.",
-  "s": "Source: Altman DG. Practical Statistics for Medical Research, Chapman and Hall — statistical inference, survival and meta-analysis",
+  "s": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7941573/",
   "k": "Kaplan–Meier steps are events, ticks are censored observations, and curves are compared with the log-rank test.",
   "why": [
    "Steps are events, not censoring, and a t-test ignores censoring.",
    "Steps are events during follow-up, not recruitment.",
    "Ticks are censored observations, not recruitment, and correlation does not compare survival curves.",
-   "This reverses steps and ticks and uses an unsuitable test.",
+   "Steps mark events, not censoring. Ticks mark censoring, not recruitment; censored participants leave the risk set then without an event. ANOVA is not the standard comparison.",
    "Correct: steps=events, ticks=censored, log-rank test compares curves."
   ]
  },
@@ -195,16 +195,17 @@ var P1_DI_EXTRA=[
    "Mean; interquartile range; true values that must be deleted"
   ],
   "a": 1,
-  "e": "In a box plot the line inside the box is the median, the box spans the interquartile range (25th to 75th percentile), whiskers extend to adjacent values, and points beyond are plotted individually as outliers. Outliers should be investigated, not automatically deleted.",
-  "s": "Source: Bland M. An Introduction to Medical Statistics, 4th edition, Oxford University Press — diagnostic tests and measures of association",
-  "k": "Box plot: line = median, box = interquartile range, points beyond whiskers = outliers.",
+  "e": "The line is the median; the box spans Q1 to Q3 (the IQR). Tukey whiskers extend to the most extreme observed values within the fences Q1 minus 1.5 times IQR and Q3 plus 1.5 times IQR. Values beyond the fences are plotted as potential outliers. Investigate them, do not automatically delete them. Other box plots may use different whisker rules.",
+  "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
+  "k": "Tukey box plot: median line, IQR box, whiskers to the last observations within 1.5 IQR fences, potential outliers beyond.",
   "why": [
    "The line is the median, not the mean, and points are outliers, not censored values.",
    "Correct: line=median, box=IQR, points beyond whiskers=outliers.",
    "The line is not the mode and the box is not the full range.",
    "The box is the IQR, not a confidence interval for the mean.",
    "The line is the median, and outliers must not be deleted automatically."
-  ]
+  ],
+  "revisedStem": "In a Tukey box plot of haemoglobin values, what do the line inside the box, the box itself and points beyond the whiskers represent?"
  }
 ];
 if(typeof QUESTIONS!=="undefined"&&typeof EMQ_THEMES!=="undefined"&&QUESTIONS.length>50){QUESTIONS.push.apply(QUESTIONS,P1_DI_EXTRA);}
