@@ -254,6 +254,13 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   var codeApp=handoffApp();
   var interimCodeProgram=ns==='p1'&&codeApp==='p1'?'Part 1':ns==='qb'&&codeApp==='qb'?'Part 2':!ns&&codeApp==='gl'?'My Guidelines':'';
   var interimCode=!!interimCodeProgram;
+  var legacyPaused=!!ns&&codeApp==='tg_'+ns;
+  var legacyHelp='Select Contact us above for help.';
+  if(legacyPaused){
+    em.previousElementSibling.textContent='New sign-up is temporarily paused. Sign-in emails are not available for this program right now.';
+    document.getElementById('go').textContent='Check access';
+    st.textContent='Already signed in? Keep using your current session in the program. '+legacyHelp;
+  }
   if(interimCode)st.textContent=interimCodeProgram+' currently signs in with a 6-digit email code. Enter the code on this page to continue.';
   function watchTok(){
     if(handoffStopped)return;
@@ -335,13 +342,21 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
           main.innerHTML='<p>&#9989; Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This page updates by itself in a few seconds.</p>';
           poll();
         }else{
-          if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent='Something went wrong. Try again.';
+          if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent=legacyPaused?'We could not finish checking access. '+legacyHelp:'Something went wrong. Try again.';
         }
       })
       .catch(function(){busy=false;st.textContent='No connection. Try again.'});
   }
   function showCode(v,msg){
     signinEmail=v;
+    if(legacyPaused){
+      main.innerHTML='<p>Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="otpst">'+legacyHelp+'</p><p class="st" id="bst">Checking access…</p>'
+        +'<p class="st"><a href="#" id="otpresend">Try again</a> &nbsp;·&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
+      tries=0;poll();
+      document.getElementById('otpresend').onclick=function(e){e.preventDefault();document.getElementById('otpst').textContent='Checking access…';startOtp(v,true)};
+      document.getElementById('otpback').onclick=function(e){e.preventDefault();location.reload()};
+      return;
+    }
     main.innerHTML='<p>&#128231; A sign-in link has been sent to your email.</p><p>Open the link sent to<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>There is no code to type.</p>'
       +'<div class="st" id="otpst">'+(msg||'The link expires in 10 minutes.')+'</div>'
       +'<p class="st" id="bst">Waiting for the link to be opened...</p>'
@@ -359,7 +374,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
         if(r&&r.error==='wait'){showCode(v,'A sign-in link was just sent. Please open it, or wait a minute to resend.');return}
         /* Keep the current login fallback working. */
         if(!resend){legacyRequest(v);return}
-        var ost=document.getElementById('otpst');if(ost)ost.textContent='Could not resend the link. Try again.';
+        var ost=document.getElementById('otpst');if(ost)ost.textContent=legacyPaused?'We could not finish checking access. '+legacyHelp:'Could not resend the link. Try again.';
       })
       .catch(function(){if(!resend){legacyRequest(v)}else{var ost=document.getElementById('otpst');if(ost)ost.textContent='No connection. Try again.'}});
   }
@@ -367,7 +382,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     var v=(em.value||'').toLowerCase().trim();
     if(busy)return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid email address.';return}
-    busy=true;st.textContent=interimCode?'Requesting your sign-in code...':'Sending your sign-in link...';
+    busy=true;st.textContent=legacyPaused?'Checking access...':interimCode?'Requesting your sign-in code...':'Sending your sign-in link...';
     (newFlow?otpStart:startOtp)(v,false);
   };
   document.getElementById('go').onclick=go;
