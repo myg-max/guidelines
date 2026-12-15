@@ -1,4 +1,5 @@
 <html lang="en"><head>
+<script>try{var _pt=localStorage.getItem('p2theme');if(_pt!=='dark'&&_pt!=='light')_pt=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.dataset.theme=_pt}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -189,7 +190,36 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 </style>
 <style>.p2once-off .p2once{display:none}
 #p2tsDown,#p2tsUp,#p2diBtn{display:none}
-#p2knBtn,#p2guBtn,#p2preBtn{flex:1 1 auto;padding:6px 8px;font-size:12.5px;white-space:nowrap}</style>
+#p2knBtn,#p2guBtn,#p2preBtn{flex:1 1 auto;padding:6px 8px;font-size:12.5px;white-space:nowrap}
+/* Dark mode: toggle in the toolbar, choice kept in localStorage p2theme; default follows the device */
+:root[data-theme=light]{--bg:#f5f1e8;--card:#fffdf7;--ink:#26211b;--muted:#6e6455;--line:#ded4c0;--teal:#92580a;--teal-d:#6f4209;--navy:#14324a;--green:#2f6b33;--green-bg:#e9f1e3;--red:#a4341d;--red-bg:#f8e9e3;--amber:#8a5a00;--amber-bg:#f6ecd3;--btn:#ece4d2}
+:root[data-theme=dark]{--bg:#171310;--card:#211c17;--ink:#ece4d4;--muted:#ab9f8c;--line:#3c352a;--teal:#d29a3f;--teal-d:#e2b268;--navy:#9db8cc;--green:#8fc796;--green-bg:#25321f;--red:#e08a72;--red-bg:#3a2320;--amber:#e5bc66;--amber-bg:#38301b;--btn:#2c271f}
+html[data-theme=dark] .credit{color:#e6d9be}
+html[data-theme=dark] .controls button.primary,html[data-theme=dark] #nextBtn,html[data-theme=dark] #finishBtn,html[data-theme=dark] .tabs button.active,html[data-theme=dark] .emq-bigbtn,html[data-theme=dark] .x-mtbtn,html[data-theme=dark] .p2conf button.on,html[data-theme=dark] .mk-opt.sel .letter,html[data-theme=dark] button.pri,html[data-theme=dark] .opt.correct .letter,html[data-theme=dark] .opt.wrong .letter,html[data-theme=dark] button.dng{color:#1d1710}
+html[data-theme=dark] .p2conf button.on{background:var(--teal);border-color:var(--teal)}
+html[data-theme=dark] .p2key{background:var(--green-bg);border-color:#3f5a3c}
+html[data-theme=dark] .p2weak{color:var(--red)}
+html[data-theme=dark] .p2timer,html[data-theme=dark] .p2gl{color:var(--teal)}
+html[data-theme=dark] mark.p2hl{color:#26211b}
+html[data-theme=dark] .tgstrip{background:#1c232b;border-color:#2e4453}
+html[data-theme=dark] #glgate{background:#100d0b;color:#ece4d4}
+html[data-theme=dark] #glgate .box{background:#211c17;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+html[data-theme=dark] #glgate h1{color:#e5bc66}
+html[data-theme=dark] #glgate .by,html[data-theme=dark] #glgate .st{color:#ab9f8c}
+html[data-theme=dark] #glgate button{background:var(--teal);color:#1d1710}
+html[data-theme=dark] #glgate button.sec{background:#3c352a;color:#ece4d4}
+html[data-theme=dark] #glgate input{background:#2c271f;color:#ece4d4;border-color:#3c352a}
+html[data-theme=dark] #qbacct{background:#262019;color:#ab9f8c}
+html[data-theme=dark] #qbacct b{color:#ece4d4}
+html[data-theme=dark] #qbacct a{color:var(--teal)}
+html[data-theme=dark] #qblock{background:#38301b;border-color:#6b5a2e;color:#e5d9b8}
+html[data-theme=dark] #qblock b{color:#e5bc66}
+html[data-theme=dark] #mnSection .mn-i h4{color:#f0a58e}
+html[data-theme=dark] .p2panel a,html[data-theme=dark] .mk-sub a,html[data-theme=dark] .fc-src a,html[data-theme=dark] .emq-src a{color:var(--teal-d)}
+html[data-theme=dark] .fc-bd{color:#ece4d4}
+html[data-theme=dark] .x-fb,html[data-theme=dark] .x-mtpanel{background:#211c17;border-color:#3c352a}
+html[data-theme=dark] .x-fb textarea,html[data-theme=dark] .x-fb .rate button,html[data-theme=dark] .x-fb .row button,html[data-theme=dark] .x-fb .row a,html[data-theme=dark] .x-ap{background:#2c271f;color:#ece4d4;border-color:#3c352a}
+#p2themeBtn{margin-left:auto;min-width:36px}</style>
 <script>try{if(localStorage.getItem('p2IntroSeenV1'))document.documentElement.classList.add('p2once-off')}catch(e){}try{localStorage.removeItem('p2_textsize')}catch(e){}</script>
 </head>
 <body>
@@ -608,4 +638,16 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <script src="9-study-tools.js?v=20261215a"></script>
 <script src="9-phase2-data.js?v=20261215a"></script>
 <script src="9-phase2.js?v=20261215a"></script>
+<script>
+(function(){
+function applyIcon(b){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'\u2600\uFE0F':'\u263E\uFE0F';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')}
+function addBtn(){
+ var bar=document.getElementById('p2bar');if(!bar)return false;
+ var b=document.createElement('button');b.type='button';b.id='p2themeBtn';applyIcon(b);
+ b.onclick=function(){var h=document.documentElement;var t=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=t;try{localStorage.setItem('p2theme',t)}catch(e){}applyIcon(b)};
+ bar.appendChild(b);return true;
+}
+if(!addBtn()){var n=0,iv=setInterval(function(){if(addBtn()||++n>20)clearInterval(iv)},250)}
+})();
+</script>
 </body></html>
