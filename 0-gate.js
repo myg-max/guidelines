@@ -1,6 +1,6 @@
 /* My Guidelines access gate. Loads before the app; covers it until access is confirmed. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
 var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5;
 var LS=localStorage;
@@ -8,7 +8,7 @@ function $(s){return document.querySelector(s)}
 function dtInfo(){try{var u=navigator.userAgent||'',p=navigator.platform||'',t=navigator.maxTouchPoints||0;var os=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(p)&&t>1)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'macOS':/CrOS/.test(u)?'ChromeOS':/Linux/.test(u)?'Linux':'Other';var ty=/iPad/.test(u)||(/Mac/.test(p)&&t>1)||/Tablet|PlayBook/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))?'tablet':/Mobi|iPhone|iPod|Android/.test(u)?'phone':(os==='Other'?'other':'pc');var br=/FBAN|FBAV|Instagram|Telegram|Line\//.test(u)?'In-app':/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Other';return ty+'|'+os+'|'+br}catch(e){return ''}}
 function devId(){try{if(!LS.gl_dev){var a=new Uint8Array(12);crypto.getRandomValues(a);LS.gl_dev='d'+btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}}catch(e){if(!LS.gl_dev)LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}return LS.gl_dev}
 function tok(){return LS.gl_tok||''}
-function rnd(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
+function rnd(){var a=new Uint8Array(32);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
 function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(s){s=dsp(s);return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function api(qs){return fetch(API_A+'?'+qs,{redirect:'follow'}).then(function(r){return r.json()})}
@@ -54,17 +54,33 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.gl_code,pt=+LS.gl_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.gl_code=code;LS.gl_codeT=Date.now()}}catch(e){}
+ try{LS.removeItem('gl_hand')}catch(e){}
  overlay(head('<p>This app is private. Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.')+'</div>'
   +'<button class="sec" id="galt">Sign-in page did not open? Try the other way</button>'));
  var go=function(u){try{Android.openUrl(u)}catch(e){window.open(u,'_blank')}};
- var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0]))};
+ var openF=function(){go(FORM_URL+'?r='+encodeURIComponent(location.href.split('#')[0])+'&c='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId()))};
  $('#gs').onclick=openF;
  $('#galt').onclick=function(){go('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(API_B+'?a=login&code='+code+'&app='+encodeURIComponent('My Guidelines')))};
- var tries=0;
+ var tries=0,redeeming=false;
+ var fail=function(msg){done=true;clearTimeout(pollT);
+  overlay(head('<p>'+msg+'</p><button id="gr">Try sign-in again</button>'));
+  $('#gr').onclick=function(){showSignIn()};};
  var poll=function(){
-  if(done)return;tries++;
+  if(done)return;
+  if(LS.gl_tok){done=true;clearTimeout(pollT);showChecking();checkMe();return}
+  tries++;
+  if(!redeeming){redeeming=true;
+   fetch(API_A,{method:'POST',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({a:'otp_redeem',code:code,d:devId()})}).then(function(r){return r.json()}).then(function(r){
+    redeeming=false;
+    if(done)return;
+    if(r&&r.ok){done=true;try{LS.removeItem('gl_code')}catch(e){}handle(r);return}
+    var e=r&&r.error;
+    if(e==='device_limit'){done=true;clearTimeout(pollT);handle({status:'device_limit',email:(r&&r.email)||'',devices:(r&&r.devices)||2});return}
+    if(e==='expired'){fail('The sign-in took too long and expired. Please try again.');return}
+   }).catch(function(){redeeming=false});
+  }
   api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())+'&dt='+encodeURIComponent(dtInfo())).then(function(r){
    if(done)return;
    if(r&&r.ok){done=true;try{LS.removeItem('gl_code')}catch(e){}handle(r);return}
