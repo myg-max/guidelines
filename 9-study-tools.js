@@ -69,7 +69,7 @@ function officialURL(src){
  if(/RCOG|Green-top|GTG/i.test(s))return GTG_INDEX;
  if(typeof sourceURL==='function'){var u2=sourceURL(src);if(u2)return u2;}
  return GTG_INDEX;}
-function glLink(src){return '<a class="p2gl" href="'+esc(officialURL(src))+'" target="_blank" rel="noopener">📖 Official guideline ↗</a>'}
+function glLink(src,url,label){url=p2SourceURL(url)||officialURL(src);return '<a class="p2gl" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||(url===GTG_INDEX?'RCOG guideline index':'Source'))+' ↗</a>'}
 
 /* ---------- confidence ---------- */
 function confRow(id){return '<div class="p2conf" id="'+id+'"><span>Confidence:</span><button type="button" data-c="sure">Sure</button><button type="button" data-c="unsure">Unsure</button></div>'}
@@ -126,20 +126,20 @@ if(oRender)window.render=function(){var r=oRender.apply(this,arguments);confSel=
   var c=document.getElementById('p2confSba');if(c)c.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
   wireConf('p2confSba',function(v){confSel=v});paintHighlights();}
  return r;};
-if(oAnswer)window.answer=function(choice){var q=curSBA();var wasAnswered=(typeof answered!=='undefined'&&answered);
- var r=oAnswer.apply(this,arguments);if(!q||wasAnswered)return r;
+if(oAnswer)window.answer=function(choice){var q=curSBA(), before=attemptedCount;
+ var r=oAnswer.apply(this,arguments);if(!q||attemptedCount!==before+1)return r;
  var disp=(typeof optMap!=='undefined'&&optMap[order[idx]])||q.o.map(function(o,i){return{o:o,orig:i}});
  var isRight=!!(disp[choice]&&disp[choice].orig===q.a);
  record('SBA',q.q,q.t,isRight,confSel,q.o[q.a],q.e);
  var fb=document.getElementById('feedback');if(fb){
   var old=fb.querySelector('.p2extra');if(old)old.remove();
   var ex=document.createElement('div');ex.className='p2extra';
-  var w=(window.P2_WHY||{})[q.q];var html='';
-  if(w&&w.key)html+='<div class="p2key"><b>Key point:</b> '+esc(w.key)+'</div>';
-  if(w&&w.why){html+='<div class="p2why"><b>Why the other options are wrong:</b><ul>';
+  var w=q.revisedWhy||(window.P2_WHY||{})[q.q];var html='';
+  if(w&&w.key&&w.key!==q.e)html+='<div class="p2key"><b>Key point:</b> '+esc(w.key)+'</div>';
+  if(w&&w.why&&disp.some(function(p){return p.orig!==q.a&&w.why[p.orig]})){html+='<div class="p2why"><b>Why the other options are wrong:</b><ul>';
    disp.forEach(function(p,i){if(p.orig!==q.a&&w.why[p.orig])html+='<li><b>'+'ABCDE'[i]+'. '+esc(p.o)+'</b> — '+esc(w.why[p.orig])+'</li>'});
    html+='</ul></div>';}
-  html+=glLink(q.s)+noteBox(hkey(q.q),q.q,q.t);
+  html+=glLink(q.s,q.su,q.sl)+(q.secondarySource?glLink('',q.secondarySource.url,q.secondarySource.label):'')+noteBox(hkey(q.q),q.q,q.t);
   ex.innerHTML=html;fb.appendChild(ex);wireNotes(ex,q.q,q.t);paintHighlights();}
  return r;};
 
@@ -164,8 +164,8 @@ if(oEmqRender)window.emqRenderStem=function(){var r=oEmqRender.apply(this,argume
   var c=document.getElementById('p2confEmq');if(c)c.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
   wireConf('p2confEmq',function(v){emqConfSel=v});paintHighlights();}
  return r;};
-if(oEmqAnswer)window.emqAnswer=function(choice){var e=curEMQ();var was=e&&typeof emq!=='undefined'&&emq.answered;
- var r=oEmqAnswer.apply(this,arguments);if(!e||was)return r;
+if(oEmqAnswer)window.emqAnswer=function(choice){var e=curEMQ(), before=e&&emq.attempted;
+ var r=oEmqAnswer.apply(this,arguments);if(!e||emq.attempted!==before+1)return r;
  var isRight=(choice===e.stem.a);
  record('EMQ',e.stem.q,e.theme.title,isRight,emqConfSel,e.theme.options[e.stem.a],e.stem.why);
  var fb=document.getElementById('emqFeedback');if(fb){
@@ -182,11 +182,12 @@ if(emqStart){var tb=document.createElement('div');tb.className='p2bar';
  +'<button type="button" data-themes="2" data-mins="18">10 stems · 18 min</button>'
  +'<button type="button" data-themes="5" data-mins="45">25 stems · 45 min</button>';
  emqStart.insertBefore(tb,emqStart.firstChild);
- tb.querySelectorAll('button').forEach(function(b){b.onclick=function(){
-  var n=Math.min(+b.dataset.themes,EMQ_THEMES.length);
-  var idxs=EMQ_THEMES.map(function(_,i){return i}).sort(function(){return Math.random()-.5}).slice(0,n);
-  pendingTimed=+b.dataset.mins*(n/+b.dataset.themes);
-  emqStartSession(idxs);};});}
+ function eligible(){return EMQ_THEMES.map(function(t,i){return t.stems.length===5?i:-1}).filter(function(i){return i>=0})}
+ tb.querySelectorAll('button').forEach(function(b){
+  var n=+b.dataset.themes;b.hidden=eligible().length<n;
+  b.onclick=function(){var idxs=eligible();if(idxs.length<n)return;
+   pendingTimed=+b.dataset.mins;
+   emqStartSession(emqShuf(idxs).slice(0,n));};});}
 
 /* ---------- search ---------- */
 var searchInput=document.getElementById('p2search');
@@ -194,11 +195,11 @@ searchInput.addEventListener('input',function(){var q=searchInput.value.trim().t
  if(q.length<3){panel.style.display='none';return}
  var html='<h3>Search results</h3>',n=0;
  QUESTIONS.forEach(function(item,i){if(n>=30)return;
-  var hay=(item.t+' '+item.q+' '+item.o.join(' ')+' '+item.e).toLowerCase();
-  if(hay.indexOf(q)>-1){n++;html+='<button type="button" class="p2res" data-sba="'+i+'"><b>SBA · '+esc(item.t)+'</b><br>'+esc(item.q.slice(0,160))+'</button>'}});
+  var hay=(item.t+' '+p2DisplayStem(item)+' '+item.o.join(' ')+' '+item.e).toLowerCase();
+  if(hay.indexOf(q)>-1){n++;html+='<button type="button" class="p2res" data-sba="'+i+'"><b>SBA · '+esc(item.t)+'</b><br>'+esc(p2DisplayStem(item).slice(0,160))+'</button>'}});
  EMQ_THEMES.forEach(function(t,ti){if(n>=40)return;
-  var hay=(t.title+' '+t.stems.map(function(s){return s.q}).join(' ')).toLowerCase();
-  if(hay.indexOf(q)>-1){n++;html+='<button type="button" class="p2res" data-emq="'+ti+'"><b>EMQ · '+esc(t.title)+'</b><br>'+esc(t.stems[0].q.slice(0,160))+'</button>'}});
+  var hay=(t.title+' '+t.stems.map(p2DisplayEMQStem).join(' ')).toLowerCase();
+  if(hay.indexOf(q)>-1){n++;html+='<button type="button" class="p2res" data-emq="'+ti+'"><b>EMQ · '+esc(t.title)+'</b><br>'+esc(p2DisplayEMQStem(t.stems[0]).slice(0,160))+'</button>'}});
  if(!n)html+='<p>No matches in your current access.</p>';
  showPanel(html);
  panel.querySelectorAll('[data-sba]').forEach(function(b){b.onclick=function(){jumpSBA(+b.dataset.sba);panel.style.display='none'}});
@@ -218,6 +219,14 @@ document.getElementById('p2resumeBtn').onclick=function(){var r=load('p2_resume'
   if(ti>-1){if(typeof showBank==='function')showBank('emq');emqStartSession([ti]);return}}
  showPanel('<h3>Continue</h3><p>Your saved question is not in your current access.</p>');};
 
+/* Saved stems stay raw for joins; display current teaching for saved SBA review cards. */
+function currentTeaching(h){if(h.type!=='SBA')return h;
+ var q=QUESTIONS.find(function(v){return v.q===h.stem});
+ var revision=p2ClinicalRevision({q:h.stem});
+ if(!revision)return h;
+ return Object.assign({},h,{stem:p2DisplayStem(q||{q:h.stem}),correctText:q?q.o[q.a]:revision.answer,expl:q?q.e:revision.e});}
+window.p2CurrentTeaching=currentTeaching;
+
 /* ---------- progress & weak areas ---------- */
 document.getElementById('p2progBtn').onclick=function(){
  function table(type){var by={};
@@ -232,7 +241,7 @@ document.getElementById('p2progBtn').onclick=function(){
  var html='<h3>📊 Progress &amp; weak areas</h3><h4>SBA by topic (weakest first)</h4>'+table('SBA')
   +'<h4>EMQ by theme (weakest first)</h4>'+table('EMQ')
   +'<h4>⚠️ Confident but wrong ('+cw.length+')</h4>'
-  +(cw.length?cw.map(function(h){return '<p><b>'+esc(h.type)+' · '+esc(h.topic)+'</b><br>'+esc(h.stem)+'<br><i>Correct: '+esc(h.correctText)+'</i></p>'}).join(''):'<p>None — good calibration.</p>');
+  +(cw.length?cw.map(function(h){h=currentTeaching(h);return '<p><b>'+esc(h.type)+' · '+esc(h.topic)+'</b><br>'+esc(h.stem)+'<br><i>Correct: '+esc(h.correctText)+'</i></p>'}).join(''):'<p>None — good calibration.</p>');
  showPanel(html);};
 
 /* ---------- my notes ---------- */
@@ -240,7 +249,7 @@ document.getElementById('p2notesBtn').onclick=function(){
  var keys=Object.keys(notes).filter(function(k){return (notes[k].text&&notes[k].text.trim())||(notes[k].hl&&notes[k].hl.length)});
  var html='<h3>🗒 My notes &amp; highlights ('+keys.length+')</h3>';
  if(!keys.length)html+='<p>No notes yet. Answer a question and write a note, or select text to highlight it.</p>';
- html+=keys.map(function(k){var n=notes[k];return '<div class="p2key"><b>'+esc(n.topic||'')+'</b><br>'+esc(n.stem||'')
+ html+=keys.map(function(k){var n=notes[k];return '<div class="p2key"><b>'+esc(n.topic||'')+'</b><br>'+esc(p2DisplayStem({q:n.stem||''}))
   +(n.text?'<br>✏️ '+esc(n.text):'')
   +((n.hl||[]).map(function(h){return '<br><mark class="p2hl" style="background:'+esc(h.color)+'">'+esc(h.txt)+'</mark>'}).join(''))+'</div>'}).join('');
  showPanel(html);};
@@ -248,7 +257,7 @@ document.getElementById('p2notesBtn').onclick=function(){
 /* ---------- mistake flashcards ---------- */
 var fcList=[],fcIdx=0,fcFlip=false;
 function fcRender(){if(!fcList.length){showPanel('<h3>🃏 Mistake flashcards</h3><p>No mistakes recorded yet on this device.</p>');return}
- var h=fcList[fcIdx];
+ var h=currentTeaching(fcList[fcIdx]);
  var html='<h3>🃏 Mistake flashcards ('+(fcIdx+1)+' of '+fcList.length+')</h3>'
  +'<div class="p2key"><b>'+esc(h.type)+' · '+esc(h.topic)+'</b><p>'+esc(h.stem)+'</p>'
  +(fcFlip?'<p><b>Correct answer:</b> '+esc(h.correctText)+'</p><p>'+esc(h.expl)+'</p>':'<p><i>Think, then flip.</i></p>')+'</div>'

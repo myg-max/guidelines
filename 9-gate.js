@@ -52,7 +52,7 @@ function acctBar(info){
  d.innerHTML='<span><b>'+esc(info.email)+'</b> · '+(full?'Full access'+(info.exam?' until '+fmtExam(info.exam):''):'Free plan')+'</span><span><a href="https://docs.google.com/forms/d/e/1FAIpQLSehaHzS_6MMYqfra-v_O9hVag6dxlHF6_uc4o1RDaSkz0UilA/viewform" target="_blank" rel="noopener">Feedback</a> &nbsp; <a href="#" id="qbso">Sign out</a></span>';
  var tabs=$('.tabs');
  if(tabs&&tabs.parentNode){tabs.parentNode.insertBefore(d,tabs);
-  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions and '+(FREE_EMQ_THEMES*5)+' EMQ stems. To unlock the full bank (658 SBA + 505 EMQ) — 1,000 EGP/year in Egypt, $30/year outside Egypt, tap Request access.'+rqBtn('MRCOG Question Bank','');tabs.parentNode.insertBefore(n,tabs)}}
+  if(!full){var n=document.createElement('div');n.id='qblock';n.innerHTML='<b>Free plan:</b> '+FREE_SBA+' SBA questions and '+(FREE_EMQ_THEMES*5)+' EMQ stems. To unlock the full bank (678 SBA + 510 EMQ) — 1,000 EGP/year in Egypt, $30/year outside Egypt, tap Request access.'+rqBtn('MRCOG Question Bank','');tabs.parentNode.insertBefore(n,tabs)}}
  $('#qbso').onclick=function(e){e.preventDefault();['qb_tok','qb_email','qb_plan','qb_okts','qb_code','qb_codeT'].forEach(function(k){LS.removeItem(k)});LS.qb_out=1;try{sessionStorage.removeItem('qb_rl')}catch(x){}location.reload()};
  if(!full)window.addEventListener('load',relabel);if(!full&&document.readyState==='complete')relabel();
  markW(info.email);
@@ -62,7 +62,7 @@ function relabel(){
  var a=$('#tabSba'),b=$('#tabEmq'),s=$('.sub'),f=$('#emqFullBtn');
  if(a)a.textContent='SBA (MCQ) — '+FREE_SBA+' free questions';
  if(b)b.textContent='EMQ — '+(FREE_EMQ_THEMES*5)+' free stems';
- if(s)s.textContent='Free sample of the MRCOG Part 2 bank. Instant feedback, explanation and guideline source for every question.';
+ if(s)s.textContent='Free sample of the MRCOG Part 2 bank. Instant feedback and explanations, with source links where available.';
  if(f)f.textContent='Start free EMQ session — '+FREE_EMQ_THEMES+' themes ('+(FREE_EMQ_THEMES*5)+' stems)';
 }
 /* ---------- states ---------- */
@@ -152,7 +152,7 @@ var PF='qb_';
 var F={on:false,lim:{s:50,e:0},u:{s:{},e:{}},exp:0,all:false,sec:{s:false,e:false}};
 function hk(t){var h=5381;t=String(t||'');for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function cnt(k){return Object.keys(F.u[k]).length}
-function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s||(F.lim.e>0&&F.sec.e)}
+function recalc(){F.sec.s=cnt('s')>=F.lim.s;F.sec.e=F.lim.e>0&&cnt('e')>=F.lim.e;F.all=F.sec.s&&(F.lim.e<=0||F.sec.e)}
 function pend(){try{return JSON.parse(LS[PF+'pend']||'[]')}catch(e){return []}}
 function setFree(r,merge){
  F.on=true;F.lim=r.lim||F.lim;F.exp=r.exp||0;if(!merge)F.u={s:{},e:{}};
@@ -172,7 +172,7 @@ function lockScreen(kind,sect){
  var b=$('#gsw');if(b)b.onclick=function(){unoverlay();try{showBank(sect==='s'?'emq':'sba')}catch(e){}};
  $('#gdf').onclick=signOutLocal;
 }
-function expired(){return !!(F.exp&&Date.now()>F.exp)}
+function expired(){return !!(F.exp&&Date.now()>=F.exp)}
 function guard(k){if(expired()){lockScreen('days');return false}if(F.all){lockScreen('quota');return false}if(F.sec[k]){lockScreen('sect',k);return false}return true}
 function post(k,id){
  var t=tok();if(!t)return;
@@ -183,7 +183,7 @@ function post(k,id){
 }
 var flushing=false;
 function flush(){var q=pend();if(flushing||!q.length||!tok())return;flushing=true;try{LS[PF+'pend']='[]'}catch(e){}var i=0;(function nx(){if(i>=q.length){flushing=false;return}var p=q[i++];post(p[0],p[1]);setTimeout(nx,900)})()}
-function rec(k,id){if(F.u[k][id])return true;if(!guard(k))return false;F.u[k][id]=1;recalc();updBar();post(k,id);return true}
+function rec(k,id){if(!guard(k))return false;if(F.u[k][id])return true;F.u[k][id]=1;recalc();updBar();post(k,id);return true}
 var hooked=false;
 function hook(){
  if(hooked||!F.on)return;
@@ -192,8 +192,8 @@ function hook(){
  var oA=window.answer,oR=window.render,oEA=window.emqAnswer,oER=window.emqRenderStem;
  if(oA)window.answer=function(c){var q;try{q=QUESTIONS[order[idx]]}catch(e){}if(q&&!answered&&F.on&&!rec('s',hk(q.q)))return;return oA.apply(this,arguments)};
  if(oR)window.render=function(){if(F.on&&(expired()||F.all||F.sec.s)){guard('s');return}return oR.apply(this,arguments)};
- if(oEA)window.emqAnswer=function(c){var st;try{st=emqCurrentTheme().stems[emqSO(emq.sessionThemes[emq.themePos],emq.stemIdx)]}catch(e){}if(st&&!emq.answered&&F.on&&F.lim.e>0&&!rec('e',hk(st.q)))return;return oEA.apply(this,arguments)};
- if(oER)window.emqRenderStem=function(){if(F.on&&F.lim.e>0&&(expired()||F.all||F.sec.e)){guard('e');return}return oER.apply(this,arguments)};
+ if(oEA)window.emqAnswer=function(c){var st;try{st=emqCurrentTheme().stems[emqSO(emq.sessionThemes[emq.themePos],emq.stemIdx)]}catch(e){}if(F.on&&(expired()||F.all)){guard('e');return}if(st&&!emq.answered&&F.on&&F.lim.e>0&&!rec('e',hk(st.q)))return;return oEA.apply(this,arguments)};
+ if(oER)window.emqRenderStem=function(){if(F.on&&(expired()||F.all||F.sec.e)){guard('e');return}return oER.apply(this,arguments)};
 }
 function freeEnd(r){clearTimeout(pollT);F.on=false;lockScreen(r.reason==='days'?'days':'quota')}
 /* Other tabs share localStorage. Re-check through the existing Part 2 gate. */
