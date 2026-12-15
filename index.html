@@ -26,6 +26,9 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 </style><link rel="stylesheet" href="gl-changes.css?v=1">
 <link rel="stylesheet" href="gl-recent.css?v=1">
 <link rel="stylesheet" href="gl-ask-local.css?v=1">
+
+<style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
+<script>(function(){setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},12000)})()</script>
 </head><body>
 <header><h1>My Guidelines</h1><div id="sub"></div>
 <input id="q" type="search" placeholder="Search titles only" autocomplete="off">
@@ -36,7 +39,7 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 <footer><div id="refreshrow"><button id="refresh">Refresh list online</button><span id="rmsg"></span></div>
 <div id="foot1">Made by Dr. Mostafa ElGendy, MRCOG &middot; <a href="mailto:mostafa.elgendy.obgyn@gmail.com?subject=Question%20from%20app%20user" style="color:inherit;text-decoration:underline">Contact us</a></div>
 <div id="sig" dir="rtl">مصطفى الجندي</div></footer>
-<script src="gl-trial-note.js?v=tn1"></script><script src="gl-related-myg-mnemonics4.js" defer></script><script src="gl-g60.js?v=g4" defer></script><script src="0-gate.js?v=offline-tip1"></script><script src="3-data.js?v=qh1"></script><script src="4-sums.js?v=s1"></script><script src="tables.js"></script><script src="diags.js"></script><script src="diags-tog.js"></script><script src="diags-gtg.js"></script>
+<script src="gl-trial-note.js?v=tn1"></script><script src="gl-related-myg-mnemonics4.js" defer></script><script src="gl-g60.js?v=g4" defer></script><script src="0-gate.js?v=prelock1"></script><script src="3-data.js?v=qh1"></script><script src="4-sums.js?v=s1"></script><script src="tables.js"></script><script src="diags.js"></script><script src="diags-tog.js"></script><script src="diags-gtg.js"></script>
 <script>window.FLOW_SURFACE="guidelines"</script>
 <script src="/guidelines/flow/flow-manifest.js"></script>
 <script src="/guidelines/flow/flow-diags.js"></script>
