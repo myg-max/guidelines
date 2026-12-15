@@ -219,7 +219,7 @@ html[data-theme=dark] .p2panel a,html[data-theme=dark] .mk-sub a,html[data-theme
 html[data-theme=dark] .fc-bd{color:#ece4d4}
 html[data-theme=dark] .x-fb,html[data-theme=dark] .x-mtpanel{background:#211c17;border-color:#3c352a}
 html[data-theme=dark] .x-fb textarea,html[data-theme=dark] .x-fb .rate button,html[data-theme=dark] .x-fb .row button,html[data-theme=dark] .x-fb .row a,html[data-theme=dark] .x-ap{background:#2c271f;color:#ece4d4;border-color:#3c352a}
-#p2themeBtn{margin-left:auto;min-width:36px}</style>
+#p2themeBtn{font:inherit;font-size:14px;line-height:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:3px 8px;cursor:pointer;min-width:30px;flex:0 0 auto}</style>
 <script>try{if(localStorage.getItem('p2IntroSeenV1'))document.documentElement.classList.add('p2once-off')}catch(e){}try{localStorage.removeItem('p2_textsize')}catch(e){}</script>
 </head>
 <body>
@@ -642,10 +642,10 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 (function(){
 function applyIcon(b){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'\u2600\uFE0F':'\u263E\uFE0F';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=b.getAttribute('aria-label')}
 function addBtn(){
- var bar=document.getElementById('p2bar');if(!bar)return false;
+ var bar=document.getElementById('qbacct');if(!bar)return false;
  var b=document.createElement('button');b.type='button';b.id='p2themeBtn';applyIcon(b);
  b.onclick=function(){var h=document.documentElement;var t=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=t;try{localStorage.setItem('p2theme',t)}catch(e){}applyIcon(b)};
- bar.appendChild(b);return true;
+ var right=bar.lastElementChild;if(right&&right.tagName==='SPAN')right.appendChild(b);else bar.appendChild(b);return true;
 }
 if(!addBtn()){var n=0,iv=setInterval(function(){if(addBtn()||++n>20)clearInterval(iv)},250)}
 })();
