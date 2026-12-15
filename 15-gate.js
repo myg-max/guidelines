@@ -127,7 +127,7 @@ function handle(r){
   $('#gd').onclick=function(){['p1_tok','p1_email'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
  if(r.status==='pending'){
-  overlay(head('<p>\u2705 Your request has been sent for<br><b>'+esc(r.email)+'</b></p><p>To get access, tap Request access.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes',r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
+  overlay(head('<p>Access is pending for<br><b>'+esc(r.email)+'</b></p><p>Need to follow up? Request access opens an email draft. You’ll still need to send it.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes',r.email)+'<button id="gc">Check again</button><button class="sec" id="gd">Use a different email</button>'));
   $('#gc').onclick=function(){showChecking();checkMe()};
   $('#gd').onclick=function(){['p1_tok','p1_email'].forEach(function(k){LS.removeItem(k)});LS.p1_out=1;showSignIn()};return;
  }
