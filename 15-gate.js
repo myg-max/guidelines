@@ -1,13 +1,13 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html?c=CODEXCODEXCODEXCODEXCODE";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
 var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5,FREE_SBA=50,FREE_EMQ_THEMES=0,NS='&ns=p1';
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
 function devId(){try{if(!LS.gl_dev){LS.gl_dev='d'+Math.random().toString(36).slice(2)+Date.now().toString(36)}}catch(e){}return LS.gl_dev||'d0'}
 function tok(){return LS.p1_tok||(LS.p1_out?'':LS.p1_gl_unused)||''}
-function rnd(){var a=new Uint8Array(24);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
+function rnd(){var a=new Uint8Array(32);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
 function fmtExam(t){if(!t)return '';var d=new Date(t+3*36e5),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(s){s=dsp(s);return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -71,20 +71,32 @@ function showChecking(){overlay(head('<p>Checking access…</p>'))}
 function showSignIn(note){
  done=false;var code=rnd();
  try{var pc=LS.p1_code,pt=+LS.p1_codeT||0;if(pc&&Date.now()-pt<1800000)code=pc;else{LS.p1_code=code;LS.p1_codeT=Date.now()}}catch(e){}
+ try{LS.removeItem('p1_hand')}catch(e){}
  overlay(head('<p>Sign in with your email to ask for access or to open your account.</p>'
   +'<button id="gs">🔑 Sign in with email</button>'
   +'<div class="st" id="gss">'+(note||'A sign-in page opens. Submit it, then come back here.')+'</div>'
   ));
  var go=function(u){window.open(u,'_blank')};
- var openF=function(){go(FORM_URL.replace('CODEXCODEXCODEXCODEXCODE',code)+'&r='+encodeURIComponent(location.href.split('#')[0])+NS)};
+ var openF=function(){go(FORM_URL+'?r='+encodeURIComponent(location.href.split('#')[0])+NS+'&c='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId()))};
  $('#gs').onclick=openF;
- var tries=0;
+ var tries=0,redeeming=false;
+ var fail=function(msg){done=true;clearTimeout(pollT);
+  overlay(head('<p>'+msg+'</p><button id="gr">Try sign-in again</button>'));
+  $('#gr').onclick=function(){showSignIn()};};
  var poll=function(){
-  if(done)return;tries++;
-  api('a=redeem&code='+encodeURIComponent(code)+'&d='+encodeURIComponent(devId())).then(function(r){
-   if(done)return;
-   if(r&&r.ok){done=true;try{LS.removeItem('p1_code')}catch(e){}handle(r);return}
-  }).catch(function(){});
+  if(done)return;
+  if(LS.p1_tok&&!LS.p1_out){done=true;clearTimeout(pollT);showChecking();checkMe();return}
+  tries++;
+  if(!redeeming){redeeming=true;
+   fetch(API_A,{method:'POST',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({a:'otp_redeem',code:code,d:devId(),ns:'p1'})}).then(function(r){return r.json()}).then(function(r){
+    redeeming=false;
+    if(done)return;
+    if(r&&r.ok){done=true;try{LS.removeItem('p1_code')}catch(e){}handle(r);return}
+    var e=r&&r.error;
+    if(e==='device_limit'){done=true;clearTimeout(pollT);overlay(head('<p>This account is already signed in on 2 devices.</p><p>Ask the admin to reset the devices for this account, then try again.</p>'+rqBtn('MRCOG Part 1: Questions and Study Notes','')+'<button class="sec" id="gr">Try again</button>'));$('#gr').onclick=function(){showSignIn()};return}
+    if(e==='expired'){fail('The sign-in took too long and expired. Please try again.');return}
+   }).catch(function(){redeeming=false});
+  }
   if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the sign-in page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
  };
  pollT=setTimeout(poll,3000);
