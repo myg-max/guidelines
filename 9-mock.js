@@ -108,7 +108,12 @@ tabBtn.addEventListener('click',function(){
 
 /* ---------- state ---------- */
 var M=null,tick=null;
-function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,rubric:M.rubric,nS:QUESTIONS.length,nT:EMQ_THEMES.filter(function(t){return !t.adv}).length})}catch(e){} }
+// The practice-only suffix does not participate in any mock paper or its saved bank version.
+function mockSbaCount(){
+  var n=QUESTIONS.length, extra=typeof P2_STUDY_ONLY_SBA==='undefined'?[]:P2_STUDY_ONLY_SBA;
+  return extra.length&&extra.every(function(q,i){return QUESTIONS[n-extra.length+i]===q})?n-extra.length:n;
+}
+function save(){ if(!M||M.mode!=='exam')return; try{LS[STATE_KEY]=JSON.stringify({id:M.id,label:M.label,sba:M.sba,emq:M.emq,ans:M.ans,flag:M.flag,start:M.start,end:M.end,pos:M.pos,trial:M.trial?1:0,rubric:M.rubric,nS:M.trial?QUESTIONS.length:mockSbaCount(),nT:EMQ_THEMES.filter(function(t){return !t.adv}).length})}catch(e){} }
 function compatiblePaper(s,bank,themes){
   return Array.isArray(s.sba)&&Array.isArray(s.emq)&&s.sba.length===SBA_N&&s.emq.length===EMQ_N
     &&s.sba.every(function(i){return Number.isInteger(i)&&!!bank[i]})
@@ -134,22 +139,23 @@ function restartRequired(s){
 }
 function loadSaved(){ try{var s=JSON.parse(LS[STATE_KEY]||'null');if(!s||!s.end)return null;
   if(!s.trial){var nT=EMQ_THEMES.filter(function(t){return !t.adv}).length;
-    var same=s.nS===QUESTIONS.length&&s.nT===nT;
-    var appendOnly=s.nS===658&&s.nT===100&&QUESTIONS.length===678&&nT===101;
+    var bank=QUESTIONS.slice(0,mockSbaCount());
+    var same=s.nS===bank.length&&s.nT===nT;
+    var appendOnly=s.nS===658&&s.nT===100&&bank.length===678&&nT===101;
     if(appendOnly){
-      var oldOrder=p2BankOrder(QUESTIONS.slice().sort(function(a,b){return a.p2RawIndex-b.p2RawIndex}).slice(0,658));
-      var byId={};QUESTIONS.forEach(function(q,i){byId[qKey(q)]=i});
+      var oldOrder=p2BankOrder(bank.slice().sort(function(a,b){return a.p2RawIndex-b.p2RawIndex}).slice(0,658));
+      var byId={};bank.forEach(function(q,i){byId[qKey(q)]=i});
       if(!Array.isArray(s.sba)||!s.sba.every(function(i){return Number.isInteger(i)&&!!oldOrder[i]})){restartRequired(s);return null;}
       s.sba=s.sba.map(function(i){return byId[qKey(oldOrder[i])]});
     }
-    if(!(same||appendOnly)||!compatiblePaper(s,QUESTIONS,EMQ_THEMES)||!safeRubric(s,QUESTIONS,EMQ_THEMES)){restartRequired(s);return null;}}
+    if(!(same||appendOnly)||!compatiblePaper(s,bank,EMQ_THEMES)||!safeRubric(s,bank,EMQ_THEMES)){restartRequired(s);return null;}}
   return s}catch(e){return null} }
 function clearSaved(){ try{LS.removeItem(STATE_KEY)}catch(e){} }
 
 function buildPaper(n){ /* n = 1..4 fixed papers (non-overlapping), 0 = random */
   var rand=n?rng(20260100+n*7919):Math.random;
   var eligible=EMQ_THEMES.map(function(t,i){return !t.adv&&t.stems.length===5?i:-1}).filter(function(i){return i>=0});
-  var ps=perm(QUESTIONS.length,rand), pt=perm(eligible.length,rand).map(function(i){return eligible[i]});
+  var ps=perm(mockSbaCount(),rand), pt=perm(eligible.length,rand).map(function(i){return eligible[i]});
   var off=n?(n-1):0, th=EMQ_N/5;
   var sba=n?ps.slice(off*SBA_N,off*SBA_N+SBA_N):ps.slice(0,SBA_N);
   var themes=n?pt.slice(off*th,off*th+th):pt.slice(0,th);
