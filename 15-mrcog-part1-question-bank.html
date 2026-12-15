@@ -186,6 +186,16 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 @media (prefers-color-scheme: dark){.credit{color:#c7c9fb}}
 </style>
 
+<style>
+.p1-home-tip{display:block;width:100%;font:inherit;line-height:1.45;cursor:pointer}
+.p1-home-tip[hidden],#p1-restore-tips[hidden]{display:none}
+.p1-home-tip--intro{margin:8px auto 0;max-width:640px;padding:7px 8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;text-align:center}
+.p1-home-tip--intro .sub{display:block}
+.p1-home-tip.note{font-size:14px;line-height:1.5}
+.p1-tip-hint{display:block;margin:0 0 3px;color:var(--teal-d);font-size:12px;font-weight:700}
+#p1-restore-tips{display:block;width:fit-content;min-height:36px;margin:0 0 4px auto;padding:5px 9px;border:0;border-radius:8px;background:var(--btn);color:var(--teal-d);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.p1-home-tip:focus-visible,#p1-restore-tips:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+</style>
 <style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
 <script>(function(){setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},12000)})()</script>
 </head>
@@ -195,9 +205,27 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 <div class="kicker">MRCOG Part 1 · Questions and Study Notes</div>
 <h1>MRCOG Part 1: Questions and Study Notes</h1>
 <p class="byline">Dr. Mostafa ElGendy - MRCOG</p>
-<p class="sub">Part 1 revision in one place: 1002 single-best-answer questions across the basic and applied sciences, growing over time · Instant feedback, explanation &amp; source for every question · Full-length mock papers built like the real exam: two papers, each 2.5 hours with 100 SBA (full plan)</p>
+<button type="button" id="p1-revision-tip" class="p1-home-tip p1-home-tip--intro" aria-label="Hide the revision overview" aria-describedby="p1-revision-copy">
+<span class="p1-tip-hint" aria-hidden="true">Tap to hide</span><span class="sub" id="p1-revision-copy">Part 1 revision in one place: 1002 single-best-answer questions across the basic and applied sciences, growing over time · Instant feedback, explanation &amp; source for every question · Full-length mock papers built like the real exam: two papers, each 2.5 hours with 100 SBA (full plan)</span>
+</button>
 </header>
-<div class="note"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. The questions are original and follow the topics of the RCOG MRCOG Part 1 syllabus (basic and applied sciences). Each answer cites a standard textbook or guideline. Always check current guidelines before clinical decisions.</div>
+<button type="button" id="p1-rcog-tip" class="note p1-home-tip" aria-label="Hide the RCOG disclaimer" aria-describedby="p1-rcog-copy">
+<span class="p1-tip-hint" aria-hidden="true">Tap to hide</span><span id="p1-rcog-copy"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. The questions are original and follow the topics of the RCOG MRCOG Part 1 syllabus (basic and applied sciences). Each answer cites a standard textbook or guideline. Always check current guidelines before clinical decisions.</span>
+</button>
+<button type="button" id="p1-restore-tips" aria-controls="p1-revision-tip p1-rcog-tip" hidden>Show hidden tips</button>
+<script>
+(function(){
+ var tips=[document.getElementById('p1-revision-tip'),document.getElementById('p1-rcog-tip')],restore=document.getElementById('p1-restore-tips');
+ tips.forEach(function(tip){tip.addEventListener('click',function(){
+  tip.hidden=true;restore.hidden=false;restore.focus({preventScroll:true});
+ });});
+ restore.addEventListener('click',function(){
+  var first=tips.find(function(tip){return tip.hidden});
+  tips.forEach(function(tip){tip.hidden=false});restore.hidden=true;
+  if(first) first.focus({preventScroll:true});
+ });
+})();
+</script>
 <div class="tabs" role="tablist" aria-label="Question bank">
 <button type="button" id="tabSba" class="active">SBA (MCQ) — 1002 questions</button>
 <button type="button" id="tabEmq" class="hidden" style="display:none">EMQ</button>
