@@ -91,7 +91,7 @@ footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;line-
 @media (prefers-color-scheme: dark){:root{--bg:#171310;--card:#211c17;--ink:#ece4d4;--muted:#ab9f8c;--line:#3c352a;--teal:#d29a3f;--teal-d:#e2b268;--navy:#9db8cc;--green:#8fc796;--green-bg:#25321f;--red:#e08a72;--red-bg:#3a2320;--amber:#e5bc66;--amber-bg:#38301b;--btn:#2c271f}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
-.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 12px}
 .masthead{text-align:center;border-bottom:3px double var(--line);padding:8px 0 18px;margin-bottom:18px}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-d);margin-bottom:8px}
 h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:31px;line-height:1.15;margin:0 0 6px;color:var(--ink)}
@@ -187,6 +187,8 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 .controls select{max-width:100%;min-width:min(170px,100%)}
 }
 </style>
+<style>.p2once-off .p2once{display:none}</style>
+<script>try{if(localStorage.getItem('p2IntroSeenV1'))document.documentElement.classList.add('p2once-off')}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -194,10 +196,11 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 <div class="kicker">MRCOG Part 2 · Question Bank</div>
 <h1>MRCOG Question Bank</h1>
 <p class="byline">Dr. Mostafa ElGendy - MRCOG</p>
-<p class="sub">Part 2 revision in one place — 1,000+ questions that keep growing: 678 single-best-answer questions and 510 extended matching questions (106 themes), including a clinical data interpretation section (CTG & results), with new questions added over time · Instant feedback and explanations, with source links where available · Full-length mock papers built like the real exam: two papers, each 3 hours with 50 SBA + 50 EMQ (full plan)</p>
+<p class="sub p2once">Part 2 revision in one place — 1,000+ questions that keep growing: 678 single-best-answer questions and 510 extended matching questions (106 themes), including a clinical data interpretation section (CTG & results), with new questions added over time · Instant feedback and explanations, with source links where available · Full-length mock papers built like the real exam: two papers, each 3 hours with 50 SBA + 50 EMQ (full plan)</p>
 </header>
-<div class="note"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. Questions reflect the latest currently published RCOG Green-top Guidelines and NICE guidelines at the time of writing — always check the current guideline before clinical decisions.</div>
-<div class="note" id="p2price"><strong>Free trial (2 days):</strong> 50 SBA questions + 2 EMQ themes (10 stems). <strong>Full access for one year:</strong> 1,000 EGP in Egypt · $30 outside Egypt. <strong>Bundle — Part 2 + My Guidelines:</strong> 2,000 EGP in Egypt · $55 outside Egypt for one year (instead of 2,500 EGP / $70). Algorithms &amp; Flowcharts included as a gift with subscription or bundle.</div>
+<div class="note p2once"><strong>Please note:</strong> This is a revision aid for doctors. It is <strong>not affiliated with or endorsed by the RCOG</strong>. Questions reflect the latest currently published RCOG Green-top Guidelines and NICE guidelines at the time of writing — always check the current guideline before clinical decisions.</div>
+<div class="note p2once" id="p2price"><strong>Free trial (2 days):</strong> 50 SBA questions + 2 EMQ themes (10 stems). <strong>Full access for one year:</strong> 1,000 EGP in Egypt · $30 outside Egypt. <strong>Bundle — Part 2 + My Guidelines:</strong> 2,000 EGP in Egypt · $55 outside Egypt for one year (instead of 2,500 EGP / $70). Algorithms &amp; Flowcharts included as a gift with subscription or bundle.</div>
+<script>try{localStorage.setItem('p2IntroSeenV1','1')}catch(e){}</script>
 <div class="tabs" role="tablist" aria-label="Question bank">
 <button type="button" id="tabSba" class="active">SBA (MCQ) — 678 questions</button>
 <button type="button" id="tabEmq">EMQ — 510 questions</button>
