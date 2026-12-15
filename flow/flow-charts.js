@@ -8,7 +8,7 @@
 var MAN=window.FLOW_MANIFEST||[];
 if(!MAN.length)return;
 var BASE='/guidelines/flow/release/';
-function chartFile(e){if(e&&typeof e==='object')return e.img?BASE+e.img:chartFile(e);return BASE+e+(e==='ovarian-cyst'?'-gtg34-2025.svg':'.png');}
+function chartFile(e){if(e&&typeof e==='object')return e.img?BASE+e.img:BASE+e.slug+(e.slug==='ovarian-cyst'?'-gtg34-2025.svg':'.png');return BASE+e+(e==='ovarian-cyst'?'-gtg34-2025.svg':'.png');}
 function chartAlt(e){return esc(e.alt||e.title)}
 var path=location.pathname;
 var SURF=/^\/guidelines(?:\/|\/index\.html)?$/.test(path)?'guidelines':path==='/guidelines/9-mrcog-question-bank.html'?'part2':path==='/guidelines/21-algorithms-flowcharts.html'?'algorithms':null;
