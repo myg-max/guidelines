@@ -24,13 +24,17 @@ if(price)price.innerHTML='<strong>Free trial (2 days):</strong> 50 SBA questions
  +'Algorithms &amp; Flowcharts included as a gift with subscription or bundle.';
 
 /* toolbar buttons */
-[['p2diBtn','📈 Data interpretation'],['p2knBtn','🔢 Key numbers'],['p2guBtn','🆕 Guideline updates'],['p2preBtn','🎯 Pre-exam review']]
+[['p2diBtn','📈 Data interpretation'],['p2knBtn','🔢 Key numbers'],['p2guBtn','📚 Source index'],['p2preBtn','🎯 Pre-exam review']]
 .forEach(function(x){var b=document.createElement('button');b.type='button';b.id=x[0];b.textContent=x[1];bar.appendChild(b)});
 
 /* data interpretation: jump to topic */
-document.getElementById('p2diBtn').onclick=function(){
+var diTopic='Data interpretation: CTG & results';
+var diBtn=document.getElementById('p2diBtn');
+diBtn.hidden=!QUESTIONS.some(function(q){return q.t===diTopic});
+diBtn.onclick=function(){
  var sel=document.getElementById('topicFilter');
- if(sel){sel.value='Data interpretation: CTG & results';sel.dispatchEvent(new Event('change'));}
+ if(!sel||!QUESTIONS.some(function(q){return q.t===diTopic}))return;
+ sel.value=diTopic;sel.dispatchEvent(new Event('change'));
  if(typeof showBank==='function')showBank('sba');
  panel.style.display='none';};
 
@@ -44,34 +48,22 @@ document.getElementById('p2knBtn').onclick=function(){
    if(!rows.length)return;any=true;
    html+='<h4>'+esc(t.title)+'</h4><table class="p2table">'+rows.map(function(r){
     return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td></tr>'}).join('')
-    +'</table><p style="font-size:12px;color:var(--muted,#667)">Source: '+esc(t.source)+'</p>';});
+    +'</table><p style="font-size:12px;color:var(--muted,#667)">Source: '+(p2SourceURL(t.url)?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.source)+'</a>':esc(t.source))+'</p>';});
   if(!any)html+='<p>No matches.</p>';
   show(html);
   var inp=document.getElementById('p2knQ');inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);
   inp.oninput=function(){render(inp.value)};}
  render('');};
 
-/* guideline updates */
+/* Source index, not an assurance that every question has been checked. */
 document.getElementById('p2guBtn').onclick=function(){
  var gs=window.P2_GUIDELINES||[];
- var html='<h3>🆕 Guideline updates</h3><p>Current versions this bank is checked against. '
-  +'Questions linked to each guideline are counted below — revise those first after an update.</p>';
- gs.forEach(function(g,i){
-  var n=0;try{QUESTIONS.forEach(function(q){if(q.s&&g.match&&q.s.toLowerCase().indexOf(g.match.toLowerCase())>-1)n++})}catch(e){}
-  html+='<div class="p2key"><b>'+esc(g.name)+'</b><br>'+esc(g.version)
-   +(g.note?'<br>'+esc(g.note):'')
-   +'<br>'+n+' SBA question(s) in this bank cite it.'
-   +(g.url?' <a href="'+esc(g.url)+'" target="_blank" rel="noopener">Official guideline ↗</a>':'')
-   +(n?' <button type="button" class="p2res" data-gu="'+i+'" style="width:auto;display:inline-block">Revise these</button>':'')
-   +'</div>';});
+ var html='<h3>📚 Source index</h3><p>Selected references for revision. Check the linked source for current recommendations.</p>';
+ gs.forEach(function(g){var url=p2SourceURL(g.url);
+  html+='<div class="p2key"><b>'+esc(g.name)+'</b>'
+   +(url?' <a href="'+esc(url)+'" target="_blank" rel="noopener">Open source ↗</a>':'')+'</div>';});
  show(html);
- panel.querySelectorAll('[data-gu]').forEach(function(b){b.onclick=function(){
-  var g=gs[+b.dataset.gu],qi=-1;
-  QUESTIONS.forEach(function(q,i){if(qi<0&&q.s&&q.s.toLowerCase().indexOf(g.match.toLowerCase())>-1)qi=i});
-  if(qi>-1){if(typeof showBank==='function')showBank('sba');
-   order=[qi].concat(order.filter(function(x){return x!==qi}));idx=0;
-   if(typeof optMap!=='undefined'&&!optMap[qi])optMap[qi]=QUESTIONS[qi].o.map(function(o,i){return{o:o,orig:i}});
-   panel.style.display='none';render();}}});};
+};
 
 /* pre-exam review */
 document.getElementById('p2preBtn').onclick=function(){
@@ -85,10 +77,10 @@ document.getElementById('p2preBtn').onclick=function(){
  if(weak.length)html+='<h4>Weakest topics — revise these first</h4><table class="p2table">'
   +weak.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td>'+r.c+'/'+r.a+'</td><td class="p2weak">'+r.p+'%</td></tr>'}).join('')+'</table>';
  if(cw.length)html+='<h4>⚠️ Confident but wrong — highest yield</h4>'
-  +cw.map(function(x){return '<p><b>'+esc(x.type)+' · '+esc(x.topic)+'</b><br>'+esc(x.stem)
+  +cw.map(function(x){x=window.p2CurrentTeaching(x);return '<p><b>'+esc(x.type)+' · '+esc(x.topic)+'</b><br>'+esc(x.stem)
    +'<br><i>Correct: '+esc(x.correctText)+'</i></p>'}).join('');
  if(wrong.length)html+='<h4>All mistakes</h4>'
-  +wrong.map(function(x){return '<p><b>'+esc(x.type)+' · '+esc(x.topic)+'</b><br>'+esc(x.stem)
+  +wrong.map(function(x){x=window.p2CurrentTeaching(x);return '<p><b>'+esc(x.type)+' · '+esc(x.topic)+'</b><br>'+esc(x.stem)
    +'<br><i>Correct: '+esc(x.correctText)+'</i></p>'}).join('');
  if(!h.length)html+='<p>Answer some questions first — your mistakes and weak areas will collect here.</p>';
  show(html);
