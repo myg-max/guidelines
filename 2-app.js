@@ -19,7 +19,10 @@ var VTE26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-gui
 var FGR26URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/small-for-gestational-age-fetus-and-a-growth-restricted-fetus-investigation-and-care-green-top-guideline-no-31/", FGR26NEWS="https://www.rcog.org.uk/news/rcog-the-investigation-and-management-of-the-small-for-gestational-age-fetus-green-top-guideline-update/", FGR26PREFIX="RCOG GTG 31 UPDATE (JULY 2026): ";
 var PPH52URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/prevention-and-management-of-postpartum-haemorrhage-green-top-guideline-no-52/", PPHWHOURl="https://www.who.int/publications/i/item/9789240115637", PPHNICEURL="https://www.nice.org.uk/guidance/ng235/resources/intrapartum-care-pdf-66143897812933", PPHWHOPREFIX="WHO POSTPARTUM HAEMORRHAGE GUIDANCE (2025): ", PPHNICEPREFIX="NICE NG235 POSTPARTUM HAEMORRHAGE GUIDANCE: ";
 var SEPS64URL="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/identification-and-management-of-maternal-sepsis-during-and-following-pregnancy-green-top-guideline-no-64/", SEPS64NICE="https://www.nice.org.uk/guidance/ng255/chapter/Managing-suspected-sepsis", SEPS64PREFIX="NICE NG255 MATERNAL SEPSIS SAFETY NOTE: ";
+var TOGHGURL="https://obgyn.onlinelibrary.wiley.com/doi/10.1111/tog.12574", TOGHGOLD="HYPEREMESIS: affects 0.3 to 1.0% of pregnancies; definition includes weight loss over 5% of pre-pregnancy weight, electrolyte imbalance and ketonuria. 2016 Cochrane review: fewer women needed extra antiemetics versus placebo; no difference versus metoclopramide; no effect on preterm birth, stillbirth, miscarriage or neonatal death. Reasonable as a complementary option with low-quality evidence.", TOGHGNOTE="RCOG GTG 69 UPDATE: For diagnosis and severity assessment of hyperemesis gravidarum, use current RCOG guidance, not the older criteria in this summary. Ketonuria does not indicate dehydration and should not be used to assess severity.", TOGHGPREFIX="RCOG GTG 69 UPDATE: ";
+function fixTogHgSummary(sums){if(!/^\/guidelines(?:\/|\/index\.html)?$/.test(location.pathname))return;var a=sums[TOGHGURL];if(!Array.isArray(a))return;var i=a.indexOf(TOGHGOLD);if(i!==-1)a[i]=TOGHGNOTE;}
 function safetyUpdate(x){
+ if(x===TOGHGNOTE)return {p:TOGHGPREFIX,u:"https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/1471-0528.17739",t:"RCOG Green-top Guideline No. 69: hyperemesis"};
  if(GLP14FOUNDAYO.indexOf(x)>=0)return {p:"",u:"https://www.medicines.org.uk/emc/product/102532/smpc",t:"Foundayo: UK product-specific contraception advice",hideInline:true};
  if(x.indexOf(SEPS64PREFIX)===0)return {p:SEPS64PREFIX,u:SEPS64NICE,t:"NICE NG255: managing suspected maternal sepsis"};
  if(x.indexOf(PPHWHOPREFIX)===0)return {p:PPHWHOPREFIX,u:PPHWHOURl,t:"WHO consolidated postpartum haemorrhage guidance, 2025"};
@@ -34,7 +37,8 @@ function safetyUpdate(x){
 }
 var MHRA26NOTES={};
 Object.keys(SM).forEach(function(u){var a=SM[u],n=Array.isArray(a)&&a.find(safetyUpdate);if(n)MHRA26NOTES[u]=n});
-function mergeSums(sums){fixGlp14(sums);for(var u in sums){
+fixTogHgSummary(SM);
+function mergeSums(sums){fixGlp14(sums);fixTogHgSummary(sums);for(var u in sums){
  var a=sums[u],n=MHRA26NOTES[u];if(n&&Array.isArray(a)&&!a.some(safetyUpdate)){
   // Do not reintroduce the superseded clinical advice from an older cached copy.
   if((n.indexOf(GLP26PREFIX)===0||n.indexOf(PP26PREFIX)===0)&&SM[u].some(safetyUpdate))continue;
