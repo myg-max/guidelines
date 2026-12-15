@@ -28,7 +28,8 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 <link rel="stylesheet" href="gl-ask-local.css?v=1">
 </head><body>
 <header><h1>My Guidelines</h1><div id="sub"></div>
-<input id="q" type="search" placeholder="Search all by name or number" autocomplete="off">
+<input id="q" type="search" placeholder="Search titles only" autocomplete="off">
+<label style="display:flex;align-items:center;gap:8px;margin:7px 2px 0;font-size:13px;font-weight:700;cursor:pointer"><input id="deepq" type="checkbox" style="width:20px;height:20px"> <span style="white-space:nowrap">Deep search</span> <span style="font-weight:400;opacity:.75;font-size:12px">inside key points, content &amp; Pearls</span></label>
 <div style="margin:4px 2px 0;font-size:12px;display:flex;justify-content:space-between;gap:10px"><a href="emerg.html" style="color:inherit;font-weight:700">Emergency cards &rarr;</a><a href="search.html" style="color:inherit">Search apps, drugs &amp; questions &rarr;</a></div>
 <div id="tabs"></div></header>
 <main id="list"></main>
@@ -39,7 +40,7 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 <script>window.FLOW_SURFACE="guidelines"</script>
 <script src="/guidelines/flow/flow-manifest.js"></script>
 <script src="/guidelines/flow/flow-diags.js"></script>
-<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="2-app.js?v=glp14"></script>
+<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="2-app.js?v=deep1"></script>
 <script src="/guidelines/flow/myg-flow-charts-england-rm.js"></script><script src="gl-extras.js?v=7"></script><script src="gl-fav.js?v=f3"></script><script>
 /* staged: linkify archived-note references */
 (function(){
@@ -134,6 +135,50 @@ window.appBack=function(){
  if(back())return true;
  return !!(baseBack&&baseBack());
 };
+})();
+</script>
+
+<script>
+/* Back from guideline detail returns to library, never to access/sign-in page. */
+(function(){
+'use strict';
+var btn=document.createElement('button');btn.id='glBackLib';btn.type='button';btn.textContent='‹ Back to library';
+btn.style.cssText='position:fixed;left:10px;bottom:14px;z-index:999;background:#12355B;color:#fff;border:0;border-radius:22px;padding:11px 16px;font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.35);display:none;cursor:pointer';
+document.body.appendChild(btn);
+function detailOpen(){return !!document.querySelector('#rcov')||!!document.querySelector('details.sum[open]')||(window.FlowCharts&&window.FlowCharts.isOpen&&window.FlowCharts.isOpen())}
+function sync(){btn.style.display=detailOpen()?'block':'none'}
+function closeDetail(){
+ document.querySelectorAll('details.sum[open]').forEach(function(d){d.removeAttribute('open')});
+ if(window.RC&&document.querySelector('#rcov'))window.RC.close();
+ if(window.FlowCharts&&window.FlowCharts.isOpen&&window.FlowCharts.isOpen()&&window.FlowCharts.close)window.FlowCharts.close();
+ sync();
+ var list=document.getElementById('list');if(list)list.scrollIntoView({block:'start'});
+}
+btn.addEventListener('click',function(){
+ /* If we pushed a detail state, browser back pops it and restores library view. */
+ if(history.state&&history.state.glDetail){history.back();setTimeout(function(){if(detailOpen())closeDetail()},350)}
+ else closeDetail();
+});
+var pushed=false;
+document.addEventListener('click',function(e){
+ setTimeout(function(){
+  if(detailOpen()&&!pushed){pushed=true;try{history.pushState(Object.assign({},history.state,{glDetail:1}),'')}catch(x){}}
+  if(!detailOpen())pushed=false;
+  sync();
+ },60);
+},true);
+document.addEventListener('toggle',function(e){
+ if(e.target&&e.target.matches&&e.target.matches('details.sum')){
+  if(e.target.open&&!pushed){pushed=true;try{history.pushState(Object.assign({},history.state,{glDetail:1}),'')}catch(x){}}
+  sync();
+ }
+},true);
+window.addEventListener('popstate',function(){
+ /* Popping detail state: close detail, stay in library with session intact. */
+ if(detailOpen()){pushed=false;closeDetail()}
+ else sync();
+});
+setInterval(sync,800);sync();
 })();
 </script>
 </body></html>

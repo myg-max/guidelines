@@ -86,18 +86,25 @@ function flat0(k){
  else if(k=="sip"){D.sip.forEach(function(i){a.push({k:k,g:"",b:"SIP "+i.num,t:i.title,s:i.archived?"Archived":(i.year||""),u:i.url})})}
  else{D.pil.forEach(function(i){a.push({k:k,g:i.year,b:"PIL",t:i.title,s:i.archived?"Archived":"Patient leaflet · RCOG",u:i.url})})}
  return a}
-function match(i,q){var h=(i.b+" "+i.t+" "+(SM[i.u]||[]).join(" ")).toLowerCase();return q.split(/\s+/).every(function(w){var p=0;for(;;){var k=h.indexOf(w,p);if(k<0)return false;if(wb(h,k,w.length))return true;p=k+w.length}})}
-if(!document.getElementById('qhcss')){var qst=document.createElement('style');qst.id='qhcss';qst.textContent='.sum li mark.qh{background:#FFEB3B;color:inherit;font-weight:inherit;padding:0 1px;border-radius:2px}';document.head.appendChild(qst)}
+function deepOn(){var e=document.getElementById("deepq");return !!(e&&e.checked)}
+function stripHtml(x){return String(x||"").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ")}
+function pearlText(i){try{var by=(window.FLOW_BY_URL||{})[i.u]||[],man=window.FLOW_MANIFEST||[],out=[];by.forEach(function(e){var m=man.filter(function(x){return x.slug===e.slug})[0]||e;out.push([m.title,m.subtitle,m.guideline_title,m.source_line,(m.keywords||[]).join(" "),m.alt].join(" "))});return out.join(" ")}catch(e){return ""}}
+function deepParts(i){var parts=[];(SM[i.u]||[]).forEach(function(x){parts.push({src:"Key points",txt:String(x).replace(/\*\*/g,"").replace(/==/g,"")})});var xd=stripHtml(((window.TABLES&&window.TABLES[i.u])||"")+" "+((window.DIAGS&&window.DIAGS[i.u])||""));if(xd.trim())parts.push({src:"Guideline content",txt:xd});var pt=pearlText(i);if(pt.trim())parts.push({src:"Clinical Pearls",txt:pt});return parts}
+function qmatch(h,q){h=h.toLowerCase();return q.split(/\s+/).filter(Boolean).every(function(w){var p=0;for(;;){var k=h.indexOf(w,p);if(k<0)return false;if(wb(h,k,w.length))return true;p=k+w.length}})}
+function titleMatch(i,q){return qmatch(i.b+" "+i.t,q)}
+function match(i,q){if(titleMatch(i,q))return true;if(!deepOn())return false;var h=deepParts(i).map(function(x){return x.txt}).join(" ");return qmatch((i.b+" "+i.t+" "+h),q)}
+function deepSnippet(i){if(!deepOn()||!window.QR||titleMatch(i,window.QR))return "";var words=window.QR.split(/\s+/).filter(Boolean),parts=deepParts(i);for(var j=0;j<parts.length;j++){var txt=parts[j].txt,low=txt.toLowerCase(),best=-1,bw="";words.forEach(function(w){var k=low.indexOf(w);if(k>=0&&(best<0||k<best)){best=k;bw=w}});if(best>=0){var a=Math.max(0,best-70),b=Math.min(txt.length,best+bw.length+110),sn=(a?"…":"")+txt.slice(a,b).trim()+(b<txt.length?"…":"");return '<div class="dsnip"><b>'+esc(parts[j].src)+' · '+esc(i.b)+':</b> '+esc(sn)+'</div>'}}return ""}
+if(!document.getElementById('qhcss')){var qst=document.createElement('style');qst.id='qhcss';qst.textContent='.dsnip{font-size:13px;line-height:1.45;background:#fff8db;border:1px solid #f0df9a;border-radius:8px;padding:7px 9px;margin:6px 10px;color:#4a3f12}.sum li mark.qh{background:#FFEB3B;color:inherit;font-weight:inherit;padding:0 1px;border-radius:2px}';document.head.appendChild(qst)}
 function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"><span class="b">'+esc(i.b)+'</span><span><div class="t">'+esc(i.t)+'</div>'+(i.s?'<div class="s">'+esc(i.s)+'</div>':'')+'</span></a>'}
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
 function row(i){var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  var m=SM[i.u],xd=((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||'');
- if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+'<div class="sum soon">Summary coming soon</div></div>';
+ if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+deepSnippet(i)+'<div class="sum soon">Summary coming soon</div></div>';
  var GN=(window.GLN||{notes:{},hl:{}}),hasN=!!(GN.notes&&GN.notes[i.u]);
  var hasAudio=!!(window.RC_AUDIO&&window.RC_AUDIO[i.u]);
  var rcr=m?'<div class="rcrow"><button type="button" class="rcb1" data-rcard="'+encodeURIComponent(i.key)+'" data-rcurl="'+esc(i.u)+'"'+(hasAudio?' data-rc-combined="1"':'')+'>'+(hasAudio?'Revision card and Listen':'Revision card')+'</button>'+(hasN?'<span class="gnmark" title="You have a note on this">\u270E</span>':'')+'</div>':'';
  var gnw=m?'<div class="gnw"><div class="gnhint">Tap a key point to highlight it. Your notes and highlights are saved on this device.</div><textarea class="gnote" data-u="'+esc(i.u)+'" rows="2" placeholder="My notes on this guideline">'+esc((GN.notes||{})[i.u]||'')+'</textarea></div>':'';
- return '<div class="card k-'+i.k+'">'+h+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+(safetyUpdate(x)?' <a href="'+safetyUpdate(x).u+'" target="_blank" rel="noopener">Update source</a>':'')+'</li>'}).join('')+'</ul>'+(GLP14REFS[i.u]?'<p>Reference links: '+GLP14REFS[i.u].map(function(r){return '<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>'}).join('; ')+'</p>':''):'')+xd+gnw+'</div></details>'+rcr+'</div>'}
+ return '<div class="card k-'+i.k+'">'+h+deepSnippet(i)+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+(safetyUpdate(x)?' <a href="'+safetyUpdate(x).u+'" target="_blank" rel="noopener">Update source</a>':'')+'</li>'}).join('')+'</ul>'+(GLP14REFS[i.u]?'<p>Reference links: '+GLP14REFS[i.u].map(function(r){return '<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>'}).join('; ')+'</p>':''):'')+xd+gnw+'</div></details>'+rcr+'</div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
@@ -118,15 +125,23 @@ function render(){
  var th="";TABS.forEach(function(t){th+='<button class="tab k-'+t[0]+(!q&&tab==t[0]?" on":"")+'" data-t="'+t[0]+'">'+t[1]+'<small>'+counts[t[0]]+'</small></button>'});
  document.getElementById("tabs").innerHTML=th;
  var keys=q?TABS.map(function(t){return t[0]}):[tab];
- keys.forEach(function(k){
+ if(q&&deepOn()){
+  var all=[];keys.forEach(function(k){flat(k).forEach(function(i){if(match(i,q))all.push(i)})});
+  all.sort(function(x,y){return (titleMatch(y,q)?1:0)-(titleMatch(x,q)?1:0)});
+  var seenT=false,seenD=false;
+  all.forEach(function(i){tot++;var tm=titleMatch(i,q);
+   if(tm&&!seenT){out+='<h3>Title matches</h3>';seenT=true}
+   if(!tm&&!seenD){out+='<h3>Deep matches inside guidelines</h3>';seenD=true}
+   out+=row(i)});
+ }else keys.forEach(function(k){
   var a=flat(k);if(q)a=a.filter(function(i){return match(i,q)});if(!a.length)return;
   if(q)out+='<h3 class="k-'+k+'">'+TABS.filter(function(t){return t[0]==k})[0][1]+'</h3>';
   var last=null;a.forEach(function(i){tot++;if(i.g&&i.g!==last){out+=(q?'<h2>':'<h3 class="k-'+k+'">')+esc(i.g)+(q?'</h2>':'</h3>');last=i.g}out+=row(i)})});
  if(!tot)out='<div class="none">Nothing matches "'+esc(q)+'".</div>';
  document.getElementById("list").innerHTML=(q?"":banner())+out;var ad=document.getElementById("aldis");if(ad)ad.onclick=function(){AL=[];localStorage.setItem("gl_alerts","[]");render()};
- document.getElementById("sub").textContent=(q?tot+" matches · ":"")+"Links checked "+DATE+(window.Android?" · works offline":"");
+ document.getElementById("sub").textContent=(q?tot+" matches · "+(deepOn()?"Deep search":"Titles only")+" · ":"")+"Links checked "+DATE+(window.Android?" · works offline":"");
  document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){document.getElementById("q").value="";tab=b.getAttribute("data-t");localStorage.setItem("gl_tab",tab);render();window.scrollTo(0,0)}})}
-document.getElementById("q").oninput=render;
+document.getElementById("q").oninput=render;var dq=document.getElementById("deepq");if(dq){try{dq.checked=localStorage.getItem("gl_deep")==="1"}catch(e){}dq.onchange=function(){try{localStorage.setItem("gl_deep",dq.checked?"1":"0")}catch(e){}var ph=document.getElementById("q");if(ph)ph.placeholder=dq.checked?"Deep search inside guidelines":"Search titles only";render()};var ph0=document.getElementById("q");if(ph0)ph0.placeholder=dq.checked?"Deep search inside guidelines":"Search titles only"}
 window.appBack=function(){var q=document.getElementById("q");if(q.value){q.value="";render();return true}return false};
 var rb=document.getElementById("refresh"),rm=document.getElementById("rmsg");
 if(!REFRESH_URL||!window.Android){document.getElementById("refreshrow").style.display="none"}
