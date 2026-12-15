@@ -37,7 +37,7 @@ a.backbtn.off{background:#c9d3de;color:#5b6b7b;pointer-events:none}
     <p>This tool is private. Sign in with your email to ask for access or to open your account.</p>
     <input id="em" type="email" placeholder="name@example.com" autocomplete="email">
     <button id="go">Sign in</button>
-    <div class="st" id="st">Your request goes to the admin.</div>
+    <div class="st" id="st">We will email you a 6-digit sign-in code.</div>
   </div>
 </div>
 <div class="how">
@@ -217,11 +217,8 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$
   main.innerHTML='<p>This sign-in link is not valid. Go back to the app and tap Sign in again.</p>';
 }else{
   em.focus();
-  var go=function(){
-    var v=(em.value||'').toLowerCase().trim();
-    if(busy)return;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid email address.';return}
-    busy=true;st.textContent='Signing in...';
+  function legacyRequest(v){
+    st.textContent='Signing in...';
     fetch(API+'?a=request&code='+encodeURIComponent(code)+'&email='+encodeURIComponent(v),{redirect:'follow'})
       .then(function(r){return r.json()})
       .then(function(r){
@@ -234,6 +231,55 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$
         }
       })
       .catch(function(){busy=false;st.textContent='No connection. Try again.'});
+  }
+  function showCode(v,msg){
+    signinEmail=v;
+    main.innerHTML='<p>&#128231; A 6-digit code has been sent to your email.</p><p>Please enter the code sent to<br><b>'+v.replace(/[<>&]/g,'')+'</b></p>'
+      +'<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="text-align:center;letter-spacing:8px;font-size:24px;font-weight:700">'
+      +'<button id="otpgo">Verify and open the app</button>'
+      +'<div class="st" id="otpst">'+(msg||'The code expires in 10 minutes.')+'</div>'
+      +'<p class="st"><a href="#" id="otpresend">Resend code</a> &nbsp;·&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
+    var inp=document.getElementById('otp'),ost=document.getElementById('otpst');inp.focus();
+    var verify=function(){
+      var c=(inp.value||'').replace(/\D/g,'');
+      if(c.length!==6){ost.textContent='Enter the 6-digit code from your email.';return}
+      ost.textContent='Verifying...';
+      fetch(API+'?a=otp_verify&code='+encodeURIComponent(code)+'&email='+encodeURIComponent(v)+'&otp='+c+'&d='+encodeURIComponent(devId())+(ns?'&ns='+ns:''),{redirect:'follow'})
+        .then(function(r){return r.json()})
+        .then(function(r){
+          if(r&&r.ok){
+            main.innerHTML='<p>&#9989; Code verified.</p><p class="st" id="bst">Opening the app...</p>';
+            tries=0;poll();
+          }else{
+            ost.textContent=(r&&r.error==='expired')?'This code has expired. Tap Resend code.':(r&&r.error==='locked')?'Too many attempts. Wait a few minutes, then request a new code.':'Incorrect code. Please check your email and try again.';
+            inp.value='';inp.focus();
+          }
+        }).catch(function(){ost.textContent='No connection. Try again.'});
+    };
+    document.getElementById('otpgo').onclick=verify;
+    inp.onkeydown=function(e){if(e.key==='Enter')verify()};
+    document.getElementById('otpresend').onclick=function(e){e.preventDefault();ost.textContent='Sending a new code...';startOtp(v,true)};
+    document.getElementById('otpback').onclick=function(e){e.preventDefault();location.reload()};
+  }
+  function startOtp(v,resend){
+    fetch(API+'?a=otp_start&code='+encodeURIComponent(code)+'&email='+encodeURIComponent(v)+'&d='+encodeURIComponent(devId())+(ns?'&ns='+ns:''),{redirect:'follow'})
+      .then(function(r){return r.json()})
+      .then(function(r){
+        if(r&&r.ok&&r.otp){showCode(v,resend?'A new 6-digit code has been sent to your email. Please enter the code.':'');return}
+        if(r&&r.error==='owner'){busy=false;ownerFlow(v);return}
+        if(r&&r.error==='wait'){showCode(v,'A code was just sent. Please enter it, or wait a minute to resend.');return}
+        /* Server does not support email codes yet: keep the current flow working. */
+        if(!resend){legacyRequest(v);return}
+        var ost=document.getElementById('otpst');if(ost)ost.textContent='Could not resend the code. Try again.';
+      })
+      .catch(function(){if(!resend){legacyRequest(v)}else{var ost=document.getElementById('otpst');if(ost)ost.textContent='No connection. Try again.'}});
+  }
+  var go=function(){
+    var v=(em.value||'').toLowerCase().trim();
+    if(busy)return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid email address.';return}
+    busy=true;st.textContent='Sending your sign-in code...';
+    startOtp(v,false);
   };
   document.getElementById('go').onclick=go;
   em.onkeydown=function(e){if(e.key==='Enter')go()};
