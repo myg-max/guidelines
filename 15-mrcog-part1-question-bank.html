@@ -185,6 +185,9 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 .credit{color:var(--navy)}
 @media (prefers-color-scheme: dark){.credit{color:#c7c9fb}}
 </style>
+
+<style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
+<script>(function(){setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},12000)})()</script>
 </head>
 <body>
 <div class="wrap">
@@ -307,7 +310,7 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 <script src="15-hard.js?v=h1"></script>
 <script>var EMQ_THEMES=[];</script>
 <script src="15-order.js"></script>
-<script src="15-gate.js?v=offline-tip1"></script>
+<script src="15-gate.js?v=prelock1"></script>
 <script src="15-p1-data-interpretation.js?v=2"></script>
 <script>if(QUESTIONS.length>50)QUESTIONS.push.apply(QUESTIONS,P1_ADDITIONS);</script>
 <script src="15-sba-13.js?v=repair1"></script>
