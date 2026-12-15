@@ -18,8 +18,23 @@ button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:12px;p
 .st{font-size:13px;color:#6b7886;min-height:20px;margin-top:10px}
 a.backbtn{display:block;text-align:center;text-decoration:none;font-size:16px;font-weight:700;padding:12px;border-radius:10px;background:#12355B;color:#fff}
 a.backbtn.off{background:#c9d3de;color:#5b6b7b;pointer-events:none}
-.prog{display:block;text-align:left;text-decoration:none;font-size:15px;font-weight:700;padding:13px 14px;border:2px solid #dbe5ee;border-radius:12px;background:#f7fafc;color:#12355B;margin:8px 0}
+.progrow{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+.prog{flex:1;display:flex;align-items:center;gap:11px;text-align:left;text-decoration:none;font-size:15px;font-weight:700;padding:10px 12px;border:2px solid #dbe5ee;border-radius:14px;background:#f7fafc;color:#12355B;margin:0;min-width:0}
+.prog:active{transform:scale(.99)}
+.prog .pt{min-width:0}
 .prog small{display:block;font-size:12px;font-weight:400;color:#6b7886;margin-top:2px}
+.picon{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px rgba(18,53,91,.22)}
+.picon svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.picon svg .f{fill:#fff;stroke:none}
+.vid{flex:0 0 52px;width:52px;border:2px solid #dbe5ee;border-radius:14px;background:#12355B;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;margin:0;font-size:10px;font-weight:700}
+.vid svg{width:20px;height:20px;fill:#fff}
+.vid:active{transform:scale(.97)}
+#vmodal{position:fixed;inset:0;background:rgba(8,20,36,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+#vmodal.open{display:flex}
+#vmodal .vbox{width:100%;max-width:520px}
+#vmodal video{width:100%;max-height:78vh;border-radius:14px;background:#000}
+#vmodal .vtitle{color:#fff;font-weight:700;margin:0 0 10px;text-align:left}
+#vclose{width:auto;padding:10px 18px;margin:12px 0 0;background:#fff;color:#12355B}
 .how{max-width:420px;margin:16px auto 0;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 14px rgba(18,53,91,.1)}
 .how h2{margin:0 0 4px;font-size:16px;color:#12355B;text-align:center}
 .how .tip{font-size:12px;color:#6b7886;text-align:center;margin:0 0 8px}
@@ -218,24 +233,13 @@ function ostart(v,dc){
 }
 
 if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$/.test(code)){
-  var progs=[
-   ['My Guidelines','Clinical guidelines library','/guidelines/'],
-   ['MRCOG Part 1','Questions and Study Notes','/guidelines/15-mrcog-part1-question-bank.html'],
-   ['MRCOG Part 2 Question Bank','SBA and EMQ practice','/guidelines/9-mrcog-question-bank.html'],
-   ['MRCOG Part 3 OSCE and Viva','','/guidelines/25-mrcog-part3-osce-and-viva.html'],
-   ['Saudi Board Question Bank','','/guidelines/17-saudi-board-question-bank.html'],
-   ['My O&G Calculators','','/guidelines/14-og-calculators.html'],
-   ['My O&G Investigations','','/guidelines/22-og-investigations.html'],
-   ['My O&G Decisions','','/guidelines/23-og-decisions.html'],
-   ['My O&G Drugs','','/guidelines/1-pregnancy-breastfeeding-drug-reference.html'],
-   ['My Algorithms & Flowcharts','','/guidelines/21-algorithms-flowcharts.html'],
-   ['My Gynaecological Cancer Staging','','/guidelines/8-gynaecological-cancer-staging.html'],
-   ['My O&G Emergencies','','/guidelines/14-obstetric-emergency-algorithms.html'],
-   ['My Case Log','','/guidelines/19-case-log.html'],
-   ['My UKMEC Condition Checker','','/guidelines/20-ukmec-condition-checker.html'],
-   ['My Labour Room','','/guidelines/24-my-labour-room.html']
-  ];
-  main.innerHTML='<p><b>Choose your program to sign in:</b></p>'+progs.map(function(x){return '<a class="prog" href="'+x[2]+'">'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</a>'}).join('');
+  var progs=[["My Guidelines", "Clinical guidelines library", "/guidelines/", "#0e8f86,#146c60", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 4h13a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2z\"/><path d=\"M5 18a2 2 0 0 1 2-2h13\"/><path d=\"m9.5 10 2 2 3.5-4\"/></svg>", "https://myg-max.github.io/promo/my-guidelines.mp4"], ["MRCOG Part 1", "Questions and Study Notes", "/guidelines/15-mrcog-part1-question-bank.html", "#2563eb,#1e40af", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M10 8.2c.4-1 1.2-1.5 2.2-1.5 1.3 0 2.3.9 2.3 2 0 1.7-2.3 1.9-2.3 3.6\"/><circle class=\"f\" cx=\"12.2\" cy=\"16.6\" r=\"1.1\"/></svg>", "https://myg-max.github.io/promo/part1-bank.mp4"], ["MRCOG Part 2 Question Bank", "SBA and EMQ practice", "/guidelines/9-mrcog-question-bank.html", "#7c3aed,#5b21b6", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M8 9h8M8 13h5\"/><path d=\"m15.5 15.5 2 2 3-3.5\"/></svg>", "https://myg-max.github.io/promo/part2-bank.mp4"], ["MRCOG Part 3 OSCE and Viva", "", "/guidelines/25-mrcog-part3-osce-and-viva.html", "#db2777,#9d174d", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 20c.7-3.2 2.8-4.8 5.5-4.8S13.8 16.8 14.5 20\"/><path d=\"M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 15.4c1.6.7 2.6 2.2 3 4.6\"/></svg>", "https://myg-max.github.io/promo/part3-osce-viva.mp4"], ["Saudi Board Question Bank", "", "/guidelines/17-saudi-board-question-bank.html", "#059669,#065f46", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/><path d=\"M8.5 12h7M12 8.5v7\"/></svg>", "https://myg-max.github.io/promo/saudi-board.mp4"], ["My O&G Calculators", "", "/guidelines/14-og-calculators.html", "#ea580c,#c2410c", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"3.5\" width=\"12\" height=\"17\" rx=\"2\"/><path d=\"M9 7.5h6\"/><path d=\"M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01\"/></svg>", "https://myg-max.github.io/promo/obstetrics-calculators-v4.mp4"], ["My O&G Investigations", "", "/guidelines/22-og-investigations.html", "#0891b2,#155e75", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 3.5h4M11 3.5v5l-4.6 8.2A2.4 2.4 0 0 0 8.5 20.5h7a2.4 2.4 0 0 0 2.1-3.8L13 8.5v-5\"/><path d=\"M8.2 14.5h7.6\"/><circle class=\"f\" cx=\"11\" cy=\"17.3\" r=\"1\"/></svg>", "https://myg-max.github.io/promo/og-investigations.mp4"], ["My O&G Decisions", "", "/guidelines/23-og-decisions.html", "#4f46e5,#3730a3", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"5\" r=\"2.4\"/><circle cx=\"6\" cy=\"19\" r=\"2.4\"/><circle cx=\"18\" cy=\"12\" r=\"2.4\"/><path d=\"M8.2 6.2 15.7 11M8.2 17.8 15.7 13\"/></svg>", "https://myg-max.github.io/promo/og-decisions.mp4"], ["My O&G Drugs", "", "/guidelines/1-pregnancy-breastfeeding-drug-reference.html", "#e11d48,#9f1239", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m10.5 4.5 9 9a4.24 4.24 0 0 1-6 6l-9-9a4.24 4.24 0 0 1 6-6z\"/><path d=\"m8.5 8.5 7 7\"/></svg>", "https://myg-max.github.io/promo/drugs-pbf.mp4"], ["My Algorithms & Flowcharts", "", "/guidelines/21-algorithms-flowcharts.html", "#0d9488,#115e59", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"3\" width=\"8\" height=\"5\" rx=\"1.5\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\" rx=\"1.5\"/><rect x=\"14\" y=\"16\" width=\"7\" height=\"5\" rx=\"1.5\"/><path d=\"M12 8v4M6.5 16v-2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v2\"/></svg>", "https://myg-max.github.io/promo/algorithms-flowcharts.mp4"], ["My Gynaecological Cancer Staging", "", "/guidelines/8-gynaecological-cancer-staging.html", "#9333ea,#6b21a8", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.8\"/><circle class=\"f\" cx=\"12\" cy=\"12\" r=\"1.4\"/></svg>", "https://myg-max.github.io/promo/cancer-staging.mp4"], ["My O&G Emergencies", "", "/guidelines/14-obstetric-emergency-algorithms.html", "#dc2626,#991b1b", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h4l2.2-5 3.4 10 2.4-5H21\"/></svg>", "https://myg-max.github.io/promo/emergencies.mp4"], ["My Case Log", "", "/guidelines/19-case-log.html", "#475569,#334155", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"4.5\" width=\"12\" height=\"16.5\" rx=\"2\"/><path d=\"M9.5 4.5a2.5 2.5 0 0 1 5 0\"/><path d=\"M9.5 11h5M9.5 15h5\"/></svg>", "https://myg-max.github.io/promo/case-log.mp4"], ["My UKMEC Condition Checker", "", "/guidelines/20-ukmec-condition-checker.html", "#65a30d,#3f6212", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/><path d=\"m9 12 2.2 2.2L15.5 10\"/></svg>", "https://myg-max.github.io/promo/ukmec-condition-checker.mp4"], ["My Labour Room", "", "/guidelines/24-my-labour-room.html", "#d97706,#92400e", "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.6 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z\"/><path d=\"M6.5 12h3l1.2-2.4 1.8 4 1.2-1.6h3.8\"/></svg>", "https://myg-max.github.io/promo/labour-room.mp4"]];
+  main.innerHTML='<p><b>Choose your program to sign in:</b></p><p class="st">Tap a program to sign in, or tap Video to watch its intro.</p>'+progs.map(function(x){return '<div class="progrow"><a class="prog" href="'+x[2]+'"><span class="picon" style="background:linear-gradient(135deg,'+x[3]+')">'+x[4]+'</span><span class="pt">'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span></a><button type="button" class="vid" data-v="'+x[5]+'" data-t="'+x[0]+'" aria-label="Watch intro video: '+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Video</button></div>'}).join('');
+  var vm=document.getElementById('vmodal'),vp=document.getElementById('vplayer'),vt=document.getElementById('vtitle');
+  function closeV(){vp.pause();vp.removeAttribute('src');vp.load();vm.classList.remove('open')}
+  main.querySelectorAll('.vid').forEach(function(b){b.addEventListener('click',function(){vt.textContent=b.getAttribute('data-t');vp.src=b.getAttribute('data-v');vm.classList.add('open');vp.play().catch(function(){})})});
+  document.getElementById('vclose').addEventListener('click',closeV);
+  vm.addEventListener('click',function(e){if(e.target===vm)closeV()});
 }else{
   em.focus();
   function legacyRequest(v){
@@ -307,5 +311,6 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!/^[A-Za-z0-9_-]{22,64}$
 }
 </script>
 <script src="/guidelines/gl-brand.js?v=br10" async></script>
+<div id="vmodal" role="dialog" aria-modal="true"><div class="vbox"><p class="vtitle" id="vtitle"></p><video id="vplayer" controls playsinline></video><button id="vclose" type="button">Close</button></div></div>
 </body>
 </html>
