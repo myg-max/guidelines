@@ -257,7 +257,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   var legacyPaused=!!ns&&codeApp==='tg_'+ns;
   var legacyHelp='Select Contact us above for help.';
   if(legacyPaused){
-    em.previousElementSibling.textContent='New sign-up is temporarily paused. Sign-in emails are not available for this program right now.';
+    em.previousElementSibling.textContent='We’re improving sign-in for this program. New sign-up will reopen when the update is ready.';
     document.getElementById('go').textContent='Check access';
     st.textContent='Already signed in? Keep using your current session in the program. '+legacyHelp;
   }
@@ -342,7 +342,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
           main.innerHTML='<p>&#9989; Checking access for<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p class="st" id="bst">This page updates by itself in a few seconds.</p>';
           poll();
         }else{
-          if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent=legacyPaused?'We could not finish checking access. '+legacyHelp:'Something went wrong. Try again.';
+          if(r&&r.error==='owner'){ownerFlow(v);return}busy=false;st.textContent=legacyPaused?'Need help getting in? Select Contact us above.':'Something went wrong. Try again.';
         }
       })
       .catch(function(){busy=false;st.textContent='No connection. Try again.'});
@@ -374,7 +374,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
         if(r&&r.error==='wait'){showCode(v,'A sign-in link was just sent. Please open it, or wait a minute to resend.');return}
         /* Keep the current login fallback working. */
         if(!resend){legacyRequest(v);return}
-        var ost=document.getElementById('otpst');if(ost)ost.textContent=legacyPaused?'We could not finish checking access. '+legacyHelp:'Could not resend the link. Try again.';
+        var ost=document.getElementById('otpst');if(ost)ost.textContent=legacyPaused?'Need help getting in? Select Contact us above.':'Could not resend the link. Try again.';
       })
       .catch(function(){if(!resend){legacyRequest(v)}else{var ost=document.getElementById('otpst');if(ost)ost.textContent='No connection. Try again.'}});
   }
