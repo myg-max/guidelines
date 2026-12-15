@@ -252,7 +252,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     return fetch(API,{method:'POST',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   var challenge='';
   var codeApp=handoffApp();
-  var interimCodeProgram=ns==='p1'&&codeApp==='p1'?'Part 1':!ns&&codeApp==='gl'?'My Guidelines':'';
+  var interimCodeProgram=ns==='p1'&&codeApp==='p1'?'Part 1':ns==='qb'&&codeApp==='qb'?'Part 2':!ns&&codeApp==='gl'?'My Guidelines':'';
   var interimCode=!!interimCodeProgram;
   if(interimCode)st.textContent=interimCodeProgram+' currently signs in with a 6-digit email code. Enter the code on this page to continue.';
   function watchTok(){
