@@ -251,6 +251,8 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   function postOtp(o){o.code=code;o.d=urlDev||devId();if(ns)o.ns=ns;
     return fetch(API,{method:'POST',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
   var challenge='';
+  var p1InterimCode=ns==='p1'&&handoffApp()==='p1';
+  if(p1InterimCode)st.textContent='Part 1 currently signs in with a 6-digit email code. Enter the code on this page to continue.';
   function watchTok(){
     if(handoffStopped)return;
     if(lsg(appPfx+'_tok')&&!lsg(appPfx+'_out')){stopHandoff();var t=document.getElementById('bst');if(t)t.textContent='Opening the app\u2026';location.replace(back);return}
@@ -260,6 +262,35 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     main.innerHTML='<p>&#9989; Sign-in link opened.</p><p class="st" id="bst">Finishing sign-in. The app opens in the original tab by itself.</p>';
     startHandoffTimer(document.getElementById('bst'));
     watchTok();
+  }
+  function otpDonePart1Code(v){
+    main.innerHTML='<p>Code verified.</p><p class="st" id="bst">Return to the Part 1 tab to continue.</p>';
+    startHandoffTimer(document.getElementById('bst'));watchTok();
+  }
+  function otpShowPart1Code(v,msg,meta){
+    signinEmail=v;
+    main.innerHTML='<p>&#128231; Check your email for a 6-digit sign-in code at<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>Enter the code below. If you don’t see the email in your inbox, check Spam.</p>'
+      +'<input id="otp" aria-label="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="text-align:center;letter-spacing:2px;font-size:24px;font-weight:700">'
+      +'<button id="otpgo">Verify code</button>'
+      +'<div class="st" id="otpst">'+(msg||'The code expires in '+Math.max(1,Math.round((meta&&meta.expiresIn||600)/60))+' minutes.')+'</div>'
+      +'<p class="st"><a href="#" id="otpresend">Resend code</a> &nbsp;\u00b7&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
+    var inp=document.getElementById('otp'),ost=document.getElementById('otpst');inp.focus();
+    var verify=function(){
+      var c=(inp.value||'').replace(/\D/g,'');
+      if(c.length!==6){ost.textContent='Enter the 6-digit code from your email.';return}
+      ost.textContent='Verifying...';
+      postOtp({a:'otp_verify',challengeId:challenge,otp:c})
+        .then(function(r){
+          if(r&&r.ok){otpDonePart1Code(v);return}
+          var e=r&&r.error;
+          ost.textContent=e==='bad'?'Incorrect code. Please check your email and try again.':e==='expired'?'This code has expired. Tap Resend code.':e==='locked'?'Too many attempts. Wait a few minutes, then request a new code.':e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not verify the code. Try again.';
+          if(e==='bad'||e==='expired'){inp.value='';inp.focus()}
+        }).catch(function(){ost.textContent='No connection. Try again.'});
+    };
+    document.getElementById('otpgo').onclick=verify;
+    inp.onkeydown=function(e){if(e.key==='Enter')verify()};
+    document.getElementById('otpresend').onclick=function(e){e.preventDefault();ost.textContent='Sending a new code...';otpStart(v,true)};
+    document.getElementById('otpback').onclick=function(e){e.preventDefault();location.reload()};
   }
   function otpShow(v,msg,meta){
     signinEmail=v;
@@ -276,12 +307,17 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     postOtp({a:'otp_start',email:v})
       .then(function(r){
         if(r&&r.ok&&r.otp&&r.challengeId){challenge=r.challengeId;
+          if(p1InterimCode){
+            var seconds=+r.resendAfter||0;
+            otpShowPart1Code(v,resend&&seconds>5?'Please wait about '+seconds+' seconds before requesting another code.':'',r);
+            return;
+          }
           if(resend){var ra=+r.resendAfter||0;otpShow(v,ra>5?'A link was sent less than a minute ago. You can ask for a new one in about '+ra+' seconds.':'If this email can sign in, a new sign-in link is on its way.',r)}
           else otpShow(v,'',r);
           return}
         if(r&&r.error==='owner'){busy=false;ownerFlow(v);return}
         var e=r&&r.error;
-        if(resend){var ost=document.getElementById('otpst');if(ost)ost.textContent=e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not resend the link. Try again.';return}
+        if(resend){var ost=document.getElementById('otpst');if(ost)ost.textContent=e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':(p1InterimCode?'Could not resend the code. Try again.':'Could not resend the link. Try again.');return}
         busy=false;
         st.textContent=e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':e==='locked'?'This sign-in is locked. Wait a few minutes, then try again.':'Email sign-in is not available right now. Try again later, or use Contact us above.';
       })
@@ -329,7 +365,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     var v=(em.value||'').toLowerCase().trim();
     if(busy)return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){st.textContent='Enter a valid email address.';return}
-    busy=true;st.textContent='Sending your sign-in link...';
+    busy=true;st.textContent=p1InterimCode?'Requesting your sign-in code...':'Sending your sign-in link...';
     (newFlow?otpStart:startOtp)(v,false);
   };
   document.getElementById('go').onclick=go;
