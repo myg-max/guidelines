@@ -8,7 +8,8 @@
 var MAN=window.FLOW_MANIFEST||[];
 if(!MAN.length)return;
 var BASE='/guidelines/flow/release/';
-function chartFile(slug){return BASE+slug+(slug==='ovarian-cyst'?'-gtg34-2025.svg':'.png');}
+function chartFile(e){if(e&&typeof e==='object')return e.img?BASE+e.img:chartFile(e);return BASE+e+(e==='ovarian-cyst'?'-gtg34-2025.svg':'.png');}
+function chartAlt(e){return esc(e.alt||e.title)}
 var path=location.pathname;
 var SURF=/^\/guidelines(?:\/|\/index\.html)?$/.test(path)?'guidelines':path==='/guidelines/9-mrcog-question-bank.html'?'part2':path==='/guidelines/21-algorithms-flowcharts.html'?'algorithms':null;
 if(!SURF)return;
@@ -120,7 +121,7 @@ View.prototype.renderList=function(){
  else{h+='<div class="fc-grid">';items.forEach(function(e){
   h+='<div class="fc-card" data-fcopen="'+e.slug+'" role="button" tabindex="0">'
   +'<button type="button" class="fc-fst'+(isFav(e.slug)?' on':'')+'" data-fcfav="'+e.slug+'" aria-label="Favourite">★</button>'
-  +'<img class="fc-thumb" loading="lazy" src="'+chartFile(e.slug)+'" alt="'+esc(e.title)+'">'
+  +'<img class="fc-thumb" loading="lazy" src="'+chartFile(e)+'" alt="'+chartAlt(e)+'">'
   +'<div class="fc-t">'+esc(e.title)+'</div>'+self.chip(e)+'</div>'});h+='</div>'}
  h+='<div class="fc-embed-note">Educational companions to the guidelines - always confirm details against the source guideline and local protocols.</div>';
  if(this.back)this.back.style.display='none';if(this.opts.inline&&this.hdTitle)this.hdTitle.style.display='none';this.bd.innerHTML=h;this.bd.scrollTop=this.listScroll;
@@ -133,7 +134,7 @@ View.prototype.renderDetail=function(restoreScroll){
  var fav=isFav(e.slug);
  var src=e.source_urls&&e.source_urls[0];
  var h='<div class="fc-zoom-controls"><button type="button" class="fc-zoom-btn" aria-pressed="false">Enlarge chart</button><span class="fc-zoom-hint" hidden>Swipe inside the chart to see the rest.</span></div>'
- +'<div class="fc-dimgw"><img class="fc-dimg" src="'+chartFile(e.slug)+'" alt="'+esc(e.title)+'"></div>'
+ +'<div class="fc-dimgw"><img class="fc-dimg" src="'+chartFile(e)+'" alt="'+chartAlt(e)+'"></div>'
  +'<div class="fc-dt">'+esc(e.title)+' '+this.chip(e)+'</div>'
  +'<div class="fc-ds">'+esc(e.subtitle)+' · '+esc(e.guideline_title)+'</div>'
  +'<div class="fc-src">'+esc(e.source_line)+(src?' · <a href="'+esc(src)+'" target="_blank" rel="noopener">Open the source guideline</a>':'')+'</div>';
@@ -262,7 +263,7 @@ function decorate(){
    var w=document.createElement('div');w.className='sw';
    es.forEach(function(e){
     var b=document.createElement('button');b.type='button';b.className='fc-inline';b.setAttribute('data-flow',e.slug);
-    b.innerHTML='<img loading="lazy" src="'+chartFile(e.slug)+'" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - tap for full size</span>';
+    b.innerHTML='<img loading="lazy" src="'+chartFile(e)+'" alt="'+esc(e.title)+'"><span class="fc-icap">'+esc(e.title)+' - tap for full size</span>';
     w.appendChild(b);
    });
    d.appendChild(w);panelAction(row,d,sm.textContent);
