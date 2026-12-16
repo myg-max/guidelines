@@ -70,6 +70,7 @@ function showSignIn(note){
   $('#gr').onclick=function(){showSignIn()};};
  var poll=function(){
   if(done)return;
+  vnote();
   if(LS.gl_tok){done=true;clearTimeout(pollT);showChecking();checkMe();return}
   tries++;
   if(!redeeming){redeeming=true;
@@ -88,7 +89,10 @@ function showSignIn(note){
   }).catch(function(){});
   if(!done){if(tries>120){var s=$('#gss');if(s)s.textContent='Still waiting. Submit the sign-in page, then come back.';tries=60}pollT=setTimeout(poll,2500)}
  };
- pollT=setTimeout(poll,3000);
+  var vkey='gl_verified',vflag=function(){try{return +LS[vkey]||0}catch(e){return 0}},vnote=function(){try{var vf=vflag();if(vf&&Date.now()-vf<600000){var s=document.getElementById('gss');if(s)s.textContent='Finishing sign-in\u2026'}}catch(e){}};
+ document.addEventListener('visibilitychange',function(){if(!done&&document.visibilityState==='visible'){vnote();poll()}});
+ window.addEventListener('focus',function(){if(!done){vnote();poll()}});
+pollT=setTimeout(poll,3000);
  openF();
 }
 function showExpired(email){

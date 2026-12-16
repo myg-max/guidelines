@@ -267,12 +267,12 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     if(lsg(appPfx+'_tok')&&!lsg(appPfx+'_out')){stopHandoff();var t=document.getElementById('bst');if(t)t.textContent='Opening the app\u2026';location.replace(back);return}
     setTimeout(watchTok,1000);
   }
-  function otpDone(v){
+  function otpDone(v){try{lss(appPfx+'_verified',String(Date.now()))}catch(e){}
     main.innerHTML='<p>&#9989; Sign-in link opened.</p><p class="st" id="bst">Finishing sign-in. The app opens in the original tab by itself.</p>';
     startHandoffTimer(document.getElementById('bst'));
     watchTok();
   }
-  function otpDoneInterimCode(v){
+  function otpDoneInterimCode(v){try{lss(appPfx+'_verified',String(Date.now()))}catch(e){}
     main.innerHTML='<p>Code verified.</p><p class="st" id="bst">Return to the '+interimCodeProgram+' tab to continue.</p>';
     startHandoffTimer(document.getElementById('bst'));watchTok();
   }
@@ -399,14 +399,16 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   var lb=document.getElementById('linkgo'),lst=document.getElementById('linkst');
   lb.onclick=function(){
     lb.disabled=true;lst.textContent='Verifying...';
+    var vt=setTimeout(function(){lst.textContent='Sign-in completed. Return to the app tab; if it does not open in a few seconds, request a new link.'},20000);
     postOtp({a:'otp_verify',challengeId:linkCid,otp:linkOtp})
       .then(function(r){
+        clearTimeout(vt);
         if(r&&r.ok){otpDone('');return}
         var e=r&&r.error;
         lst.textContent=e==='bad'?'This link is no longer valid. Request a new one from the program sign-in page.':e==='expired'?'This link has expired. Request a new one from the program sign-in page.':e==='locked'?'Too many attempts. Request a new link from the program sign-in page.':e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not complete sign-in. Try again.';
         lb.disabled=false;
       })
-      .catch(function(){lst.textContent='No connection. Try again.';lb.disabled=false});
+      .catch(function(){clearTimeout(vt);lst.textContent='No connection. Try again.';lb.disabled=false});
   };
 })();
 
