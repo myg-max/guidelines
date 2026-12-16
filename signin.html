@@ -389,6 +389,27 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   em.onkeydown=function(e){if(e.key==='Enter')go()};
 }
 
+/* Sign-in link landing: show a confirmation and verify only on tap, so mail-scanner prefetch cannot burn the single-use code. */
+(function(){
+  var qp=new URLSearchParams(location.search);
+  var linkCid=qp.get('challengeId')||'', linkOtp=qp.get('otp')||'';
+  if(!/^[0-9a-f]{64}$/.test(linkCid)||!/^[0-9]{6}$/.test(linkOtp))return;
+  var lm=document.getElementById('main');if(!lm)return;
+  lm.innerHTML='<p>&#128231; Sign-in link</p><p>Tap the button to finish signing in on this device.</p><button id="linkgo">Tap to sign in</button><div class="st" id="linkst"></div>';
+  var lb=document.getElementById('linkgo'),lst=document.getElementById('linkst');
+  lb.onclick=function(){
+    lb.disabled=true;lst.textContent='Verifying...';
+    postOtp({a:'otp_verify',challengeId:linkCid,otp:linkOtp})
+      .then(function(r){
+        if(r&&r.ok){otpDone('');return}
+        var e=r&&r.error;
+        lst.textContent=e==='bad'?'This link is no longer valid. Request a new one from the program sign-in page.':e==='expired'?'This link has expired. Request a new one from the program sign-in page.':e==='locked'?'Too many attempts. Request a new link from the program sign-in page.':e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not complete sign-in. Try again.';
+        lb.disabled=false;
+      })
+      .catch(function(){lst.textContent='No connection. Try again.';lb.disabled=false});
+  };
+})();
+
 </script>
 <script src="/guidelines/gl-brand.js?v=br11" async></script>
 <div id="vmodal" role="dialog" aria-modal="true"><div class="vbox"><p class="vtitle" id="vtitle"></p><video id="vplayer" controls playsinline></video><button id="vclose" type="button">Close</button></div></div>
