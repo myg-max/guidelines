@@ -26,6 +26,13 @@ var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;width:100%;max
  +'#tnbox .tnrowt.open{display:block;overflow:visible}'
  +'#tnbox .btnrow{display:flex;gap:8px;margin:8px 0 0}'
  +'#tnbox .btnrow button{flex:1;margin:0!important;min-height:40px;padding:8px 10px;font-size:13px}'
+ +'#tnbox .tnrow.tn-compact{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:4px;padding:0;margin:0}'
+ +'#tnbox .tnrow.tn-compact:not(:first-child){border-top-width:1px}'
+ +'#tnbox .tn-compact button{display:flex;align-items:center;min-height:36px;margin:0;padding:4px 5px;border:0;border-radius:6px;background:transparent;color:inherit;font:650 12.5px/1.3 system-ui;text-align:left}'
+ +'#tnbox .tn-compact button.tn-slim-open{justify-content:space-between;gap:5px;width:100%;overflow-wrap:break-word;background:transparent;border:0;color:inherit;font-weight:550}'
+ +'#tnbox .tn-compact .tn-slim-open span:last-child{flex:none;font-size:17px;line-height:1}'
+ +'#tnbox .tn-compact .tn-slim-dismiss{justify-content:center;width:32px;font-size:19px;line-height:1}'
+ +'#tnbox .tn-compact button:hover,#tnbox .tn-compact button:focus-visible{background:rgba(234,88,12,.12)}'
  +'#tnbox .tnpn a{display:block;margin:8px 0 0!important;padding:9px 14px!important;min-height:40px!important;font-size:13px!important}'
 +'@keyframes tnglow{0%,100%{box-shadow:0 2px 8px 0 rgba(255,90,0,.45);filter:brightness(1)}50%{box-shadow:0 3px 20px 5px rgba(255,100,0,.95);filter:brightness(1.12)}}'
 +'@media (prefers-reduced-motion:reduce){#tnbox .tnbtn{animation:none;box-shadow:0 3px 16px 4px rgba(255,100,0,.8)}}'
@@ -45,7 +52,11 @@ function show(){
   if(seen===TN.id)return;
   items.push({TN:TN,key:key});
  });
- if(!['1-pregnancy-breastfeeding-drug-reference.html','14-og-calculators.html','5-shock-index-blood-loss-calculator.html','2-vte-risk-calculator-pregnancy.html','signin.html'].includes(app)){var mk='tno_'+app+'_calc-merger-dec26',mse='';try{mse=localStorage.getItem(mk)||''}catch(e){}if(mse!=='calc-merger-dec26')items.unshift({TN:{id:'calc-merger-dec26',verbatim:1,text:"New ✨ Three tools are now one: My O&G Calculators\nDue date, Bishop Score, Anti-D, APGAR, VTE risk and Shock Index & Blood Loss, all in one place.\nTry every feature free for 2 days, even if you already have access to another app. Request access now.",href:'/guidelines/14-og-calculators.html',hrefText:'Request access now'},key:mk});}
+ // Hide only the calculator-merger announcement on the My Guidelines home page.
+ if(app!=='index.html'&&!['1-pregnancy-breastfeeding-drug-reference.html','14-og-calculators.html','5-shock-index-blood-loss-calculator.html','2-vte-risk-calculator-pregnancy.html','signin.html'].includes(app)){var mk='tno_'+app+'_calc-merger-dec26',mse='';try{mse=localStorage.getItem(mk)||''}catch(e){}if(mse!=='calc-merger-dec26')items.unshift({TN:{id:'calc-merger-dec26',verbatim:1,text:"New ✨ Three tools are now one: My O&G Calculators\nDue date, Bishop Score, Anti-D, APGAR, VTE risk and Shock Index & Blood Loss, all in one place.\nTry every feature free for 2 days, even if you already have access to another app. Request access now.",href:'/guidelines/14-og-calculators.html',hrefText:'Request access now'},key:mk});}
+ function addTopicNotice(TN){var key='tno_'+app+'_'+TN.id,seen='';try{seen=localStorage.getItem(key)||''}catch(e){}if(seen!==TN.id)items.unshift({TN:TN,key:key,compact:true});}
+ if(app==='index.html'&&window.SIP58_REVIEW)addTopicNotice({id:'sip58-2026-update-1',go:{x:'guideline-topic',tab:'sip',key:'sip|SIP 58'},text:'New: Updated Key points for RCOG SIP 58 (2026 second edition).'});
+ if(app==='index.html'&&window.ESC25)addTopicNotice({id:'esc25-pregnancy-new-1',go:{x:'guideline-topic',tab:'esc',key:'esc|ESC 2025'},text:'New: ESC 2025 cardiovascular disease in pregnancy.'});
  if(!items.length)return;
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
@@ -66,7 +77,15 @@ function show(){
  }
  items.slice().forEach(function(it){
   var TN=it.TN;
-  var row=document.createElement('div');row.className='tnrow';
+  var row=document.createElement('div');row.className='tnrow'+(it.compact?' tn-compact':'');
+  if(it.compact){
+   var op=document.createElement('button');op.type='button';op.className='tngo tn-slim-open';op.title='Go to this topic';op.setAttribute('aria-label','Open topic: '+TN.text);
+   var copy=document.createElement('span');copy.dir='auto';copy.textContent=TN.text;
+   var arrow=document.createElement('span');arrow.textContent='›';arrow.setAttribute('aria-hidden','true');op.appendChild(copy);op.appendChild(arrow);op.onclick=function(){goAct(TN.go)};
+   var dismiss=document.createElement('button');dismiss.type='button';dismiss.className='tn-slim-dismiss';dismiss.title='Dismiss notice';dismiss.setAttribute('aria-label','Dismiss notice: '+TN.text);
+   var cross=document.createElement('span');cross.textContent='×';cross.setAttribute('aria-hidden','true');dismiss.appendChild(cross);dismiss.onclick=function(){done(it,row)};
+   row.appendChild(op);row.appendChild(dismiss);p.appendChild(row);return;
+  }
   var raw=TN.text,pre=/^(Tip|New):\s*/i.test(raw)?'':'New: ';
   var t=document.createElement('div');t.dir='auto';t.className='tnrowt';t.title='Tap to read in full';t.onclick=function(){t.classList.toggle('open')};
   var tx=pre+raw;t.textContent=TN.verbatim?raw:tx.charAt(0).toUpperCase()+tx.slice(1);if(TN.verbatim)t.style.whiteSpace='pre-line';row.appendChild(t);
@@ -87,6 +106,15 @@ function show(){
  document.body.insertBefore(d,document.body.firstChild);
 }
 function goAct(g){try{
+ if(g.x==='guideline-topic'){
+  if(document.getElementById('gl-prelock')||document.getElementById('glgate'))return;
+  var tabs=document.getElementById('tabs'),t=tabs&&Array.from(tabs.querySelectorAll('[data-t]')).find(function(el){return el.dataset.t===g.tab});
+  if(!t)return;
+  var b=document.querySelector('#tnbox .tnbtn[aria-expanded="true"]');if(b)b.click();
+  t.click();var a=document.getElementById('i-'+encodeURIComponent(g.key));
+  if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}
+  return;
+ }
  if(g.x==='open'&&g.url){location.href=g.url;return}
  if(g.x==='jump'&&window.xjump){window.xjump(g.key);return}
  var el=document.querySelector(g.sel);if(!el)return;
