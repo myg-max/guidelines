@@ -4,7 +4,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Algorithms &amp; Flowcharts temporarily unavailable</title>
-<style>body{margin:0;background:#f4f9f8;font:16px/1.5 system-ui;color:#192d2a}main{box-sizing:border-box;max-width:28rem;margin:4rem auto;background:#fff;padding:1.6rem;border:1px solid #d2e7e2;border-radius:1.25rem}h1{font-size:1.7rem;line-height:1.25}@media(max-width:32rem){main{margin:2rem 1rem}}</style>
-<main><h1>Algorithms &amp; Flowcharts</h1><p>Sign-in is temporarily unavailable. Your existing access has not been changed. Please check back later.</p></main>
+<title>Open Algorithms &amp; Flowcharts</title>
+<style>body{margin:0;background:#f4f9f8;font:16px/1.5 system-ui;color:#192d2a}main{box-sizing:border-box;max-width:28rem;margin:4rem auto;background:#fff;padding:1.6rem;border:1px solid #d2e7e2;border-radius:1.25rem}h1{font-size:1.7rem;line-height:1.25}a{display:inline-block;color:#fff;background:#125650;text-decoration:none;border-radius:.5rem;padding:.7rem 1rem}@media(max-width:32rem){main{margin:2rem 1rem}}</style>
+<main><h1>Algorithms &amp; Flowcharts</h1><p>Continue to the new sign-in. Use the Google account that already has access.</p><a rel="noreferrer" id="continue" href="https://algorithms-gate.myg-programs.workers.dev/">Continue to sign in</a></main>
+<script>
+const oldLink=location.hash;
+if(/^#\/a\/([0-9]{1,4})$/.test(oldLink)) document.getElementById('continue').hash=oldLink;
+</script>
+<script>
+const legacy=location.hash.match(/^#algorithms-known-browser=([a-f0-9]{64})$/);
+const work='https://algorithms-gate.myg-programs.workers.dev';
+if(legacy&&window.opener){
+ const nonce=legacy[1],target=window.opener,par=document.querySelector('main p'),cta=document.querySelector('#continue');
+ cta.hidden=true;par.textContent='Checking whether this browser is already registered. No settings are changed.';
+ let used=false;
+ addEventListener('message',async e=>{
+  if(used||e.source!==target||e.origin!==work||e.data?.kind!=='algorithms-proof-request'||e.data.nonce!==nonce)return;
+  used=true;let proof=null;
+  try{const stored=localStorage.getItem('gl_dev');if(/^[A-Za-z0-9_-]{12,256}$/.test(stored||'')){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('algo-legacy-device-v1\u0000'+stored));proof=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}}catch{}
+  target.postMessage({kind:'algorithms-proof-result',nonce,proof},work);
+ });
+ target.postMessage({kind:'algorithms-proof-ready',nonce},work);
+}
+</script>
 </html>
