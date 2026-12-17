@@ -1,16 +1,19 @@
-/* Guideline in 60 seconds: banner on My Guidelines. Add a new card at the END of L (id, guideline, title, n = number of points, img); the cards cycle in list order by the viewer’s local calendar date. */
+/* Guideline in 60 seconds: banner on My Guidelines. Dated releases win: D lists (first Kuwait calendar day, card id); the latest entry whose day is today or past is shown. With no dated entry due, the cards in L cycle in list order by Kuwait calendar date. */
 (function(){
 var L=[{id:'g60-001',gl:'GTG 57',title:'Reduced Fetal Movements',n:5,img:'g60-001-gtg57.png',v:2},{id:'g60-002',gl:'GTG 63',title:'Antepartum Haemorrhage',n:6,img:'g60-002-gtg63.png',v:5},{id:'g60-003',gl:'NICE NG235 + WHO 2025',title:'Postpartum Haemorrhage',n:6,img:'g60-003-ng235.png',v:1}];
+var R={'g60-004':{id:'g60-004',gl:'NICE NG207',title:'Induction from 41 Weeks',n:5,img:'g60-004-ng207.png',v:1}};
+var D=[{day:Date.UTC(2026,11,17)/86400000,id:'g60-004'}];
 var KEY='gl_g60_closed_day',m=document.getElementById('list');if(!L.length||!m||!m.parentNode)return;
 var DAY=86400000,START=Date.UTC(2026,11,10)/DAY;
 var renderedDay=null,banner=null,dismissed=null;
-function localDay(){var t=new Date();return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY}
+function localDay(){var t=new Date(Date.now()+10800000);return Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())/DAY}
+function pick(day){for(var k=D.length-1;k>=0;k--)if(D[k].day<=day)return R[D[k].id];var i=((day-START)%L.length+L.length)%L.length;return L[i]}
 var st=document.createElement('style');st.textContent='.g60{display:flex;gap:12px;align-items:center;margin:10px 12px 4px;padding:10px 12px 10px 10px;background:#fff;border-radius:14px;box-shadow:0 1px 4px #0003;border-left:5px solid #0e9488;color:#1c2733;position:relative}.g60 img{width:56px;height:70px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid #d5dde6;flex:none}.g60 .k{font:800 10.5px system-ui,sans-serif;letter-spacing:.1em;color:#0e9488}.g60 .t{font:700 15.5px/1.25 system-ui,sans-serif;margin:2px 0}.g60 .s{font:12.5px system-ui,sans-serif;color:#5d6f84}.g60 .b{flex:none;font:700 12.5px system-ui,sans-serif;color:#fff;background:#12355B;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}.g60 .x{position:absolute;top:2px;right:6px;border:0;background:none;color:#8a98a8;font-size:18px;cursor:pointer;line-height:1}.g60o{position:fixed;inset:0;background:#000c;z-index:99999;display:flex;align-items:center;justify-content:center;padding:10px}.g60o img{max-width:100%;max-height:100%;border-radius:10px}';
 document.head.appendChild(st);
 function renderDaily(){
  var day=localDay();if(day===renderedDay)return;
  renderedDay=day;if(banner){banner.remove();banner=null}
- var i=((day-START)%L.length+L.length)%L.length,c=L[i];
+ var c=pick(day);
  var token=String(day);if(dismissed===token)return;
  try{if(localStorage.getItem(KEY)===token)return}catch(e){}
 var d=document.createElement('div');d.className='g60';
