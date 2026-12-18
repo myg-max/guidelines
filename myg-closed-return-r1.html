@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title></title><script>
+// Minimal return bridge. Nothing to see or call unless the separate owner gate issued this proof.
+(async()=>{
+ const routes=new Map([
+  ['https://myg-max.github.io','/guidelines/myg-closed-return-r1.html'],
+  ['https://myg-guidelines-backup.pages.dev','/guidelines/myg-closed-return-r1'],
+ ]);
+ const path=routes.get(location.origin), broker='https://signin.myg-programs.workers.dev';
+ if(!path||location.pathname!==path||location.search||!globalThis.crypto?.subtle)return;
+ const m=/^#myg=(launch|return)\.([A-Za-z0-9_-]{32,1600})\.([A-Za-z0-9_-]{86})$/.exec(location.hash);
+ if(!m)return;
+ const [,phase,blob,sig]=m;
+ function decode(s){return Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')+'='.repeat((4-s.length%4)%4)),c=>c.charCodeAt(0));}
+ const publicJwk={"crv":"P-256","kty":"EC","x":"QZP4mVBNVLfjPoaD42Iy4VGNaz4-RzI67lMGnAJ63rU","y":"WzJE0G62qpzxbf6H5KEhBSMEIOKiQCNWewxZAcr1hTA"};
+ const key=await crypto.subtle.importKey('jwk',publicJwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ const bytes=decode(blob);
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,decode(sig),bytes))return;
+ const claims=JSON.parse(new TextDecoder().decode(bytes));
+ const opaque=/^[A-Za-z0-9_-]{43}$/;
+ if(claims.version!==1||claims.phase!==phase||claims.aud!==location.origin||claims.path!==path||!opaque.test(claims.ticket||'')||!Number.isSafeInteger(claims.until)||claims.until<=Date.now()||claims.until-Date.now()>120000)return;
+ const stateKey='myg:closed-return-r1:local-state';
+ // No marking, storage or network access for any unsigned or wrong-origin request.
+ history.replaceState(null,'',location.pathname);
+ let binding;
+ if(phase==='launch'){
+  binding=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+ }else{
+  binding=sessionStorage.getItem(stateKey);if(!opaque.test(binding||''))return;
+ }
+ const r=await fetch(broker+(phase==='launch'?'/__owner-bridge/start':'/__owner-bridge/redeem'),{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({proof:blob+'.'+sig,binding})});
+ if(!r.ok)return;
+ const answer=await r.json();
+ if(phase==='launch'){
+  if(!opaque.test(answer?.handoff||''))return;
+  sessionStorage.setItem(stateKey,binding);
+  location.assign(broker+'/__owner-bridge/continue#'+answer.handoff);
+ }else if(answer?.checked===true){
+  sessionStorage.removeItem(stateKey);
+  document.documentElement.dataset.mygOwnerFixture='returned';
+ }
+})().catch(()=>{});
+
+</script></html>
