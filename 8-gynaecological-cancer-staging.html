@@ -262,6 +262,56 @@ footer p{margin:4px 0}
   </footer>
 </div>
 
+<template id="cervix-update-template">
+  <details class="note" style="margin:14px 0 4px">
+    <summary style="cursor:pointer;font-weight:700"><span class="ktag" style="margin:0">2025 update</span> What changed in cervical cancer care</summary>
+    <p style="margin-top:10px"><strong>Staging is unchanged.</strong> The 2025 FIGO Cancer Report retains FIGO 2018 staging. This update covers prevention, screening, pathology and treatment.</p>
+    <div class="notes">
+      <section class="note">
+        <h3>Prevention</h3>
+        <p>WHO 2022: an off-label single dose is an alternative to two doses at ages 9–20; girls aged 9–14 are the primary target. From age 21, use two doses at least 6 months apart. For those with immunocompromise or HIV, WHO advises at least two doses, preferably three when feasible; FIGO describes a three-dose schedule.</p>
+      </section>
+      <section class="note">
+        <h3>Screening</h3>
+        <p>More programmes are moving to <strong>primary high-risk HPV testing</strong>. A self-collected high-vaginal sample is an option for HPV testing. Point-of-care testing can support single-visit screening and treatment when the lesion meets treatment criteria.</p>
+      </section>
+      <section class="note">
+        <h3>Pathology</h3>
+        <ul>
+          <li><strong>PD-L1 immunohistochemistry:</strong> use the combined positive score (CPS) to inform immunotherapy selection; CPS ≥1 is PD-L1 positive.</li>
+          <li><strong>HPV-associated vs HPV-independent:</strong> histology, p16 immunohistochemistry and HPV testing help distinguish these subtypes.</li>
+          <li><strong>Silva invasion patterns A, B and C</strong> stratify nodal risk in invasive HPV-associated endocervical adenocarcinoma, from lowest (A) to highest (C).</li>
+        </ul>
+      </section>
+      <section class="note">
+        <h3>Early invasive disease</h3>
+        <ul>
+          <li><strong>SHAPE:</strong> in selected low-risk disease, simple hysterectomy with pelvic nodal assessment was non-inferior to radical hysterectomy for 3-year pelvic recurrence, with less urinary morbidity.</li>
+          <li><strong>ConCerv:</strong> a single-arm study supported conisation with pelvic nodal assessment for fertility preservation, or simple hysterectomy with nodal assessment, in carefully selected low-risk cases.</li>
+          <li><strong>Sentinel node mapping</strong> is an option for nodal assessment in selected early disease. If radical hysterectomy is needed, the open approach remains the benchmark.</li>
+        </ul>
+      </section>
+      <section class="note">
+        <h3>Locally advanced disease</h3>
+        <ul>
+          <li><strong>OUTBACK:</strong> adjuvant carboplatin and paclitaxel after chemoradiotherapy (CRT) added toxicity without improving overall survival.</li>
+          <li><strong>INTERLACE:</strong> short-course induction chemotherapy before CRT improved progression-free and overall survival in the trial population.</li>
+          <li><strong>KEYNOTE-A18:</strong> pembrolizumab during CRT and continued as maintenance improved progression-free and overall survival in the high-risk trial population. Check local indications.</li>
+        </ul>
+      </section>
+      <section class="note">
+        <h3>Persistent, recurrent or metastatic disease</h3>
+        <ul>
+          <li><strong>KEYNOTE-826:</strong> first-line pembrolizumab plus platinum-based chemotherapy, with or without bevacizumab, improved survival. PD-L1 CPS ≥1 guides eligibility for this regimen.</li>
+          <li><strong>EMPOWER Cervical-1:</strong> cemiplimab improved overall survival versus single-agent chemotherapy after first-line platinum-based treatment.</li>
+          <li><strong>Tisotumab vedotin</strong> improved overall survival versus chemotherapy in the second or third line. Check local approvals and availability.</li>
+        </ul>
+      </section>
+    </div>
+    <p style="margin-top:10px"><strong>Source:</strong> Bhatla et al. <a href="https://doi.org/10.1002/ijgo.70277" target="_blank" rel="noopener">Cancer of the cervix uteri: 2025 update ↗</a> (§§4.1–4.2, 6.6–6.8, 8.1–8.2, 8.4). <a href="https://www.who.int/publications/i/item/who-wer9750-645-672" target="_blank" rel="noopener">WHO 2022 HPV vaccine position paper ↗</a></p>
+  </details>
+</template>
+
 <script>
 "use strict";
 /* ============ DATA — verified against the FIGO staging publications ============ */
@@ -964,6 +1014,8 @@ CANCERS.forEach(function(cancer){
   cancer.keypoints.forEach(function(t){ var li=document.createElement("li"); li.innerHTML=t; ul2.appendChild(li); });
   kp.appendChild(ul2); notes.appendChild(kp);
   sec.appendChild(notes);
+
+  if(cancer.id==="cervix") sec.appendChild(document.getElementById("cervix-update-template").content.cloneNode(true));
 
   if(cancer.molecular){
     var mol = el('<div class="note" style="margin:0 0 4px"><h3>'+cancer.molecular.title+'</h3></div>');
