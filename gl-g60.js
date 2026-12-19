@@ -1,8 +1,8 @@
 /* Guideline in 60 seconds: banner on My Guidelines. Dated releases win: D lists (first Kuwait calendar day, card id); the latest entry whose day is today or past is shown. With no dated entry due, the cards in L cycle in list order by Kuwait calendar date. */
 (function(){
 var L=[{id:'g60-001',gl:'GTG 57',title:'Reduced Fetal Movements',n:5,img:'g60-001-gtg57.png',v:2},{id:'g60-002',gl:'GTG 63',title:'Antepartum Haemorrhage',n:6,img:'g60-002-gtg63.png',v:5},{id:'g60-003',gl:'NICE NG235 + WHO 2025',title:'Postpartum Haemorrhage',n:6,img:'g60-003-ng235.png',v:1}];
-var R={'g60-004':{id:'g60-004',gl:'NICE NG207',title:'Induction from 41 Weeks',n:5,img:'g60-004-ng207.png',v:1},'g60-005':{id:'g60-005',gl:'NICE NG25',title:'Antenatal corticosteroids',n:5,img:'g60-005-ng25.png',v:1}};
-var D=[{day:Date.UTC(2026,11,17)/86400000,id:'g60-004'},{day:Date.UTC(2026,11,18)/86400000,id:'g60-005'}];
+var R={'g60-004':{id:'g60-004',gl:'NICE NG207',title:'Induction from 41 Weeks',n:5,img:'g60-004-ng207.png',v:1},'g60-005':{id:'g60-005',gl:'NICE NG25',title:'Antenatal corticosteroids',n:5,img:'g60-005-ng25.png',v:1},'g60-006':{id:'g60-006',gl:'TOG 2026 review',title:'Azoospermia',n:5,img:'g60-006-azoospermia.png',v:1},'g60-007':{id:'g60-007',gl:'NICE NG257 + TOG 2026',title:'Unexplained infertility',n:5,img:'g60-007-unexplained-infertility.png',v:1}};
+var D=[{day:Date.UTC(2026,11,17)/86400000,id:'g60-004'},{day:Date.UTC(2026,11,18)/86400000,id:'g60-005'},{day:Date.UTC(2026,11,19)/86400000,id:'g60-006'},{day:Date.UTC(2026,11,20)/86400000,id:'g60-007'}];
 var KEY='gl_g60_closed_day',m=document.getElementById('list');if(!L.length||!m||!m.parentNode)return;
 var DAY=86400000,START=Date.UTC(2026,11,10)/DAY;
 var renderedDay=null,banner=null,dismissed=null;
