@@ -30,12 +30,82 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 
 <style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
 <script>(function(){setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},12000)})()</script>
+
+<style>.myg-install-tip{box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #cfe2f0;border-radius:.7rem;padding:3px 8px;background:#eff7fc;color:#12355b;text-align:left;font:14px/1.3 system-ui,-apple-system,sans-serif;margin:8px 10px}
+.myg-install-tip[hidden]{display:none!important}
+.myg-install-tip svg{flex:0 0 22px;width:22px;height:22px;stroke:#1b6f8a;fill:none}
+.myg-install-tip .myg-install-text{flex:1;min-width:0}.myg-install-tip strong{display:block;font-size:13px}.myg-install-tip small{display:block;margin-top:2px;font-size:11px;line-height:1.38;color:#2b4e68}
+button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-box;min-height:44px;width:auto;flex:0 0 auto;margin:0;padding:0 10px;border:1px solid #b5d3e7;border-radius:9px;background:#fff;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}
+.myg-install-action:focus-visible,.myg-install-help button:focus-visible{outline:2px solid #0e7490;outline-offset:2px}
+#glgate .myg-install-tip{margin:8px 0 0}
+@media(max-width:375px){.myg-install-tip svg{display:none}}
+.myg-install-help{box-sizing:border-box;display:block;padding:11px 12px;border:1px solid #cfe2f0;border-radius:.7rem;background:white;color:#12355b;text-align:left;font:14px/1.45 system-ui,-apple-system,sans-serif;margin:0 10px 8px}
+#glgate .myg-install-help{margin:6px 0 0}
+.myg-install-help h2{margin:0 0 3px;color:#12355b;font-size:15px}.myg-install-help .myg-install-brand{margin:0 0 9px;color:#475c73;font-size:12px}.myg-install-help ol{margin:5px 0 8px;padding:0 0 0 19px}.myg-install-help li+li{margin-top:4px}
+.myg-install-help button,#glgate .myg-install-help button{width:auto;min-height:44px;margin:0;padding:4px 12px;border:1px solid #b5d3e7;border-radius:9px;background:#eff7fc;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}</style>
+<script>(() => {
+  let promptEvent = null, installedHere = false;
+  const standalone = matchMedia('(display-mode: standalone)');
+  const installed = () => installedHere || standalone.matches || navigator.standalone === true;
+  const sync = () => document.querySelectorAll('.myg-install-tip').forEach(tip => {
+    tip.hidden = installed();
+    if (tip.hidden && tip.nextElementSibling?.classList.contains('myg-install-help')) {
+      tip.nextElementSibling.remove();
+      tip.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('beforeinstallprompt', event => { promptEvent = event; });
+  window.addEventListener('appinstalled', () => { promptEvent = null; installedHere = true; sync(); });
+  if (standalone.addEventListener) standalone.addEventListener('change', sync);
+  let helpId = 0;
+  function help(button) {
+    const tip = button.closest('.myg-install-tip');
+    const open = tip.nextElementSibling;
+    function close(pane) {
+      pane.remove(); button.setAttribute('aria-expanded', 'false'); button.removeAttribute('aria-controls');
+      if (button.isConnected) button.focus({preventScroll:true});
+    }
+    if (open?.classList.contains('myg-install-help')) { close(open); return; }
+    const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const pane = document.createElement('section');
+    pane.className = 'myg-install-help'; pane.id = 'myg-install-help-' + (++helpId);
+    pane.setAttribute('aria-labelledby', pane.id + '-title');
+    pane.innerHTML = '<h2 tabindex="-1">Add My Guidelines to your device</h2><p class="myg-install-brand">Made by Dr. Mostafa ElGendy</p>' +
+      (ios ? '<ol><li>Open My Guidelines in Safari.</li><li>Tap <strong>Share</strong> (sometimes under the page menu).</li><li>Tap <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol>' :
+      '<p>Open your browser menu and look for <strong>Install app</strong> or <strong>Add to Home screen</strong>. If you don’t see either, try opening this page in Chrome or Edge.</p>') +
+      '<button type="button">Done</button>';
+    const title = pane.querySelector('h2'); title.id = pane.id + '-title';
+    button.setAttribute('aria-expanded', 'true'); button.setAttribute('aria-controls', pane.id);
+    pane.querySelector('button').addEventListener('click', () => close(pane));
+    tip.after(pane); title.focus();
+  }
+  document.addEventListener('click', async event => {
+    const button = event.target.closest?.('.myg-install-action');
+    if (!button || installed() || button.disabled) return;
+    const pending = promptEvent;
+    if (!pending) { help(button); return; }
+    promptEvent = null; button.disabled = true;
+    try {
+      await pending.prompt();
+      const result = await pending.userChoice;
+      if (result?.outcome === 'accepted') { installedHere = true; sync(); }
+    } catch (_) { if (button.isConnected) help(button); }
+    finally { button.disabled = false; }
+  });
+  window.mygInstallTip = () => {
+    const tip = document.getElementById('myg-install-template').content.firstElementChild.cloneNode(true);
+    tip.hidden = installed(); return tip;
+  };
+  document.addEventListener('DOMContentLoaded', sync, {once:true});
+})();</script>
 </head><body>
+<template id="myg-install-template"><aside class="myg-install-tip" aria-label="Install My Guidelines"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.75" width="12" height="18.5" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M11 17.75h2"/></svg><div class="myg-install-text"><strong>Add to home screen</strong><small>Open it from its own icon.</small></div><button type="button" class="myg-install-action" aria-label="Install My Guidelines" aria-expanded="false">Install</button></aside></template>
 <header><h1>My Guidelines</h1><div id="sub"></div>
 <input id="q" type="search" placeholder="Search titles only" autocomplete="off">
 <label style="display:flex;align-items:center;gap:8px;margin:7px 2px 0;font-size:13px;font-weight:700;cursor:pointer"><input id="deepq" type="checkbox" style="width:20px;height:20px"> <span style="white-space:nowrap">Deep search</span> <span style="font-weight:400;opacity:.75;font-size:12px">inside key points, content &amp; Pearls</span></label>
 <div style="margin:4px 2px 0;font-size:12px;display:flex;justify-content:space-between;gap:10px"><a href="emerg.html" style="color:inherit;font-weight:700">Emergency cards &rarr;</a><a href="search.html" style="color:inherit">Search apps, drugs &amp; questions &rarr;</a></div>
 <div id="tabs"></div></header>
+<script>document.currentScript.before(window.mygInstallTip());</script>
 <main id="list"></main>
 <footer><div id="refreshrow"><button id="refresh">Refresh list online</button><span id="rmsg"></span></div>
 <div id="foot1">Made by Dr. Mostafa ElGendy, MRCOG &middot; <a href="mailto:mostafa.elgendy.obgyn@gmail.com?subject=Question%20from%20app%20user" style="color:inherit;text-decoration:underline">Contact us</a></div>
@@ -212,6 +282,7 @@ setInterval(sync,800);sync();
     const waiting = box.querySelector('#gss');
     if (waiting?.textContent === 'Finishing sign-in…') waiting.textContent = 'Please wait while we check your access.';
     const button = box.querySelector('button#gs');
+    if (!button && box.querySelector('button, a.gl-renew') && !box.querySelector('.myg-install-tip')) box.append(window.mygInstallTip());
     if (!button || box.querySelector('.myg-verify-first')) return;
     const view = template.content.cloneNode(true), intro = view.querySelector('.myg-verify-first');
     if (intro) button.before(intro);
@@ -220,7 +291,7 @@ setInterval(sync,800);sync();
     if (helper?.textContent === 'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.') {
       helper.textContent = 'Your email includes a 6-digit code. Follow the instructions on the sign-in screen.';
     }
-    (box.querySelector('button#galt') || button).after(view);
+    (box.querySelector('button#galt') || button).after(window.mygInstallTip(), view);
   };
   const panel = new MutationObserver(render);
   const follow = () => {
