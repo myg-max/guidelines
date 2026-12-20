@@ -209,6 +209,8 @@ setInterval(sync,800);sync();
       }
       renewal.textContent = 'Request access';
     }
+    const waiting = box.querySelector('#gss');
+    if (waiting?.textContent === 'Finishing sign-in…') waiting.textContent = 'Please wait while we check your access.';
     const button = box.querySelector('button#gs');
     if (!button || box.querySelector('.myg-verify-first')) return;
     const view = template.content.cloneNode(true), intro = view.querySelector('.myg-verify-first');
