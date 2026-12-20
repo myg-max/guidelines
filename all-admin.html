@@ -52,8 +52,19 @@ function call(ns,p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);if(ns
 function flash(t){var m=$('#msg');m.style.display='block';m.textContent=t}
 function dir(){document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.documentElement.lang=lang;$('#t1').textContent=T('title');$('#lg').textContent=lang=='ar'?'EN':'AR'}
 function bar(){var h='',tp=0;Object.keys(pend).forEach(function(k){tp+=(pend[k]||[]).length});h+='<span class="ua-chip'+(cur=='all'?' on':'')+'" data-ns="all">'+(lang=='ar'?'\u0627\u0644\u0643\u0644':'All')+(tp?'<i>'+tp+'</i>':'')+'</span>';PROG.forEach(function(p){var n=(pend[p[0]]||[]).length;h+='<span class="ua-chip'+(p[0]==cur?' on':'')+'" data-ns="'+p[0]+'">'+esc(pname(p[0]))+(n?'<i>'+n+'</i>':'')+'</span>'});$('#bar').innerHTML=h}
-function loadPend(){return fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){pend=(r&&r.ok&&r.pending)||{};return r&&r.ok})}
-function loadNs(){if(cur=='all'){return Promise.all(PROG.map(function(p){return call(p[0],{}).then(function(d){return {ns:p[0],d:d}}).catch(function(){return {ns:p[0],d:null}})})).then(function(arr){data={ok:true,multi:arr};return data})}return call(cur,{}).then(function(d){data=d;return d})}
+// This is a display exclusion for one My Guidelines test record, not access control.
+var adminTestDigest='e6810a5e0d05dde7db8d24ce06f8808aa49d5e0e0bda95e9243c2d93c9fb69f0';
+async function isHiddenAdminTest(email){
+ try{var normalized=String(email||'').trim().toLowerCase();var digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized));return Array.from(new Uint8Array(digest),function(b){return b.toString(16).padStart(2,'0')}).join('')===adminTestDigest}catch(e){return false}
+}
+async function adminAccountDisplay(ns,result){
+ if(ns!=='gl'||!result||!result.ok||!result.accounts)return result;
+ var accounts=Object.assign({},result.accounts);
+ await Promise.all(Object.keys(accounts).map(async function(email){if(await isHiddenAdminTest(email))delete accounts[email]}));
+ return Object.assign({},result,{accounts:accounts});
+}
+function loadPend(){return fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(async function(r){var visible=Object.assign({},(r&&r.ok&&r.pending)||{});if(Array.isArray(visible.gl)){var keep=await Promise.all(visible.gl.map(function(row){return isHiddenAdminTest(row&&row.email)}));visible.gl=visible.gl.filter(function(row,i){return !keep[i]})}pend=visible;return r&&r.ok})}
+function loadNs(){if(cur=='all'){return Promise.all(PROG.map(function(p){return call(p[0],{}).then(function(d){return adminAccountDisplay(p[0],d)}).then(function(d){return {ns:p[0],d:d}}).catch(function(){return {ns:p[0],d:null}})})).then(function(arr){data={ok:true,multi:arr};return data})}var ns=cur;return call(ns,{}).then(function(d){return adminAccountDisplay(ns,d)}).then(function(d){data=d;return d})}
 function stateOf(c){if(c.state=='pending')return 'pending';if(c.state=='declined')return 'declined';if(c.plan=='full'&&c.exp&&c.exp<Date.now())return 'expired';if(c.plan=='full')return 'full';if(c.exp&&c.exp<Date.now()&&c.plan=='trial')return 'expired';return c.plan=='trial'?'trial':'free'}
 function btn(t,cls,e,p,conf){return '<button class="ua-btn '+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'"'+(conf?' data-c="1"':'')+'>'+t+'</button>'}
 function drillItems(k){
