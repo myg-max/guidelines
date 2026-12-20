@@ -206,7 +206,7 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 <h1>MRCOG Part 1: Questions and Study Notes</h1>
 <p class="byline">Dr. Mostafa ElGendy - MRCOG</p>
 <button type="button" id="p1-revision-tip" class="p1-home-tip p1-home-tip--intro" aria-label="Hide the revision overview" aria-describedby="p1-revision-copy">
-<span class="p1-tip-hint" aria-hidden="true">Tap to hide</span><span class="sub" id="p1-revision-copy">Part 1 revision in one place: 1002 single-best-answer questions across the basic and applied sciences, growing over time · Instant feedback, explanation &amp; source for every question · Full-length mock papers built like the real exam: two papers, each 2.5 hours with 100 SBA (full plan)</span>
+<span class="p1-tip-hint" aria-hidden="true">Tap to hide</span><span class="sub" id="p1-revision-copy">Part 1 revision in one place: 1094 single-best-answer questions across the basic and applied sciences, growing over time · Instant feedback, explanation &amp; source for every question · Full-length mock papers built like the real exam: two papers, each 2.5 hours with 100 SBA (full plan)</span>
 </button>
 </header>
 <button type="button" id="p1-rcog-tip" class="note p1-home-tip" aria-label="Hide the RCOG disclaimer" aria-describedby="p1-rcog-copy">
@@ -227,7 +227,7 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 })();
 </script>
 <div class="tabs" role="tablist" aria-label="Question bank">
-<button type="button" id="tabSba" class="active">SBA (MCQ) — 1002 questions</button>
+<button type="button" id="tabSba" class="active">SBA (MCQ) — 1094 questions</button>
 <button type="button" id="tabEmq" class="hidden" style="display:none">EMQ</button>
 </div>
 <div id="sbaSection">
@@ -322,7 +322,7 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 </div>
 <footer><div class="credit">Made by Dr. Mostafa ElGendy - MRCOG</div><div class="revline">Last reviewed: December 2026 · CTG content verified against NICE NG229 (2022, amended 2025) · Reference links open in a new tab · MRCOG Part 1: Questions and Study Notes · For revision only — not a substitute for current guidelines or clinical judgement.</div></footer>
 </div>
-<script src="15-total.js?v=p1m1"></script>
+<script src="15-total.js?v=p1-weekly-20261220"></script>
 <script src="15-sba-1.js"></script>
 <script src="15-sba-2.js?v=repair1"></script>
 <script src="15-sba-3.js?v=p1clinical3"></script>
@@ -343,6 +343,7 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 <script>if(QUESTIONS.length>50)QUESTIONS.push.apply(QUESTIONS,P1_ADDITIONS);</script>
 <script src="15-sba-13.js?v=repair1"></script>
 <script src="15-sba-14.js?v=repair1"></script>
+<script src="15-weekly-sba-2026-12-20.js"></script>
 <script src="15-study-modules.js?v=1"></script>
 <script src="15-legacy-key-points.js?v=repair1"></script>
 <script>
@@ -429,7 +430,7 @@ function linkifyExpl(s){
   h = h.replace(/\bRCOG\b/g, '<a href="' + GTG_URL + '" target="_blank" rel="noopener">RCOG</a>');
   return h;
 }
-function answer(choice){if(answered)return;answered=true;var q=QUESTIONS[order[idx]];markSeen(q);var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});attemptedCount++;var isRight=(disp[choice]&&disp[choice].orig===q.a);if(isRight){correctCount++;}else{wrong.push({q:q,yours:disp[choice]?disp[choice].o:''});}var btns=document.querySelectorAll('.opt');btns.forEach(function(b,i){b.disabled=true;if(disp[i]&&disp[i].orig===q.a)b.classList.add('correct');else if(i===choice)b.classList.add('wrong');});var fb=document.getElementById('feedback');fb.className='feedback show '+(isRight?'ok':'bad');document.getElementById('fbTitle').textContent=isRight?'✓ Correct':'✗ Not quite — the correct answer is highlighted in green';document.getElementById('fbExpl').innerHTML=linkifyExpl(q.e);document.getElementById('p1KeyPoint').innerHTML=p1KeyPoint(q);document.getElementById('fbSource').innerHTML=linkifySource(q.s);document.getElementById('progressFill').style.width=((idx+1)/order.length*100)+'%';updateScore();if(idx<order.length-1){document.getElementById('nextBtn').style.display='block';}else{document.getElementById('finishBtn').style.display='block';}}
+function answer(choice){if(answered)return;answered=true;var q=QUESTIONS[order[idx]];markSeen(q);var disp=optMap[order[idx]]||q.o.map(function(o,i){return{o:o,orig:i};});attemptedCount++;var isRight=(disp[choice]&&disp[choice].orig===q.a);if(isRight){correctCount++;}else{wrong.push({q:q,yours:disp[choice]?disp[choice].o:''});}var btns=document.querySelectorAll('.opt');btns.forEach(function(b,i){b.disabled=true;if(disp[i]&&disp[i].orig===q.a)b.classList.add('correct');else if(i===choice)b.classList.add('wrong');});var fb=document.getElementById('feedback');fb.className='feedback show '+(isRight?'ok':'bad');document.getElementById('fbTitle').textContent=isRight?'✓ Correct':'✗ Not quite — the correct answer is highlighted in green';document.getElementById('fbExpl').innerHTML=linkifyExpl(q.e);document.getElementById('p1KeyPoint').innerHTML=p1KeyPoint(q);document.getElementById('fbSource').innerHTML=linkifySource(q.s)+(q.s2?' · '+linkifySource(q.s2):'');document.getElementById('progressFill').style.width=((idx+1)/order.length*100)+'%';updateScore();if(idx<order.length-1){document.getElementById('nextBtn').style.display='block';}else{document.getElementById('finishBtn').style.display='block';}}
 function showResults(){document.getElementById('quizCard').classList.add('hidden');var rc=document.getElementById('resultsCard');rc.classList.add('show');var pct=attemptedCount?Math.round(correctCount/attemptedCount*100):0;document.getElementById('finalScore').textContent=pct+'%';document.getElementById('finalDetail').textContent=correctCount+' correct out of '+attemptedCount+' attempted ('+order.length+' questions in this set)';document.getElementById('wrongCount').textContent=wrong.length;var list=document.getElementById('reviewList');list.innerHTML='';document.getElementById('allCorrect').classList.toggle('hidden',wrong.length>0);wrong.forEach(function(w){var d=document.createElement('div');d.className='review-item';var p1=document.createElement('p');p1.className='rq';p1.textContent=p1Stem(w.q);var p2=document.createElement('p');p2.innerHTML='Your answer: <span class="yours"></span>';p2.querySelector('.yours').textContent=w.yours;var p3=document.createElement('p');p3.innerHTML='Correct answer: <span class="right"></span>';p3.querySelector('.right').textContent=w.q.o[w.q.a];var p4=document.createElement('p');p4.innerHTML=linkifyExpl(w.q.e);var p5=document.createElement('p');p5.className='source';p5.innerHTML=linkifySource(w.q.s);d.appendChild(p1);if(w.q.fig){var fg=document.createElement('div');fg.innerHTML=p1Figure(w.q);d.appendChild(fg);}d.appendChild(p2);d.appendChild(p3);d.appendChild(p4);if(p1Takeaway(w.q)){var kp=document.createElement('div');kp.innerHTML=p1KeyPoint(w.q);d.appendChild(kp);}d.appendChild(p5);list.appendChild(d);});window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('nextBtn').addEventListener('click',function(){idx++;render();});
 document.getElementById('finishBtn').addEventListener('click',showResults);
