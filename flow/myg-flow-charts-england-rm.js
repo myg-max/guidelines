@@ -9,7 +9,25 @@ var MAN=window.FLOW_MANIFEST||[];
 if(!MAN.length)return;
 var BASE='/guidelines/flow/release/';
 var wrappedCharts=["england-cervical-screening-1","england-cervical-screening-2","england-cervical-screening-3","england-cervical-screening-4","recurrent-miscarriage-card-1","recurrent-miscarriage-card-2","recurrent-miscarriage-card-3","abnormal-amniotic-fluid-assessment","acute-fatty-liver-of-pregnancy","adolescent-heavy-menstrual-bleeding","androgen-excess-initial-workup","borderline-ovarian-tumours-fertility","endometrioma-fertility-surgery","failed-pelvic-sentinel-node-mapping","hrt-unscheduled-bleeding","hydrops-fetal-assessment","lam-postpartum","lynch-testing-endometrial-cancer","ovarian-torsion-urgent","peripartum-hyponatraemia","persistent-hcg-assay-check","pessary-choice-follow-up","postmenopausal-bleeding-referral","pregnancy-unknown-location","premature-ovarian-insufficiency-diagnosis","recurrent-miscarriage-genetic-testing","tubo-ovarian-abscess","vulvovaginal-lump-differentiation","maternal-stroke-first-response","red-cell-alloimmunisation-pregnancy","postpartum-perineal-wound-breakdown","recurrent-vulvovaginal-candidiasis-diagnosis","term-breech-recognition","postcoital-bleeding-assessment"];
-function chartFile(slug){return BASE+slug+(slug==='ovarian-cyst'?'-gtg34-2025.svg':(wrappedCharts.includes(slug)?'.svg':'.png'));}
+// Approved Facebook G60 masters use the existing topic viewer and the same
+// image as the daily banner. Add a row only after clinical and publication review.
+var topicArchive = [
+ {"slug":"g60-004-ng207","topic_url":"https://www.nice.org.uk/guidance/ng207/","title":"Guideline in 60 seconds: Induction from 41 Weeks","subtitle":"Clinical revision card","category":"nice","code":"NICE NG207","guideline_title":"Inducing labour","app_group":"Intrapartum","source_line":"NICE NG207, recommendations 1.2.3–1.2.4 and 1.2.6–1.2.9.","source_urls":["https://www.nice.org.uk/guidance/ng207/chapter/Recommendations"],"cross_references":[],"keywords":["Guideline in 60 seconds","G60","Induction from 41 Weeks"],"publish_record":"https://www.facebook.com/1587736961080629_122112221589566524","asset_sha256":"0ca9e696bda5e2e989640ced6a4c705a16be78ee811455e1d6c25eea0876b466"},
+ {"slug":"g60-005-ng25","topic_url":"https://www.nice.org.uk/guidance/ng25/","title":"Guideline in 60 seconds: Antenatal corticosteroids","subtitle":"Clinical revision card","category":"nice","code":"NICE NG25","guideline_title":"Preterm labour and birth","app_group":"Intrapartum","source_line":"NICE NG25, recommendations 1.9.1–1.9.6.","source_urls":["https://www.nice.org.uk/guidance/ng25/chapter/Recommendations#maternal-corticosteroids"],"cross_references":[],"keywords":["Guideline in 60 seconds","G60","Antenatal corticosteroids"],"publish_record":"https://www.facebook.com/1587736961080629_122112743787566524","asset_sha256":"a40743652458f4c85b4eb6ac994c49689e7178a5c03d1d6b000c01787e6d70b9"},
+ {"slug":"g60-006-azoospermia","topic_url":"https://obgyn.onlinelibrary.wiley.com/doi/10.1111/tog.70043","title":"Guideline in 60 seconds: Management of Azoospermia","subtitle":"Clinical revision card","category":"tog","code":"TOG 2026","guideline_title":"Management of azoospermia","app_group":"The Obstetrician & Gynaecologist","source_line":"Raza et al., The Obstetrician & Gynaecologist (2026).","source_urls":["https://obgyn.onlinelibrary.wiley.com/doi/10.1111/tog.70043"],"cross_references":[],"keywords":["Guideline in 60 seconds","G60","Management of Azoospermia"],"publish_record":"https://www.facebook.com/1587736961080629_122113103097566524","asset_sha256":"75f9298ded2a289d99ac4a68db99015961f08fbb0ab5cdc5795200915dd4a972"}
+];
+var topicArchiveAssets=Object.create(null);
+if(/^\/guidelines(?:\/|\/index\.html)?$/.test(location.pathname)){
+ var archiveTopics=window.FLOW_BY_URL||{};
+ topicArchive.forEach(function(entry){
+  if(!/^g60-\d{3}-[a-z0-9-]+$/.test(entry.slug))return;
+  topicArchiveAssets[entry.slug]='/guidelines/'+entry.slug+'.png?v='+entry.asset_sha256.slice(0,12);
+  if(!MAN.some(function(item){return item.slug===entry.slug}))MAN.push(entry);
+  var siblings=archiveTopics[entry.topic_url]||(archiveTopics[entry.topic_url]=[]);
+  if(!siblings.some(function(item){return item.slug===entry.slug}))siblings.push(entry);
+ });
+}
+function chartFile(slug){return topicArchiveAssets[slug]||BASE+slug+(slug==='ovarian-cyst'?'-gtg34-2025.svg':(wrappedCharts.includes(slug)?'.svg':'.png'));}
 var path=location.pathname;
 var SURF=/^\/guidelines(?:\/|\/index\.html)?$/.test(path)?'guidelines':path==='/guidelines/9-mrcog-question-bank.html'?'part2':path==='/guidelines/21-algorithms-flowcharts.html'?'algorithms':null;
 if(!SURF)return;
