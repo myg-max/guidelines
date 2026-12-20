@@ -100,7 +100,7 @@ function flat0(k){
  var a=[];
  if(k==="esc")return window.ESC25?[window.ESC25.item()]:[];
  if(k=="gtg"||k=="nice"||k=="cosrh"||k=="bashh"||k=="consent"){(D[k]||window.DATA[k]||[]).forEach(function(g){g.items.forEach(function(i){a.push({k:k,g:g.label,b:(k=="gtg"?"GTG "+i.num:i.num),t:i.title,s:i.archived?"Archived":"",u:i.url})})})}
- else if(k=="tog"){D.tog.slice().sort(function(x,y){return (y.year||0)-(x.year||0)}).forEach(function(i){a.push({k:k,g:i.year,b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
+ else if(k=="tog"){var rows=D.tog.slice(), ureterEntry=(window.DATA.tog||[]).find(function(i){return i.url==='https://doi.org/10.1111/tog.70056'});if(ureterEntry&&!rows.some(function(i){return /\/10\.1111\/tog\.70056(?:[/?#]|$)/i.test(i.url||'')}))rows.unshift(ureterEntry);rows.sort(function(x,y){return (y.year||0)-(x.year||0)}).forEach(function(i){a.push({k:k,g:i.year,b:i.year,t:i.title,s:"TOG · Wiley (full text may need a subscription)",u:i.url})})}
  else if(k=="sip"){D.sip.forEach(function(i){a.push({k:k,g:"",b:"SIP "+i.num,t:i.title,s:i.archived?"Archived":(i.year||""),u:i.url})})}
  else{D.pil.forEach(function(i){a.push({k:k,g:i.year,b:"PIL",t:i.title,s:i.archived?"Archived":"Patient leaflet · RCOG",u:i.url})})}
  return a}
