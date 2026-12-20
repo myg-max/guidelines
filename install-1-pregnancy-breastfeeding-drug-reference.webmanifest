@@ -1,0 +1,22 @@
+{
+  "id": "/guidelines/1-pregnancy-breastfeeding-drug-reference.html",
+  "name": "My O&G Drugs",
+  "short_name": "O&G Drugs",
+  "start_url": "/guidelines/1-pregnancy-breastfeeding-drug-reference.html",
+  "scope": "/guidelines/1-pregnancy-breastfeeding-drug-reference.html",
+  "display": "standalone",
+  "background_color": "#e8f6ee",
+  "theme_color": "#0b6b57",
+  "icons": [
+    {
+      "src": "/guidelines/install-1-pregnancy-breastfeeding-drug-reference-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/guidelines/install-1-pregnancy-breastfeeding-drug-reference-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+#glgate:has(> .box.myl-unified){padding:16px 12px 24px;background:#f4f9f8;color:#192d2a;font:16px/1.5 system-ui,-apple-system,sans-serif}
+#glgate > .box.myl-unified{box-sizing:border-box;padding:16px;width:100%;max-width:28rem;border:1px solid #d2e7e2;border-radius:20px;background:#fff;box-shadow:none;text-align:left;color:#192d2a}
+#glgate .myl-unified > a:first-child{margin:0 0 8px!important;color:#466762!important;font:600 12px/1.4 system-ui,-apple-system,sans-serif}
+#glgate .myl-unified > h1{color:#192d2a;margin:2px 0 5px;font:750 27px/1.21 system-ui,-apple-system,sans-serif;letter-spacing:-.025em}
+#glgate .myl-unified > .by{color:#47635e;margin:0 0 12px;font:12px/1.45 system-ui,-apple-system,sans-serif}
+#glgate .myl-promo{margin:0 0 14px;text-align:center}
+#glgate .myl-promo h2{font:650 15px/1.25 system-ui,-apple-system,sans-serif;color:#125650;margin:8px 0 10px}
+#glgate .myl-promo video{display:block;box-sizing:border-box;width:min(100%,130px);aspect-ratio:9/16;margin:0 auto;border:1px solid #d2e7e2;border-radius:12px;background:#192d2a;object-fit:cover}
+#glgate .myl-access{padding:12px 14px;background:#f4f9f8;border:1px solid #d2e7e2;border-radius:10px}
+#glgate .myl-access h2{margin:0 0 5px;color:#192d2a;font:700 16px/1.25 system-ui,-apple-system,sans-serif}
+#glgate .myl-access p{margin:0 0 10px;color:#365a54;font:14px/1.4 system-ui,-apple-system,sans-serif}
+#glgate .myl-access #gs,#glgate .myl-access button:not(.myi-button){display:inline-flex;justify-content:center;align-items:center;min-height:44px;max-width:100%;background:#125650;color:#fff;border-radius:8px;padding:0 13px;box-shadow:none;font:700 14px/1.2 system-ui,-apple-system,sans-serif;margin:0;border:1px solid #125650}
+#glgate .myl-access .st{margin:7px 0 0;color:#496762;font:12px/1.4 system-ui,-apple-system,sans-serif}
+#glgate .myl-unified > .myi-block{margin:10px 0 0;--myi-color:#125650!important;--myi-bg:#eaf5f1!important;--myi-line:#c3ded3!important}
+#glgate .myl-unified > .myg-install-tip{margin:10px 0 0;background:#eaf5f1;border-color:#c3ded3;color:#125650}
+#glgate .myl-unified .myg-install-tip svg{stroke:#125650}
+#glgate .myl-unified .myg-install-tip small{color:#365a54}
+#glgate .myl-unified .myg-install-action{color:#125650;border-color:#c3ded3}
+#glgate .myl-unified .myl-access #galt{margin-top:.6rem;background:#eaf5f1;color:#125650;border-color:#c3ded3}
+#glgate .myl-access .myg-verify-first{margin:0;padding:0;border:0;background:transparent;box-shadow:none;text-align:left;color:#192d2a}
+#glgate .myl-access .myg-verify-first p{margin:0 0 .5rem;color:#365a54}

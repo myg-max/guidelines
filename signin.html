@@ -151,7 +151,7 @@ function handoff(t){
   if(handoffStopped)return true;
   startHandoffTimer(t);
   if(lsg(app+'_code')!==code&&!lsg(app+'_tok')){recovery(t);return true}
-  t.textContent='Finishing sign-in…';
+  t.textContent=typeof programWaitCopy==='function'&&programWaitCopy()?'Please wait while we check your access.':'Finishing sign-in…';
   var token=lsg(app+'_tok');
   if(!token||((app==='qb'||app==='p1')&&lsg(app+'_out'))){nextPoll();return true}
   fetch(API+'?a=me&token='+encodeURIComponent(token)+(ns?'&ns='+ns:'')+'&d='+encodeURIComponent(devId()),{redirect:'follow'}).then(function(r){return r.json()}).then(function(r){
@@ -268,8 +268,13 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     setTimeout(watchTok,1000);
   }
   function primaryGuidelinesWait(){return handoffApp()==='gl'&&/^\/guidelines\/(?:index\.html)?$/.test(new URL(back,location.href).pathname)}
+  function programWaitCopy(){
+    if(primaryGuidelinesWait())return true;
+    if(location.origin!=='https://myg-max.github.io')return false;
+    var app=handoffApp();return !!app&&app!=='gl'&&app!=='tg_algo';
+  }
   function otpDone(v){try{lss(appPfx+'_verified',String(Date.now()))}catch(e){}
-    main.innerHTML='<p>&#9989; Sign-in link opened.</p><p class="st" id="bst">'+(primaryGuidelinesWait()?'Email verified. Return to the original app tab while we check your access.':'Finishing sign-in. The app opens in the original tab by itself.')+'</p>';
+    main.innerHTML='<p>&#9989; Sign-in link opened.</p><p class="st" id="bst">'+(programWaitCopy()?'Email verified. Return to the original app tab while we check your access.':'Finishing sign-in. The app opens in the original tab by itself.')+'</p>';
     startHandoffTimer(document.getElementById('bst'));
     watchTok();
   }
@@ -288,7 +293,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     var verify=function(){
       var c=(inp.value||'').replace(/\D/g,'');
       if(c.length!==6){ost.textContent='Enter the 6-digit code from your email.';return}
-      ost.textContent=primaryGuidelinesWait()
+      ost.textContent=programWaitCopy()
         ? 'Please wait while we verify your email. We’ll then check your access.'
         : 'Verifying...';
       postOtp({a:'otp_verify',challengeId:challenge,otp:c})
@@ -402,7 +407,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   var lb=document.getElementById('linkgo'),lst=document.getElementById('linkst');
   lb.onclick=function(){
     lb.disabled=true;
-    var primaryWait=typeof primaryGuidelinesWait==='function'&&primaryGuidelinesWait();
+    var primaryWait=typeof programWaitCopy==='function'&&programWaitCopy();
     lst.textContent=primaryWait?'Please wait while we verify your email. No need to click the link again.':'Verifying...';
     var vt=setTimeout(function(){lst.textContent=primaryWait?'Still verifying your email. No need to click the link again.':'Sign-in completed. Return to the app tab; if it does not open in a few seconds, request a new link.'},20000);
     postOtp({a:'otp_verify',challengeId:linkCid,otp:linkOtp})
