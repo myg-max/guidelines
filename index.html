@@ -70,7 +70,7 @@ document.head.appendChild(st);
 if(window.render)render();
 })();
 </script>
-<script src="/guidelines/tips-news.js?v=ng257-tog26-slim-1" async></script>
+<script src="/guidelines/tips-news-entry-welcome.js?v=1" async></script>
 <script src="/guidelines/gl-tg.js?v=tg6"></script>
 <script>
 (function(){try{var p=new URLSearchParams(location.search).get('q');if(p){var q=document.getElementById('q');if(q){q.value=p;q.dispatchEvent(new Event('input'));}}}catch(x){}})();
@@ -216,7 +216,7 @@ setInterval(sync,800);sync();
     button.textContent = 'Sign in with email';
     const helper = box.querySelector('#gss');
     if (helper?.textContent === 'A sign-in page opens. Submit it, then come back here. Access opens automatically within a few minutes.') {
-      helper.textContent = 'Open the sign-in link sent to your email, then return here to see your access status.';
+      helper.textContent = 'Your email includes a 6-digit code. Follow the instructions on the sign-in screen.';
     }
     (box.querySelector('button#galt') || button).after(view);
   };
