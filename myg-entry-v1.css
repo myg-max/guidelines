@@ -19,3 +19,6 @@
 #glgate .myl-unified .myl-access #galt{margin-top:.6rem;background:#eaf5f1;color:#125650;border-color:#c3ded3}
 #glgate .myl-access .myg-verify-first{margin:0;padding:0;border:0;background:transparent;box-shadow:none;text-align:left;color:#192d2a}
 #glgate .myl-access .myg-verify-first p{margin:0 0 .5rem;color:#365a54}
+#glgate > .box.myl-unified > .myl-promo{margin:0 0 14px}
+#glgate > .box.myl-unified > .myl-promo > video{width:min(100%,130px);max-height:none;object-fit:cover;margin:0 auto;border:1px solid #d2e7e2;border-radius:12px}
+#glgate > .box.myl-unified > .access-request{margin:10px 0 0}

@@ -19,9 +19,10 @@
   addEventListener('beforeinstallprompt', e => { promptEvent = e; });
   addEventListener('appinstalled', () => { promptEvent = null; installedHere = true; sync(); });
   standalone.addEventListener?.('change', sync);
+  const isiOS = () => /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   function manual(block) {
     if (block.querySelector('.myi-help')) return close(block,true);
-    const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const ios = isiOS();
     const panel = document.createElement('section');
     panel.className = 'myi-help';
     panel.id = 'myi-help-' + (++nextId);
@@ -49,7 +50,7 @@
     block.innerHTML = '<div class="myi-row"><span class="myi-glyph" aria-hidden="true">＋</span><div class="myi-text"><strong>Add to home screen</strong><small>Open it from its own icon</small></div><button type="button" class="myi-button myi-action" aria-expanded="false">Install</button></div>';
     block.querySelector('.myi-button').addEventListener('click',async (e) => {
       if (installed()) return;
-      if (!promptEvent) return manual(block);
+      if (isiOS() || !promptEvent) return manual(block);
       const pending = promptEvent, button = e.currentTarget;
       promptEvent = null;
       button.disabled = true;
@@ -77,7 +78,8 @@
     showAccessWaitCopy(box);
     if (box.querySelector(':scope > .myi-block') || !box.querySelector('button, a.glrq, a.gl-renew, a[href*="signin"]')) return;
     const next = [...box.children].find(el=>!el.matches(".myl-promo")&&(el.matches('.myg-program-promo,.gl-offline-tip,video')||el.querySelector('video')));
-    if (next) next.before(create('gate')); else box.appendChild(create('gate'));
+    const request=box.querySelector(':scope > .access-request');
+    if(request)request.before(create('gate')); else if(next)next.before(create('gate')); else box.appendChild(create('gate'));
   }
   document.addEventListener('DOMContentLoaded', () => {
     place();
