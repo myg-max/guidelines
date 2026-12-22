@@ -142,6 +142,11 @@ body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible)::befo
 body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:1.03}
 @media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{letter-spacing:-.3px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]::before,body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]::before{left:2px;right:2px}}
 </style>
+<meta name="myg-shell-version" content="20261222.001">
+<style>
+#myg-new-version{margin:8px 10px;padding:8px 10px;border:1px solid #b4d4e7;border-radius:8px;background:#e9f5fc;color:#19394d;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#myg-new-version a{display:inline-flex;min-height:44px;padding:0 12px;align-items:center;border-radius:6px;background:#164e75;text-decoration:none;color:white;font-weight:700}
+</style>
 </head><body>
 <template id="myg-install-template"><aside class="myg-install-tip" aria-label="Install My Guidelines"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.75" width="12" height="18.5" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M11 17.75h2"/></svg><div class="myg-install-text"><strong>Add to home screen</strong><small>Open it from its own icon.</small></div><button type="button" class="myg-install-action" aria-label="Install My Guidelines" aria-expanded="false">Install</button></aside></template>
 <header><h1>My Guidelines</h1><div id="sub"></div>
@@ -351,4 +356,39 @@ setInterval(sync,800);sync();
   new MutationObserver(follow).observe(document.body, {childList:true});
   follow();
 })();
-</script></body></html>
+</script><script>
+(function(){
+ 'use strict';
+ var marker=document.querySelector('meta[name="myg-shell-version"]');
+ if(!marker||!window.fetch||!window.URL)return;
+ var local=marker.content,inflight=false,last=0,seen='';
+ function currentEntry(release){
+  var next=new URL(location.href),query=document.getElementById('q');
+  if(query&&query.value.trim())next.searchParams.set('q',query.value.trim());
+  else if(query)next.searchParams.delete('q');
+  next.searchParams.set('release',release);return next.href;
+ }
+ function check(){
+  if(document.visibilityState==='hidden'||inflight||Date.now()-last<60000)return;
+  inflight=true;last=Date.now();
+  var url=new URL('./index.html',location.href);url.searchParams.set('check-shell',String(Math.floor(Date.now()/60000)));
+  fetch(url,{cache:'no-store',credentials:'omit'}).then(function(r){if(!r.ok||new URL(r.url).origin!==location.origin)return '';return r.text();}).then(function(html){
+   if(!html)return;
+   var m=html.match(/<meta name="myg-shell-version" content="(\d{8}\.\d{3})">/),remote=m&&m[1];
+   if(!remote||remote<=local||remote===seen||!/^\d{8}\.\d{3}$/.test(remote))return;
+   var list=document.getElementById('list');if(!list||!list.parentNode)return;
+   seen=remote;var box=document.getElementById('myg-new-version');
+   if(!box){
+    box=document.createElement('aside');box.id='myg-new-version';box.setAttribute('role','status');
+    var copy=document.createElement('span');copy.textContent='My Guidelines has an update.';box.appendChild(copy);
+    var a=document.createElement('a');a.textContent='Open latest version';box.appendChild(a);list.before(box);
+   }
+   var link=box.querySelector('a');link.href=currentEntry(remote);
+   link.onclick=function(){link.href=currentEntry(remote);};
+  }).catch(function(){}).then(function(){inflight=false;});
+ }
+ window.addEventListener('pageshow',check);
+ document.addEventListener('visibilitychange',check);
+})();
+</script>
+</body></html>
