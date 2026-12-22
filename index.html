@@ -102,6 +102,30 @@ button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-bo
 <link rel="stylesheet" href="/guidelines/myg-entry-v1.css">
 <script src="/guidelines/myg-entry-v1.js" data-poster="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.jpg" data-video="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.mp4" data-title="My Guidelines"></script>
 <!-- myg-entry: end -->
+<style id="myg-key-points-tables">
+/* Key points: one panel language based on the GTG 63 tables; leave all source tables and details intact. */
+#list .card .sum .kp-table{margin:6px 0 8px;background:#fff;border:1px solid #d6dfe6;border-radius:10px;overflow:hidden}
+#list .card .sum .kp-table>.tbt{color:#8b2720;padding:8px 9px 1px;font-size:12px;line-height:1.25;display:flex;align-items:flex-start;gap:7px;font-weight:750}
+#list .card .sum .kp-table>.tbt:before{content:"";width:4px;height:14px;margin-top:0;flex:none;border-radius:3px;background:var(--c,#1f7658)}
+#list .card .sum .kp-table .kp-tbw{padding:6px 8px 8px}
+#list .card .sum .kp-table :is(ul[data-u],.kp-grid){list-style:none;padding:0;margin:0;border-inline:1px solid #dce4eb;border-top:1px solid #dce4eb;min-width:0}
+#list .card .sum .kp-table .kp-head,#list .card .sum .kp-table .kp-entry,#list .card .sum .kp-table .esc-point{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr)}
+#list .card .sum .kp-table .kp-head{background:var(--t,#e3f4ec);color:#16364b;font-weight:750;font-size:11.5px;border:1px solid #dce4eb;border-bottom:0}
+#list .card .sum .kp-table .kp-head>span{padding:5px 7px}
+#list .card .sum .kp-table .kp-head>span+span{border-inline-start:1px solid #dce4eb}
+#list .card .sum .kp-table .kp-entry,#list .card .sum .kp-table .esc-point{margin:0;padding:0;border:0;border-bottom:1px solid #dce4eb;border-radius:0;background:#fff;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#list .card .sum .kp-table .kp-entry:nth-child(even),#list .card .sum .kp-table .esc-point:nth-child(even){background:#f7f9fb}
+#list .card .sum .kp-table .kp-entry.hl{background:#fff3b0}
+#list .card .sum .kp-table :is(.kp-topic,.kp-detail){padding:6px 7px;min-width:0}
+#list .card .sum .kp-table .kp-topic{font-size:12px;font-weight:720;letter-spacing:-.12px;color:#17364c;border-inline-end:1px solid #dce4eb}
+#list .card .sum .kp-table .kp-topic :is(.hd,b){color:inherit}
+#list .card .sum .kp-table .kp-full{grid-column:1/-1}
+#list .card .sum .kp-table .kp-source{color:#566778;font-size:11.5px}
+#list .card .sum .kp-table .esc-point>b{grid-row:1/3;padding:6px 7px;color:#17364c;border-inline-end:1px solid #dce4eb;overflow-wrap:anywhere}
+#list .card .sum .kp-table .esc-point p{margin:0;padding:6px 7px 2px}
+#list .card .sum .kp-table .esc-point small{grid-column:2;padding:0 7px 6px}
+@media(max-width:350px){#list .card .sum .kp-table :is(.kp-head,.kp-entry,.esc-point){grid-template-columns:minmax(0,36%) minmax(0,1fr)}#list .card .sum .kp-table .kp-tbw{padding-inline:5px}#list .card .sum .kp-table .kp-topic,#list .card .sum .kp-table .kp-detail,#list .card .sum .kp-table .kp-head>span{padding-inline:5px}}
+</style>
 <style id="myg-compact-topic-slots">
 body #list .card>.fc-trow{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.45fr) 0 minmax(0,1.10fr) minmax(0,1.27fr) minmax(0,1.13fr);align-items:stretch;column-gap:0;padding:5px 3px 7px}
 body #list .card>.fc-trow>.fc-chip{min-width:0;min-height:44px;margin:0 1.5px;padding:2px 2px;font-size:11px;line-height:1.13;gap:2px}
@@ -134,7 +158,7 @@ body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:
 <script>window.FLOW_SURFACE="guidelines"</script>
 <script src="/guidelines/flow/flow-manifest.js"></script>
 <script src="/guidelines/flow/flow-diags.js"></script>
-<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="esc-2025/data.js?v=1"></script><script src="esc-2025/topic.js?v=1"></script><script src="2-app.js?v=ng257-tog26-1-tog56-cg150-fmpearl-87c7ec0253bf"></script>
+<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="esc-2025/data.js?v=1"></script><script src="esc-2025/topic.js?v=kptables1"></script><script src="2-app.js?v=ng257-tog26-1-tog56-cg150-kptables1"></script>
 <script src="/guidelines/flow/myg-flow-charts-england-rm.js?v=ng257-fertility-comparison-fmpearl-df706995ea69"></script><script src="gl-extras.js?v=7"></script><script src="gl-fav.js?v=f3"></script><script>
 /* staged: linkify archived-note references */
 (function(){
