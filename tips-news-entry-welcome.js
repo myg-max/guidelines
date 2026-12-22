@@ -58,6 +58,7 @@ function show(){
  if(app==='index.html'&&window.SIP58_REVIEW)addTopicNotice({id:'sip58-2026-update-1',go:{x:'guideline-topic',tab:'sip',key:'sip|SIP 58'},text:'New: Updated Key points for RCOG SIP 58 (2026 second edition).'});
  if(app==='index.html'&&window.ESC25)addTopicNotice({id:'esc25-pregnancy-new-1',go:{x:'guideline-topic',tab:'esc',key:'esc|ESC 2025'},text:'New: ESC 2025 cardiovascular disease in pregnancy.'});
  if(app==='index.html')addTopicNotice({id:'ng257-tog26-ui-1',go:{x:'guideline-topic',tab:'nice',key:'nice|NG257'},text:'New: NICE NG257 fertility problems key points updated with the TOG 2026 unexplained infertility review.'});
+ if(app==='index.html'){var podcastTip={id:'podcast-coming-soon-1',verbatim:1,text:'Podcast coming soon'};var podcastKey='tno_'+app+'_'+podcastTip.id,podcastSeen='';try{podcastSeen=localStorage.getItem(podcastKey)||''}catch(e){}if(podcastSeen!==podcastTip.id)items.unshift({TN:podcastTip,key:podcastKey});}
  if(!items.length)return;
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
