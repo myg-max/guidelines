@@ -119,14 +119,22 @@ if(!document.getElementById('qhcss')){var qst=document.createElement('style');qs
 function row0(i){return '<a class="r k-'+i.k+'" id="i-'+encodeURIComponent(i.key)+'" href="'+esc(i.u)+'"'+(sip58Edition(i)?' target="_blank" rel="noopener noreferrer"':'')+'><span class="b">'+hlText(i.b)+'</span><span><div class="t">'+hlText(i.t)+'</div>'+(i.s?'<div class="s">'+hlText(i.s)+'</div>':'')+'</span></a>'}
 var sip58Style=document.createElement('style');sip58Style.textContent='.sip58-refs{font-size:13px}.sip58-refs a{color:#245888;font-weight:700}';document.head.appendChild(sip58Style);
 function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].t;return ""}
-function row(i){if(i.k==="esc"&&window.ESC25)return window.ESC25.row(i,deepSnippet(i));if(i.k==="tog"&&i.u===FMTOG.url){var hm=row0(i).replace(' href="',' target="_blank" rel="noopener noreferrer" href="');return '<div class="card k-tog" data-fm-topic>'+hm+deepSnippet(i)+'<details class="sum"><summary>Key points</summary><div class="sw">'+FMTOG.panel+'</div></details></div>';}var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
+function kpEntry(h){
+ var label=/^(<span class="hd">[^<]+:<\/span>|<b>[^<:]{2,70}<\/b>:|<b>[^<:]{2,70}:<\/b>|[A-Za-z][A-Za-z0-9 &;,'’()–/+\-]{2,60}:)(?=\s)/.exec(h);
+ var isSource=/^(?:<b>|<span class="hd">)?SOURCE NOTE/i.test(h);
+ var inner=label&&!isSource?'<span class="kp-topic">'+label[0]+'</span><span class="kp-detail">'+h.slice(label[0].length)+'</span>':'<span class="kp-detail kp-full'+(isSource?' kp-source':'')+'">'+h+'</span>';
+ return '<li class="kp-entry">'+inner+'</li>';
+}
+function kpPanel(ul){return '<div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw"><div class="kp-head" aria-hidden="true"><span>Point</span><span>Details</span></div>'+ul+'</div></div>'}
+function kpExisting(h){return kpPanel(h.replace(/<li>([\s\S]*?)<\/li>/g,function(_,content){return kpEntry(content)}))}
+function row(i){if(i.k==="esc"&&window.ESC25)return window.ESC25.row(i,deepSnippet(i));if(i.k==="tog"&&i.u===FMTOG.url){var hm=row0(i).replace(' href="',' target="_blank" rel="noopener noreferrer" href="');return '<div class="card k-tog" data-fm-topic>'+hm+deepSnippet(i)+'<details class="sum"><summary>Key points</summary><div class="sw">'+kpExisting(FMTOG.panel)+'</div></details></div>';}var at=altype(i),h=row0(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
  var m=SM[i.u],xd=hlHtml(((window.TABLES&&window.TABLES[i.u])||'')+((window.DIAGS&&window.DIAGS[i.u])||''));
  if(!m&&!xd)return '<div class="card k-'+i.k+'">'+h+deepSnippet(i)+'<div class="sum soon">Summary coming soon</div></div>';
  var GN=(window.GLN||{notes:{},hl:{}}),hasN=!!(GN.notes&&GN.notes[i.u]);
  var hasAudio=!!(window.RC_AUDIO&&window.RC_AUDIO[i.u]);
  var rcr=m?'<div class="rcrow"><button type="button" class="rcb1" data-rcard="'+encodeURIComponent(i.key)+'" data-rcurl="'+esc(i.u)+'"'+(hasAudio?' data-rc-combined="1"':'')+'>'+(hasAudio?'Revision card and Listen':'Revision card')+'</button>'+(hasN?'<span class="gnmark" title="You have a note on this">\u270E</span>':'')+'</div>':'';
  var gnw=m?'<div class="gnw"><div class="gnhint">Tap a key point to highlight it. Your notes and highlights are saved on this device.</div><textarea class="gnote" data-u="'+esc(i.u)+'" rows="2" placeholder="My notes on this guideline">'+esc((GN.notes||{})[i.u]||'')+'</textarea></div>':'';
- return '<div class="card k-'+i.k+'">'+h+deepSnippet(i)+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?'<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return '<li>'+fmt(x,i.u)+(safetyUpdate(x)?' <a href="'+safetyUpdate(x).u+'" target="_blank" rel="noopener">Update source</a>':'')+'</li>'}).join('')+'</ul>'+(GLP14REFS[i.u]?'<p>Reference links: '+GLP14REFS[i.u].map(function(r){return '<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>'}).join('; ')+'</p>':''):'')+xd+(sip58Edition(i)?sip58Links():'')+gnw+'</div></details>'+rcr+'</div>'}
+ return '<div class="card k-'+i.k+'">'+h+deepSnippet(i)+'<details class="sum"><summary>'+(m?'Key points':'Pathway chart')+'</summary><div class="sw">'+(m?kpPanel('<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return kpEntry(fmt(x,i.u)+(safetyUpdate(x)?' <a href="'+safetyUpdate(x).u+'" target="_blank" rel="noopener">Update source</a>':''))}).join('')+'</ul>')+(GLP14REFS[i.u]?'<p>Reference links: '+GLP14REFS[i.u].map(function(r){return '<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a>'}).join('; ')+'</p>':''):'')+xd+(sip58Edition(i)?sip58Links():'')+gnw+'</div></details>'+rcr+'</div>'}
 function banner(){if(!AL.length)return "";
  var nm={};TABS.forEach(function(t){nm[t[0]]=t[1]});nm.qb="Question bank";
  var g={},order=[];
