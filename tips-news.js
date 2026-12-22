@@ -59,6 +59,7 @@ function show(){
  if(app==='index.html'&&window.ESC25)addTopicNotice({id:'esc25-pregnancy-new-1',go:{x:'guideline-topic',tab:'esc',key:'esc|ESC 2025'},text:'New: ESC 2025 cardiovascular disease in pregnancy.'});
  if(app==='index.html')addTopicNotice({id:'ng257-tog26-ui-1',go:{x:'guideline-topic',tab:'nice',key:'nice|NG257'},text:'New: NICE NG257 fertility problems key points updated with the TOG 2026 unexplained infertility review.'});
  if(app==='index.html'){var podcastTip={id:'podcast-coming-soon-1',verbatim:1,text:'Podcast coming soon'};var podcastKey='tno_'+app+'_'+podcastTip.id,podcastSeen='';try{podcastSeen=localStorage.getItem(podcastKey)||''}catch(e){}if(podcastSeen!==podcastTip.id)items.unshift({TN:podcastTip,key:podcastKey});}
+ if(app==='index.html'){var fetalTip={id:'fetal-sba-share-coming-soon-1',verbatim:1,text:'Coming soon in Fetal Medicine: Quick SBA quiz and a shareable key-point card.'};var fetalKey='tno_'+app+'_'+fetalTip.id,fetalSeen='';try{fetalSeen=localStorage.getItem(fetalKey)||''}catch(e){}if(fetalSeen!==fetalTip.id)items.unshift({TN:fetalTip,key:fetalKey});}
  if(!items.length)return;
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
