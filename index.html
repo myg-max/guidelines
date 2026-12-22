@@ -102,6 +102,22 @@ button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-bo
 <link rel="stylesheet" href="/guidelines/myg-entry-v1.css">
 <script src="/guidelines/myg-entry-v1.js" data-poster="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.jpg" data-video="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.mp4" data-title="My Guidelines"></script>
 <!-- myg-entry: end -->
+<style id="myg-compact-topic-slots">
+body #list .card>.fc-trow{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.45fr) 0 minmax(0,1.10fr) minmax(0,1.27fr) minmax(0,1.13fr);align-items:stretch;column-gap:0;padding:5px 3px 7px}
+body #list .card>.fc-trow>.fc-chip{min-width:0;min-height:44px;margin:0 1.5px;padding:2px 2px;font-size:11px;line-height:1.13;gap:2px}
+body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]{font-size:10.5px}
+body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:6;grid-row:1;font-size:10.5px}
+body #list .card>.fc-trow>.fc-chip svg{width:11px;height:11px;flex:0 0 11px}
+@media(max-width:390px){body #list .card>.fc-trow>.fc-chip svg{display:none}body #list .card>.fc-trow>.fc-chip[data-fc-slot="1"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="4"]{font-size:10px}}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{font-size:9.5px;margin-inline:1px;padding-inline:0;gap:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"] svg{width:9px;height:9px;flex-basis:9px}}
+body #list .card>.fc-trow>.fc-chip{position:relative;inset:auto;isolation:isolate;border-color:transparent;background:transparent;padding:2px 4px}
+body #list .card>.fc-trow>.fc-chip::before{content:"";position:absolute;z-index:-1;inset:4px 3px;border:1px solid #c9e1e7;border-radius:6px;background:#edf7f8;pointer-events:none}
+body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible){border-color:transparent;background:transparent}
+body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible)::before{border-color:#287a89;background:#d5eef0}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip{padding-inline:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="4"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{font-size:9.25px;letter-spacing:-.23px;gap:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"] svg{width:8px;height:8px;flex-basis:8px}}
+body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:1.03}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{letter-spacing:-.3px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]::before,body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]::before{left:2px;right:2px}}
+</style>
 </head><body>
 <template id="myg-install-template"><aside class="myg-install-tip" aria-label="Install My Guidelines"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.75" width="12" height="18.5" rx="2.5"/><path d="M12 7v7m-2.5-2.5L12 14l2.5-2.5M11 17.75h2"/></svg><div class="myg-install-text"><strong>Add to home screen</strong><small>Open it from its own icon.</small></div><button type="button" class="myg-install-action" aria-label="Install My Guidelines" aria-expanded="false">Install</button></aside></template>
 <header><h1>My Guidelines</h1><div id="sub"></div>
