@@ -122,7 +122,7 @@ function altype(i){for(var x=0;x<AL.length;x++)if(AL[x].key==i.key)return AL[x].
 function kpEntry(h){
  var label=/^(<span class="hd">[^<]+:<\/span>|<b>[^<:]{2,70}<\/b>:|<b>[^<:]{2,70}:<\/b>|[A-Za-z][A-Za-z0-9 &;,'’()–/+\-]{2,60}:)(?=\s)/.exec(h);
  var isSource=/^(?:<b>|<span class="hd">)?SOURCE NOTE/i.test(h);
- var inner=label&&!isSource?'<span class="kp-topic">'+label[0]+'</span><span class="kp-detail">'+h.slice(label[0].length)+'</span>':'<span class="kp-detail kp-full'+(isSource?' kp-source':'')+'">'+h+'</span>';
+ var inner=label&&!isSource?'<div class="kp-topic">'+label[0]+'</div><div class="kp-detail">'+h.slice(label[0].length)+'</div>':'<div class="kp-detail kp-full'+(isSource?' kp-source':'')+'">'+h+'</div>';
  return '<li class="kp-entry">'+inner+'</li>';
 }
 function kpPanel(ul){return '<div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw"><div class="kp-head" aria-hidden="true"><span>Point</span><span>Details</span></div>'+ul+'</div></div>'}
