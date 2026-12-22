@@ -102,6 +102,12 @@ button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-bo
 <link rel="stylesheet" href="/guidelines/myg-entry-v1.css">
 <script src="/guidelines/myg-entry-v1.js" data-poster="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.jpg" data-video="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.mp4" data-title="My Guidelines"></script>
 <!-- myg-entry: end -->
+<style id="myg-source-table-heading-wrap">
+/* Search highlight marks must flow inline with the rest of every source table heading. */
+#list .card .sum .tb:not(.kp-table) .tbt{display:block;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#list .card .sum .tb:not(.kp-table):not(.orig) .tbt::before{display:inline-block;margin-inline-end:7px;vertical-align:-2px}
+#list .card .sum .tb.orig .tbt::before{display:inline;margin-inline-end:.25em}
+</style>
 <style id="myg-key-points-tables">
 /* Key points: one panel language based on the GTG 63 tables; leave all source tables and details intact. */
 #list .card .sum .kp-table{margin:6px 0 8px;background:#fff;border:1px solid #d6dfe6;border-radius:10px;overflow:hidden}
@@ -142,7 +148,7 @@ body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible)::befo
 body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:1.03}
 @media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{letter-spacing:-.3px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]::before,body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]::before{left:2px;right:2px}}
 </style>
-<meta name="myg-shell-version" content="20261222.001">
+<meta name="myg-shell-version" content="20261222.002">
 <style>
 #myg-new-version{margin:8px 10px;padding:8px 10px;border:1px solid #b4d4e7;border-radius:8px;background:#e9f5fc;color:#19394d;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #myg-new-version a{display:inline-flex;min-height:44px;padding:0 12px;align-items:center;border-radius:6px;background:#164e75;text-decoration:none;color:white;font-weight:700}
