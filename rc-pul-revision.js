@@ -66,7 +66,7 @@ function cardHTML(it){
   var ss=sents(i.t),lab=i.h?cleanHdr(i.h):"";
   ss.forEach(function(x){if(STRONG.test(x)&&flags.length<40)flags.push({l:lab,t:x,n:(x.match(/\d/g)||[]).length})});
   var ns=ss.filter(function(x){return NUM.test(x)});
-  if(ns.length)nums.push({l:lab||ss[0],ln:lab?0:40,t:ns.slice(0,2).join(" "),d:ns.length,ix:ix});
+  if(ns.length)nums.push({l:lab||(ns[0]===ss[0]?"":ss[0]),ln:lab?0:40,t:ns.slice(0,2).join(" "),d:ns.length,ix:ix});
   if(ss.length)recs.push({l:lab,t:ss[0],gr:i.gr,rank:i.rank,ix:ix});
  });
  flags=flags.slice(0,6);
