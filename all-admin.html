@@ -14,6 +14,7 @@ html[dir=rtl] .ua-btn{margin:6px 0 0 6px}
 .ua-pill{font-size:11px;padding:2px 7px;border-radius:10px;background:#e8f4ec;color:#1f7a4d}.ua-pill.t{background:#fff3d6;color:#8a6100}.ua-pill.p{background:#e3ecfb;color:#1d4ea8}.ua-pill.d{background:#f7e1de;color:#b3382c}
 .ua-note{font-size:11px;color:#667;margin-top:8px}.ua-msg{margin:10px;padding:10px;border-radius:8px;background:#e2f4eb;color:#1f7a4d;font-weight:600;font-size:13px;display:none}
 .ua-in{width:100%;padding:9px;border:1px solid #c5cedb;border-radius:7px;font-size:16px;margin-top:6px}
+.ua-action-dialog{max-width:calc(100vw - 32px);width:390px;box-sizing:border-box;border:1px solid #b4cad0;border-radius:12px;padding:20px;background:#fff;color:#173034;font:15px/1.5 system-ui;box-shadow:0 12px 34px #142b3450}.ua-action-dialog::backdrop{background:#13262b70}.ua-action-dialog h2{font:750 18px/1.35 system-ui;margin:0 0 12px;color:#123539}.ua-action-dialog p{margin:4px 0}.ua-action-dialog .ua-action-email{overflow-wrap:anywhere;font-weight:700;text-align:start}.ua-action-dialog label{display:block;margin:15px 0 4px}.ua-action-dialog input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;color:#173034;background:#fff;border:1px solid #8ca9ac;border-radius:6px;font:16px system-ui}.ua-action-dialog .ua-action-buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ua-action-dialog .ua-btn{min-height:44px;margin:0}
 </style></head><body class="ua">
 <div class="ua-top"><div><h1 id="t1"></h1><small>Dr. Mostafa ElGendy, MRCOG</small></div><button id="lg">AR</button></div>
 <div class="ua-msg" id="msg"></div>
@@ -119,14 +120,35 @@ saveKey();
 }
 function refresh(){return Promise.all([loadPend(),loadNs()]).then(function(){bar();render()}).catch(function(){$('#out').innerHTML='<div class="ua-card">'+T('err')+'</div>'})}
 function run(ns,e,p,label){var q={email:e};for(var k in p)if(k!='_ns')q[k]=p[k];return call(ns,q).then(function(r){flash((r&&r.ok?T('done'):T('fail'))+': '+label+' '+e);return refresh()}).catch(function(){flash(T('fail'))})}
+var uaSaving=false;
+function actionText(en,ar){return lang==='ar'?ar:en}
+function confirmAction(action,b,ns,e,setup){
+ if(uaSaving||$('#ua-action-dialog'))return;
+ var dlg=document.createElement('dialog');dlg.id='ua-action-dialog';dlg.className='ua-action-dialog';dlg.dir=lang==='ar'?'rtl':'ltr';dlg.setAttribute('aria-labelledby','ua-action-title');
+ var form=document.createElement('form'), head=document.createElement('h2'), desc=document.createElement('p'), addr=document.createElement('p');
+ head.id='ua-action-title';head.textContent=action;desc.textContent=pname(ns);addr.textContent=e;addr.dir='ltr';addr.className='ua-action-email';
+ form.append(head,desc,addr);var input=null;
+ if(setup.kind){var label=document.createElement('label');label.textContent=setup.label;input=document.createElement('input');input.type=setup.kind;input.id='ua-action-value';input.required=true;if(setup.min!==undefined)input.min=setup.min;if(setup.max!==undefined)input.max=setup.max;if(setup.value!==undefined)input.value=setup.value;label.htmlFor=input.id;label.append(input);form.append(label)}
+ var buttons=document.createElement('div');buttons.className='ua-action-buttons';var cancel=document.createElement('button'), okay=document.createElement('button');cancel.type='button';cancel.className='ua-btn';cancel.textContent=actionText('Cancel','إلغاء');okay.type='submit';okay.className='ua-btn '+(setup.danger?'bad':'ok');okay.textContent=actionText('Confirm','تأكيد');buttons.append(cancel,okay);form.append(buttons);dlg.append(form);document.body.append(dlg);
+ dlg.addEventListener('close',function(){dlg.remove();if(b.isConnected&&!b.disabled)b.focus()});cancel.onclick=function(){dlg.close()};
+ form.onsubmit=function(ev){ev.preventDefault();if(uaSaving||!form.reportValidity())return;var p=setup.payload;if(input){p=setup.map(input.value);if(!p)return}uaSaving=true;b.disabled=true;dlg.close();Promise.resolve(run(ns,e,p,action)).finally(function(){uaSaving=false;if(b.isConnected){b.disabled=false;b.focus()}})};
+ try{dlg.showModal();(input||cancel).focus()}catch(e0){dlg.remove();b.focus()}
+}
 document.addEventListener('click',function(ev){var b=ev.target;
  if(b.id=='lg'){lang=lang=='ar'?'en':'ar';localStorage.setItem('uaLang',lang);dir();bar();render();return}
  if(b.closest&&b.closest('.stclk')){var sk=b.closest('.stclk').dataset.stat;statdrill=(statdrill&&statdrill.k==sk)?null:{k:sk};render();return}
  if(b.classList.contains('ua-chip')){cur=b.dataset.ns;filter='';data=null;statdrill=null;bar();render();loadNs().then(render);return}
- if(b.id=='ad'){var e=$('#ne').value.trim();if(!e||!confirm(T('sure')+' '+e))return;run(cur,e,{plan:$('#np').value},T('save'));return}
- if(b.classList.contains('ua-btn')&&b.dataset.e){var p=JSON.parse(b.dataset.p);if(p.expat===1){var em0=b.dataset.e,pn=p._ns||cur;var di=document.createElement('input');di.type='date';di.min=new Date().toISOString().slice(0,10);di.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:99;font-size:18px;padding:10px';document.body.appendChild(di);di.addEventListener('change',function(){var dv0=di.value;di.remove();if(!/^\d{4}-\d{2}-\d{2}$/.test(dv0))return;if(!confirm(T('sure')+' '+em0+' -> '+dv0))return;run(pn,em0,{expat:dv0},T('setexp'))});di.addEventListener('blur',function(){setTimeout(function(){di.remove()},300)});di.focus();if(di.showPicker){try{di.showPicker()}catch(x){}}return}if(p.qcap===1){var qv=prompt(lang=='ar'?'\u0639\u062f\u062f \u0627\u0644\u0623\u0633\u0626\u0644\u0629 (0 = \u0628\u062f\u0648\u0646 \u062d\u062f)':'Question cap (0 = no cap)','30');if(qv===null)return;var qn=parseInt(qv,10);if(!(qn>=0&&qn<10000))return;b.disabled=true;run(p._ns||cur,b.dataset.e,{qlim:qn},b.textContent);return}if(p.days===0){var dv=prompt(lang=='ar'?'\u0648\u0627\u0641\u0642 \u0643\u0627\u0645 \u064a\u0648\u0645\u061f':'Approve for how many days?','7');if(dv===null)return;var dn=parseInt(dv,10);p.days=(dn>0&&dn<3650)?dn:7}if(b.dataset.c&&!confirm(T('sure')+' '+b.textContent+' / '+b.dataset.e))return;b.disabled=true;run(p._ns||cur,b.dataset.e,p,b.textContent)}});
+ if(b.id=='ad'){var e=$('#ne').value.trim(),mode=$('#np');if(!e||!mode||!$('#ne').checkValidity())return;var ns=cur;if(ns==='all')return;var plan=mode.value,chosen=mode.options[mode.selectedIndex].textContent;confirmAction(T('save')+' ('+chosen+')',b,ns,e,{payload:{plan:plan}});return}
+ if(b.classList.contains('ua-btn')&&b.dataset.e){
+  var p=JSON.parse(b.dataset.p),em=b.dataset.e,pn=p._ns||cur,label=b.textContent;
+  if(p.expat===1){confirmAction(label,b,pn,em,{kind:'date',label:actionText('Expiry date','تاريخ انتهاء الاشتراك'),min:new Date().toISOString().slice(0,10),map:function(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)?{expat:v}:null}});return}
+  if(p.qcap===1){confirmAction(label,b,pn,em,{kind:'number',label:actionText('Question cap (0 = no cap)','عدد الأسئلة (0 = بدون حد)'),min:0,max:9999,value:30,map:function(v){var n=Number(v);return Number.isInteger(n)&&n>=0&&n<10000?{qlim:n}:null}});return}
+  if(p.days===0){confirmAction(label,b,pn,em,{kind:'number',label:actionText('Approve for how many days?','وافق كام يوم؟'),min:1,max:3649,value:7,map:function(v){var n=Number(v);return Number.isInteger(n)&&n>0&&n<3650?{days:n}:null}});return}
+  confirmAction(label,b,pn,em,{payload:p,danger:b.classList.contains('bad')});
+ }
+});
 document.addEventListener('input',function(ev){if(ev.target.id=='sq'){filter=ev.target.value.toLowerCase();var pos=ev.target.selectionStart;render();var s=$('#sq');s.focus();s.setSelectionRange(pos,pos)}});
 dir();
-if(!KEY){$('#out').innerHTML=deniedBox();wireKeyBox();}else{refresh();setInterval(function(){if(!document.hidden&&!document.activeElement.id)refresh()},60000)}
+if(!KEY){$('#out').innerHTML=deniedBox();wireKeyBox();}else{refresh();setInterval(function(){if(!document.hidden&&!document.activeElement.id&&!document.getElementById('ua-action-dialog')&&!uaSaving)refresh()},60000)}
 })();
 </script></body></html>
