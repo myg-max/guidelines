@@ -165,11 +165,18 @@ function archLook(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<
 function archFind(sec,num){try{var D=window.DATA||{},a=D[sec]||[];for(var g=0;g<a.length;g++){var it=a[g].items||[];for(var j=0;j<it.length;j++){if(String(it[j].num)===num)return sec+"|"+(sec=="gtg"?"GTG "+num:num)}}}catch(e){}return null}
 function goA(key,label){return '<a class="golink" href="#i-'+encodeURIComponent(key)+'" data-goto="'+key+'">'+label+'</a>'}
 function archLink(t){return t.replace(/GTG (\d+[ab]?)/g,function(m,n){var k=archFind("gtg",n);return k?goA(k,"GTG "+n):m}).replace(/\bNG(\d+)/g,function(m,n){var k=archFind("nice","NG"+n);return k?goA(k,"NG"+n):m})}
+/* Only these bundled archival summaries were checked against complete originals. */
+function archivedHistoricalPoints(i,n){
+ if(n!=="22"&&n!=="33"&&n!=="61")return "";
+ var m=window.SUMS&&window.SUMS[i.u];
+ if(!Array.isArray(m)||m.length<2||!m.every(function(x){return typeof x==="string"})||m[0].indexOf("SOURCE NOTE:")!==0)return "";
+ return '<details class="sum historical-gtg"><summary>Historical key points</summary><div class="sw">'+kpPanel('<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return kpEntry(fmt(x,i.u))}).join('')+'</ul>')+'</div></details>';
+}
 var oldRow=window.row;
 window.row=function(i){
  if(i.k=="gtg"&&i.s=="Archived"){var n=i.b.replace("GTG ","");var r=R[n];
   if(r){var h=row0(i),at=altype(i);if(at)h=h.replace('<span class="b">','<span class="nw">'+at.toUpperCase()+'</span><span class="b">');
-   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+archLink(esc(r))+archExt(n)+'</div></div>'}}
+   return '<div class="card k-gtg">'+h+'<div class="sum arch"><b>Archived by RCOG.</b> Use instead: '+archLink(esc(r))+archExt(n)+'</div>'+archivedHistoricalPoints(i,n)+'</div>'}}
  return oldRow(i)};
 var st=document.createElement("style");st.textContent=".card .sum.arch{padding:8px 12px;font-size:13px;line-height:1.4;color:#5b3a00;background:#fff4dc;border-top:1px solid #f0d9a8}.card .sum.arch b{color:#8a4b00}";document.head.appendChild(st);
 if(window.render)render();
