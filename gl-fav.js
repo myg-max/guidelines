@@ -170,7 +170,7 @@ function archivedHistoricalPoints(i,n){
  if(n!=="22"&&n!=="33"&&n!=="61")return "";
  var m=window.SUMS&&window.SUMS[i.u];
  if(!Array.isArray(m)||m.length<2||!m.every(function(x){return typeof x==="string"})||m[0].indexOf("SOURCE NOTE:")!==0)return "";
- return '<details class="sum historical-gtg"><summary>Historical key points</summary><div class="sw">'+kpPanel('<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return kpEntry(fmt(x,i.u))}).join('')+'</ul>')+'</div></details>';
+ return '<div class="sum historical-gtg"><details><summary>Historical key points</summary><div class="sw">'+kpPanel('<ul data-u="'+esc(i.u)+'">'+m.map(function(x){return kpEntry(fmt(x,i.u))}).join('')+'</ul>')+'</div></details></div>';
 }
 var oldRow=window.row;
 window.row=function(i){
