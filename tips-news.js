@@ -53,13 +53,22 @@ function show(){
   items.push({TN:TN,key:key});
  });
  // Hide only the calculator-merger announcement on the My Guidelines home page.
- if(app!=='index.html'&&!['1-pregnancy-breastfeeding-drug-reference.html','14-og-calculators.html','5-shock-index-blood-loss-calculator.html','2-vte-risk-calculator-pregnancy.html','signin.html'].includes(app)){var mk='tno_'+app+'_calc-merger-dec26',mse='';try{mse=localStorage.getItem(mk)||''}catch(e){}if(mse!=='calc-merger-dec26')items.unshift({TN:{id:'calc-merger-dec26',verbatim:1,text:"New ✨ Three tools are now one: My O&G Calculators\nDue date, Bishop Score, Anti-D, APGAR, VTE risk and Shock Index & Blood Loss, all in one place.\nTry every feature free for 2 days, even if you already have access to another app. Request access now.",href:'/guidelines/14-og-calculators.html',hrefText:'Request access now'},key:mk});}
  function addTopicNotice(TN){var key='tno_'+app+'_'+TN.id,seen='';try{seen=localStorage.getItem(key)||''}catch(e){}if(seen!==TN.id)items.unshift({TN:TN,key:key,compact:true});}
  if(app==='index.html'&&window.SIP58_REVIEW)addTopicNotice({id:'sip58-2026-update-1',go:{x:'guideline-topic',tab:'sip',key:'sip|SIP 58'},text:'New: Updated Key points for RCOG SIP 58 (2026 second edition).'});
  if(app==='index.html'&&window.ESC25)addTopicNotice({id:'esc25-pregnancy-new-1',go:{x:'guideline-topic',tab:'esc',key:'esc|ESC 2025'},text:'New: ESC 2025 cardiovascular disease in pregnancy.'});
  if(app==='index.html')addTopicNotice({id:'ng257-tog26-ui-1',go:{x:'guideline-topic',tab:'nice',key:'nice|NG257'},text:'New: NICE NG257 fertility problems key points updated with the TOG 2026 unexplained infertility review.'});
  if(app==='index.html'){var podcastTip={id:'podcast-coming-soon-1',verbatim:1,text:'Podcast coming soon'};var podcastKey='tno_'+app+'_'+podcastTip.id,podcastSeen='';try{podcastSeen=localStorage.getItem(podcastKey)||''}catch(e){}if(podcastSeen!==podcastTip.id)items.unshift({TN:podcastTip,key:podcastKey});}
  if(app==='index.html'){var fetalTip={id:'fetal-sba-share-coming-soon-1',verbatim:1,text:'Coming soon in Fetal Medicine: Quick SBA quiz and a shareable key-point card.'};var fetalKey='tno_'+app+'_'+fetalTip.id,fetalSeen='';try{fetalSeen=localStorage.getItem(fetalKey)||''}catch(e){}if(fetalSeen!==fetalTip.id)items.unshift({TN:fetalTip,key:fetalKey});}
+ // Replace the retired two-day Calculators promotion without changing other tips.
+ var calcTipPath=location.pathname.replace(/\/+$|\.html$/g,'');
+ var calcTipRoutes=["index","1-pregnancy-breastfeeding-drug-reference","3-digital-partograph","4-ctg-interpretation-trainer","7-pregnancy-tests-by-week","8-gynaecological-cancer-staging","9-mrcog-question-bank","10-mrcog-part3-osce","11-antenatal-lab-trainer","12-fetal-growth-edd-calculator","13-ultrasound-interpretation-trainer","14-obstetric-emergency-algorithms","15-mrcog-part1-question-bank","16-differential-diagnosis-trainer","17-saudi-board-question-bank","18-viva-practice","19-case-log","20-ukmec-condition-checker","21-algorithms-flowcharts","22-og-investigations","23-og-decisions","24-my-labour-room","25-mrcog-part3-osce-and-viva","emerg"];
+ var calcTipRelative=calcTipPath.startsWith('/guidelines/')?calcTipPath.slice(12):'';
+ if(calcTipPath==='/guidelines'||calcTipRoutes.indexOf(calcTipRelative)!==-1||/^oet-(?:flashcards|listening-words|listening|reading|study-hub|writing)(?:\/1-index)?$/.test(calcTipRelative)){
+  var calcTip={"id":"calc-free-dec26-1","verbatim":1,"text":"My O&G Calculators is now completely FREE. Six clinical calculators in one place: due date, Bishop score, Anti-D, APGAR, VTE risk and Shock Index. Open it with your email, no payment.","href":"https://myg-max.github.io/guidelines/14-og-calculators.html","hrefText":"Open My O&G Calculators"};
+  var calcTipKey='tno_'+(calcTipRelative||'index')+'_'+calcTip.id,calcTipSeen='';
+  try{calcTipSeen=localStorage.getItem(calcTipKey)||''}catch(e){}
+  if(calcTipSeen!==calcTip.id)items.unshift({TN:calcTip,key:calcTipKey});
+ }
  if(!items.length)return;
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
