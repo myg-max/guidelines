@@ -17,7 +17,7 @@ html[dir=rtl] .ua-btn{margin:6px 0 0 6px}
 .ua-action-dialog{max-width:calc(100vw - 32px);width:390px;box-sizing:border-box;border:1px solid #b4cad0;border-radius:12px;padding:20px;background:#fff;color:#173034;font:15px/1.5 system-ui;box-shadow:0 12px 34px #142b3450}.ua-action-dialog::backdrop{background:#13262b70}.ua-action-dialog h2{font:750 18px/1.35 system-ui;margin:0 0 12px;color:#123539}.ua-action-dialog p{margin:4px 0}.ua-action-dialog .ua-action-email{overflow-wrap:anywhere;font-weight:700;text-align:start}.ua-action-dialog label{display:block;margin:15px 0 4px}.ua-action-dialog input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;color:#173034;background:#fff;border:1px solid #8ca9ac;border-radius:6px;font:16px system-ui}.ua-action-dialog .ua-action-buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ua-action-dialog .ua-btn{min-height:44px;margin:0}
 .ua-list-section h3{margin:4px 0 10px;font-size:16px}.ua-list-user{padding:8px 0;border-top:1px solid #e5eaf0}.ua-list-user .ua-em{overflow-wrap:anywhere}.ua-list-paid{background:#1f7551;color:#fff}
 </style></head><body class="ua">
-<div class="ua-top"><div><h1 id="t1"></h1><small>Dr. Mostafa ElGendy, MRCOG</small></div><button id="lg">AR</button></div>
+<div class="ua-top"><div><h1 id="t1"></h1><small>Dr. Mostafa ElGendy, MRCOG</small></div></div>
 <div class="ua-msg" id="msg"></div>
 <div class="ua-bar" id="bar"></div>
 <div id="out"><div class="ua-card">...</div></div>
@@ -44,7 +44,7 @@ function wireKeyBox(){var b=document.getElementById('kb');if(!b)return;b.onclick
 var PROG=[['gl','My Guidelines','الإرشادات'],['p1','Part 1','الجزء الأول'],['qb','Part 2','الجزء الثاني'],['obem','Emergencies','الطوارئ'],['osceviva','MRCOG Part 3 OSCE and Viva','MRCOG Part 3 OSCE and Viva'],['labourroom','My Labour Room','My Labour Room'],['drugs','My O&G Drugs','الأدوية'],['stage','Staging','التصنيف'],['inv','Investigations','التحقيقات'],['dec','Decisions','القرارات'],['calc','Calculators','الحاسبات'],['saudi','Saudi Board','السعودي'],['caselog','Case Log','السجل'],['ukmec','UKMEC','UKMEC'],['algo','Algorithms','Algorithms']];
 var L={en:{title:'Admin: all programs',pend:'Pending, all programs',none:'No pending requests',nousers:'No users in this category',cnt:'Accounts',trial:'trial',full:'full',free:'free',pending:'pending',expired:'expired',declined:'declined',users:'Users',search:'Search email',ap:'Approve 7d',ap1y:'Full 1 year',setexp:'Set expiry',paid:'Paid',unpaid:'Unpaid',paidc:'paid',dc:'Decline',add7:'+7d',mkfull:'Make Full',mkfree:'Make Free',rst:'Reset devices',rm:'Remove',addb:'Add or upgrade by Gmail',save:'Save',left:'days left',dev:'devices',noexp:'no expiry',expd:'expired',joined:'joined',owner:'owner',sure:'Confirm?',done:'Done',fail:'Failed, refresh',denied:'Access denied. Paste the admin key in the box below.',err:'Could not load',manual:'Make Full is manual, only by you. Nothing here takes payment.',ns:'Program',fullopt:'Full',freeopt:'Free',trialnote:'Mode switches (closed / open / free limit) are not on this page yet.'},
 ar:{title:'الإدارة: كل البرامج',pend:'طلبات معلقة، كل البرامج',none:'لا توجد طلبات معلقة',nousers:'لا يوجد مستخدمون هنا',cnt:'الحسابات',trial:'تجريبي',full:'كامل',free:'مجاني',pending:'معلق',expired:'منتهي',declined:'مرفوض',users:'المستخدمون',search:'ابحث بالإيميل',ap:'موافقة 7 أيام',ap1y:'كامل لمدة سنة',setexp:'تحديد تاريخ الانتهاء',paid:'دفع',unpaid:'لم يدفع',paidc:'دفعوا',dc:'رفض',add7:'+7 أيام',mkfull:'اجعله كامل',mkfree:'اجعله مجاني',rst:'تصفير الأجهزة',rm:'حذف',addb:'إضافة أو ترقية بالإيميل',save:'حفظ',left:'يوم متبقي',dev:'أجهزة',noexp:'بدون انتهاء',expd:'منتهي',joined:'انضم',owner:'المالك',sure:'تأكيد؟',done:'تم',fail:'فشل، حدّث الصفحة',denied:'مرفوض. الصق مفتاح الإدارة في المربع بالأسفل',err:'تعذر التحميل',manual:'التحويل إلى كامل يدوي فقط منك. لا يوجد دفع هنا.',ns:'البرنامج',fullopt:'كامل',freeopt:'مجاني',trialnote:'مفاتيح الوضع (إغلاق / فتح / حد مجاني) ليست في هذه الصفحة بعد.'}};
-var lang=(localStorage.getItem('uaLang')||'en'),cur='gl',pend={},data=null,filter='';var statdrill=null;
+var lang='en',cur='gl',pend={},data=null,filter='';var statdrill=null;
 function T(k){return L[lang][k]}
 function $(s){return document.querySelector(s)}
 function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
@@ -52,7 +52,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp
 function pname(ns){for(var i=0;i<PROG.length;i++)if(PROG[i][0]==ns)return lang=='ar'?PROG[i][2]:PROG[i][1];return ns}
 function call(ns,p){var s='a=admin&view=json&key='+encodeURIComponent(KEY);if(ns!='gl')s+='&ns='+ns;for(var k in p)s+='&'+k+'='+encodeURIComponent(p[k]);return fetch(API+'?'+s,{redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){return r.json()})}
 function flash(t){var m=$('#msg');m.style.display='block';m.textContent=t}
-function dir(){document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.documentElement.lang=lang;$('#t1').textContent=T('title');$('#lg').textContent=lang=='ar'?'EN':'AR'}
+function dir(){document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.documentElement.lang=lang;$('#t1').textContent=T('title')}
 function bar(){var h='',tp=0;Object.keys(pend).forEach(function(k){tp+=(pend[k]||[]).length});h+='<span class="ua-chip'+(cur=='all'?' on':'')+'" data-ns="all">'+(lang=='ar'?'\u0627\u0644\u0643\u0644':'All')+(tp?'<i>'+tp+'</i>':'')+'</span>';PROG.forEach(function(p){var n=(pend[p[0]]||[]).length;h+='<span class="ua-chip'+(p[0]==cur?' on':'')+'" data-ns="'+p[0]+'">'+esc(pname(p[0]))+(n?'<i>'+n+'</i>':'')+'</span>'});$('#bar').innerHTML=h}
 // This is a display exclusion for one My Guidelines test record, not access control.
 var adminTestDigest='e6810a5e0d05dde7db8d24ce06f8808aa49d5e0e0bda95e9243c2d93c9fb69f0';
@@ -66,7 +66,7 @@ async function adminAccountDisplay(ns,result){
  return Object.assign({},result,{accounts:accounts});
 }
 function loadPend(){return fetch(API+'?a=allpending&key='+encodeURIComponent(KEY),{redirect:'follow'}).then(function(r){return r.json()}).then(async function(r){var visible=Object.assign({},(r&&r.ok&&r.pending)||{});if(Array.isArray(visible.gl)){var keep=await Promise.all(visible.gl.map(function(row){return isHiddenAdminTest(row&&row.email)}));visible.gl=visible.gl.filter(function(row,i){return !keep[i]})}pend=visible;return r&&r.ok})}
-function loadNs(){if(cur=='all'){return Promise.all(PROG.map(function(p){return call(p[0],{}).then(function(d){return adminAccountDisplay(p[0],d)}).then(function(d){return {ns:p[0],d:d}}).catch(function(){return {ns:p[0],d:null}})})).then(function(arr){data={ok:true,multi:arr};return data})}var ns=cur;return call(ns,ns==='calc'?{calcFreeEntries:1}:{}).then(function(d){return adminAccountDisplay(ns,d)}).then(function(d){data=d;return d})}
+function loadNs(){if(cur=='all'){return Promise.all(PROG.map(function(p){return call(p[0],p[0]==='calc'?{calcFreeEntries:1}:{}).then(function(d){return adminAccountDisplay(p[0],d)}).then(function(d){return {ns:p[0],d:d}}).catch(function(){return {ns:p[0],d:null}})})).then(function(arr){data={ok:true,multi:arr};return data})}var ns=cur;return call(ns,ns==='calc'?{calcFreeEntries:1}:{}).then(function(d){return adminAccountDisplay(ns,d)}).then(function(d){data=d;return d})}
 function stateOf(c){if(c.state=='pending')return 'pending';if(c.state=='declined')return 'declined';if(c.plan=='full'&&c.exp&&c.exp<Date.now())return 'expired';if(c.plan=='full')return 'full';if(c.exp&&c.exp<Date.now()&&c.plan=='trial')return 'expired';return c.plan=='trial'?'trial':'free'}
 function btn(t,cls,e,p,conf){return '<button class="ua-btn '+cls+'" data-e="'+esc(e)+'" data-p="'+esc(JSON.stringify(p))+'"'+(conf?' data-c="1"':'')+'>'+t+'</button>'}
 function drillItems(k){
@@ -74,12 +74,54 @@ function drillItems(k){
  if(cur=='all'&&data&&data.multi){data.multi.forEach(function(m){var ac=(m.d&&m.d.ok&&m.d.accounts)||{};Object.keys(ac).forEach(function(e){if(!ac[e].owner&&((k=='paidc'&&ac[e].paid)||(k!='paidc'&&stateOf(ac[e])==k)))items.push([m.ns,e,ac[e]])})})}
  else if(data&&data.accounts){var ac=data.accounts;Object.keys(ac).forEach(function(e){if(!ac[e].owner&&((k=='paidc'&&ac[e].paid)||(k!='paidc'&&stateOf(ac[e])==k)))items.push([cur,e,ac[e]])})}
  items.sort(function(x,y){return (y[2].req||0)-(x[2].req||0)});return items}
+function calcEmailKey(e){var ix=e.lastIndexOf('@');return e.slice(0,ix+1)+e.slice(ix+1).toLowerCase()}
+function calcFreeFeed(){
+ if(!data||(cur!=='calc'&&cur!=='all'))return null;
+ var calc=cur==='calc'?data:(data.multi||[]).find(function(m){return m.ns==='calc'});
+ var payload=cur==='calc'?calc:calc&&calc.d;
+ var f=payload&&payload.ok&&payload.calcFreeEntries;
+ function noCount(reason){return {available:false,total:0,rows:[],reason:reason}}
+ if(!f||f.available!==true||!Array.isArray(f.rows)||!Number.isSafeInteger(f.total)||f.total<f.rows.length||f.rows.length>200||f.rows.some(function(r){return !r||typeof r.email!=='string'||!/^\S+@\S+$/.test(r.email)||typeof r.enteredAt!=='string'||!isFinite(Date.parse(r.enteredAt))}))return noCount('unavailable');
+ if(f.total!==f.rows.length)return noCount('incomplete');
+ // Preserve the typed local part and normalize domain case only. No alias guesses.
+ var first=new Map();
+ f.rows.forEach(function(r){var key=calcEmailKey(r.email);var old=first.get(key);if(!old||Date.parse(r.enteredAt)<Date.parse(old.enteredAt))first.set(key,r)});
+ // An existing Calculators account keeps its own status. Only a Free account can merge into Free history.
+ Object.keys(payload.accounts||{}).forEach(function(e){var c=payload.accounts[e];if(c&&(c.owner||stateOf(c)!=='free'))first.delete(calcEmailKey(e))});
+ var distinct=Array.from(first.values()).sort(function(a,b){return Date.parse(b.enteredAt)-Date.parse(a.enteredAt)});
+ return {available:true,total:distinct.length,rows:distinct,byEmail:first};
+}
+function calcFreeAdds(f,accounts){
+ if(!f||!f.available)return 0;
+ var unique=new Set();Object.keys(accounts||{}).forEach(function(e){if(accounts[e]&&!accounts[e].owner&&stateOf(accounts[e])==='free')unique.add(calcEmailKey(e))});
+ return f.rows.filter(function(r){return !unique.has(calcEmailKey(r.email))}).length;
+}
+function calcFreeCountNote(f){
+ if(!f)return '';
+ if(!f.available)return '<p class="ua-note" role="status">'+(f.reason==='incomplete'?'The Calculators history is incomplete, so first entries cannot be confirmed.':'Could not load Calculators entry history.')+' The Free count excludes recorded Calculators emails.</p>';
+ return '<p class="ua-note">The Free count includes '+f.total+' distinct emails recorded for free Calculators access.</p>';
+}
+function calcFreeEntryRows(feed){
+ if(!feed)return '';
+ if(!feed.available)return '<section class="ua-row ua-list-section"><h3>Free Calculators emails</h3><p class="ua-note">First recorded dates and times are unavailable.</p></section>';
+ if(!feed.rows.length)return '';
+ var shown=feed.rows.filter(function(r){return !filter||r.email.toLowerCase().includes(filter)});
+ var h='<section class="ua-row ua-list-section" id="calc-free-email-rows" aria-labelledby="calc-free-email-rows-title"><h3 id="calc-free-email-rows-title">Free Calculators emails ('+feed.total+')</h3>';
+ h+='<p class="ua-note">Each unverified email appears once, with its first recorded date and time (Kuwait time).</p>';
+ if(!shown.length)h+='<p class="ua-note">No emails match the search.</p>';
+ var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuwait',dateStyle:'medium',timeStyle:'short'});
+ shown.forEach(function(r){var t=new Date(r.enteredAt);h+='<div class="ua-list-user calc-entry-row"><div class="ua-em" dir="ltr" style="overflow-wrap:anywhere">'+esc(r.email)+'</div><div class="ua-meta"><time datetime="'+esc(t.toISOString())+'">'+esc(fmt.format(t))+'</time></div></div>'});
+ return h+'</section>';
+}
 function drillCard(k){
- var items=drillItems(k),h='<div class="ua-card"><h2>'+T(k)+' ('+items.length+')</h2>';
- if(!items.length)h+='<div class="ua-meta">'+T('nousers')+'</div>';
+ var items=drillItems(k),feed=k==='free'?calcFreeFeed():null;
+ if(feed&&feed.available)items=items.filter(function(it){return it[0]!=='calc'||!feed.byEmail.has(calcEmailKey(it[1]))});
+ var total=items.length+(feed?feed.total:0),h='<div class="ua-card"'+(k==='free'?' id="free-detail"':'')+'><h2>'+T(k)+' ('+total+')</h2>';
+ if(!total)h+='<div class="ua-meta">'+(feed&&!feed.available?'No Free accounts in the current account list.':T('nousers'))+'</div>';
  items.slice(0,300).forEach(function(it){var ns=it[0],e=it[1],c=it[2],st=stateOf(c);
   var dl=c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):'');
   h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta">'+(cur=='all'?esc(pname(ns))+' · ':'')+'<span class="ua-pill">'+T(st)+'</span> '+(c.paid?'<span class="ua-pill" style="background:#1F8A5B;color:#fff">💰 '+T('paid')+'</span> ':'')+(c.qlim&&c.plan!='full'?'<span class="ua-pill t">Q '+(((c.used||{}).s||[]).length)+'/'+c.qlim+'</span> ':'')+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div></div>'});
+ h+=calcFreeEntryRows(feed);
  return h+'</div>'}
 function orderedUsers(accounts, emails){
  return emails.sort(function(a,b){
@@ -116,34 +158,19 @@ function render(){
  if(!data){o.innerHTML=h+'<div class="ua-card">'+(lang=='ar'?'جاري التحميل...':'Loading...')+'</div>';return}
  if(!data.ok||(cur==='all'&&!loadableUserLists())){o.innerHTML=h+deniedBox();wireKeyBox();return}
 saveKey();
+ var calcFeed=calcFreeFeed();
  if(cur=='all'){
   var tot={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0},rows='';
-  data.multi.forEach(function(m){var ac=(m.d&&m.d.ok&&m.d.accounts)||{},c1={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(ac).forEach(function(e){if(!ac[e].owner){var st=stateOf(ac[e]);c1[st]++;tot[st]++;if(ac[e].paid){c1.paidc++;tot.paidc++}}});rows+='<div class="ua-row"><div class="ua-em">'+esc(pname(m.ns))+'</div><div class="ua-meta">'+T('trial')+' '+c1.trial+' · '+T('full')+' '+c1.full+' · '+T('paid')+' '+c1.paidc+' · '+T('pending')+' '+c1.pending+' · '+T('expired')+' '+c1.expired+'</div></div>'});
+  data.multi.forEach(function(m){var ac=(m.d&&m.d.ok&&m.d.accounts)||{},c1={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(ac).forEach(function(e){if(!ac[e].owner){var st=stateOf(ac[e]);c1[st]++;tot[st]++;if(ac[e].paid){c1.paidc++;tot.paidc++}}});if(m.ns==='calc'){var add=calcFreeAdds(calcFeed,ac);c1.free+=add;tot.free+=add}rows+='<div class="ua-row"><div class="ua-em">'+esc(pname(m.ns))+'</div><div class="ua-meta">'+T('trial')+' '+c1.trial+' · '+T('full')+' '+c1.full+(m.ns==='calc'?' · '+T('free')+' '+c1.free:'')+' · '+T('paid')+' '+c1.paidc+' · '+T('pending')+' '+c1.pending+' · '+T('expired')+' '+c1.expired+'</div></div>'});
   h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u0627\u0644\u0643\u0644: \u0643\u0644 \u0627\u0644\u0628\u0631\u0627\u0645\u062c':'All programs combined')+'</h2><div class="ua-stats">';
   ['trial','free','full','paidc','pending','expired'].forEach(function(k){h+='<div class="ua-stat stclk'+(statdrill&&statdrill.k==k?' on':'')+'" data-stat="'+k+'"><b>'+tot[k]+'</b>'+T(k)+'</div>'});
-  h+='</div></div>';if(statdrill)h+=drillCard(statdrill.k);h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u062d\u0633\u0628 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c':'By program')+'</h2>'+rows+'</div>';
+  h+='</div>'+calcFreeCountNote(calcFeed)+'</div>';if(statdrill)h+=drillCard(statdrill.k);h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u062d\u0633\u0628 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c':'By program')+'</h2>'+rows+'</div>';
   o.innerHTML=h+allUserLists();return}
  var a=data.accounts||{},em=Object.keys(a).filter(function(e){return !filter||e.toLowerCase().indexOf(filter)>=0});
- var cn={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(a).forEach(function(e){if(!a[e].owner){cn[stateOf(a[e])]++;if(a[e].paid)cn.paidc++}});
+ var cn={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(a).forEach(function(e){if(!a[e].owner){cn[stateOf(a[e])]++;if(a[e].paid)cn.paidc++}});cn.free+=calcFreeAdds(calcFeed,a);
  h+='<div class="ua-card"><h2>'+esc(pname(cur))+'</h2><div class="ua-stats">';
  ['trial','free','full','paidc','pending','expired'].forEach(function(k){h+='<div class="ua-stat stclk'+(statdrill&&statdrill.k==k?' on':'')+'" data-stat="'+k+'"><b>'+cn[k]+'</b>'+T(k)+'</div>'});
- h+='</div><div class="ua-note">'+T('manual')+'</div></div>';if(statdrill)h+=drillCard(statdrill.k);
- if(cur==='calc'){
-  var feed=data.calcFreeEntries, okFeed=feed&&feed.available===true&&Array.isArray(feed.rows);
-  var allFree=okFeed?feed.rows:[], shown=allFree.filter(function(r){return r&&typeof r.email==='string'&&typeof r.enteredAt==='string'&&(!filter||r.email.toLowerCase().includes(filter))});
-  h+='<section class="ua-card" id="calc-free-entries"><h2>'+actionText('Free Calculators entries','دخول الحاسبات المجاني')+(okFeed?' ('+esc(feed.total)+')':'')+'</h2>';
-  h+='<p class="ua-note">'+actionText('Free entries are separate from subscriber accounts. Entry times are shown in Kuwait time.','الدخول المجاني منفصل عن حسابات المشتركين. أوقات الدخول بتوقيت الكويت.')+'</p>';
-  if(!okFeed)h+='<p class="ua-note" role="status">'+actionText('Could not load the free entries. Refresh to try again.','تعذّر تحميل سجلات الدخول المجاني. حدّث الصفحة للمحاولة مرة أخرى.')+'</p>';
-  else if(!shown.length)h+='<p class="ua-note">'+(filter?actionText('No matching free entries.','لا توجد نتائج مطابقة.'):actionText('No free entries yet.','لا توجد سجلات دخول مجاني بعد.'))+'</p>';
-  else {
-   if(feed.total>allFree.length)h+='<p class="ua-note">'+actionText('Showing the newest 200 entries.','عرض أحدث ٢٠٠ دخول.')+'</p>';
-   var fmt=new Intl.DateTimeFormat(lang==='ar'?'ar-KW':'en-GB',{timeZone:'Asia/Kuwait',dateStyle:'medium',timeStyle:'short'});
-   shown.forEach(function(r){var t=new Date(r.enteredAt);if(!isFinite(+t))return;
-    h+='<div class="ua-row calc-entry-row"><div class="ua-em" dir="ltr" style="overflow-wrap:anywhere">'+esc(r.email)+'</div><div class="ua-meta"><time datetime="'+esc(t.toISOString())+'">'+esc(fmt.format(t))+'</time></div></div>';
-   });
-  }
-  h+='</section>';
- }
+ h+='</div>'+calcFreeCountNote(calcFeed)+'<div class="ua-note">'+T('manual')+'</div></div>';if(statdrill)h+=drillCard(statdrill.k);
  h+='<div class="ua-card"><h2>'+T('users')+' ('+em.length+')</h2><input class="ua-in" id="sq" placeholder="'+T('search')+'" value="'+esc(filter)+'">';
  orderedUsers(a,em).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
   var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):''));
@@ -175,7 +202,6 @@ function confirmAction(action,b,ns,e,setup){
  try{dlg.showModal();(input||cancel).focus()}catch(e0){dlg.remove();b.focus()}
 }
 document.addEventListener('click',function(ev){var b=ev.target;
- if(b.id=='lg'){lang=lang=='ar'?'en':'ar';localStorage.setItem('uaLang',lang);dir();bar();render();return}
  if(b.closest&&b.closest('.stclk')){var sk=b.closest('.stclk').dataset.stat;statdrill=(statdrill&&statdrill.k==sk)?null:{k:sk};render();return}
  if(b.classList.contains('ua-chip')){cur=b.dataset.ns;filter='';data=null;statdrill=null;bar();render();loadNs().then(render);return}
  if(b.id=='ad'){var e=$('#ne').value.trim(),mode=$('#np');if(!e||!mode||!$('#ne').checkValidity())return;var ns=cur;if(ns==='all')return;var plan=mode.value,chosen=mode.options[mode.selectedIndex].textContent;confirmAction(T('save')+' ('+chosen+')',b,ns,e,{payload:{plan:plan}});return}
