@@ -179,13 +179,19 @@ search.addEventListener('input',render);render();
   <label for="calc-free-email">Email / البريد الإلكتروني</label><input id="calc-free-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" required>
   <button type="submit">Open Calculators / افتح الحاسبات</button>
  </form>
- <p class="note">The address is not sent or saved.</p>
+ <p class="note">The program owner saves the email you enter and the entry time. The address is not verified and will not be used to email you.</p>
+ <p class="note" lang="ar" dir="rtl">يحفظ صاحب البرنامج البريد الإلكتروني الذي تكتبه ووقت الدخول. لا يتم التحقق من البريد ولن يُستخدم لإرسال رسائل إليك.</p>
  <noscript><p>Turn on JavaScript to use the calculators.</p></noscript>
 </main>
+<p id="calc-entry-save-status" role="status" hidden style="margin:8px auto;padding:8px 12px;max-width:720px;text-align:center;font:14px/1.45 system-ui;color:#493618;background:#fff5db;border:1px solid #e8c575;border-radius:8px"></p>
 <script>(function(){
- const shell=document.getElementById('calc-secure-content');const entry=document.getElementById('calc-free-entry');const input=document.getElementById('calc-free-email');const form=document.getElementById('calc-free-form');const key='myog-calculators.free-open.v1';
+ const shell=document.getElementById('calc-secure-content');const entry=document.getElementById('calc-free-entry');const input=document.getElementById('calc-free-email');const form=document.getElementById('calc-free-form');const key='myog-calculators.free-open.v2';
  function show(){input.value='';entry.hidden=true;shell.inert=false;shell.hidden=false;prepareOffline();}
- form.addEventListener('submit',function(e){e.preventDefault();if(!input.checkValidity()){input.reportValidity();return;}try{sessionStorage.setItem(key,'1')}catch(_){}show();});
+ form.addEventListener('submit',function(e){e.preventDefault();if(!input.checkValidity()){input.reportValidity();return;}const email=input.value.trim();try{sessionStorage.setItem(key,'1')}catch(_){}show();
+  const endpoint="https://myg-calculators-entries.mostafa-elgendy-obgyn.workers.dev/v1/entry";
+  const markUnavailable=()=>{const p=document.getElementById('calc-entry-save-status');p.textContent='Your email could not be confirmed as saved. The calculators are still free to use. / لم نتمكن من تأكيد حفظ بريدك الإلكتروني. يمكنك استخدام الحاسبات مجانًا.';p.hidden=false;};
+  fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:email}).then(r=>{if(!r.ok)markUnavailable();},markUnavailable);
+ });
  function prepareOffline(){
   const page='/guidelines/14-og-calculators.html';if(location.pathname!==page||!('serviceWorker'in navigator))return;
   const note=document.getElementById('offline-status');const set=msg=>{if(note)note.textContent=msg;};
