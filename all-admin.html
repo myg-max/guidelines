@@ -15,6 +15,7 @@ html[dir=rtl] .ua-btn{margin:6px 0 0 6px}
 .ua-note{font-size:11px;color:#667;margin-top:8px}.ua-msg{margin:10px;padding:10px;border-radius:8px;background:#e2f4eb;color:#1f7a4d;font-weight:600;font-size:13px;display:none}
 .ua-in{width:100%;padding:9px;border:1px solid #c5cedb;border-radius:7px;font-size:16px;margin-top:6px}
 .ua-action-dialog{max-width:calc(100vw - 32px);width:390px;box-sizing:border-box;border:1px solid #b4cad0;border-radius:12px;padding:20px;background:#fff;color:#173034;font:15px/1.5 system-ui;box-shadow:0 12px 34px #142b3450}.ua-action-dialog::backdrop{background:#13262b70}.ua-action-dialog h2{font:750 18px/1.35 system-ui;margin:0 0 12px;color:#123539}.ua-action-dialog p{margin:4px 0}.ua-action-dialog .ua-action-email{overflow-wrap:anywhere;font-weight:700;text-align:start}.ua-action-dialog label{display:block;margin:15px 0 4px}.ua-action-dialog input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;color:#173034;background:#fff;border:1px solid #8ca9ac;border-radius:6px;font:16px system-ui}.ua-action-dialog .ua-action-buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ua-action-dialog .ua-btn{min-height:44px;margin:0}
+.ua-list-section h3{margin:4px 0 10px;font-size:16px}.ua-list-user{padding:8px 0;border-top:1px solid #e5eaf0}.ua-list-user .ua-em{overflow-wrap:anywhere}.ua-list-paid{background:#1f7551;color:#fff}
 </style></head><body class="ua">
 <div class="ua-top"><div><h1 id="t1"></h1><small>Dr. Mostafa ElGendy, MRCOG</small></div><button id="lg">AR</button></div>
 <div class="ua-msg" id="msg"></div>
@@ -80,6 +81,31 @@ function drillCard(k){
   var dl=c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):'');
   h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta">'+(cur=='all'?esc(pname(ns))+' · ':'')+'<span class="ua-pill">'+T(st)+'</span> '+(c.paid?'<span class="ua-pill" style="background:#1F8A5B;color:#fff">💰 '+T('paid')+'</span> ':'')+(c.qlim&&c.plan!='full'?'<span class="ua-pill t">Q '+(((c.used||{}).s||[]).length)+'/'+c.qlim+'</span> ':'')+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString():'')+'</div></div>'});
  return h+'</div>'}
+function orderedUsers(accounts, emails){
+ return emails.sort(function(a,b){
+  return (Number(stateOf(accounts[a])==='expired')-Number(stateOf(accounts[b])==='expired'))||
+   ((accounts[b].req||0)-(accounts[a].req||0));
+ });
+}
+function loadableUserLists(){
+ return Array.isArray(data.multi)&&data.multi.some(function(m){return m.d&&m.d.ok&&m.d.accounts&&typeof m.d.accounts==='object'&&!Array.isArray(m.d.accounts)});
+}
+function allUserLists(){
+ var h='<section class="ua-card" aria-labelledby="allUserListsTitle"><h2 id="allUserListsTitle">'+actionText('Users by program','المستخدمون حسب البرنامج')+'</h2>';
+ data.multi.forEach(function(m){
+  var ac=m.d&&m.d.ok&&m.d.accounts, title=esc(pname(m.ns));
+  if(!ac||typeof ac!=='object'||Array.isArray(ac)){
+   h+='<div class="ua-row ua-list-section"><h3>'+title+'</h3><p class="ua-meta">'+actionText('Could not load this program’s users. Refresh to try again.','تعذّر تحميل مستخدمي هذا البرنامج. حدّث الصفحة للمحاولة مرة أخرى.')+'</p></div>';
+   return;
+  }
+  var users=orderedUsers(ac,Object.keys(ac).filter(function(e){return ac[e]&&!ac[e].owner}));
+  h+='<div class="ua-row ua-list-section" data-list-program="'+esc(m.ns)+'"><h3>'+title+' ('+users.length+')</h3>';
+  if(!users.length)h+='<p class="ua-meta">'+T('nousers')+'</p>';
+  users.forEach(function(e){var c=ac[e];h+='<div class="ua-list-user"><div class="ua-em">'+esc(dsp(e))+'</div><div class="ua-meta"><span class="ua-pill">'+T(stateOf(c))+'</span>'+(c.paid?' <span class="ua-pill ua-list-paid">'+T('paid')+'</span>':'')+'</div></div>'});
+  h+='</div>';
+ });
+ return h+'</section>';
+}
 function render(){
  var o=$('#out'),h='';
  var all=[];Object.keys(pend).forEach(function(ns){(pend[ns]||[]).forEach(function(x){all.push([ns,x])})});
@@ -88,7 +114,7 @@ function render(){
  all.forEach(function(a){h+='<div class="ua-row"><div class="ua-em">'+esc(dsp(a[1].email))+'</div><div class="ua-meta">'+esc(pname(a[0]))+(a[1].req?', '+new Date(a[1].req).toLocaleString():'')+'</div>'+btn(T('ap'),'ok',a[1].email,{days:0,_ns:a[0]},0)+btn(T('dc'),'bad',a[1].email,{decline:1,_ns:a[0]},1)+'</div>'});
  h+='</div>';
  if(!data){o.innerHTML=h+'<div class="ua-card">'+(lang=='ar'?'جاري التحميل...':'Loading...')+'</div>';return}
- if(!data.ok){o.innerHTML=h+deniedBox();wireKeyBox();return}
+ if(!data.ok||(cur==='all'&&!loadableUserLists())){o.innerHTML=h+deniedBox();wireKeyBox();return}
 saveKey();
  if(cur=='all'){
   var tot={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0},rows='';
@@ -96,16 +122,14 @@ saveKey();
   h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u0627\u0644\u0643\u0644: \u0643\u0644 \u0627\u0644\u0628\u0631\u0627\u0645\u062c':'All programs combined')+'</h2><div class="ua-stats">';
   ['trial','free','full','paidc','pending','expired'].forEach(function(k){h+='<div class="ua-stat stclk'+(statdrill&&statdrill.k==k?' on':'')+'" data-stat="'+k+'"><b>'+tot[k]+'</b>'+T(k)+'</div>'});
   h+='</div></div>';if(statdrill)h+=drillCard(statdrill.k);h+='<div class="ua-card"><h2>'+(lang=='ar'?'\u062d\u0633\u0628 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c':'By program')+'</h2>'+rows+'</div>';
-  o.innerHTML=h;return}
+  o.innerHTML=h+allUserLists();return}
  var a=data.accounts||{},em=Object.keys(a).filter(function(e){return !filter||e.toLowerCase().indexOf(filter)>=0});
  var cn={trial:0,full:0,pending:0,expired:0,declined:0,free:0,paidc:0};Object.keys(a).forEach(function(e){if(!a[e].owner){cn[stateOf(a[e])]++;if(a[e].paid)cn.paidc++}});
  h+='<div class="ua-card"><h2>'+esc(pname(cur))+'</h2><div class="ua-stats">';
  ['trial','free','full','paidc','pending','expired'].forEach(function(k){h+='<div class="ua-stat stclk'+(statdrill&&statdrill.k==k?' on':'')+'" data-stat="'+k+'"><b>'+cn[k]+'</b>'+T(k)+'</div>'});
  h+='</div><div class="ua-note">'+T('manual')+'</div></div>';if(statdrill)h+=drillCard(statdrill.k);
  h+='<div class="ua-card"><h2>'+T('users')+' ('+em.length+')</h2><input class="ua-in" id="sq" placeholder="'+T('search')+'" value="'+esc(filter)+'">';
- em.sort(function(x,y){return (a[y].req||0)-(a[x].req||0)});
- var currentNames=[],expiredNames=[];em.forEach(function(e){(stateOf(a[e])==='expired'?expiredNames:currentNames).push(e)});
- currentNames.concat(expiredNames).slice(0,200).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
+ orderedUsers(a,em).forEach(function(e){var c=a[e],s=stateOf(c),cls={full:'',trial:'t',free:'',pending:'p',expired:'d',declined:'d'}[s];
   var dl=c.owner?T('owner'):(c.plan=='trial'&&c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):(c.plan=='full'?(c.exp?(c.exp>Date.now()?((c.exp-Date.now())/864e5).toFixed(1)+' '+T('left'):T('expd')):T('noexp')):''));
   h+='<div class="ua-row"><div class="ua-em">'+esc(c.owner?e:dsp(e))+'</div><div class="ua-meta"><span class="ua-pill '+cls+'">'+T(s)+'</span> '+(c.paid?'<span class="ua-pill" style="background:#1F8A5B;color:#fff">💰 '+T('paid')+'</span> ':'')+(c.qlim&&c.plan!='full'?'<span class="ua-pill t">Q '+(((c.used||{}).s||[]).length)+'/'+c.qlim+'</span> ':'')+esc(dl)+', '+Object.keys(c.devs||{}).length+' '+T('dev')+(c.req?', '+T('joined')+' '+new Date(c.req).toLocaleDateString()+' '+new Date(c.req).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'')+'</div>';
   if(!c.owner){
@@ -152,3 +176,4 @@ dir();
 if(!KEY){$('#out').innerHTML=deniedBox();wireKeyBox();}else{refresh();setInterval(function(){if(!document.hidden&&!document.activeElement.id&&!document.getElementById('ua-action-dialog')&&!uaSaving)refresh()},60000)}
 })();
 </script></body></html>
+
