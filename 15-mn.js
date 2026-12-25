@@ -2,7 +2,8 @@
 (function(){
 var MN={
  '1. Cell biology, embryology and placenta':[
-  {t:'Trisomy ages: number anchors (for your review)',l:['13: Patau syndrome - hits Puberty','18: Edwards syndrome - can Vote','21: Down syndrome - can Drink'],n:'A memory anchor that ties each trisomy to the age that sounds like its number.'}
+  {t:'Trisomy ages: number anchors (for your review)',l:['13: Patau syndrome - hits Puberty','18: Edwards syndrome - can Vote','21: Down syndrome - can Drink'],n:'A memory anchor that ties each trisomy to the age that sounds like its number.'},
+  {t:'Testicular feminization S (Morris S): → MORRIS (for your review)',l:['M: Male "xy, hormones"','O: Only fat in breasts','R: Receptor insensitive to androgen','R: Recessive "x-linked dis."','I: Internal testis','S: Sexy female']},
  ],
  '2. Anatomy':[
   {t:'NAVY: femoral triangle, outside to inside (for your review)',l:['Nerve: femoral nerve','Artery: femoral artery','Vein: femoral vein','Y-fronts: the empty space, then lymphatics medially']},
