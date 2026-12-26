@@ -13,7 +13,7 @@
 <body><div hidden="" id="calc-secure-content" inert=""><main class="wrap" id="home"><header class="head"><a class="toolslink" href="https://myg-max.github.io/#tools">🧰 More Tools by Dr. Mostafa ElGendy</a><div class="brand">Dr. Mostafa ElGendy - MRCOG</div><h1>My O&amp;G Calculators</h1><p><span data-locale-text="app.description">Six clinical calculators for obstetric and gynaecological care.</span></p></header><details class="calc-tips calc-release-tips"><summary><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg><span><span data-locale-text="home.tips">Tips</span> <span class="calc-tips-count">(2)</span></span><svg class="calc-tips-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="calc-tip-grid">
 <a class="calc-tip calc-tip-shock" href="#shock/series"><b data-locale-text="tip.shock_title">Shock Index &amp; blood loss</b><span data-locale-text="tip.shock_body">Track timed readings and incremental measured loss. See when to reassess or consider the PPH first-response pathway.</span><span class="calc-open" data-locale-text="tip.shock_action">Open serial readings →</span></a>
 <a class="calc-tip calc-tip-apgar" href="#apgar/multiples"><b data-locale-text="tip.apgar_title">APGAR for each baby</b><span data-locale-text="tip.apgar_body">Choose the number of babies, then enter each birth time and score separately.</span><span class="calc-open" data-locale-text="tip.apgar_action">Open multiple-baby APGAR →</span></a>
-</div></details><div class="eyebrow"><span><span data-locale-text="home.choose">Choose a calculator</span></span><small dir="ltr">01–06</small></div><div class="calc-test-language" data-locale-control><label></label><select><option value=""></option></select><p></p></div><div class="home-controls"><div class="search-box"><label for="calc-search"><span data-locale-text="home.search">Find a calculator</span></label><input autocomplete="off" id="calc-search" placeholder="EDD, VTE, shock…" type="search"/></div><button aria-pressed="false" id="theme-toggle" type="button">Dark mode</button></div><p aria-live="polite" class="search-status" id="calc-search-state"></p><p class="pin-note" hidden="" id="pinned-heading" data-locale-text="home.pinned">Starred calculators appear first.</p><nav aria-label="Calculators" class="tiles">
+</div></details><div class="eyebrow"><span><span data-locale-text="home.choose">Choose a calculator</span></span><small dir="ltr">01–06</small></div><div class="calc-test-language" data-locale-control><label></label><select><option value=""></option></select></div><div class="home-controls"><div class="search-box"><label for="calc-search"><span data-locale-text="home.search">Find a calculator</span></label><input autocomplete="off" id="calc-search" placeholder="EDD, VTE, shock…" type="search"/></div><button aria-pressed="false" id="theme-toggle" type="button">Dark mode</button></div><p aria-live="polite" class="search-status" id="calc-search-state"></p><p class="pin-note" hidden="" id="pinned-heading" data-locale-text="home.pinned">Starred calculators appear first.</p><nav aria-label="Calculators" class="tiles">
 <a class="tile" href="#edd" style="--a:#087465;--bg:#e3f4ef"><span class="icon">01</span><span><b><span data-locale-text="calc.edd">Estimated date of delivery</span></b><em data-locale-text="home.edd_sub">LMP or IVF embryo transfer</em></span><span class="arrow">›</span></a>
 <a class="tile" href="#bishop" style="--a:#6249a5;--bg:#eee8fa"><span class="icon">02</span><span><b><span data-locale-text="calc.bishop">Bishop score</span></b><em data-locale-text="home.bishop_sub">Cervical assessment before induction</em></span><span class="arrow">›</span></a>
 <a class="tile" href="#antid" style="--a:#8b3e6e;--bg:#f8eaf4"><span class="icon">03</span><span><b><span data-locale-text="calc.antid">Anti-D dose</span></b><em data-locale-text="home.antid_sub">RhD prophylaxis by clinical scenario</em></span><span class="arrow">›</span></a>
@@ -444,7 +444,7 @@ search.addEventListener('input',render);document.addEventListener('myog:localech
  <p class="maker">Dr. Mostafa ElGendy - MRCOG</p><h1 id="calc-free-title">My O&amp;G Calculators</h1>
  <p class="badge"><span data-locale-text="entry.free">Free</span></p>
  <p><span data-locale-text="entry.prompt">Enter your email to open all six calculators.</span></p>
- <div class="calc-test-language" data-locale-control><label></label><select><option value=""></option></select><p></p></div><form id="calc-free-form" autocomplete="off">
+ <div class="calc-test-language" data-locale-control><label></label><select><option value=""></option></select></div><form id="calc-free-form" autocomplete="off">
   <label for="calc-free-email"><span data-locale-text="entry.email">Email</span></label><input id="calc-free-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" required>
   <label class="calc-remember"><input id="calc-remember" type="checkbox" checked> <span data-locale-text="entry.remember">Remember access on this browser</span></label>
   <button type="submit"><span data-locale-text="entry.open">Open Calculators</span></button>
@@ -652,14 +652,14 @@ return o("details",{className:"calc-score",lang:locale,dir:locale==="ur"||locale
 <style>.calc-test-language{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 12px;padding:9px 12px;border:1px solid #bad6d3;border-radius:9px;margin:8px 0;background:#edf7f6;color:#143344}.calc-test-language label{font-weight:750}.calc-test-language select{width:auto;max-width:100%;min-height:44px;padding:4px 8px;border:1px solid #758e9a;border-radius:7px;background:#fff;color:#183547;font:inherit}.calc-test-language p{grid-column:1/-1;font-size:13px;margin:0}.calc-dark .calc-test-language{background:#162d3a;color:#fff;border-color:#58778a}</style><script>(function(root){
 'use strict';
 const options=[
- {tag:'en',native:'English',direction:'ltr',label:'Language',auto:'Browser default',test:'Language control only. Calculator content has not been translated in this test.'},
- {tag:'ar',native:'العربية',direction:'rtl',label:'اللغة',auto:'لغة المتصفح',test:'هذا الاختبار لمحدد اللغة فقط. لم تُترجم محتويات الحاسبات في هذه النسخة.'},
- {tag:'hi',native:'हिन्दी',direction:'ltr',label:'भाषा',auto:'ब्राउज़र की भाषा',test:'यह केवल भाषा चुनने की जाँच है। इस संस्करण में कैलकुलेटर की सामग्री का अनुवाद नहीं किया गया है।'},
- {tag:'ur',native:'اردو',direction:'rtl',label:'زبان',auto:'براؤزر کی زبان',test:'یہ صرف زبان کے انتخاب کی جانچ ہے۔ اس نسخے میں کیلکولیٹر کے مواد کا ترجمہ نہیں کیا گیا۔'},
- {tag:'es',native:'Español',direction:'ltr',label:'Idioma',auto:'Idioma del navegador',test:'Solo se está probando el selector de idioma. El contenido de las calculadoras no está traducido en esta prueba.'},
- {tag:'fr',native:'Français',direction:'ltr',label:'Langue',auto:'Langue du navigateur',test:'Seul le sélecteur de langue est testé ici. Le contenu des calculateurs n’est pas traduit dans cette version.'},
- {tag:'fil',native:'Filipino',direction:'ltr',label:'Wika',auto:'Wika ng browser',test:'Ang tagapili ng wika lang ang sinusubukan dito. Hindi pa isinasalin ang nilalaman ng mga calculator sa pagsubok na ito.'},
- {tag:'ml',native:'മലയാളം',direction:'ltr',label:'ഭാഷ',auto:'ബ്രൗസറിലെ ഭാഷ',test:'ഭാഷ തിരഞ്ഞെടുക്കൽ മാത്രമാണ് ഇവിടെ പരിശോധിക്കുന്നത്. ഈ പരീക്ഷണത്തിൽ കാൽക്കുലേറ്ററുകളുടെ ഉള്ളടക്കം വിവർത്തനം ചെയ്തിട്ടില്ല.'}
+ {tag:'en',native:'English',direction:'ltr',label:'Language',auto:'Browser default'},
+ {tag:'ar',native:'العربية',direction:'rtl',label:'اللغة',auto:'لغة المتصفح'},
+ {tag:'hi',native:'हिन्दी',direction:'ltr',label:'भाषा',auto:'ब्राउज़र की भाषा'},
+ {tag:'ur',native:'اردو',direction:'rtl',label:'زبان',auto:'براؤزر کی زبان'},
+ {tag:'es',native:'Español',direction:'ltr',label:'Idioma',auto:'Idioma del navegador'},
+ {tag:'fr',native:'Français',direction:'ltr',label:'Langue',auto:'Langue du navigateur'},
+ {tag:'fil',native:'Filipino',direction:'ltr',label:'Wika',auto:'Wika ng browser'},
+ {tag:'ml',native:'മലയാളം',direction:'ltr',label:'ഭാഷ',auto:'ബ്രൗസറിലെ ഭാഷ'}
 ];
 const supported=new Map(options.map(o=>[o.tag,o]));
 const KEY='myog-calculators.language.v1';
@@ -686,10 +686,9 @@ function mount(doc,navigator,storage){
   const theme=doc.querySelector('#theme-toggle');theme.textContent=root.myogDraftText(theme.getAttribute('aria-pressed')==='true'?'home.light':'home.dark');
   menu.forEach((host,i)=>{
    host.lang=locale;host.dir=active.direction;
-   const select=host.querySelector('select');const label=host.querySelector('label');const message=host.querySelector('p');
+   const select=host.querySelector('select');const label=host.querySelector('label');
    select.id='calc-language-'+i; label.htmlFor=select.id;label.textContent=active.label;select.options[0].textContent=active.auto+' ('+active.native+')';
    select.value=manual;
-   message.textContent=active.test;
   });
   doc.dispatchEvent(new CustomEvent('myog:localechange',{detail:Object.freeze({locale,direction:active.direction,manual:!!manual})}));
  }
