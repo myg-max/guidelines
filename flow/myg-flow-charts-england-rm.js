@@ -251,8 +251,9 @@ function fcCloseTop(){if(!fcCurView())return false;if(isOpen())close();else deac
 function fcStep(){if(!fcCurView())return false;if(fcCurView().goBack())return true;if(!fcInPop)fcUnwind();return fcCloseTop()}
 function fcBackPress(){if(fcDepth>0){try{history.back();return true}catch(e){}}return fcStep()}
 function fcCloseViewer(){fcUnwind();close()}
-window.addEventListener('popstate',function(){
+window.addEventListener('popstate',function(ev){
  if(!fcActive())return;
+ if(ev&&ev.stopImmediatePropagation)ev.stopImmediatePropagation();
  if(fcSkip>0){fcSkip=0;return}
  if(fcDepth>0)fcDepth--;
  fcInPop=true;try{fcStep()}finally{fcInPop=false}
