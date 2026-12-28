@@ -217,6 +217,7 @@ View.prototype.open=function(slug,fromXref){
  else if(this.mode==='list'){this.listScroll=this.bd.scrollTop;this.stack=[]}
  this.slug=slug;this.renderDetail(false);
  this.back.textContent='‹ Back';
+ fcPush();
 };
 View.prototype.goBack=function(){
  if(this.mode==='detail'){
@@ -231,13 +232,31 @@ View.prototype.attach=function(hd,bd,back,star,titleEl){
  this.hd=hd;this.bd=bd;this.back=back;this.star=star;this.hdTitle=titleEl;
  var self=this;
  star.onclick=function(){var on=toggleFav(self.slug);self.setStar(on)};
- back.onclick=function(){if(!self.goBack()&&self.opts.onClose)self.opts.onClose()};
+ back.onclick=function(){fcBackPress()};
  bd.addEventListener('click',function(ev){
   var f=ev.target.closest('[data-fcfav]');if(f){ev.stopPropagation();var on=toggleFav(f.getAttribute('data-fcfav'));f.classList.toggle('on',on);return}
   var o=ev.target.closest('[data-fcopen]');if(o){self.open(o.getAttribute('data-fcopen'),self.mode==='detail')}
  });
  bd.addEventListener('keydown',function(ev){if(ev.key==='Enter'){var o=ev.target.closest('[data-fcopen]');if(o)self.open(o.getAttribute('data-fcopen'),self.mode==='detail')}});
 };
+
+
+/* ---- Back: one step per press, never out of the program ---- */
+var fcDepth=0,fcInPop=false,fcSkip=0;
+function fcActive(){return isOpen()||!!(fcPage&&fcPage.style.display!=='none')}
+function fcCurView(){return isOpen()?ovView:(fcPage&&fcPage.style.display!=='none'?fcView:null)}
+function fcPush(){fcDepth++;try{history.pushState({fcDepth:fcDepth},'',location.href)}catch(e){fcDepth--}}
+function fcUnwind(){if(fcDepth>0){var n=fcDepth;fcDepth=0;fcSkip++;try{history.go(-n)}catch(e){}setTimeout(function(){fcSkip=0},700)}}
+function fcCloseTop(){if(!fcCurView())return false;if(isOpen())close();else deactivate();return true}
+function fcStep(){if(!fcCurView())return false;if(fcCurView().goBack())return true;if(!fcInPop)fcUnwind();return fcCloseTop()}
+function fcBackPress(){if(fcDepth>0){try{history.back();return true}catch(e){}}return fcStep()}
+function fcCloseViewer(){fcUnwind();close()}
+window.addEventListener('popstate',function(){
+ if(!fcActive())return;
+ if(fcSkip>0){fcSkip=0;return}
+ if(fcDepth>0)fcDepth--;
+ fcInPop=true;try{fcStep()}finally{fcInPop=false}
+});
 
 /* ---- overlay (all surfaces) ---- */
 var ov=null,ovView=null;
@@ -249,13 +268,14 @@ function buildOv(){
  var hd=ov.querySelector('.fc-hd');
  ovView=new View(ov.querySelector('.fc-bd'),{onClose:close});
  ovView.attach(hd,ov.querySelector('.fc-bd'),hd.querySelector('.fc-bk'),hd.querySelector('.fc-star'),hd.querySelector('.fc-tt'));
- hd.querySelector('.fc-x').onclick=close;
+ hd.querySelector('.fc-x').onclick=fcCloseViewer;
 }
 function open(slug){
  if(!ov)buildOv();
  ov.hidden=false;document.body.style.overflow='hidden';
  if(slug&&bySlug(slug)){ovView.entered='direct';ovView.stack=[];ovView.slug=slug;ovView.renderDetail(false)}
  else{ovView.entered='list';ovView.stack=[];ovView.renderList();ov.querySelector('.fc-tt').textContent='Flow Charts';ovView.star.style.display='none'}
+ fcPush();
 }
 function close(){if(ov){ov.hidden=true;document.body.style.overflow=''}}
 function isOpen(){return ov&&!ov.hidden}
@@ -351,7 +371,7 @@ function mgInit(){
  new MutationObserver(function(){decorate()}).observe(list,{childList:true,subtree:true});
  /* Android in-app back closes the overlay first */
  var old=window.appBack;
- window.appBack=function(){if(isOpen()){close();return true}return old?old():false};
+ window.appBack=function(){if(fcActive()){fcStep();return true}return old?old():false};
 }
 
 /* ---- first-class "Flow Charts" tab on every other surface ---- */
@@ -370,6 +390,7 @@ function keepVisible(el){
  return false;
 }
 function activate(){
+ if(fcPage&&fcPage.style.display!=='none'){fcView.entered='list';fcView.stack=[];fcView.renderList();fcView.hdTitle.textContent='Flow Charts';fcView.star.style.display='none';fcUnwind();window.scrollTo(0,0);return}
  var cont=window.FC_TABCONT;
  document.querySelectorAll('body>*').forEach(function(el){
   if(el===cont||keepVisible(el))return;
@@ -389,8 +410,10 @@ function activate(){
   fcView.entered='list';fcView.renderList();
  }else{fcPage.style.display='';fcView.entered='list';fcView.stack=[];fcView.renderList();fcView.hdTitle.textContent='Flow Charts';fcView.star.style.display='none'}
  window.scrollTo(0,0);
+ fcPush();
 }
 function deactivate(){
+ fcUnwind();
  while(hiddenEls.length){var h=hiddenEls.pop();h[0].style.display=h[1]}
  if(fcPage)fcPage.style.display='none';
  var me=document.getElementById('fcTabBtn');if(me){me.classList.remove('active','on');me.setAttribute('aria-selected','false')}
