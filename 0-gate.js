@@ -1,6 +1,6 @@
 /* My Guidelines access gate. Loads before the app; covers it until access is confirmed. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwRVZgnL6NFzHPNwPNm2tumCRvEFacyw8bYNkEc7PnOnYyW2rUMJgR6Ge-mkGG-mozA/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
 var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5;
 var LS=localStorage;
@@ -11,7 +11,7 @@ function tok(){return LS.gl_tok||''}
 function rnd(){var a=new Uint8Array(32);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')}
 function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(s){s=dsp(s);return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-function api(qs){return fetch(API_A+'?'+qs,{redirect:'follow'}).then(function(r){return r.json()})}
+function api(qs){var u='?'+qs;return fetch(API_A+u,{redirect:'follow'}).then(function(r){return r.json()}).catch(function(){return fetch(API_B+u,{redirect:'follow'}).then(function(r){return r.json()})})}
 /* ---------- overlay ---------- */
 var st=document.createElement('style');
 st.textContent='#glgate{position:fixed;inset:0;z-index:9999;background:#f3f6fa;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow:auto;font-family:sans-serif;color:#1c2733}'
