@@ -1,6 +1,6 @@
 /* MRCOG Question Bank access gate: Gmail sign-in, free sample, full bank unlocked by the owner. */
 (function(){
-var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwzk7Vg8j9cv52qrZx5AeeuMN6Ioz7eZKup5JOzUPd6I_mqHahTwBGM0WCr6LjXZKyV/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
+var API_A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec",API_B="https://script.google.com/macros/s/AKfycbwRVZgnL6NFzHPNwPNm2tumCRvEFacyw8bYNkEc7PnOnYyW2rUMJgR6Ge-mkGG-mozA/exec",FORM_URL="https://myg-max.github.io/guidelines/signin.html";
 var offlineTip='<p class="gl-offline-tip">After a successful online check, you can use available offline features for up to 48 hours, or until your access expires, whichever comes first. Reconnect to check access again. If your access has expired, request renewal.</p>';
 var GRACE=2*864e5,FREE_SBA=50,FREE_EMQ_THEMES=2,NS='&ns=qb';
 var LS=localStorage;
@@ -12,7 +12,7 @@ function rnd(){var a=new Uint8Array(32);crypto.getRandomValues(a);return btoa(St
 function fmtExam(t){if(!t)return '';var d=new Date(t+3*36e5),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return d.getUTCDate()+' '+M[d.getUTCMonth()]+' '+d.getUTCFullYear()}
 function dsp(s){var x=5381,i;s=String(s).toLowerCase();for(i=0;i<s.length;i++)x=(x*33+s.charCodeAt(i))|0;if(x===-1318872269||x===258917994)return 'mostafa.elgendy.obgyn@gmail.com';return s}
 function esc(s){s=dsp(s);return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-function api(qs){return fetch(API_A+'?'+qs+NS,{redirect:'follow'}).then(function(r){return r.json()})}
+function api(qs){var u='?'+qs+NS;return fetch(API_A+u,{redirect:'follow'}).then(function(r){return r.json()}).catch(function(){return fetch(API_B+u,{redirect:'follow'}).then(function(r){return r.json()})})}
 /* ---------- limit the bank unless the account is Full ---------- */
 var limited=false;
 function limitBank(){
