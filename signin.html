@@ -404,7 +404,14 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
   if(!/^[0-9a-f]{64}$/.test(linkCid)||!/^[0-9]{6}$/.test(linkOtp))return;
   var lm=document.getElementById('main');if(!lm)return;
   lm.innerHTML='<p>&#128231; Sign-in link</p><p>Tap the button to finish signing in on this device.</p><button id="linkgo">Tap to sign in</button><div class="st" id="linkst"></div>';
-  var lb=document.getElementById('linkgo'),lst=document.getElementById('linkst');
+  var lbox=document.createElement('p');lbox.className='st';lbox.textContent='Code from the email:';
+var lc=document.createElement('input');lc.id='linkcode';lc.maxLength=6;lc.inputMode='numeric';lc.autocomplete='one-time-code';lc.style.width='9em';lc.placeholder='6-digit code';
+var lg=document.createElement('button');lg.id='linkcodego';lg.textContent='Use this code';
+var lh=document.createElement('div');lh.className='st';lh.id='linkcodehelp';
+lm.appendChild(lbox);lm.appendChild(lc);lm.appendChild(lg);lm.appendChild(lh);
+function linkMismatch(el){el.textContent='This code did not match, or this link was opened in a different browser. Open the link in the browser where you asked for it, or type the code from the email below. ';var a=document.createElement('a');a.href='#';a.textContent='Sign in on this device instead';a.onclick=function(ev){ev.preventDefault();location.replace('/guidelines/signin.html'+(qp.get('ns')?'?ns='+encodeURIComponent(qp.get('ns')):''))};el.appendChild(a);}
+lg.onclick=function(){var c=(lc.value||'').replace(/\D/g,'');if(c.length!==6){lh.textContent='Enter the 6-digit code from the email.';return}lg.disabled=true;lh.textContent='Verifying...';postOtp({a:'otp_verify',challengeId:linkCid,otp:c}).then(function(r){if(r&&r.ok){otpDone('');return}var e2=r&&r.error;lh.textContent=e2==='expired'?'This code has expired. Request a new link from the program sign-in page.':e2==='locked'?'Too many attempts. Wait a few minutes, then request a new link.':'That code did not match. Check the code in the email, or open the link in the browser where you asked for it.';lg.disabled=false;}).catch(function(){lh.textContent='No connection. Try again.';lg.disabled=false});};
+var lb=document.getElementById('linkgo'),lst=document.getElementById('linkst');
   lb.onclick=function(){
     lb.disabled=true;
     var primaryWait=typeof programWaitCopy==='function'&&programWaitCopy();
@@ -415,7 +422,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
         clearTimeout(vt);
         if(r&&r.ok){otpDone('');return}
         var e=r&&r.error;
-        lst.textContent=e==='bad'?'This link is no longer valid. Request a new one from the program sign-in page.':e==='expired'?'This link has expired. Request a new one from the program sign-in page.':e==='locked'?'Too many attempts. Request a new link from the program sign-in page.':e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not complete sign-in. Try again.';
+        if(e==='bad'||e==='invalid'){linkMismatch(lst);lb.disabled=false;return}lst.textContent=e==='bad'?'This link is no longer valid. Request a new one from the program sign-in page.':e==='expired'?'This link has expired. Request a new one from the program sign-in page.':e==='locked'?'Too many attempts. Request a new link from the program sign-in page.':e==='rate_limited'?'Too many attempts. Wait a few minutes, then try again.':'Could not complete sign-in. Try again.';
         lb.disabled=false;
       })
       .catch(function(){clearTimeout(vt);lst.textContent='No connection. Try again.';lb.disabled=false});
