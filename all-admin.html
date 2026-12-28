@@ -82,7 +82,7 @@ function calcFreeFeed(){
  var f=payload&&payload.ok&&payload.calcFreeEntries;
  function noCount(reason){return {available:false,total:0,rows:[],reason:reason}}
  if(!f||f.available!==true||!Array.isArray(f.rows)||!Number.isSafeInteger(f.total)||f.total<f.rows.length||f.rows.length>200||f.rows.some(function(r){return !r||typeof r.email!=='string'||!/^\S+@\S+$/.test(r.email)||typeof r.enteredAt!=='string'||!isFinite(Date.parse(r.enteredAt))}))return noCount('unavailable');
- if(f.total!==f.rows.length)return noCount('incomplete');
+ if(f.total<f.rows.length)return noCount('incomplete');
  // Preserve the typed local part and normalize domain case only. No alias guesses.
  var first=new Map();
  f.rows.forEach(function(r){var key=calcEmailKey(r.email);var old=first.get(key);if(!old||Date.parse(r.enteredAt)<Date.parse(old.enteredAt))first.set(key,r)});
@@ -106,7 +106,7 @@ function calcFreeEntryRows(feed){
  if(!feed.available)return '<section class="ua-row ua-list-section"><h3>Free Calculators emails</h3><p class="ua-note">First recorded dates and times are unavailable.</p></section>';
  if(!feed.rows.length)return '';
  var shown=feed.rows.filter(function(r){return !filter||r.email.toLowerCase().includes(filter)});
- var h='<section class="ua-row ua-list-section" id="calc-free-email-rows" aria-labelledby="calc-free-email-rows-title"><h3 id="calc-free-email-rows-title">Free Calculators emails ('+feed.total+')</h3>';
+ var h='<section class="ua-row ua-list-section" id="calc-free-email-rows" aria-labelledby="calc-free-email-rows-title"><h3 id="calc-free-email-rows-title">Free Calculators emails ('+feed.total+')</h3>';h+=(feed.total>feed.rows.length?'<p class="ua-note">Showing newest '+feed.rows.length+' of '+feed.total+'.</p>':'');
  h+='<p class="ua-note">Each unverified email appears once, with its first recorded date and time (Kuwait time).</p>';
  if(!shown.length)h+='<p class="ua-note">No emails match the search.</p>';
  var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuwait',dateStyle:'medium',timeStyle:'short'});
