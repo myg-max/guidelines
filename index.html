@@ -170,7 +170,7 @@ body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:
 <script src="/guidelines/flow/flow-manifest.js"></script>
 <script src="/guidelines/flow/flow-diags.js"></script>
 <script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="esc-2025/data.js?v=1"></script><script src="esc-2025/topic.js?v=kptables1"></script><script src="2-app.js?v=ng257-tog26-1-tog56-cg150-kptables2-tog-oct26-links-bailie-tog-keypoints-revision1"></script>
-<script src="/guidelines/flow/myg-flow-charts-england-rm.js?v=ng257-fertility-comparison-fmpearl-df706995ea69-flback1"></script><script src="gl-extras.js?v=7"></script><script src="gl-fav.js?v=arch-history2"></script><script>
+<script src="/guidelines/flow/myg-flow-charts-england-rm.js?v=ng257-fertility-comparison-fmpearl-df706995ea69-flback2"></script><script src="gl-extras.js?v=7"></script><script src="gl-fav.js?v=arch-history2"></script><script>
 /* staged: linkify archived-note references */
 (function(){
 function escU(s){return String(s).replace(/"/g,'&quot;')}
@@ -275,6 +275,7 @@ var btn=document.createElement('button');btn.id='glBackLib';btn.type='button';bt
 btn.style.cssText='position:fixed;left:10px;bottom:14px;z-index:999;background:#12355B;color:#fff;border:0;border-radius:22px;padding:11px 16px;font-size:14px;font-weight:700;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.35);display:none;cursor:pointer';
 document.body.appendChild(btn);
 function detailOpen(){return !!document.querySelector('#rcov')||!!document.querySelector('details.sum[open]')||(window.FlowCharts&&window.FlowCharts.isOpen&&window.FlowCharts.isOpen())}
+function pageDetailOpen(){return !!document.querySelector('#rcov')||!!document.querySelector('details.sum[open]')}
 function sync(){btn.style.display=detailOpen()?'block':'none'}
 function closeDetail(){
  document.querySelectorAll('details.sum[open]').forEach(function(d){d.removeAttribute('open')});
@@ -291,7 +292,7 @@ btn.addEventListener('click',function(){
 var pushed=false;
 document.addEventListener('click',function(e){
  setTimeout(function(){
-  if(detailOpen()&&!pushed){pushed=true;try{history.pushState(Object.assign({},history.state,{glDetail:1}),'')}catch(x){}}
+  if(pageDetailOpen()&&!pushed){pushed=true;try{history.pushState(Object.assign({},history.state,{glDetail:1}),'')}catch(x){}}
   if(!detailOpen())pushed=false;
   sync();
  },60);
