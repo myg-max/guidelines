@@ -112,6 +112,40 @@
       ]
     },
     {
+      key: 'ctg',
+      title: 'CTG in labour: the NG229 numbers',
+      sub: 'NICE NG229 · Fetal monitoring in labour',
+      items: [
+        { h: 'Baseline rate', ref: 'NG229 1.4.15', b: [
+          '<b>White: 110&ndash;160</b> beats a minute',
+          'Amber: 100&ndash;109, or a rise of 20 or more since the start of labour or the last hourly review',
+          '<b>Red: below 100 or above 160</b>'
+        ]},
+        { h: 'Variability', ref: 'NG229 1.4.18', b: [
+          '<b>White: 5&ndash;25</b> beats a minute',
+          'Amber: below 5 for 30&ndash;50 minutes, or above 25 for up to 10 minutes',
+          '<b>Red: below 5 for over 50 minutes, above 25 for over 10 minutes, or sinusoidal</b>'
+        ]},
+        { h: 'Overall classification', ref: 'NG229 1.4.32', b: [
+          '<b>Normal:</b> all four features white',
+          '<b>Suspicious:</b> 1 amber feature',
+          '<b>Pathological:</b> any red feature, or 2 or more amber'
+        ]},
+        { h: 'Prolonged deceleration', ref: 'NG229 1.5.9', b: [
+          '<b>3 minutes or more:</b> urgent obstetric review, prepare for birth',
+          'Expedite the birth if it persists to <b>9 minutes</b>' ,
+          'Recovery before 9 minutes: reassess the decision'
+        ]}
+      ],
+      src: 'Source: NICE NG229, updated 25 Mar 2026',
+      match: [
+        'ctg & fetal monitoring',
+        'ctg and fetal monitoring',
+        'fetal monitoring - ctg classification (nice ng229)',
+        'intrauterine resuscitation - actions for a pathological ctg'
+      ]
+    },
+    {
       key: 'preterm',
       title: 'Preterm labour and PPROM: what to give, and when',
       sub: 'NICE NG25 · Preterm labour and birth',
@@ -404,17 +438,17 @@
         ctx.textBaseline = 'middle';
         ctx.fillText(String(i + 1), x + 30, y + barH / 2 + 1);
         ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
 
         ctx.font = '600 24px ' + FONT;
         ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(plain(it.h), x + 56, y + barH / 2 - 15);
+        ctx.fillText(plain(it.h), x + 56, y + barH / 2 + 1);
 
         ctx.font = '500 18px ' + FONT;
         ctx.fillStyle = 'rgba(255,255,255,.85)';
         ctx.textAlign = 'right';
-        ctx.fillText(plain(it.ref), x + w - 22, y + barH / 2 - 11);
+        ctx.fillText(plain(it.ref), x + w - 22, y + barH / 2 + 1);
         ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
 
         var by = y + barH + 16;
         bullets.forEach(function (ls, k) {
