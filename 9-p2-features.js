@@ -707,6 +707,22 @@
         ['Prepregnancy folic acid and cognition', '5 mg a day may also reduce the risk of drug-related cognitive deficits (GTG 68, Grade C)'],
         ['Carbamazepine and lamotrigine exposure', 'Limited evidence suggests they do not appear to affect neurodevelopment, unlike valproate (GTG 68)']
       ]
+    },
+    'Gynaecological emergencies': {
+      source: 'BASHH UK national guideline for the management of pelvic inflammatory disease (2019)',
+      topics: ['Gynaecological emergencies'],
+      choices: [
+        ['First-line treatment of PID', 'Intramuscular ceftriaxone 1 g as a single dose, then oral doxycycline 100 mg twice daily plus metronidazole 400 mg twice daily for 14 days (BASHH PID 2019)'],
+        ['Alternative oral regimen', 'Oral ofloxacin 400 mg twice daily plus metronidazole 400 mg twice daily for 14 days (BASHH PID 2019)'],
+        ['High risk of gonococcal PID', 'Avoid ofloxacin and moxifloxacin (BASHH PID 2019)'],
+        ['Partner notification', 'Contact current male partners and offer advice plus screening for gonorrhoea and chlamydia (Grade 1D); trace contacts within 6 months of symptom onset (Grade 2D)']
+      ],
+      traps: [
+        ['An intrauterine device and PID risk', 'The risk is increased only for 4 to 6 weeks after insertion (BASHH PID 2019)'],
+        ['Pyrexia above 38 degrees, tubo-ovarian abscess or pelvic peritonitis', 'Signs that point to more severe disease and to admission (BASHH PID 2019)'],
+        ['Levofloxacin', '500 mg once daily for 14 days, a more convenient alternative to ofloxacin (BASHH PID 2019)'],
+        ['Why metronidazole is included', 'To improve anaerobic cover, which matters more in severe PID (BASHH PID 2019)']
+      ]
     }
   };
 
@@ -1440,6 +1456,20 @@
         { t: 'Fetal imaging', d: 'Detailed ultrasound to fetal anomaly screening standards', r: 'Grade D' },
         { t: 'Drug levels', d: 'Routine serum monitoring not recommended in pregnancy', r: 'Grade C' },
         { t: 'Neurodevelopment', d: 'Valproate is the concern; carbamazepine and lamotrigine appear not to affect it', r: 'evidence' }
+      ]
+    },
+    'Gynaecological emergencies': {
+      root: 'Pelvic inflammatory disease',
+      sub: 'BASHH 2019',
+      ref: 'BASHH PID',
+      branches: [
+        { t: 'First line', d: 'Ceftriaxone 1 g IM once, then doxycycline plus metronidazole for 14 days', r: 'regimen' },
+        { t: 'Alternative', d: 'Ofloxacin plus metronidazole for 14 days', r: 'regimen' },
+        { t: 'Quinolones', d: 'Avoid ofloxacin and moxifloxacin if gonorrhoea risk is high', r: 'caution' },
+        { t: 'Levofloxacin', d: '500 mg once daily for 14 days as a convenient alternative', r: 'alternative' },
+        { t: 'IUD', d: 'Risk of PID only in the 4 to 6 weeks after insertion', r: 'risk' },
+        { t: 'Severe disease', d: 'Pyrexia over 38, tubo-ovarian abscess, pelvic peritonitis', r: 'admission' },
+        { t: 'Partners', d: 'Current partners screened; trace contacts within 6 months', r: 'Grades 1D, 2D' }
       ]
     }
   };
