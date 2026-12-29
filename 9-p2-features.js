@@ -350,6 +350,40 @@
         ['Biochemical hyperandrogenism while on the pill', 'Hard to assess; if it is essential, withdraw the pill for at least 3 months and cover contraception (PCOS 2023 practice point 1.2.6)'],
         ['An adolescent with features but not meeting criteria', 'Consider increased risk and reassess at or before full reproductive maturity (PCOS 2023 practice point 1.1.4)']
       ]
+    },
+    'Urogynaecology': {
+      source: 'NICE NG123 Urinary incontinence and pelvic organ prolapse in women (published 2019)',
+      topics: ['Urogynaecology'],
+      choices: [
+        ['Stress or mixed urinary incontinence', 'Offer supervised pelvic floor muscle training for at least 3 months as first line (NG123 1.4.4)'],
+        ['Urgency or mixed urinary incontinence', 'Offer bladder training for at least 6 weeks as first line (NG123 1.4.11)'],
+        ['Stress incontinence after non-surgical measures have failed, and she wants surgery', 'Offer a choice of colposuspension (open or laparoscopic) or an autologous rectus fascial sling, with the retropubic mid-urethral mesh sling as a further option (NG123 1.5.2)'],
+        ['Overactive bladder with genitourinary symptoms of menopause', 'Offer vaginal oestrogen (NG123 1.4.37)']
+      ],
+      traps: [
+        ['Duloxetine', 'Not first line, and not routinely second line: only if she prefers drug treatment to surgery or surgery is unsuitable (NG123 1.4.35)'],
+        ['Systemic HRT', 'Do not offer it to treat urinary incontinence (NG123 1.4.36)'],
+        ['Top-down retropubic mesh sling and single-incision short sling', 'Only as part of a clinical trial (NG123 1.5)'],
+        ['Pelvic floor muscle training dose', 'At least 8 contractions, 3 times a day (NG123 1.4.5)'],
+        ['Electrical stimulation and biofeedback', 'Not routine; consider them for women who cannot actively contract the pelvic floor (NG123 1.4.8&ndash;1.4.10)']
+      ]
+    },
+    'Recurrent miscarriage & APS': {
+      source: 'ESHRE Guideline on Recurrent Pregnancy Loss (update 2022, published January 2023)',
+      topics: ['Recurrent miscarriage & APS'],
+      choices: [
+        ['Antiphospholipid syndrome with three or more pregnancy losses', 'Low-dose aspirin 75&ndash;100 mg daily from before conception plus prophylactic heparin from a positive pregnancy test (ESHRE RPL 2022 rec 45)'],
+        ['Antiphospholipid syndrome with two losses', 'Anticoagulant treatment only within clinical research (ESHRE RPL 2022 rec 46)'],
+        ['Overt hypothyroidism', 'Treat with levothyroxine (ESHRE RPL 2022 rec 47)'],
+        ['An abnormal fetal or parental karyotype', 'Offer genetic counselling and information on the treatment options (ESHRE RPL 2022 rec 42&ndash;43)']
+      ],
+      traps: [
+        ['Hereditary thrombophilia', 'No antithrombotic prophylaxis outside research or VTE prevention (ESHRE RPL 2022 rec 44)'],
+        ['Progesterone for unexplained recurrent loss', 'Insufficient evidence to recommend it (ESHRE RPL 2022 rec 52)'],
+        ['Euthyroid women with thyroid antibodies', 'Do not treat with levothyroxine (ESHRE RPL 2022 rec 51)'],
+        ['What counts as recurrent loss', 'Two or more pregnancy losses, excluding ectopic and molar pregnancy (ESHRE RPL 2022)'],
+        ['Subclinical hypothyroidism', 'Treatment may reduce miscarriage, but the evidence is limited: weigh benefit against risk (ESHRE RPL 2022 rec 48)']
+      ]
     }
   };
 
@@ -793,6 +827,34 @@
         { t: 'Ovulation induction', d: 'Letrozole first line, ahead of clomiphene, when there are no other infertility factors', r: 'rec 5.3.1, 5.4.5.1' },
         { t: 'Psychological features', d: 'Psychological therapy can be first line for mental health symptoms', r: 'rec 2.8.1' },
         { t: 'Adolescents', d: 'Features without full criteria mean increased risk, reassessed by reproductive maturity', r: 'PP 1.1.4' }
+      ]
+    },
+    'Urogynaecology': {
+      root: 'Urinary incontinence',
+      sub: 'NICE NG123',
+      ref: 'NG123',
+      branches: [
+        { t: 'Stress or mixed incontinence', d: 'Supervised pelvic floor muscle training for at least 3 months, 8 contractions three times a day', r: '1.4.4&ndash;1.4.5' },
+        { t: 'Urgency or mixed incontinence', d: 'Bladder training for at least 6 weeks first line', r: '1.4.11' },
+        { t: 'If bladder training is not enough', d: 'Add an overactive bladder medicine when frequency is troublesome', r: '1.4.12' },
+        { t: 'Drug treatment', d: 'Duloxetine is not first line and not routinely second line; no systemic HRT for incontinence', r: '1.4.35&ndash;1.4.36' },
+        { t: 'Menopausal genitourinary symptoms with overactive bladder', d: 'Offer vaginal oestrogen', r: '1.4.37' },
+        { t: 'Surgery for stress incontinence', d: 'Colposuspension or autologous rectus fascial sling, with the retropubic mesh sling as a further option', r: '1.5.2' },
+        { t: 'Mesh safety', d: 'Top-down retropubic and single-incision slings only in trials; mesh complications go to a regional MDT', r: '1.1, 1.5' }
+      ]
+    },
+    'Recurrent miscarriage & APS': {
+      root: 'Recurrent pregnancy loss',
+      sub: 'ESHRE Guideline 2022',
+      ref: 'ESHRE RPL 2022',
+      branches: [
+        { t: 'Definition', d: 'Two or more pregnancy losses, excluding ectopic and molar pregnancy', r: 'definition' },
+        { t: 'APS with three or more losses', d: 'Aspirin 75&ndash;100 mg from before conception plus prophylactic heparin from a positive test', r: 'rec 45' },
+        { t: 'APS with two losses', d: 'Anticoagulation only within clinical research', r: 'rec 46' },
+        { t: 'Hereditary thrombophilia', d: 'No antithrombotic prophylaxis outside research or VTE prevention', r: 'rec 44' },
+        { t: 'Thyroid disease', d: 'Treat overt hypothyroidism; do not treat euthyroid women with thyroid antibodies', r: 'rec 47, 51' },
+        { t: 'Progesterone', d: 'Insufficient evidence to recommend it for unexplained recurrent loss', r: 'rec 52' },
+        { t: 'Genetics', d: 'Genetic counselling when a fetal or parental karyotype is abnormal', r: 'rec 42&ndash;43' }
       ]
     }
   };
