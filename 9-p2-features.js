@@ -451,7 +451,11 @@
       ]
     },
     'Endometrial & ovarian cancer': {
-      source: 'NICE NG12 Suspected cancer: recognition and referral (updated 2026) - referral criteria only',
+      source: 'NICE NG12 Suspected cancer: recognition and referral (updated 2026)',
+      sources: [
+        'Referral: NICE NG12 (updated 2026)',
+        'Staging &amp; treatment: BGCS uterine cancer guidelines (2021) and BGCS ovarian/tubal/peritoneal guidelines (2017)'
+      ],
       topics: ['Endometrial & ovarian cancer'],
       choices: [
         ['40 or over with persistent symptoms suggesting ovarian cancer', 'Measure CA125 in primary care (NG12 1.5.8)'],
@@ -464,6 +468,21 @@
         ['An ultrasound scan that suggests ovarian cancer', 'Refer to a gynaecological cancer service on a suspected cancer pathway (NG12 1.5.11)'],
         ['A normal ultrasound with symptoms that persist', 'Investigate other causes and safety-net her, rather than simply reassuring (NG12 1.5.8)'],
         ['Bleeding attributable to HRT', 'The 55-and-over referral is for bleeding that cannot be attributed to HRT (NG12 1.5.12)']
+      ],
+      factsLabel: 'Staging &amp; treatment',
+      facts: [
+        ['Endometrial: presumed FIGO IA, endometrioid G1/G2', 'May be operated on by a gynaecologist at a Gynaecological Cancer Diagnostic Unit who is a core member of the SMDT (BGCS uterine 2021, Grade D)'],
+        ['Endometrial: serous, clear cell, carcinosarcoma, endometrioid G3, or suspected FIGO IB or above', 'Surgery at a cancer centre by a subspecialty-trained surgeon who is a core member of the SMDT (BGCS uterine 2021, Grade D)'],
+        ['Endometrial: staging imaging', 'Chest imaging in all women; CT chest/abdomen/pelvis for high-grade histology or deep myometrial invasion (BGCS uterine 2021, Grade D)'],
+        ['Endometrial: nodal staging', 'Sentinel lymph node biopsy should replace lymphadenectomy of non-bulky nodes (BGCS uterine 2021, Grade B)'],
+        ['Endometrial: adjuvant radiotherapy', 'EBRT plus brachytherapy for high grade, deep myometrial invasion and/or stage II; brachytherapy alone for low grade stage I without deep invasion (BGCS uterine 2021, Grade B)'],
+        ['Ovarian: stage I&ndash;II', 'Aim is complete macroscopic resection with adequate surgical staging (BGCS ovarian 2017, Grade A)'],
+        ['Ovarian: adequate staging surgery', 'Washings before manipulating the tumour, bilateral salpingo-oophorectomy, total hysterectomy, peritoneal biopsies from the para-colic and sub-diaphragmatic spaces, omentectomy, and pelvic plus para-aortic node assessment up to the origin of the ovarian vessels (BGCS ovarian 2017, Grade B)'],
+        ['Ovarian: mucinous tumour', 'Lymph node dissection is not warranted; appendicectomy should be performed (BGCS ovarian 2017, Grade B)'],
+        ['Ovarian: advanced disease', 'Aim at complete cytoreduction of all visible disease if she is fit; bulky nodes removed if that completes clearance (BGCS ovarian 2017, Grade A&ndash;B)'],
+        ['Ovarian: neoadjuvant chemotherapy', 'Three cycles of platinum-based chemotherapy then interval debulking is non-inferior to primary debulking, with less morbidity where disease burden is high (BGCS ovarian 2017, Grade A)'],
+        ['Ovarian: genetics', 'High-grade serous or G3 endometrioid histology carries a >10% BRCA risk: offer clinical genetics counselling and testing (BGCS ovarian 2017, Grade C)'],
+        ['Ovarian: CA125/CEA ratio below 25 with raised CA19-9', 'May indicate a gastrointestinal primary: consider bidirectional endoscopy before upfront debulking (BGCS ovarian 2017, Grade B)']
       ]
     }
   };
@@ -618,11 +637,13 @@
     function modulePage(mod) {
       var name = shortTitle(mod.title);
       var ex = EXTRA[name] || {};
+      var sub = (ex.sources && ex.sources.length) ? ex.sources.join(' &middot; ') : (mod.source || ex.source || '');
       var html = '<h3>🌙 Exam night — ' + esc(name) + '</h3>';
-      html += '<p class="en-sub">' + esc(mod.source || ex.source || '') + '</p>';
+      html += '<p class="en-sub">' + raw(sub) + '</p>';
       if (mod.rows && mod.rows.length) html += block('Numbers', rowsBlock(mod.rows));
       if (ex.choices && ex.choices.length) html += block('Choices', listBlock(ex.choices));
       if (ex.traps && ex.traps.length) html += block('Common traps', listBlock(ex.traps));
+      if (ex.facts && ex.facts.length) html += block(ex.factsLabel || 'Staging &amp; treatment', listBlock(ex.facts));
 
       var wrong = wrongFor(mod);
       if (moduleTopics(mod).length && (questionsFor(mod).length || wrong.length)) {
@@ -995,7 +1016,7 @@
     },
     'Endometrial & ovarian cancer': {
       root: 'Suspected gynaecological cancer',
-      sub: 'NICE NG12',
+      sub: 'NICE NG12 &middot; BGCS uterine 2021 &middot; BGCS ovarian 2017',
       ref: 'NG12',
       branches: [
         { t: 'Ovarian symptoms', d: 'Persistent symptoms, including IBS-type symptoms first presenting at 50 or over', r: '1.5.1&ndash;1.5.5' },
@@ -1003,7 +1024,9 @@
         { t: '40 or over', d: 'Measure CA125 in primary care', r: '1.5.8' },
         { t: 'Abnormal result', d: 'CA125 above threshold with abnormal ultrasound, or ultrasound suggesting cancer: suspected cancer referral', r: '1.5.11' },
         { t: 'Endometrial, 55 or over', d: 'Unexplained post-menopausal bleeding not from HRT: suspected cancer pathway referral', r: '1.5.12' },
-        { t: 'Endometrial, other presentations', d: 'Discharge, thrombocytosis or visible haematuria: consider urgent direct access ultrasound', r: '1.5.13' }
+        { t: 'Endometrial, other presentations', d: 'Discharge, thrombocytosis or visible haematuria: consider urgent direct access ultrasound', r: '1.5.13' },
+        { t: 'Endometrial surgery', d: 'FIGO IA G1/G2 at a diagnostic unit; high grade or IB+ at a cancer centre; SLNB replaces lymphadenectomy', r: 'BGCS 2021' },
+        { t: 'Ovarian surgery', d: 'Stage I-II: complete resection plus full staging. Advanced: complete cytoreduction, or 3 cycles then interval debulking', r: 'BGCS 2017' }
       ]
     }
   };
