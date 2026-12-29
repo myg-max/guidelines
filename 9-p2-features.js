@@ -532,6 +532,38 @@
         ['A cervix that looks suspicious, or symptoms consistent with cervical cancer', 'Refer to colposcopy to be seen within 2 weeks, in at least 93% of cases (CSP chapter 2)'],
         ['CGIN completely excised at first or repeat excision', 'Test of cure at 6 months, then a second sample 12 months later; if both are hrHPV negative, discharge or recall in 3 years (CSP 6.2)']
       ]
+    },
+    'Sexual health': {
+      source: 'FSRH Clinical Guideline: Emergency Contraception (March 2017, amended April 2026)',
+      topics: ['Sexual health'],
+      choices: [
+        ['She needs emergency contraception', 'The copper IUD is the most effective method; discuss all methods and give oral EC at the time of referral for an IUD in case it cannot be inserted (FSRH EC, Grade C)'],
+        ['Ulipristal acetate 30 mg', 'Effective up to 120 hours after unprotected sex (FSRH EC, Grade B)'],
+        ['Levonorgestrel 1.5 mg', 'Licensed up to 72 hours, and the evidence suggests it is ineffective more than 96 hours after unprotected sex (FSRH EC, Grade B)'],
+        ['Breastfeeding and a single dose of ulipristal acetate', 'No interruption of breastfeeding is necessary (FSRH EC, Grade D)']
+      ],
+      traps: [
+        ['Oral emergency contraception taken after ovulation', 'The available evidence suggests it is ineffective (FSRH EC, Grade B)'],
+        ['Higher body weight or BMI', 'May reduce the effectiveness of oral EC, particularly levonorgestrel; the copper IUD is not affected but carries a higher expulsion risk (FSRH EC, Grade C)'],
+        ['Enzyme-inducing drugs', 'Offer a copper IUD if appropriate; 3 mg levonorgestrel can be considered but its effectiveness is unknown, and a double dose of ulipristal is not recommended (FSRH EC, Grade D)'],
+        ['After oral EC', 'It gives no cover for further unprotected sex: discuss ongoing contraception and how to access it (FSRH EC)']
+      ]
+    },
+    'Fetal monitoring in labour': {
+      source: 'NICE NG229 Fetal monitoring in labour (published 2022, updated 2026)',
+      topics: ['Labour, birth & general gynaecology'],
+      choices: [
+        ['Low risk of complications, established first stage', 'Intermittent auscultation immediately after a palpated contraction for at least 1 minute, repeated at least every 15 minutes (NG229 1.2.9)'],
+        ['Second stage with intermittent auscultation', 'Auscultate for at least 1 minute after a contraction, repeated at least every 5 minutes (NG229 1.2.10)'],
+        ['Fetal heart rate risen 20 beats a minute or more from the start of labour, or a deceleration heard', 'Auscultate more often, for example after 3 consecutive contractions (NG229 1.2.11)'],
+        ['CTG started for concerns on auscultation but normal after 20 minutes', 'Return to intermittent auscultation unless she chooses to stay on continuous monitoring (NG229 1.2.13)']
+      ],
+      traps: [
+        ['A pathological CTG', 'Urgent review by an obstetrician and a senior midwife, exclude cord prolapse, abruption or rupture, and start conservative measures (NG229 1.5.7)'],
+        ['Still pathological after conservative measures', 'Further urgent review and consider expediting birth, with a very low threshold if risk factors are evolving (NG229 1.5.8)'],
+        ['Acute bradycardia or a single prolonged deceleration of 3 minutes or more', 'Seek urgent obstetric review (NG229 1.5.9)'],
+        ['Fetal blood sampling', 'NICE was unable to make a recommendation because of limited evidence (NG229 1.7)']
+      ]
     }
   };
 
@@ -1119,6 +1151,35 @@
         { t: '24-month repeat still inadequate', d: 'Exception to repeating again: refer to colposcopy', r: '4.2' },
         { t: 'hrHPV positive, cytology negative at 24 months', d: 'Refer to colposcopy', r: '4.1' },
         { t: 'Test of cure after CGIN excision', d: 'Sample at 6 months, second 12 months later; both negative then discharge or recall in 3 years', r: '6.2' }
+      ]
+    },
+    'Sexual health': {
+      root: 'Emergency contraception',
+      sub: 'FSRH 2017, amended 2026',
+      ref: 'FSRH EC',
+      branches: [
+        { t: 'Copper IUD', d: 'Most effective method; give oral EC at referral in case insertion fails', r: 'Grade C' },
+        { t: 'Ulipristal acetate 30 mg', d: 'Effective up to 120 hours after unprotected sex', r: 'Grade B' },
+        { t: 'Levonorgestrel 1.5 mg', d: 'Licensed to 72 hours; ineffective beyond 96 hours', r: 'Grade B' },
+        { t: 'After ovulation', d: 'Oral EC is ineffective', r: 'Grade B' },
+        { t: 'Weight and BMI', d: 'May reduce oral EC effectiveness, especially levonorgestrel; copper IUD not affected but expulsion risk rises', r: 'Grade C' },
+        { t: 'Enzyme-inducing drugs', d: 'Copper IUD if appropriate; 3 mg levonorgestrel considered, double-dose ulipristal not recommended', r: 'Grade D' },
+        { t: 'Breastfeeding', d: 'No interruption needed after a single dose of ulipristal acetate', r: 'Grade D' }
+      ]
+    },
+    'Fetal monitoring in labour': {
+      root: 'Fetal monitoring',
+      sub: 'NICE NG229',
+      ref: 'NG229',
+      branches: [
+        { t: 'Choose the method', d: 'Assess antenatal risk factors at the onset of labour', r: '1.2.5' },
+        { t: 'First stage, low risk', d: 'Auscultate for at least 1 minute after a contraction, at least every 15 minutes', r: '1.2.9' },
+        { t: 'Second stage, low risk', d: 'At least 1 minute after a contraction, at least every 5 minutes', r: '1.2.10' },
+        { t: 'Rising baseline or a deceleration', d: 'Auscultate more often, for example after 3 consecutive contractions', r: '1.2.11' },
+        { t: 'Normal CTG', d: 'Continue and repeat a full risk assessment at least hourly', r: '1.5.4' },
+        { t: 'Pathological CTG', d: 'Urgent obstetric and senior midwife review; exclude cord prolapse, abruption, rupture', r: '1.5.7' },
+        { t: 'Acute bradycardia or 3-minute deceleration', d: 'Urgent obstetric review', r: '1.5.9' },
+        { t: 'Fetal blood sampling', d: 'No NICE recommendation: limited evidence', r: '1.7' }
       ]
     }
   };
