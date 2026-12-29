@@ -384,6 +384,22 @@
         ['What counts as recurrent loss', 'Two or more pregnancy losses, excluding ectopic and molar pregnancy (ESHRE RPL 2022)'],
         ['Subclinical hypothyroidism', 'Treatment may reduce miscarriage, but the evidence is limited: weigh benefit against risk (ESHRE RPL 2022 rec 48)']
       ]
+    },
+    'Subfertility & assisted reproduction': {
+      source: 'NICE NG257 Fertility problems: assessment and treatment (published 31 March 2026)',
+      topics: ['Subfertility & assisted reproduction'],
+      choices: [
+        ['Access to IVF', 'Offer IVF before the 42nd birthday with a diagnosed cause that other treatment cannot fix, or unexplained infertility after 2 years, or 12 cycles of artificial insemination with at least 6 by IUI (NG257 1.39.3)'],
+        ['Under 40 and eligible for IVF', 'Offer an initial 3 full cycles; finish a current cycle if she turns 40 but offer no more (NG257 1.39.6)'],
+        ['Hypogonadotropic hypogonadism', 'Offer gonadotrophins with luteinising hormone activity, or gonadotrophin releasing hormone, to induce ovulation (NG257 1.30.2)'],
+        ['Ovulatory disorder due to hyperprolactinaemia', 'Offer cabergoline (NG257 1.32.1)']
+      ],
+      traps: [
+        ['Mild tubal disease', 'Consider tubal surgery where the expertise is available (NG257 1.34.1)'],
+        ['Gonadotrophin ovulation induction', 'Warn about multiple pregnancy and ovarian hyperstimulation, and monitor with ovarian ultrasound (NG257 1.33.1&ndash;1.33.2)'],
+        ['PCOS ovulation induction', 'The 2026 guideline removed its PCOS recommendations because a separate NICE PCOS guideline is in development (NG257 1.31)'],
+        ['What counts as a full IVF cycle', 'One episode of ovarian stimulation plus transfer of any fresh and frozen embryos (NG257 1.39.4)']
+      ]
     }
   };
 
@@ -855,6 +871,20 @@
         { t: 'Thyroid disease', d: 'Treat overt hypothyroidism; do not treat euthyroid women with thyroid antibodies', r: 'rec 47, 51' },
         { t: 'Progesterone', d: 'Insufficient evidence to recommend it for unexplained recurrent loss', r: 'rec 52' },
         { t: 'Genetics', d: 'Genetic counselling when a fetal or parental karyotype is abnormal', r: 'rec 42&ndash;43' }
+      ]
+    },
+    'Subfertility & assisted reproduction': {
+      root: 'Fertility problems',
+      sub: 'NICE NG257',
+      ref: 'NG257',
+      branches: [
+        { t: 'Access to IVF', d: 'Before the 42nd birthday with a diagnosed cause, unexplained infertility after 2 years, or 12 cycles of insemination', r: '1.39.3' },
+        { t: 'Number of cycles', d: 'Three full cycles if under 40; finish the current cycle if she turns 40, then stop', r: '1.39.6' },
+        { t: 'What a cycle is', d: 'One ovarian stimulation and transfer of any fresh and frozen embryos', r: '1.39.4' },
+        { t: 'Hypogonadotropic hypogonadism', d: 'Healthy weight and moderated exercise, then gonadotrophins with LH activity or GnRH', r: '1.30.1&ndash;1.30.2' },
+        { t: 'Hyperprolactinaemia', d: 'Cabergoline to restore ovulation', r: '1.32.1' },
+        { t: 'Tubal disease', d: 'Tubal surgery for mild disease where expertise is available', r: '1.34.1' },
+        { t: 'Monitoring stimulation', d: 'Ovarian ultrasound, with counselling about multiple pregnancy and hyperstimulation', r: '1.33.1&ndash;1.33.2' }
       ]
     }
   };
