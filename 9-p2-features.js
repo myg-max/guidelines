@@ -484,6 +484,54 @@
         ['Ovarian: genetics', 'High-grade serous or G3 endometrioid histology carries a >10% BRCA risk: offer clinical genetics counselling and testing (BGCS ovarian 2017, Grade C)'],
         ['Ovarian: CA125/CEA ratio below 25 with raised CA19-9', 'May indicate a gastrointestinal primary: consider bidirectional endoscopy before upfront debulking (BGCS ovarian 2017, Grade B)']
       ]
+    },
+    'Antenatal care, placenta & growth': {
+      source: 'NICE NG201 Antenatal care (published 2021)',
+      topics: ['Antenatal care, placenta & growth'],
+      choices: [
+        ['The booking appointment', 'By 10 weeks: measure height and weight for BMI, and take blood for full blood count, blood group and rhesus D status (NG201 1.2.12)'],
+        ['Dating scan', '11+2 to 14+1 weeks: gestational age, multiple pregnancy, and aneuploidy screening if she opts for it (NG201 1.2.14)'],
+        ['Anomaly scan', '18+0 to 20+6 weeks: fetal anomalies and placental location (NG201 1.2.15)'],
+        ['The 28-week appointment', 'Full blood count, blood group and antibodies, plus anti-D prophylaxis for rhesus D-negative women not known to be sensitised (NG201 1.2.16)']
+      ],
+      traps: [
+        ['Symphysis-fundal height', 'From 24+0 weeks at every antenatal appointment, but no more often than every 2 weeks, in a singleton pregnancy (NG201 1.2.30)'],
+        ['Fundal height measuring small for gestational age', 'Offer an ultrasound scan for fetal growth and wellbeing; how urgent it is depends on additional risk factors (NG201 1.2.32)'],
+        ['Unexplained vaginal bleeding with an unknown placental site', 'Offer placental localisation by ultrasound (NG201 1.4.19)'],
+        ['Alcohol in pregnancy', 'There is no known safe level: the safest approach is to avoid it altogether (NG201 1.3.10)']
+      ]
+    },
+    'Induction of labour': {
+      source: 'NICE NG207 Induced labour (published 2021, updated 2025)',
+      topics: ['Labour, birth & general gynaecology'],
+      choices: [
+        ['Bishop score of 6 or less', 'Offer dinoprostone (vaginal tablet, gel or controlled-release system) or low-dose 25 microgram oral misoprostol (NG207 1.3.7)'],
+        ['Bishop score of 6 or less when prostaglandins are unsuitable, or she chooses it', 'Consider a mechanical method such as a balloon catheter or osmotic cervical dilator (NG207 1.3.8)'],
+        ['Bishop score of more than 6', 'Offer amniotomy with an intravenous oxytocin infusion (NG207 1.3.9)'],
+        ['Membrane sweep', 'Discuss it at antenatal visits after 39+0 weeks and take verbal consent before the examination (NG207 1.3.2)']
+      ],
+      traps: [
+        ['Previous caesarean birth', 'Dinoprostone and misoprostol are contraindicated by their marketing authorisations with a uterine scar; discuss the methods so she can choose (NG207 1.2.17)'],
+        ['Uterine hyperstimulation', 'Give no further medication or remove the vaginal product where possible, and consider tocolysis (NG207 1.7.1)'],
+        ['A previous low-lying placenta', 'Check previous scans for it before a membrane sweep and before induction (NG207 1.7.6)'],
+        ['Preterm prelabour rupture of membranes at term, choosing expectant management', 'Offer induction if labour has not started after about 24 hours, and respect her decision to wait longer (NG207 1.2.14&ndash;1.2.15)']
+      ]
+    },
+    'Cervical screening & cancer': {
+      source: 'NHS Cervical Screening Programme: programme and colposcopy management (chapter 2 referral pathways, chapter 4 samples, chapter 6 follow-up)',
+      topics: ['Cervical screening & cancer'],
+      choices: [
+        ['?invasion, high-grade dyskaryosis, ?glandular neoplasia, or borderline changes in endocervical cells', 'Refer on a 2-week-wait pathway: at least 93% must be offered colposcopy within 2 weeks (CSP chapter 2)'],
+        ['Low-grade dyskaryosis, borderline squamous changes, persistent hrHPV with negative cytology, or persistent inadequate samples', 'Refer on the 18-week pathway: at least 99% must be offered colposcopy within 6 weeks (CSP chapter 2)'],
+        ['An inadequate cytology sample or an unavailable hrHPV result', 'Repeat the sample in no less than 3 months (CSP 4.2)'],
+        ['Two consecutive HPV-unavailable or inadequate cytology results, in any combination', 'Refer to colposcopy (CSP 4.2)']
+      ],
+      traps: [
+        ['Inadequate cytology at the 24-month repeat test', 'This is the exception to repeating again: refer to colposcopy (CSP 4.2)'],
+        ['Remaining hrHPV positive with negative or inadequate cytology at 24 months', 'Refer to colposcopy (CSP 4.1)'],
+        ['A cervix that looks suspicious, or symptoms consistent with cervical cancer', 'Refer to colposcopy to be seen within 2 weeks, in at least 93% of cases (CSP chapter 2)'],
+        ['CGIN completely excised at first or repeat excision', 'Test of cure at 6 months, then a second sample 12 months later; if both are hrHPV negative, discharge or recall in 3 years (CSP 6.2)']
+      ]
     }
   };
 
@@ -1027,6 +1075,50 @@
         { t: 'Endometrial, other presentations', d: 'Discharge, thrombocytosis or visible haematuria: consider urgent direct access ultrasound', r: '1.5.13' },
         { t: 'Endometrial surgery', d: 'FIGO IA G1/G2 at a diagnostic unit; high grade or IB+ at a cancer centre; SLNB replaces lymphadenectomy', r: 'BGCS 2021' },
         { t: 'Ovarian surgery', d: 'Stage I-II: complete resection plus full staging. Advanced: complete cytoreduction, or 3 cycles then interval debulking', r: 'BGCS 2017' }
+      ]
+    },
+    'Antenatal care, placenta & growth': {
+      root: 'Antenatal care',
+      sub: 'NICE NG201',
+      ref: 'NG201',
+      branches: [
+        { t: 'Booking by 10 weeks', d: 'BMI from height and weight, full blood count, blood group and rhesus D status', r: '1.2.12' },
+        { t: 'Screening offered', d: 'Infectious diseases, sickle cell and thalassaemia, fetal anomaly; she can accept or decline any part', r: '1.2.13' },
+        { t: 'Dating scan', d: '11+2 to 14+1 weeks: gestational age, multiple pregnancy, aneuploidy screening', r: '1.2.14' },
+        { t: 'Anomaly scan', d: '18+0 to 20+6 weeks: anomalies and placental location', r: '1.2.15' },
+        { t: '28 weeks', d: 'Full blood count, group and antibodies, anti-D if rhesus D-negative and not sensitised', r: '1.2.16' },
+        { t: 'Risk assessments at booking', d: 'VTE, gestational diabetes (OGTT at 24+0 to 28+0), pre-eclampsia (aspirin), fetal growth restriction', r: '1.2.18-1.2.29' },
+        { t: 'Growth monitoring', d: 'Symphysis-fundal height from 24+0 weeks, no more often than every 2 weeks; scan if small or large', r: '1.2.30-1.2.32' },
+        { t: 'Reduced fetal movements', d: 'After 24+0 weeks she can contact maternity services at any time of day or night', r: '1.2.34' }
+      ]
+    },
+    'Induction of labour': {
+      root: 'Induced labour',
+      sub: 'NICE NG207',
+      ref: 'NG207',
+      branches: [
+        { t: 'Timing', d: 'Risks rise beyond 41+0 weeks; induction from 41+0 may reduce them, weighed against her birth experience', r: '1.2.3-1.2.5' },
+        { t: 'Membrane sweep', d: 'Discuss at visits after 39+0 weeks, with verbal consent', r: '1.3.2' },
+        { t: 'Bishop score 6 or less', d: 'Dinoprostone tablet, gel or controlled-release system, or low-dose 25 microgram oral misoprostol', r: '1.3.7' },
+        { t: 'Bishop score 6 or less, prostaglandins unsuitable', d: 'Balloon catheter or osmotic cervical dilator; also if she chooses a mechanical method', r: '1.3.8' },
+        { t: 'Bishop score more than 6', d: 'Amniotomy plus intravenous oxytocin infusion', r: '1.3.9' },
+        { t: 'Hyperstimulation', d: 'Stop the medication or remove the vaginal product, and consider tocolysis', r: '1.7.1' },
+        { t: 'Previous caesarean birth', d: 'Prostaglandins contraindicated by their marketing authorisations with a uterine scar; discuss the choices', r: '1.2.17' },
+        { t: 'Before any sweep or induction', d: 'Check previous scans for a low-lying placenta', r: '1.7.6' }
+      ]
+    },
+    'Cervical screening & cancer': {
+      root: 'Cervical screening',
+      sub: 'NHS CSP programme and colposcopy management',
+      ref: 'CSP',
+      branches: [
+        { t: '2-week-wait referral', d: '?invasion, high-grade dyskaryosis, ?glandular neoplasia, borderline endocervical changes; 93% offered colposcopy within 2 weeks', r: 'ch.2' },
+        { t: '18-week pathway', d: 'Low-grade dyskaryosis, borderline squamous, persistent hrHPV cytology-negative, persistent inadequate; 99% within 6 weeks', r: 'ch.2' },
+        { t: 'Inadequate or HPV-unavailable sample', d: 'Repeat in no less than 3 months', r: '4.2' },
+        { t: 'Two consecutive inadequate or HPV-unavailable results', d: 'Refer to colposcopy', r: '4.2' },
+        { t: '24-month repeat still inadequate', d: 'Exception to repeating again: refer to colposcopy', r: '4.2' },
+        { t: 'hrHPV positive, cytology negative at 24 months', d: 'Refer to colposcopy', r: '4.1' },
+        { t: 'Test of cure after CGIN excision', d: 'Sample at 6 months, second 12 months later; both negative then discharge or recall in 3 years', r: '6.2' }
       ]
     }
   };
