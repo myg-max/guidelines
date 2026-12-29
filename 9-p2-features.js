@@ -580,6 +580,22 @@
         ['Heart rate still below 60 despite compressions', 'Continue compressions, obtain vascular access, check blood glucose, and consider drugs, intravascular volume, pneumothorax or congenital abnormality (NLS 2025)'],
         ['The first minute', 'Start the clock, delay cord clamping, stimulate and give thermal care while assessing breathing and heart rate (NLS 2025)']
       ]
+    },
+    'Ethics consent & governance': {
+      source: 'Mental Capacity Act 2005 (England and Wales): sections 1 to 4 and 24 to 26',
+      topics: ['Ethics consent & governance'],
+      choices: [
+        ['The five principles', 'Assume capacity, take all practicable steps to help her decide, an unwise decision is not incapacity, act in her best interests, and choose the option least restrictive of her rights (MCA 2005 s.1)'],
+        ['A person lacks capacity', 'Unable to make a specific decision at the material time because of an impairment of, or a disturbance in the functioning of, the mind or brain; it does not matter whether that is permanent or temporary (MCA 2005 s.2)'],
+        ['Unable to make a decision', 'Cannot understand the relevant information, retain it, use or weigh it, or communicate the decision (MCA 2005 s.3)'],
+        ['Determining best interests', 'Consider all relevant circumstances, whether capacity may return, encourage her participation, take account of her past and present wishes, feelings, beliefs and values, and consult the people close to her (MCA 2005 s.4)']
+      ],
+      traps: [
+        ['Life-sustaining treatment and best interests', 'The decision-maker must not be motivated by a desire to bring about her death (MCA 2005 s.4(5))'],
+        ['An advance decision refusing life-sustaining treatment', 'Not applicable unless verified by a statement that it applies even if life is at risk, and made in writing, signed and witnessed (MCA 2005 s.25(5)-(6))'],
+        ['An advance decision is not valid if', 'She withdrew it while she had capacity, a later lasting power of attorney covers the same treatment, or she did something clearly inconsistent with it (MCA 2005 s.25(2))'],
+        ['An advance decision does not apply when', 'She has capacity at the time, the treatment or circumstances differ from those specified, or there are reasonable grounds to believe unanticipated circumstances would have changed her decision (MCA 2005 s.25(3)-(4))']
+      ]
     }
   };
 
@@ -1211,6 +1227,21 @@
         { t: 'Heart rate under 60', d: '15 cycles of 3 compressions to 1 ventilation in 100% oxygen, reassess every 30 seconds', r: 'compressions' },
         { t: 'Oxygen targets', d: 'Pre-ductal SpO2 70-75% at 3 min, 80-85% at 5 min, 85-95% at 10 min', r: 'SpO2' },
         { t: 'Refractory bradycardia', d: 'Vascular access, glucose, drugs, volume, pneumothorax, congenital abnormality', r: 'drugs' }
+      ]
+    },
+    'Ethics consent & governance': {
+      root: 'Mental Capacity Act 2005',
+      sub: 'England and Wales',
+      ref: 'MCA 2005',
+      branches: [
+        { t: 'Five principles', d: 'Presume capacity, help her decide, unwise is not incapable, best interests, least restrictive option', r: 's.1' },
+        { t: 'Lack of capacity', d: 'Impairment of or disturbance in the mind or brain, permanent or temporary', r: 's.2' },
+        { t: 'Unable to decide', d: 'Understand, retain, use or weigh, or communicate', r: 's.3' },
+        { t: 'Best interests', d: 'All relevant circumstances, possible return of capacity, participation, wishes and beliefs, consult others', r: 's.4' },
+        { t: 'Life-sustaining treatment', d: 'No decision motivated by a desire to bring about death', r: 's.4(5)' },
+        { t: 'Advance decision', d: 'Made at 18 or over, with capacity; can be withdrawn or altered at any time', r: 's.24' },
+        { t: 'Validity and applicability', d: 'Withdrawn, superseded by an LPA, inconsistent acts, capacity at the time, changed circumstances', r: 's.25' },
+        { t: 'Refusing life-sustaining treatment', d: 'Needs an explicit statement plus writing, signature and witness', r: 's.25(5)-(6)' }
       ]
     }
   };
