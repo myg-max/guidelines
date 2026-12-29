@@ -1016,7 +1016,7 @@
     },
     'Endometrial & ovarian cancer': {
       root: 'Suspected gynaecological cancer',
-      sub: 'NICE NG12 &middot; BGCS uterine 2021 &middot; BGCS ovarian 2017',
+      sub: 'NICE NG12 · BGCS uterine 2021 · BGCS ovarian 2017',
       ref: 'NG12',
       branches: [
         { t: 'Ovarian symptoms', d: 'Persistent symptoms, including IBS-type symptoms first presenting at 50 or over', r: '1.5.1&ndash;1.5.5' },
