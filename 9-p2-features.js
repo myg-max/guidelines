@@ -317,6 +317,23 @@
         ['Declining planned birth at the recommended time', 'Weekly specialist review with scan, amniotic fluid and umbilical artery Doppler, plus fortnightly growth scans (NG137 1.9.12)'],
         ['Spontaneous preterm birth', 'About 60 in 100 twin pregnancies give birth before 37 weeks (NG137 1.9)']
       ]
+    },
+    'Endometriosis': {
+      source: 'ESHRE Endometriosis Guideline (2022)',
+      topics: ['Endometriosis'],
+      choices: [
+        ['Suspected endometriosis', 'Use imaging, ultrasound or MRI, in the diagnostic work-up (ESHRE 2022 rec 5)'],
+        ['Negative imaging, or empirical treatment unsuccessful or inappropriate', 'Consider laparoscopy for diagnosis and treatment (ESHRE 2022 rec 6)'],
+        ['Endometriosis-associated pain', 'Offer hormone treatment: combined hormonal contraceptives, progestogens, GnRH agonists or GnRH antagonists (ESHRE 2022 rec 11)'],
+        ['Endometrioma at surgery', 'Perform ovarian cystectomy, not drainage and electrocoagulation (ESHRE 2022 rec 64)']
+      ],
+      traps: [
+        ['Laparoscopy', 'No longer the diagnostic gold standard (ESHRE 2022, table of changes)'],
+        ['Biomarkers', 'Do not use endometrial tissue, blood, menstrual or uterine fluid biomarkers to diagnose endometriosis (ESHRE 2022 rec 4)'],
+        ['A normal clinical examination', 'Still take further diagnostic steps, including imaging (ESHRE 2022 rec 3)'],
+        ['After surgery', 'Offer a 52 mg LNG-IUS or a combined hormonal contraceptive for at least 18&ndash;24 months to prevent recurrence (ESHRE 2022 rec 65)'],
+        ['After endometrioma surgery, not trying to conceive', 'Offer long-term hormone treatment to prevent recurrence (ESHRE 2022 rec 66)']
+      ]
     }
   };
 
@@ -732,6 +749,20 @@
         { t: 'MCMA twins', d: 'Planned birth between 32+0 and 33+6 weeks', r: '1.9.10' },
         { t: 'Triplets', d: 'Planned birth at 35 weeks for trichorionic or dichorionic triamniotic triplets', r: '1.9.10' },
         { t: 'If planned birth is declined', d: 'Weekly specialist review with fluid and Doppler assessment, plus fortnightly growth scans', r: '1.9.12' }
+      ]
+    },
+    'Endometriosis': {
+      root: 'Endometriosis',
+      sub: 'ESHRE Guideline 2022',
+      ref: 'ESHRE 2022',
+      branches: [
+        { t: 'Clinical examination', d: 'Look for deep nodules and endometriomas, knowing the accuracy is low', r: 'rec 2' },
+        { t: 'Imaging', d: 'Ultrasound or MRI in the work-up, even when the examination is normal', r: 'rec 3, 5' },
+        { t: 'Biomarkers', d: 'Not for diagnosis, from tissue, blood or menstrual and uterine fluids', r: 'rec 4' },
+        { t: 'Laparoscopy', d: 'Only with negative imaging or failed empirical treatment; histology confirms the lesion', r: 'rec 6, 7' },
+        { t: 'Pain', d: 'NSAIDs, and hormone treatment with CHC, progestogens, GnRH agonists or antagonists', r: 'rec 10, 11' },
+        { t: 'Surgery', d: 'Cystectomy rather than drainage for an endometrioma, weighing ovarian reserve', r: 'rec 64' },
+        { t: 'Secondary prevention', d: '52 mg LNG-IUS or CHC for 18&ndash;24 months after surgery', r: 'rec 65, 66' }
       ]
     }
   };
