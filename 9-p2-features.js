@@ -659,6 +659,38 @@
         ['Tocolysis', 'Can be considered while preparing for caesarean section if fetal heart abnormalities persist after mechanical measures, particularly when birth is likely to be delayed (GTG 50, good practice point)'],
         ['Spontaneous rupture of membranes with a normal fetal heart rate and no risk factors', 'A routine vaginal examination is not indicated (GTG 50, good practice point)']
       ]
+    },
+    'Gynaecological oncology': {
+      source: 'RCOG Green-top Guideline No. 62: Management of suspected ovarian masses in premenopausal women (2011) - suspected ovarian masses only',
+      topics: ['Gynaecological oncology'],
+      choices: [
+        ['Suspected ovarian malignancy in a premenopausal woman', 'Calculate the RMI I, the product of the ultrasound score, menopausal status and serum CA125 (GTG 62, level 1+)'],
+        ['RMI I threshold', 'A score of 200 gives pooled sensitivity of 78% and specificity of 87% (GTG 62)'],
+        ['Benign ovarian mass needing surgery', 'A laparoscopic approach is generally the gold standard (GTG 62)'],
+        ['Asymptomatic simple cyst of 30&ndash;50 mm', 'Does not require follow-up (GTG 62, level 4)']
+      ],
+      traps: [
+        ['A simple cyst on ultrasound', 'Up to 20% of borderline ovarian tumours appear as simple cysts (GTG 62)'],
+        ['A simple cyst larger than 50 mm', 'Consider further imaging with MRI or surgical intervention, because the whole cyst is hard to examine (GTG 62)'],
+        ['Routine CT or MRI for every suspected mass', 'Not recommended for routine assessment of ovarian masses at present (GTG 62)'],
+        ['Premenopausal masses in general', 'Many can be managed conservatively, and conservative management should be used where possible (GTG 62)']
+      ]
+    },
+    'Vulval & vaginal disease': {
+      source: 'BASHH UK national guideline on the management of vulval conditions (2023)',
+      topics: ['Vulval & vaginal disease'],
+      choices: [
+        ['Lichen sclerosus, first line', 'Clobetasol propionate, with a tapering induction regimen (BASHH vulval 2023, grade 1A)'],
+        ['Intolerance to clobetasol propionate', 'Mometasone furoate can be used instead (BASHH vulval 2023)'],
+        ['Diagnosis in doubt, or atypical features', 'Biopsy, which is essential in the circumstances the guideline lists (BASHH vulval 2023)'],
+        ['Erosive disease needing biopsy', 'Take the biopsy across the edge of the erosion, where the characteristic changes are (BASHH vulval 2023)']
+      ],
+      traps: [
+        ['Not responding to an initial course of treatment', 'Biopsy should be performed (BASHH vulval 2023)'],
+        ['Coexisting HSIL or squamous cell carcinoma suspected', 'Biopsy is a necessity (BASHH vulval 2023)'],
+        ['Younger women with a typical appearance', 'The diagnosis should ideally still be confirmed with biopsy (BASHH vulval 2023)'],
+        ['Severe disease with introital narrowing', 'A dilator coated with clobetasol propionate can be used (BASHH vulval 2023, grade 2D)']
+      ]
     }
   };
 
@@ -1351,6 +1383,33 @@
         { t: 'No manual replacement', d: 'Insufficient data; not recommended', r: 'Grade D' },
         { t: 'Tocolysis', d: 'Consider while preparing for caesarean if fetal heart abnormalities persist', r: 'good practice' },
         { t: 'Mode of birth', d: 'Caesarean section if vaginal birth is not imminent', r: 'Grade B' }
+      ]
+    },
+    'Gynaecological oncology': {
+      root: 'Suspected ovarian mass',
+      sub: 'RCOG Green-top 62',
+      ref: 'GTG 62',
+      branches: [
+        { t: 'Premenopausal masses', d: 'Many can be managed conservatively', r: 'overview' },
+        { t: 'Simple cyst 30-50 mm', d: 'Asymptomatic cysts need no follow-up', r: 'level 4' },
+        { t: 'Simple cyst over 50 mm', d: 'Consider MRI or surgery', r: 'level 4' },
+        { t: 'Risk of malignancy', d: 'RMI I = ultrasound score x menopausal status x CA125', r: 'level 1+' },
+        { t: 'RMI threshold', d: '200 gives 78% sensitivity and 87% specificity', r: 'RMI I' },
+        { t: 'Benign mass needing surgery', d: 'Laparoscopy is generally the gold standard', r: 'surgery' },
+        { t: 'Beware', d: 'Up to 20% of borderline tumours look like simple cysts', r: 'caution' }
+      ]
+    },
+    'Vulval & vaginal disease': {
+      root: 'Vulval conditions',
+      sub: 'BASHH 2023',
+      ref: 'BASHH 2023',
+      branches: [
+        { t: 'Lichen sclerosus', d: 'Clobetasol propionate first line with tapering induction', r: 'grade 1A' },
+        { t: 'Intolerance', d: 'Mometasone furoate as an alternative', r: 'alternative' },
+        { t: 'When to biopsy', d: 'Diagnosis in doubt, atypical features, or no response to treatment', r: 'biopsy' },
+        { t: 'Erosive disease', d: 'Biopsy across the edge of the erosion', r: 'biopsy' },
+        { t: 'Suspected HSIL or SCC', d: 'Biopsy is a necessity', r: 'biopsy' },
+        { t: 'Introital narrowing', d: 'Dilator coated with clobetasol propionate', r: 'grade 2D' }
       ]
     }
   };
