@@ -1,12 +1,12 @@
 /* What's new notice. Updated with each content batch; shown once per update id per device, dismissible. Real numbers only. */
 window.QB_NEWS={
-  id:'2026-12-29',
+  id:'2026-12-29b',
   title:"What's new",
   lines:[
-    'Numbers you must know, as flashcards: every key number in the bank on one page, with search and a drill view.',
-    'Exam night: one page per module with its numbers, its choices, its common traps and five quick SBAs.',
-    'Mind maps and \u201ctell them apart\u201d comparisons for the topics that get mixed up.',
-    'Daily 10: ten questions a day, with your streak.'
+    'Exam night now carries Choices and Common traps for all ten modules, every line with its guideline reference.',
+    'Mind maps: all ten modules now, one page each, every branch with its recommendation.',
+    'Tell them apart: two more comparisons \u2014 gestational versus pre-existing diabetes, and P-PROM versus preterm labour.',
+    'Daily 10 and the key-numbers cards are unchanged.'
   ]
 };
 (function(){
