@@ -449,6 +449,22 @@
         ['Ethnicity and deprivation', 'MBRRACE-UK: maternal death risk is up to 4 times higher in black women and more than 2.5 times higher in the most deprived areas (NG194 1.1.2)'],
         ['Pre-eclampsia after birth', 'Still a postnatal concern: it is on the list checked at every midwife contact (NG194 1.2.3)']
       ]
+    },
+    'Endometrial & ovarian cancer': {
+      source: 'NICE NG12 Suspected cancer: recognition and referral (updated 2026) - referral criteria only',
+      topics: ['Endometrial & ovarian cancer'],
+      choices: [
+        ['40 or over with persistent symptoms suggesting ovarian cancer', 'Measure CA125 in primary care (NG12 1.5.8)'],
+        ['39 or under with persistent symptoms', 'Do not rely on CA125 alone: arrange an ultrasound scan (NG12 1.5.6&ndash;1.5.7)'],
+        ['55 or over with unexplained post-menopausal bleeding that cannot be attributed to HRT', 'Suspected cancer pathway referral for endometrial cancer (NG12 1.5.12)'],
+        ['55 or over with unexplained vaginal discharge, thrombocytosis or visible haematuria', 'Consider an urgent direct access ultrasound scan (NG12 1.5.13)']
+      ],
+      traps: [
+        ['CA125 in the under-40s', 'Not accurate enough in that age group to guide decisions on its own (NG12 1.5.6)'],
+        ['An ultrasound scan that suggests ovarian cancer', 'Refer to a gynaecological cancer service on a suspected cancer pathway (NG12 1.5.11)'],
+        ['A normal ultrasound with symptoms that persist', 'Investigate other causes and safety-net her, rather than simply reassuring (NG12 1.5.8)'],
+        ['Bleeding attributable to HRT', 'The 55-and-over referral is for bleeding that cannot be attributed to HRT (NG12 1.5.12)']
+      ]
     }
   };
 
@@ -975,6 +991,19 @@
         { t: 'Sepsis', d: 'Follow the suspected sepsis guideline and assess the baby for infection', r: '1.2' },
         { t: 'Perineal pain', d: 'Persistent or worsening pain can signal depression and long-term difficulties', r: '1.2' },
         { t: 'Inequalities', d: 'MBRRACE-UK: higher maternal death risk by ethnicity and deprivation', r: '1.1.2' }
+      ]
+    },
+    'Endometrial & ovarian cancer': {
+      root: 'Suspected gynaecological cancer',
+      sub: 'NICE NG12',
+      ref: 'NG12',
+      branches: [
+        { t: 'Ovarian symptoms', d: 'Persistent symptoms, including IBS-type symptoms first presenting at 50 or over', r: '1.5.1&ndash;1.5.5' },
+        { t: 'Under 40', d: 'Ultrasound scan, not CA125 alone', r: '1.5.6&ndash;1.5.7' },
+        { t: '40 or over', d: 'Measure CA125 in primary care', r: '1.5.8' },
+        { t: 'Abnormal result', d: 'CA125 above threshold with abnormal ultrasound, or ultrasound suggesting cancer: suspected cancer referral', r: '1.5.11' },
+        { t: 'Endometrial, 55 or over', d: 'Unexplained post-menopausal bleeding not from HRT: suspected cancer pathway referral', r: '1.5.12' },
+        { t: 'Endometrial, other presentations', d: 'Discharge, thrombocytosis or visible haematuria: consider urgent direct access ultrasound', r: '1.5.13' }
       ]
     }
   };
