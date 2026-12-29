@@ -287,7 +287,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     main.innerHTML='<p>&#128231; Check your email for a 6-digit sign-in code at<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>Enter the code below. If you don’t see the email in your inbox, check Spam.</p>'
       +'<input id="otp" aria-label="6-digit code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="text-align:center;letter-spacing:2px;font-size:24px;font-weight:700">'
       +'<button id="otpgo">Verify code</button>'
-      +'<div class="st" id="otpst">'+(msg||'The code expires in '+Math.max(1,Math.round((meta&&meta.expiresIn||3600)/60))+' minutes.')+'</div>'
+      +'<div class="st" id="otpst">'+(msg||((meta&&meta.expiresIn&&meta.expiresIn<=86400)?('The code expires in '+Math.max(1,Math.round(meta.expiresIn/60))+' minutes.'):'The code does not expire.'))+'</div>'
       +'<p class="st"><a href="#" id="otpresend">Resend code</a> &nbsp;\u00b7&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
     var inp=document.getElementById('otp'),ost=document.getElementById('otpst');inp.focus();
     var verify=function(){
@@ -313,7 +313,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
     signinEmail=v;
     main.innerHTML='<p>&#128231; If this email can sign in, a sign-in link is on its way to<br><b>'+v.replace(/[<>&]/g,'')+'</b></p>'
       +'<p>Open the link in your email to sign in. There is no code to type.</p>'
-      +'<div class="st" id="otpst">'+(msg||'The link expires in '+Math.max(1,Math.round((meta&&meta.expiresIn||3600)/60))+' minutes.')+'</div>'
+      +'<div class="st" id="otpst">'+(msg||((meta&&meta.expiresIn&&meta.expiresIn<=86400)?('The link expires in '+Math.max(1,Math.round(meta.expiresIn/60))+' minutes.'):'The link does not expire.'))+'</div>'
       +'<p class="st" id="bst">Waiting for the link to be opened...</p>'
       +'<p class="st"><a href="#" id="otpresend">Resend link</a> &nbsp;\u00b7&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
     startHandoffTimer(document.getElementById('bst'));watchTok();
@@ -366,7 +366,7 @@ if(/^[0-9a-f]{32}$/.test(apT)){/*approve page*/}else if(!(newFlow?/^[A-Za-z0-9_-
       return;
     }
     main.innerHTML='<p>&#128231; A sign-in link has been sent to your email.</p><p>Open the link sent to<br><b>'+v.replace(/[<>&]/g,'')+'</b></p><p>There is no code to type.</p>'
-      +'<div class="st" id="otpst">'+(msg||'The link expires in one hour.')+'</div>'
+      +'<div class="st" id="otpst">'+(msg||'The link does not expire.')+'</div>'
       +'<p class="st" id="bst">Waiting for the link to be opened...</p>'
       +'<p class="st"><a href="#" id="otpresend">Resend link</a> &nbsp;·&nbsp; <a href="#" id="otpback">Use a different email</a></p>';
     tries=0;poll();
