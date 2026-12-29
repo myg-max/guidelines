@@ -417,6 +417,22 @@
         ['Prediction and prevention', 'It cannot be predicted or prevented, so be prepared at every birth (GTG 42, key recommendations)'],
         ['Training', 'All maternity staff should train in shoulder dystocia at least annually (GTG 42, key recommendations)']
       ]
+    },
+    'Intrapartum care': {
+      source: 'NICE NG235 Intrapartum care (published 2023, updated 2026)',
+      topics: ['Intrapartum care'],
+      choices: [
+        ['Suspected delay in the established first stage', 'Assess all aspects of progress: dilatation, descent and rotation, and contraction strength, duration and frequency (NG235 1.8.42)'],
+        ['Delay suspected at vaginal examination', 'Repeat the examination 2 hours later and diagnose delay if progress is less than 1 cm (NG235 1.8.45)'],
+        ['Delay diagnosed with intact membranes', 'Consider amniotomy, explaining that it shortens labour by about an hour and may increase the strength and pain of contractions (NG235 1.8.46)'],
+        ['Birth with forceps or ventouse', 'Offer a single dose of intravenous co-amoxiclav within 6 hours after cord clamping (NG235 1.9.43)']
+      ],
+      traps: [
+        ['Routine amniotomy', 'Do not perform it when labour is progressing without complications or concerns (NG235 1.8)'],
+        ['Early amniotomy plus oxytocin', 'Do not use them routinely in combination (NG235 1.8)'],
+        ['Amniotomy alone', 'Not a reason to transfer to obstetric-led care (NG235 1.8)'],
+        ['No progress 2 hours after amniotomy', 'Diagnose delay and transfer to obstetric-led care (NG235 1.8)']
+      ]
     }
   };
 
@@ -916,6 +932,20 @@
         { t: 'Recognition', d: 'Call for help, stop pushing, and name it as shoulder dystocia', r: '6.3.1' },
         { t: 'Manoeuvres', d: 'McRoberts and suprapubic pressure first, episiotomy only for access, never fundal pressure, move on if one fails', r: '6.3.1' },
         { t: 'Afterwards', d: 'Accurate documentation, and annual training for all maternity staff', r: 'key recs, 7' }
+      ]
+    },
+    'Intrapartum care': {
+      root: 'Intrapartum care',
+      sub: 'NICE NG235',
+      ref: 'NG235',
+      branches: [
+        { t: 'Progress in the first stage', d: 'Delay is less than 2 cm in 4 hours, judged with descent, rotation and contractions', r: '1.8.42' },
+        { t: 'Suspected delay', d: 'Repeat the vaginal examination 2 hours later; delay if progress is under 1 cm', r: '1.8.45' },
+        { t: 'Amniotomy', d: 'Consider it when delay is diagnosed with intact membranes; it shortens labour by about an hour', r: '1.8.46' },
+        { t: 'After amniotomy', d: 'No progress at 2 hours means delay: transfer to obstetric-led care', r: '1.8' },
+        { t: 'Operative vaginal birth', d: 'Single dose of IV co-amoxiclav within 6 hours of cord clamping', r: '1.9.43' },
+        { t: 'Third stage', d: 'Active management is a package: uterotonic, cord clamping and controlled cord traction', r: '1.10.2' },
+        { t: 'Prolonged third stage', d: 'Not complete within 30 minutes with active management, 60 minutes with physiological', r: '1.10.20' }
       ]
     }
   };
