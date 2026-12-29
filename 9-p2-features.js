@@ -433,6 +433,22 @@
         ['Amniotomy alone', 'Not a reason to transfer to obstetric-led care (NG235 1.8)'],
         ['No progress 2 hours after amniotomy', 'Diagnose delay and transfer to obstetric-led care (NG235 1.8)']
       ]
+    },
+    'Postnatal care': {
+      source: 'NICE NG194 Postnatal care (published 2021)',
+      topics: ['Postnatal care'],
+      choices: [
+        ['Every postnatal contact', 'Ask about general health and concerns, and cover mental health, physical symptoms, pelvic floor exercises, contraception and safeguarding (NG194 1.2.1)'],
+        ['Each midwife contact', 'Assess physical health: infection, pain, bleeding, bladder and bowel, breasts, thromboembolism, anaemia and pre-eclampsia (NG194 1.2.3)'],
+        ['First postnatal contact', 'Teach the red flags: heavy bleeding, fever or offensive discharge, leg swelling or breathlessness, and to seek advice without delay (NG194 1.2.4)'],
+        ['Confirmed or suspected puerperal sepsis', 'Follow the suspected sepsis in pregnancy guideline, and assess the baby for infection (NG194 1.2)']
+      ],
+      traps: [
+        ['Psychological wellbeing', 'Assess it at every contact, following the antenatal and postnatal mental health guideline (NG194 1.2.2)'],
+        ['Persistent or worsening perineal pain in the first weeks', 'May be associated with depression, long-term pain and psychosexual difficulties (NG194 1.2)'],
+        ['Ethnicity and deprivation', 'MBRRACE-UK: maternal death risk is up to 4 times higher in black women and more than 2.5 times higher in the most deprived areas (NG194 1.1.2)'],
+        ['Pre-eclampsia after birth', 'Still a postnatal concern: it is on the list checked at every midwife contact (NG194 1.2.3)']
+      ]
     }
   };
 
@@ -946,6 +962,19 @@
         { t: 'Operative vaginal birth', d: 'Single dose of IV co-amoxiclav within 6 hours of cord clamping', r: '1.9.43' },
         { t: 'Third stage', d: 'Active management is a package: uterotonic, cord clamping and controlled cord traction', r: '1.10.2' },
         { t: 'Prolonged third stage', d: 'Not complete within 30 minutes with active management, 60 minutes with physiological', r: '1.10.20' }
+      ]
+    },
+    'Postnatal care': {
+      root: 'Postnatal care',
+      sub: 'NICE NG194',
+      ref: 'NG194',
+      branches: [
+        { t: 'Every contact', d: 'General health, concerns, mental health, pelvic floor, contraception and safeguarding', r: '1.2.1&ndash;1.2.2' },
+        { t: 'Physical assessment', d: 'Infection, pain, bleeding, bladder and bowel, breasts, VTE, anaemia and pre-eclampsia', r: '1.2.3' },
+        { t: 'Red flags', d: 'Heavy bleeding, fever or offensive discharge, leg swelling or breathlessness', r: '1.2.4' },
+        { t: 'Sepsis', d: 'Follow the suspected sepsis guideline and assess the baby for infection', r: '1.2' },
+        { t: 'Perineal pain', d: 'Persistent or worsening pain can signal depression and long-term difficulties', r: '1.2' },
+        { t: 'Inequalities', d: 'MBRRACE-UK: higher maternal death risk by ethnicity and deprivation', r: '1.1.2' }
       ]
     }
   };
