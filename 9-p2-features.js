@@ -162,6 +162,94 @@
         ['High risk versus moderate risk', 'High risk: any one factor. Moderate: more than one (NG133 1.1.2&ndash;1.1.3)'],
         ['Admission', 'Admit if sustained systolic BP is 160 mmHg or higher (NG133 1.5.2)']
       ]
+    },
+    'Postpartum haemorrhage (PPH)': {
+      topics: ['Postpartum haemorrhage'],
+      choices: [
+        ['Prophylaxis after vaginal birth', 'Oxytocin 10 units IM, or 5 units IV, or 5 units oxytocin plus 500 micrograms ergometrine IM, immediately after birth and before cord clamping (NG235 1.10.11)'],
+        ['Prophylaxis at caesarean birth', 'Offer carbetocin by slow IV injection (NG235 1.10.13)'],
+        ['First-line treatment after oxytocin alone', 'Ergometrine IM (carboprost if contraindicated), or an oxytocin infusion as soon as IV access is available (NG235 Table 12)'],
+        ['First-line treatment after oxytocin plus ergometrine', 'Carboprost IM, or an oxytocin infusion as soon as IV access is available (NG235 Table 12)']
+      ],
+      traps: [
+        ['Tranexamic acid', 'Give in addition to a uterotonic: 1 g IV over 10 minutes, repeated after at least 30 minutes if bleeding continues (NG235 1.10.35)'],
+        ['Oxytocin plus ergometrine', 'Contraindicated in severe hypertension, pre-eclampsia, eclampsia, or severe cardiac, hepatic or renal disease (NG235 1.10.9)'],
+        ['Prolonged third stage', 'Not completed within 30 minutes of birth with active management, or 60 minutes with physiological management (NG235 1.10.20)'],
+        ['Retained placenta', 'No umbilical vein agents, and no routine IV oxytocic unless she is bleeding excessively (NG235 1.10.22&ndash;1.10.24)']
+      ]
+    },
+    'Anaemia and iron deficiency in pregnancy': {
+      topics: [],
+      choices: [
+        ['Iron deficiency on oral iron', '40&ndash;80 mg elemental iron every morning, with Hb checked at 2&ndash;3 weeks (BSH 2019, grade 2C)'],
+        ['Nausea or epigastric discomfort on oral iron', 'Try alternate-day dosing or a preparation with lower iron content; avoid slow-release and enteric-coated forms (BSH 2019, grade 1A)'],
+        ['Intolerant of, or not responding to, oral iron', 'Consider IV iron from the second trimester onwards (BSH 2019, grade 2B)'],
+        ['Confirmed iron deficiency anaemia after 34 weeks with Hb below 100 g/L', 'Consider IV iron (BSH 2019, grade 1C)']
+      ],
+      traps: [
+        ['Serum ferritin below 30 micrograms/L', 'Indicates iron deficiency; a higher level does not rule it out (BSH 2019, grade 2C)'],
+        ['Hb back in the normal range', 'Continue iron for a further 3 months and until at least 6 weeks postpartum (BSH 2019, grade 1D)'],
+        ['Hb below 70 g/L, significant symptoms, or gestation beyond 34 weeks', 'Escalate to specialist medical care (BSH 2019, grade 2B)'],
+        ['Poor response to oral iron', 'Confirm compliance and look for folate deficiency or malabsorption before escalating (BSH 2019, grade 1A)']
+      ]
+    },
+    'Intrahepatic cholestasis of pregnancy (ICP)': {
+      topics: [],
+      choices: [
+        ['Mild ICP, peak bile acids 19&ndash;39 micromol/L, no other risk factors', 'Consider planned birth by 40 weeks, or ongoing antenatal care (GTG 43 8.1)'],
+        ['Moderate ICP, peak bile acids 40&ndash;99 micromol/L', 'Consider planned birth at 38&ndash;39 weeks (GTG 43 8.1)'],
+        ['Severe ICP, peak bile acids 100 micromol/L or more', 'Consider planned birth at 35&ndash;36 weeks (GTG 43 8.1)'],
+        ['Peak bile acids 100 micromol/L or more in labour', 'Offer continuous electronic fetal monitoring (GTG 43 8.3)']
+      ],
+      traps: [
+        ['Ursodeoxycholic acid', 'Do not offer routinely to reduce adverse perinatal outcomes: it does not prevent stillbirth (GTG 43 7.1)'],
+        ['Fetal ultrasound and CTG', 'They do not predict or prevent stillbirth in ICP (GTG 43 6.2)'],
+        ['Diagnosis', 'Itching of normal skin with peak random bile acids of 19 micromol/L or more; samples do not need to be fasting (GTG 43 4.1)'],
+        ['Postnatal confirmation', 'Confirm at least 4 weeks after birth, with itching resolved and bile acids and LFTs back to normal (GTG 43 4.4, 9)']
+      ]
+    },
+    'Venous thromboembolism (VTE) thromboprophylaxis in pregnancy': {
+      topics: ['VTE in pregnancy'],
+      choices: [
+        ['Four or more current risk factors antenatally', 'Consider prophylactic LMWH throughout pregnancy (GTG 37a, executive summary)'],
+        ['Three current risk factors antenatally', 'Consider prophylactic LMWH from 28 weeks (GTG 37a, executive summary)'],
+        ['Two or more risk factors postnatally', 'Consider prophylactic LMWH for at least 10 days (GTG 37a, executive summary)'],
+        ['Booking BMI 50 kg/m2 or more', 'Offer LMWH during pregnancy and for 6 weeks postpartum (RCOG GTG 37a position statement, 2026)']
+      ],
+      traps: [
+        ['Admitted to hospital while pregnant', 'Offer LMWH unless contraindicated, for example imminent labour or active bleeding (GTG 37a, executive summary)'],
+        ['Hyperemesis or another transient risk factor causing immobility', 'LMWH within 72 hours, continued until the factor resolves and for a further week (RCOG GTG 37a position statement, 2026)'],
+        ['Prophylactic dose', 'Weight-banded, not a flat 40 mg: enoxaparin 40 mg below 100 kg, 60 mg at 100&ndash;129 kg, 80 mg at 130&ndash;169 kg, 0.6 mg/kg at 170 kg or more (RCOG GTG 37a position statement, Table 1)']
+      ]
+    },
+    'Maternal sepsis': {
+      topics: ['Sepsis in pregnancy'],
+      choices: [
+        ['One or more high-risk criteria', 'Senior clinical decision maker assesses immediately, bloods including lactate and cultures, broad-spectrum antibiotics within 1 hour (NG255 1.7.2&ndash;1.7.3)'],
+        ['High-risk criteria with lactate above 4 mmol/L or systolic BP 90 mmHg or less', 'IV fluid bolus within 1 hour and referral to critical care (NG255 1.7.4)'],
+        ['Two or more moderate-to-high-risk criteria with lactate above 2 mmol/L or acute kidney injury', 'Treat as high risk, with the same 1-hour pathway (NG255 1.7.11)']
+      ],
+      traps: [
+        ['Lactate 2&ndash;4 mmol/L with any high-risk criterion', 'Still a fluid bolus within 1 hour (NG255 1.7.5)'],
+        ['Monitoring', 'Continuous, or at least every 30 minutes, using a maternity track-and-trigger system (NG255 1.7.7)'],
+        ['No response within 1 hour of an intervention', 'Alert a consultant to attend in person (NG255 1.7.9)'],
+        ['Two or more moderate-to-high-risk criteria, lactate 2 mmol/L or less, no acute kidney injury', 'Senior decision maker reviews the need for antibiotics within 3 hours (NG255 1.7.12)']
+      ]
+    },
+    'Contraception timings': {
+      topics: ['Contraception'],
+      choices: [
+        ['Implant, injectable or progestogen-only pill after childbirth', 'Can start at any time, including immediately after delivery (FSRH Contraception After Pregnancy 2017)'],
+        ['Intrauterine contraception after childbirth', 'Insert within 10 minutes of placental delivery, or within 48 hours of an uncomplicated birth; after 48 hours wait until 28 days (FSRH CaP 2017)'],
+        ['Combined hormonal contraception, not breastfeeding and no VTE risk factors', 'Wait until 21 days after childbirth (FSRH CaP 2017)'],
+        ['Emergency contraception', 'Copper IUD is the most effective and works up to 5 days; ulipristal acetate to 120 hours; levonorgestrel to 72 hours (FSRH Emergency Contraception 2017, amended 2023)']
+      ],
+      traps: [
+        ['CHC with any postnatal VTE risk factor', 'Do not use within 6 weeks of birth, whether breastfeeding or not (FSRH CaP 2017)'],
+        ['Ulipristal acetate for emergency contraception', 'Wait 5 days before starting hormonal contraception (FSRH EC 2017, amended 2023)'],
+        ['Emergency contraception after childbirth', 'Needed from day 21; the copper IUD for emergency contraception is safe from 28 days (FSRH CaP 2017)'],
+        ['Intrauterine contraception with postpartum sepsis', 'UKMEC category 4: do not insert (FSRH CaP 2017, UKMEC table)']
+      ]
     }
   };
 
@@ -344,8 +432,12 @@
       DATA.forEach(function (m, i) {
         var name = shortTitle(m.title);
         var has = EXTRA[name];
+        var bits = ['Numbers'];
+        if (has && has.choices && has.choices.length) bits.push('Choices');
+        if (has && has.traps && has.traps.length) bits.push('Traps');
+        if (moduleTopics(m).length) bits.push('5 SBAs');
         html += '<button type="button" class="en-item" data-m="' + i + '"><b>' + esc(name) + '</b>' +
-          '<span>' + (has ? 'Numbers · Choices · Traps · 5 SBAs' : 'Numbers' + (moduleTopics(m).length ? ' · 5 SBAs' : '')) + '</span></button>';
+          '<span>' + bits.join(' · ') + '</span></button>';
       });
       html += '</div>';
       show(html);
@@ -386,6 +478,127 @@
         { t: 'Timing of birth', d: 'No planned birth before 37 weeks if BP below 160/110; after 37 weeks agree with a senior', r: '1.3.14&ndash;1.3.15, 1.4.7&ndash;1.4.8' },
         { t: 'Postnatal', d: 'Stop methyldopa within 2 days; medical review 6&ndash;8 weeks after birth', r: '1.4.12, 1.3.20' }
       ]
+    },
+    'Diabetes in pregnancy': {
+      root: 'Diabetes in pregnancy',
+      sub: 'NICE NG3',
+      ref: 'NG3',
+      branches: [
+        { t: 'Diagnosis of gestational diabetes', d: '75 g 2-hour OGTT: fasting 5.6 mmol/L or more, or 2-hour 7.8 mmol/L or more', r: '1.2' },
+        { t: 'Targets', d: 'Fasting below 5.3, 1 hour below 7.8, 2 hours below 6.4 mmol/L, if achievable without hypoglycaemia', r: '1.3.5&ndash;1.3.6' },
+        { t: 'Treatment', d: 'Diet and exercise if fasting is below 7; metformin if targets missed in 1&ndash;2 weeks; insulin if metformin is unsuitable or targets still missed', r: '1.2.18&ndash;1.2.21' },
+        { t: 'Fasting 7.0 mmol/L or more at diagnosis', d: 'Immediate insulin, with or without metformin', r: '1.2.22' },
+        { t: 'Timing of birth', d: 'Type 1 or type 2: elective birth 37+0 to 38+6. Gestational diabetes: no later than 40+6', r: '1.4.2, 1.4.4' },
+        { t: 'Steroids and insulin', d: 'Insulin-treated women having steroids need additional insulin by an agreed protocol; no betamimetics', r: '1.3.42&ndash;1.3.43' },
+        { t: 'After the birth', d: 'Stop glucose-lowering therapy immediately in gestational diabetes; metformin can continue while breastfeeding in type 2', r: '1.6.3&ndash;1.6.4' }
+      ]
+    },
+    'Postpartum haemorrhage (PPH)': {
+      root: 'Postpartum haemorrhage',
+      sub: 'NICE NG235',
+      ref: 'NG235',
+      branches: [
+        { t: 'Prevention, vaginal birth', d: 'Oxytocin 10 units IM, or 5 units IV, or 5 units oxytocin plus 500 micrograms ergometrine IM, before cord clamping', r: '1.10.11' },
+        { t: 'Prevention, caesarean birth', d: 'Carbetocin by slow IV injection', r: '1.10.13' },
+        { t: 'Active versus physiological', d: 'Active management lowers PPH and transfusion; change to active if she bleeds or the placenta is not delivered by 1 hour', r: '1.10.6, 1.10.17' },
+        { t: 'First-line treatment', d: 'Chosen by the prophylactic uterotonic already given, from the NG235 uterotonic table', r: 'Table 12' },
+        { t: 'Tranexamic acid', d: '1 g IV over 10 minutes in addition to a uterotonic; repeat after at least 30 minutes', r: '1.10.35' },
+        { t: 'If bleeding continues', d: 'Coagulation testing, blood products, examination under anaesthetic, empty uterus, repair trauma, balloon tamponade before surgery', r: '1.10.37' }
+      ]
+    },
+    'CTG in labour': {
+      root: 'CTG in labour',
+      sub: 'NICE NG229',
+      ref: 'NG229',
+      branches: [
+        { t: 'Four features', d: 'Contractions, baseline rate, variability and decelerations, each scored white, amber or red', r: '1.4.32' },
+        { t: 'Normal', d: 'No amber or red features', r: '1.4.32' },
+        { t: 'Suspicious', d: 'Any one amber feature', r: '1.4.32' },
+        { t: 'Pathological', d: 'Any red feature, or two or more amber features', r: '1.4.32' },
+        { t: 'Suspicious with risk factors', d: 'Urgent obstetric or senior midwife review; consider fetal scalp stimulation or expediting birth', r: '1.5.6' },
+        { t: 'Acute bradycardia or 3-minute deceleration', d: 'Expedite for an acute event; otherwise prepare for birth and expedite at 9 minutes, sooner with risk factors', r: '1.5.9' },
+        { t: 'Second stage', d: 'Interpretation is harder: lower the threshold for a second opinion; a 20 bpm rise since the last hourly review is red in active second stage', r: '1.4.34, 1.4.37' }
+      ]
+    },
+    'Anaemia and iron deficiency in pregnancy': {
+      root: 'Anaemia and iron deficiency',
+      sub: 'British Society for Haematology 2019',
+      ref: 'BSH 2019',
+      branches: [
+        { t: 'Iron deficiency', d: 'Serum ferritin below 30 micrograms/L; a higher level does not rule it out', r: 'grade 2C' },
+        { t: 'Oral iron', d: '40&ndash;80 mg elemental iron every morning, with Hb checked at 2&ndash;3 weeks', r: 'grades 2C, 1B' },
+        { t: 'If oral iron is not tolerated', d: 'Alternate-day dosing or a lower-iron preparation; avoid slow-release and enteric-coated forms', r: 'grade 1A' },
+        { t: 'IV iron', d: 'Consider from the second trimester if intolerant or not responding; consider after 34 weeks if Hb below 100 g/L', r: 'grades 2B, 1C' },
+        { t: 'Escalation', d: 'Hb below 70 g/L, significant symptoms, or gestation beyond 34 weeks needs specialist care', r: 'grade 2B' },
+        { t: 'After correction', d: 'Continue iron for 3 months and until at least 6 weeks postpartum', r: 'grade 1D' }
+      ]
+    },
+    'Intrahepatic cholestasis of pregnancy (ICP)': {
+      root: 'Intrahepatic cholestasis of pregnancy',
+      sub: 'RCOG Green-top Guideline No. 43, 2022',
+      ref: 'GTG 43',
+      branches: [
+        { t: 'Diagnosis', d: 'Itching of normal skin with peak random bile acids 19 micromol/L or more; samples need not be fasting', r: '4.1' },
+        { t: 'Mild', d: '19&ndash;39 micromol/L: stillbirth risk at background; planned birth by 40 weeks or ongoing care', r: '5.2, 8.1' },
+        { t: 'Moderate', d: '40&ndash;99 micromol/L: risk at background until 38&ndash;39 weeks; planned birth at 38&ndash;39 weeks', r: '5.2, 8.1' },
+        { t: 'Severe', d: '100 micromol/L or more: risk above background; planned birth at 35&ndash;36 weeks', r: '5.2, 8.1' },
+        { t: 'Fetal monitoring', d: 'Ultrasound and CTG do not predict stillbirth; advise awareness of fetal movements', r: '6.2' },
+        { t: 'Treatment', d: 'No treatment improves outcome; do not offer ursodeoxycholic acid routinely; emollients and antihistamines for itch', r: '7.1' },
+        { t: 'After birth', d: 'Confirm resolution at least 4 weeks after birth; recurrence is more likely in future pregnancies', r: '4.4, 9' }
+      ]
+    },
+    'Venous thromboembolism (VTE) thromboprophylaxis in pregnancy': {
+      root: 'VTE thromboprophylaxis',
+      sub: 'RCOG GTG 37a with the 2026 position statement',
+      ref: 'GTG 37a',
+      branches: [
+        { t: 'Risk assessment', d: 'At booking or prepregnancy, on every admission, intrapartum and after birth', r: 'executive summary' },
+        { t: 'Four or more factors', d: 'Consider LMWH throughout pregnancy; usually 6 weeks postnatally', r: 'executive summary' },
+        { t: 'Three factors', d: 'Consider LMWH from 28 weeks; usually 6 weeks postnatally', r: 'executive summary' },
+        { t: 'Two or more postnatally', d: 'Consider LMWH for at least 10 days', r: 'executive summary' },
+        { t: 'Admission or a transient risk factor', d: 'LMWH unless contraindicated; after hyperemesis or immobility continue until resolved plus one week', r: 'executive summary; position statement' },
+        { t: 'Dose', d: 'Weight-banded: enoxaparin 40 mg below 100 kg, 60 mg at 100&ndash;129 kg, 80 mg at 130&ndash;169 kg, 0.6 mg/kg at 170 kg or more', r: 'position statement, Table 1' },
+        { t: 'Booking BMI 50 or more', d: 'LMWH during pregnancy and for 6 weeks postpartum', r: 'position statement' }
+      ]
+    },
+    'Preterm birth': {
+      root: 'Preterm birth',
+      sub: 'NICE NG25',
+      ref: 'NG25',
+      branches: [
+        { t: 'Diagnosis at 30+0 or more', d: 'Cervical length 15 mm or less, or fetal fibronectin above 50 ng/ml; never use the two together', r: '1.7.4&ndash;1.7.7' },
+        { t: 'P-PROM', d: 'Speculum for pooling; if no pooling, an IGFBP-1 or PAMG-1 test; no nitrazine', r: '1.3.1, 1.3.4' },
+        { t: 'P-PROM antibiotics', d: 'Oral erythromycin 250 mg four times a day for up to 10 days or until labour', r: '1.4.1' },
+        { t: 'Tocolysis', d: 'Nifedipine at 26+0 to 33+6 (consider 24+0 to 25+6); oxytocin receptor antagonist if contraindicated; no betamimetics', r: '1.8.2&ndash;1.8.5' },
+        { t: 'Corticosteroids', d: 'Offer at 24+0 to 33+6, consider at 34+0 to 35+6; one repeat course only, maximum 2 courses', r: '1.9.2&ndash;1.9.5' },
+        { t: 'Magnesium sulfate', d: 'Offer at 24+0 to 29+6, consider at 30+0 to 33+6; 4 g over 15 minutes then 1 g/hour until birth or 24 hours', r: '1.10.2&ndash;1.10.4' }
+      ]
+    },
+    'Maternal sepsis': {
+      root: 'Maternal sepsis',
+      sub: 'NICE NG255',
+      ref: 'NG255',
+      branches: [
+        { t: 'One high-risk criterion', d: 'Senior review, bloods including lactate and cultures, broad-spectrum antibiotics within 1 hour', r: '1.7.2&ndash;1.7.3' },
+        { t: 'Lactate above 4 or systolic 90 or less', d: 'IV fluid bolus within 1 hour and referral to critical care', r: '1.7.4' },
+        { t: 'Lactate 2&ndash;4 mmol/L', d: 'IV fluid bolus within 1 hour', r: '1.7.5' },
+        { t: 'Two or more moderate-to-high-risk criteria', d: 'Lactate above 2 or acute kidney injury means manage as high risk', r: '1.7.11' },
+        { t: 'Monitoring', d: 'Continuous or at least every 30 minutes, using a maternity track-and-trigger system', r: '1.7.7' },
+        { t: 'Escalation', d: 'Consultant attends in person if there is no response within 1 hour of an intervention', r: '1.7.9' }
+      ]
+    },
+    'Contraception timings': {
+      root: 'Contraception timings',
+      sub: 'FSRH Contraception After Pregnancy 2017; Emergency Contraception 2017',
+      ref: 'FSRH',
+      branches: [
+        { t: 'First 21 days', d: 'Contraception is not required; ovulation returns around day 27', r: 'CaP 2017' },
+        { t: 'Progestogen-only methods', d: 'Implant, injectable and pill can start at any time, including immediately after delivery', r: 'CaP 2017' },
+        { t: 'Intrauterine contraception', d: 'Within 10 minutes of the placenta, or within 48 hours; after 48 hours wait until 28 days', r: 'CaP 2017' },
+        { t: 'Combined hormonal contraception', d: 'From 21 days if not breastfeeding and no VTE risk; not within 6 weeks with any VTE risk factor', r: 'CaP 2017' },
+        { t: 'Emergency contraception', d: 'Copper IUD up to 5 days, ulipristal to 120 hours, levonorgestrel to 72 hours', r: 'EC 2017, amended 2023' },
+        { t: 'After ulipristal acetate', d: 'Wait 5 days before starting hormonal contraception', r: 'EC 2017, amended 2023' }
+      ]
     }
   };
 
@@ -420,7 +633,7 @@
       h += '<div class="mm"><div class="mm-root">' + esc(m.root) + '</div><ul class="mm-b">';
       m.branches.forEach(function (b) {
         h += '<li><div class="mm-t">' + b.t + '</div><div class="mm-d">' + b.d +
-          ' <span class="mm-r">NG133 ' + b.r + '</span></div></li>';
+          ' <span class="mm-r">' + (m.ref ? m.ref + ' ' : '') + b.r + '</span></div></li>';
       });
       h += '</ul></div>';
       h += '<div class="mm-foot">Source: ' + esc(m.sub) + ' · Dr. Mostafa ElGendy - MRCOG</div>';
@@ -520,6 +733,83 @@
       ],
       mgmt: 'AFLP: correct coagulopathy and metabolic derangement, including hypoglycaemia, before prompt delivery; refer early to a transplant centre if hepatic impairment is severe (FIGO liver guideline 2025). HELLP: HELLP is a severe form of pre-eclampsia, and for pre-eclampsia delivery is the only definitive treatment (FIGO pre-eclampsia advice, Int J Gynaecol Obstet 2022); the FIGO liver guideline points to the FIGO pre-eclampsia and HELLP guidance for the detail. TTP: plasma exchange is first line and starts on clinical suspicion, ideally within 4 hours and certainly by 8 hours; avoid platelet transfusion (British Society for Haematology 2023).',
       src: 'Sources: FIGO guideline on liver disease and pregnancy, Int J Gynaecol Obstet 2025;170(1):28&ndash;48, Table 5; FIGO pre-eclampsia best practice advice, Int J Gynaecol Obstet 2022 (PMC9290930); British Society for Haematology guideline on TTP and thrombotic microangiopathies, Br J Haematol 2023 (doi 10.1111/bjh.19026)'
+    },
+    {
+      key: 'gdm',
+      title: 'Gestational and pre-existing diabetes',
+      sub: 'NICE NG3 Diabetes in pregnancy',
+      cards: [
+        {
+          name: 'Gestational diabetes',
+          color: '#B3476B',
+          lines: [
+            'Diagnosed on a 75 g OGTT: fasting 5.6 mmol/L or more, or 2-hour 7.8 mmol/L or more',
+            'Fasting below 7 at diagnosis: diet and exercise first',
+            'Metformin if targets are missed in 1&ndash;2 weeks; insulin if metformin is unsuitable or targets still missed',
+            'Fasting 7.0 or more at diagnosis: immediate insulin, with or without metformin',
+            'Give birth no later than 40+6 weeks',
+            'Stop glucose-lowering therapy immediately after birth'
+          ]
+        },
+        {
+          name: 'Type 1 or type 2 diabetes',
+          color: '#2F5C9C',
+          lines: [
+            'Known before pregnancy',
+            'Preconception HbA1c below 48 mmol/mol if achievable without hypoglycaemia',
+            'Elective birth between 37+0 and 38+6 weeks if there are no other complications',
+            'Metformin can resume or continue while breastfeeding in type 2; avoid other oral agents',
+            'Isophane insulin is the first choice for long-acting insulin in pregnancy'
+          ]
+        }
+      ],
+      tell: [
+        ['How it is diagnosed', 'Only gestational diabetes is diagnosed on the OGTT thresholds'],
+        ['Timing of birth', '37+0 to 38+6 weeks for pre-existing diabetes; by 40+6 for gestational diabetes'],
+        ['After the birth', 'Stop in gestational diabetes; metformin may continue in type 2'],
+        ['Glucose targets', 'The same capillary targets apply to both'],
+        ['Steroids for fetal lungs', 'Not a contraindication in either; insulin-treated women need extra insulin by an agreed protocol (NG3 1.3.41&ndash;1.3.42)']
+      ],
+      mgmt: 'Gestational diabetes: diet and exercise, then metformin, then insulin, with birth by 40+6 (NG3 1.2.18&ndash;1.2.21, 1.4.4). Pre-existing diabetes: elective birth at 37+0 to 38+6, or earlier with metabolic or other complications (NG3 1.4.2&ndash;1.4.3).',
+      src: 'Source: NICE NG3 Diabetes in pregnancy (recommendations 1.2, 1.3, 1.4, 1.6)'
+    },
+    {
+      key: 'pprom',
+      title: 'P-PROM and preterm labour with intact membranes',
+      sub: 'NICE NG25 Preterm labour and birth',
+      cards: [
+        {
+          name: 'P-PROM',
+          color: '#8C3A6B',
+          lines: [
+            'Rupture of membranes before the onset of labour, before 37 weeks',
+            'Speculum: pooling of amniotic fluid confirms it and no further test is needed',
+            'No pooling: use an IGFBP-1 or PAMG-1 test of vaginal fluid; never nitrazine',
+            'Oral erythromycin 250 mg four times a day for up to 10 days or until labour',
+            'Corticosteroids offered at 24+0 to 33+6 weeks'
+          ]
+        },
+        {
+          name: 'Preterm labour, intact membranes',
+          color: '#BE8A2F',
+          lines: [
+            'Symptoms with a clinical assessment that confirms the possibility of preterm labour',
+            'At 30+0 weeks or more: cervical length 15 mm or less, or fetal fibronectin above 50 ng/ml, supports the diagnosis',
+            'Do not use cervical length and fetal fibronectin together',
+            'Nifedipine tocolysis at 26+0 to 33+6 weeks to gain time for steroids and transfer',
+            'Corticosteroids offered at 24+0 to 33+6 weeks'
+          ]
+        }
+      ],
+      tell: [
+        ['What confirms it', 'Pooling of fluid at speculum for P-PROM; a short cervix or positive fibronectin for preterm labour'],
+        ['Fibronectin swab', 'Take it before any digital vaginal examination (NG25 1.7.2)'],
+        ['Antibiotics', 'Erythromycin for P-PROM; intrapartum antibiotics in preterm labour follow the neonatal infection guideline (NG25 1.4.1, 1.11.1)'],
+        ['Tocolysis', 'Nifedipine in preterm labour with intact membranes; P-PROM follows the antibiotic and steroid pathway'],
+        ['Both', 'Corticosteroids at 24+0 to 33+6 weeks, and magnesium sulfate for neuroprotection at 24+0 to 29+6']
+      ],
+      mgmt: 'P-PROM: erythromycin for up to 10 days or until labour, corticosteroids at 24+0 to 33+6 weeks, and magnesium sulfate at 24+0 to 29+6 when birth is planned within 24 hours (NG25 1.4.1, 1.9.2, 1.10.2). Preterm labour with intact membranes: nifedipine at 26+0 to 33+6 weeks, with an oxytocin receptor antagonist if nifedipine is contraindicated, and never a betamimetic (NG25 1.8.3&ndash;1.8.5).',
+      src: 'Source: NICE NG25 Preterm labour and birth (recommendations 1.3, 1.4, 1.7, 1.8, 1.9, 1.10)'
     }
   ];
 
