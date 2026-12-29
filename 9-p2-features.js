@@ -400,6 +400,23 @@
         ['PCOS ovulation induction', 'The 2026 guideline removed its PCOS recommendations because a separate NICE PCOS guideline is in development (NG257 1.31)'],
         ['What counts as a full IVF cycle', 'One episode of ovarian stimulation plus transfer of any fresh and frozen embryos (NG257 1.39.4)']
       ]
+    },
+    'Shoulder dystocia': {
+      source: 'RCOG Green-top Guideline No. 42 Shoulder dystocia (2026 edition)',
+      topics: ['Shoulder dystocia'],
+      choices: [
+        ['Recognition', 'Call for help, discourage maternal pushing, and state clearly that this is shoulder dystocia (GTG 42 6.3.1)'],
+        ['First manoeuvres', 'External manoeuvres: McRoberts and suprapubic pressure first (GTG 42 6.3.1)'],
+        ['Episiotomy', 'Only if vaginal access cannot easily be achieved for internal manoeuvres (GTG 42 6.3.1)'],
+        ['After a previous shoulder dystocia', 'Planned caesarean or vaginal birth can both be appropriate, decided jointly with the woman (GTG 42, key recommendations)']
+      ],
+      traps: [
+        ['Fundal pressure', 'Do not use it (GTG 42 6.3.1)'],
+        ['Traction', 'Routine axial traction can be used to diagnose it; any other form or direction of traction should be avoided (GTG 42, key recommendations)'],
+        ['Time spent on each manoeuvre', 'There is no need to try each one for 30 seconds: move straight to the next if it fails (GTG 42 6.3.1)'],
+        ['Prediction and prevention', 'It cannot be predicted or prevented, so be prepared at every birth (GTG 42, key recommendations)'],
+        ['Training', 'All maternity staff should train in shoulder dystocia at least annually (GTG 42, key recommendations)']
+      ]
     }
   };
 
@@ -885,6 +902,20 @@
         { t: 'Hyperprolactinaemia', d: 'Cabergoline to restore ovulation', r: '1.32.1' },
         { t: 'Tubal disease', d: 'Tubal surgery for mild disease where expertise is available', r: '1.34.1' },
         { t: 'Monitoring stimulation', d: 'Ovarian ultrasound, with counselling about multiple pregnancy and hyperstimulation', r: '1.33.1&ndash;1.33.2' }
+      ]
+    },
+    'Shoulder dystocia': {
+      root: 'Shoulder dystocia',
+      sub: 'RCOG Green-top Guideline No. 42',
+      ref: 'GTG 42',
+      branches: [
+        { t: 'Prediction', d: 'It cannot be predicted or prevented: be ready at every birth', r: 'key recs' },
+        { t: 'Large for gestational age', d: 'Increases the incidence of shoulder dystocia and brachial plexus injury', r: 'key recs' },
+        { t: 'Suspected LGA baby', d: 'Discuss expectant care, induction and planned caesarean birth', r: 'key recs' },
+        { t: 'Previous shoulder dystocia', d: 'Planned caesarean or vaginal birth can both be appropriate', r: 'key recs' },
+        { t: 'Recognition', d: 'Call for help, stop pushing, and name it as shoulder dystocia', r: '6.3.1' },
+        { t: 'Manoeuvres', d: 'McRoberts and suprapubic pressure first, episiotomy only for access, never fundal pressure, move on if one fails', r: '6.3.1' },
+        { t: 'Afterwards', d: 'Accurate documentation, and annual training for all maternity staff', r: 'key recs, 7' }
       ]
     }
   };
