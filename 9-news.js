@@ -1,11 +1,13 @@
 /* What's new notice. Updated with each content batch; shown once per update id per device, dismissible. Real numbers only. */
 window.QB_NEWS={
-  id:'2026-12-04',
+  id:'2026-12-29',
   title:"What's new",
   lines:[
-    'Full-length mock papers: 50 SBA + 50 EMQ in 3 hours, like the real Part 2 (full plan; free plan gets one free trial of Mock Paper 1).',
-    'Star your favourite questions and practise only the starred ones.',
-    'EMQ themes and stems now come in a fresh order each time, new ones first.'
+    'Numbers you must know, as flashcards: every key number in the bank on one page, with search and a drill view.',
+    'Exam night: one page per module with its numbers, its choices, its common traps and five quick SBAs.',
+    'Mind maps and \u201ctell them apart\u201d comparisons for the topics that get mixed up.',
+    'Daily 10: ten questions a day, with your streak.',
+    'TOG corner: the current issue of The Obstetrician & Gynaecologist, with each article\u2019s own key content.'
   ]
 };
 (function(){
