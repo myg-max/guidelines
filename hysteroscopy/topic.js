@@ -10,7 +10,7 @@ var ICONS=['M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1','M5 4h14v16H5zM8 8h8M8 
 function escape(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function allowed(){return !document.getElementById('gl-prelock')&&!document.getElementById('glgate')}
 function asset(f){return ROOT+f}
-function cardFile(n){return 'card-'+(n<10?'0':'')+n+'.png'}
+function cardFile(n){return 'card-'+(n<10?'0':'')+n+'.jpg'}
 function item(){return {k:'hys',g:'Gynaecological surgery and procedures',b:'Hysteroscopy Essentials',t:D.title,s:'RCOG GTG 59 (2024)',u:D.source}}
 function deep(){
  var out=[{src:'Key points',txt:D.subtitle}];

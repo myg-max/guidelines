@@ -1176,15 +1176,15 @@ window.HYST_CONTENT={
  ],
  "pearl": [
   {
-   "file": "cover.png",
+   "file": "cover.jpg",
    "label": "Cover"
   },
   {
-   "file": "contents.png",
+   "file": "contents.jpg",
    "label": "Contents"
   },
   {
-   "file": "quick-reference.png",
+   "file": "quick-reference.jpg",
    "label": "Quick reference"
   }
  ]
