@@ -627,6 +627,38 @@
         ['Consent', 'Informed written consent before either procedure, covering risks, timing and method of communicating results, storage, benefits and alternatives (GTG 8)'],
         ['Diagnostic status', 'CVS and amniocentesis remain the only definitive diagnostic tests for aneuploidy in pregnancy (GTG 8)']
       ]
+    },
+    'Infections in pregnancy': {
+      source: 'RCOG Green-top Guideline No. 13: Chickenpox in pregnancy (2015)',
+      topics: ['Infections in pregnancy'],
+      choices: [
+        ['Non-immune with a significant exposure to chickenpox', 'Offer VZIG as soon as possible: it is effective when given up to 10 days after contact, counted from the appearance of the rash in the index case for continuous exposure (GTG 13, Grade D)'],
+        ['Chickenpox rash at 20+0 weeks or beyond', 'Offer oral aciclovir if she presents within 24 hours of the onset of the rash (GTG 13, Grade C)'],
+        ['Severe chickenpox in pregnancy', 'Give intravenous aciclovir (GTG 13, Grade D)'],
+        ['Uncertain or no previous history of chickenpox, or from a tropical or subtropical country, with exposure', 'Test for VZV immunity before deciding about VZIG (GTG 13, good practice point)']
+      ],
+      traps: [
+        ['VZIG once the rash has appeared', 'No therapeutic benefit once chickenpox has developed, so it should not be used (GTG 13, Grade D)'],
+        ['A non-immune woman after VZIG', 'Manage as potentially infectious from 8 to 28 days after exposure; without VZIG, from 8 to 21 days (GTG 13, Grade D)'],
+        ['A further exposure three weeks or more after a dose of VZIG', 'A second dose may be required (GTG 13, good practice point)'],
+        ['Aciclovir before 20+0 weeks', 'Its use should still be considered, and the risks and benefits discussed because it is not licensed in pregnancy (GTG 13)']
+      ]
+    },
+    'Intrapartum emergencies': {
+      source: 'RCOG Green-top Guideline No. 50: Umbilical cord prolapse (2014)',
+      topics: ['Intrapartum emergencies'],
+      choices: [
+        ['Suspected cord prolapse', 'Perform a speculum and/or digital vaginal examination (GTG 50, good practice point)'],
+        ['Cord prolapse diagnosed before full dilatation', 'Call for assistance immediately and prepare for immediate birth in theatre (GTG 50, good practice point)'],
+        ['To prevent cord compression', 'Elevate the presenting part, either manually or by filling the urinary bladder (GTG 50, Grade D)'],
+        ['Vaginal birth not imminent', 'Caesarean section is the recommended mode of birth, to prevent hypoxic acidosis (GTG 50, Grade B)']
+      ],
+      traps: [
+        ['Manual replacement of the prolapsed cord', 'Not recommended: there are insufficient data to evaluate it (GTG 50, Grade D)'],
+        ['Loops of cord lying outside the vagina', 'Handle them as little as possible to prevent vasospasm (GTG 50, Grade D)'],
+        ['Tocolysis', 'Can be considered while preparing for caesarean section if fetal heart abnormalities persist after mechanical measures, particularly when birth is likely to be delayed (GTG 50, good practice point)'],
+        ['Spontaneous rupture of membranes with a normal fetal heart rate and no risk factors', 'A routine vaginal examination is not indicated (GTG 50, good practice point)']
+      ]
     }
   };
 
@@ -1289,6 +1321,36 @@
         { t: 'Consent', d: 'Informed written consent: risks, timing and communication of results, storage, benefits, alternatives', r: 'consent' },
         { t: 'Blood-borne viruses', d: 'Review viral load and antigen results; discuss individualised transmission risk', r: 'Grade C' },
         { t: 'Definitive diagnosis', d: 'Still the only definitive diagnostic tests for aneuploidy in pregnancy', r: 'background' }
+      ]
+    },
+    'Infections in pregnancy': {
+      root: 'Chickenpox in pregnancy',
+      sub: 'RCOG Green-top 13',
+      ref: 'GTG 13',
+      branches: [
+        { t: 'Check immunity', d: 'Careful history; test VZV immunity if uncertain or from tropical or subtropical countries', r: 'good practice' },
+        { t: 'Significant exposure, non-immune', d: 'VZIG as soon as possible, effective up to 10 days after contact', r: 'Grade D' },
+        { t: 'Infectious period', d: '8 to 28 days after exposure with VZIG; 8 to 21 days without', r: 'Grade D' },
+        { t: 'Rash at 20+0 or beyond', d: 'Oral aciclovir if within 24 hours of rash onset', r: 'Grade C' },
+        { t: 'Before 20 weeks', d: 'Aciclovir still considered, with risks and benefits discussed', r: 'Grade C' },
+        { t: 'Severe chickenpox', d: 'Intravenous aciclovir', r: 'Grade D' },
+        { t: 'VZIG after the rash', d: 'No therapeutic benefit; do not use', r: 'Grade D' },
+        { t: 'Re-exposure after 3 weeks', d: 'A second dose of VZIG may be required', r: 'good practice' }
+      ]
+    },
+    'Intrapartum emergencies': {
+      root: 'Cord prolapse',
+      sub: 'RCOG Green-top 50',
+      ref: 'GTG 50',
+      branches: [
+        { t: 'Diagnosis', d: 'Speculum and/or digital vaginal examination when suspected', r: 'good practice' },
+        { t: 'Call for help', d: 'Immediate assistance and preparation for birth in theatre', r: 'good practice' },
+        { t: 'Elevate the presenting part', d: 'Manually or by filling the urinary bladder', r: 'Grade D' },
+        { t: 'Position', d: 'Knee-chest, or left lateral with head down and a pillow under the left hip', r: 'good practice' },
+        { t: 'Handle the cord minimally', d: 'To prevent vasospasm', r: 'Grade D' },
+        { t: 'No manual replacement', d: 'Insufficient data; not recommended', r: 'Grade D' },
+        { t: 'Tocolysis', d: 'Consider while preparing for caesarean if fetal heart abnormalities persist', r: 'good practice' },
+        { t: 'Mode of birth', d: 'Caesarean section if vaginal birth is not imminent', r: 'Grade B' }
       ]
     }
   };
