@@ -401,7 +401,7 @@
       if (ex.traps && ex.traps.length) html += block('Common traps', listBlock(ex.traps));
 
       var wrong = wrongFor(mod);
-      if (moduleTopics(mod).length) {
+      if (moduleTopics(mod).length && (questionsFor(mod).length || wrong.length)) {
         html += block('Your questions', '<p class="en-note">' + (wrong.length
           ? '<b>' + wrong.length + '</b> answered wrong in this module.'
           : 'No wrong answers recorded in this module yet.') + '</p>' +
@@ -437,7 +437,7 @@
         var bits = ['Numbers'];
         if (has && has.choices && has.choices.length) bits.push('Choices');
         if (has && has.traps && has.traps.length) bits.push('Traps');
-        if (moduleTopics(m).length) bits.push('5 SBAs');
+        if (questionsFor(m).length) bits.push('5 SBAs');
         html += '<button type="button" class="en-item" data-m="' + i + '"><b>' + esc(name) + '</b>' +
           '<span>' + bits.join(' · ') + '</span></button>';
       });
