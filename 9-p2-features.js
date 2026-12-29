@@ -813,7 +813,7 @@
   var ALSO = [
     { t: '&lsquo;Mind the Ureter&rsquo;: Tips and Tricks for Ureteric Tracking in Gynaecological Surgery', a: 'Sian Mitchell, Ahmed Ali, Denis Tsepov, Gautam Mehra, Osama Naji, Ahmad Sayasneh', p: '199&ndash;204', doi: '10.1111/tog.70056' },
     { t: 'What&rsquo;s New in Guidance? International Menopause Society Recommendations', a: 'Deborah Bruce', p: '247&ndash;248', doi: '10.1111/tog.70060' },
-    { t: 'CPD and SBA Questions for Volume 28 Issue 4', a: 'The journal&rsquo;s own questions for this issue', p: '249&ndash;252', doi: '10.1111/tog.70063' }
+    { t: 'CPD and SBA Questions for Volume 28 Issue 4', a: "The journal's own questions for this issue", p: '249&ndash;252', doi: '10.1111/tog.70063' }
   ];
 
   function ready(fn) {
