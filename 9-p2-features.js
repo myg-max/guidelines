@@ -243,11 +243,11 @@
         ['Implant, injectable or progestogen-only pill after childbirth', 'Can start at any time, including immediately after delivery (FSRH Contraception After Pregnancy 2017)'],
         ['Intrauterine contraception after childbirth', 'Insert within 10 minutes of placental delivery, or within 48 hours of an uncomplicated birth; after 48 hours wait until 28 days (FSRH CaP 2017)'],
         ['Combined hormonal contraception, not breastfeeding and no VTE risk factors', 'Wait until 21 days after childbirth (FSRH CaP 2017)'],
-        ['Emergency contraception', 'Copper IUD is the most effective and works up to 5 days; ulipristal acetate to 120 hours; levonorgestrel to 72 hours (FSRH Emergency Contraception 2017, amended 2023)']
+        ['Emergency contraception', 'Copper IUD is the most effective: insert up to 5 days after the first unprotected sex in the cycle, or up to 5 days after the earliest likely date of ovulation, whichever is later; ulipristal acetate to 120 hours; levonorgestrel to 72 hours (FSRH Emergency Contraception 2017, amended April 2026)']
       ],
       traps: [
         ['CHC with any postnatal VTE risk factor', 'Do not use within 6 weeks of birth, whether breastfeeding or not (FSRH CaP 2017)'],
-        ['Ulipristal acetate for emergency contraception', 'Wait 5 days before starting hormonal contraception (FSRH EC 2017, amended 2023)'],
+        ['Ulipristal acetate for emergency contraception', 'Wait 5 days before starting hormonal contraception (FSRH EC 2017, amended April 2026)'],
         ['Emergency contraception after childbirth', 'Needed from day 21; the copper IUD for emergency contraception is safe from 28 days (FSRH CaP 2017)'],
         ['Intrauterine contraception with postpartum sepsis', 'UKMEC category 4: do not insert (FSRH CaP 2017, UKMEC table)']
       ]
@@ -1109,15 +1109,16 @@
     },
     'Contraception timings': {
       root: 'Contraception timings',
-      sub: 'FSRH Contraception After Pregnancy 2017; Emergency Contraception 2017',
+      sub: 'FSRH Contraception After Pregnancy 2017; Emergency Contraception 2017, amended April 2026',
       ref: 'FSRH',
       branches: [
         { t: 'First 21 days', d: 'Contraception is not required; ovulation returns around day 27', r: 'CaP 2017' },
         { t: 'Progestogen-only methods', d: 'Implant, injectable and pill can start at any time, including immediately after delivery', r: 'CaP 2017' },
         { t: 'Intrauterine contraception', d: 'Within 10 minutes of the placenta, or within 48 hours; after 48 hours wait until 28 days', r: 'CaP 2017' },
         { t: 'Combined hormonal contraception', d: 'From 21 days if not breastfeeding and no VTE risk; not within 6 weeks with any VTE risk factor', r: 'CaP 2017' },
-        { t: 'Emergency contraception', d: 'Copper IUD up to 5 days, ulipristal to 120 hours, levonorgestrel to 72 hours', r: 'EC 2017, amended 2023' },
-        { t: 'After ulipristal acetate', d: 'Wait 5 days before starting hormonal contraception', r: 'EC 2017, amended 2023' }
+        { t: 'Copper IUD for EC', d: 'Up to 5 days after the first unprotected sex in the cycle, or 5 days after the earliest likely ovulation, whichever is later', r: 'EC 2017, amended April 2026' },
+        { t: 'Oral EC', d: 'Ulipristal acetate to 120 hours, levonorgestrel to 72 hours', r: 'EC 2017, amended April 2026' },
+        { t: 'After ulipristal acetate', d: 'Wait 5 days before starting hormonal contraception', r: 'EC 2017, amended April 2026' }
       ]
     },
     'Menopause & HRT': {
