@@ -611,6 +611,22 @@
         ['Complexity matters', 'Capacity to consent to straightforward, relatively risk-free treatment does not necessarily mean capacity to consent to complex treatment with high risks or serious consequences (GMC 0-18 years, para 26)'],
         ['A competent young person refuses treatment', 'Parents cannot override the competent consent of a young person to treatment that is in their best interests; in England, Wales and Northern Ireland the law on overriding a competent refusal is complex, so seek legal advice (GMC 0-18 years, paras 31-32)']
       ]
+    },
+    'Fetal medicine & antenatal diagnosis': {
+      source: 'RCOG Green-top Guideline No. 8: Amniocentesis and chorionic villus sampling (2021)',
+      topics: ['Fetal medicine & antenatal diagnosis'],
+      choices: [
+        ['Additional risk of miscarriage from amniocentesis or CVS', 'Likely to be below 0.5% when performed by an appropriately trained operator (GTG 8, Grade B)'],
+        ['Amniocentesis timing', 'Should not be performed before 15+0 weeks (GTG 8, Grade A)'],
+        ['CVS timing', 'Should not be performed before 10+0 weeks, and where possible from 11+0 weeks onwards (GTG 8, Grade D and good practice point)'],
+        ['Twin pregnancy', 'The additional risk of miscarriage after CVS or amniocentesis is around 1% (GTG 8, Grade B)']
+      ],
+      traps: [
+        ['Blood-borne viruses', 'Review screening, viral load and antigen results and discuss the individualised risk of transmission before an invasive test (GTG 8, Grade C)'],
+        ['When CVS is usually performed', '11+0 to 13+6 weeks, or 14+0 to 14+6 if required, with individualised counselling on CVS versus amniocentesis (GTG 8)'],
+        ['Consent', 'Informed written consent before either procedure, covering risks, timing and method of communicating results, storage, benefits and alternatives (GTG 8)'],
+        ['Diagnostic status', 'CVS and amniocentesis remain the only definitive diagnostic tests for aneuploidy in pregnancy (GTG 8)']
+      ]
     }
   };
 
@@ -1259,6 +1275,20 @@
         { t: 'Refusing life-sustaining treatment', d: 'Needs an explicit statement plus writing, signature and witness', r: 's.25(5)-(6)' },
         { t: 'GMC principles', d: 'Involve the patient, meaningful dialogue, find out what matters, presume adult capacity, overall benefit', r: 'GMC 2020' },
         { t: 'Young people', d: '16 presumed competent; under 16 by maturity; complex decisions need more; a competent refusal cannot be overridden by parents', r: 'GMC 0-18' }
+      ]
+    },
+    'Fetal medicine & antenatal diagnosis': {
+      root: 'Invasive prenatal testing',
+      sub: 'RCOG Green-top 8 (2021)',
+      ref: 'GTG 8',
+      branches: [
+        { t: 'Why test', d: 'Higher-chance aneuploidy screening, structural anomaly, known inherited disease', r: 'background' },
+        { t: 'Miscarriage risk', d: 'Below 0.5% with an appropriately trained operator; around 1% in twins', r: 'Grade B' },
+        { t: 'CVS timing', d: 'Not before 10+0; usually 11+0 to 13+6, or 14+0 to 14+6 if required', r: 'Grade D' },
+        { t: 'Amniocentesis timing', d: 'Not before 15+0 weeks', r: 'Grade A' },
+        { t: 'Consent', d: 'Informed written consent: risks, timing and communication of results, storage, benefits, alternatives', r: 'consent' },
+        { t: 'Blood-borne viruses', d: 'Review viral load and antigen results; discuss individualised transmission risk', r: 'Grade C' },
+        { t: 'Definitive diagnosis', d: 'Still the only definitive diagnostic tests for aneuploidy in pregnancy', r: 'background' }
       ]
     }
   };
