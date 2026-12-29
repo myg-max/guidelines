@@ -283,6 +283,40 @@
         ['Physical examination', 'Not needed before pharmacological treatment unless an LNG-IUS is chosen (NG88 1.2.3)'],
         ['MRI and saline infusion sonography', 'Neither is a first-line investigation for HMB (NG88 1.3)']
       ]
+    },
+    'Early pregnancy: ectopic & miscarriage': {
+      source: 'NICE NG126 Ectopic pregnancy and miscarriage: diagnosis and initial management (published 2019, updated June 2026)',
+      topics: ['Early pregnancy: ectopic & miscarriage'],
+      choices: [
+        ['Stable and pain free, mass under 35 mm, no heartbeat, hCG 1,000 IU/L or less', 'Offer expectant management (NG126 1.14.1)'],
+        ['The same criteria with hCG above 1,000 and below 1,500 IU/L', 'Consider expectant management (NG126 1.14.2)'],
+        ['No significant pain, unruptured mass under 35 mm, no heartbeat, hCG below 1,500 IU/L', 'Offer systemic methotrexate; offer surgery if she does not want it (NG126 1.15.1)'],
+        ['The same criteria with hCG 1,500 to below 5,000 IU/L', 'Offer the choice of methotrexate or surgery (NG126 1.15.3)'],
+        ['Confirmed miscarriage', 'Expectant management for 7 to 14 days is first line (NG126 1.10.2)']
+      ],
+      traps: [
+        ['Significant pain, mass 35 mm or more, a visible heartbeat, or hCG 5,000 IU/L or more', 'Surgery is first line (NG126 1.15.2)'],
+        ['hCG after methotrexate', 'Days 4 and 7, then weekly until negative (NG126 1.15.4)'],
+        ['Vaginal bleeding with a previous miscarriage', 'Vaginal micronised progesterone 400 mg twice daily, continued to 16 weeks if a heartbeat is seen (NG126 1.9.2&ndash;1.9.3)'],
+        ['Anti-D at 11+6 weeks or less', 'Do not give it for ectopic pregnancy, miscarriage or threatened miscarriage (NG126 1.18)'],
+        ['Anti-D at 12+0 to 12+6 weeks having medical or surgical management', 'Offer at least 250 IU to RhD-negative women (NG126 1.18)']
+      ]
+    },
+    'Multiple pregnancy': {
+      source: 'NICE NG137 Twin and triplet pregnancy (published 2019)',
+      topics: ['Multiple pregnancy'],
+      choices: [
+        ['Determining chorionicity', 'At the first trimester scan, ideally 11+2 to 14+1 weeks (NG137 1.1)'],
+        ['Uncomplicated DCDA twins', 'Offer planned birth at 37 weeks (NG137 1.9.9)'],
+        ['Uncomplicated MCDA twins', 'Offer planned birth at 36 weeks, after considering antenatal corticosteroids (NG137 1.9.10)'],
+        ['Uncomplicated MCMA twins', 'Planned birth between 32+0 and 33+6 weeks (NG137 1.9.10)']
+      ],
+      traps: [
+        ['Chorionicity cannot be determined', 'Manage as a monochorionic pregnancy until proven otherwise (NG137 1.1)'],
+        ['3D ultrasound', 'Do not use it to determine chorionicity (NG137 1.1)'],
+        ['Declining planned birth at the recommended time', 'Weekly specialist review with scan, amniotic fluid and umbilical artery Doppler, plus fortnightly growth scans (NG137 1.9.12)'],
+        ['Spontaneous preterm birth', 'About 60 in 100 twin pregnancies give birth before 37 weeks (NG137 1.9)']
+      ]
     }
   };
 
@@ -470,8 +504,8 @@
     }
 
     function indexPage() {
-      var html = '<h3>🌙 Exam night — one page per module</h3>';
-      html += '<p class="en-sub">Numbers, choices, traps and 5 quick questions, all from the guideline behind the module.</p>';
+      var html = '<h3>🌙 Exam night — one page per topic</h3>';
+      html += '<p class="en-sub">Numbers, choices, traps and 5 quick questions, all from the guideline behind the topic.</p>';
       html += '<div class="en-list">';
       ITEMS.forEach(function (m, i) {
         var name = shortTitle(m.title);
@@ -671,6 +705,34 @@
         { t: 'Fibroids 3 cm or more', d: 'Refer to specialist care; tranexamic acid and/or NSAIDs while investigations are arranged', r: '1.5.8&ndash;1.5.9' },
         { t: 'Surgery', d: 'Second-generation endometrial ablation or hysterectomy; hysteroscopic removal for submucosal fibroids', r: '1.5.6&ndash;1.5.7' }
       ]
+    },
+    'Early pregnancy: ectopic & miscarriage': {
+      root: 'Ectopic pregnancy and miscarriage',
+      sub: 'NICE NG126',
+      ref: 'NG126',
+      branches: [
+        { t: 'Expectant, ectopic', d: 'Stable and pain free, mass under 35 mm, no heartbeat, hCG 1,000 IU/L or less', r: '1.14.1&ndash;1.14.2' },
+        { t: 'Methotrexate', d: 'Offered below 1,500 IU/L; a choice between it and surgery from 1,500 to below 5,000', r: '1.15.1, 1.15.3' },
+        { t: 'Surgery first line', d: 'Significant pain, mass 35 mm or more, visible heartbeat, or hCG 5,000 or more', r: '1.15.2' },
+        { t: 'hCG follow-up', d: 'Expectant: days 2, 4 and 7, looking for a 15% fall. After methotrexate: days 4 and 7, then weekly', r: '1.14.3, 1.15.4' },
+        { t: 'Miscarriage', d: 'Expectant management for 7 to 14 days first line; medical management if that is not acceptable', r: '1.10.2&ndash;1.10.3' },
+        { t: 'Progesterone', d: 'Vaginal micronised 400 mg twice daily for bleeding with a previous miscarriage, to 16 weeks', r: '1.9.2&ndash;1.9.3' },
+        { t: 'Anti-D', d: 'None at 11+6 or less; at 12+0 to 12+6 with medical or surgical management, at least 250 IU', r: '1.18' }
+      ]
+    },
+    'Multiple pregnancy': {
+      root: 'Twin and triplet pregnancy',
+      sub: 'NICE NG137',
+      ref: 'NG137',
+      branches: [
+        { t: 'Chorionicity', d: 'Determined at the first trimester scan, 11+2 to 14+1; if unclear, manage as monochorionic', r: '1.1' },
+        { t: 'Monitoring', d: 'Look for TTTS, growth restriction and TAPS together at every scan', r: '1.2' },
+        { t: 'DCDA twins', d: 'Planned birth at 37 weeks', r: '1.9.9' },
+        { t: 'MCDA twins', d: 'Planned birth at 36 weeks after considering corticosteroids', r: '1.9.10' },
+        { t: 'MCMA twins', d: 'Planned birth between 32+0 and 33+6 weeks', r: '1.9.10' },
+        { t: 'Triplets', d: 'Planned birth at 35 weeks for trichorionic or dichorionic triamniotic triplets', r: '1.9.10' },
+        { t: 'If planned birth is declined', d: 'Weekly specialist review with fluid and Doppler assessment, plus fortnightly growth scans', r: '1.9.12' }
+      ]
     }
   };
 
@@ -713,7 +775,7 @@
     }
 
     function index() {
-      var h = '<h3>🗺 Mind maps — one page per module</h3><p class="en-sub">The whole module as a single tree, every branch with its recommendation.</p><div class="en-list">';
+      var h = '<h3>🗺 Mind maps — one page per topic</h3><p class="en-sub">The whole topic as a single tree, every branch with its recommendation.</p><div class="en-list">';
       keys.forEach(function (k) {
         h += '<button type="button" class="en-item" data-m="' + esc(k) + '"><b>' + esc(k) + '</b><span>' + MAPS[k].branches.length + ' branches</span></button>';
       });
