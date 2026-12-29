@@ -691,6 +691,22 @@
         ['Younger women with a typical appearance', 'The diagnosis should ideally still be confirmed with biopsy (BASHH vulval 2023)'],
         ['Severe disease with introital narrowing', 'A dilator coated with clobetasol propionate can be used (BASHH vulval 2023, grade 2D)']
       ]
+    },
+    'Medical disorders in pregnancy': {
+      source: 'RCOG Green-top Guideline No. 68: Epilepsy in pregnancy (2016)',
+      topics: ['Medical disorders in pregnancy'],
+      choices: [
+        ['Folic acid for a woman with epilepsy planning pregnancy', '5 mg a day before conception, continued until at least the end of the first trimester, to reduce major congenital malformation (GTG 68, good practice point)'],
+        ['Choosing the antiepileptic drug', 'Use the lowest effective dose of the most appropriate drug (GTG 68, Grade B)'],
+        ['Valproate and polytherapy', 'Minimise exposure by changing medication before conception, as advised by an epilepsy specialist after weighing the risks and benefits (GTG 68, good practice point)'],
+        ['Antenatal imaging', 'Offer a detailed ultrasound in line with NHS fetal anomaly screening standards (GTG 68, Grade D)']
+      ],
+      traps: [
+        ['Seizure control in pregnancy', 'Two-thirds of women will not have seizure deterioration (GTG 68, Grade C)'],
+        ['Routine serum antiepileptic drug levels', 'Not recommended in pregnancy, although individual circumstances may be taken into account (GTG 68, Grade C)'],
+        ['Prepregnancy folic acid and cognition', '5 mg a day may also reduce the risk of drug-related cognitive deficits (GTG 68, Grade C)'],
+        ['Carbamazepine and lamotrigine exposure', 'Limited evidence suggests they do not appear to affect neurodevelopment, unlike valproate (GTG 68)']
+      ]
     }
   };
 
@@ -1410,6 +1426,20 @@
         { t: 'Erosive disease', d: 'Biopsy across the edge of the erosion', r: 'biopsy' },
         { t: 'Suspected HSIL or SCC', d: 'Biopsy is a necessity', r: 'biopsy' },
         { t: 'Introital narrowing', d: 'Dilator coated with clobetasol propionate', r: 'grade 2D' }
+      ]
+    },
+    'Medical disorders in pregnancy': {
+      root: 'Epilepsy in pregnancy',
+      sub: 'RCOG Green-top 68',
+      ref: 'GTG 68',
+      branches: [
+        { t: 'Preconception folic acid', d: '5 mg a day before conception and to the end of the first trimester', r: 'good practice' },
+        { t: 'Drug choice', d: 'Lowest effective dose of the most appropriate drug', r: 'Grade B' },
+        { t: 'Valproate and polytherapy', d: 'Change before conception on specialist advice', r: 'good practice' },
+        { t: 'Seizure control', d: 'Two-thirds will not deteriorate in pregnancy', r: 'Grade C' },
+        { t: 'Fetal imaging', d: 'Detailed ultrasound to fetal anomaly screening standards', r: 'Grade D' },
+        { t: 'Drug levels', d: 'Routine serum monitoring not recommended in pregnancy', r: 'Grade C' },
+        { t: 'Neurodevelopment', d: 'Valproate is the concern; carbamazepine and lamotrigine appear not to affect it', r: 'evidence' }
       ]
     }
   };
