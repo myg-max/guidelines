@@ -250,6 +250,39 @@
         ['Emergency contraception after childbirth', 'Needed from day 21; the copper IUD for emergency contraception is safe from 28 days (FSRH CaP 2017)'],
         ['Intrauterine contraception with postpartum sepsis', 'UKMEC category 4: do not insert (FSRH CaP 2017, UKMEC table)']
       ]
+    },
+    'Menopause & HRT': {
+      source: 'NICE NG23 Menopause: identification and management (published 2015, updated November 2024)',
+      topics: ['Menopause & HRT'],
+      choices: [
+        ['Vasomotor symptoms', 'Offer HRT (NG23 1.5.1)'],
+        ['HRT and a uterus', 'Offer combined HRT; oestrogen-only only after a total hysterectomy (NG23 1.8.1)'],
+        ['HRT contraindicated, or she prefers not to take it', 'Consider menopause-specific CBT; fezolinetant is an option when HRT is unsuitable (NG23 1.5.2&ndash;1.5.3)'],
+        ['Genitourinary symptoms', 'Offer vaginal oestrogen; non-hormonal moisturisers or lubricants if it is contraindicated or declined (NG23 1.5.5, 1.5.9)']
+      ],
+      traps: [
+        ['Diagnosing menopause at 45 or over', 'No laboratory tests: 12 months without a period, or symptoms after hysterectomy (NG23 1.3.1, 1.3.4)'],
+        ['FSH', 'Not to diagnose menopause on combined or high-dose progestogen contraception; consider it only at 40&ndash;45 with symptoms, or under 40 when premature ovarian insufficiency is suspected (NG23 1.3.5&ndash;1.3.6)'],
+        ['SSRIs, SNRIs or clonidine', 'Not first line for vasomotor symptoms alone (NG23 1.5.4)'],
+        ['Reviewing HRT', 'At 3 months, then annually; there is no arbitrary limit on how long it can be taken (NG23 1.9.2)'],
+        ['Vaginal laser', 'Not offered outside a randomised controlled trial (NG23 1.5.20)']
+      ]
+    },
+    'Heavy menstrual bleeding & AUB': {
+      source: 'NICE NG88 Heavy menstrual bleeding: assessment and management (published 2018, updated 2020)',
+      topics: ['Heavy menstrual bleeding & AUB'],
+      choices: [
+        ['No identified pathology, fibroids under 3 cm, or adenomyosis', 'Consider an LNG-IUS as the first treatment (NG88 1.5.2)'],
+        ['LNG-IUS declined or unsuitable', 'Tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens (NG88 1.5.3)'],
+        ['Submucosal fibroids', 'Consider hysteroscopic removal (NG88 1.5.7)'],
+        ['Fibroids 3 cm or more in diameter', 'Refer to specialist care for further investigation and treatment options (NG88 1.5.8)']
+      ],
+      traps: [
+        ['Full blood count', 'Do it for every woman with HMB, in parallel with any treatment offered (NG88 1.2.6)'],
+        ['LNG-IUS counselling', 'Expect bleeding to change in the first cycles, and wait at least 6 cycles to judge benefit (NG88 1.4.3)'],
+        ['Physical examination', 'Not needed before pharmacological treatment unless an LNG-IUS is chosen (NG88 1.2.3)'],
+        ['MRI and saline infusion sonography', 'Neither is a first-line investigation for HMB (NG88 1.3)']
+      ]
     }
   };
 
@@ -278,6 +311,15 @@
 
     var DATA = window.P2_KEY_NUMBERS || [];
     if (!DATA.length) return;
+
+    /* Exam night covers the key-numbers modules and any topic that only has
+       verified Choices and Traps, so a topic can be added without inventing
+       a numbers card for it. */
+    var ITEMS = DATA.map(function (m) { return { title: m.title, source: m.source, rows: m.rows }; });
+    Object.keys(EXTRA).forEach(function (k) {
+      var have = ITEMS.some(function (it) { return shortTitle(it.title) === k; });
+      if (!have) ITEMS.push({ title: k, source: (EXTRA[k] && EXTRA[k].source) || '', rows: [] });
+    });
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -395,8 +437,8 @@
       var name = shortTitle(mod.title);
       var ex = EXTRA[name] || {};
       var html = '<h3>🌙 Exam night — ' + esc(name) + '</h3>';
-      html += '<p class="en-sub">' + esc(mod.source) + '</p>';
-      html += block('Numbers', rowsBlock(mod.rows));
+      html += '<p class="en-sub">' + esc(mod.source || ex.source || '') + '</p>';
+      if (mod.rows && mod.rows.length) html += block('Numbers', rowsBlock(mod.rows));
       if (ex.choices && ex.choices.length) html += block('Choices', listBlock(ex.choices));
       if (ex.traps && ex.traps.length) html += block('Common traps', listBlock(ex.traps));
 
@@ -431,10 +473,11 @@
       var html = '<h3>🌙 Exam night — one page per module</h3>';
       html += '<p class="en-sub">Numbers, choices, traps and 5 quick questions, all from the guideline behind the module.</p>';
       html += '<div class="en-list">';
-      DATA.forEach(function (m, i) {
+      ITEMS.forEach(function (m, i) {
         var name = shortTitle(m.title);
         var has = EXTRA[name];
-        var bits = ['Numbers'];
+        var bits = [];
+        if (m.rows && m.rows.length) bits.push('Numbers');
         if (has && has.choices && has.choices.length) bits.push('Choices');
         if (has && has.traps && has.traps.length) bits.push('Traps');
         if (questionsFor(m).length) bits.push('5 SBAs');
@@ -444,7 +487,7 @@
       html += '</div>';
       show(html);
       panel.querySelectorAll('.en-item').forEach(function (b) {
-        b.onclick = function () { modulePage(DATA[Number(b.getAttribute('data-m'))]); };
+        b.onclick = function () { modulePage(ITEMS[Number(b.getAttribute('data-m'))]); };
       });
     }
 
@@ -600,6 +643,33 @@
         { t: 'Combined hormonal contraception', d: 'From 21 days if not breastfeeding and no VTE risk; not within 6 weeks with any VTE risk factor', r: 'CaP 2017' },
         { t: 'Emergency contraception', d: 'Copper IUD up to 5 days, ulipristal to 120 hours, levonorgestrel to 72 hours', r: 'EC 2017, amended 2023' },
         { t: 'After ulipristal acetate', d: 'Wait 5 days before starting hormonal contraception', r: 'EC 2017, amended 2023' }
+      ]
+    },
+    'Menopause & HRT': {
+      root: 'Menopause and HRT',
+      sub: 'NICE NG23',
+      ref: 'NG23',
+      branches: [
+        { t: 'Diagnosis at 45 or over', d: 'No laboratory tests: vasomotor symptoms with cycle change, or 12 months without a period', r: '1.3.1&ndash;1.3.4' },
+        { t: 'When FSH helps', d: 'Only at 40&ndash;45 with symptoms, or under 40 if premature ovarian insufficiency is suspected', r: '1.3.6' },
+        { t: 'Vasomotor symptoms', d: 'Offer HRT; consider menopause-specific CBT alongside or instead; fezolinetant when HRT is unsuitable', r: '1.5.1&ndash;1.5.3' },
+        { t: 'Which HRT', d: 'Combined HRT with a uterus; oestrogen-only after total hysterectomy', r: '1.8.1' },
+        { t: 'Genitourinary symptoms', d: 'Vaginal oestrogen first; non-hormonal if contraindicated; prasterone or ospemifene next', r: '1.5.5&ndash;1.5.11' },
+        { t: 'What changes risk', d: 'Breast cancer rises with combined HRT; stroke rises with oral but not transdermal oestrogen; coronary risk does not increase', r: '1.6' },
+        { t: 'Review', d: 'At 3 months, then annually, rediscussing benefits and risks each time', r: '1.9.2' }
+      ]
+    },
+    'Heavy menstrual bleeding & AUB': {
+      root: 'Heavy menstrual bleeding',
+      sub: 'NICE NG88',
+      ref: 'NG88',
+      branches: [
+        { t: 'First treatment', d: 'LNG-IUS for no pathology, fibroids under 3 cm or adenomyosis', r: '1.5.2' },
+        { t: 'If LNG-IUS is not suitable', d: 'Tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens', r: '1.5.3' },
+        { t: 'Baseline test', d: 'Full blood count for every woman, alongside treatment', r: '1.2.6' },
+        { t: 'Investigation', d: 'Hysteroscopy or ultrasound first line; MRI and saline infusion sonography are not', r: '1.3' },
+        { t: 'Fibroids 3 cm or more', d: 'Refer to specialist care; tranexamic acid and/or NSAIDs while investigations are arranged', r: '1.5.8&ndash;1.5.9' },
+        { t: 'Surgery', d: 'Second-generation endometrial ablation or hysterectomy; hysteroscopic removal for submucosal fibroids', r: '1.5.6&ndash;1.5.7' }
       ]
     }
   };
