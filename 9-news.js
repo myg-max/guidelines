@@ -6,8 +6,7 @@ window.QB_NEWS={
     'Numbers you must know, as flashcards: every key number in the bank on one page, with search and a drill view.',
     'Exam night: one page per module with its numbers, its choices, its common traps and five quick SBAs.',
     'Mind maps and \u201ctell them apart\u201d comparisons for the topics that get mixed up.',
-    'Daily 10: ten questions a day, with your streak.',
-    'TOG corner: the current issue of The Obstetrician & Gynaecologist, with each article\u2019s own key content.'
+    'Daily 10: ten questions a day, with your streak.'
   ]
 };
 (function(){
