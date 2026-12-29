@@ -1,12 +1,12 @@
 /* What's new notice. Updated with each content batch; shown once per update id per device, dismissible. Real numbers only. */
 window.QB_NEWS={
-  id:'2026-12-29b',
+  id:'2026-12-29c',
   title:"What's new",
   lines:[
-    'Exam night now carries Choices and Common traps for all ten modules, every line with its guideline reference.',
-    'Mind maps: all ten modules now, one page each, every branch with its recommendation.',
-    'Tell them apart: two more comparisons \u2014 gestational versus pre-existing diabetes, and P-PROM versus preterm labour.',
-    'Daily 10 and the key-numbers cards are unchanged.'
+    'Exam night now covers 39 topics, every topic in the bank, each with its choices, its common traps and the guideline reference on every line.',
+    'Mind maps: 39 one-page maps, every branch with its recommendation.',
+    'Tell them apart: look-alike comparisons, each line with its source.',
+    'Key numbers and Daily 10 are unchanged.'
   ]
 };
 (function(){
