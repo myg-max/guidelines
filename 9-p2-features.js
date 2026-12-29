@@ -564,6 +564,22 @@
         ['Acute bradycardia or a single prolonged deceleration of 3 minutes or more', 'Seek urgent obstetric review (NG229 1.5.9)'],
         ['Fetal blood sampling', 'NICE was unable to make a recommendation because of limited evidence (NG229 1.7)']
       ]
+    },
+    'Neonatal resuscitation': {
+      source: 'Resuscitation Council UK Guidelines 2025: Newborn life support (algorithm updated February 2026)',
+      topics: ['Neonatal resuscitation'],
+      choices: [
+        ['Breathing inadequate at birth', 'Give 5 inflation breaths at 30 cm H2O with air and look for chest rise, with PEEP 6 cm H2O if possible (NLS 2025)'],
+        ['Chest not moving after the inflation breaths', 'Check the mask and head and jaw position, use two-person support, consider SGA, higher inflation pressures, suction or a tracheal tube, then repeat 5 inflation breaths (NLS 2025)'],
+        ['Heart rate below 60 after 30 seconds of ventilation breaths', 'Start 15 cycles of 3 chest compressions to 1 ventilation, in 100% oxygen, reassessing every 30 seconds (NLS 2025)'],
+        ['Preterm below 32 weeks', 'Place the undried body in a plastic bag with radiant heat; if breathing, consider CPAP 5&ndash;8 cm H2O (NLS 2025)']
+      ],
+      traps: [
+        ['Target pre-ductal SpO2', '70&ndash;75% at 3 minutes, 80&ndash;85% at 5 minutes, 85&ndash;95% at 10 minutes; titrate oxygen to achieve it (NLS 2025)'],
+        ['Ventilation once the chest is moving', 'Continue ventilation breaths at 30 per minute (NLS 2025)'],
+        ['Heart rate still below 60 despite compressions', 'Continue compressions, obtain vascular access, check blood glucose, and consider drugs, intravascular volume, pneumothorax or congenital abnormality (NLS 2025)'],
+        ['The first minute', 'Start the clock, delay cord clamping, stimulate and give thermal care while assessing breathing and heart rate (NLS 2025)']
+      ]
     }
   };
 
@@ -1180,6 +1196,21 @@
         { t: 'Pathological CTG', d: 'Urgent obstetric and senior midwife review; exclude cord prolapse, abruption, rupture', r: '1.5.7' },
         { t: 'Acute bradycardia or 3-minute deceleration', d: 'Urgent obstetric review', r: '1.5.9' },
         { t: 'Fetal blood sampling', d: 'No NICE recommendation: limited evidence', r: '1.7' }
+      ]
+    },
+    'Neonatal resuscitation': {
+      root: 'Newborn life support',
+      sub: 'Resuscitation Council UK 2025',
+      ref: 'NLS 2025',
+      branches: [
+        { t: 'First minute', d: 'Start the clock, delay cord clamping, stimulate, thermal care, assess breathing and heart rate', r: 'birth' },
+        { t: 'Preterm under 32 weeks', d: 'Undried body in a plastic bag plus radiant heat; CPAP 5-8 cm H2O, PIP 25, PEEP 6, over 30% oxygen', r: 'preterm' },
+        { t: 'Inadequate breathing', d: '5 inflation breaths at 30 cm H2O with air, PEEP 6, look for chest rise', r: 'inflation' },
+        { t: 'Chest not moving', d: 'Mask and airway position, two-person support, consider SGA, higher pressure, suction, tracheal tube', r: 'airway' },
+        { t: 'Ventilation', d: 'Once the chest moves, ventilation breaths at 30 per minute', r: 'ventilation' },
+        { t: 'Heart rate under 60', d: '15 cycles of 3 compressions to 1 ventilation in 100% oxygen, reassess every 30 seconds', r: 'compressions' },
+        { t: 'Oxygen targets', d: 'Pre-ductal SpO2 70-75% at 3 min, 80-85% at 5 min, 85-95% at 10 min', r: 'SpO2' },
+        { t: 'Refractory bradycardia', d: 'Vascular access, glucose, drugs, volume, pneumothorax, congenital abnormality', r: 'drugs' }
       ]
     }
   };
