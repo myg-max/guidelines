@@ -202,3 +202,15 @@ var st=document.createElement("style");
 st.textContent=".card.glflash{animation:glflash 1.8s ease}@keyframes glflash{0%{box-shadow:0 0 0 3px var(--c,#12355B);border-radius:12px}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}.sum.arch a.golink{color:#8a4b00;font-weight:700;text-decoration:underline}";
 document.head.appendChild(st);
 })();
+
+/* A topic that is itself a summary carries no "Summary coming soon" line (his direction, 29 Dec 2026). */
+(function(){
+var NOSOON={"/guidelines/26-contraception-summary.html":1};
+var prevRow=window.row;
+window.row=function(i){
+ var h=prevRow(i);
+ if(i&&NOSOON[i.u]&&typeof h==="string")h=h.replace('<div class="sum soon">Summary coming soon</div>','');
+ return h;
+};
+if(window.render)render();
+})();
