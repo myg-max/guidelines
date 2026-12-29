@@ -179,7 +179,7 @@
       ]
     },
     'Anaemia and iron deficiency in pregnancy': {
-      topics: [],
+      topics: ['Anaemia in pregnancy'],
       choices: [
         ['Iron deficiency on oral iron', '40&ndash;80 mg elemental iron every morning, with Hb checked at 2&ndash;3 weeks (BSH 2019, grade 2C)'],
         ['Nausea or epigastric discomfort on oral iron', 'Try alternate-day dosing or a preparation with lower iron content; avoid slow-release and enteric-coated forms (BSH 2019, grade 1A)'],
@@ -194,7 +194,7 @@
       ]
     },
     'Intrahepatic cholestasis of pregnancy (ICP)': {
-      topics: [],
+      topics: ['Obstetric cholestasis'],
       choices: [
         ['Mild ICP, peak bile acids 19&ndash;39 micromol/L, no other risk factors', 'Consider planned birth by 40 weeks, or ongoing antenatal care (GTG 43 8.1)'],
         ['Moderate ICP, peak bile acids 40&ndash;99 micromol/L', 'Consider planned birth at 38&ndash;39 weeks (GTG 43 8.1)'],
@@ -416,7 +416,9 @@
         b.type = 'button'; b.className = 'en-next'; b.textContent = 'Open my wrong questions in this module';
         b.onclick = function () {
           var sel = document.getElementById('topicFilter');
-          if (sel) { sel.value = moduleTopics(mod)[0]; sel.dispatchEvent(new Event('change')); }
+          var has = false;
+          if (sel) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === moduleTopics(mod)[0]) has = true; } }
+          if (sel && has) { sel.value = moduleTopics(mod)[0]; sel.dispatchEvent(new Event('change')); }
           if (typeof showBank === 'function') showBank('sba');
           panel.style.display = 'none';
           if (sel && typeof order !== 'undefined' && typeof render === 'function') { /* the bank rebuilds its own order */ }
