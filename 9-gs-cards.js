@@ -133,7 +133,8 @@
         ]},
         { h: 'Prolonged deceleration', ref: 'NG229 1.5.9', b: [
           '<b>3 minutes or more:</b> urgent obstetric review, prepare for birth',
-          'Expedite the birth if it persists to <b>9 minutes</b>' ,
+          '<b>Acute event</b> (cord prolapse, abruption, rupture): <b>expedite the birth</b>',
+          'Persists to <b>9 minutes</b>: expedite; <b>sooner</b> if significant risk factors',
           'Recovery before 9 minutes: reassess the decision'
         ]}
       ],
