@@ -218,7 +218,8 @@
       ],
       traps: [
         ['Admitted to hospital while pregnant', 'Offer LMWH unless contraindicated, for example imminent labour or active bleeding (GTG 37a, executive summary)'],
-        ['Hyperemesis or another transient risk factor causing immobility', 'LMWH within 72 hours, continued until the factor resolves and for a further week (RCOG GTG 37a position statement, 2026)'],
+        ['Hyperemesis gravidarum', 'Offer LMWH and give it within 72 hours (NHS MCB, as cited in the RCOG GTG 37a position statement, 2026)'],
+        ['Admitted with hyperemesis or another transient condition associated with immobility', 'LMWH for the duration of the increased risk: continue until the transient risk factor has resolved and for a further week (RCOG GTG 37a position statement, 2026)'],
         ['Prophylactic dose', 'Weight-banded, not a flat 40 mg: enoxaparin 40 mg below 100 kg, 60 mg at 100&ndash;129 kg, 80 mg at 130&ndash;169 kg, 0.6 mg/kg at 170 kg or more (RCOG GTG 37a position statement, Table 1)']
       ]
     },
@@ -1075,7 +1076,7 @@
         { t: 'Four or more factors', d: 'Consider LMWH throughout pregnancy; usually 6 weeks postnatally', r: 'executive summary' },
         { t: 'Three factors', d: 'Consider LMWH from 28 weeks; usually 6 weeks postnatally', r: 'executive summary' },
         { t: 'Two or more postnatally', d: 'Consider LMWH for at least 10 days', r: 'executive summary' },
-        { t: 'Admission or a transient risk factor', d: 'LMWH unless contraindicated; after hyperemesis or immobility continue until resolved plus one week', r: 'executive summary; position statement' },
+        { t: 'Admitted with HG or immobility', d: 'LMWH within 72 hours for hyperemesis; when admitted, continue until the risk resolves and for a further week', r: 'position statement' },
         { t: 'Dose', d: 'Weight-banded: enoxaparin 40 mg below 100 kg, 60 mg at 100&ndash;129 kg, 80 mg at 130&ndash;169 kg, 0.6 mg/kg at 170 kg or more', r: 'position statement, Table 1' },
         { t: 'Booking BMI 50 or more', d: 'LMWH during pregnancy and for 6 weeks postpartum', r: 'position statement' }
       ]
