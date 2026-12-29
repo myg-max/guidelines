@@ -583,6 +583,11 @@
     },
     'Ethics consent & governance': {
       source: 'Mental Capacity Act 2005 (England and Wales): sections 1 to 4 and 24 to 26',
+      sources: [
+        'Capacity: Mental Capacity Act 2005, ss.1-4 and 24-26',
+        'Consent: GMC Decision making and consent (2020), seven principles',
+        'Children and young people: GMC 0-18 years'
+      ],
       topics: ['Ethics consent & governance'],
       choices: [
         ['The five principles', 'Assume capacity, take all practicable steps to help her decide, an unwise decision is not incapacity, act in her best interests, and choose the option least restrictive of her rights (MCA 2005 s.1)'],
@@ -595,6 +600,16 @@
         ['An advance decision refusing life-sustaining treatment', 'Not applicable unless verified by a statement that it applies even if life is at risk, and made in writing, signed and witnessed (MCA 2005 s.25(5)-(6))'],
         ['An advance decision is not valid if', 'She withdrew it while she had capacity, a later lasting power of attorney covers the same treatment, or she did something clearly inconsistent with it (MCA 2005 s.25(2))'],
         ['An advance decision does not apply when', 'She has capacity at the time, the treatment or circumstances differ from those specified, or there are reasonable grounds to believe unanticipated circumstances would have changed her decision (MCA 2005 s.25(3)-(4))']
+      ],
+      factsLabel: 'Consent: GMC guidance and young people',
+      facts: [
+        ['GMC principle 1', 'All patients have the right to be involved in decisions about their treatment and care, and to be supported to make informed decisions if they are able (GMC seven principles)'],
+        ['GMC principle 4', 'Try to find out what matters to the patient so you can share information about the benefits and harms of the options and reasonable alternatives, including taking no action (GMC seven principles)'],
+        ['GMC principle 5', 'Start from the presumption that all adult patients have capacity; a patient can only be judged to lack capacity to a specific decision at a specific time, and only after assessment in line with legal requirements (GMC seven principles)'],
+        ['Assessing a young person', 'They must understand the nature, purpose and possible consequences of the investigation or treatment and the consequences of not having it, and be able to retain, use and weigh that information and communicate the decision (GMC 0-18 years, para 24)'],
+        ['Age and capacity', 'At 16 a young person can be presumed to have capacity; under 16 they may have capacity depending on their maturity and ability to understand what is involved (GMC 0-18 years, para 25)'],
+        ['Complexity matters', 'Capacity to consent to straightforward, relatively risk-free treatment does not necessarily mean capacity to consent to complex treatment with high risks or serious consequences (GMC 0-18 years, para 26)'],
+        ['A competent young person refuses treatment', 'Parents cannot override the competent consent of a young person to treatment that is in their best interests; in England, Wales and Northern Ireland the law on overriding a competent refusal is complex, so seek legal advice (GMC 0-18 years, paras 31-32)']
       ]
     }
   };
@@ -1230,8 +1245,8 @@
       ]
     },
     'Ethics consent & governance': {
-      root: 'Mental Capacity Act 2005',
-      sub: 'England and Wales',
+      root: 'Consent and capacity',
+      sub: 'MCA 2005 · GMC 2020 · GMC 0-18 years',
       ref: 'MCA 2005',
       branches: [
         { t: 'Five principles', d: 'Presume capacity, help her decide, unwise is not incapable, best interests, least restrictive option', r: 's.1' },
@@ -1241,7 +1256,9 @@
         { t: 'Life-sustaining treatment', d: 'No decision motivated by a desire to bring about death', r: 's.4(5)' },
         { t: 'Advance decision', d: 'Made at 18 or over, with capacity; can be withdrawn or altered at any time', r: 's.24' },
         { t: 'Validity and applicability', d: 'Withdrawn, superseded by an LPA, inconsistent acts, capacity at the time, changed circumstances', r: 's.25' },
-        { t: 'Refusing life-sustaining treatment', d: 'Needs an explicit statement plus writing, signature and witness', r: 's.25(5)-(6)' }
+        { t: 'Refusing life-sustaining treatment', d: 'Needs an explicit statement plus writing, signature and witness', r: 's.25(5)-(6)' },
+        { t: 'GMC principles', d: 'Involve the patient, meaningful dialogue, find out what matters, presume adult capacity, overall benefit', r: 'GMC 2020' },
+        { t: 'Young people', d: '16 presumed competent; under 16 by maturity; complex decisions need more; a competent refusal cannot be overridden by parents', r: 'GMC 0-18' }
       ]
     }
   };
