@@ -723,6 +723,38 @@
         ['Levofloxacin', '500 mg once daily for 14 days, a more convenient alternative to ofloxacin (BASHH PID 2019)'],
         ['Why metronidazole is included', 'To improve anaerobic cover, which matters more in severe PID (BASHH PID 2019)']
       ]
+    },
+    'Fetal medicine & infections in pregnancy': {
+      source: 'UKHSA Guidance on the investigation, diagnosis and management of viral illness (plus syphilis), or exposure to viral rash illness, in pregnancy (updated August 2024)',
+      topics: ['Fetal medicine & infections in pregnancy'],
+      choices: [
+        ['Suspected parvovirus B19 rash', 'Test parvovirus B19 specific IgM on the first serum taken from the day after the rash appeared (UKHSA viral rash 2024)'],
+        ['Parvovirus IgM detected before 20 weeks', 'Confirm with an alternative assay, such as high levels of B19V DNA or IgG seroconversion on the booking sample (UKHSA)'],
+        ['Confirmed parvovirus B19 infection', 'Seek specialist advice, including the need for serial ultrasound scanning and Doppler assessment to prevent progression to hydrops (UKHSA)'],
+        ['Hydrops fetalis without a rash history', 'Still investigate for parvovirus, and refer to fetal medicine if that has not already happened (UKHSA)']
+      ],
+      traps: [
+        ['Infection in the first 20 weeks', 'Average excess risk of intrauterine death around 9%; hydrops in 3% of cases between 9 and 20 weeks, about half of whom die (UKHSA)'],
+        ['Infection after 20 weeks', 'Rarely associated with hydrops or fetal loss, under 1% (UKHSA)'],
+        ['When fetal consequences appear', 'Usually 3 to 5 weeks after the onset of maternal infection, but they can be later (UKHSA)'],
+        ['A negative IgM taken more than 4 weeks after the rash', 'It excludes infection only in the 4 weeks before collection, so infection cannot be excluded (UKHSA)']
+      ]
+    },
+    'Adolescent gynaecology': {
+      source: 'FSRH CEU Guidance: Contraception for Young People (2019)',
+      topics: ['Adolescent gynaecology'],
+      choices: [
+        ['Under 16 asking for contraception without parental consent in England, Wales or Northern Ireland', 'Follow the Fraser Guidelines as good practice (FSRH young people 2019)'],
+        ['Assessing competence', 'The ability to understand the information, weigh the risks and benefits, and express their own wishes (FSRH young people, Grade C)'],
+        ['When to assess competence', 'At each visit where it is relevant, and document it, for example for under-16s (FSRH young people, Grade C)'],
+        ['Scotland', 'The Age of Legal Capacity (Scotland) Act 1991 applies, and the only criterion is that the child understands the nature and consequence of the treatment (FSRH young people)']
+      ],
+      traps: [
+        ['Assuming incapacity', 'Capacity must not be assumed from age alone or from disability (FSRH young people)'],
+        ['Confidentiality', 'The duty owed to a young person is similar to that owed to an adult, and they should always be told the confidentiality policy including when it may need to be broken (FSRH young people, Grade C)'],
+        ['The Fraser criteria', 'Include that the young person cannot be persuaded to inform their parents, and that their best interests require the advice or treatment (FSRH young people, Box 2)'],
+        ['What competence means', 'Understanding the treatment, its purpose and nature, its benefits, risks and alternatives, the broader consequences, and retaining and weighing the information (FSRH young people, Box 1)']
+      ]
     }
   };
 
@@ -1470,6 +1502,35 @@
         { t: 'IUD', d: 'Risk of PID only in the 4 to 6 weeks after insertion', r: 'risk' },
         { t: 'Severe disease', d: 'Pyrexia over 38, tubo-ovarian abscess, pelvic peritonitis', r: 'admission' },
         { t: 'Partners', d: 'Current partners screened; trace contacts within 6 months', r: 'Grades 1D, 2D' }
+      ]
+    },
+    'Fetal medicine & infections in pregnancy': {
+      root: 'Viral rash in pregnancy',
+      sub: 'UKHSA 2024',
+      ref: 'UKHSA',
+      branches: [
+        { t: 'Which viruses', d: 'Parvovirus B19, rubella, measles and chickenpox', r: 'scope' },
+        { t: 'Parvovirus test', d: 'Specific IgM on the first serum from the day after rash onset', r: 'testing' },
+        { t: 'Late sampling', d: 'A negative IgM excludes only the 4 weeks before collection', r: 'testing' },
+        { t: 'Confirm before 20 weeks', d: 'Alternative assay: high B19V DNA or IgG seroconversion', r: 'confirmation' },
+        { t: 'Fetal risk under 20 weeks', d: 'About 9% excess intrauterine death; hydrops in 3% at 9 to 20 weeks', r: 'risk' },
+        { t: 'After 20 weeks', d: 'Hydrops or fetal loss under 1%', r: 'risk' },
+        { t: 'Timing', d: 'Fetal consequences 3 to 5 weeks after maternal infection', r: 'risk' },
+        { t: 'Management', d: 'Specialist advice, serial ultrasound and Doppler; transfusion improves outcome', r: 'management' }
+      ]
+    },
+    'Adolescent gynaecology': {
+      root: 'Contraception for young people',
+      sub: 'FSRH 2019',
+      ref: 'FSRH CEU',
+      branches: [
+        { t: 'Under 16, England and Wales', d: 'Fraser Guidelines as good practice for treatment without parental consent', r: 'consent' },
+        { t: 'Scotland', d: 'Age of Legal Capacity (Scotland) Act 1991: understanding nature and consequence', r: 'consent' },
+        { t: 'Competence', d: 'Understand, weigh risks and benefits, express own wishes', r: 'Grade C' },
+        { t: 'When to assess', d: 'At each relevant visit, and document it', r: 'Grade C' },
+        { t: 'No assumptions', d: 'Never infer incapacity from age alone or disability', r: 'consent' },
+        { t: 'Confidentiality', d: 'Same duty as for an adult; explain the policy and its limits', r: 'Grade C' },
+        { t: 'Fraser criteria', d: 'Cannot be persuaded to involve parents; best interests require treatment', r: 'Box 2' }
       ]
     }
   };
