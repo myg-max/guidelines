@@ -334,6 +334,22 @@
         ['After surgery', 'Offer a 52 mg LNG-IUS or a combined hormonal contraceptive for at least 18&ndash;24 months to prevent recurrence (ESHRE 2022 rec 65)'],
         ['After endometrioma surgery, not trying to conceive', 'Offer long-term hormone treatment to prevent recurrence (ESHRE 2022 rec 66)']
       ]
+    },
+    'PCOS': {
+      source: 'International Evidence-based Guideline for the Assessment and Management of PCOS (2023)',
+      topics: ['PCOS'],
+      choices: [
+        ['Irregular cycles with hyperandrogenism in an adult', 'That combination is enough: ovarian ultrasound is not needed for diagnosis (PCOS 2023 rec 1.4.9)'],
+        ['Defining polycystic ovarian morphology in adults', 'AMH may be used instead of ultrasound, but not both (PCOS 2023 rec 1.5.1, 1.5.5)'],
+        ['Anovulatory infertility with no other infertility factors', 'Letrozole is the first-line pharmacological treatment for ovulation induction (PCOS 2023 rec 5.3.1)'],
+        ['Hirsutism or irregular cycles in a reproductive-age adult', 'Combined oral contraceptive pills can be recommended (PCOS 2023 rec 4.2.1)']
+      ],
+      traps: [
+        ['AMH as a single test', 'Not for diagnosing PCOS, and not yet in adolescents (PCOS 2023 rec 1.5.3&ndash;1.5.4)'],
+        ['Letrozole versus clomiphene', 'Use letrozole rather than clomiphene: better ovulation, pregnancy and live birth rates (PCOS 2023 rec 5.4.5.1)'],
+        ['Biochemical hyperandrogenism while on the pill', 'Hard to assess; if it is essential, withdraw the pill for at least 3 months and cover contraception (PCOS 2023 practice point 1.2.6)'],
+        ['An adolescent with features but not meeting criteria', 'Consider increased risk and reassess at or before full reproductive maturity (PCOS 2023 practice point 1.1.4)']
+      ]
     }
   };
 
@@ -763,6 +779,20 @@
         { t: 'Pain', d: 'NSAIDs, and hormone treatment with CHC, progestogens, GnRH agonists or antagonists', r: 'rec 10, 11' },
         { t: 'Surgery', d: 'Cystectomy rather than drainage for an endometrioma, weighing ovarian reserve', r: 'rec 64' },
         { t: 'Secondary prevention', d: '52 mg LNG-IUS or CHC for 18&ndash;24 months after surgery', r: 'rec 65, 66' }
+      ]
+    },
+    'PCOS': {
+      root: 'Polycystic ovary syndrome',
+      sub: 'International PCOS Guideline 2023',
+      ref: 'PCOS 2023',
+      branches: [
+        { t: 'Diagnosis in adults', d: 'Irregular cycles with hyperandrogenism: ultrasound is not required', r: 'rec 1.4.9' },
+        { t: 'AMH', d: 'Alternative to ultrasound in adults, never both, never a single test, not in adolescents', r: 'rec 1.5.1&ndash;1.5.5' },
+        { t: 'Hyperandrogenism', d: 'History and examination, with a standardised visual scale such as mFG for hirsutism', r: 'rec 1.3.3' },
+        { t: 'Menstrual irregularity and hirsutism', d: 'Combined oral contraceptive pills can be recommended', r: 'rec 4.2.1' },
+        { t: 'Ovulation induction', d: 'Letrozole first line, ahead of clomiphene, when there are no other infertility factors', r: 'rec 5.3.1, 5.4.5.1' },
+        { t: 'Psychological features', d: 'Psychological therapy can be first line for mental health symptoms', r: 'rec 2.8.1' },
+        { t: 'Adolescents', d: 'Features without full criteria mean increased risk, reassessed by reproductive maturity', r: 'PP 1.1.4' }
       ]
     }
   };
