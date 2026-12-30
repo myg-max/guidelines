@@ -282,7 +282,7 @@ var GSCARD={
    "Determine chorionicity at 11+0 to 13+6 weeks: lambda sign (dichorionic), T sign (monochorionic).",
    "Monochorionic diamniotic: scans every 2 weeks from 16 weeks. Dichorionic: scans every 4 weeks from 20 weeks.",
    "Birth: dichorionic 37+0 weeks; monochorionic diamniotic 36+0 weeks; monoamniotic 32+0 to 33+6 by caesarean.",
-   "Screen for TTTS at every monochorionic scan: deepest pool over 8 cm with a non-visible bladder in the donor.",
+   "Screen for TTTS at every monochorionic scan: donor pool under 2 cm with a recipient pool over 8 cm before 20 weeks or over 10 cm after; the donor bladder may be non-visible (stage II).",
    "Aspirin 75–150 mg from 12 weeks if pre-eclampsia risk factors are present; low-dose aspirin for all is not recommended.",
    "Twin-to-twin transfusion with Quintero stage II–IV before 26 weeks: fetoscopic laser ablation."
   ],
@@ -1087,7 +1087,7 @@ var GSCARD={
    "Diagnosis: itching without a rash plus a raised random total bile acid (19 micromol/L or more), after excluding other liver and skin causes.",
    "Severity by peak bile acid: mild 19 to 39, moderate 40 to 99, severe 100 micromol/L or more.",
    "Bile acids of 100 micromol/L or more carry the stillbirth risk that changes timing; counsel on that number.",
-   "Birth timing: severe (100 or more) at 35+0 to 36+0 weeks; moderate 40 to 99 at 38 to 39 weeks; mild under 40 at 38+0 to 39+0 weeks.",
+   "Birth timing: severe (100 or more) consider 35+0 to 36+0 weeks; moderate 40 to 99 consider 38 to 39 weeks; mild 19 to 39 consider birth by 40 weeks or ongoing antenatal care.",
    "Ursodeoxycholic acid is not offered routinely to prevent stillbirth; it may be used for the itch.",
    "Fetal ultrasound and CTG do not predict stillbirth in cholestasis, so surveillance does not substitute for timing of birth.",
    "Confirm resolution after birth with liver function tests and bile acids, and arrange follow-up for persistent abnormality."
