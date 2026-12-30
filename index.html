@@ -27,7 +27,22 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 <link rel="stylesheet" href="gl-recent.css?v=1">
 <link rel="stylesheet" href="gl-ask-local.css?v=1">
 <link rel="stylesheet" href="esc-2025/topic.css?v=2">
-<link rel="stylesheet" href="hysteroscopy/topic.css?v=2">
+<link rel="stylesheet" href="hysteroscopy/topic.css?v=2"><style id="lap-hys-theme">
+/* Laparoscopy and Hysteroscopy: own colour scheme (deep plum), distinct from every other tab. */
+.k-hys,.k-lap{--c:#7A1F5C;--t:#F9E6F1}
+.tab.k-hys{--c:#7A1F5C}
+#list>h3.k-hys,#list>h3.k-lap{color:#7A1F5C}
+.k-hys .esc-actions button,.k-lap .esc-actions button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-actions button[aria-expanded=true],.k-lap .esc-actions button[aria-expanded=true]{background:#F6D8E8;border-color:#A8347B}
+.k-hys .esc-actions svg,.k-lap .esc-actions svg{color:#A8347B}
+.k-hys .esc-panel h4,.k-lap .esc-panel h4{color:#7A1F5C}
+.k-hys .esc-point b,.k-lap .esc-point b{color:#8E2A63}
+.k-hys .esc-sources a,.k-lap .esc-sources a{background:#FDF0F6;color:#6E1B52}
+.k-hys .hys-trap-k,.k-lap .hys-trap-k{color:#7A1F5C}
+.k-hys .esc-cardnav button,.k-lap .esc-cardnav button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-map-btn,.k-lap .esc-map-btn{color:#7A1F5C}
+.k-hys .hys-trap,.k-lap .hys-trap{border-color:#EBC9DC}
+</style>
 
 <style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
 <script>(function(){setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},12000)})()</script>
@@ -170,7 +185,7 @@ body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:
 <script>window.FLOW_SURFACE="guidelines"</script>
 <script src="/guidelines/flow/flow-manifest.js"></script>
 <script src="/guidelines/flow/flow-diags.js"></script>
-<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="esc-2025/data.js?v=1"></script><script src="esc-2025/topic.js?v=kptables2"></script><script src="hysteroscopy/data.js?v=2"></script><script src="hysteroscopy/topic.js?v=3"></script><script src="2-app.js?v=ng257-tog26-1-tog56-cg150-kptables2-tog-oct26-links-bailie-tog-keypoints-revision1-hys1"></script><script src="gl-kp-dedupe.js?v=1"></script>
+<script src="/guidelines/flow/myg-pearls-england-rm.js"></script><script src="5-blue.js?v=qh1"></script><script src="esc-2025/data.js?v=1"></script><script src="esc-2025/topic.js?v=kptables2"></script><script src="hysteroscopy/data.js?v=2"></script><script src="hysteroscopy/topic.js?v=3"></script><script src="lap-data.js?v=1"></script><script src="lap-topic.js?v=1"></script><script src="2-app.js?v=lap1-hys3"></script><script src="gl-lap-buttons.js?v=1"></script><script src="gl-kp-dedupe.js?v=1"></script>
 <script src="/guidelines/flow/myg-flow-charts-england-rm.js?v=ng257-fertility-comparison-fmpearl-df706995ea69-flback2"></script><script src="gl-extras.js?v=7"></script><script src="gl-fav.js?v=arch-history3"></script><script>
 /* staged: linkify archived-note references */
 (function(){
