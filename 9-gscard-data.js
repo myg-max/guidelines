@@ -985,5 +985,221 @@ var GSCARD={
    "a-70-year-old-has-a-slowly-enlarging-eczematous-red-white-vulval": "Paget disease of the vulva",
    "under-nice-ng12-which-vulval-findings-require-a-suspected-cancer": "the NG12 referral criteria"
   }
+ },
+ "Subfertility & assisted reproduction": {
+  "gl": "NICE CG156; RCOG GTG 5; EAU male infertility; HFEA",
+  "b": [
+   "Investigations: semen analysis, mid-luteal progesterone, tubal assessment; laparoscopy and dye when there is a history of PID or endometriosis.",
+   "IVF after 2 years of unexplained infertility; earlier if the woman is 36 or over.",
+   "Elective single embryo transfer to cut the multiple pregnancy rate, which is the main risk of assisted conception.",
+   "OHSS: abdominal distension, ascites and haemoconcentration after stimulation - admit, fluid balance, LMWH, and consider cabergoline.",
+   "A GnRH antagonist protocol with a GnRH agonist trigger cuts OHSS risk.",
+   "Severe male factor: karyotype and Y-chromosome microdeletion testing before ICSI; obstructive azoospermia after vasectomy can have surgical sperm retrieval with ICSI.",
+   "Premature ovarian insufficiency: IVF with donor eggs; spontaneous conception remains possible, so contraception is still needed if pregnancy is not wanted.",
+   "Do not routinely offer IUI, stimulated or unstimulated, for unexplained or mild male infertility.",
+   "Hydrosalpinx before IVF: laparoscopic salpingectomy or proximal tubal occlusion improves outcome.",
+   "PGT-A is rated red by the HFEA for routine use. Screen for HIV, hepatitis B and C before treatment; BMI 19 to 30, stop smoking."
+  ],
+  "q": {
+   "a-couple-has-unexplained-infertility-all-investigations-are-norm": "when IVF is offered for unexplained infertility",
+   "why-does-nice-recommend-elective-single-embryo-transfer-in-suita": "why single embryo transfer is recommended",
+   "per-rcog-gtg-5-a-woman-undergoing-ivf-develops-abdominal-distens": "recognising and managing severe OHSS",
+   "which-protocol-change-most-reduces-the-risk-of-ovarian-hyperstim": "the protocol that reduces OHSS",
+   "per-the-eau-male-infertility-guidelines-a-man-has-obstructive-az": "options in obstructive azoospermia",
+   "per-the-eau-male-infertility-guidelines-before-icsi-for-severe-m": "genetic testing before ICSI for severe male factor",
+   "a-woman-with-premature-ovarian-insufficiency-wishes-to-conceive-": "conception options in premature ovarian insufficiency",
+   "what-does-nice-cg156-recommend-about-intrauterine-insemination-i": "whether IUI should be offered",
+   "a-woman-with-hypothalamic-who-group-1-anovulation-wishes-to-conc": "ovulation induction in hypothalamic anovulation",
+   "per-nice-cg156-a-couple-is-investigated-for-subfertility-the-wom": "when laparoscopy and dye is the tubal test",
+   "a-woman-with-a-hydrosalpinx-visible-on-ultrasound-is-about-to-st": "managing a hydrosalpinx before IVF",
+   "what-is-the-role-of-preimplantation-genetic-testing-for-aneuploi": "the evidence for PGT-A",
+   "a-39-year-old-woman-asks-about-her-chance-of-live-birth-with-ivf": "the main determinant of IVF success",
+   "before-starting-fertility-treatment-which-infection-screening-do": "infection screening before treatment",
+   "a-woman-with-pcos-is-having-ovulation-induction-with-letrozole-w": "monitoring letrozole ovulation induction",
+   "a-couple-has-had-14-months-of-subfertility-semen-analysis-shows-": "preconception lifestyle advice",
+   "a-34-year-old-with-bilateral-tubal-occlusion-had-no-fertilisatio": "ICSI after failed fertilisation with tubal disease",
+   "a-couple-want-to-conceive-without-assisted-treatment-the-male-pa": "treating a palpable varicocele"
+  }
+ },
+ "Recurrent miscarriage & APS": {
+  "gl": "RCOG GTG 17; Sydney classification for APS",
+  "b": [
+   "Recurrent miscarriage is three or more consecutive losses; investigate after three, and consider earlier referral for anxiety.",
+   "Antiphospholipid syndrome: lupus anticoagulant, anticardiolipin or anti-beta-2 glycoprotein I antibodies, on two occasions at least 12 weeks apart.",
+   "APS with recurrent miscarriage: aspirin plus heparin from a positive pregnancy test.",
+   "Inherited thrombophilia testing only after a second-trimester loss; not for recurrent first-trimester loss.",
+   "Array testing of pregnancy tissue after the third loss; a balanced translocation needs clinical genetics referral.",
+   "Unexplained recurrent miscarriage with bleeding: vaginal micronised progesterone 400 mg twice daily.",
+   "Test thyroid function and TPO antibodies; treat overt thyroid disease.",
+   "Do not offer NK cell testing or immunotherapy; septate uterus resection has no proven benefit; smoking, obesity and alcohol are dose-related risks."
+  ],
+  "q": {
+   "what-are-the-laboratory-criteria-for-antiphospholipid-syndrome-s": "the laboratory criteria for antiphospholipid syndrome",
+   "for-which-pattern-of-pregnancy-loss-does-rcog-gtg-17-recommend-o": "when thrombophilia testing is offered",
+   "per-rcog-gtg-17-a-woman-with-recurrent-miscarriage-has-a-balance": "a parental balanced translocation",
+   "what-is-the-role-of-genetic-testing-of-pregnancy-tissue-products": "testing pregnancy tissue",
+   "a-woman-with-unexplained-recurrent-first-trimester-miscarriage-a": "progesterone for unexplained recurrent miscarriage",
+   "per-rcog-gtg-17-a-woman-with-antiphospholipid-syndrome-and-previ": "antenatal surveillance in APS",
+   "which-investigation-for-recurrent-miscarriage-is-not-recommended": "the test that is not recommended",
+   "a-woman-with-recurrent-miscarriage-is-found-to-have-a-septate-ut": "septate uterus and evidence",
+   "what-thyroid-related-testing-does-gtg-17-recommend-in-recurrent-": "thyroid testing",
+   "a-woman-has-had-two-consecutive-first-trimester-miscarriages-and": "when to refer after miscarriage",
+   "per-rcog-gtg-17-and-37a-a-woman-with-obstetric-antiphospholipid-": "long-term anticoagulation in APS",
+   "which-lifestyle-factor-has-a-dose-dependent-association-with-mis": "the lifestyle factor with a dose-response",
+   "a-woman-with-two-previous-first-trimester-miscarriages-tests-pos": "treating APS after two losses",
+   "a-couple-with-three-unexplained-consecutive-miscarriages-normal-": "why aspirin and heparin are not given for unexplained loss"
+  }
+ },
+ "Ethics, consent & governance": {
+  "gl": "Montgomery v Lanarkshire; Mental Capacity Act 2005; GMC; Abortion Act 1967; PSIRF",
+  "b": [
+   "Consent after Montgomery: disclose the material risks and alternatives a reasonable person in her position would want to know, and document the discussion.",
+   "Mental Capacity Act 2005: capacity is presumed; an unwise decision is not evidence of incapacity; best interests apply only when capacity is absent.",
+   "A valid, applicable advance decision refusing treatment binds the team, even when the treatment is life-saving (for example blood products).",
+   "Statutory duty of candour: tell the patient as soon as reasonably practicable, apologise, document and follow up in writing.",
+   "FGM in a girl under 18: regulated professionals must report known cases to the police (Serious Crime Act 2015). In an adult, follow safeguarding, not mandatory police reporting.",
+   "Abortion Act 1967: two registered medical practitioners certify the ground, except in an emergency.",
+   "Sterilisation needs the woman's consent alone; a husband's objection carries no legal weight.",
+   "Confidentiality can be broken in the public interest for a serious crime or an imminent risk of serious harm.",
+   "Audit measures practice against a standard; research needs a research ethics committee. Report incidents through the local system under PSIRF, with candour and a review.",
+   "Fraser competence: a young person who understands the advice can receive confidential contraception."
+  ],
+  "q": {
+   "what-standard-of-risk-disclosure-does-uk-law-require-after-the-s": "the Montgomery standard of disclosure",
+   "per-the-mca-2005-code-of-practice-under-the-mental-capacity-act-": "the presumption of capacity",
+   "a-competent-adult-jehovah-s-witness-with-placenta-accreta-signs-": "an advance decision refusing blood",
+   "per-cqc-regulation-20-duty-of-candour-what-does-the-statutory-du": "what duty of candour requires",
+   "per-the-serious-crime-act-2015-and-home-office-fgm-guidance-a-mi": "mandatory FGM reporting",
+   "under-the-abortion-act-1967-as-amended-what-are-the-certificatio": "certification under the Abortion Act",
+   "per-gmc-consent-guidance-a-woman-requests-sterilisation-her-husb": "whose consent sterilisation needs",
+   "a-patient-tells-her-consultant-she-has-been-carrying-a-knife-and": "when confidentiality gives way",
+   "per-hqip-guidance-what-distinguishes-clinical-audit-from-researc": "audit versus research",
+   "per-nhs-england-psirf-a-serious-incident-occurs-on-the-labour-wa": "the response to a serious incident",
+   "a-15-year-old-asks-for-the-contraceptive-pill-and-does-not-want-": "Fraser competence",
+   "a-competent-25-year-old-refuses-a-recommended-caesarean-birth-he": "a capacitous refusal that the family disputes"
+  }
+ },
+ "Obstetric cholestasis": {
+  "gl": "RCOG Green-top Guideline 43 (2022) — Obstetric cholestasis",
+  "b": [
+   "Diagnosis: itching without a rash plus a raised random total bile acid (19 micromol/L or more), after excluding other liver and skin causes.",
+   "Severity by peak bile acid: mild 19 to 39, moderate 40 to 99, severe 100 micromol/L or more.",
+   "Bile acids of 100 micromol/L or more carry the stillbirth risk that changes timing; counsel on that number.",
+   "Birth timing: severe (100 or more) at 35+0 to 36+0 weeks; moderate 40 to 99 at 38 to 39 weeks; mild under 40 at 38+0 to 39+0 weeks.",
+   "Ursodeoxycholic acid is not offered routinely to prevent stillbirth; it may be used for the itch.",
+   "Fetal ultrasound and CTG do not predict stillbirth in cholestasis, so surveillance does not substitute for timing of birth.",
+   "Confirm resolution after birth with liver function tests and bile acids, and arrange follow-up for persistent abnormality."
+  ],
+  "q": {
+   "a-woman-at-34-weeks-has-generalised-itching-worse-on-her-palms-a": "the diagnostic test and threshold",
+   "how-does-rcog-gtg-43-2022-grade-the-severity-of-intrahepatic-cho": "grading severity by bile acids",
+   "counselling-a-woman-with-isolated-icp-and-a-singleton-pregnancy-": "the bile acid level that drives counselling",
+   "a-woman-with-moderate-icp-peak-bile-acids-55-micromol-l-and-no-o": "birth timing in moderate disease",
+   "a-woman-at-33-weeks-has-severe-icp-with-peak-bile-acids-of-145-m": "birth timing in severe disease",
+   "a-woman-with-icp-asks-for-ursodeoxycholic-acid-udca-to-protect-h": "what ursodeoxycholic acid does",
+   "which-statement-about-surveillance-and-postnatal-confirmation-in": "the limits of fetal monitoring in cholestasis",
+   "a-woman-at-34-weeks-with-itching-has-peak-serum-bile-acids-of-11": "the same timing question at 112 micromol/L",
+   "a-woman-with-a-singleton-pregnancy-has-isolated-intrahepatic-cho": "birth timing in mild disease"
+  }
+ },
+ "Breech presentation & ECV": {
+  "gl": "RCOG Green-top Guidelines 20a and 20b — Breech presentation",
+  "b": [
+   "ECV at term: from 37+0 weeks, and from 36+0 weeks in nulliparous women.",
+   "Success is about 50% in nulliparous women and higher in multiparous women; tocolysis with a betamimetic improves it.",
+   "After ECV in an RhD-negative woman: Kleihauer test and anti-D.",
+   "Planned caesarean carries a perinatal mortality of about 0.5 per 1,000; vaginal breech birth carries a small additional risk.",
+   "Vaginal breech birth is not offered with a footling presentation, an estimated weight above 3.8 kg, or a hyperextended neck.",
+   "Induction is not usually recommended in a planned vaginal breech birth; labour should progress normally, with an experienced clinician present."
+  ],
+  "q": {
+   "a-nulliparous-woman-has-a-breech-presentation-at-36-2-weeks-what": "ECV success rates",
+   "from-what-gestation-is-ecv-routinely-offered-for-a-breech-presen": "when ECV is offered",
+   "which-adjunct-is-recommended-to-improve-the-success-rate-of-ecv": "tocolysis to improve ECV success",
+   "a-woman-who-is-rhd-negative-and-non-sensitised-has-just-had-an-e": "anti-D after ECV",
+   "when-counselling-about-mode-of-birth-for-a-term-breech-baby-what": "perinatal mortality with planned caesarean",
+   "a-woman-with-a-term-breech-wants-a-planned-vaginal-breech-birth-": "what rules out a vaginal breech birth",
+   "per-rcog-gtg-20b-what-counselling-is-correct-about-labour-in-a-p": "induction and progress in planned vaginal breech birth"
+  }
+ },
+ "Twin pregnancy": {
+  "gl": "NICE NG137; RCOG GTG 51",
+  "b": [
+   "Monoamniotic twins: planned caesarean at 32+0 to 33+6 weeks, with admission and close surveillance beforehand.",
+   "Dichorionic twins who decline planned birth: weekly specialist review with ultrasound, and delivery if complications appear.",
+   "Chorionicity at 11+0 to 13+6 decides the whole surveillance plan; monochorionic twins are scanned every 2 weeks."
+  ],
+  "q": {
+   "a-woman-has-an-uncomplicated-monochorionic-monoamniotic-twin-pre": "birth timing in monoamniotic twins",
+   "a-woman-with-an-uncomplicated-dichorionic-twin-pregnancy-decline": "surveillance when planned birth is declined"
+  }
+ },
+ "OASI & perineal trauma": {
+  "gl": "RCOG Green-top Guideline 29 — Third- and fourth-degree perineal tears",
+  "b": [
+   "Classification: 3a is under 50% of the external sphincter, 3b over 50%, 3c involves the internal sphincter; fourth degree involves the anal epithelium.",
+   "Repair in theatre by a trained operator, under regional or general anaesthesia, with good light and assistance.",
+   "Full-thickness external sphincter: end-to-end or overlap; internal sphincter: separate interrupted sutures.",
+   "After repair: broad-spectrum antibiotics, laxatives, physiotherapy, and follow-up in a perineal clinic.",
+   "Mediolateral episiotomy at 60 degrees from the midline when indicated reduces OASI risk.",
+   "About 60 to 80% of women are asymptomatic at 12 months after repair; endoanal ultrasound and counselling for future birth."
+  ],
+  "q": {
+   "after-a-vaginal-birth-examination-shows-a-perineal-tear-involvin": "classifying a tear by sphincter involvement",
+   "where-and-how-should-an-obstetric-anal-sphincter-injury-oasi-be-": "where and how the repair is done",
+   "which-repair-technique-for-oasi-is-correct": "the suture technique",
+   "what-postoperative-management-is-recommended-after-oasi-repair": "postoperative care after OASI repair",
+   "which-intrapartum-measures-reduce-the-risk-of-oasi": "the intrapartum measures that reduce OASI",
+   "per-rcog-gtg-29-what-should-women-be-told-about-prognosis-after-": "the prognosis to quote at 12 months"
+  }
+ },
+ "Stillbirth & late IUFD": {
+  "gl": "RCOG Green-top Guideline 55 — Late intrauterine fetal death and stillbirth",
+  "b": [
+   "Absent movements at 37 weeks: real-time ultrasound to confirm the fetal heart, not a handheld Doppler alone.",
+   "Delaying birth after IUFD is reasonable for a well woman who chooses to wait; induce promptly for sepsis, pre-eclampsia, abruption, or membrane rupture.",
+   "If birth is delayed, check clotting studies including fibrinogen twice weekly.",
+   "RhD-negative woman with a late IUFD: urgent Kleihauer test and anti-D.",
+   "Induction after late IUFD: mifepristone followed by a prostaglandin.",
+   "Vaginal birth is the recommended mode for most women after IUFD; caesarean only for obstetric indication."
+  ],
+  "q": {
+   "a-woman-at-37-weeks-reports-absent-fetal-movements-which-is-the-": "confirming fetal death after absent movements",
+   "a-woman-is-diagnosed-with-a-late-iufd-in-which-situation-should-": "when delaying birth is not appropriate",
+   "a-well-woman-with-intact-membranes-chooses-to-delay-induction-fo": "clotting surveillance while waiting",
+   "per-rcog-gtg-55-a-rhd-negative-woman-presents-with-a-late-iufd-w": "anti-D after late IUFD",
+   "what-is-the-recommended-first-line-method-for-inducing-labour-af": "induction after late IUFD",
+   "what-counselling-about-mode-and-timing-of-birth-is-correct-after": "counselling on mode of birth"
+  }
+ },
+ "Reduced fetal movements": {
+  "gl": "RCOG Green-top Guideline 57 — Reduced fetal movements",
+  "b": [
+   "Phone contact at 33 weeks: auscultate the fetal heart with a handheld Doppler, and if it is not heard, arrange urgent ultrasound.",
+   "Confirmed reduced movements at 34 weeks: CTG for at least 20 minutes, with ultrasound for growth, liquor and umbilical artery Doppler.",
+   "There is insufficient evidence for formal movement counting; women should be told to be aware of their baby's pattern and to report reduced movements.",
+   "No movements felt at 24+3 weeks: refer to specialist fetal medicine.",
+   "Never reassure on a handheld Doppler alone, and never delay assessment to the next day."
+  ],
+  "q": {
+   "per-rcog-gtg-57-a-woman-at-33-weeks-telephones-reporting-reduced": "the first step on the phone at 33 weeks",
+   "a-woman-at-34-weeks-has-confirmed-reduced-fetal-movements-and-th": "assessment of confirmed reduced movements",
+   "per-rcog-gtg-57-what-should-women-be-advised-about-routine-forma": "what to advise about formal counting",
+   "a-woman-at-24-3-weeks-says-she-has-never-felt-any-fetal-movement": "movements never felt at 24 weeks"
+  }
+ },
+ "Maternal collapse & AFE": {
+  "gl": "RCOG Green-top Guideline 56 — Maternal collapse in pregnancy and the puerperium",
+  "b": [
+   "Cardiac arrest in later pregnancy: manual left uterine displacement, or a left lateral tilt, to relieve aortocaval compression.",
+   "Perimortem caesarean by 4 minutes and delivery by 5 minutes, at the site of collapse, if there is no response to CPR.",
+   "Amniotic fluid embolism is a clinical diagnosis: sudden hypoxia, hypotension, then coagulopathy, with supportive treatment and early critical care.",
+   "Reversible causes to work through: haemorrhage, thromboembolism, cardiac disease, sepsis, eclampsia, drugs and local anaesthetic toxicity (intralipid), and magnesium toxicity (calcium gluconate)."
+  ],
+  "q": {
+   "a-woman-at-30-weeks-has-a-cardiac-arrest-and-cpr-is-underway-how": "aortocaval compression during CPR",
+   "thirty-minutes-after-a-vaginal-birth-a-woman-becomes-abruptly-br": "recognising amniotic fluid embolism",
+   "per-rcog-gtg-56-which-set-correctly-lists-important-reversible-c": "the reversible causes to work through"
+  }
  }
 };
