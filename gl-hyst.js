@@ -79,10 +79,11 @@ function fill(){
  for(i=0;i<cards.length;i++){
   var c=cards[i];
   if(c.querySelector('#hysCard'))continue;
+  if(c.classList.contains('k-tog'))continue;
   var isHys=c.classList.contains('k-hys');
   if(!isHys){
    var head=c.querySelector('h1,h2,h3,.title,.card-title');
-   var txt=(head?head.textContent:c.textContent)||'';
+   var txt=(head?head.textContent:'')||'';
    if(txt.toLowerCase().indexOf('hysteroscopy')<0)continue;
    if(txt.toLowerCase().indexOf('laparoscopy')>=0&&txt.toLowerCase().indexOf('hysteroscopy')<0)continue;
   }
