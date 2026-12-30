@@ -19,6 +19,7 @@ var NAME=CFG.name||document.title||'This program';
 var ACCENT=CFG.accent||'#12355B';
 var APK=CFG.apk||'';
 var READY=CFG.ready||'';
+var HIDE=CFG.hideinstall||'';
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var CKEY='myg_upd_v1';
 
@@ -129,6 +130,9 @@ function apiStamp(cb){
 var built=false;
 function build(){
  if(built||document.getElementById('mygShell'))return;
+ if(APK&&HIDE){
+  try{var hs=document.querySelectorAll(HIDE);for(var hi=0;hi<hs.length;hi++)hs[hi].style.display='none'}catch(e){}
+ }
  if(READY){
   var gate=document.querySelector(READY);
   if(!gate)return;
@@ -159,7 +163,7 @@ function build(){
  apiStamp(function(d){take(parseAny(d));dt.textContent='Updated '+fmt(stamp())});
  arm();
 }
-function tick(){try{build()}catch(e){}}
+function tick(){try{build();if(APK&&HIDE){var hs=document.querySelectorAll(HIDE);for(var i=0;i<hs.length;i++){if(hs[i].style.display!=='none')hs[i].style.display='none'}}}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 setInterval(tick,1200);
 if(window.MutationObserver&&document.documentElement){new MutationObserver(function(){if(!built)tick()}).observe(document.documentElement,{childList:true,subtree:true})}
