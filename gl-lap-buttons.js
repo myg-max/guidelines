@@ -7,7 +7,7 @@ function fix(){
  for(var i=0;i<cards.length;i++){
   var card=cards[i];
   var btn=card.querySelector('[data-hys-open="pearl"]');
-  if(btn){var row=btn.parentNode;btn.parentNode.removeChild(btn);if(row)row.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'}
+  if(btn){btn.parentNode.removeChild(btn)}
   var det=card.querySelector('#hys-pearl');
   if(det&&det.parentNode)det.parentNode.removeChild(det);
   var pane=card.querySelector('#hys-gallery .esc-panel');
