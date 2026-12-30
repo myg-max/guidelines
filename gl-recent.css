@@ -12,3 +12,15 @@
 #gl-recent .rc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px 1px}
 #gl-recent .rc-clear{height:24px;min-height:0;padding:0 9px;border-radius:6px;border:1px solid #cfd9e2;background:#fff;color:#12355B;font:700 10.5px system-ui,sans-serif;cursor:pointer}
 #gl-recent .rc-note{font-size:9.5px;color:#7d8d9b}
+
+/* chip colour per guideline type, using the app's own tab palette */
+#gl-recent .rc-row.rc-gtg .rc-code{background:#E2F4EB;color:#1F8A5B}
+#gl-recent .rc-row.rc-nice .rc-code{background:#E4EDFC;color:#2F6FDE}
+#gl-recent .rc-row.rc-tog .rc-code{background:#EFE5F8;color:#8B4FC4}
+#gl-recent .rc-row.rc-sip .rc-code{background:#FCEBD6;color:#D9791A}
+#gl-recent .rc-row.rc-pil .rc-code{background:#FADEE6;color:#D1486E}
+#gl-recent .rc-row.rc-cosrh .rc-code{background:#DDF3F5;color:#0E8F9B}
+#gl-recent .rc-row.rc-consent .rc-code{background:#F7ECD6;color:#A9701B}
+#gl-recent .rc-row.rc-bashh .rc-code{background:#E3E6F8;color:#4B5BC8}
+#gl-recent .rc-row.rc-hys .rc-code,#gl-recent .rc-row.rc-lap .rc-code{background:#F9E6F1;color:#7A1F5C}
+#gl-recent .rc-row.rc-esc .rc-code{background:#EEF1F5;color:#475569}

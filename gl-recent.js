@@ -1,5 +1,5 @@
-/* Recently opened v2: one clean line per item (code + title, no repeats) and a tap
-   opens the topic inside the app instead of leaving for the guideline website. */
+/* Recently opened v3: one clean line per item (code + title, no repeats), each code chip
+   coloured by its guideline type, and a tap opens the topic inside the app. */
 (function(){
 'use strict';
 var list=document.getElementById('list');if(!list||document.getElementById('gl-recent'))return;
@@ -68,7 +68,8 @@ function paint(){
  var box=el('div','rc-list');
  keys.forEach(function(k){
   var c=current[k],L=label(c,k);
-  var row=el('a','rc-row');row.href='#';row.setAttribute('data-k',k);
+  var tab=String(k||'').split('|')[0].toLowerCase();
+  var row=el('a','rc-row'+(tab?' rc-'+tab.replace(/[^a-z0-9]/g,''):''));row.href='#';row.setAttribute('data-k',k);
   if(L.code)row.append(el('span','rc-code',L.code));
   row.append(el('span','rc-t',L.title));
   row.append(el('span','rc-x','\u203A'));
