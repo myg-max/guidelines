@@ -48,6 +48,8 @@ var BY={};
 /* Library entries filed under a code that is not their own guideline. The chart stays in the
    Flow Charts library; it is just not offered as this topic's algorithm. */
 var DROP={'73':{'ifh-caesarean':1},'56':{'cmv-confirmed-fetal':1},'66':{'rrso-hrt':1}};
+/* Charts that are not an algorithm for any topic: a recognition card whose file is missing. */
+var DROPANY={'term-breech-recognition':1};
 /* A topic's own chart is already on the card as its Clinical Pearl picture, so the Algorithms
    button only appears when we have a chart that is NOT that same picture. */
 function stem(u){
@@ -62,7 +64,7 @@ function ownCharts(m,c){
   var b=c.querySelector('.r .b'),d=DROP[key(b?b.textContent:'')]||{},out=[];
   for(i=0;i<m.length;i++){
     var x=m[i];
-    if(d[x.slug]||have[stem(x.src)]||have[x.slug])continue;
+    if(d[x.slug]||DROPANY[x.slug]||have[stem(x.src)]||have[x.slug])continue;
     out.push(x);
   }
   return out;
