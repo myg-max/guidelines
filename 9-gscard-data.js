@@ -448,7 +448,8 @@ var GSCARD={
    "per-the-2023-international-pcos-guideline-what-are-the-rotterdam": "the Rotterdam criteria",
    "what-is-now-the-first-line-pharmacological-agent-for-ovulation-i": "first-line ovulation induction",
    "what-metabolic-screening-does-rcog-the-international-guideline-r": "metabolic screening",
-   "per-the-2023-international-pcos-guideline-a-woman-with-pcos-has-": "adding an anti-androgen for hirsutism",
+   "per-the-2023-international-pcos-guideline-a-woman-with-pcos-has-": "endometrial protection with prolonged amenorrhoea",
+   "per-the-2023-international-pcos-guideline-a-woman-with-pcos-has--2": "adding an anti-androgen for hirsutism",
    "what-degree-of-weight-loss-is-associated-with-improved-ovulation": "how much weight loss matters",
    "a-16-year-old-has-irregular-periods-2-5-years-after-menarche-and": "diagnosing PCOS in an adolescent",
    "per-the-2023-international-pcos-guideline-which-associated-condi": "the associated conditions to ask about",
@@ -913,10 +914,11 @@ var GSCARD={
    "Stop after about 20 minutes without response, once the team agrees and the parents have been involved."
   ],
   "q": {
-   "per-resuscitation-council-uk-newborn-life-support-a-term-baby-is": "meconium with a vigorous baby",
+   "per-resuscitation-council-uk-newborn-life-support-a-term-baby-is": "the first breathing support in a floppy term baby",
    "after-effective-inflation-breaths-and-ventilation-breaths-a-newb": "the compression ratio when the heart rate stays low",
    "per-resuscitation-council-uk-newborn-life-support-during-newborn": "the adrenaline dose and route",
    "a-baby-is-born-at-29-weeks-breathing-with-a-heart-rate-of-130-mo": "delayed cord clamping when the baby is well",
+   "per-resuscitation-council-uk-newborn-life-support-a-term-baby-is-2": "meconium with a vigorous baby",
    "per-resuscitation-council-uk-newborn-life-support-a-preterm-baby": "thermal care in the preterm",
    "per-resuscitation-council-uk-newborn-life-support-what-oxygen-sa": "saturation targets after birth",
    "which-method-gives-the-fastest-reliable-assessment-of-a-newborn-": "the fastest way to assess heart rate",
@@ -1200,6 +1202,214 @@ var GSCARD={
    "a-woman-at-30-weeks-has-a-cardiac-arrest-and-cpr-is-underway-how": "aortocaval compression during CPR",
    "thirty-minutes-after-a-vaginal-birth-a-woman-becomes-abruptly-br": "recognising amniotic fluid embolism",
    "per-rcog-gtg-56-which-set-correctly-lists-important-reversible-c": "the reversible causes to work through"
+  }
+ },
+ "Termination of pregnancy": {
+  "gl": "NICE NG140 (2022) and NG1 — Abortion care",
+  "b": [
+   "Early medical abortion: mifepristone 200 mg orally, then misoprostol 800 micrograms 24 to 48 hours later.",
+   "Later medical abortion (15 weeks): misoprostol 800 micrograms vaginally 36 to 48 hours after mifepristone.",
+   "Misoprostol doses fall at later gestations because the uterus becomes more sensitive.",
+   "RhD-negative women: NG140 sets out which abortions need anti-D; surgical abortion is the clear indication.",
+   "Offer antibiotic prophylaxis for surgical abortion.",
+   "Surgical abortion at 12 weeks: misoprostol 400 micrograms sublingually to prime the cervix before aspiration."
+  ],
+  "q": {
+   "a-woman-at-8-2-weeks-opts-for-a-medical-abortion-what-regimen-do": "the early medical regimen",
+   "per-nice-ng140-a-woman-at-15-weeks-is-having-a-medical-abortion-": "misoprostol dosing at 15 weeks",
+   "per-nice-ng140-why-are-the-recommended-misoprostol-doses-for-med": "why later gestations need smaller doses",
+   "which-women-having-an-abortion-need-anti-d-prophylaxis-under-nic": "who needs anti-D",
+   "what-antibiotic-prophylaxis-does-nice-ng140-recommend-around-abo": "antibiotic prophylaxis",
+   "a-woman-at-12-weeks-is-booked-for-surgical-abortion-vacuum-aspir": "cervical priming before surgical abortion"
+  }
+ },
+ "Adolescent gynaecology": {
+  "gl": "BritSPAG; NICE; RCOG",
+  "b": [
+   "Cyclical pain with no bleeding and a bulging bluish membrane: imperforate hymen with haematocolpos, treated by hymenotomy.",
+   "Primary amenorrhoea with normal breasts and no uterus: MRKH; ovaries are normal, so no hormone replacement is needed.",
+   "Short stature, webbed neck and streak gonads: Turner syndrome (45X), needing oestrogen and growth hormone.",
+   "Precocious puberty is secondary sexual characteristics before 8; delayed puberty is no breast development by 13 or no periods by 15 to 16.",
+   "Labial adhesions in a young girl usually resolve: reassure, and use topical oestrogen only if symptomatic.",
+   "Heavy periods since menarche with a family history: test for a bleeding disorder (von Willebrand disease)."
+  ],
+  "q": {
+   "a-15-year-old-has-never-menstruated-but-has-cyclical-monthly-low": "cyclical pain with an imperforate hymen",
+   "a-16-year-old-presents-with-primary-amenorrhoea-she-has-normal-b": "MRKH and normal ovaries",
+   "a-15-year-old-with-primary-amenorrhoea-is-of-short-stature-with-": "Turner syndrome",
+   "which-definitions-of-abnormal-pubertal-timing-in-girls-are-corre": "defining precocious and delayed puberty",
+   "per-the-britspag-patient-leaflet-a-3-year-old-girl-is-found-to-h": "labial adhesions in a toddler",
+   "a-14-year-old-has-had-heavy-menstrual-bleeding-since-her-menarch": "bleeding disorder in heavy periods since menarche"
+  }
+ },
+ "Anaemia in pregnancy": {
+  "gl": "BSH 2019 — UK guidelines on the management of iron deficiency anaemia in pregnancy; NICE",
+  "b": [
+   "Anaemia: Hb below 110 g/L in the first trimester, below 105 g/L later, and below 100 g/L postpartum.",
+   "Microcytosis at 24 weeks: a trial of oral iron with a repeat count, before assuming thalassaemia.",
+   "BSH: 40 to 80 mg elemental iron daily, or on alternate days, which improves absorption.",
+   "Intravenous iron from the second trimester when oral iron is not tolerated or not working.",
+   "Near birth with Hb below 100 g/L: individualised plan, treat the deficiency and consider transfusion.",
+   "Check ferritin before assuming iron deficiency: a normal or high ferritin with microcytosis needs another explanation."
+  ],
+  "q": {
+   "which-haemoglobin-thresholds-define-anaemia-in-pregnancy-and-the": "the haemoglobin thresholds",
+   "a-woman-at-24-weeks-has-hb-103-g-l-with-microcytosis-what-is-the": "microcytosis at 24 weeks",
+   "per-bsh-2019-guidance-a-woman-is-confirmed-to-have-iron-deficien": "the BSH iron dose",
+   "per-bsh-2019-guidance-when-should-a-pregnant-woman-with-iron-def": "when intravenous iron is used",
+   "per-bsh-2019-what-birth-planning-do-uk-guidelines-advise-for-a-w": "planning birth with a low haemoglobin",
+   "at-30-weeks-a-woman-has-hb-92-g-l-mcv-71-and-ferritin-8-microgra": "the same iron decision at 30 weeks"
+  }
+ },
+ "Hyperemesis gravidarum": {
+  "gl": "RCOG Green-top Guideline 69 — Nausea and vomiting of pregnancy and hyperemesis gravidarum",
+  "b": [
+   "First-line pharmacological treatment: doxylamine with pyridoxine.",
+   "Ketonuria does not measure dehydration severity; assess with clinical signs, electrolytes and weight.",
+   "Second-line antiemetics (for example promethazine) carry a very small risk and are used when first-line fails.",
+   "Metoclopramide: extrapyramidal effects, so second-line, given by slow intravenous bolus over at least 3 minutes, and for no more than 5 days.",
+   "Refractory hyperemesis: intravenous hydrocortisone 100 mg twice daily.",
+   "Give thiamine before dextrose-containing fluids to prevent Wernicke encephalopathy."
+  ],
+  "q": {
+   "a-woman-at-8-weeks-has-nausea-and-vomiting-of-pregnancy-needing-": "first-line drug treatment",
+   "a-woman-admitted-with-vomiting-has-3-ketonuria-how-should-this-r": "what ketonuria does and does not mean",
+   "per-rcog-gtg-69-a-woman-s-nvp-has-not-responded-to-first-line-an": "the second-line choice",
+   "what-caution-applies-when-metoclopramide-is-used-for-nvp-hg": "the caution with metoclopramide",
+   "a-woman-has-refractory-hyperemesis-gravidarum-despite-iv-fluids-": "steroids for refractory disease"
+  }
+ },
+ "Obesity in pregnancy": {
+  "gl": "RCOG Green-top Guideline 72 — Management of women with obesity in pregnancy; NICE",
+  "b": [
+   "BMI 30 or more planning pregnancy: folic acid 5 mg daily, starting at least 1 month before conception.",
+   "BMI 40 or more: antenatal anaesthetic consultation, and birth planned in a consultant-led obstetric unit.",
+   "Serial growth scans because symphysis-fundal height is unreliable in obesity.",
+   "Offer an OGTT at 24 to 28 weeks; assess VTE risk and give weight-based LMWH doses.",
+   "Obesity alone is not an indication for induction of labour.",
+   "Do not advise weight loss dieting during pregnancy; discuss healthy eating and activity instead."
+  ],
+  "q": {
+   "a-woman-with-a-bmi-of-33-is-planning-pregnancy-what-folic-acid-d": "the folic acid dose",
+   "a-pregnant-woman-has-a-bmi-of-41-which-antenatal-referral-is-spe": "the referral at BMI 41",
+   "why-are-serial-ultrasound-growth-assessments-recommended-for-wom": "why growth scans are used",
+   "where-should-a-woman-with-a-bmi-of-40-or-more-be-advised-to-plan": "where birth should be planned at BMI 40 or more",
+   "a-low-risk-woman-with-a-bmi-of-38-reaches-40-2-weeks-with-an-unc": "whether obesity alone justifies induction",
+   "per-rcog-gtg-72-a-woman-with-a-bmi-of-36-books-at-10-weeks-beyon": "the booking package at BMI 36"
+  }
+ },
+ "Postnatal mental health": {
+  "gl": "NICE CG192 — Antenatal and postnatal mental health",
+  "b": [
+   "Baby blues: tearfulness and mood swings from day 3, peaking around days 3 to 5, and settling by about day 10.",
+   "Moderate postnatal depression while breastfeeding: high-intensity psychological therapy first; antidepressants are compatible if needed.",
+   "Ask the Whooley questions at the first contact with primary care, later in pregnancy and postnatally.",
+   "Bipolar I disorder: high risk of postpartum psychosis, so plan pregnancy treatment, monitor closely and involve perinatal psychiatry.",
+   "Postpartum psychosis is an emergency: same-day assessment and mother and baby unit care."
+  ],
+  "q": {
+   "a-woman-is-tearful-irritable-and-anxious-on-day-4-after-birth-bu": "recognising baby blues",
+   "per-nice-cg192-which-description-fits-the-baby-blues-after-birth": "the definition of baby blues",
+   "per-nice-cg192-a-breastfeeding-woman-has-moderate-postnatal-depr": "first-line treatment of moderate postnatal depression while breastfeeding",
+   "at-what-points-should-health-professionals-ask-the-whooley-depre": "when to ask the Whooley questions",
+   "a-woman-with-bipolar-i-disorder-is-12-weeks-pregnant-and-well-on": "planning for bipolar disorder"
+  }
+ },
+ "Menopause": {
+  "gl": "TOG 2026 — Muscle and the menopause",
+  "b": [
+   "Muscle mass and strength fall faster after the menopause; resistance training is the intervention with the best evidence.",
+   "Protein intake of 1.0 to 1.2 g/kg/day for a healthy postmenopausal woman.",
+   "Resistance prescription: 60 to 80% of 1RM, 8 to 12 repetitions, supervised and progressive.",
+   "Transdermal oestrogen may add to the muscle benefit of training, beyond symptom control.",
+   "Screen for sarcopenia and falls risk, and treat vitamin D deficiency."
+  ],
+  "q": {
+   "per-tog-2026-muscle-and-the-menopause-a-sedentary-54-year-old-po": "the intervention for muscle in the menopause",
+   "per-tog-2026-muscle-and-the-menopause-for-a-healthy-postmenopaus": "protein intake",
+   "per-tog-2026-muscle-and-the-menopause-which-resistance-training-": "the resistance-training prescription",
+   "per-tog-2026-muscle-and-the-menopause-which-statement-about-hrt-": "HRT and muscle"
+  }
+ },
+ "Neurovascular disorders": {
+  "gl": "TOG 2026 — Neurovascular disorders in pregnancy",
+  "b": [
+   "PRES in severe pre-eclampsia: bilateral parieto-occipital subcortical oedema, managed by treating the blood pressure and delivering when indicated.",
+   "Reversible cerebral vasoconstriction syndrome: a calcium channel blocker (nimodipine) is used, and triggers are avoided.",
+   "Incidental unruptured aneurysm: conservative management up to about 10 mm, with treatment discussed above that size.",
+   "Arteriovenous malformations are congenital and high-flow; seizures and haemorrhage are the presenting risks.",
+   "Sudden thunderclap headache in pregnancy or the puerperium needs urgent imaging and a specialist opinion."
+  ],
+  "q": {
+   "per-tog-2026-neurovascular-disorders-in-pregnancy-a-woman-with-s": "the imaging finding in PRES",
+   "per-tog-2026-neurovascular-disorders-in-pregnancy-a-woman-with-r": "treating reversible cerebral vasoconstriction",
+   "per-tog-2026-neurovascular-disorders-in-pregnancy-an-incidental-": "managing an unruptured aneurysm",
+   "per-tog-2026-neurovascular-disorders-in-pregnancy-which-statemen": "the nature of arteriovenous malformations"
+  }
+ },
+ "Azoospermia": {
+  "gl": "TOG 2026 — Management of azoospermia",
+  "b": [
+   "Hypogonadotropic hypogonadism is the category that can be treated medically, with gonadotropins, to restore sperm production.",
+   "Non-obstructive azoospermia: microdissection testicular sperm extraction gives the best retrieval rates.",
+   "Hormonal pretreatment before retrieval does not raise retrieval rates.",
+   "Ejaculatory duct obstruction: low volume, acidic pH, fructose negative.",
+   "Low-volume azoospermia: CFTR mutation testing with renal tract imaging for congenital bilateral absence of the vas.",
+   "An AZFc microdeletion can be passed to male offspring, so genetic counselling is needed before ICSI.",
+   "After successful retrieval, the female partner's age and ovarian reserve decide the prognosis.",
+   "A biopsy in non-obstructive azoospermia can still find small foci of spermatogenesis.",
+   "Retrograde ejaculation is post-testicular, an ejaculatory disorder rather than a failure of production."
+  ],
+  "q": {
+   "per-tog-2026-management-of-azoospermia-in-which-category-of-azoo": "the treatable category",
+   "per-tog-2026-management-of-azoospermia-a-man-with-non-obstructiv": "sperm retrieval in non-obstructive azoospermia",
+   "per-tog-2026-management-of-azoospermia-what-does-the-article-con": "what does not improve retrieval",
+   "per-tog-2026-management-of-azoospermia-which-ejaculate-pattern-i": "the ejaculate pattern in ejaculatory duct obstruction",
+   "per-tog-2026-management-of-azoospermia-a-man-with-azoospermia-an": "CFTR testing",
+   "per-tog-2026-management-of-azoospermia-a-man-with-an-azfc-microd": "AZFc deletion and offspring",
+   "per-tog-2026-management-of-azoospermia-after-sperm-have-been-suc": "what determines prognosis after retrieval",
+   "per-tog-2026-management-of-azoospermia-a-biopsy-in-non-obstructi": "biopsy findings in non-obstructive azoospermia",
+   "per-tog-2026-management-of-azoospermia-where-does-the-article-pl": "where retrograde ejaculation sits"
+  }
+ },
+ "Fetal medicine & antenatal diagnosis": {
+  "gl": "NHS FASP; RCOG GTG 8, GTG 13 and GTG 65; ISUOG",
+  "b": [
+   "Combined test: 11+2 to 14+1 weeks with a CRL of 45 to 84 mm; a higher-chance result is 1 in 150 or higher.",
+   "Late bookers: quadruple test from 14+2 to 20+0 weeks.",
+   "CVS from 11 weeks, amniocentesis from 15+0 (earlier amniocentesis causes more loss and more talipes); quoted procedure-related loss about 0.5%.",
+   "NIPT is screening: a high-chance result needs CVS or amniocentesis to confirm.",
+   "Ventriculomegaly: atrial width 10 mm or more; mild 10 to 12, moderate 13 to 15, severe above 15 mm.",
+   "TTTS: refer to a tertiary centre; Quintero stage II to IV before 26 weeks is treated by fetoscopic laser ablation, with amnioreduction if laser is not possible.",
+   "TRAP: occlusion of the acardiac twin's circulation.",
+   "Fetal anaemia: MCA-PSV of 1.5 MoM or more; transfuse with group O, RhD- and K-negative, CMV-negative blood. Anti-K titre is a poor guide because K suppresses erythropoiesis.",
+   "Varicella: fetal varicella syndrome risk is highest at 13 to 20 weeks; chickenpox within 7 days of birth needs VZIG and neonatal monitoring.",
+   "Lower urinary tract obstruction with a keyhole sign and oligohydramnios: vesicoamniotic shunt in selected cases.",
+   "The lambda sign at 11 to 13+6 weeks means dichorionic twins."
+  ],
+  "q": {
+   "per-nhs-fasp-when-is-the-combined-test-for-trisomy-21-18-and-13-": "the combined test window and its CRL limits",
+   "per-nhs-fasp-which-result-is-classed-as-a-higher-chance-after-co": "what counts as a higher-chance result",
+   "a-woman-at-12-2-weeks-has-a-higher-chance-combined-test-result-a": "the diagnostic test available at 12 weeks",
+   "per-rcog-gtg-8-why-is-amniocentesis-not-performed-before-15-0-we": "why amniocentesis waits until 15 weeks",
+   "per-rcog-gtg-8-what-procedure-related-miscarriage-risk-is-quoted": "the quoted procedure-related loss rate",
+   "per-nhs-fasp-a-woman-has-a-high-chance-nipt-result-for-trisomy-2": "confirming a high-chance NIPT result",
+   "a-woman-books-late-at-16-0-weeks-and-the-window-for-the-combined": "screening for the late booker",
+   "an-exomphalos-is-seen-on-the-12-week-scan-why-is-diagnostic-gene": "exomphalos and genetic testing",
+   "a-fetus-with-confirmed-congenital-cytomegalovirus-infection-is-s": "the ultrasound markers of congenital CMV",
+   "per-isuog-cns-guideline-how-is-fetal-ventriculomegaly-defined-an": "defining and grading ventriculomegaly",
+   "monochorionic-diamniotic-twins-at-19-weeks-show-a-deepest-vertic": "managing stage I TTTS",
+   "what-is-the-treatment-of-choice-for-quintero-stage-ii-iv-twin-tw": "the treatment of stage II to IV TTTS",
+   "in-a-monochorionic-pregnancy-complicated-by-twin-reversed-arteri": "managing TRAP",
+   "per-rcog-gtg-65-a-fetus-needs-intrauterine-transfusion-for-red-c": "blood products for intrauterine transfusion",
+   "per-rcog-gtg-65-why-is-anti-k-titre-a-poor-guide-to-fetal-anaemi": "why anti-K titre is unreliable",
+   "a-fetus-develops-hydrops-after-confirmed-maternal-parvovirus-b19": "hydrops after parvovirus",
+   "at-which-gestation-is-the-risk-of-fetal-varicella-syndrome-highe": "the gestational window for fetal varicella syndrome",
+   "per-rcog-gtg-13-a-woman-develops-chickenpox-4-days-before-delive": "chickenpox at term and the newborn",
+   "per-rcog-and-ukhsa-guidance-on-rubella-in-pregnancy-a-non-immune": "rubella risk by gestation",
+   "a-fetus-has-severe-lower-urinary-tract-obstruction-megacystis-ke": "shunting in lower urinary tract obstruction",
+   "in-twin-twin-transfusion-syndrome-at-27-weeks-where-fetoscopic-l": "amnioreduction when laser is not possible",
+   "at-the-11-13-6-week-scan-a-lambda-twin-peak-sign-at-the-base-of-": "the lambda sign"
   }
  }
 };
