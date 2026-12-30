@@ -13,7 +13,7 @@ var EXTRA={
         img:'thyroid-pregnancy-pathway.jpg',root:true,
         note:'RCOG Green-top 76 (2025). From booking to the drug, on one page.'}],
  '21':[{slug:'ectopic-pregnancy-pathway',title:'Ectopic pregnancy: choosing the treatment',
-        img:'ectopic-pregnancy-pathway.png',root:true,
+        img:'gtg21-ectopic.png',root:true,
         note:'RCOG Green-top 21 (2016). From the scan to the decision, on one page.'}]
 };
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h5v5H6zM13 15h5v5h-5zM8.5 9v3.5a2 2 0 002 2h3"/></svg>';
