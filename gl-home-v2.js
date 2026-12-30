@@ -53,6 +53,11 @@ var CSS=[
  '#hvG60Panel .hv-g60btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-left:6px;height:24px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font:700 10.5px system-ui,sans-serif;cursor:pointer}',
  '#hvRefreshTop{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;min-height:0;padding:0;margin-left:6px;border-radius:50%;border:1px solid #8E1F1F;background:#C62828;color:#fff;vertical-align:middle;cursor:pointer;line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.35)}',
  '#hvRefreshTop svg{width:12px;height:12px;display:block}',
+ '#hvExitTop{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;min-height:0;padding:0;margin-left:5px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;vertical-align:middle;cursor:pointer;line-height:0}',
+ '#hvExitTop svg{width:12px;height:12px;display:block}',
+ '#hvTopRight{position:absolute;top:5px;right:10px;display:flex;align-items:center;gap:6px;z-index:3}',
+ '#hvTopRight #hvRefreshTop,#hvTopRight #hvExitTop{margin-left:0}',
+ '#hvExitNote{position:fixed;left:50%;transform:translateX(-50%);top:52px;z-index:9999;background:#12355B;color:#fff;font:600 12px system-ui,sans-serif;padding:9px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.3)}',
  '.hv-wrap{position:relative}'
 ].join('');
 function css(){if(document.getElementById('hvCss'))return;var s=document.createElement('style');s.id='hvCss';s.textContent=CSS;document.head.appendChild(s)}
@@ -195,7 +200,21 @@ function ensure(){
  var rf=el('button','');rf.id='hvRefreshTop';rf.type='button';rf.title='Refresh';rf.setAttribute('aria-label','Refresh');
  rf.innerHTML=IC.refresh;
  rf.addEventListener('click',function(){var r=document.getElementById('refresh');if(r)r.click()});
- if(sub&&sub.parentNode){sub.parentNode.insertBefore(dot,sub.nextSibling);sub.parentNode.insertBefore(rf,dot.nextSibling);}else{header.appendChild(dot);header.appendChild(rf)}
+ var ex=el('button','');ex.id='hvExitTop';ex.type='button';ex.title='Exit';ex.setAttribute('aria-label','Exit');
+ ex.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M7 12h12"/><path d="M15.5 8.5 19 12l-3.5 3.5"/></svg>';
+ ex.addEventListener('click',function(){
+  try{window.close()}catch(e){}
+  setTimeout(function(){
+   if(document.getElementById('hvExitNote'))return;
+   var n=document.createElement('div');n.id='hvExitNote';
+   n.textContent='To leave the app, press Back once more.';
+   document.body.appendChild(n);
+   setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n)},3200);
+  },420);
+ });
+ var tr=document.createElement('div');tr.id='hvTopRight';
+ tr.appendChild(dot);tr.appendChild(rf);tr.appendChild(ex);
+ header.appendChild(tr);
  return header;
 }
 function inAppsMode(){var l=document.getElementById('list');if(!l)return false;var h=l.querySelector('h3');return !!(h&&/More tools by Dr/i.test(h.textContent||''))}
