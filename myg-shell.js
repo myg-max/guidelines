@@ -131,7 +131,10 @@ function build(){
  if(READY){
   var gate=document.querySelector(READY);
   if(!gate)return;
-  if(gate.offsetParent===null&&getComputedStyle(gate).position!=='fixed')return;
+  if(gate.hasAttribute&&gate.hasAttribute('inert'))return;
+  var gs=getComputedStyle(gate);
+  if(gs.display==='none'||gs.visibility==='hidden')return;
+  if(gate.getBoundingClientRect().height<1)return;
  }
  if(!document.body)return;
  css();
