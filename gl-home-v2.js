@@ -50,7 +50,7 @@ var CSS=[
  '#hvG60Panel{padding:4px 2px 0}',
  '#hvG60Panel .hv-g60img{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:9px;background:#fff}',
  '#hvG60Panel .hv-g60row{display:flex;justify-content:flex-end;margin-top:4px}',
- '#hvG60Panel .hv-g60btn{height:24px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font:700 10.5px system-ui,sans-serif;cursor:pointer}',
+ '#hvG60Panel .hv-g60btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-left:6px;height:24px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font:700 10.5px system-ui,sans-serif;cursor:pointer}',
  '#hvRefreshTop{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;min-height:0;padding:0;margin-left:6px;border-radius:50%;border:1px solid #8E1F1F;background:#C62828;color:#fff;vertical-align:middle;cursor:pointer;line-height:0;box-shadow:0 1px 3px rgba(0,0,0,.35)}',
  '#hvRefreshTop svg{width:12px;height:12px;display:block}',
  '.hv-wrap{position:relative}'
@@ -162,9 +162,14 @@ function ensure(){
   if(!src){g60Panel.appendChild(el('div','hv-empty','No card for today yet.'));return}
   var im=document.createElement('img');im.src=src;im.alt=cap;im.className='hv-g60img';
   var row=el('div','hv-g60row');
+  var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
+  var fn='g60-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.png';
+  var sv=document.createElement('a');sv.className='hv-g60btn';sv.textContent='Save';
+  sv.href=src;sv.setAttribute('download',fn);sv.setAttribute('title','Save '+fn);
+  sv.addEventListener('click',function(){sv.setAttribute('download',fn)});
   var full=el('button','hv-g60btn','Open full card');full.type='button';
   full.addEventListener('click',function(){var b=document.querySelector('.g60 .b');if(b)b.click()});
-  row.appendChild(full);
+  row.appendChild(sv);row.appendChild(full);
   g60Panel.appendChild(im);g60Panel.appendChild(row);
  }
  var appT=null;
