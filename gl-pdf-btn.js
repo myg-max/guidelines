@@ -2,7 +2,7 @@
    It opens the folder where we keep the guideline PDFs we publish, view-only in Drive. */
 (function(){
 "use strict";
-var FOLDER='https://drive.google.com/drive/folders/1R267FubteR6iK3EQz4IHb_5M6VSFJWvK';
+var FOLDER='/guidelines/pdfs.html';
 function css(){
   if(document.getElementById('glpdfcss'))return;
   var s=document.createElement('style');s.id='glpdfcss';
@@ -17,7 +17,7 @@ function add(){
     if(r.querySelector('.pdfb'))continue;
     var tools=r.querySelector('.rt-b'),star=r.querySelector('.fv-star');
     var a=document.createElement('a');
-    a.className='pdfb';a.href=FOLDER;a.target='_blank';a.rel='noopener noreferrer';
+    a.className='pdfb';a.href=FOLDER;a.target='_self';
     a.textContent='PDF';a.title='Our PDFs';a.setAttribute('aria-label','Open our PDFs');
     if(tools)r.insertBefore(a,tools);
     else if(star)r.insertBefore(a,star);
