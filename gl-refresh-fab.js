@@ -1,28 +1,28 @@
-/* Compact red Refresh button, placed in the "Add to home screen" strip just left of
-   Install so it adds no extra row. Falls back to the header line if that strip is
-   not on screen. Drives the app's own refresh handler. */
+/* Red Refresh button beside Install in the Add-to-home-screen strip: same size and
+   shape as Install, to its right. Drives the app's own refresh handler. */
 (function(){
 'use strict';
 function make(){
  var b=document.createElement('button');
  b.id='refreshFab';b.type='button';b.setAttribute('aria-label','Refresh the guideline list');
- b.innerHTML='<span aria-hidden="true">\u21bb</span> Refresh';
- b.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #8E1F1F;border-radius:12px;background:#C62828;color:#fff;font:700 10.5px/1 system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:pointer;flex:none;margin:0 6px 0 2px;white-space:nowrap';
- b.addEventListener('click',function(){
-  var real=document.getElementById('refresh');
-  if(real){real.click();b.innerHTML='\u21bb Refreshing\u2026';setTimeout(function(){b.innerHTML='\u21bb Refresh'},4000)}
- });
+ b.textContent='Refresh';
  return b;
 }
+function matchStyle(b,inst){
+ var cs=getComputedStyle(inst);
+ b.style.cssText='margin:0 0 0 8px;padding:'+cs.padding+';border-radius:'+cs.borderRadius+';font:'+cs.fontWeight+' '+cs.fontSize+'/'+cs.lineHeight+' '+cs.fontFamily+';min-height:'+cs.minHeight+';min-width:'+cs.minWidth+';box-sizing:'+cs.boxSizing+';cursor:pointer;flex:none;white-space:nowrap;background:#C62828;border:1px solid #8E1F1F;color:#fff';
+}
 function place(){
- var b=document.getElementById('refreshFab')||make();
  var inst=document.querySelector('.myg-install-action');
- if(inst&&inst.parentNode){if(b.nextElementSibling!==inst||b.parentNode!==inst.parentNode)inst.parentNode.insertBefore(b,inst);return}
- var q=document.getElementById('q');
- if(q&&q.parentNode&&!document.getElementById('refreshrow2')){
-  var wrap=document.createElement('div');wrap.id='refreshrow2';
-  wrap.style.cssText='display:flex;justify-content:flex-end;margin:2px 2px 0';
-  wrap.appendChild(b);q.parentNode.insertBefore(wrap,q);
+ if(!inst||!inst.parentNode)return;
+ var b=document.getElementById('refreshFab')||make();
+ if(b.previousElementSibling!==inst||b.parentNode!==inst.parentNode){
+  inst.parentNode.insertBefore(b,inst.nextSibling);
+  matchStyle(b,inst);
+  if(!b.__wired){b.__wired=1;b.addEventListener('click',function(){
+   var real=document.getElementById('refresh');
+   if(real){real.click();b.textContent='Refreshing\u2026';setTimeout(function(){b.textContent='Refresh'},4000)}
+  })}
  }
 }
 function run(){try{place()}catch(e){}}
