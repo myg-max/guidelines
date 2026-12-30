@@ -32,7 +32,7 @@ var BY={};
 (function(){
   for(var i=0;i<MAN.length;i++){
     var e=MAN[i];var k=key(e.code);if(!k)continue;
-    (BY[k]=BY[k]||[]).push({title:e.title,src:fileOf(e),note:e.source_line||'',slug:e.slug});
+    (BY[k]=BY[k]||[]).push({title:e.title,src:fileOf(e),note:e.source_line||'',slug:e.slug,lib:1});
   }
   for(var c in EXTRA){
     if(!Object.prototype.hasOwnProperty.call(EXTRA,c))continue;
@@ -190,12 +190,17 @@ function apply(){
     var c=cards[i];
     var chip=c.querySelector('.r .b');
     var code=chip?chip.textContent.trim():'';
-    var m=code?BY[key(code)]:null;
+    var m=code?BY[key(code)]:null,byCode=!!(m&&m.length);
     if((!m||!m.length)&&!c.classList.contains('k-pil')){
       var tt=c.querySelector('.r .t');
-      if(tt)m=byTitle(tt.textContent);
+      if(tt){m=byTitle(tt.textContent);byCode=false}
     }
-    if(m&&m.length)m=ownCharts(m,c);
+    /* A chart from the shared library that carries this topic's code IS the card's Clinical Pearl
+       picture, so it is not offered again as an algorithm. */
+    if(m&&m.length){
+      if(byCode)m=m.filter(function(x){return !x.lib});
+      m=ownCharts(m,c);
+    }
     if(!m||!m.length){ if(c.hasAttribute('data-alg')||c.querySelector('.algb'))cleanup(c); continue; }
     var have=c.querySelector('.algb');
     if(have){
