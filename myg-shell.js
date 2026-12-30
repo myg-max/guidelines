@@ -142,20 +142,16 @@ function showExit(){
  d.appendChild(w);d.appendChild(h);d.appendChild(p);d.appendChild(row);
  document.body.appendChild(d);
 }
-var armedHref=null,lastHref=null,lastNav=0;
-function arm(){armedHref=location.href;lastHref=location.href;lastNav=Date.now();try{history.pushState({mygBack:1},'','')}catch(e){}}
-window.addEventListener('hashchange',function(){lastNav=Date.now();lastHref=location.href});
+var armedHref=null,lastHref=null;
+function arm(){armedHref=location.href;lastHref=location.href;try{history.pushState({mygBack:1},'','')}catch(e){}}
+window.addEventListener('hashchange',function(){lastHref=location.href});
 window.addEventListener('popstate',function(){
- var now=Date.now();
  var prev=lastHref;lastHref=location.href;
  if(document.getElementById('mygExit')){try{window.close()}catch(e){}return}
  /* The app moved inside itself (a calculator, a guideline): never treat that as leaving. */
  var h=(location.hash||'').replace('#','');
- var ph=(prev||'').split('#')[1]||'';
- if(h||ph){lastNav=now;return}
- /* The app often unwinds its own history entries in quick succession; that is not a leave either. */
- if(now-lastNav<900){lastNav=now;return}
- lastNav=now;
+ if(h)return;
+ if(prev&&prev!==armedHref&&(prev.split('#')[1]||''))return;
  showExit();
 });
 
