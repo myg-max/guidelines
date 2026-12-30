@@ -56,6 +56,7 @@ var CSS=[
  '.hv-wrap{position:relative}'
 ].join('');
 function css(){if(document.getElementById('hvCss'))return;var s=document.createElement('style');s.id='hvCss';s.textContent=CSS;document.head.appendChild(s)}
+var TOOLS_BTN=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,t,fn){var b=el('button','hv-b '+c,t);b.type='button';b.addEventListener('click',fn);return b}
 function ibtn(c,svg,t,fn){var b=el('button','hv-b '+c);b.type='button';b.innerHTML=svg+'<span>'+t+'</span>';b.addEventListener('click',fn);return b}
@@ -70,6 +71,7 @@ function ensure(){
  if(document.getElementById('hvRowA'))return header;
  css();
  var q=document.getElementById('q');
+ var deep=document.getElementById('deepq');
  var tabs=document.getElementById('tabs');
  var rowA=el('div','hv-row');rowA.id='hvRowA';
  var titlePanel=el('div','hv-panel');titlePanel.id='hvTitlePanel';
@@ -78,7 +80,7 @@ function ensure(){
  var recentPanel=el('div','hv-panel');recentPanel.id='hvRecentPanel';
  var g60Panel=el('div','hv-panel');g60Panel.id='hvG60Panel';
  var PANELS=[titlePanel,deepPanel,appsPanel,recentPanel,g60Panel];
- var tsb=btn('','Title search',function(){if(openPanel(titlePanel,tsb)&&q)setTimeout(function(){q.focus()},30)});
+ var tsb=btn('','Title search',function(){if(deep)deep.checked=false;var o=openPanel(titlePanel,tsb);if(q&&q.value)q.dispatchEvent(new Event('input',{bubbles:true}));if(o&&q)setTimeout(function(){q.focus()},30)});
  var dsb=btn('','Deep search',function(){var o=openPanel(deepPanel,dsb);if(o){if(deep)deep.checked=true;dsb.classList.add('on');if(q&&q.value)deepIn.value=q.value;setTimeout(function(){deepIn.focus()},30)}});
  var asb=btn('','Search along apps',function(){if(openPanel(appsPanel,asb)){setTimeout(function(){appsIn.focus();renderApps()},30)}});
  var rb=btn('','Recently opened',function(){if(openPanel(recentPanel,rb)){var r=document.getElementById('gl-recent');if(r)r.open=true}});
@@ -97,7 +99,18 @@ function ensure(){
  rowB.appendChild(ib);
  var gb=ibtn('green',IC.calendar,'Daily G60 card',function(){if(openPanel(g60Panel,gb))fillG60()});
  rowB.appendChild(gb);
- rowB.appendChild(ibtn('indigo',IC.tools,'More tools',function(){var a=document.getElementById('apBtn');if(a)a.click()}));
+ var toolsBtn=ibtn('indigo',IC.tools,'More tools',function(e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  if(inAppsMode()){exitAppsMode();toolsBtn.classList.remove('on')}
+  else{var a=document.getElementById('apBtn');if(a){a.click();toolsBtn.classList.add('on')}}
+ });
+ rowB.appendChild(toolsBtn);TOOLS_BTN=toolsBtn;
+ document.addEventListener('click',function(e){
+  if(!toolsBtn.classList.contains('on'))return;
+  if(e.target===toolsBtn||toolsBtn.contains(e.target))return;
+  if(e.target.closest&&(e.target.closest('#list')||e.target.closest('#tabs')))return;
+  if(inAppsMode()){exitAppsMode();toolsBtn.classList.remove('on')}
+ },true);
  header.insertBefore(rowA,tabs);
  header.insertBefore(titlePanel,tabs);
  header.insertBefore(deepPanel,tabs);
@@ -185,6 +198,8 @@ function ensure(){
  if(sub&&sub.parentNode){sub.parentNode.insertBefore(dot,sub.nextSibling);sub.parentNode.insertBefore(rf,dot.nextSibling);}else{header.appendChild(dot);header.appendChild(rf)}
  return header;
 }
+function inAppsMode(){var l=document.getElementById('list');if(!l)return false;var h=l.querySelector('h3');return !!(h&&/More tools by Dr/i.test(h.textContent||''))}
+function exitAppsMode(){var t=document.querySelector('#tabs .tab.on:not(.fv-tab)')||document.querySelector('#tabs .tab:not(.fv-tab)');if(t){t.click();return true}return false}
 function maintain(){
  var deepLabel=null,q=document.getElementById('q');
  
@@ -206,6 +221,7 @@ function maintain(){
 
  var dot=document.getElementById('hvDot');
  if(dot){var n=document.getElementById('glnws');var unseen=n&&!/display:\s*none/.test(n.style.display||'');if(!n)dot.style.display='none'}
+ if(TOOLS_BTN&&TOOLS_BTN.classList.contains('on')&&!inAppsMode())TOOLS_BTN.classList.remove('on');
  var ib=document.getElementById('hvRowB')&&document.getElementById('hvRowB').firstChild;
  if(ib&&!document.querySelector('.myg-install-action'))ib.style.display='none';
 }
