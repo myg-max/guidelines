@@ -28,14 +28,23 @@ function css(){
  '#pdfView .vf{padding:8px 12px;color:#9fb6c4;font:600 11px system-ui,sans-serif;text-align:center;flex:none}';
  document.head.appendChild(s);
 }
+var OPENKEY=null;
+function closeView(){
+ var v=document.getElementById('pdfView');
+ if(v&&v.parentNode)v.parentNode.removeChild(v);
+ if(OPENKEY){OPENKEY=null;try{if(history.state&&history.state.pdfView)history.back()}catch(e){}}
+}
 function open(key){
+ if(OPENKEY===key){closeView();return}
  var s=SERIES[key];if(!s)return;
+ OPENKEY=key;
+ try{history.pushState({pdfView:1},'','')}catch(e){}
  var old=document.getElementById('pdfView');if(old)old.parentNode.removeChild(old);
  var v=document.createElement('div');v.id='pdfView';
  var h=document.createElement('div');h.className='vh';
  var t=document.createElement('span');t.textContent=s.title;
  var x=document.createElement('button');x.type='button';x.className='vx';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
- x.addEventListener('click',function(){v.parentNode&&v.parentNode.removeChild(v)});
+ x.addEventListener('click',function(){closeView()});
  h.appendChild(t);h.appendChild(x);
  var b=document.createElement('div');b.className='vb';
  for(var i=1;i<=s.n;i++){
@@ -81,6 +90,10 @@ function add(){
   row.appendChild(b);
  }
 }
+window.addEventListener('popstate',function(){
+ var v=document.getElementById('pdfView');
+ if(v){if(v.parentNode)v.parentNode.removeChild(v);OPENKEY=null;}
+});
 function start(){css();hideBoxes();add();try{new MutationObserver(function(){hideBoxes();add()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
