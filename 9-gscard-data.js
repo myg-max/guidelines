@@ -525,5 +525,65 @@ var GSCARD={
    "a-31-year-old-attends-routine-screening-the-sample-is-high-risk-": "HPV-positive, cytology-negative, first round",
    "a-woman-is-hpv-positive-with-normal-cytology-at-routine-screenin": "the second consecutive HPV-positive result"
   }
+ },
+ "Gynaecological oncology": {
+  "gl": "ESGO/ESTRO/ESP 2023; NICE HTG557; RCOG GTG 58 and BGCS",
+  "b": [
+   "Endometrial cancer: MMR immunohistochemistry on every tumour, then MLH1 methylation testing to separate Lynch syndrome from sporadic loss.",
+   "Molecular groups: POLE-ultramutated has the best prognosis, p53-abnormal the worst; they decide adjuvant treatment alongside stage.",
+   "Ovarian stage IVA is a pleural effusion with positive cytology; IIIC is peritoneal disease beyond the pelvis or retroperitoneal nodes.",
+   "Bulky stage IIIC ovarian cancer unlikely to be completely cytoreduced: neoadjuvant chemotherapy then interval debulking.",
+   "Vulval cancer: sentinel node biopsy is validated only for unifocal tumours under 4 cm with clinically normal groins; two or more positive nodes need adjuvant radiotherapy to groins and pelvis.",
+   "Cervical cancer: fertility-sparing radical trachelectomy with pelvic node assessment for stage IB1, and for IA2 with LVSI.",
+   "Gestational trophoblastic neoplasia: low risk (score 7 or less) single-agent methotrexate; high risk EMA-CO; choriocarcinoma after a term birth is treated as high risk.",
+   "Molar pregnancy: register with a trophoblastic centre and follow hCG for 6 months, from evacuation or from normalisation if it falls late."
+  ],
+  "q": {
+   "at-staging-surgery-for-ovarian-cancer-the-only-disease-found-out": "the stage that a positive pleural effusion defines",
+   "per-nice-htg557-formerly-dg42-a-woman-is-diagnosed-with-endometr": "universal MMR testing and the MLH1 methylation step",
+   "per-rcog-gtg-58-a-postmenopausal-woman-has-vulval-itching-and-wh": "first-line treatment of vulval lichen sclerosus",
+   "per-esgo-estro-esp-2023-a-29-year-old-nulliparous-woman-has-figo": "fertility-sparing surgery in early cervical cancer",
+   "per-nice-esgo-ovarian-cancer-guidance-a-woman-has-stage-iiic-hig": "when neoadjuvant chemotherapy comes before debulking",
+   "a-vulval-biopsy-shows-a-5-cm-unifocal-squamous-carcinoma-with-cl": "the limits of sentinel node biopsy in vulval cancer",
+   "per-bgcs-vulval-cancer-guidance-after-inguinofemoral-lymphadenec": "adjuvant radiotherapy after groin dissection",
+   "a-woman-is-diagnosed-with-gestational-trophoblastic-neoplasia-af": "risk stratification in gestational trophoblastic neoplasia",
+   "a-woman-develops-gestational-trophoblastic-neoplasia-8-months-af": "why choriocarcinoma after term needs multi-agent treatment",
+   "after-a-complete-molar-pregnancy-a-woman-s-hcg-falls-to-normal-w": "how long hCG surveillance runs after a mole",
+   "a-22-year-old-has-a-stage-ia-dysgerminoma-of-the-ovary-what-is-t": "surgery for a stage IA dysgerminoma",
+   "a-woman-treated-for-stage-i-low-risk-endometrial-cancer-asks-abo": "follow-up for low-risk stage I endometrial cancer",
+   "a-woman-has-figo-stage-ia2-cervical-cancer-invasion-3-mm-and-5-m": "stage IA2 cervical cancer with fertility wishes"
+  }
+ },
+ "Endometrial & ovarian cancer": {
+  "gl": "NICE NG12 and CG122; RCOG GTG 62; ESGO/ESTRO/ESP",
+  "b": [
+   "Postmenopausal bleeding: suspected cancer pathway referral; transvaginal scan, and hysteroscopy with biopsy if the endometrium is over 4 mm.",
+   "Ovarian mass: RMI I = ultrasound score x menopausal score x CA125. An RMI of 250 or more goes to the specialist MDT.",
+   "There is no population screening for ovarian cancer: UKCTOCS showed no mortality benefit.",
+   "Borderline tumours confined to one ovary and malignant germ cell tumours can be managed with fertility-sparing surgery.",
+   "Atypical endometrial hyperplasia with a completed family: total hysterectomy.",
+   "Lynch syndrome with completed family: risk-reducing hysterectomy with bilateral salpingo-oophorectomy.",
+   "Serous or high-grade endometrial cancer needs comprehensive staging; stage IIIC1 gets adjuvant chemotherapy with radiotherapy.",
+   "BRCA-mutated high-grade serous ovarian cancer in complete response: PARP inhibitor maintenance. Low-risk stage I endometrial cancer: patient-initiated follow-up."
+  ],
+  "q": {
+   "per-nice-ng12-a-58-year-old-woman-has-postmenopausal-bleeding-wh": "the referral pathway for postmenopausal bleeding",
+   "on-transvaginal-ultrasound-in-a-woman-with-postmenopausal-bleedi": "the endometrial thickness that makes cancer unlikely",
+   "a-52-year-old-has-bloating-early-satiety-and-urinary-urgency-ca1": "symptom-triggered CA125 and the next test",
+   "per-rcog-ovarian-mass-guidance-how-is-the-risk-of-malignancy-ind": "how the RMI is built and what threshold matters",
+   "per-rcog-bsge-guideline-on-endometrial-hyperplasia-a-woman-who-h": "atypical hyperplasia with a completed family",
+   "per-nice-which-inherited-syndrome-most-strongly-predisposes-to-b": "the syndrome that links endometrial and colorectal cancer",
+   "a-30-year-old-woman-has-a-unilateral-ovarian-mass-tumour-markers": "a germ cell tumour in a young woman",
+   "a-woman-has-a-borderline-atypical-proliferative-ovarian-tumour-c": "borderline tumour and fertility",
+   "histology-after-hysterectomy-shows-a-grade-1-endometrioid-endome": "follow-up for low-risk endometrial cancer",
+   "a-woman-with-lynch-syndrome-has-completed-her-family-what-risk-r": "risk-reducing surgery in Lynch syndrome",
+   "why-is-population-screening-for-ovarian-cancer-not-recommended-i": "why ovarian screening is not offered",
+   "per-esgo-estro-esp-endometrial-cancer-guidelines-a-biopsy-proven": "staging for serous endometrial cancer",
+   "molecular-classification-of-endometrial-cancer-is-now-used-to-gu": "which molecular group has the best prognosis",
+   "a-woman-is-found-to-have-stage-iiic1-endometrial-cancer-positive": "adjuvant treatment for stage IIIC1",
+   "a-woman-with-advanced-high-grade-serous-ovarian-cancer-and-a-ger": "maintenance treatment after platinum response in BRCA carriers",
+   "a-56-year-old-with-postmenopausal-bleeding-has-a-hysterectomy-th": "when to refer for Lynch testing after surgery",
+   "a-62-year-old-has-a-pelvic-ultrasound-with-bilateral-multilocula": "calculating the RMI in a postmenopausal woman"
+  }
  }
 };
