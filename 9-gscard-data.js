@@ -336,5 +336,194 @@ var GSCARD={
    "a-woman-with-two-previous-caesareans-has-an-anterior-low-lying-p": "birth timing when accreta is suspected with a previous caesarean",
    "at-29-1-weeks-a-woman-with-a-singleton-pregnancy-attends-a-routi": "fundal height measurement in the third trimester"
   }
+ },
+ "Contraception": {
+  "gl": "UKMEC 2016 (FSRH) and CoSRH (formerly FSRH) clinical guidance",
+  "b": [
+   "UKMEC 4 (never use combined hormonal contraception): migraine with aura, age 35 or over smoking 15 or more a day, under 21 days postpartum with another VTE risk factor, breast cancer.",
+   "Stop combined hormonal contraception 4 weeks before major surgery with immobilisation, and restart 2 weeks after mobilisation.",
+   "Emergency contraception: copper IUD is the most effective and is licensed to 5 days; ulipristal to 120 hours, levonorgestrel to 72 hours.",
+   "After ulipristal, wait 5 days before starting or restarting hormonal contraception; the copper IUD can be fitted at any point in the cycle if the last period was normal.",
+   "LARC: implant, IUS and IUD are over 99% effective and independent of adherence; depot medroxyprogesterone delays return of fertility by up to a year.",
+   "Postpartum IUD: fit within 48 hours or after 4 weeks; between 48 hours and 4 weeks is UKMEC 3.",
+   "Mirena 52 mg: 8 years for contraception, 5 years for heavy menstrual bleeding.",
+   "Female sterilisation fails about 1 in 200 over a lifetime; if pregnancy occurs it is more likely to be ectopic."
+  ],
+  "q": {
+   "per-ukmec-fsrh-a-29-year-old-woman-with-migraine-with-aura-reque": "UKMEC 4 for migraine with aura, and the reason it is absolute",
+   "according-to-cosrh-guidance-what-is-the-most-effective-method-of": "which emergency method is most effective, not merely available",
+   "per-cosrh-emergency-contraception-guideline-which-licensed-windo": "the licensed windows for the two oral emergency methods",
+   "per-cosrh-progestogen-only-injectable-guideline-a-woman-starting": "the delayed return of fertility with the injectable",
+   "per-cosrh-larc-guidance-which-statement-about-long-acting-revers": "why LARC effectiveness does not depend on adherence",
+   "per-ukmec-a-breastfeeding-woman-is-3-weeks-postpartum-and-reques": "combined hormonal contraception in a breastfeeding woman at 3 weeks",
+   "a-woman-taking-the-combined-pill-is-booked-for-major-pelvic-surg": "stopping combined hormonal contraception before major surgery",
+   "a-woman-took-ulipristal-acetate-emergency-contraception-yesterda": "the 5-day wait after ulipristal",
+   "a-woman-asks-to-have-a-copper-iud-fitted-10-days-after-an-uncomp": "postpartum IUD insertion windows",
+   "a-woman-who-had-malabsorptive-bariatric-surgery-gastric-bypass-r": "why oral methods may fail after bariatric surgery",
+   "per-cosrh-injectable-contraception-guidance-a-woman-using-depot-": "the reversible bone density effect of depot medroxyprogesterone",
+   "a-woman-has-a-52-mg-levonorgestrel-intrauterine-system-mirena-fo": "how long a Mirena lasts for contraception versus for HMB",
+   "per-cosrh-guidance-on-drug-interactions-a-woman-with-an-etonoges": "enzyme inducers and the implant",
+   "a-woman-has-missed-two-combined-pills-in-week-1-of-her-packet-an": "the missed-pill rule in week 1",
+   "per-cosrh-progestogen-only-pill-guidance-a-woman-using-a-traditi": "the progestogen-only pill late rule and its 48-hour window",
+   "a-37-year-old-woman-who-smokes-20-cigarettes-a-day-requests-comb": "the UKMEC rule for age and smoking",
+   "a-non-breastfeeding-woman-is-10-days-postpartum-with-additional-": "UKMEC 4 in the first 21 days postpartum with added VTE risk",
+   "a-woman-is-being-followed-up-after-a-complete-molar-pregnancy-an": "contraception during molar pregnancy follow-up",
+   "per-cosrh-sterilisation-guidance-a-woman-asks-about-female-steri": "the lifetime failure rate of sterilisation",
+   "a-healthy-15-year-old-requests-contraception-and-is-assessed-as-": "confidential contraception for a Fraser-competent minor",
+   "a-36-year-old-woman-who-smokes-20-cigarettes-a-day-requests-the-": "the same age-and-smoking rule asked at a different age",
+   "a-woman-with-bmi-36-had-unprotected-sex-4-days-ago-mid-cycle-whi": "emergency contraception at BMI 36 on day 4"
+  }
+ },
+ "Heavy menstrual bleeding & AUB": {
+  "gl": "NICE NG88 — Heavy menstrual bleeding; FIGO PALM-COEIN",
+  "b": [
+   "First-line for HMB with no structural pathology: levonorgestrel intrauterine system, if contraception is acceptable.",
+   "Non-hormonal options: tranexamic acid or an NSAID, taken only on the heavy days.",
+   "Full blood count in every woman; coagulation screen if HMB since menarche with a personal or family bleeding history.",
+   "Pelvic ultrasound if the uterus is palpable or a mass is suspected; endometrial biopsy at 45 or over, or with persistent intermenstrual bleeding.",
+   "Submucosal fibroids: hysteroscopic resection. Adenomyosis: LNG-IUS first. Polyps: hysteroscopic polypectomy.",
+   "Endometrial ablation only when the family is complete and contraception is reliable; hysterectomy is not first-line for HMB alone.",
+   "Ulipristal acetate is no longer licensed for fibroids after cases of liver injury.",
+   "FIGO PALM-COEIN: structural causes (polyp, adenomyosis, leiomyoma, malignancy) and non-structural (coagulopathy, ovulatory, endometrial, iatrogenic, not classified)."
+  ],
+  "q": {
+   "per-nice-ng88-which-women-with-heavy-menstrual-bleeding-should-b": "who needs a coagulation screen",
+   "per-nice-ng88-a-woman-with-heavy-menstrual-bleeding-has-a-palpab": "first-line imaging when the uterus is palpable",
+   "per-nice-ng88-a-woman-with-heavy-menstrual-bleeding-declines-the": "the non-hormonal option for a woman who declines all hormones",
+   "per-nice-ng88-which-statement-about-nsaids-such-as-mefenamic-aci": "what NSAIDs do beyond reducing loss",
+   "per-nice-ng88-a-woman-has-an-lng-ius-fitted-for-heavy-menstrual-": "counselling after LNG-IUS insertion",
+   "per-nice-ng88-which-statement-about-endometrial-ablation-for-hea": "the conditions attached to endometrial ablation",
+   "per-nice-ng88-a-woman-with-heavy-menstrual-bleeding-asks-about-h": "where hysterectomy sits in the pathway",
+   "per-nice-ng88-a-woman-with-a-14-week-size-fibroid-uterus-and-hea": "myomectomy counselling in a woman with a large fibroid uterus",
+   "why-is-ulipristal-acetate-no-longer-recommended-for-the-treatmen": "why ulipristal acetate was withdrawn for fibroids",
+   "which-ultrasound-feature-supports-a-diagnosis-of-adenomyosis": "the ultrasound features of adenomyosis",
+   "a-woman-with-adenomyosis-has-heavy-menstrual-bleeding-and-dysmen": "first-line treatment for adenomyosis with completed family",
+   "in-the-figo-classification-of-submucosal-fibroids-what-is-a-type": "the FIGO submucosal fibroid classification",
+   "in-the-figo-palm-coein-system-for-abnormal-uterine-bleeding-whic": "the structural arm of PALM-COEIN",
+   "per-nice-ng88-in-which-woman-with-heavy-menstrual-bleeding-shoul": "who should have an endometrial biopsy"
+  }
+ },
+ "Endometriosis": {
+  "gl": "NICE NG73 — Endometriosis; ESHRE guideline; RCOG GTG 41 (chronic pelvic pain)",
+  "b": [
+   "Diagnose on symptoms and examination; normal imaging does not exclude endometriosis.",
+   "First-line for pain: paracetamol or an NSAID, then combined hormonal contraception or a progestogen (including the LNG-IUS).",
+   "Deep endometriosis involving bowel, bladder or ureter: refer to a specialist centre with a multidisciplinary team.",
+   "GnRH agonists for about 6 months with add-back, because of bone mineral density loss.",
+   "Hormonal treatment treats pain but does not improve fertility: do not suppress ovulation in a woman trying to conceive.",
+   "Do not do routine cystectomy for an endometrioma before IVF; surgery is for pain, size or diagnostic doubt.",
+   "After surgery, hormonal suppression reduces recurrence in women not trying to conceive.",
+   "Chronic pelvic pain: biopsychosocial assessment and a pain diary first; adhesiolysis is not recommended routinely; neuropathic agents with pain-team input."
+  ],
+  "q": {
+   "per-nice-ng73-a-woman-has-dysmenorrhoea-deep-dyspareunia-and-dys": "that normal imaging does not exclude endometriosis",
+   "per-nice-ng73-what-is-first-line-treatment-for-endometriosis-ass": "the first-line analgesic step",
+   "per-nice-ng73-a-woman-with-suspected-endometriosis-is-not-trying": "the hormonal options when fertility is not the aim",
+   "per-nice-ng73-imaging-suggests-deep-endometriosis-involving-bowe": "where deep disease should be managed",
+   "per-the-bnf-and-smpc-a-woman-with-endometriosis-related-pain-is-": "why GnRH agonists are limited to about 6 months",
+   "at-laparoscopy-a-4-cm-endometrioma-is-found-in-a-woman-planning-": "whether an endometrioma should be removed before IVF",
+   "a-woman-with-laparoscopically-confirmed-endometriosis-asks-wheth": "the difference between treating pain and improving fertility",
+   "why-does-suspected-deep-endometriosis-involving-the-ureter-requi": "why ureteric endometriosis is a specialist problem",
+   "a-woman-has-classic-symptoms-of-endometriosis-but-wishes-to-avoi": "diagnosing and treating without laparoscopy",
+   "after-surgical-treatment-of-endometriosis-in-a-woman-not-current": "postoperative suppression to reduce recurrence",
+   "a-woman-has-chronic-pelvic-pain-according-to-rcog-green-top-guid": "the components of a chronic pelvic pain assessment",
+   "what-does-rcog-gtg-41-advise-about-laparoscopic-adhesiolysis-for": "why adhesiolysis is not routine",
+   "a-woman-with-chronic-pelvic-pain-describes-burning-pain-allodyni": "neuropathic pain treatment in chronic pelvic pain",
+   "a-26-year-old-has-severe-dysmenorrhoea-since-adolescence-now-wit": "recognising deep infiltrating disease and referring"
+  }
+ },
+ "PCOS": {
+  "gl": "International Evidence-based PCOS Guideline 2023; RCOG",
+  "b": [
+   "Rotterdam criteria: two of oligo-anovulation, hyperandrogenism and polycystic ovaries, after excluding other causes.",
+   "Polycystic ovarian morphology on a modern transducer: 20 or more follicles per ovary, or ovarian volume 10 mL or more.",
+   "Do not use AMH to diagnose PCOS in adolescents; in adults it may replace ultrasound.",
+   "First-line ovulation induction: letrozole; metformin is for BMI 25 or more for cycle regularity, not first-line for fertility.",
+   "Screen for metabolic disease with a 75 g OGTT; also ask about sleep apnoea and psychological symptoms.",
+   "Prolonged amenorrhoea needs endometrial protection: unopposed oestrogen raises hyperplasia risk.",
+   "Anti-androgens (spironolactone, cyproterone) need effective contraception and are added to the combined pill after 6 months if hirsutism persists.",
+   "Pregnancy with PCOS carries higher risk of gestational diabetes, pre-eclampsia and preterm birth."
+  ],
+  "q": {
+   "per-the-2023-international-pcos-guideline-what-are-the-rotterdam": "the Rotterdam criteria",
+   "what-is-now-the-first-line-pharmacological-agent-for-ovulation-i": "first-line ovulation induction",
+   "what-metabolic-screening-does-rcog-the-international-guideline-r": "metabolic screening",
+   "per-the-2023-international-pcos-guideline-a-woman-with-pcos-has-": "adding an anti-androgen for hirsutism",
+   "what-degree-of-weight-loss-is-associated-with-improved-ovulation": "how much weight loss matters",
+   "a-16-year-old-has-irregular-periods-2-5-years-after-menarche-and": "diagnosing PCOS in an adolescent",
+   "per-the-2023-international-pcos-guideline-which-associated-condi": "the associated conditions to ask about",
+   "per-the-2023-international-pcos-guideline-what-is-the-place-of-m": "where metformin sits",
+   "per-the-2023-international-pcos-guideline-a-woman-with-pcos-beco": "antenatal risks in a woman with PCOS",
+   "a-woman-has-irregular-cycles-but-no-clinical-or-biochemical-hype": "the ultrasound follicle threshold",
+   "a-specialist-is-considering-anti-androgen-therapy-for-example-cy": "contraception as a condition of anti-androgen therapy"
+  }
+ },
+ "Menopause & HRT": {
+  "gl": "NICE NG23 — Menopause: identification and management",
+  "b": [
+   "Diagnose perimenopause clinically over 45; use FSH only under 40 to 45, or for suspected premature ovarian insufficiency (two samples 4 to 6 weeks apart).",
+   "Premature ovarian insufficiency: HRT or a combined contraceptive until at least the average age of menopause (51); DXA at diagnosis.",
+   "Intact uterus: oestrogen plus progestogen. After hysterectomy: oestrogen alone, unless residual endometriosis needs a progestogen.",
+   "Transdermal oestrogen when BMI is 30 or more or VTE risk is raised: no excess VTE risk by that route.",
+   "Sequential combined HRT while still menstruating; continuous combined once 12 months postmenopausal.",
+   "Micronised progesterone 200 mg at night for 12 to 14 days per cycle (sequential), or 100 mg daily (continuous).",
+   "Unscheduled bleeding is common in the first 6 months; beyond 6 months it needs endometrial assessment.",
+   "Low-dose vaginal oestrogen for genitourinary symptoms, with no progestogen and no time limit.",
+   "Testosterone only for low sexual desire persisting despite optimised HRT. HRT is not contraception."
+  ],
+  "q": {
+   "per-nice-ng23-menopause-a-48-year-old-woman-with-a-uterus-has-va": "the regimen for a woman with a uterus",
+   "per-nice-ng23-menopause-a-38-year-old-woman-is-diagnosed-with-pr": "how long HRT continues in premature ovarian insufficiency",
+   "per-nice-ng23-menopause-a-woman-with-bmi-38-needs-hrt-which-rout": "the route of oestrogen at BMI 38",
+   "per-nice-ng23-menopause-a-postmenopausal-woman-has-only-vaginal-": "treatment when the only symptom is vaginal dryness",
+   "per-nice-ng23-menopause-when-should-testosterone-be-considered": "when testosterone is appropriate",
+   "per-nice-ng23-a-woman-started-continuous-combined-hrt-4-months-a": "unscheduled bleeding in the first months of continuous combined HRT",
+   "a-perimenopausal-woman-who-still-has-periods-every-2-3-months-st": "sequential versus continuous combined HRT",
+   "per-nice-ng23-a-woman-on-transdermal-oestrogen-chooses-micronise": "the micronised progesterone dose and schedule",
+   "a-woman-had-a-hysterectomy-for-severe-endometriosis-with-residua": "HRT after hysterectomy for endometriosis",
+   "a-63-year-old-woman-asks-to-start-hrt-for-the-first-time-12-year": "starting HRT late, and what changes",
+   "which-statement-about-hrt-and-breast-cancer-risk-reflects-nice-n": "counselling on breast cancer risk",
+   "a-woman-with-premature-ovarian-insufficiency-asks-about-bone-hea": "bone density assessment in premature ovarian insufficiency",
+   "per-nice-ng23-a-35-year-old-with-premature-ovarian-insufficiency": "HRT is not contraception",
+   "a-woman-has-troublesome-vasomotor-symptoms-and-low-mood-and-cann": "non-hormonal options when HRT is unsuitable",
+   "a-woman-uses-low-dose-vaginal-oestrogen-for-genitourinary-syndro": "how long vaginal oestrogen can continue",
+   "per-nice-ng23-which-woman-should-be-offered-tibolone-only-with-p": "tibolone and breast cancer history",
+   "a-46-year-old-woman-has-had-no-periods-for-14-months-with-flushe": "the LNG-IUS as the progestogen component",
+   "a-woman-had-a-venous-thromboembolism-10-years-ago-provoked-by-su": "previous VTE and the route of oestrogen",
+   "a-36-year-old-has-primary-ovarian-insufficiency-confirmed-on-two": "the same premature ovarian insufficiency question asked again",
+   "a-54-year-old-with-vasomotor-symptoms-has-a-bmi-of-36-and-wishes": "transdermal oestradiol at high BMI",
+   "a-59-year-old-has-menopausal-vaginal-dryness-and-dyspareunia-des": "when vaginal oestrogen is not the answer"
+  }
+ },
+ "Cervical screening & cancer": {
+  "gl": "NHS Cervical Screening Programme (England); FIGO 2018; BSCCP; ESGO 2023",
+  "b": [
+   "England: invite 25 to 64, primary HPV testing. HPV-negative: 5-yearly from July 2025 (was 3-yearly for 25 to 49).",
+   "HPV-positive with abnormal cytology: colposcopy. HPV-positive with negative cytology: repeat HPV in 12 months.",
+   "CIN1: surveillance, not treatment. CIN2 in a young woman keen to avoid treatment: conservative follow-up is an option.",
+   "After LLETZ: HPV test of cure at 6 months; if negative, return to routine recall.",
+   "Excisional treatment raises the risk of preterm birth, and the risk rises with depth and repeat procedures.",
+   "CGIN can be multifocal with skip lesions, so it needs colposcopic assessment of the whole transformation zone and endocervical margin.",
+   "FIGO 2018: IA1 with no LVSI and clear margins can be treated by cone biopsy alone; IB1 is 2 cm or less, IB2 over 2 to under 4 cm, IB3 4 cm or more.",
+   "Stage IB3 and above: chemoradiation is the standard; HPV vaccination does not remove the need for screening."
+  ],
+  "q": {
+   "per-nhs-cervical-screening-programme-england-which-invitation-sc": "the current invitation schedule after the 2025 change",
+   "a-screening-sample-is-high-risk-hpv-positive-with-abnormal-cytol": "next step after HPV-positive abnormal cytology",
+   "per-figo-2018-cervical-cancer-staging-a-4-5-cm-tumour-confined-t": "FIGO 2018 staging at 4.5 cm",
+   "a-30-year-old-has-biopsy-proven-cin-1-low-grade-after-colposcopy": "managing CIN1",
+   "per-nhscsp-guidance-a-woman-treated-with-lletz-for-cin-2-attends": "test of cure after LLETZ",
+   "per-nhs-cervical-screening-programme-a-woman-is-hpv-positive-wit": "HPV-positive with negative cytology",
+   "per-nhs-cervical-screening-programme-a-pregnant-woman-is-due-rou": "screening in pregnancy",
+   "why-does-cervical-glandular-intraepithelial-neoplasia-cgin-need-": "why CGIN is treated differently",
+   "per-bsccp-guidance-a-24-year-old-woman-has-biopsy-confirmed-cin-": "conservative management of CIN2 in a young woman",
+   "how-does-excisional-treatment-of-cin-lletz-affect-future-pregnan": "the obstetric consequence of excision",
+   "per-esgo-2023-a-cone-biopsy-shows-figo-ia1-cervical-cancer-with-": "IA1 with clear margins",
+   "a-woman-has-figo-stage-ib3-cervical-cancer-tumour-4-cm-confined-": "treatment of stage IB3",
+   "a-30-year-old-who-had-hpv-vaccination-at-school-asks-whether-she": "screening after HPV vaccination",
+   "a-woman-with-stage-ib2-cervical-cancer-is-planning-treatment-ima": "ovarian conservation in young women with cervical cancer",
+   "a-31-year-old-attends-routine-screening-the-sample-is-high-risk-": "HPV-positive, cytology-negative, first round",
+   "a-woman-is-hpv-positive-with-normal-cytology-at-routine-screenin": "the second consecutive HPV-positive result"
+  }
  }
 };
