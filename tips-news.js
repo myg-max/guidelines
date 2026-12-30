@@ -47,10 +47,10 @@ function show(){
  if(app!=='21-algorithms-flowcharts.html'&&app!=='index.html'&&!/\/oet-/.test(location.pathname))L.push(LAUNCH);
  var items=[];
  L.forEach(function(TN,ix){
-  var key='tno_'+app+((ix||TN.g)?'_'+TN.id:'');
-  var seen='';try{seen=localStorage.getItem(key)||''}catch(e){}
-  if(seen===TN.id)return;
-  items.push({TN:TN,key:key});
+ var key='tno_'+app+((ix||TN.g)?'_'+TN.id:'');
+ var seen='';try{seen=localStorage.getItem(key)||''}catch(e){}
+ if(seen===TN.id)return;
+ items.push({TN:TN,key:key});
  });
  // Hide only the calculator-merger announcement on the My Guidelines home page.
  function addTopicNotice(TN){var key='tno_'+app+'_'+TN.id,seen='';try{seen=localStorage.getItem(key)||''}catch(e){}if(seen!==TN.id)items.unshift({TN:TN,key:key,compact:true});}
@@ -64,68 +64,68 @@ function show(){
  var calcTipRoutes=["index","1-pregnancy-breastfeeding-drug-reference","3-digital-partograph","4-ctg-interpretation-trainer","7-pregnancy-tests-by-week","8-gynaecological-cancer-staging","9-mrcog-question-bank","10-mrcog-part3-osce","11-antenatal-lab-trainer","12-fetal-growth-edd-calculator","13-ultrasound-interpretation-trainer","14-obstetric-emergency-algorithms","15-mrcog-part1-question-bank","16-differential-diagnosis-trainer","17-saudi-board-question-bank","18-viva-practice","19-case-log","20-ukmec-condition-checker","21-algorithms-flowcharts","22-og-investigations","23-og-decisions","24-my-labour-room","25-mrcog-part3-osce-and-viva","emerg"];
  var calcTipRelative=calcTipPath.startsWith('/guidelines/')?calcTipPath.slice(12):'';
  if(calcTipPath==='/guidelines'||calcTipRoutes.indexOf(calcTipRelative)!==-1||/^oet-(?:flashcards|listening-words|listening|reading|study-hub|writing)(?:\/1-index)?$/.test(calcTipRelative)){
-  var calcTip={"id":"calc-free-dec26-1","verbatim":1,"text":"My O&G Calculators is now completely FREE. Six clinical calculators in one place: due date, Bishop score, Anti-D, APGAR, VTE risk and Shock Index. Open it with your email, no payment.","href":"https://myg-max.github.io/guidelines/14-og-calculators.html","hrefText":"Open My O&G Calculators"};
-  var calcTipKey='tno_'+(calcTipRelative||'index')+'_'+calcTip.id,calcTipSeen='';
-  try{calcTipSeen=localStorage.getItem(calcTipKey)||''}catch(e){}
-  if(calcTipSeen!==calcTip.id)items.unshift({TN:calcTip,key:calcTipKey});
+ var calcTip={"id":"calc-free-dec26-1","verbatim":1,"text":"My O&G Calculators is now completely FREE. Six clinical calculators in one place: due date, Bishop score, Anti-D, APGAR, VTE risk and Shock Index. Open it with your email, no payment.","href":"https://myg-max.github.io/guidelines/14-og-calculators.html","hrefText":"Open My O&G Calculators"};
+ var calcTipKey='tno_'+(calcTipRelative||'index')+'_'+calcTip.id,calcTipSeen='';
+ try{calcTipSeen=localStorage.getItem(calcTipKey)||''}catch(e){}
+ if(calcTipSeen!==calcTip.id)items.unshift({TN:calcTip,key:calcTipKey});
  }
- if(!items.length)return;
+ if(!items.length){if(window.__tnOff)window.__tnOff();return}
  if(!document.getElementById('tnstyle')){var st=document.createElement('style');st.id='tnstyle';st.textContent=CSS;document.head.appendChild(st)}
  var d=document.createElement('div');d.id='tnbox';
  var b=document.createElement('button');b.type='button';b.className='tnbtn';b.setAttribute('aria-expanded','false');
- var ic=document.createElement('span');ic.className='tni';ic.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg>';
+ var ic=document.createElement('span');ic.className='tni';ic.innerHTML=' ';
  var tt=document.createElement('span');tt.className='tnt';
  var ch=document.createElement('span');ch.className='tnc';ch.textContent='▾';
  b.appendChild(ic);b.appendChild(tt);b.appendChild(ch);
  var p=document.createElement('div');p.className='tnpn';p.hidden=true;
- function label(){tt.textContent=items.length?('What is new ('+items.length+')'):''}
+ function label(){tt.textContent=''}
  label();
  function done(it,row){
-  try{localStorage.setItem(it.key,it.TN.id)}catch(e){}
-  row.remove();
-  items=items.filter(function(x){return x!==it});
-  label();
-  if(!items.length){d.remove();return}
+ try{localStorage.setItem(it.key,it.TN.id)}catch(e){}
+ row.remove();
+ items=items.filter(function(x){return x!==it});
+ label();
+ if(!items.length){d.classList.add('is-off');if(window.__tnOff)window.__tnOff();return}
  }
  items.slice().forEach(function(it){
-  var TN=it.TN;
-  var row=document.createElement('div');row.className='tnrow'+(it.compact?' tn-compact':'');
-  if(it.compact){
-   var op=document.createElement('button');op.type='button';op.className='tngo tn-slim-open';op.title='Go to this topic';op.setAttribute('aria-label','Open topic: '+TN.text);
-   var copy=document.createElement('span');copy.dir='auto';copy.textContent=TN.text;
-   var arrow=document.createElement('span');arrow.textContent='›';arrow.setAttribute('aria-hidden','true');op.appendChild(copy);op.appendChild(arrow);op.onclick=function(){goAct(TN.go)};
-   var dismiss=document.createElement('button');dismiss.type='button';dismiss.className='tn-slim-dismiss';dismiss.title='Dismiss notice';dismiss.setAttribute('aria-label','Dismiss notice: '+TN.text);
-   var cross=document.createElement('span');cross.textContent='×';cross.setAttribute('aria-hidden','true');dismiss.appendChild(cross);dismiss.onclick=function(){done(it,row)};
-   row.appendChild(op);row.appendChild(dismiss);p.appendChild(row);return;
-  }
-  var raw=TN.text,pre=/^(Tip|New):\s*/i.test(raw)?'':'New: ';
-  var t=document.createElement('div');t.dir='auto';t.className='tnrowt';t.title='Tap to read in full';t.onclick=function(){t.classList.toggle('open')};
-  var tx=pre+raw;t.textContent=TN.verbatim?raw:tx.charAt(0).toUpperCase()+tx.slice(1);if(TN.verbatim)t.style.whiteSpace='pre-line';row.appendChild(t);
-  if(TN.href){var lk=document.createElement('a');lk.href=TN.href;lk.target='_blank';lk.rel='noopener';lk.textContent=TN.hrefText||'Open link';lk.style.cssText='display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;box-sizing:border-box;border-radius:10px;background:'+(TN.hrefColor||'#229ED9')+';color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';lk.onclick=function(){try{if(window.__tgsave)window.__tgsave()}catch(e){}};row.appendChild(lk)}
-  var br=document.createElement('div');br.className='btnrow';
-  if(TN.go){var gb=document.createElement('button');gb.type='button';gb.className='tngo';gb.textContent='Go to it';gb.onclick=function(){goAct(TN.go)};br.appendChild(gb)}
-  var ok=document.createElement('button');ok.type='button';ok.textContent='Got it';
-  ok.onclick=function(){done(it,row)};
-  br.appendChild(ok);
-  row.appendChild(br);
-  p.appendChild(row);
+ var TN=it.TN;
+ var row=document.createElement('div');row.className='tnrow'+(it.compact?' tn-compact':'');
+ if(it.compact){
+ var op=document.createElement('button');op.type='button';op.className='tngo tn-slim-open';op.title='Go to this topic';op.setAttribute('aria-label','Open topic: '+TN.text);
+ var copy=document.createElement('span');copy.dir='auto';copy.textContent=TN.text;
+ var arrow=document.createElement('span');arrow.textContent='›';arrow.setAttribute('aria-hidden','true');op.appendChild(copy);op.appendChild(arrow);op.onclick=function(){goAct(TN.go)};
+ var dismiss=document.createElement('button');dismiss.type='button';dismiss.className='tn-slim-dismiss';dismiss.title='Dismiss notice';dismiss.setAttribute('aria-label','Dismiss notice: '+TN.text);
+ var cross=document.createElement('span');cross.textContent='×';cross.setAttribute('aria-hidden','true');dismiss.appendChild(cross);dismiss.onclick=function(){done(it,row)};
+ row.appendChild(op);row.appendChild(dismiss);p.appendChild(row);return;
+ }
+ var raw=TN.text,pre=/^(Tip|New):\s*/i.test(raw)?'':'New: ';
+ var t=document.createElement('div');t.dir='auto';t.className='tnrowt';t.title='Tap to read in full';t.onclick=function(){t.classList.toggle('open')};
+ var tx=pre+raw;t.textContent=TN.verbatim?raw:tx.charAt(0).toUpperCase()+tx.slice(1);if(TN.verbatim)t.style.whiteSpace='pre-line';row.appendChild(t);
+ if(TN.href){var lk=document.createElement('a');lk.href=TN.href;lk.target='_blank';lk.rel='noopener';lk.textContent=TN.hrefText||'Open link';lk.style.cssText='display:block;margin:12px 0 0;padding:10px 20px;min-height:44px;box-sizing:border-box;border-radius:10px;background:'+(TN.hrefColor||'#229ED9')+';color:#fff;font:700 14px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';lk.onclick=function(){try{if(window.__tgsave)window.__tgsave()}catch(e){}};row.appendChild(lk)}
+ var br=document.createElement('div');br.className='btnrow';
+ if(TN.go){var gb=document.createElement('button');gb.type='button';gb.className='tngo';gb.textContent='Go to it';gb.onclick=function(){goAct(TN.go)};br.appendChild(gb)}
+ var ok=document.createElement('button');ok.type='button';ok.textContent='Got it';
+ ok.onclick=function(){done(it,row)};
+ br.appendChild(ok);
+ row.appendChild(br);
+ p.appendChild(row);
  });
  b.onclick=function(){
-  if(p.hidden){p.hidden=false;b.setAttribute('aria-expanded','true');b.style.animation='none';b.style.boxShadow='none';b.style.filter='none';ch.textContent='▴'}
-  else{p.hidden=true;b.setAttribute('aria-expanded','false');ch.textContent='▾'}
+ if(p.hidden){p.hidden=false;b.setAttribute('aria-expanded','true');b.style.animation='none';b.style.boxShadow='none';b.style.filter='none';ch.textContent='▴'}
+ else{p.hidden=true;b.setAttribute('aria-expanded','false');ch.textContent='▾'}
  };
  d.appendChild(b);d.appendChild(p);
  document.body.insertBefore(d,document.body.firstChild);
 }
 function goAct(g){try{
  if(g.x==='guideline-topic'){
-  if(document.getElementById('gl-prelock')||document.getElementById('glgate'))return;
-  var tabs=document.getElementById('tabs'),t=tabs&&Array.from(tabs.querySelectorAll('[data-t]')).find(function(el){return el.dataset.t===g.tab});
-  if(!t)return;
-  var b=document.querySelector('#tnbox .tnbtn[aria-expanded="true"]');if(b)b.click();
-  t.click();var a=document.getElementById('i-'+encodeURIComponent(g.key));
-  if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}
-  return;
+ if(document.getElementById('gl-prelock')||document.getElementById('glgate'))return;
+ var tabs=document.getElementById('tabs'),t=tabs&&Array.from(tabs.querySelectorAll('[data-t]')).find(function(el){return el.dataset.t===g.tab});
+ if(!t)return;
+ var b=document.querySelector('#tnbox .tnbtn[aria-expanded="true"]');if(b)b.click();
+ t.click();var a=document.getElementById('i-'+encodeURIComponent(g.key));
+ if(a){a.scrollIntoView({block:'center'});a.focus({preventScroll:true})}
+ return;
  }
  if(g.x==='open'&&g.url){location.href=g.url;return}
  if(g.x==='jump'&&window.xjump){window.xjump(g.key);return}
@@ -143,11 +143,11 @@ function joinCard(){
  var o=document.createElement('div');o.id='glJoin';
  o.style.cssText='position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
  var bs='display:block;margin:8px 0 0;padding:12px 14px;border-radius:11px;color:#fff;font:700 14.5px/1.2 system-ui,-apple-system,sans-serif;text-align:center;text-decoration:none';
- o.innerHTML='<div style="background:#fff;color:#1e293b;max-width:340px;width:100%;border-radius:16px;padding:20px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35);text-align:center"><div style="font-size:18px;font-weight:800;color:#0e7490">Welcome!</div><div style="font-size:14px;line-height:1.5;margin:8px 0 6px">Join our community for new tools, daily quiz questions and updates.</div>'
- +'<a data-j href="https://t.me/MRCOGToolsDrMostafa" target="_blank" rel="noopener" style="'+bs+';background:#229ED9">Join our Telegram channel</a>'
- +'<a data-j href="https://t.me/+7vA8ctY7SYM1NzM0" target="_blank" rel="noopener" style="'+bs+';background:#1b7fb3">Join our Telegram group</a>'
- +'<a data-j href="https://www.facebook.com/share/1JYbTHpSzF/" target="_blank" rel="noopener" style="'+bs+';background:#1877F2">Follow our Facebook page</a>'
- +'<button id="glJoinX" style="margin:12px 0 0;padding:10px 18px;border:0;background:none;color:#64748b;font:600 13.5px system-ui,sans-serif;cursor:pointer">Continue to the app</button></div>';
+ o.innerHTML=' Welcome! Join our community for new tools, daily quiz questions and updates. '
+ +' Join our Telegram channel '
+ +' Join our Telegram group '
+ +' Follow our Facebook page '
+ +' Continue to the app ';
  function done(){try{localStorage.setItem(K,'1')}catch(e){}if(o.parentNode)o.parentNode.removeChild(o)}
  o.addEventListener('click',function(e){var t=e.target;if(t.id==='glJoinX'||t===o)done();else if(t.closest&&t.closest('[data-j]'))setTimeout(done,300)});
  document.body.appendChild(o)}
@@ -157,4 +157,45 @@ function go(){var n=0;var iv=setInterval(function(){n++;var b=document.getElemen
  if(!b&&document.body)show();
  if(n>1800)clearInterval(iv)},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+
+/* ---- tips bulb: lives in the program strip, no count, off once read ---- */
+(function(){
+  if(document.getElementById('tnbulb-css'))return;
+  var st=document.createElement('style');st.id='tnbulb-css';
+  st.textContent=
+   '#tnbox.tn-instrip{position:relative;margin:0;padding:0;background:none;box-shadow:none;border:0;display:flex;align-items:center;align-self:center}'+
+   '#tnbox .tnbtn.tn-bulb{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:transparent;box-shadow:none;border:0;display:flex;align-items:center;justify-content:center;color:#FFC43D;font-size:15px;line-height:1;text-shadow:none;animation:tnPulse 2.2s ease-in-out infinite}'+
+   '#tnbox .tnbtn.tn-bulb .tnt,#tnbox .tnbtn.tn-bulb .tnc{display:none}'+
+   '#tnbox.is-off .tnbtn.tn-bulb{color:rgba(255,255,255,.34);animation:none;text-shadow:none}'+
+   '#tnbox.tn-floating{position:fixed;top:6px;right:10px;z-index:9999;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}'+
+   '#tnbox.tn-instrip .tnpn{position:absolute;top:32px;right:0;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:80}'+
+   '@keyframes tnPulse{0%,100%{opacity:1}50%{opacity:.62}}';
+  document.head.appendChild(st);
+  function place(){
+    var d=document.getElementById('tnbox');if(!d)return;
+    var b=d.querySelector('.tnbtn');if(b)b.classList.add('tn-bulb');
+    var ic=d.querySelector('.tni');if(ic&&!ic.textContent.trim())ic.textContent='\uD83D\uDCA1';
+    var strip=document.getElementById('mygShell');
+    if(strip){d.classList.add('tn-instrip');d.classList.remove('tn-floating');
+      if(!strip.contains(d)){var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);}}
+    else{d.classList.add('tn-floating');}
+  }
+  window.__tnPlace=place;
+  window.__tnOff=function(){
+    var d=document.getElementById('tnbox');
+    if(!d){
+      var strip=document.getElementById('mygShell');if(!strip)return;
+      d=document.createElement('div');d.id='tnbox';d.className='tn-instrip is-off';
+      var b=document.createElement('button');b.type='button';b.className='tnbtn tn-bulb';b.setAttribute('aria-label','Tips');
+      b.innerHTML='<span class="tni">\uD83D\uDCA1</span>';
+      d.appendChild(b);
+      var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);
+      return;
+    }
+    d.classList.add('is-off');
+    var bb=d.querySelector('.tnbtn');if(bb)bb.classList.add('tn-bulb');
+  };
+  setInterval(place,600);setTimeout(place,300);
+})();
+
 })();
