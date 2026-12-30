@@ -858,12 +858,12 @@ var GSCARD={
    "per-bashh-pid-guideline-a-woman-has-pelvic-pain-deep-dyspareunia": "empirical treatment of PID",
    "per-bashh-pid-guideline-a-woman-with-pid-has-a-7-cm-tubo-ovarian": "a tubo-ovarian abscess that fails antibiotics",
    "a-woman-has-a-recurrent-bartholin-s-gland-abscess-which-manageme": "preventing recurrence of a Bartholin abscess",
-   "per-rcog-ovarian-mass-guidance-a-haemodynamically-stable-woman-h": "a stable ruptured haemorrhagic cyst",
+   "a-haemodynamically-stable-woman-has-a-ruptured-haemorrhagic-ovar": "a stable ruptured haemorrhagic cyst",
    "per-the-rcog-tog-review-of-adnexal-torsion-a-woman-has-suspected": "why normal Doppler flow does not exclude torsion",
    "a-woman-being-treated-for-pelvic-inflammatory-disease-also-has-r": "right upper quadrant pain with PID",
    "ten-days-after-a-caesarean-birth-a-woman-has-persistent-fever-de": "fever after caesarean that does not settle",
    "per-rcog-and-bsge-guidance-on-hysterectomy-complications-five-da": "a vault collection after hysterectomy",
-   "per-rcog-ovarian-mass-guidance-a-woman-at-18-weeks-of-pregnancy-": "an ovarian cyst in pregnancy",
+   "a-woman-at-18-weeks-of-pregnancy-has-an-asymptomatic-6-cm-simple": "an ovarian cyst in pregnancy",
    "after-a-difficult-vaginal-hysterectomy-a-woman-cannot-void-and-h": "urinary retention after hysterectomy",
    "per-rcog-and-bsge-guidance-on-urinary-tract-injury-a-woman-prese": "late leakage after pelvic surgery"
   }
