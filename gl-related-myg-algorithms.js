@@ -45,6 +45,28 @@ var BY={};
 })();
 /* Charts whose code is not a guideline code (TOG articles, England screening series, supplements)
    are reached by their title instead, so a topic still gets the button when a chart exists for it. */
+/* Library entries filed under a code that is not their own guideline. The chart stays in the
+   Flow Charts library; it is just not offered as this topic's algorithm. */
+var DROP={'73':{'ifh-caesarean':1},'56':{'cmv-confirmed-fetal':1},'66':{'rrso-hrt':1}};
+/* A topic's own chart is already on the card as its Clinical Pearl picture, so the Algorithms
+   button only appears when we have a chart that is NOT that same picture. */
+function stem(u){
+  var s=String(u||'').split('?')[0].split('#')[0];
+  s=s.substring(s.lastIndexOf('/')+1);
+  var d=s.lastIndexOf('.');
+  return d>0?s.substring(0,d):s;
+}
+function ownCharts(m,c){
+  var have={},im=c.querySelectorAll('.fc-inline img'),i;
+  for(i=0;i<im.length;i++)have[stem(im[i].getAttribute('src'))]=1;
+  var b=c.querySelector('.r .b'),d=DROP[key(b?b.textContent:'')]||{},out=[];
+  for(i=0;i<m.length;i++){
+    var x=m[i];
+    if(d[x.slug]||have[stem(x.src)]||have[x.slug])continue;
+    out.push(x);
+  }
+  return out;
+}
 var BYTITLE=[];
 (function(){
   for(var i=0;i<MAN.length;i++){
@@ -69,10 +91,13 @@ function css(){
   var s=document.createElement('style');s.id='glalgcss';
   s.textContent=
    /* card chip row: a sixth chip, on the wide layout beside Mnemonics, on phones on its own line */
-   '#list .card>.fc-trow.hasalgrow{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) 0 minmax(0,.9fr) minmax(0,1fr) minmax(0,1.05fr)}'
-  +'#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:6;grid-row:1}'
-  +'@media(max-width:560px){#list .card>.fc-trow.hasalgrow{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 0 minmax(0,1fr) minmax(0,1.17fr)}'
-  +'#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:1/-1;grid-row:2;margin-top:4px}}'
+   /* The Algorithms chip gets its own full-width line under the card's chips, at every width.
+     Squeezing it into a sixth column made the labels of every chip on the row overflow. */
+   '#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:1/-1;grid-row:2;justify-self:start;min-width:104px;margin:4px 0 0;min-height:34px}'
+  +'#list .card>.fc-trow.hasalgrow{row-gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 0 minmax(0,1fr) minmax(0,1.17fr)}'
+   /* no label may run past its own button */
+  +'#list .card>.fc-trow>.fc-chip{min-width:0;overflow-wrap:anywhere;text-align:center}'
+  +'#list .card>.fc-trow>.fc-chip svg{flex:none}'
    /* Key points line, for surfaces without the chip row */
   +'.algb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:104px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#6A1B9A;border:1.5px solid #6A1B9A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}'
   +'.algb.solo{right:10px}'
@@ -170,6 +195,7 @@ function apply(){
       var tt=c.querySelector('.r .t');
       if(tt)m=byTitle(tt.textContent);
     }
+    if(m&&m.length)m=ownCharts(m,c);
     if(!m||!m.length){ if(c.hasAttribute('data-alg')||c.querySelector('.algb'))cleanup(c); continue; }
     var have=c.querySelector('.algb');
     if(have){
