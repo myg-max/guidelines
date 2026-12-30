@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>PDF button - preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+ html,body{margin:0;background:#dfe7ea;font:13px system-ui,-apple-system,sans-serif}
+ .wrap{width:390px;margin:0 auto;background:#fff}
+ iframe{border:0;width:390px;height:844px;display:block}
+</style></head>
+<body>
+<div class="wrap"><iframe id="f" src="/guidelines/"></iframe></div>
+<script>
+(function(){
+ var f=document.getElementById('f');
+ f.addEventListener('load',function(){
+  var d=f.contentDocument,w=f.contentWindow;
+  if(!d)return;
+  var s=d.createElement('script');s.src='/guidelines/gl-pdf-preview.js?v=prev1';d.head.appendChild(s);
+  setTimeout(function(){
+   var g=d.querySelector('button.tab.k-gtg');if(g)g.click();
+   setTimeout(function(){
+    var cards=[].slice.call(d.querySelectorAll('.card'));
+    var c=cards.filter(function(x){var b=x.querySelector('.r .b');return b&&b.textContent.trim()==='GTG 76';})[0];
+    if(!c)return;
+    c.scrollIntoView({block:'center'});
+    if(location.search.indexOf('open=1')>=0){setTimeout(function(){var pb=c.querySelector('.pdfb');if(pb)pb.click();},700);}
+   },2600);
+  },900);
+ });
+})();
+</script>
+</body></html>
