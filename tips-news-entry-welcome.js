@@ -2,7 +2,7 @@
 (function(){
 var DEF={id:'t2',go:{x:'focus',sel:'#q'},text:'Tip: you can search any word inside the guideline text itself, not only titles, and matches are highlighted in yellow. New: one search across apps, drugs and questions, and Emergency cards for PPH, eclampsia and shoulder dystocia, both linked under the search box.'};
 var M={
- 'index.html':[{id:'offline-2d',text:'New: Our apps now work offline for 2 days. Open any app once while online, and it keeps working even with no internet, so it stays with you at work even where there is no connection. Just reconnect for a moment every 2 days to stay up to date. Offline use stays linked to your email and registered devices.'},{id:'gtg34-dec25-update',go:{x:'jump',key:'gtg|GTG 34'},text:'New: GTG 34, Ovarian Cysts in Postmenopausal Women, reflects the RCOG December 2025 update. Asymptomatic, simple, unilateral, unilocular cysts of 3 cm or less need no routine follow-up. For cysts over 3 cm and up to 5 cm meeting the same four criteria, with normal CA125 and RMI I below 200, consider conservative management. Repeat CA125 and transvaginal ultrasound, with transabdominal ultrasound if needed, at 4–6 months.'},{id:'cl-free-1',text:'New: The Case Log app is now FREE for a full year. Just sign in with your email, no payment needed. Log your cases and keep your portfolio ready.'},{id:'algo-link1',href:'https://myg-max.github.io/guidelines/21-algorithms-flowcharts.html',hrefText:'Open Algorithms & Flowcharts',text:'New: Open Tools on a matching guideline topic, then tap Algorithm & flowchart to jump straight to that topic. You can also browse all 80 cards in Algorithms & Flowcharts.'},{id:'rt-1',go:{x:'jump',key:'gtg|GTG 52'},text:'New: helper tools you can try now appear beside the related guideline, under its name. For example, Postpartum Haemorrhage (GTG 52) links to the Shock Index Calculator, the PPH emergency card and the Drug Dose Calculator. Cards with a Mnemonics button, on the Key points line, open a short memory aid.'},{id:'mnem-1',go:{x:'jump',key:'gtg|GTG 52'},text:'New: Mnemonics memory aids - tap the Mnemonics button on the Key points line of a guideline card. Each letter is explained, and items marked our own mnemonic are suggestions for your review.'},{id:'gtg77-2',go:{x:'jump',key:'gtg|GTG 77'},text:'New: a colour-coded aneuploidy screening flowchart now sits inside the GTG 77 card (Cell-Free Fetal DNA) - open Antenatal screening, tap Key points on that card, and tap the chart for full size.'},{id:'shock-new1',go:{x:'open',url:'5-shock-index-blood-loss-calculator.html'},text:'New in the Shock Index and Blood Loss Calculator: a stepwise PPH checklist, shock index trend chart with a 5-minute observation timer, modified SI, a massive transfusion checklist and a big-number Emergency mode.'},{id:'listen-1',text:'New: Tap Listen on any guideline topic to hear it read aloud - great for revision on the go.'},{id:'flow-1',verbatim:1,go:{x:'jump',key:'gtg|GTG 52'},text:"My Guidelines: Flow Charts are rolling out. The diagrams turn guideline pathways into step-by-step references for revision, and each chart now appears inside its own guideline topic - open Postpartum Haemorrhage (GTG 52) to see one. Use the source guideline to check the details."}],
+ 'index.html':[{id:'algo-btn-1',go:{x:'jump',key:'gtg|GTG 76'},text:'New: Algorithms button in guideline topics - tap it on any topic that has an algorithm to see its charts.'},{id:'offline-2d',text:'New: Our apps now work offline for 2 days. Open any app once while online, and it keeps working even with no internet, so it stays with you at work even where there is no connection. Just reconnect for a moment every 2 days to stay up to date. Offline use stays linked to your email and registered devices.'},{id:'gtg34-dec25-update',go:{x:'jump',key:'gtg|GTG 34'},text:'New: GTG 34, Ovarian Cysts in Postmenopausal Women, reflects the RCOG December 2025 update. Asymptomatic, simple, unilateral, unilocular cysts of 3 cm or less need no routine follow-up. For cysts over 3 cm and up to 5 cm meeting the same four criteria, with normal CA125 and RMI I below 200, consider conservative management. Repeat CA125 and transvaginal ultrasound, with transabdominal ultrasound if needed, at 4–6 months.'},{id:'cl-free-1',text:'New: The Case Log app is now FREE for a full year. Just sign in with your email, no payment needed. Log your cases and keep your portfolio ready.'},{id:'algo-link1',href:'https://myg-max.github.io/guidelines/21-algorithms-flowcharts.html',hrefText:'Open Algorithms & Flowcharts',text:'New: Open Tools on a matching guideline topic, then tap Algorithm & flowchart to jump straight to that topic. You can also browse all 80 cards in Algorithms & Flowcharts.'},{id:'rt-1',go:{x:'jump',key:'gtg|GTG 52'},text:'New: helper tools you can try now appear beside the related guideline, under its name. For example, Postpartum Haemorrhage (GTG 52) links to the Shock Index Calculator, the PPH emergency card and the Drug Dose Calculator. Cards with a Mnemonics button, on the Key points line, open a short memory aid.'},{id:'mnem-1',go:{x:'jump',key:'gtg|GTG 52'},text:'New: Mnemonics memory aids - tap the Mnemonics button on the Key points line of a guideline card. Each letter is explained, and items marked our own mnemonic are suggestions for your review.'},{id:'gtg77-2',go:{x:'jump',key:'gtg|GTG 77'},text:'New: a colour-coded aneuploidy screening flowchart now sits inside the GTG 77 card (Cell-Free Fetal DNA) - open Antenatal screening, tap Key points on that card, and tap the chart for full size.'},{id:'shock-new1',go:{x:'open',url:'5-shock-index-blood-loss-calculator.html'},text:'New in the Shock Index and Blood Loss Calculator: a stepwise PPH checklist, shock index trend chart with a 5-minute observation timer, modified SI, a massive transfusion checklist and a big-number Emergency mode.'},{id:'listen-1',text:'New: Tap Listen on any guideline topic to hear it read aloud - great for revision on the go.'},{id:'flow-1',verbatim:1,go:{x:'jump',key:'gtg|GTG 52'},text:"My Guidelines: Flow Charts are rolling out. The diagrams turn guideline pathways into step-by-step references for revision, and each chart now appears inside its own guideline topic - open Postpartum Haemorrhage (GTG 52) to see one. Use the source guideline to check the details."}],
  '1-pregnancy-breastfeeding-drug-reference.html':{id:'dr-2',go:{x:'focus',sel:'#q'},text:'Tip: My O&G Drugs now includes the dose calculator. The search also looks inside the drug entries, not just drug names.'},
  '1-index.html':{id:'mt-1',go:{x:'focus',sel:'#q'},text:'Tip: the search also looks inside the condition text, not just titles.'},
  '15-mrcog-part1-question-bank.html':[{id:'p1-mn1',go:{x:'scroll',sel:'#notesSection .nt-mnb'},text:'New: Mnemonics buttons in Study notes - a chapter with a memory aid now shows a Mnemonics button beside its name. Every letter is explained.'},{id:'p1-14',go:{x:'scroll',sel:'#notesSection'},text:"Tip: You're on the free trial: start with all 6 Physiology notes and the first 2 Endocrinology notes, listed first in Study notes. Subscribe to unlock everything else. New topics are being added to the study notes regularly, so check back often. Missed questions now come back after 1 day and 1 week, and you can practise wrong answers only."}],
@@ -85,7 +85,7 @@ function show(){
   row.remove();
   items=items.filter(function(x){return x!==it});
   label();
-  if(!items.length){d.remove();return}
+  if(!items.length){d.remove();if(window.__tnOff)window.__tnOff();return}
  }
  items.slice().forEach(function(it){
   var TN=it.TN;
@@ -159,4 +159,55 @@ function go(){var n=0;var iv=setInterval(function(){n++;var b=document.getElemen
  if(!b&&document.body)show();
  if(n>1800)clearInterval(iv)},700)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+
+/* ---- tips bulb: lives in the program strip, no count, off once read ---- */
+(function(){
+  if(document.getElementById('tnbulb-css'))return;
+  var st=document.createElement('style');st.id='tnbulb-css';
+  st.textContent=
+   '#tnbox.tn-instrip{position:relative;margin:0;padding:0;background:none;box-shadow:none;border:0;display:flex;align-items:center;align-self:center}'+
+   '#tnbox .tnbtn.tn-bulb{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:transparent;box-shadow:none;border:0;display:flex;align-items:center;justify-content:center;color:#FFC43D;font-size:15px;line-height:1;text-shadow:none;animation:tnPulse 2.2s ease-in-out infinite}'+
+   '#tnbox .tnbtn.tn-bulb .tnt,#tnbox .tnbtn.tn-bulb .tnc{display:none}'+
+   '#tnbox.is-off .tnbtn.tn-bulb{color:rgba(255,255,255,.34);animation:none;text-shadow:none}'+
+   '#tnbox.tn-floating{position:fixed;top:6px;right:10px;left:auto;z-index:9999;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}'+
+   '#tnbox.tn-instrip .tnpn{position:absolute;top:32px;right:0;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:80}'+
+   '@keyframes tnPulse{0%,100%{opacity:1}50%{opacity:.62}}';
+  document.head.appendChild(st);
+  function place(){
+    var d=document.getElementById('tnbox');if(!d)return;
+    var b=d.querySelector('.tnbtn');if(b)b.classList.add('tn-bulb');
+    var ic=d.querySelector('.tni');if(ic&&!ic.textContent.trim())ic.textContent='\uD83D\uDCA1';
+    var strip=document.getElementById('mygShell');
+    if(strip){d.classList.add('tn-instrip');d.classList.remove('tn-floating');
+      if(!strip.contains(d)){var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);}}
+    else{var tabs=document.getElementById('tabs');
+      if(tabs){d.classList.add('tn-instrip');d.classList.remove('tn-floating');
+        if(!tabs.contains(d))tabs.appendChild(d);}
+      else{d.classList.add('tn-floating');}}
+  }
+  window.__tnPlace=place;
+  window.__tnOff=function(){
+    var d=document.getElementById('tnbox');
+    if(!d){
+      var strip=document.getElementById('mygShell')||document.getElementById('tabs');if(!strip)return;
+      d=document.createElement('div');d.id='tnbox';d.className='tn-instrip is-off';
+      var b=document.createElement('button');b.type='button';b.className='tnbtn tn-bulb';b.setAttribute('aria-label','Tips');
+      b.innerHTML='<span class="tni">\uD83D\uDCA1</span>';
+      d.appendChild(b);
+      var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);
+      return;
+    }
+    d.classList.add('is-off');
+    var bb=d.querySelector('.tnbtn');if(bb)bb.classList.add('tn-bulb');
+  };
+  function ensure(){
+    place();
+    if(document.getElementById('tnbox'))return;
+    var strip=document.getElementById('mygShell')||document.getElementById('tabs');
+    if(!strip)return;
+    if(!strip.querySelector('#tnbox')&&window.__tnOff)window.__tnOff();
+  }
+  setInterval(ensure,600);setTimeout(ensure,300);
+})();
+
 })();
