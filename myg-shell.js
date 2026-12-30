@@ -36,6 +36,9 @@ var CKEY='myg_upd_v1';
 var CSS=[
  '#mygShell{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;line-height:0;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
  '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px;opacity:.95;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}',
+ '#mygShell .ms-name{font-weight:800;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;max-width:44vw}',
+ '#mygShell .ms-date{opacity:.78;font-weight:600}',
+ '@media (max-width:430px){#mygShell .ms-date{display:none}}',
  '#mygShell .ms-sp{flex:1 1 auto}',
  '#mygShell button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0;flex:none}',
  '#mygShell .ms-rf{background:#C62828;color:#fff;border:1px solid #8E1F1F}',
@@ -57,6 +60,9 @@ var CSS=[
  '#mygShell .ms-panel{position:absolute;top:calc(100% + 6px);right:8px;left:auto;width:min(94vw,340px);max-height:66vh;overflow:auto;display:none;grid-template-columns:1fr;gap:8px;padding:10px;border:1px solid #ffbf8a;border-radius:12px;background:#fff7ed;color:#143344;z-index:2147483002;box-shadow:0 12px 30px rgba(9,30,45,.3)}',
  '#mygShell .ms-panel.on{display:grid}',
  '#mygShell .ms-badge{position:absolute;top:-3px;right:-5px;min-width:13px;height:13px;padding:0 3px;border-radius:8px;background:#FFC43D;color:#3A2200;font:800 9px/13px system-ui,sans-serif;text-align:center;pointer-events:none}',
+ '#mygShell .ms-tips summary>svg{width:14px;height:14px;flex:none}',
+ '#mygShell .ms-tips.is-new summary{background:#FFC43D;border-color:#FFD97A;color:#3A2200;box-shadow:0 0 0 2px rgba(255,196,61,.45)}',
+ '#mygShell .ms-tips.is-read summary{opacity:.62}',
  /* Language: the app's own <select> stays in the DOM, driven by our compact menu */
  '#mygShell .ms-lang{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:26px;line-height:0}',
  '#mygShell .ms-lhost{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;opacity:0!important;pointer-events:none!important;display:block!important}',
@@ -217,13 +223,28 @@ function adoptTips(bar){
  if(!el)return false;
  var host=document.createElement('div');host.className='ms-tips';
  host.appendChild(el);
- var c=el.querySelector('.calc-tips-count');
- if(c){
-  var n=String(c.textContent).replace(/[^0-9]/g,'');
-  if(n){var bd=document.createElement('span');bd.className='ms-badge';bd.textContent=n;host.appendChild(bd)}
- }
+
  var sum=el.querySelector('summary');
- if(sum&&!sum.getAttribute('aria-label'))sum.setAttribute('aria-label','Tips');
+ if(sum){
+  if(!sum.getAttribute('aria-label'))sum.setAttribute('aria-label','Tips');
+  var sv=sum.querySelector('svg');
+  if(sv){
+   sv.setAttribute('fill','none');
+   sv.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7V16h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/>';
+  }
+  var seenKey='myg_tips_seen_'+NAME;
+  function sig(){
+   var g=el.querySelector('.calc-tip-grid');
+   var n=g?g.querySelectorAll('.calc-tip').length:0;
+   var t=g&&g.firstElementChild?(g.firstElementChild.textContent||'').slice(0,40):'';
+   return n+'|'+t;
+  }
+  function isRead(){try{return localStorage.getItem(seenKey)===sig()}catch(e){return false}}
+  function paintBulb(){host.classList.toggle('is-read',isRead());host.classList.toggle('is-new',!isRead())}
+  function markRead(){try{localStorage.setItem(seenKey,sig())}catch(e){}paintBulb()}
+  paintBulb();
+  el.addEventListener('toggle',function(){if(el.open)markRead();else paintBulb()});
+ }
  bar.appendChild(host);
  var grid=el.querySelector('.calc-tip-grid');
  if(grid){
@@ -305,7 +326,8 @@ function build(){
  if(!document.body)return;
  css();
  var bar=document.createElement('div');bar.id='mygShell';
- var dt=document.createElement('span');dt.className='ms-date';dt.textContent='Updated '+fmt(stamp());bar.appendChild(dt);
+ var nm=document.createElement('span');nm.className='ms-name';nm.textContent=NAME;bar.appendChild(nm);
+ var dt=document.createElement('span');dt.className='ms-date';dt.textContent='\u00b7 Updated '+fmt(stamp());bar.appendChild(dt);
  var sp=document.createElement('span');sp.className='ms-sp';bar.appendChild(sp);
  if(APK){
   var ap=icon('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M5 19h14"/></svg>');
@@ -327,7 +349,7 @@ function build(){
  bar.appendChild(ex);
  if(document.body.firstChild){document.body.insertBefore(bar,document.body.firstChild)}else{document.body.appendChild(bar)}
  built=true;
- apiStamp(function(d){take(parseAny(d));dt.textContent='Updated '+fmt(stamp())});
+ apiStamp(function(d){take(parseAny(d));dt.textContent='\u00b7 Updated '+fmt(stamp())});
  arm();
 }
 function tick(){try{build();hideAll();var b=document.querySelector('#mygShell .ms-ap');if(b&&!updDone)checkUpdate(b)}catch(e){}}
