@@ -63,9 +63,16 @@ function css(){if(document.getElementById('msCss'))return;var s=document.createE
 
 function hardReload(){
  var b=document.getElementById('msRf');if(b)b.style.opacity='.55';
- try{if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}catch(e){}
+ try{if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k)}catch(e){}})})}catch(e){}
  try{localStorage.removeItem(CKEY)}catch(e){}
- location.replace(location.pathname+'?r='+Date.now());
+ var u=location.pathname+'?r='+Date.now();
+ try{
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+   if(!html||html.length<200)throw 0;
+   document.open();document.write(html);document.close();
+  }).catch(function(){location.replace(u)});
+ }catch(e){location.replace(u)}
 }
 
 function isStandalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){return false}}

@@ -47,10 +47,19 @@ function apiStamp(cb,force){
 function hardReload(){
  var btn=document.getElementById('hvRefreshTop');
  if(btn){btn.style.opacity='.55'}
- try{if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}
+ /* drop any service worker and stored caches so nothing can serve an old shell */
+ try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}catch(e){}
+ try{if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k)}catch(e){}})})}catch(e){}
  try{localStorage.removeItem(CKEY)}catch(e){}
  var u=location.pathname+'?r='+Date.now();
- location.replace(u);
+ /* fetch the page ourselves and rewrite the document: this lands on the current
+    design even inside an app wrapper whose WebView would serve a cached copy */
+ try{
+  fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+   if(!html||html.length<2000)throw 0;
+   document.open();document.write(html);document.close();
+  }).catch(function(){location.replace(u)});
+ }catch(e){location.replace(u)}
 }
 function wire(){
  var ids=['hvRefreshTop','refreshFab','refresh'];
