@@ -95,7 +95,8 @@ function css(){
   document.head.appendChild(s);
 }
 
-var ov=null,cur=0,list=[];
+var ov=null,cur=0,list=[],pushed=false;
+function closeOv(){if(!ov)return;ov.hidden=true;if(pushed){pushed=false;try{history.back()}catch(e){}}}
 function open(listIn,start){
   list=listIn||[];cur=start||0;
   if(!ov){
@@ -103,12 +104,16 @@ function open(listIn,start){
     ov.innerHTML='<div class="a-hd"><div class="a-tt"></div><button type="button" class="a-x" aria-label="Close">Close</button></div>'
       +'<div class="a-tabs" hidden></div><div class="a-bd"><img alt=""></div><div class="a-ft"><a target="_blank" rel="noopener noreferrer">Open full size</a></div>';
     document.body.appendChild(ov);
-    ov.querySelector('.a-x').addEventListener('click',function(){ov.hidden=true});
-    ov.addEventListener('click',function(e){if(e.target===ov)ov.hidden=true});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)ov.hidden=true});
+    ov.querySelector('.a-x').addEventListener('click',closeOv);
+    ov.addEventListener('click',function(e){if(e.target===ov)closeOv()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)closeOv()});
   }
-  ov.hidden=false;render();
+  ov.hidden=false;
+  if(!pushed){try{history.pushState({algOv:1},'',location.href);pushed=true}catch(e){}}
+  render();
 }
+/* The phone's back gesture closes the viewer instead of leaving the app. */
+window.addEventListener('popstate',function(){if(!ov||ov.hidden)return;ov.hidden=true;pushed=false});
 function render(){
   if(!ov)return;
   var it=list[cur]||{};
