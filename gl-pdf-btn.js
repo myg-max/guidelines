@@ -15,12 +15,13 @@ function add(){
   for(var i=0;i<rows.length;i++){
     var r=rows[i];
     if(r.querySelector('.pdfb'))continue;
-    var tools=r.querySelector('.rt-b');
-    if(!tools)continue;
+    var tools=r.querySelector('.rt-b'),star=r.querySelector('.fv-star');
     var a=document.createElement('a');
     a.className='pdfb';a.href=FOLDER;a.target='_blank';a.rel='noopener noreferrer';
     a.textContent='PDF';a.title='Our PDFs';a.setAttribute('aria-label','Open our PDFs');
-    r.insertBefore(a,tools);
+    if(tools)r.insertBefore(a,tools);
+    else if(star)r.insertBefore(a,star);
+    else r.appendChild(a);
   }
 }
 function start(){css();add();try{new MutationObserver(function(){add()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
