@@ -66,6 +66,9 @@ R(a,'so creatinine and urea fall.','so creatinine (about 45 to 65 micromol/L) an
 R(a,'Pregnancy is hypercoagulable (','Pregnancy is hypercoagulable and fibrinolysis is reduced (');
 A(a,'Reset osmostat: plasma osmolality falls about 10 mOsm/kg and sodium about 5 mmol/L. After 20 weeks the supine uterus compresses the IVC, so use left lateral tilt.');
 G('Cardiovascular and haematological changes in pregnancy',a.title);G('Respiratory and renal changes in pregnancy',a.title);
+/* two facts the collapsed duplicates held that the survivors lacked (30 Dec 2026) */
+R(T('Maternal physiological adaptation to pregnancy'),'respiratory rate is unchanged','respiratory rate, vital capacity and FEV1 are unchanged');
+R(T('Infections in pregnancy and fetal consequences'),'Toxoplasmosis: chorioretinitis','Toxoplasmosis (cats and undercooked meat): chorioretinitis');
 /* remove merged duplicates */
 var rm=[['Cardiovascular and haematological changes in pregnancy'],['Respiratory and renal changes in pregnancy'],['Diagnostic test measures'],['Choosing a statistical test',1],['Inheritance patterns and prenatal screening'],['Drugs in pregnancy: high-yield points'],['Menstrual cycle and the two-cell, two-gonadotrophin model'],['Development of the genital tract and fetal circulation'],['Infections in pregnancy: organism, risk, action']];
 for(var i=0;i<rm.length;i++){var k=rm[i][1]==null?0:rm[i][1];for(var j=0;j<N.length;j++)if(N[j].title===rm[i][0]&&k--===0){N.splice(j,1);break}}
