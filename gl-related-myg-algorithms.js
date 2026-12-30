@@ -12,6 +12,9 @@ var EXTRA={
  '76':[{slug:'thyroid-pregnancy-pathway',title:'Thyroid disease in pregnancy: the pathway',
         img:'thyroid-pregnancy-pathway.jpg',root:true,
         note:'RCOG Green-top 76 (2025). From booking to the drug, on one page.'}],
+ '42':[{slug:'gtg42-shoulder-dystocia-2026',title:'Shoulder dystocia 2026: from counselling to emergency care',
+        img:'gtg42-shoulder-dystocia-2026.png',root:true,
+        note:'RCOG Green-top 42, third edition (2026). The emergency sequence on one page.'}],
  '21':[{slug:'ectopic-pregnancy-pathway',title:'Ectopic pregnancy: choosing the treatment',
         img:'gtg21-ectopic.png',root:true,
         note:'RCOG Green-top 21 (2016). From the scan to the decision, on one page.'}]
