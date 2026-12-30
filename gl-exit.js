@@ -11,9 +11,17 @@ var CSS=[
  '#mygExit{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#08192A,#0A2E28);color:#fff;font-family:Quicksand,system-ui,-apple-system,sans-serif;text-align:center;padding:32px}',
  '#mygExit .xw{font-size:27px;font-weight:700}',
  '#mygExit .xw i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1FA97F;margin-left:8px;vertical-align:middle}',
- '#mygExit p{margin:26px 0 0;font-size:16px;color:#7ED6BC;font-weight:600}',
+ '#mygExit h2{margin:22px 0 0;font-size:23px;font-weight:700;color:#fff}',
+ '#mygExit p{margin:12px 0 0;font-size:14px;color:#7ED6BC;font-weight:600;max-width:300px;line-height:1.5}',
  '#mygExit .xs{margin-top:10px;font-size:12.5px;color:#8FA3B0;line-height:1.5;max-width:260px}',
- '#mygExit button{margin-top:26px;background:none;border:1px solid rgba(255,255,255,.25);color:#E9C46A;border-radius:22px;padding:9px 18px;font:600 13px Quicksand,system-ui,sans-serif;cursor:pointer}'
+ '#mygExit .xb{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;justify-content:center}',
+ '#mygExit button{border-radius:22px;padding:11px 18px;font:700 13px Quicksand,system-ui,sans-serif;cursor:pointer}',
+ '#mygExit .xback{background:#E9C46A;border:1px solid #E9C46A;color:#0A2E28}',
+ '#mygExit .xout{background:none;border:1px solid rgba(255,255,255,.3);color:#D7DEE4;font-weight:600;display:inline-flex;align-items:center}',
+ '#mygExit .xback{display:inline-flex;align-items:center}',
+ '#mygExit .xout:active,#mygExit .xback:active{transform:scale(.97)}',
+ '#mygExit p.pulse{animation:xpulse .6s ease}',
+ "@keyframes xpulse{0%,100%{opacity:1}50%{opacity:.35}}"
 ].join('');
 function css(){if(document.getElementById('xcss'))return;var s=document.createElement('style');s.id='xcss';s.textContent=CSS;document.head.appendChild(s)}
 function isStandalone(){
@@ -24,13 +32,28 @@ function showExit(st){
  var d=document.createElement('div');d.id='mygExit';
  var w=document.createElement('div');w.className='xw';w.textContent='My Guidelines';
  var dot=document.createElement('i');w.appendChild(dot);
- var p=document.createElement('p');p.textContent=st?'You can close the app now.':'You can close this page now.';
- var s=document.createElement('div');s.className='xs';
- s.textContent=st?'Swipe up or press back to leave. Your saved cards stay on this device.'
-                :'Close this tab, or swipe it away. Your saved cards stay on this device.';
- var b=document.createElement('button');b.type='button';b.textContent='Back to the app';
- b.addEventListener('click',function(){var n=document.getElementById('mygExit');if(n)n.remove()});
- d.appendChild(w);d.appendChild(p);d.appendChild(s);d.appendChild(b);
+ var h=document.createElement('h2');h.textContent='Leaving already?';
+ var p=document.createElement('p');
+ p.textContent=st?'Close the app whenever you are ready. Your saved cards stay on this device.'
+                :'Your saved cards stay on this device, so you can pick up where you left off.';
+ var row=document.createElement('div');row.className='xb';
+ var back=document.createElement('button');back.type='button';back.className='xback';
+ back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/></svg>Return to application';
+ back.addEventListener('click',function(){var n=document.getElementById('mygExit');if(n)n.remove()});
+ var out=document.createElement('button');out.type='button';out.className='xout';
+ out.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M9 15.5c.8-1 1.8-1.5 3-1.5s2.2.5 3 1.5"/></svg>Sure, exit';
+ out.addEventListener('click',function(){
+  try{window.close()}catch(e){}
+  var q=document.getElementById('mygExit');
+  if(!q)return;
+  var line=q.querySelector('p');
+  if(line){
+   line.textContent="The browser won't close it for me. Use its own close button when you are ready.";
+   line.classList.remove('pulse');void line.offsetWidth;line.classList.add('pulse');
+  }
+ });
+ row.appendChild(back);row.appendChild(out);
+ d.appendChild(w);d.appendChild(h);d.appendChild(p);d.appendChild(row);
  document.body.appendChild(d);
 }
 function go(){
