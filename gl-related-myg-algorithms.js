@@ -15,7 +15,12 @@ var EXTRA={
 };
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h5v5H6zM13 15h5v5h-5zM8.5 9v3.5a2 2 0 002 2h3"/></svg>';
 
-function key(code){return String(code||'').replace(/^GTG\s+/i,'').replace(/^NICE\s+/i,'').trim()}
+function key(code){
+  var s=String(code||'').replace(/^NICE\s+|^GTG\s+/i,'').trim();
+  var m=s.match(/^(NG\d+|CG\d+|\d{1,3}[a-z]?|CHC|EC|IUC|FAM)/);
+  return m?m[1]:'';
+}
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
 function fileOf(e){
   if(e.img)return BASE+e.img;
   return BASE+e.slug+(e.slug==='ovarian-cyst'?'-gtg34-2025.svg':'.png');
@@ -35,6 +40,26 @@ var BY={};
     }
   }
 })();
+/* Charts whose code is not a guideline code (TOG articles, England screening series, supplements)
+   are reached by their title instead, so a topic still gets the button when a chart exists for it. */
+var BYTITLE=[];
+(function(){
+  for(var i=0;i<MAN.length;i++){
+    var e=MAN[i],t=norm(e.title);
+    if(!t||t.split(' ').length<3)continue;
+    BYTITLE.push({t:t,item:{title:e.title,src:fileOf(e),note:e.source_line||'',slug:e.slug}});
+  }
+  BYTITLE.sort(function(a,b){return b.t.length-a.t.length});
+})();
+function byTitle(title){
+  var nt=norm(title);
+  if(nt.length<12)return null;
+  for(var i=0;i<BYTITLE.length;i++){
+    var mt=BYTITLE[i].t;
+    if(nt===mt||nt.indexOf(mt)>-1)return [BYTITLE[i].item];
+  }
+  return null;
+}
 
 function css(){
   if(document.getElementById('glalgcss'))return;
@@ -125,6 +150,10 @@ function apply(){
     var chip=c.querySelector('.r .b');
     var code=chip?chip.textContent.trim():'';
     var m=code?BY[key(code)]:null;
+    if((!m||!m.length)&&!c.classList.contains('k-pil')){
+      var tt=c.querySelector('.r .t');
+      if(tt)m=byTitle(tt.textContent);
+    }
     if(!m||!m.length){ if(c.hasAttribute('data-alg')||c.querySelector('.algb'))cleanup(c); continue; }
     var have=c.querySelector('.algb');
     if(have){
