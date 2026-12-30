@@ -97,8 +97,8 @@ function css(){
      Squeezing it into a sixth column made the labels of every chip on the row overflow. */
    /* The chip row wraps to the width of its buttons instead of squeezing them into fixed columns,
      so no label can run outside its own button at any screen width. */
-   '#list .card>.fc-trow{display:flex;flex-wrap:wrap;gap:6px}'
-  +'#list .card>.fc-trow>.fc-chip{flex:0 1 auto;min-width:0;grid-column:auto;grid-row:auto;justify-self:auto}'
+   '#list .card>.fc-trow{display:flex!important;flex-wrap:wrap!important;gap:6px!important}'
+  +'#list .card>.fc-trow>.fc-chip{flex:0 1 auto!important;min-width:0!important;grid-column:auto!important;grid-row:auto!important;justify-self:auto!important}'
   +'#list .card>.fc-trow>.fc-chip svg{flex:none}'
    /* Key points line, for surfaces without the chip row */
   +'.algb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:104px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#6A1B9A;border:1.5px solid #6A1B9A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}'
