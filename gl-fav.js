@@ -10,22 +10,21 @@ function countFav(){var m=load(),n=0;for(var k in m)if(m.hasOwnProperty(k))n++;r
 function toggle(u){var m=load();if(m[u])delete m[u];else m[u]=1;put(m);return !!m[u]}
 var favMode=false,appsMode=false;
 var APPS=[
- ['MRCOG Part 1 Question Bank','15-mrcog-part1-question-bank.html','744 single-best-answer questions on the basic and applied sciences, with study notes and full-length mock papers.'],
- ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','Over 1,000 SBA and EMQ questions with explained answers and timed mock papers.'],
- ['MRCOG Part 3 OSCE Preparation','10-mrcog-part3-osce.html','Practice OSCE stations with mark schemes and pre-recorded audio for the patient role.'],
- ['Timing of Birth: Maternal Illness','maternal-timing/1-index.html','When to deliver, condition by condition, with the source guideline for each.'],
- ['My O&G Drugs','1-pregnancy-breastfeeding-drug-reference.html','Pregnancy and breastfeeding prescribing guide: 150 medicines with trimester ratings, doses, safer alternatives and a dose calculator'],
- ['VTE Risk Calculator','2-vte-risk-calculator-pregnancy.html','Venous thromboembolism risk score for antenatal, postnatal and gynaecology patients, following the RCOG guideline.'],
- ['Digital Partograph','3-digital-partograph.html','Labour progress chart with alert and action lines, aligned to WHO and NICE guidance.'],
- ['CTG Interpretation Trainer','4-ctg-interpretation-trainer.html','Practise classifying CTG traces using NICE NG229, with simulated cases.'],
- ['Shock Index and Blood Loss Calculator','5-shock-index-blood-loss-calculator.html','Calculates shock index and estimated blood loss and grades severity for obstetric haemorrhage.'],
- ['Pregnancy Tests by Week','7-pregnancy-tests-by-week.html','Which screening tests, scans and blood tests are due at each week of pregnancy.'],
- ['Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html','FIGO staging and key points for cervical, endometrial, ovarian, vulval and vaginal cancer.'],
- ['Antenatal Lab Interpretation Trainer','11-antenatal-lab-trainer.html','Case-based practice in reading antenatal laboratory results.'],
- ['Fetal Growth Chart and EDD Calculator','12-fetal-growth-edd-calculator.html','Calculates EDD and plots fetal growth on centile charts.'],
- ['Ultrasound Interpretation Trainer','13-ultrasound-interpretation-trainer.html','Obstetric and gynaecological scan cases to practise interpretation.'],
- ['Obstetric Emergency Algorithms','14-obstetric-emergency-algorithms.html','Step-by-step emergency checklists with a timer, including postpartum haemorrhage and eclampsia.'],
- ['OET Study Hub','','OET preparation','lock']
+ ['My Guidelines','index.html','Every RCOG Green-top, NICE and TOG guideline in one place. You are here.'],
+ ['MRCOG Part 1: Questions and Study Notes','15-mrcog-part1-question-bank.html','1,000+ SBAs across the basic and applied sciences, with study notes and mock papers.'],
+ ['MRCOG Part 2 Question Bank','9-mrcog-question-bank.html','500 SBAs and 500 EMQs with explanations and the NICE / RCOG source for each.'],
+ ['MRCOG Part 3 OSCE and Viva','25-mrcog-part3-osce-and-viva.html','37 stations, communication trainer, patient simulator, mock circuit and a 413-question viva bank.'],
+ ['Saudi Board Question Bank','17-saudi-board-question-bank.html','374 SBAs with blueprint-weighted mocks for the Saudi Board final written exam.'],
+ ['My O&G Calculators','14-og-calculators.html','Due date, Bishop score, anti-D dose, APGAR, VTE risk and shock index in one app.'],
+ ['My O&G Investigations','22-og-investigations.html','Antenatal lab cases, scan cases and a fetal growth chart with EDD calculator.'],
+ ['My O&G Decisions','23-og-decisions.html','Timing of birth, test schedule, differential diagnosis trainer and case pathways.'],
+ ['My O&G Drugs','1-pregnancy-breastfeeding-drug-reference.html','150 medicines in pregnancy and lactation with doses, safer alternatives and a dose calculator.'],
+ ['My Algorithms & Flowcharts','21-algorithms-flowcharts.html','80 obstetrics and gynaecology algorithms built from NICE and RCOG guidance.'],
+ ['My Gynaecological Cancer Staging','8-gynaecological-cancer-staging.html','Every FIGO stage and sub-stage with diagrams and a WHO prognostic score.'],
+ ['My O&G Emergencies','14-obstetric-emergency-algorithms.html','Step-by-step emergency checklists with a built-in timer.'],
+ ['My Case Log','19-case-log.html','Log your procedures and get an appraisal summary. Entries stay on this device.'],
+ ['My UKMEC Condition Checker','20-ukmec-condition-checker.html','UKMEC 2025 eligibility categories for conditions and contraceptive methods.'],
+ ['My Labour Room','24-my-labour-room.html','WHO labour care guide partograph, second-stage and GBS timers, fourth-stage monitoring.']
 ];
 var st=document.createElement('style');
 st.textContent='.fv-wrap{display:flex;align-items:stretch}'
