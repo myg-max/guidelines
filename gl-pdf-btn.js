@@ -1,8 +1,11 @@
-/* PDF button on every topic card: one compact button in the top row, before Tools.
-   It opens the folder where we keep the guideline PDFs we publish, view-only in Drive. */
+/* PDF button on a topic card: one compact button in the top row, before Tools.
+   It opens that topic's own PDF, hosted in the app. A topic with no PDF gets no button. */
 (function(){
 "use strict";
-var FOLDER='/guidelines/pdfs.html';
+var FILES={
+  '76':'/guidelines/thyroid-pregnancy-gtg76-summary.pdf',
+  'Laparoscopy':'/guidelines/laparoscopy-essentials-series.pdf'
+};
 function css(){
   if(document.getElementById('glpdfcss'))return;
   var s=document.createElement('style');s.id='glpdfcss';
@@ -11,17 +14,25 @@ function css(){
   document.head.appendChild(s);
 }
 function add(){
-  var rows=document.querySelectorAll('.card .fv-wrap');
-  for(var i=0;i<rows.length;i++){
-    var r=rows[i];
-    if(r.querySelector('.pdfb'))continue;
-    var tools=r.querySelector('.rt-b'),star=r.querySelector('.fv-star');
+  var cards=document.querySelectorAll('.card');
+  for(var i=0;i<cards.length;i++){
+    var c=cards[i], row=c.querySelector('.fv-wrap');
+    if(!row)continue;
+    var chip=c.querySelector('.r .b');
+    var code=chip?chip.textContent.trim():'';
+    var file=FILES[code]||null;
+    var have=c.querySelector('.pdfb');
+    /* a card that already carries its own PDF link needs no second one */
+    if(file&&(c.querySelector('a.mp')||c.querySelector('a.hp')))file=null;
+    if(!file){ if(have)have.parentNode.removeChild(have); continue; }
+    if(have){ if(have.getAttribute('href')!==file)have.setAttribute('href',file); continue; }
+    var tools=row.querySelector('.rt-b'),star=row.querySelector('.fv-star');
     var a=document.createElement('a');
-    a.className='pdfb';a.href=FOLDER;a.target='_self';
-    a.textContent='PDF';a.title='Our PDFs';a.setAttribute('aria-label','Open our PDFs');
-    if(tools)r.insertBefore(a,tools);
-    else if(star)r.insertBefore(a,star);
-    else r.appendChild(a);
+    a.className='pdfb';a.href=file;a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent='PDF';a.title='Open this topic PDF';a.setAttribute('aria-label','Open this topic PDF');
+    if(tools)row.insertBefore(a,tools);
+    else if(star)row.insertBefore(a,star);
+    else row.appendChild(a);
   }
 }
 function start(){css();add();try{new MutationObserver(function(){add()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
