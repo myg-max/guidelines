@@ -1,12 +1,12 @@
 /* Malaria in pregnancy: the published series, inside its topic.
    Adds one card to the malaria topic in the guideline list: a cover thumbnail,
    the series title, an in-app viewer (page images, view-only) and a PDF link.
-   Pages and the PDF live under /guidelines/malaria/ and /guidelines/docs/. */
+   Pages and the PDF sit at the repo root, served under /guidelines/. */
 (function(){
 'use strict';
-var BASE='/guidelines/malaria/';
+var BASE='/guidelines/';
 var PAGES=16;
-var PDF='/guidelines/docs/malaria-in-pregnancy-series.pdf';
+var PDF='/guidelines/malaria-in-pregnancy-series.pdf';
 var TITLE='Malaria in pregnancy - the full series';
 var SUB='16 pages: prevention, suspect and treat, follow-up, and the diagnostic flowchart. Based on the WHO Guidelines for Malaria, 10 September 2026.';
 var CSS=[
