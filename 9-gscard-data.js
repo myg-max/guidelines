@@ -683,5 +683,127 @@ var GSCARD={
    "at-which-point-does-nice-ng207-advise-offering-a-membrane-sweep-": "the same membrane sweep question asked again",
    "a-nulliparous-woman-in-spontaneous-labour-with-intact-membranes-": "the second-stage examination interval without an epidural"
   }
+ },
+ "Intrapartum care": {
+  "gl": "NICE NG235 (intrapartum care); RCOG GTG 26 and GTG 45; NICE NG207",
+  "b": [
+   "Fetal blood sampling: lactate 4.2 to 4.8 mmol/L is borderline (repeat within 30 minutes if the CTG stays pathological); 4.9 or more is abnormal and birth is expedited.",
+   "Avoid fetal blood sampling with HIV and a detectable viral load, and in suspected fetal bleeding disorders or maternal infection risk.",
+   "Assisted birth: mid-cavity or rotational births are a trial in theatre with a senior operator and a plan for caesarean.",
+   "Forceps succeed more often than ventouse but cause more perineal trauma; sequential instruments increase neonatal trauma.",
+   "Declining induction at 42+0: at least twice-weekly CTG plus ultrasound assessment of liquor.",
+   "Planned VBAC after one caesarean and one previous vaginal birth: success about 85 to 90%.",
+   "Breech vaginal birth is not offered with an estimated fetal weight above 3.8 kg.",
+   "Established first stage delay: amniotomy, then oxytocin increased no more often than every 30 minutes, with continuous CTG.",
+   "Second stage: delay pushing for up to 2 hours in a nulliparous woman with an epidural; birth expected within 2 hours of the active second stage in a multiparous woman.",
+   "Remifentanil patient-controlled analgesia is now an option under NG235 for women who want parenteral analgesia."
+  ],
+  "q": {
+   "during-labour-fetal-blood-sampling-gives-a-scalp-lactate-of-4-5-": "classifying a scalp lactate, and what follows",
+   "in-which-situation-should-fetal-blood-sampling-in-labour-be-avoi": "when fetal blood sampling must be avoided",
+   "per-rcog-gtg-26-assisted-vaginal-birth-a-nulliparous-woman-has-m": "where a mid-cavity rotational birth should happen",
+   "per-rcog-gtg-26-which-statement-compares-ventouse-with-non-rotat": "the trade-off between forceps and ventouse",
+   "per-nice-ng207-a-low-risk-woman-reaches-42-0-weeks-and-declines-": "monitoring when induction is declined at 42 weeks",
+   "per-rcog-gtg-45-a-woman-planning-vbac-has-had-one-lower-segment-": "VBAC success with a previous vaginal birth",
+   "a-woman-with-a-term-breech-presentation-wishes-to-plan-a-vaginal": "the fetal weight that rules out vaginal breech birth",
+   "a-woman-in-her-first-labour-has-regular-contractions-and-progres": "naming delay in the first stage",
+   "per-nice-ng235-delay-in-the-established-first-stage-is-confirmed": "the first step in confirmed first-stage delay",
+   "oxytocin-is-started-for-confirmed-delay-in-the-established-first": "how oxytocin is increased",
+   "a-nulliparous-woman-with-an-epidural-is-confirmed-fully-dilated-": "when to delay pushing with an epidural",
+   "a-multiparous-woman-without-an-epidural-is-in-the-active-second-": "the expected duration of the second stage in a multipara",
+   "which-pharmacological-analgesia-option-was-added-by-nice-ng235-2": "the newer parenteral analgesia option"
+  }
+ },
+ "Postnatal care": {
+  "gl": "RCOG GTG 29 and GTG 64; NICE CG192 and NG235; CoSRH; Society for Endocrinology",
+  "b": [
+   "Third-degree tear: 3a is under 50% of the external sphincter, 3b over 50%, 3c involves the internal sphincter. Repair in theatre by a trained operator.",
+   "Secondary PPH: most often retained products or endometritis; antibiotics and ultrasound first, evacuation if tissue remains.",
+   "Postpartum psychosis is a psychiatric emergency: same-day assessment, mother and baby unit.",
+   "Mastitis: keep breastfeeding and remove milk effectively; an abscess needs ultrasound-guided aspiration, not incision.",
+   "Postnatal depression: validated tool (Edinburgh scale) and psychological therapy; consider antidepressants compatible with breastfeeding.",
+   "Not breastfeeding: contraception from day 21, because ovulation can precede the first period.",
+   "Lactational amenorrhoea is over 98% effective only if the baby is under 6 months, feeds fully, and menstruation has not returned.",
+   "Post-dural puncture headache is postural; conservative measures first, then a blood patch.",
+   "Late breathlessness with orthopnoea after birth suggests peripartum cardiomyopathy: echocardiography. Palpitations at 4 months suggest postpartum thyroiditis; failure to lactate after a haemorrhage suggests Sheehan syndrome."
+  ],
+  "q": {
+   "per-rcog-gtg-29-a-tear-involves-more-than-50-of-the-external-and": "classifying a third-degree tear",
+   "ten-days-after-birth-a-woman-has-acute-insomnia-agitation-confus": "recognising postpartum psychosis",
+   "a-breastfeeding-woman-has-a-painful-hot-red-area-on-one-breast-w": "managing mastitis while breastfeeding",
+   "per-rcog-gtg-37a-a-woman-with-a-previous-unprovoked-pe-has-an-un": "postnatal prophylaxis after a previous unprovoked PE",
+   "twelve-days-after-a-vaginal-birth-a-woman-has-heavy-fresh-bleedi": "secondary PPH: infection before surgery",
+   "a-third-degree-tear-3c-is-diagnosed-after-vaginal-birth-what-are": "where an OASIS repair should be done",
+   "at-the-6-week-postnatal-check-a-woman-reports-persistent-low-moo": "assessing probable postnatal depression",
+   "per-nice-cg192-a-woman-is-brought-to-the-emergency-department-8-": "the psychiatric emergency in the first days",
+   "a-breastfeeding-woman-has-a-painful-fluctuant-breast-swelling-wi": "managing a breast abscess",
+   "per-rcog-gtg-64-five-days-after-caesarean-birth-a-woman-has-woun": "recognising necrotising fasciitis in a caesarean wound",
+   "per-cosrh-guidance-a-woman-who-is-not-breastfeeding-and-not-usin": "when contraception is needed if not breastfeeding",
+   "what-are-the-criteria-for-the-lactational-amenorrhoea-method-lam": "the three conditions for lactational amenorrhoea",
+   "a-woman-has-a-severe-headache-3-days-after-an-epidural-in-labour": "post-dural puncture headache",
+   "a-woman-presents-3-weeks-after-delivery-with-progressive-breathl": "peripartum cardiomyopathy",
+   "a-woman-with-type-1-diabetes-had-a-baby-4-months-ago-she-now-rep": "postpartum thyroiditis",
+   "per-society-for-endocrinology-guidance-following-an-emergency-ca": "Sheehan syndrome after major haemorrhage"
+  }
+ },
+ "Medical disorders in pregnancy": {
+  "gl": "NICE NG64, NG109, NG133; RCOG GTG 68 and GTG 69; BTS/SIGN, UK Green Book",
+  "b": [
+   "Epilepsy: sodium valproate is avoided; switch before conception under specialist care, folic acid 5 mg until 12 weeks, and monitor lamotrigine levels as clearance rises.",
+   "Reduce antiepileptic doses back towards pre-pregnancy levels after birth, because levels rise again once clearance falls.",
+   "Asthma: continue inhaled corticosteroids; uncontrolled asthma is the greater risk.",
+   "Thyroid: propylthiouracil in the first trimester (carbimazole embryopathy), then switch to carbimazole; TSH-receptor antibodies predict fetal thyrotoxicosis.",
+   "Subclinical hypothyroidism with TSH above 10 mIU/L: treat with levothyroxine.",
+   "Renal transplant: switch mycophenolate to azathioprine before conception; continue tacrolimus and prednisolone.",
+   "Inflammatory bowel disease: continue biologics; live vaccines (including rotavirus) are contraindicated in the baby in utero exposure.",
+   "Anaemia: Hb below 110 g/L in the first trimester and below 105 g/L later; oral iron first, and investigate a non-iron cause if ferritin is normal or high.",
+   "Hyperemesis: give thiamine before any dextrose-containing fluid, to prevent Wernicke encephalopathy.",
+   "Pertussis vaccination from 16 weeks, ideally 16 to 32 weeks, in every pregnancy."
+  ],
+  "q": {
+   "per-nice-ng64-a-woman-with-a-prosthetic-heart-valve-is-in-labour": "antibiotic prophylaxis for a prosthetic valve in labour",
+   "per-uk-renal-and-pregnancy-guidance-a-renal-transplant-recipient": "switching immunosuppression before conception",
+   "a-pregnant-woman-is-found-to-have-subclinical-hypothyroidism-wit": "treating subclinical hypothyroidism in pregnancy",
+   "per-rcog-gtg-68-a-woman-taking-antiepileptic-drugs-plans-a-pregn": "the folic acid dose with antiepileptic drugs",
+   "per-rcog-gtg-68-a-woman-with-epilepsy-controlled-on-lamotrigine-": "lamotrigine levels in pregnancy",
+   "per-bts-sign-asthma-guideline-which-statement-about-asthma-manag": "asthma treatment in pregnancy",
+   "a-woman-with-ulcerative-colitis-takes-sulfasalazine-and-is-plann": "sulfasalazine and folic acid",
+   "a-pregnant-woman-with-graves-disease-has-high-tsh-receptor-antib": "TSH-receptor antibodies and the fetus",
+   "per-bta-ata-and-mhra-guidance-why-is-propylthiouracil-preferred-": "why propylthiouracil comes first in the first trimester",
+   "a-woman-with-epilepsy-is-planning-pregnancy-and-takes-sodium-val": "valproate before conception",
+   "a-woman-with-epilepsy-had-her-lamotrigine-dose-increased-twice-d": "reducing the antiepileptic dose after birth",
+   "a-pregnant-woman-has-pulmonary-arterial-hypertension-modified-wh": "pregnancy in pulmonary arterial hypertension",
+   "per-the-uk-green-book-and-bsg-guidance-a-woman-with-inflammatory": "biologics in IBD and live vaccines for the baby",
+   "a-woman-at-35-weeks-has-severe-itching-of-the-palms-and-soles-wi": "severe itching with raised bile acids",
+   "what-does-the-evidence-say-about-ursodeoxycholic-acid-udca-in-in": "what ursodeoxycholic acid does and does not do",
+   "per-nice-ng109-and-cks-a-urine-culture-sent-for-a-clinical-reaso": "treating asymptomatic bacteriuria",
+   "what-haemoglobin-thresholds-define-anaemia-in-pregnancy-in-uk-pr": "the haemoglobin thresholds in pregnancy",
+   "a-woman-with-sickle-cell-disease-is-planning-pregnancy-which-pre": "preconception care in sickle cell disease",
+   "per-the-uk-green-book-pertussis-chapter-at-what-gestation-should": "pertussis vaccination timing",
+   "per-rcog-gtg-69-a-woman-at-22-weeks-has-hyperemesis-gravidarum-w": "thiamine in hyperemesis"
+  }
+ },
+ "Fetal medicine & infections in pregnancy": {
+  "gl": "RCOG SIP 56, GTG 13, GTG 31, GTG 65; NICE HTG420; UK NSC",
+  "b": [
+   "Primary CMV: amniocentesis for CMV PCR at 21 weeks or more and at least 6 weeks after infection.",
+   "Parvovirus B19: serial ultrasound and MCA-PSV for anaemia; intrauterine transfusion if hydrops develops.",
+   "Chickenpox exposure in a non-immune woman: VZV immunoglobulin within 10 days; oral aciclovir from day 7 of the rash if she develops it.",
+   "No routine screening for toxoplasmosis in the UK.",
+   "Fetal anaemia: MCA peak systolic velocity of 1.5 MoM or more; the same Doppler guides transfusions.",
+   "Early-onset FGR with reversed end-diastolic flow: birth by 32 weeks after steroids, sooner if ductus venosus or cCTG deteriorates.",
+   "Neural tube defect in a previous pregnancy: folic acid 5 mg from before conception until 12 weeks.",
+   "RhD-negative woman with no antibodies: high-throughput cell-free fetal DNA RHD testing can target anti-D."
+  ],
+  "q": {
+   "per-rcog-sip-56-congenital-cmv-a-woman-has-confirmed-primary-cmv": "amniocentesis for CMV, and its timing",
+   "a-woman-is-confirmed-to-have-parvovirus-b19-infection-at-16-week": "parvovirus and fetal anaemia surveillance",
+   "per-rcog-gtg-13-2024-update-a-pregnant-woman-who-is-vzv-igg-nega": "managing chickenpox exposure and infection",
+   "per-uk-national-screening-committee-and-rcog-which-statement-abo": "why toxoplasmosis is not screened for",
+   "per-rcog-gtg-31-at-30-weeks-fgr-shows-reversed-end-diastolic-umb": "birth timing in FGR with reversed end-diastolic flow",
+   "per-bnf-neural-tube-defect-prevention-a-woman-whose-previous-pre": "high-dose folic acid after a neural tube defect",
+   "per-rcog-gtg-65-red-cell-antibodies-which-doppler-measurement-de": "the Doppler that detects fetal anaemia",
+   "per-nice-htg420-an-rhd-negative-woman-with-no-antibodies-asks-wh": "targeted anti-D using cell-free fetal DNA"
+  }
  }
 };
