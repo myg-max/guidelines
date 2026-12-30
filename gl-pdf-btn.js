@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var FILES={
-  '76':'/guidelines/thyroid-pregnancy-gtg76-summary.pdf',
+  'GTG 76':'/guidelines/thyroid-pregnancy-gtg76-summary.pdf',
   'Laparoscopy':'/guidelines/laparoscopy-essentials-series.pdf'
 };
 function css(){
