@@ -95,12 +95,9 @@ function css(){
   document.head.appendChild(s);
 }
 
-var ov=null,cur=0,list=[],ovDepth=0,ovSkip=0;
-function closeOv(){
-  if(!ov)return;
-  ov.hidden=true;
-  if(ovDepth>0){var n=ovDepth;ovDepth=0;ovSkip++;try{history.go(-n)}catch(e){}setTimeout(function(){ovSkip=0},700)}
-}
+var ov=null,cur=0,list=[];
+function armBack(){try{if(!history.state||!history.state.mygBack)history.pushState({mygBack:1},'',location.href)}catch(e){}}
+function closeOv(){if(ov)ov.hidden=true}
 function open(listIn,start){
   list=listIn||[];cur=start||0;
   if(!ov){
@@ -113,14 +110,17 @@ function open(listIn,start){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)closeOv()});
   }
   ov.hidden=false;
-  try{history.pushState({algOv:1},'',location.href);ovDepth++}catch(e){}
+  armBack();
   render();
 }
-/* The phone's back gesture closes the viewer instead of leaving the app. */
-window.addEventListener('popstate',function(){
-  if(ovSkip>0){ovSkip=0;return}
-  if(ovDepth>0)ovDepth--;
-  if(ov&&!ov.hidden){ov.hidden=true;ovDepth=0}
+/* The phone's back gesture closes the viewer rather than showing the exit screen.
+   The app keeps one armed history entry for its own back handling, so this closes the
+   viewer, stops the event before the exit screen sees it, and re-arms the entry. */
+window.addEventListener('popstate',function(ev){
+  if(!ov||ov.hidden)return;
+  if(ev&&ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  ov.hidden=true;
+  armBack();
 },true);
 function render(){
   if(!ov)return;
