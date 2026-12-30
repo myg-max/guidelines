@@ -2,7 +2,7 @@
 #gl-recent{margin:0;border:0;max-width:none;overflow:visible}
 #gl-recent>summary{display:none}
 #gl-recent .gl-recent-body{padding:0}
-#gl-recent .rc-list{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#gl-recent .rc-list{background:#fff;border-radius:9px;overflow:hidden auto;max-height:238px;box-shadow:0 1px 2px rgba(0,0,0,.12);-webkit-overflow-scrolling:touch}
 #gl-recent .rc-row{display:flex;align-items:center;gap:7px;padding:0 9px;height:34px;box-sizing:border-box;border-bottom:1px solid #e9eff4;text-decoration:none;color:#12355B}
 #gl-recent .rc-row:last-child{border-bottom:0}
 #gl-recent .rc-code{flex:0 0 auto;font:800 9.5px/1 system-ui,sans-serif;color:#0e6b6e;background:#e6f4f2;border-radius:5px;padding:4px 5px;white-space:nowrap}
