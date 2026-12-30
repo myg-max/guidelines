@@ -142,9 +142,16 @@ function showExit(){
  d.appendChild(w);d.appendChild(h);d.appendChild(p);d.appendChild(row);
  document.body.appendChild(d);
 }
-function arm(){try{history.pushState({mygBack:1},'',location.href)}catch(e){}}
+var armedHref=null,lastHref=null;
+function arm(){armedHref=location.href;lastHref=location.href;try{history.pushState({mygBack:1},'','')}catch(e){}}
+window.addEventListener('hashchange',function(){lastHref=location.href});
 window.addEventListener('popstate',function(){
+ var prev=lastHref;lastHref=location.href;
  if(document.getElementById('mygExit')){try{window.close()}catch(e){}return}
+ /* The app moved inside itself (a calculator, a guideline): never treat that as leaving. */
+ var h=(location.hash||'').replace('#','');
+ if(h)return;
+ if(prev&&prev!==armedHref&&(prev.split('#')[1]||''))return;
  showExit();
 });
 
