@@ -39,7 +39,7 @@ function showExit(st){
  var row=document.createElement('div');row.className='xb';
  var back=document.createElement('button');back.type='button';back.className='xback';
  back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/></svg>Return to application';
- back.addEventListener('click',function(){var n=document.getElementById('mygExit');if(n)n.remove()});
+ back.addEventListener('click',function(){var n=document.getElementById('mygExit');if(n)n.remove();arm()});
  var out=document.createElement('button');out.type='button';out.className='xout';
  out.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M9 15.5c.8-1 1.8-1.5 3-1.5s2.2.5 3 1.5"/></svg>Sure, exit';
  out.addEventListener('click',function(){
@@ -56,6 +56,16 @@ function showExit(st){
  d.appendChild(w);d.appendChild(h);d.appendChild(p);d.appendChild(row);
  document.body.appendChild(d);
 }
+/* Back button / back gesture: one armed entry so the first back opens the exit
+   screen instead of dropping him out silently. A second back leaves as usual. */
+function arm(){
+ try{history.pushState({mygBack:1},'',location.href)}catch(e){}
+}
+window.addEventListener('popstate',function(){
+ var onExit=!!document.getElementById('mygExit');
+ if(onExit){try{window.close()}catch(e){}return}
+ showExit(isStandalone());
+});
 function go(){
  try{window.close()}catch(e){}
  setTimeout(function(){
@@ -77,7 +87,7 @@ function place(){
  if(rf.nextElementSibling!==b||b.parentNode!==rf.parentNode)rf.parentNode.insertBefore(b,rf.nextSibling);
  if(!b.__wired){b.__wired=1;b.addEventListener('click',go)}
 }
-function run(){try{place()}catch(e){}}
+function run(){try{place()}catch(e){}arm()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 if(window.MutationObserver){var mo=new MutationObserver(function(){try{place()}catch(e){}});mo.observe(document.body,{childList:true,subtree:true})}
 })();
