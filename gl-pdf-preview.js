@@ -17,8 +17,8 @@ function css(){
  if(document.getElementById('glpdfcss'))return;
  var s=document.createElement('style');s.id='glpdfcss';
  s.textContent=
- '.fv-wrap .pdfb{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:24px;margin:0 6px 0 4px;padding:0 8px;border:1px solid #b9d3d6;border-radius:8px;background:#fff;color:#124658;font:800 10.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.03em;cursor:pointer}'+
- '.fv-wrap .pdfb:active{background:#e8f1f3}'+
+ '.fc-trow .pdfb{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:0;margin:0;padding:2px 6px;border:1px solid rgba(0,0,0,0);border-radius:7px;background:transparent;color:#124658;font:700 10.5px/1.13 system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer}'+
+ '.fc-trow .pdfb:active{background:#e8f1f3}'+
  '#pdfView{position:fixed;inset:0;z-index:2147483600;background:#0b1420;display:flex;flex-direction:column}'+
  '#pdfView .vh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0e2b3a;color:#fff;font:700 13px system-ui,sans-serif;flex:none}'+
  '#pdfView .vh span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
@@ -72,14 +72,13 @@ function add(){
   var have=c.querySelector('.pdfb');
   if(!s){if(have&&have.parentNode)have.parentNode.removeChild(have);continue}
   if(have)continue;
-  var row=c.querySelector('.fv-wrap');if(!row)continue;
-  var title=row.querySelector('a.r');
+  var row=c.querySelector('.fc-trow')||c.querySelector('.fv-wrap');if(!row)continue;
   var b=document.createElement('button');
-  b.type='button';b.className='pdfb';b.textContent='PDF';
+  b.type='button';b.className='pdfb fc-chip';b.textContent='PDF';
   b.title=s.title;b.setAttribute('aria-label','Open '+s.title);
   b.setAttribute('data-k',code);
   b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open(this.getAttribute('data-k'))});
-  if(title&&title.nextSibling)row.insertBefore(b,title.nextSibling);else row.appendChild(b);
+  row.appendChild(b);
  }
 }
 function start(){css();hideBoxes();add();try{new MutationObserver(function(){hideBoxes();add()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
