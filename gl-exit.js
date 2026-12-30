@@ -34,8 +34,8 @@ function showExit(st){
  var dot=document.createElement('i');w.appendChild(dot);
  var h=document.createElement('h2');h.textContent='Leaving already?';
  var p=document.createElement('p');
- p.textContent=st?'Close the app whenever you are ready. Your saved cards stay on this device.'
-                :'Your saved cards stay on this device, so you can pick up where you left off.';
+ p.textContent=st?'Close the app whenever you are ready, or press Back once more. Your saved cards stay on this device.'
+                :'Your saved cards stay on this device. Press Back once more, or close the tab, to leave.';
  var row=document.createElement('div');row.className='xb';
  var back=document.createElement('button');back.type='button';back.className='xback';
  back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.1 2.1 1.7 3.5 1.7s2.6-.6 3.5-1.7"/></svg>Return to application';
@@ -48,7 +48,7 @@ function showExit(st){
   if(!q)return;
   var line=q.querySelector('p');
   if(line){
-   line.textContent="The browser won't close it for me. Use its own close button when you are ready.";
+   line.textContent="The browser won't close it for me. Press Back once more, or use its close button.";
    line.classList.remove('pulse');void line.offsetWidth;line.classList.add('pulse');
   }
  });
