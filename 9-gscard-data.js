@@ -12,7 +12,28 @@ var GSCARD={
    "Severe pre-eclampsia: magnesium sulfate, total fluids 80 mL/hour, hourly urine output, birth after stabilisation.",
    "Postnatal: stop methyldopa within 2 days; enalapril is first choice while breastfeeding; annual BP review after pre-eclampsia."
   ],
-  "q": {}
+  "q": {
+   "a-woman-at-high-risk-of-pre-eclampsia-books-at-10-weeks-what-asp": "who qualifies for prophylactic aspirin, and how long it runs",
+   "a-woman-at-36-weeks-has-bp-162-112-mmhg-confirmed-on-repeat-with": "first-line oral treatment of severe hypertension",
+   "a-woman-has-an-eclamptic-seizure-at-34-weeks-after-abcde-and-cal": "the magnesium loading regimen",
+   "a-woman-with-pre-eclampsia-has-asthma-which-antihypertensive-sho": "which antihypertensive to avoid in asthma",
+   "a-woman-is-seen-at-28-weeks-with-bp-148-98-and-no-proteinuria-or": "what a placental growth factor test is for",
+   "a-woman-took-methyldopa-for-gestational-hypertension-she-deliver": "why methyldopa is stopped after birth",
+   "a-woman-with-pre-eclampsia-is-now-37-2-weeks-with-controlled-blo": "the timing of birth in pre-eclampsia at term",
+   "what-blood-pressure-target-does-nice-ng133-set-for-women-treated": "the treatment target, which is not the diagnostic threshold",
+   "a-woman-with-chronic-hypertension-becomes-pregnant-while-taking-": "which antihypertensives must stop in pregnancy",
+   "per-the-bnf-and-local-magnesium-protocol-a-woman-on-a-magnesium-": "recognising magnesium toxicity and its antidote",
+   "when-does-postnatal-blood-pressure-typically-reach-its-peak-afte": "when postnatal blood pressure peaks, and how often to check it",
+   "how-is-significant-proteinuria-defined-for-diagnosing-pre-eclamp": "the proteinuria thresholds that define pre-eclampsia",
+   "per-isshp-2021-a-woman-at-33-weeks-has-new-hypertension-150-100-": "pre-eclampsia without proteinuria, when organ dysfunction is present",
+   "a-woman-had-severe-pre-eclampsia-in-her-first-pregnancy-at-her-p": "recurrence risk and later cardiovascular risk at the postnatal review",
+   "per-nice-ng133-a-woman-with-severe-pre-eclampsia-and-hellp-syndr": "whether steroids may delay a birth that is already indicated",
+   "a-woman-has-a-tonic-clonic-seizure-at-36-weeks-with-bp-170-110-m": "the magnesium regimen for eclampsia, including how long it runs",
+   "a-woman-with-asthma-is-at-33-weeks-with-a-blood-pressure-of-164-": "choosing an antihypertensive when asthma rules out labetalol",
+   "a-woman-has-an-eclamptic-seizure-on-the-ward-which-magnesium-sul": "the same magnesium regimen, asked a second way",
+   "a-woman-is-admitted-with-severe-pre-eclampsia-at-34-weeks-and-tr": "the monitoring frequency in severe pre-eclampsia",
+   "a-woman-has-severe-pre-eclampsia-and-remains-an-inpatient-with-p": "fetal assessment in severe pre-eclampsia"
+  }
  },
  "Postpartum haemorrhage": {
   "gl": "RCOG Green-top Guideline 52 — Postpartum haemorrhage",
@@ -88,11 +109,11 @@ var GSCARD={
    "which-finding-at-booking-should-prompt-an-offer-of-an-oral-gluco": "the obstetric history that triggers testing",
    "at-a-routine-antenatal-visit-a-woman-s-urine-reagent-strip-shows": "what a single 2+ of glycosuria does and does not mean",
    "which-statement-about-assessing-a-woman-s-risk-of-developing-ges": "which tests must not be used to diagnose gestational diabetes",
-   "a-woman-is-diagnosed-with-gdm-at-28-weeks-her-fasting-plasma-glu": "combining a high fasting glucose with a macrosomic fetus",
+   "a-woman-with-gestational-diabetes-on-insulin-needs-antenatal-cor": "combining a high fasting glucose with a macrosomic fetus",
    "what-ultrasound-surveillance-does-nice-ng3-recommend-in-a-pregna": "the growth and liquor scan schedule in diabetes",
    "per-nice-ng3-a-woman-who-had-gdm-has-a-fasting-plasma-glucose-of": "how to act on an abnormal postnatal fasting glucose",
    "what-postnatal-testing-does-nice-ng3-2020-amendment-recommend-af": "the postnatal testing schedule after gestational diabetes",
-   "at-26-weeks-an-oral-glucose-tolerance-test-gives-a-fasting-gluco": "the same insulin rule, with the fasting value given only as a number"
+   "a-woman-with-gestational-diabetes-has-consistently-been-above-he": "the same insulin rule, with the fasting value given only as a number"
   }
  },
  "VTE in pregnancy": {
@@ -182,7 +203,27 @@ var GSCARD={
    "Ectopic: expectant if hCG is low and falling, methotrexate if hCG under 1,500 with no heartbeat and a mass under 35 mm, surgery if unstable or ruptured.",
    "After methotrexate: hCG on days 4 and 7, expect a 15% fall; no pregnancy for 3 months."
   ],
-  "q": {}
+  "q": {
+   "a-haemodynamically-stable-woman-has-an-ectopic-pregnancy-mass-30": "who is suitable for methotrexate rather than surgery",
+   "a-transvaginal-scan-shows-a-mean-gestational-sac-diameter-of-27-": "the scan criteria that let you diagnose miscarriage, and the second opinion",
+   "what-is-the-recommended-drug-regimen-for-medical-management-of-a": "the medical regimen for a missed miscarriage",
+   "regarding-anti-d-in-early-pregnancy-which-statement-is-correct": "when anti-D is and is not needed in early pregnancy",
+   "a-woman-with-a-confirmed-miscarriage-chooses-expectant-managemen": "the expectant-management window",
+   "a-woman-needs-surgery-for-an-ectopic-pregnancy-and-the-contralat": "salpingectomy versus salpingotomy when the other tube is healthy",
+   "per-nice-ng126-a-woman-chooses-medical-management-of-an-incomple": "the medical regimen for an incomplete miscarriage",
+   "per-rcog-gtg-38-a-complete-hydatidiform-mole-is-diagnosed-what-i": "how a molar pregnancy is evacuated",
+   "a-woman-has-a-confirmed-unruptured-tubal-ectopic-pregnancy-and-i": "the hCG ceiling for methotrexate in a stable ectopic",
+   "per-nice-ng126-which-woman-is-suitable-for-expectant-management-": "the criteria for expectant management of an ectopic",
+   "a-woman-with-a-pregnancy-of-unknown-location-has-serial-hcg-meas": "the hCG rise that suggests a developing intrauterine pregnancy",
+   "per-nice-ng126-after-single-dose-methotrexate-for-an-ectopic-pre": "the hCG fall expected after methotrexate",
+   "per-nice-ng126-what-precautions-must-a-woman-follow-after-methot": "the precautions during methotrexate treatment",
+   "per-rcog-gtg-64-a-woman-with-a-septic-miscarriage-fever-39-4-c-u": "source control in septic miscarriage",
+   "which-statement-about-serum-progesterone-in-early-pregnancy-asse": "why serum progesterone is not used to diagnose miscarriage",
+   "a-scan-shows-a-gestational-sac-with-a-mean-diameter-of-20-mm-and": "the repeat-scan interval before diagnosing miscarriage",
+   "which-surgical-options-for-miscarriage-does-nice-ng126-support-i": "the surgical options for miscarriage, including outpatient care",
+   "per-nice-ng126-in-a-woman-who-conceived-by-ivf-an-intrauterine-p": "heterotopic pregnancy after IVF",
+   "a-haemodynamically-stable-woman-has-a-28-mm-unruptured-tubal-ect": "the same methotrexate criteria at a different mass size"
+  }
  },
  "Sepsis in pregnancy": {
   "gl": "RCOG Green-top Guideline 64 — Bacterial sepsis in pregnancy",
@@ -220,7 +261,20 @@ var GSCARD={
    "Steroids need additional insulin; ketone testing whenever unwell or hyperglycaemic.",
    "Postnatal: stop insulin immediately after birth in most women with GDM; fasting glucose at 6–13 weeks."
   ],
-  "q": {}
+  "q": {
+   "a-woman-with-type-2-diabetes-is-planning-pregnancy-what-preconce": "the preconception HbA1c target",
+   "what-dose-of-folic-acid-does-nice-ng3-recommend-for-women-with-p": "the higher folic acid dose and its dates",
+   "what-retinal-surveillance-does-nice-ng3-recommend-in-pregnancy-f": "retinal surveillance in pregnancy",
+   "what-renal-assessment-does-nice-ng3-advise-at-booking-for-a-woma": "renal assessment at booking",
+   "a-woman-with-type-2-diabetes-who-takes-gliclazide-and-metformin-": "which oral agents stop before pregnancy and which continue",
+   "what-glucose-monitoring-technology-does-nice-ng3-recommend-offer": "who is offered continuous glucose monitoring",
+   "a-pregnant-woman-with-type-1-diabetes-is-admitted-vomiting-with-": "why DKA can appear at near-normal glucose in pregnancy",
+   "a-woman-with-uncomplicated-pre-existing-diabetes-reaches-37-week": "the birth window in pre-existing diabetes",
+   "a-woman-with-gestational-diabetes-is-now-40-4-weeks-and-undelive": "what happens when a woman with gestational diabetes reaches 40+4",
+   "a-woman-with-diabetes-in-pregnancy-is-given-antenatal-corticoste": "insulin cover during antenatal corticosteroids",
+   "what-neonatal-care-does-nice-ng3-advise-for-the-baby-of-a-woman-": "neonatal care: feeding early and checking glucose",
+   "a-woman-with-type-1-diabetes-on-multiple-daily-injections-has-su": "when an insulin pump is offered"
+  }
  },
  "Multiple pregnancy": {
   "gl": "NICE NG137 — Twin and triplet pregnancy",
@@ -232,7 +286,21 @@ var GSCARD={
    "Aspirin 75–150 mg from 12 weeks if pre-eclampsia risk factors are present; low-dose aspirin for all is not recommended.",
    "Twin-to-twin transfusion with Quintero stage II–IV before 26 weeks: fetoscopic laser ablation."
   ],
-  "q": {}
+  "q": {
+   "a-woman-has-an-uncomplicated-dichorionic-diamniotic-twin-pregnan": "the growth-scan interval in dichorionic twins",
+   "a-woman-with-a-twin-pregnancy-has-no-other-risk-factors-for-pre-": "twins as a moderate pre-eclampsia risk factor, and the aspirin rule",
+   "in-an-uncomplicated-twin-pregnancy-where-the-first-twin-is-cepha": "mode of birth when the first twin is cephalic",
+   "per-rcog-guidance-on-twin-birth-immediately-after-vaginal-birth-": "what to do immediately after the first twin is born",
+   "how-is-twin-anaemia-polycythaemia-sequence-taps-screened-for-and": "MCA-PSV for twin anaemia polycythaemia sequence",
+   "in-a-monochorionic-twin-pregnancy-selective-fetal-growth-restric": "the definition of selective fetal growth restriction in monochorionic twins",
+   "at-what-gestation-does-nice-ng137-recommend-a-full-blood-count-t": "the anaemia screening points in twin pregnancy",
+   "what-does-nice-ng137-advise-about-preventing-preterm-birth-in-an": "why routine cerclage and progesterone are not offered in unselected twins",
+   "per-rcog-gtg-51-one-fetus-of-a-monochorionic-twin-pair-has-a-let": "cord occlusion for a lethal anomaly in a monochorionic pair",
+   "a-dating-scan-shows-a-vanishing-twin-an-empty-second-sac-alongsi": "how a vanishing twin affects screening tests",
+   "a-woman-has-an-uncomplicated-trichorionic-triamniotic-triplet-pr": "the birth timing for trichorionic triplets",
+   "what-intrapartum-analgesia-monitoring-advice-does-nice-ng137-giv": "fetal monitoring in twin labour",
+   "a-monochorionic-diamniotic-twin-pregnancy-at-19-weeks-shows-a-re": "staging twin-to-twin transfusion from the liquor volumes"
+  }
  },
  "Antenatal care, placenta & growth": {
   "gl": "NICE NG201 — Antenatal care; RCOG GTG 27a and GTG 31",
@@ -244,6 +312,29 @@ var GSCARD={
    "SGA with normal umbilical artery Doppler: surveillance every 2 weeks, birth from 37+0 weeks.",
    "Antepartum haemorrhage: no digital examination until praevia is excluded; anti-D for RhD-negative women within 72 hours."
   ],
-  "q": {}
+  "q": {
+   "per-nice-ng201-by-when-should-the-antenatal-booking-appointment-": "the booking deadline and why it matters",
+   "per-rcog-gtg-27a-at-the-20-week-scan-the-placenta-is-low-lying-1": "the follow-up of a low-lying placenta found at the anomaly scan",
+   "per-rcog-gtg-27a-which-combination-carries-the-highest-risk-of-p": "the history that most predicts placenta accreta spectrum",
+   "per-rcog-gtg-31-how-are-sga-and-severe-sga-defined": "the SGA and severe SGA definitions",
+   "per-rcog-gtg-57-2nd-edition-2026-a-woman-at-39-weeks-reports-red": "what to do when reduced movements persist with a normal CTG",
+   "per-rcog-gtg-22-anti-d-an-rhd-negative-woman-has-an-antepartum-h": "anti-D after an antepartum haemorrhage, and the Kleihauer",
+   "per-nice-ng137-what-timing-of-planned-birth-is-offered-for-uncom": "planned birth timing in twins",
+   "a-woman-presents-with-painless-vaginal-bleeding-at-34-weeks-and-": "the examination that must not be done when praevia is possible",
+   "a-woman-with-an-uncomplicated-pregnancy-asks-when-she-will-be-of": "the offer of induction after 41 weeks",
+   "how-many-routine-antenatal-appointments-does-nice-ng201-recommen": "the number of routine antenatal appointments",
+   "what-vitamin-d-advice-does-nice-give-to-all-pregnant-women": "vitamin D in pregnancy",
+   "what-is-the-uk-chief-medical-officers-advice-on-alcohol-in-pregn": "the alcohol advice",
+   "what-carbon-monoxide-co-screening-does-nice-saving-babies-lives-": "carbon monoxide testing at booking and at 36 weeks",
+   "a-woman-has-an-asymptomatic-low-lying-placenta-placenta-praevia-": "planned caesarean timing for asymptomatic praevia",
+   "a-placenta-is-reported-as-possibly-low-lying-on-a-transabdominal": "transvaginal scanning when the placental position is unclear",
+   "at-booking-a-woman-has-a-major-risk-factor-for-a-small-for-gesta": "the growth-surveillance schedule for a major SGA risk factor",
+   "an-sga-fetus-at-36-weeks-has-normal-umbilical-artery-doppler-and": "birth timing for SGA with normal Doppler",
+   "per-rcog-and-isuog-guidance-how-is-oligohydramnios-defined-on-ul": "how oligohydramnios is defined",
+   "a-deepest-vertical-pool-of-12-cm-is-found-at-28-weeks-polyhydram": "the investigations after polyhydramnios",
+   "which-measurement-is-used-to-date-a-pregnancy-at-the-dating-scan": "which measurement dates a pregnancy after 84 mm CRL",
+   "a-woman-with-two-previous-caesareans-has-an-anterior-low-lying-p": "birth timing when accreta is suspected with a previous caesarean",
+   "at-29-1-weeks-a-woman-with-a-singleton-pregnancy-attends-a-routi": "fundal height measurement in the third trimester"
+  }
  }
 };
