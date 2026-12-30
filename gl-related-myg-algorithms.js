@@ -1,7 +1,8 @@
-/* Algorithms button beside Mnemonics on every topic card that has a flowchart.
+/* Algorithms button on every topic card that has a flowchart.
    Charts come from the existing Flow Charts library (flow-manifest.js) plus drawings made for a
-   topic that are not in the library yet. Nothing here invents content: a topic shows the button
-   only when a real chart exists for it. */
+   topic that are not in the library yet. Nothing is invented: a topic shows the button only when a
+   real chart exists for it. On the home the button joins the card's chip row as a sixth chip, next
+   to Mnemonics; elsewhere it sits in the Key points line beside the Mnemonics button. */
 (function(){
 "use strict";
 var BASE='/guidelines/flow/release/';
@@ -12,6 +13,8 @@ var EXTRA={
         img:'thyroid-pregnancy-pathway.jpg',root:true,
         note:'RCOG Green-top 76 (2025). From booking to the drug, on one page.'}]
 };
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h5v5H6zM13 15h5v5h-5zM8.5 9v3.5a2 2 0 002 2h3"/></svg>';
+
 function key(code){return String(code||'').replace(/^GTG\s+/i,'').replace(/^NICE\s+/i,'').trim()}
 function fileOf(e){
   if(e.img)return BASE+e.img;
@@ -37,11 +40,17 @@ function css(){
   if(document.getElementById('glalgcss'))return;
   var s=document.createElement('style');s.id='glalgcss';
   s.textContent=
-   '.algb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:104px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#6A1B9A;border:1.5px solid #6A1B9A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}'
+   /* card chip row: a sixth chip, on the wide layout beside Mnemonics, on phones on its own line */
+   '#list .card>.fc-trow.hasalgrow{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) 0 minmax(0,.9fr) minmax(0,1fr) minmax(0,1.05fr)}'
+  +'#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:6;grid-row:1}'
+  +'@media(max-width:560px){#list .card>.fc-trow.hasalgrow{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 0 minmax(0,1fr) minmax(0,1.17fr)}'
+  +'#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:1/-1;grid-row:2;margin-top:4px}}'
+   /* Key points line, for surfaces without the chip row */
+  +'.algb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:104px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#6A1B9A;border:1.5px solid #6A1B9A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}'
   +'.algb.solo{right:10px}'
-  +'.algb:active{background:#6A1B9A;color:#fff}'
   +'details.sum.hasmn.hasalg>summary{padding-right:205px}'
   +'details.sum.hasalg:not(.hasmn)>summary{padding-right:118px}'
+   /* viewer */
   +'#algOv{position:fixed;inset:0;z-index:99997;background:#0e1a24;display:flex;flex-direction:column;font-family:system-ui,-apple-system,sans-serif}'
   +'#algOv[hidden]{display:none}'
   +'#algOv .a-hd{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#12355b;color:#fff}'
@@ -60,7 +69,7 @@ function css(){
 
 var ov=null,cur=0,list=[];
 function open(listIn,start){
-  list=listIn;cur=start||0;
+  list=listIn||[];cur=start||0;
   if(!ov){
     ov=document.createElement('div');ov.id='algOv';ov.hidden=true;
     ov.innerHTML='<div class="a-hd"><div class="a-tt"></div><button type="button" class="a-x" aria-label="Close">Close</button></div>'
@@ -70,17 +79,17 @@ function open(listIn,start){
     ov.addEventListener('click',function(e){if(e.target===ov)ov.hidden=true});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)ov.hidden=true});
   }
-  ov.hidden=false;
-  render();
+  ov.hidden=false;render();
 }
 function render(){
+  if(!ov)return;
   var it=list[cur]||{};
   ov.querySelector('.a-tt').textContent=it.title||'Algorithms';
-  var img=ov.querySelector('.a-bd img');img.src=it.src;img.alt=it.title||'';
+  var img=ov.querySelector('.a-bd img');if(it.src)img.src=it.src;img.alt=it.title||'';
   var note=ov.querySelector('.a-note');
   if(!note){note=document.createElement('div');note.className='a-note';ov.querySelector('.a-bd').appendChild(note)}
   note.textContent=it.note||'';
-  var ft=ov.querySelector('.a-ft a');ft.href=it.src;
+  ov.querySelector('.a-ft a').href=it.src||'#';
   var tabs=ov.querySelector('.a-tabs');
   if(list.length>1){
     tabs.hidden=false;tabs.innerHTML='';
@@ -91,39 +100,64 @@ function render(){
   } else { tabs.hidden=true; tabs.innerHTML=''; }
 }
 
+function newButton(code,m){
+  var bt=document.createElement('a');
+  bt.className='algb';bt.setAttribute('role','button');bt.href='#';
+  bt.textContent='Algorithms';
+  bt.setAttribute('data-code',code);
+  bt.setAttribute('aria-label','Algorithms for '+code);
+  bt.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open(m,0)});
+  return bt;
+}
+function cleanup(c){
+  var b=c.querySelector('.algb');if(b)b.parentNode.removeChild(b);
+  if(c.hasAttribute('data-alg'))c.removeAttribute('data-alg');
+  var d=c.querySelector('details.sum.hasalg');if(d)d.classList.remove('hasalg');
+  var row=c.querySelector(':scope > .fc-trow.hasalgrow');
+  if(row&&!row.querySelector('[data-fc-slot="6"]'))row.classList.remove('hasalgrow');
+}
+
 function apply(){
   css();
-  var cards=document.querySelectorAll('.card:not([data-alg])');
+  var cards=document.querySelectorAll('.card');
   for(var i=0;i<cards.length;i++){
     var c=cards[i];
-    var b=c.querySelector('.r .b');if(!b)continue;
-    var code=b.textContent.trim();
-    var m=BY[key(code)];
-    if(!m||!m.length)continue;
-    var d=c.querySelector('details.sum');if(!d)continue;
-    var sm=d.querySelector('summary');if(!sm)continue;
-    c.setAttribute('data-alg','1');
+    var chip=c.querySelector('.r .b');
+    var code=chip?chip.textContent.trim():'';
+    var m=code?BY[key(code)]:null;
+    if(!m||!m.length){ if(c.hasAttribute('data-alg')||c.querySelector('.algb'))cleanup(c); continue; }
+    var have=c.querySelector('.algb');
+    if(have){
+      if(have.getAttribute('data-code')!==code){have.setAttribute('data-code',code);have.setAttribute('aria-label','Algorithms for '+code);}
+      continue;
+    }
+    var bt=newButton(code,m);
+    var row=c.querySelector(':scope > .fc-trow');
+    if(row){
+      /* The home's chip row: join it as the sixth chip, after Mnemonics. */
+      row.classList.add('hasalgrow');
+      bt.setAttribute('data-fc-slot','6');
+      bt.classList.add('fc-chip');
+      bt.insertAdjacentHTML('afterbegin',ICON);
+      row.appendChild(bt);
+      c.setAttribute('data-alg','1');
+      continue;
+    }
+    var d=c.querySelector('details.sum');
+    if(!d){continue}
+    var sm=d.querySelector('summary');
+    if(!sm){continue}
     d.classList.add('hasalg');
-    var bt=document.createElement('a');
-    bt.className='algb';bt.setAttribute('role','button');bt.href='#';
-    bt.textContent='Algorithms';
-    bt.setAttribute('aria-label','Algorithms for '+code);
+    c.setAttribute('data-alg','1');
     if(!sm.querySelector('.mnb'))bt.classList.add('solo');
-    (function(mm){
-      bt.addEventListener('click',function(e){
-        e.preventDefault();e.stopPropagation();
-        open(mm,0);
-      });
-    })(m);
     sm.appendChild(bt);
   }
-  /* If the Mnemonics button arrives after us, make room for it. */
+  /* keep the Key points line buttons clear of the Mnemonics button */
   var sums=document.querySelectorAll('details.sum.hasalg');
   for(var k=0;k<sums.length;k++){
     var s2=sums[k],bb=s2.querySelector('summary .algb');
     if(!bb)continue;
-    if(s2.querySelector('summary .mnb'))bb.classList.remove('solo');
-    else bb.classList.add('solo');
+    if(s2.querySelector('summary .mnb'))bb.classList.remove('solo');else bb.classList.add('solo');
   }
 }
 function go(){try{apply()}catch(e){}}
