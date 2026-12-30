@@ -585,5 +585,103 @@ var GSCARD={
    "a-56-year-old-with-postmenopausal-bleeding-has-a-hysterectomy-th": "when to refer for Lynch testing after surgery",
    "a-62-year-old-has-a-pelvic-ultrasound-with-bilateral-multilocula": "calculating the RMI in a postmenopausal woman"
   }
+ },
+ "Urogynaecology": {
+  "gl": "NICE NG123 — Urinary incontinence and pelvic organ prolapse",
+  "b": [
+   "Overactive bladder: bladder training for at least 6 weeks with fluid advice first; then an anticholinergic or mirabegron.",
+   "Mirabegron is a beta-3 agonist with no anticholinergic load: use it when anticholinergics are unsuitable (frailty, cognitive impairment, glaucoma, constipation).",
+   "Stress incontinence: supervised pelvic floor muscle training for at least 3 months is first-line; duloxetine is second-line only.",
+   "Urodynamics are not needed when the diagnosis is clear; they are for mixed or complicated pictures, previous surgery or voiding difficulty.",
+   "Surgery for stress incontinence: retropubic mid-urethral sling, colposuspension or autologous rectus fascial sling as a choice; bulking agents only when other surgery is unsuitable.",
+   "Botulinum toxin for refractory overactive bladder only after counselling that she can self-catheterise.",
+   "Prolapse: pelvic floor training and a pessary for women avoiding surgery; pessary reviewed at least every 6 months.",
+   "Vaginal mesh for prolapse needs regional MDT review and explicit counselling; sacrocolpopexy is the durable repair for vault prolapse."
+  ],
+  "q": {
+   "per-nice-ng123-a-woman-has-urgency-frequency-nocturia-and-urge-i": "first-line treatment of overactive bladder",
+   "per-nice-ng123-overactive-bladder-has-not-improved-with-bladder-": "the drug to choose when anticholinergics are unsuitable",
+   "per-nice-ng123-a-woman-has-symptomatic-stage-ii-prolapse-and-wan": "conservative management of prolapse",
+   "per-nice-ng123-a-woman-is-considering-surgery-for-pelvic-organ-p": "the rules around vaginal mesh",
+   "per-nice-ng123-which-statement-about-duloxetine-for-stress-urina": "where duloxetine sits",
+   "per-nice-ng123-a-woman-has-clear-pure-stress-urinary-incontinenc": "when urodynamics are not needed",
+   "a-woman-with-stress-incontinence-also-has-urgency-voiding-diffic": "urodynamics for a mixed and complicated picture",
+   "according-to-nice-ng123-what-applies-when-a-woman-with-stress-in": "counselling on the surgical options for stress incontinence",
+   "a-woman-chooses-an-autologous-rectus-fascial-sling-for-stress-in": "the trade-off with an autologous fascial sling",
+   "which-statement-about-intramural-urethral-bulking-agents-for-str": "when bulking agents are appropriate",
+   "before-offering-botulinum-toxin-a-bladder-injections-for-refract": "the precondition for botulinum toxin",
+   "a-postmenopausal-woman-has-overactive-bladder-symptoms-and-marke": "vaginal oestrogen in postmenopausal overactive bladder",
+   "per-nice-ng123-and-ta290-which-statement-about-mirabegron-for-ov": "what mirabegron is and what it avoids",
+   "a-woman-with-refractory-overactive-bladder-has-failed-drug-thera": "when sacral neuromodulation is considered",
+   "a-woman-has-symptomatic-prolapse-of-the-vaginal-vault-after-hyst": "the operation for vault prolapse",
+   "a-woman-with-uterine-prolapse-wishes-to-keep-her-uterus-which-op": "operations that preserve the uterus",
+   "a-woman-using-a-ring-pessary-for-prolapse-asks-about-follow-up-w": "pessary follow-up",
+   "a-postmenopausal-woman-has-three-culture-proven-urinary-tract-in": "recurrent urinary tract infection after the menopause",
+   "per-the-bsug-colposuspension-patient-information-2018-a-woman-is": "the long-term consequence of colposuspension"
+  }
+ },
+ "Reproductive endocrinology": {
+  "gl": "ESHRE 2024 (POI); International PCOS 2023; ESE hyperprolactinaemia; Endocrine Society hirsutism",
+  "b": [
+   "Prolactinoma: dopamine agonist (cabergoline) is first-line, including for macroadenomas, with visual field monitoring.",
+   "Premature ovarian insufficiency: karyotype and FMR1 premutation testing in every woman; add 21-hydroxylase antibodies if no cause is found.",
+   "Turner syndrome: growth hormone in childhood, oestrogen from adolescence, and cardiac and thyroid surveillance.",
+   "Complete androgen insensitivity: testes left in place after puberty with surveillance, oestrogen replacement, and gonadectomy discussed for intra-abdominal gonads.",
+   "MRKH: normal karyotype and ovaries; screen for renal and skeletal anomalies.",
+   "Hirsutism: test total testosterone with SHBG, and early-morning 17-hydroxyprogesterone to exclude non-classical congenital adrenal hyperplasia.",
+   "Rapidly progressive virilisation with a testosterone above 5 nmol/L: image the ovaries and adrenals for a tumour.",
+   "PCOS: 20 or more follicles per ovary on a modern transducer; AMH may replace ultrasound in adults, not in adolescents."
+  ],
+  "q": {
+   "a-woman-with-galactorrhoea-and-amenorrhoea-has-a-prolactin-of-2-": "first-line treatment of a prolactinoma",
+   "per-eshre-2024-poi-guideline-a-32-year-old-is-diagnosed-with-pre": "the tests every woman with premature ovarian insufficiency needs",
+   "per-international-pcos-guidance-a-woman-has-pcos-pattern-hirsuti": "excluding non-classical congenital adrenal hyperplasia",
+   "per-the-2023-international-pcos-guideline-what-is-the-role-of-se": "the place of AMH in diagnosis",
+   "per-the-2023-international-pcos-guideline-with-a-modern-high-fre": "the follicle threshold for polycystic ovarian morphology",
+   "per-the-2023-ese-hyperprolactinaemia-guideline-a-woman-with-a-pi": "treating a macroprolactinoma",
+   "per-eshre-guidance-a-24-year-old-has-primary-amenorrhoea-anosmia": "recognising Kallmann syndrome",
+   "per-the-international-turner-syndrome-guideline-a-15-year-old-ha": "managing Turner syndrome",
+   "per-the-chicago-dsd-consensus-and-genereviews-a-14-year-old-has-": "gonad management in complete androgen insensitivity",
+   "a-19-year-old-has-primary-amenorrhoea-with-normal-secondary-sexu": "MRKH and its associated anomalies",
+   "per-the-endocrine-society-hirsutism-guideline-a-28-year-old-deve": "when virilisation means a tumour",
+   "per-the-endocrine-society-hirsutism-guideline-which-blood-test-s": "the androgen work-up in hirsutism",
+   "a-woman-diagnosed-with-premature-ovarian-insufficiency-has-no-ob": "adrenal autoimmunity in premature ovarian insufficiency"
+  }
+ },
+ "Labour, birth & general gynaecology": {
+  "gl": "RCOG Green-top Guidelines 20a, 45, 50, 56, 36; NICE NG207, NG235, NG88",
+  "b": [
+   "Breech at 36 weeks: offer external cephalic version from 36+0 (37+0 in a multiparous woman), with anti-D if RhD-negative.",
+   "Planned VBAC after one lower-segment caesarean carries a rupture risk of about 0.5% (1 in 200).",
+   "Retained placenta at 30 to 60 minutes with active management: IV access, catheterise, senior help, manual removal in theatre.",
+   "Cord prolapse: elevate the presenting part, knee-chest or Trendelenburg, call for help, category 1 caesarean.",
+   "Maternal collapse in later pregnancy: manual uterine displacement to the left; perimortem caesarean by 4 minutes and delivery by 5.",
+   "GBS prophylaxis: previous baby with GBS disease, GBS bacteriuria, or colonisation on swabs in this pregnancy.",
+   "Induction: Bishop score 6 or less needs cervical ripening; amniotomy and oxytocin when the score is favourable.",
+   "Second stage delay in a nulliparous woman: repeat examination after 2 hours, and after 1 hour with an epidural.",
+   "OASI reduction: manual perineal protection, warm compresses, and an episiotomy only when indicated."
+  ],
+  "q": {
+   "per-rcog-gtg-20a-a-nulliparous-woman-has-a-breech-presentation-a": "when ECV is offered and to whom",
+   "per-rcog-gtg-45-birth-after-caesarean-what-is-the-risk-of-uterin": "the quoted rupture risk in planned VBAC",
+   "the-placenta-has-not-delivered-35-minutes-after-an-actively-mana": "managing a retained placenta",
+   "per-rcog-gtg-56-a-pregnant-woman-collapses-at-30-weeks-she-is-in": "left lateral displacement in maternal collapse",
+   "per-rcog-gtg-36-which-women-should-be-offered-intrapartum-antibi": "who gets intrapartum GBS prophylaxis",
+   "per-rcog-gtg-50-cord-prolapse-cord-prolapse-is-diagnosed-at-6-cm": "immediate management of cord prolapse",
+   "a-couple-has-had-regular-unprotected-intercourse-for-13-months-w": "when subfertility is investigated",
+   "per-nice-ng88-a-45-year-old-has-heavy-menstrual-bleeding-ultraso": "a submucosal fibroid with HMB at 45",
+   "a-woman-collapses-30-minutes-after-birth-with-dyspnoea-seizures-": "recognising amniotic fluid embolism",
+   "for-induction-of-labour-what-does-nice-ng207-use-to-assess-the-c": "the Bishop score and its threshold",
+   "per-nice-ng123-a-52-year-old-woman-has-stress-urinary-incontinen": "first-line treatment of stress incontinence",
+   "what-does-nice-ng235-advise-about-eating-and-drinking-in-establi": "eating and drinking in labour",
+   "which-statement-about-epidural-analgesia-in-labour-is-correct-ni": "what epidural analgesia does not do",
+   "which-measures-reduce-obstetric-anal-sphincter-injury-at-vaginal": "the measures that reduce OASI",
+   "when-should-a-membrane-sweep-first-be-discussed-and-offered-nice": "the membrane sweep conversation at term",
+   "a-woman-has-a-successful-external-cephalic-version-at-37-weeks-s": "anti-D after external cephalic version",
+   "at-a-trial-of-instrumental-birth-forceps-fail-to-achieve-descent": "why sequential instruments are avoided",
+   "what-are-the-benefits-of-water-immersion-in-labour-nice-ng235": "the benefits of water immersion",
+   "at-which-point-does-nice-ng207-advise-offering-a-membrane-sweep-": "the same membrane sweep question asked again",
+   "a-nulliparous-woman-in-spontaneous-labour-with-intact-membranes-": "the second-stage examination interval without an epidural"
+  }
  }
 };
