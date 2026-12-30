@@ -1,1 +1,14 @@
-#gl-recent{margin:8px auto;border:1px solid currentColor;border-radius:10px;max-width:620px;overflow-wrap:anywhere;color:inherit}#gl-recent summary{cursor:pointer;font-weight:700;min-height:44px;box-sizing:border-box;padding:11px 12px}#gl-recent .gl-recent-body{padding:0 12px 10px}#gl-recent ul{list-style:none;padding:0;margin:0 0 8px}#gl-recent li a{display:block;box-sizing:border-box;min-height:44px;padding:10px 0;color:inherit;text-decoration:underline}#gl-recent li+li{border-top:1px solid currentColor}#gl-recent button{font:inherit;min-height:44px;padding:6px 10px}#gl-recent p{font-size:.85em;margin:6px 0}
+/* Recently opened v2: one clean line per item inside the home panel. */
+#gl-recent{margin:0;border:0;max-width:none;overflow:visible}
+#gl-recent>summary{display:none}
+#gl-recent .gl-recent-body{padding:0}
+#gl-recent .rc-list{background:#fff;border-radius:9px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#gl-recent .rc-row{display:flex;align-items:center;gap:7px;padding:0 9px;height:34px;box-sizing:border-box;border-bottom:1px solid #e9eff4;text-decoration:none;color:#12355B}
+#gl-recent .rc-row:last-child{border-bottom:0}
+#gl-recent .rc-code{flex:0 0 auto;font:800 9.5px/1 system-ui,sans-serif;color:#0e6b6e;background:#e6f4f2;border-radius:5px;padding:4px 5px;white-space:nowrap}
+#gl-recent .rc-t{flex:1 1 auto;min-width:0;font:600 11.5px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gl-recent .rc-x{flex:0 0 auto;color:#9fb0bd;font:700 13px/1 system-ui,sans-serif}
+#gl-recent .rc-empty{font-size:10.5px;color:#5a6b7a;padding:8px 2px;margin:0}
+#gl-recent .rc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px 1px}
+#gl-recent .rc-clear{height:24px;min-height:0;padding:0 9px;border-radius:6px;border:1px solid #cfd9e2;background:#fff;color:#12355B;font:700 10.5px system-ui,sans-serif;cursor:pointer}
+#gl-recent .rc-note{font-size:9.5px;color:#7d8d9b}
