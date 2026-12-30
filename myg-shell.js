@@ -23,12 +23,13 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var CKEY='myg_upd_v1';
 
 var CSS=[
- '#mygShell{position:fixed;right:8px;bottom:8px;z-index:2147483000;display:flex;align-items:center;gap:6px;padding:4px 5px 4px 9px;border-radius:22px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(9,30,45,.28);font:600 10.5px/1 system-ui,-apple-system,sans-serif;color:#3c4a56}',
- '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px}',
- '#mygShell button{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0}',
+ '#mygShell{display:flex;align-items:center;gap:7px;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
+ '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px;opacity:.95}',
+ '#mygShell .ms-sp{flex:1 1 auto}',
+ '#mygShell button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0;flex:none}',
  '#mygShell .ms-rf{background:#C62828;color:#fff;border:1px solid #8E1F1F}',
- '#mygShell .ms-ex{background:#37474F;color:#fff;border:1px solid #22303A}',
- '#mygShell .ms-ap{background:'+ACCENT+';color:#fff;border:1px solid rgba(0,0,0,.15)}',
+ '#mygShell .ms-ex{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
+ '#mygShell .ms-ap{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
  '#mygShell svg{width:14px;height:14px;display:block}',
  '#mygExit{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#08192A,#0A2E28);color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:32px}',
  '#mygExit .xw{font-size:26px;font-weight:700}',
@@ -131,7 +132,6 @@ function build(){
  if(READY){
   var gate=document.querySelector(READY);
   if(!gate)return;
-  if(gate.hasAttribute&&gate.hasAttribute('inert'))return;
   var gs=getComputedStyle(gate);
   if(gs.display==='none'||gs.visibility==='hidden')return;
   if(gate.getBoundingClientRect().height<1)return;
@@ -154,7 +154,7 @@ function build(){
  ex.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M7 12h12"/><path d="M15.5 8.5 19 12l-3.5 3.5"/></svg>';
  ex.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showExit()});
  bar.appendChild(ex);
- document.body.appendChild(bar);
+ if(document.body.firstChild){document.body.insertBefore(bar,document.body.firstChild)}else{document.body.appendChild(bar)}
  built=true;
  apiStamp(function(d){take(parseAny(d));dt.textContent='Updated '+fmt(stamp())});
  arm();
