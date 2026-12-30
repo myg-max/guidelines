@@ -95,8 +95,12 @@ function css(){
   document.head.appendChild(s);
 }
 
-var ov=null,cur=0,list=[],pushed=false;
-function closeOv(){if(!ov)return;ov.hidden=true;if(pushed){pushed=false;try{history.back()}catch(e){}}}
+var ov=null,cur=0,list=[],ovDepth=0,ovSkip=0;
+function closeOv(){
+  if(!ov)return;
+  ov.hidden=true;
+  if(ovDepth>0){var n=ovDepth;ovDepth=0;ovSkip++;try{history.go(-n)}catch(e){}setTimeout(function(){ovSkip=0},700)}
+}
 function open(listIn,start){
   list=listIn||[];cur=start||0;
   if(!ov){
@@ -109,11 +113,15 @@ function open(listIn,start){
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden)closeOv()});
   }
   ov.hidden=false;
-  if(!pushed){try{history.pushState({algOv:1},'',location.href);pushed=true}catch(e){}}
+  try{history.pushState({algOv:1},'',location.href);ovDepth++}catch(e){}
   render();
 }
 /* The phone's back gesture closes the viewer instead of leaving the app. */
-window.addEventListener('popstate',function(){if(!ov||ov.hidden)return;ov.hidden=true;pushed=false});
+window.addEventListener('popstate',function(){
+  if(ovSkip>0){ovSkip=0;return}
+  if(ovDepth>0)ovDepth--;
+  if(ov&&!ov.hidden){ov.hidden=true;ovDepth=0}
+},true);
 function render(){
   if(!ov)return;
   var it=list[cur]||{};
