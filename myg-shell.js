@@ -1,15 +1,21 @@
-/* My programs shell: the same three things every app gets.
+/* My programs shell: the same things every app gets.
    - a live "Updated <date>" stamp (deploy stamp, the page's own date, and the
      repo's latest commit, cached for 6 hours, never in the future)
    - a red Refresh that really reloads from the network
    - an exit door that closes the app where it can, otherwise shows the playful
      exit screen, and lets the phone's Back button leave too
    - an optional Android install button when the program has its own APK
+   - optional adoption of the app's own controls into the strip: the Tips bar,
+     the language menu and the dark-mode toggle
    Configure from the script tag:
-     data-name  the program name (shown on the exit screen)
+     data-name    the program name (shown on the exit screen)
      data-accent  the program's colour (optional)
-     data-apk   APK file name, relative to this script (optional)
-     data-ready CSS selector; the shell waits for it before appearing (optional)
+     data-apk     APK file name, relative to this script (optional)
+     data-ready   CSS selector; the shell waits for it before appearing (optional)
+     data-hide    CSS selector list of page blocks the strip replaces (optional)
+     data-tips    CSS selector of the app's <details> Tips bar (optional)
+     data-lang    CSS selector of the app's [data-locale-control] host (optional)
+     data-theme   CSS selector of the app's dark-mode toggle button (optional)
 */
 (function(){
 'use strict';
@@ -19,19 +25,44 @@ var NAME=CFG.name||document.title||'This program';
 var ACCENT=CFG.accent||'#12355B';
 var APK=CFG.apk||'';
 var READY=CFG.ready||'';
-var HIDE=CFG.hideinstall||'';
+var HIDE=CFG.hide||CFG.hideinstall||'';
+var TIPS=CFG.tips||'';
+var LANG=CFG.lang||'';
+var THEME=CFG.theme||'';
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var CKEY='myg_upd_v1';
 
 var CSS=[
- '#mygShell{display:flex;align-items:center;gap:7px;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
- '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px;opacity:.95}',
+ '#mygShell{display:flex;align-items:center;gap:6px;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
+ '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px;opacity:.95;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}',
  '#mygShell .ms-sp{flex:1 1 auto}',
  '#mygShell button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0;flex:none}',
  '#mygShell .ms-rf{background:#C62828;color:#fff;border:1px solid #8E1F1F}',
- '#mygShell .ms-ex{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
- '#mygShell .ms-ap{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
+ '#mygShell .ms-ex,#mygShell .ms-ap,#mygShell .ms-lb{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
  '#mygShell svg{width:14px;height:14px;display:block}',
+ /* Tips, adopted from the app's own <details> bar */
+ '#mygShell .ms-tips{position:relative;flex:none;display:block;margin:0;padding:0;border:0;background:none}',
+ '#mygShell .ms-tips summary{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);box-shadow:none;animation:none;display:flex;align-items:center;justify-content:center;color:#fff;gap:0;list-style:none;cursor:pointer}',
+ '#mygShell .ms-tips summary::-webkit-details-marker{display:none}',
+ '#mygShell .ms-tips summary>span{display:none}',
+ '#mygShell .ms-tips summary>.calc-tips-arrow{display:none}',
+ '#mygShell .ms-tips summary>svg{width:14px;height:14px;flex:none}',
+ '#mygShell .ms-tips details[open]>summary{border-radius:50%;box-shadow:none;animation:none}',
+ '#mygShell .ms-panel{position:absolute;top:calc(100% + 6px);right:8px;left:auto;width:min(94vw,340px);max-height:66vh;overflow:auto;display:none;grid-template-columns:1fr;gap:8px;padding:10px;border:1px solid #ffbf8a;border-radius:12px;background:#fff7ed;color:#143344;z-index:2147483002;box-shadow:0 12px 30px rgba(9,30,45,.3)}',
+ '#mygShell .ms-panel.on{display:grid}',
+ '#mygShell .ms-badge{position:absolute;top:-3px;right:-5px;min-width:13px;height:13px;padding:0 3px;border-radius:8px;background:#FFC43D;color:#3A2200;font:800 9px/13px system-ui,sans-serif;text-align:center;pointer-events:none}',
+ /* Language: the app's own <select> stays in the DOM, driven by our compact menu */
+ '#mygShell .ms-lang{position:relative;flex:none;display:block}',
+ '#mygShell .ms-lhost{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;opacity:0!important;pointer-events:none!important;display:block!important}',
+ '#mygShell .ms-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:186px;max-height:64vh;overflow:auto;background:#fff;border:1px solid #cfe0e3;border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(9,30,45,.3);z-index:2147483002;display:none}',
+ '#mygShell .ms-menu.on{display:block}',
+ '#mygShell .ms-menu button{display:block;width:100%;height:auto;min-height:0;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font:600 13px/1.3 system-ui,sans-serif;color:#143344;cursor:pointer}',
+ '#mygShell .ms-menu button:hover{background:#eef7f6}',
+ '#mygShell .ms-menu button[aria-current="true"]{background:#e3f4ef;color:#0b6b5e}',
+ /* Dark mode: the app's own button, shown as an icon */
+ '#mygShell .ms-th{width:26px!important;height:26px!important;min-height:0!important;padding:0!important;font-size:0!important;line-height:0!important;overflow:hidden;border-radius:50%!important;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.45)!important;color:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}',
+ '#mygShell .ms-th{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M20%2014.5A8.5%208.5%200%200%201%209.5%204a8.5%208.5%200%201%200%2010.5%2010.5z%22/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:14px 14px!important}',
+ '#mygShell .ms-th[aria-pressed="true"]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23ffffff%22%20stroke-width=%222%22%20stroke-linecap=%22round%22%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%224.2%22/%3E%3Cpath%20d=%22M12%202.5v2.2M12%2019.3v2.2M2.5%2012h2.2M19.3%2012h2.2M5.2%205.2l1.6%201.6M17.2%2017.2l1.6%201.6M18.8%205.2l-1.6%201.6M6.8%2017.2l-1.6%201.6%22/%3E%3C/svg%3E")!important}',
  '#mygExit{position:fixed;inset:0;z-index:2147483600;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#08192A,#0A2E28);color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:32px}',
  '#mygExit .xw{font-size:26px;font-weight:700}',
  '#mygExit .xw i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1FA97F;margin-left:8px;vertical-align:middle}',
@@ -62,6 +93,15 @@ take(parseAny(window.DATA_DATE));
 function stamp(){var t=today();return best&&best>t?t:(best||t)}
 
 function css(){if(document.getElementById('msCss'))return;var s=document.createElement('style');s.id='msCss';s.textContent=CSS;(document.head||document.documentElement).appendChild(s)}
+
+function hideAll(){
+ if(!HIDE)return;
+ var parts=HIDE.split(',');
+ for(var p=0;p<parts.length;p++){
+  var sel=parts[p].replace(/^\s+|\s+$/g,'');if(!sel)continue;
+  try{var hs=document.querySelectorAll(sel);for(var i=0;i<hs.length;i++){if(hs[i].style.display!=='none')hs[i].style.display='none'}}catch(e){}
+ }
+}
 
 function hardReload(){
  var b=document.getElementById('msRf');if(b)b.style.opacity='.55';
@@ -127,12 +167,92 @@ function apiStamp(cb){
  try{x.send()}catch(e){cb(null)}
 }
 
+function icon(d){var b=document.createElement('button');b.type='button';b.innerHTML=d;return b}
+
+/* Tips: the app's own <details> bar, shown as one round button that opens its panel. */
+function adoptTips(bar){
+ var el=null;try{el=document.querySelector(TIPS)}catch(e){}
+ if(!el)return false;
+ var host=document.createElement('div');host.className='ms-tips';
+ host.appendChild(el);
+ var c=el.querySelector('.calc-tips-count');
+ if(c){
+  var n=String(c.textContent).replace(/[^0-9]/g,'');
+  if(n){var bd=document.createElement('span');bd.className='ms-badge';bd.textContent=n;host.appendChild(bd)}
+ }
+ var sum=el.querySelector('summary');
+ if(sum&&!sum.getAttribute('aria-label'))sum.setAttribute('aria-label','Tips');
+ bar.appendChild(host);
+ var grid=el.querySelector('.calc-tip-grid');
+ if(grid){
+  grid.classList.add('ms-panel');
+  bar.appendChild(grid);
+  function paint(){if(el.open)grid.classList.add('on');else grid.classList.remove('on')}
+  el.addEventListener('toggle',paint);
+  el.addEventListener('click',function(){setTimeout(paint,0)});
+  grid.addEventListener('click',function(e){
+   var a=e.target&&e.target.closest?e.target.closest('a'):null;
+   if(a){el.open=false;grid.classList.remove('on')}
+  });
+  document.addEventListener('click',function(e){
+   if(!host.contains(e.target)&&!grid.contains(e.target)){grid.classList.remove('on');if(el.open)el.open=false}
+  });
+  paint();
+ }
+ return true;
+}
+
+/* Language: keep the app's own <select> (so its locale logic still runs), drive it from a compact menu. */
+function adoptLang(bar){
+ var host=null;try{host=document.querySelector(LANG)}catch(e){}
+ if(!host)return false;
+ var wrap=document.createElement('div');wrap.className='ms-lang';
+ host.classList.add('ms-lhost');
+ wrap.appendChild(host);
+ var btn=icon('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9.5h17"/><path d="M3.5 14.5h17"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>');
+ btn.className='ms-lb';btn.title='Language';btn.setAttribute('aria-label','Language');
+ var menu=document.createElement('div');menu.className='ms-menu';menu.setAttribute('role','menu');
+ function fill(){
+  var sel=host.querySelector('select');if(!sel)return;
+  menu.innerHTML='';
+  for(var i=0;i<sel.options.length;i++){
+   var o=sel.options[i];
+   var b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');
+   b.textContent=o.textContent||o.value;b.lang=o.lang||'';b.dir=o.dir||'auto';
+   if(o.value===sel.value)b.setAttribute('aria-current','true');
+   (function(v){b.addEventListener('click',function(ev){
+    ev.preventDefault();ev.stopPropagation();
+    sel.value=v;
+    try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+    menu.classList.remove('on');
+   })})(o.value);
+   menu.appendChild(b);
+  }
+ }
+ btn.addEventListener('click',function(e){
+  e.preventDefault();e.stopPropagation();
+  fill();menu.classList.toggle('on');
+ });
+ document.addEventListener('click',function(e){if(!wrap.contains(e.target))menu.classList.remove('on')});
+ wrap.appendChild(btn);wrap.appendChild(menu);
+ bar.appendChild(wrap);
+ return true;
+}
+
+/* Dark mode: the app's own button, shown as a moon/sun icon. */
+function adoptTheme(bar){
+ var t=null;try{t=document.querySelector(THEME)}catch(e){}
+ if(!t)return false;
+ t.classList.add('ms-th');
+ if(!t.getAttribute('aria-label'))t.setAttribute('aria-label','Dark mode');
+ bar.appendChild(t);
+ return true;
+}
+
 var built=false;
 function build(){
  if(built||document.getElementById('mygShell'))return;
- if(APK&&HIDE){
-  try{var hs=document.querySelectorAll(HIDE);for(var hi=0;hi<hs.length;hi++)hs[hi].style.display='none'}catch(e){}
- }
+ hideAll();
  if(READY){
   var gate=document.querySelector(READY);
   if(!gate)return;
@@ -144,18 +264,22 @@ function build(){
  css();
  var bar=document.createElement('div');bar.id='mygShell';
  var dt=document.createElement('span');dt.className='ms-date';dt.textContent='Updated '+fmt(stamp());bar.appendChild(dt);
+ var sp=document.createElement('span');sp.className='ms-sp';bar.appendChild(sp);
  if(APK){
-  var ap=document.createElement('button');ap.type='button';ap.className='ms-ap';ap.title='Download the Android app';ap.setAttribute('aria-label','Download the Android app');
-  ap.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M5 19h14"/></svg>';
+  var ap=icon('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M5 19h14"/></svg>');
+  ap.className='ms-ap';ap.title='Download the Android app';ap.setAttribute('aria-label','Download the Android app');
   ap.addEventListener('click',function(e){e.preventDefault();download()});
   bar.appendChild(ap);
  }
- var rf=document.createElement('button');rf.type='button';rf.id='msRf';rf.className='ms-rf';rf.title='Refresh';rf.setAttribute('aria-label','Refresh');
- rf.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></svg>';
+ if(TIPS)adoptTips(bar);
+ if(LANG)adoptLang(bar);
+ if(THEME)adoptTheme(bar);
+ var rf=icon('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5v5h-5"/></svg>');
+ rf.id='msRf';rf.className='ms-rf';rf.title='Refresh';rf.setAttribute('aria-label','Refresh');
  rf.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();hardReload()});
  bar.appendChild(rf);
- var ex=document.createElement('button');ex.type='button';ex.className='ms-ex';ex.title='Exit';ex.setAttribute('aria-label','Exit '+NAME);
- ex.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M7 12h12"/><path d="M15.5 8.5 19 12l-3.5 3.5"/></svg>';
+ var ex=icon('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M7 12h12"/><path d="M15.5 8.5 19 12l-3.5 3.5"/></svg>');
+ ex.className='ms-ex';ex.title='Exit';ex.setAttribute('aria-label','Exit '+NAME);
  ex.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();showExit()});
  bar.appendChild(ex);
  if(document.body.firstChild){document.body.insertBefore(bar,document.body.firstChild)}else{document.body.appendChild(bar)}
@@ -163,7 +287,7 @@ function build(){
  apiStamp(function(d){take(parseAny(d));dt.textContent='Updated '+fmt(stamp())});
  arm();
 }
-function tick(){try{build();if(APK&&HIDE){var hs=document.querySelectorAll(HIDE);for(var i=0;i<hs.length;i++){if(hs[i].style.display!=='none')hs[i].style.display='none'}}}catch(e){}}
+function tick(){try{build();hideAll()}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 setInterval(tick,1200);
 if(window.MutationObserver&&document.documentElement){new MutationObserver(function(){if(!built)tick()}).observe(document.documentElement,{childList:true,subtree:true})}
