@@ -19,7 +19,7 @@ function css(){
  s.textContent=
  '.fc-trow .pdfb{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:0;margin:0;padding:2px 6px;border:1px solid rgba(0,0,0,0);border-radius:7px;background:transparent;color:#124658;font:700 10.5px/1.13 system-ui,-apple-system,sans-serif;letter-spacing:.02em;cursor:pointer}'+
  '.fc-trow .pdfb:active{background:#e8f1f3}'+
- '#pdfView{position:fixed;inset:0;z-index:2147483600;background:#0b1420;display:flex;flex-direction:column}'+
+ '.fc-trow .fc-chip{font-size:9.5px;padding:1px 4px;gap:3px;border-radius:6px}.fc-trow .pdfb{font-size:9.5px;padding:1px 4px;border-radius:6px}.fc-trow{flex-wrap:nowrap;gap:2px}.fc-trow .fc-chip svg{width:11px;height:11px}.fc-trow .pdfb svg{width:11px;height:11px}'+'#pdfView{position:fixed;inset:0;z-index:2147483600;background:#0b1420;display:flex;flex-direction:column}'+
  '#pdfView .vh{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0e2b3a;color:#fff;font:700 13px system-ui,sans-serif;flex:none}'+
  '#pdfView .vh span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
  '#pdfView .vx{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:16px;line-height:1;cursor:pointer;flex:none}'+
