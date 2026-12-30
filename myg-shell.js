@@ -29,6 +29,7 @@ var HIDE=CFG.hide||CFG.hideinstall||'';
 var TIPS=CFG.tips||'';
 var LANG=CFG.lang||'';
 var THEME=CFG.theme||'';
+var UPDKEY=CFG.updateKey||'';
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var CKEY='myg_upd_v1';
 
@@ -40,6 +41,9 @@ var CSS=[
  '#mygShell .ms-rf{background:#C62828;color:#fff;border:1px solid #8E1F1F}',
  '#mygShell .ms-ex,#mygShell .ms-ap,#mygShell .ms-lb{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
  '#mygShell svg{width:14px;height:14px;display:block}',
+ '#mygShell .ms-ap.ms-new{background:#FFC43D!important;color:#3A2200!important;border-color:#FFD97A!important;box-shadow:0 0 0 2px rgba(255,196,61,.55),0 0 10px rgba(255,196,61,.85);animation:msPulse 1.8s ease-in-out infinite}',
+ '#mygShell .ms-ap.ms-new svg{stroke:#3A2200}',
+ '@keyframes msPulse{0%,100%{box-shadow:0 0 0 2px rgba(255,196,61,.45),0 0 6px rgba(255,196,61,.6)}50%{box-shadow:0 0 0 3px rgba(255,196,61,.85),0 0 14px rgba(255,196,61,1)}}',
  /* Tips, adopted from the app's own <details> bar */
  '#mygShell .ms-tips{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:26px;margin:0;padding:0;border:0;background:none;line-height:0}',
  '#mygShell .ms-tips details{margin:0!important;padding:0!important;border:0!important;background:none!important;display:block!important;line-height:0!important;font-size:0!important}',
@@ -157,6 +161,35 @@ window.addEventListener('popstate',function(){
  showExit();
 });
 
+function verNum(v){var m=String(v||'').match(/[0-9]+(?:\.[0-9]+)*/);if(!m)return 0;var p=m[0].split('.'),n=0,i;for(i=0;i<p.length;i++)n=n*1000+(+p[i]||0);return n}
+var updDone=false;
+function checkUpdate(btn){
+ if(updDone||!btn||!APK)return;
+ var inst=window.MYG_APK_VERSION;
+ if(!inst)return;
+ updDone=true;
+ function apply(latest){
+  if(!latest)return;
+  if(verNum(latest)>verNum(inst)){
+   btn.classList.add('ms-new');
+   btn.title='Update available (v'+latest+') - tap to download';
+   btn.setAttribute('aria-label','Update available, version '+latest+', tap to download');
+  }
+ }
+ var C='myg_apkv1',hit=null;
+ try{hit=JSON.parse(localStorage.getItem(C)||'null')}catch(e){}
+ if(hit&&hit.d!==undefined&&(Date.now()-hit.t)<21600000){apply(hit.d);return}
+ try{
+  fetch('/apk-versions.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+   if(!j)return;
+   var key=UPDKEY||APK.split('/').pop().replace(/\.apk$/i,'');
+   var e=j[key]||j[String(key).toLowerCase()];
+   var latest=e&&(e.version||e.v);
+   try{localStorage.setItem(C,JSON.stringify({d:latest||'',t:Date.now()}))}catch(e2){}
+   apply(latest);
+  }).catch(function(){});
+ }catch(e){}
+}
 function download(){
  var a=document.createElement('a');a.href=APK;a.download=APK.split('/').pop();a.rel='noopener';a.style.display='none';
  document.body.appendChild(a);try{a.click()}catch(e){location.href=APK}
@@ -279,6 +312,7 @@ function build(){
   ap.className='ms-ap';ap.title='Download the Android app';ap.setAttribute('aria-label','Download the Android app');
   ap.addEventListener('click',function(e){e.preventDefault();download()});
   bar.appendChild(ap);
+  setTimeout(function(){checkUpdate(ap)},300);
  }
  if(TIPS)adoptTips(bar);
  if(LANG)adoptLang(bar);
@@ -296,7 +330,7 @@ function build(){
  apiStamp(function(d){take(parseAny(d));dt.textContent='Updated '+fmt(stamp())});
  arm();
 }
-function tick(){try{build();hideAll()}catch(e){}}
+function tick(){try{build();hideAll();var b=document.querySelector('#mygShell .ms-ap');if(b&&!updDone)checkUpdate(b)}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick);else tick();
 setInterval(tick,1200);
 if(window.MutationObserver&&document.documentElement){new MutationObserver(function(){if(!built)tick()}).observe(document.documentElement,{childList:true,subtree:true})}
