@@ -95,10 +95,10 @@ function css(){
    /* card chip row: a sixth chip, on the wide layout beside Mnemonics, on phones on its own line */
    /* The Algorithms chip gets its own full-width line under the card's chips, at every width.
      Squeezing it into a sixth column made the labels of every chip on the row overflow. */
-   '#list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:1/-1;grid-row:2;justify-self:start;min-width:104px;margin:4px 0 0;min-height:34px}'
-  +'#list .card>.fc-trow.hasalgrow{row-gap:0;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 0 minmax(0,1fr) minmax(0,1.17fr)}'
-   /* no label may run past its own button */
-  +'#list .card>.fc-trow>.fc-chip{min-width:0;overflow-wrap:anywhere;text-align:center}'
+   /* The chip row wraps to the width of its buttons instead of squeezing them into fixed columns,
+     so no label can run outside its own button at any screen width. */
+   '#list .card>.fc-trow{display:flex;flex-wrap:wrap;gap:6px}'
+  +'#list .card>.fc-trow>.fc-chip{flex:0 1 auto;min-width:0;grid-column:auto;grid-row:auto;justify-self:auto}'
   +'#list .card>.fc-trow>.fc-chip svg{flex:none}'
    /* Key points line, for surfaces without the chip row */
   +'.algb{text-decoration:none;position:absolute;top:50%;transform:translateY(-50%);right:104px;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#fff;color:#6A1B9A;border:1.5px solid #6A1B9A;font:700 11px/1.4 system-ui,-apple-system,sans-serif;cursor:pointer;white-space:nowrap}'
