@@ -24,7 +24,24 @@ var GSCARD={
    "Escalate early: major haemorrhage protocol, blood products, fibrinogen kept above 2 g/L, cell salvage where available.",
    "Secondary PPH is most often retained products or endometritis: antibiotics and ultrasound first, evacuation if tissue remains."
   ],
-  "q": {}
+  "q": {
+   "rcog-green-top-guideline-52-grades-postpartum-blood-loss-what-vo": "the volume that makes a PPH major",
+   "a-woman-has-an-atonic-pph-after-vaginal-birth-what-is-the-first-": "the first-line uterotonic and its route",
+   "regarding-tranexamic-acid-txa-in-pph-what-does-rcog-recommend": "the dose and the 3-hour window for tranexamic acid",
+   "a-woman-with-chronic-hypertension-has-atonic-pph-continuing-afte": "the uterotonic contraindicated in hypertension",
+   "a-woman-with-asthma-has-atonic-pph-continuing-after-oxytocin-whi": "the uterotonic contraindicated in asthma",
+   "a-woman-has-ongoing-atonic-pph-despite-oxytocin-ergometrine-carb": "the point where medical management gives way to mechanical",
+   "what-is-the-standard-oxytocin-infusion-regimen-for-treating-ongo": "the maintenance oxytocin regimen after the bolus",
+   "per-rcog-gtg-52-during-a-major-pph-which-clotting-component-fall": "which clotting factor falls first",
+   "what-does-rcog-gtg-52-nice-recommend-about-intraoperative-cell-s": "when cell salvage should be available",
+   "when-is-misoprostol-used-in-the-management-of-pph-gtg-52": "when misoprostol is the right choice",
+   "per-rcog-gtg-52-a-stable-woman-has-ongoing-pph-from-uterine-aton": "uterine artery embolisation as a fertility-sparing option",
+   "what-uterotonic-regimen-is-used-for-prevention-of-pph-at-vaginal": "prophylaxis at vaginal birth, not treatment",
+   "a-woman-declines-all-blood-products-jehovah-s-witness-she-is-boo": "managing haemorrhage when blood products are refused",
+   "a-woman-has-lost-1-8-l-from-uterine-atony-oxytocin-ergometrine-c": "balloon tamponade as the next step after drugs fail",
+   "in-an-ongoing-major-postpartum-haemorrhage-4-units-of-red-cells-": "what to give when the clotting screen is abnormal",
+   "a-woman-is-haemorrhaging-after-birth-and-crossmatched-blood-has-": "how much crystalloid before blood arrives"
+  }
  },
  "Shoulder dystocia": {
   "gl": "RCOG Green-top Guideline 42 — Shoulder dystocia",
@@ -88,7 +105,20 @@ var GSCARD={
    "D-dimer has no role in pregnancy; it neither excludes nor confirms VTE.",
    "Confirmed VTE: therapeutic LMWH for the whole pregnancy and at least 6 weeks postnatally; warfarin only after birth."
   ],
-  "q": {}
+  "q": {
+   "a-woman-had-an-unprovoked-vte-before-pregnancy-what-thromboproph": "prophylaxis after a previous unprovoked event",
+   "a-pregnant-woman-at-24-weeks-is-diagnosed-with-a-proximal-dvt-wh": "treatment of a confirmed proximal DVT in pregnancy",
+   "a-pregnant-woman-presents-with-massive-pulmonary-embolism-hypote": "the one situation where thrombolysis is justified",
+   "a-woman-on-therapeutic-lmwh-is-booked-for-elective-caesarean-bir": "the gap needed between a therapeutic dose and a neuraxial block",
+   "after-an-emergency-caesarean-an-obese-woman-with-reduced-mobilit": "the minimum postnatal duration when risk factors stack up",
+   "a-breastfeeding-woman-needs-anticoagulation-after-a-postnatal-pe": "which anticoagulants a breastfeeding woman can take",
+   "a-pregnant-woman-has-suspected-deep-vein-thrombosis-what-does-rc": "why D-dimer cannot be used in pregnancy",
+   "a-pregnant-woman-has-suspected-pulmonary-embolism-her-chest-x-ra": "which imaging follows an abnormal chest X-ray",
+   "when-must-a-vte-risk-assessment-be-performed-and-repeated-rcog-g": "when the risk assessment has to be repeated",
+   "on-what-weight-should-prophylactic-lmwh-doses-in-pregnancy-be-ba": "which weight the dose is based on",
+   "per-rcog-gtg-37a-a-woman-had-a-prophylactic-dose-of-lmwh-at-08-0": "the prophylactic-dose interval before a spinal",
+   "per-nice-ng158-a-woman-treated-for-a-pregnancy-dvt-asks-whether-": "whether stockings prevent post-thrombotic syndrome"
+  }
  },
  "CTG & fetal monitoring": {
   "gl": "NICE NG229 — Fetal monitoring in labour",
@@ -100,7 +130,20 @@ var GSCARD={
    "Hourly 'fresh eyes' review; intrauterine resuscitation first, then expedite birth if the trace does not recover.",
    "Fetal blood sampling: NG229 makes no recommendation; a lactate of 4.2–4.8 mmol/L is borderline, 4.9 or more is abnormal."
   ],
-  "q": {}
+  "q": {
+   "in-nice-fetal-monitoring-classification-what-is-the-normal-reass": "the baseline range on its own",
+   "what-baseline-variability-is-classified-as-reassuring-in-nice-ng": "the variability range on its own",
+   "late-decelerations-are-present-in-over-50-of-contractions-for-30": "turning a feature classification into the overall CTG category",
+   "a-fetal-bradycardia-has-lasted-4-minutes-in-labour-what-does-nic": "the bradycardia timeline, and when to move to theatre",
+   "what-does-nice-mean-by-a-fresh-eyes-review-of-the-ctg": "what a fresh-eyes review actually is",
+   "a-woman-at-low-risk-in-established-labour-asks-about-monitoring-": "who can stay on intermittent auscultation",
+   "in-the-nice-ng229-classification-how-are-contractions-assessed-a": "contraction frequency as a classifiable feature",
+   "what-does-nice-ng229-say-about-accelerations-on-a-ctg": "what absent accelerations do and do not mean",
+   "a-ctg-shows-a-sinusoidal-pattern-how-is-this-classified-in-nice-": "the sinusoidal pattern and what it signals",
+   "what-does-nice-ng229-say-about-fetal-blood-sampling-scalp-ph-or-": "why NG229 leaves fetal blood sampling to local policy",
+   "labour-is-progressing-with-thick-meconium-stained-liquor-in-a-wo": "meconium as a trigger for continuous monitoring",
+   "the-ctg-appears-to-show-a-normal-trace-but-the-recorded-rate-is-": "mistaking the maternal pulse for the fetal heart"
+  }
  },
  "Preterm labour & PPROM": {
   "gl": "NICE NG25 — Preterm labour and birth",
@@ -112,7 +155,22 @@ var GSCARD={
    "No digital examination in suspected PPROM: speculum assessment only.",
    "Plan birth at 37 weeks after PPROM if the woman remains well; deliver earlier for infection, abruption or fetal compromise."
   ],
-  "q": {}
+  "q": {
+   "at-what-gestations-does-nice-recommend-offering-antenatal-cortic": "the steroid window, including the 34 to 35+6 grey zone",
+   "for-fetal-neuroprotection-at-what-gestations-should-magnesium-su": "the magnesium window for neuroprotection",
+   "what-is-the-first-line-tocolytic-drug-in-nice-ng25-no-contraindi": "first-line tocolysis",
+   "a-woman-has-pprom-at-30-weeks-with-no-infection-what-antibiotic-": "antibiotic prophylaxis after PPROM",
+   "why-must-co-amoxiclav-be-avoided-for-prophylaxis-in-pprom": "the antibiotic that must be avoided, and why",
+   "in-suspected-preterm-labour-with-intact-membranes-which-test-res": "the two tests that support the diagnosis when it is uncertain",
+   "which-women-should-be-offered-a-history-indicated-cervical-cercl": "who qualifies for a history-indicated cerclage",
+   "a-woman-with-a-previous-spontaneous-preterm-birth-at-30-weeks-no": "the choice offered at 20 mm with a previous preterm birth",
+   "per-rcog-gtg-75-a-woman-at-25-weeks-presents-with-a-dilated-cerv": "rescue cerclage and its upper gestation limit",
+   "a-woman-with-pprom-at-34-2-weeks-has-no-infection-no-labour-and-": "expectant management to 37 weeks after PPROM",
+   "what-does-nice-ng25-advise-about-repeat-courses-of-antenatal-cor": "why repeat steroid courses are not routine",
+   "a-woman-is-in-established-preterm-labour-at-26-3-weeks-in-a-unit": "transfer rather than birth in a unit without a neonatal cot",
+   "a-woman-has-pprom-at-28-3-weeks-with-no-contractions-normal-temp": "the same PPROM regimen, tested again at a different gestation",
+   "a-woman-with-one-previous-late-miscarriage-at-21-weeks-has-a-cer": "ultrasound-indicated cerclage after a second-trimester loss"
+  }
  },
  "Early pregnancy: ectopic & miscarriage": {
   "gl": "NICE NG126 — Ectopic pregnancy and miscarriage; RCOG GTG 21",
