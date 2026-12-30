@@ -33,7 +33,7 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var CKEY='myg_upd_v1';
 
 var CSS=[
- '#mygShell{display:flex;align-items:center;gap:6px;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
+ '#mygShell{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;line-height:0;padding:4px 10px;background:'+ACCENT+';color:#fff;font:600 11px/1 system-ui,-apple-system,sans-serif;box-shadow:0 1px 3px rgba(9,30,45,.18);position:relative;z-index:2147483000}',
  '#mygShell .ms-date{white-space:nowrap;letter-spacing:.1px;opacity:.95;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}',
  '#mygShell .ms-sp{flex:1 1 auto}',
  '#mygShell button{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:0;flex:none}',
@@ -41,7 +41,9 @@ var CSS=[
  '#mygShell .ms-ex,#mygShell .ms-ap,#mygShell .ms-lb{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}',
  '#mygShell svg{width:14px;height:14px;display:block}',
  /* Tips, adopted from the app's own <details> bar */
- '#mygShell .ms-tips{position:relative;flex:none;display:block;margin:0;padding:0;border:0;background:none}',
+ '#mygShell .ms-tips{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:26px;margin:0;padding:0;border:0;background:none;line-height:0}',
+ '#mygShell .ms-tips details{margin:0!important;padding:0!important;border:0!important;background:none!important;display:block!important;line-height:0!important;font-size:0!important}',
+ '#mygShell .ms-tips summary{margin:0!important;line-height:0!important}',
  '#mygShell .ms-tips summary{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);box-shadow:none;animation:none;display:flex;align-items:center;justify-content:center;color:#fff;gap:0;list-style:none;cursor:pointer}',
  '#mygShell .ms-tips summary::-webkit-details-marker{display:none}',
  '#mygShell .ms-tips summary>span{display:none}',
@@ -52,7 +54,7 @@ var CSS=[
  '#mygShell .ms-panel.on{display:grid}',
  '#mygShell .ms-badge{position:absolute;top:-3px;right:-5px;min-width:13px;height:13px;padding:0 3px;border-radius:8px;background:#FFC43D;color:#3A2200;font:800 9px/13px system-ui,sans-serif;text-align:center;pointer-events:none}',
  /* Language: the app's own <select> stays in the DOM, driven by our compact menu */
- '#mygShell .ms-lang{position:relative;flex:none;display:block}',
+ '#mygShell .ms-lang{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:26px;line-height:0}',
  '#mygShell .ms-lhost{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;opacity:0!important;pointer-events:none!important;display:block!important}',
  '#mygShell .ms-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:186px;max-height:64vh;overflow:auto;background:#fff;border:1px solid #cfe0e3;border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(9,30,45,.3);z-index:2147483002;display:none}',
  '#mygShell .ms-menu.on{display:block}',
