@@ -805,5 +805,185 @@ var GSCARD={
    "per-rcog-gtg-65-red-cell-antibodies-which-doppler-measurement-de": "the Doppler that detects fetal anaemia",
    "per-nice-htg420-an-rhd-negative-woman-with-no-antibodies-asks-wh": "targeted anti-D using cell-free fetal DNA"
   }
+ },
+ "Infections in pregnancy": {
+  "gl": "NICE NG45; RCOG GTG 36, GTG 54b; UK Green Book; BASHH; UKHSA",
+  "b": [
+   "HIV with a viral load under 50 copies/mL at 36 weeks: vaginal birth is supported; over 400 copies/mL or no treatment: planned caesarean.",
+   "Formula feeding is the recommended infant feeding option for women with HIV in the UK.",
+   "Hepatitis B: vaccine plus immunoglobulin within 24 hours; tenofovir in the third trimester if HBV DNA is 1x10^7 IU/mL or more.",
+   "Syphilis in pregnancy: benzathine penicillin is the only proven treatment; desensitise if allergic. Expect a Jarisch-Herxheimer reaction.",
+   "GBS: intravenous benzylpenicillin 3 g then 1.5 g every 4 hours; GBS bacteriuria is treated when found and is an indication for intrapartum prophylaxis.",
+   "Previous baby with GBS disease: prophylaxis in labour regardless of swab results this time.",
+   "Influenza: start oseltamivir on clinical suspicion without waiting for results.",
+   "Malaria in pregnancy is a medical emergency: intravenous artesunate.",
+   "Tuberculosis: streptomycin is avoided because of fetal ototoxicity.",
+   "Chlamydia in pregnancy: azithromycin 1 g single dose, with partner treatment."
+  ],
+  "q": {
+   "a-pregnant-woman-with-hiv-has-a-viral-load-of-50-copies-ml-at-36": "birth mode with a suppressed HIV viral load",
+   "what-infant-feeding-advice-is-standard-for-women-with-hiv-in-the": "infant feeding advice with HIV in the UK",
+   "per-the-uk-green-book-hepatitis-b-chapter-a-woman-is-hepatitis-b": "hepatitis B prophylaxis for the newborn",
+   "at-what-maternal-hbv-viral-load-does-nice-ng45-recommend-offerin": "the HBV DNA threshold for tenofovir",
+   "a-pregnant-woman-is-diagnosed-with-syphilis-at-14-weeks-she-repo": "treating syphilis with a penicillin allergy",
+   "per-the-bashh-syphilis-guideline-after-treatment-of-early-syphil": "the Jarisch-Herxheimer reaction",
+   "what-is-the-first-line-intrapartum-antibiotic-prophylaxis-regime": "the GBS intrapartum regimen",
+   "group-b-streptococcus-is-isolated-from-a-urine-culture-at-18-wee": "GBS bacteriuria",
+   "per-ukhsa-and-rcog-guidance-on-influenza-in-pregnancy-a-pregnant": "influenza treatment without waiting for results",
+   "which-dietary-advice-in-pregnancy-reduces-the-risk-of-listeriosi": "listeria avoidance",
+   "per-rcog-gtg-54b-and-uk-malaria-treatment-guidelines-a-woman-ret": "malaria in pregnancy",
+   "per-the-bnf-and-ukhsa-guidance-on-tb-in-pregnancy-a-pregnant-wom": "the TB drug avoided in pregnancy",
+   "chlamydia-trachomatis-is-detected-on-a-vulvovaginal-swab-at-20-w": "chlamydia in pregnancy",
+   "a-pregnant-healthcare-worker-cares-for-toddlers-what-simple-meas": "reducing CMV exposure in childcare work",
+   "a-woman-asks-why-the-uk-does-not-offer-every-pregnant-woman-a-sw": "why universal GBS screening is not offered",
+   "per-rcog-gtg-36-a-woman-s-previous-baby-was-well-but-gbs-was-det": "counselling after a previous baby with GBS disease",
+   "a-known-gbs-carrier-ruptures-her-membranes-at-38-1-weeks-but-is-": "PPROM in a known GBS carrier"
+  }
+ },
+ "Gynaecological emergencies": {
+  "gl": "BASHH PID guideline; RCOG/TOG; RCOG and BSGE",
+  "b": [
+   "Ovarian torsion: detorse and conserve the ovary, even when it looks dusky; normal Doppler flow does not exclude torsion.",
+   "PID: treat empirically on clinical suspicion; a tubo-ovarian abscess that fails antibiotics needs image-guided drainage.",
+   "Recurrent Bartholin abscess: Word catheter or marsupialisation rather than simple incision.",
+   "Ruptured haemorrhagic cyst with stable observations: conservative care with analgesia and serial haemoglobin.",
+   "Fitz-Hugh-Curtis syndrome: right upper quadrant pain with PID from perihepatitis.",
+   "Persistent fever after caesarean despite antibiotics: consider ovarian vein thrombosis and anticoagulate.",
+   "Vault collection after hysterectomy: image-guided drainage.",
+   "Post-hysterectomy inability to void: re-catheterise and trial removal; late continuous leakage suggests a vesicovaginal fistula."
+  ],
+  "q": {
+   "per-the-rcog-tog-review-of-adnexal-torsion-at-laparoscopy-for-su": "conserving a torted ovary",
+   "per-bashh-pid-guideline-a-woman-has-pelvic-pain-deep-dyspareunia": "empirical treatment of PID",
+   "per-bashh-pid-guideline-a-woman-with-pid-has-a-7-cm-tubo-ovarian": "a tubo-ovarian abscess that fails antibiotics",
+   "a-woman-has-a-recurrent-bartholin-s-gland-abscess-which-manageme": "preventing recurrence of a Bartholin abscess",
+   "per-rcog-ovarian-mass-guidance-a-haemodynamically-stable-woman-h": "a stable ruptured haemorrhagic cyst",
+   "per-the-rcog-tog-review-of-adnexal-torsion-a-woman-has-suspected": "why normal Doppler flow does not exclude torsion",
+   "a-woman-being-treated-for-pelvic-inflammatory-disease-also-has-r": "right upper quadrant pain with PID",
+   "ten-days-after-a-caesarean-birth-a-woman-has-persistent-fever-de": "fever after caesarean that does not settle",
+   "per-rcog-and-bsge-guidance-on-hysterectomy-complications-five-da": "a vault collection after hysterectomy",
+   "per-rcog-ovarian-mass-guidance-a-woman-at-18-weeks-of-pregnancy-": "an ovarian cyst in pregnancy",
+   "after-a-difficult-vaginal-hysterectomy-a-woman-cannot-void-and-h": "urinary retention after hysterectomy",
+   "per-rcog-and-bsge-guidance-on-urinary-tract-injury-a-woman-prese": "late leakage after pelvic surgery"
+  }
+ },
+ "Intrapartum emergencies": {
+  "gl": "RCOG Green-top Guidelines 45, 50, 52, 42, 27a and 27b; RCUK Newborn Life Support",
+  "b": [
+   "Suspected uterine rupture: stop oxytocin, resuscitate, immediate laparotomy and delivery.",
+   "Uterine inversion: leave the placenta in situ, resuscitate, then replace the uterus (tocolyse if needed).",
+   "Amniotic fluid embolism: supportive resuscitation, early critical care, and treat coagulopathy aggressively.",
+   "Cord prolapse: call for help, elevate the presenting part, knee-chest or bladder filling 500 to 750 mL, category 1 caesarean.",
+   "Shoulder dystocia that resists all manoeuvres: cleidotomy, Zavanelli, or symphysiotomy as last resorts.",
+   "Tachysystole with a pathological trace: stop oxytocin, then terbutaline 250 micrograms subcutaneously.",
+   "Impacted fetal head at caesarean: vaginal push or reverse breech extraction, with tocolysis.",
+   "Vasa praevia on rupturing membranes: category 1 caesarean; placenta accreta left in situ with the team called.",
+   "Simulation and multidisciplinary drills are the single most effective systems factor in outcomes.",
+   "Cord prolapse at 23+4 weeks: at the threshold of viability, so individualised and senior-led."
+  ],
+  "q": {
+   "per-rcog-gtg-45-a-woman-having-a-trial-of-labour-after-caesarean": "immediate management of suspected uterine rupture",
+   "per-rcog-gtg-52-immediately-after-a-difficult-instrumental-birth": "uterine inversion and the placenta",
+   "thirty-minutes-after-birth-a-woman-becomes-acutely-breathless-an": "resuscitation priorities in amniotic fluid embolism",
+   "a-woman-collapses-at-the-end-of-labour-with-sudden-breathlessnes": "recognising amniotic fluid embolism",
+   "cord-prolapse-is-diagnosed-at-7-cm-with-a-live-fetus-and-theatre": "temporising measures in cord prolapse",
+   "mcroberts-suprapubic-pressure-and-internal-manoeuvres-have-faile": "the last-resort manoeuvres in shoulder dystocia",
+   "per-the-bnf-and-local-protocol-a-woman-on-an-oxytocin-infusion-h": "treating tachystole with a pathological trace",
+   "per-rcog-sip-no-73-at-caesarean-section-for-failure-to-progress-": "delivering an impacted head at caesarean",
+   "per-rcog-gtg-27a-at-caesarean-section-for-placenta-praevia-the-p": "the placenta that will not separate at caesarean for praevia",
+   "per-rcog-gtg-27b-immediately-on-rupturing-the-membranes-at-6-cm-": "vasa praevia at membrane rupture",
+   "a-woman-with-one-previous-caesarean-is-in-established-labour-pla": "monitoring in a VBAC labour",
+   "per-rcog-gtg-42-during-a-shoulder-dystocia-an-assistant-suggests": "why maternal position change during shoulder dystocia is not routine",
+   "a-woman-at-term-in-labour-has-a-sustained-fetal-bradycardia-of-9": "the first actions for a sustained bradycardia",
+   "what-is-the-single-most-important-modifiable-systems-factor-in-i": "the systems factor that improves outcomes",
+   "cord-prolapse-occurs-in-a-woman-at-23-4-weeks-of-gestation-how-d": "cord prolapse at the threshold of viability"
+  }
+ },
+ "Neonatal resuscitation": {
+  "gl": "Resuscitation Council UK — Newborn Life Support",
+  "b": [
+   "Term baby, floppy and apnoeic after drying and stimulation: five inflation breaths of 2 to 3 seconds.",
+   "If the heart rate stays below 60 after effective ventilation: chest compressions at 3:1.",
+   "Still below 60 with compressions and a secured airway: adrenaline 1:10,000, 20 micrograms/kg IV or IO, repeated every 3 to 5 minutes.",
+   "Delayed cord clamping for at least 60 seconds unless the baby needs resuscitation; cord milking is an option for the preterm.",
+   "Thick meconium in a vigorous baby: no routine suction; dry, stimulate, and clear the airway only if obstructed.",
+   "Preterm under 30 weeks: plastic wrap or bag under a radiant heater without drying.",
+   "Preductal saturation targets: about 60% at 2 minutes, rising to 85 to 90% by 10 minutes; start in air for term babies.",
+   "A 3-lead ECG gives the fastest reliable heart rate; a laryngeal mask is an option when mask ventilation fails.",
+   "Stop after about 20 minutes without response, once the team agrees and the parents have been involved."
+  ],
+  "q": {
+   "per-resuscitation-council-uk-newborn-life-support-a-term-baby-is": "meconium with a vigorous baby",
+   "after-effective-inflation-breaths-and-ventilation-breaths-a-newb": "the compression ratio when the heart rate stays low",
+   "per-resuscitation-council-uk-newborn-life-support-during-newborn": "the adrenaline dose and route",
+   "a-baby-is-born-at-29-weeks-breathing-with-a-heart-rate-of-130-mo": "delayed cord clamping when the baby is well",
+   "per-resuscitation-council-uk-newborn-life-support-a-preterm-baby": "thermal care in the preterm",
+   "per-resuscitation-council-uk-newborn-life-support-what-oxygen-sa": "saturation targets after birth",
+   "which-method-gives-the-fastest-reliable-assessment-of-a-newborn-": "the fastest way to assess heart rate",
+   "during-newborn-resuscitation-when-should-chest-compressions-be-s": "when compressions start",
+   "face-mask-ventilation-of-a-term-newborn-is-failing-to-move-the-c": "when a laryngeal mask is used",
+   "a-baby-shows-no-response-to-effective-newborn-resuscitation-when": "when to stop resuscitation",
+   "a-baby-is-born-at-30-weeks-by-caesarean-and-needs-full-resuscita": "cord milking in the preterm"
+  }
+ },
+ "Sexual health": {
+  "gl": "BASHH UK national guidelines; UKHSA",
+  "b": [
+   "Chlamydia: doxycycline 100 mg twice daily for 7 days (azithromycin if pregnant). Gonorrhoea: ceftriaxone 1 g IM single dose.",
+   "Mycoplasma genitalium with macrolide resistance: doxycycline 7 days then moxifloxacin 7 days.",
+   "Partner notification: chlamydia covers the previous 6 months, or the last partner if longer ago.",
+   "HIV PEP within 72 hours of exposure, for 28 days, with baseline and follow-up testing.",
+   "PrEP: daily or event-based tenofovir/emtricitabine, with baseline HIV testing and 3-monthly monitoring.",
+   "Recurrent bacterial vaginosis: induction then intravaginal metronidazole gel twice weekly for 4 to 6 months.",
+   "LGV proctitis: doxycycline 100 mg twice daily for 21 days.",
+   "Early syphilis: benzathine benzylpenicillin 2.4 megaunits IM; warts treatment clears the lesion, not the virus.",
+   "Epididymo-orchitis with a likely STI: ceftriaxone 1 g IM plus doxycycline. PID outpatient: ceftriaxone IM plus doxycycline and metronidazole.",
+   "Scabies: permethrin 5% cream to the whole body, repeated after 7 days, with all household contacts treated."
+  ],
+  "q": {
+   "what-is-the-current-first-line-treatment-for-uncomplicated-chlam": "first-line chlamydia treatment",
+   "what-is-first-line-treatment-for-uncomplicated-gonorrhoea-in-the": "first-line gonorrhoea treatment",
+   "a-man-has-urethritis-and-tests-positive-for-mycoplasma-genitaliu": "resistance-guided treatment of Mycoplasma genitalium",
+   "a-woman-attends-30-hours-after-a-sexual-assault-by-an-unknown-as": "the immediate priorities after sexual assault",
+   "for-hiv-post-exposure-prophylaxis-pep-after-sexual-exposure-what": "the PEP window and course length",
+   "a-woman-is-diagnosed-with-chlamydia-what-partner-notification-ad": "the partner notification window for chlamydia",
+   "a-woman-has-recurrent-bacterial-vaginosis-four-episodes-in-a-yea": "suppressive treatment for recurrent bacterial vaginosis",
+   "per-bashh-lgv-guidance-a-man-who-has-sex-with-men-has-painful-pr": "treating LGV proctitis",
+   "which-statement-about-hiv-pre-exposure-prophylaxis-prep-in-the-u": "what PrEP involves",
+   "per-the-bashh-anogenital-warts-guideline-a-woman-has-multiple-an": "what wart treatment does and does not do",
+   "a-non-pregnant-woman-is-diagnosed-with-early-syphilis-primary-ch": "treating early syphilis",
+   "a-27-year-old-man-has-acute-unilateral-epididymo-orchitis-an-sti": "epididymo-orchitis with a likely STI",
+   "what-is-the-first-line-treatment-for-scabies-in-the-uk": "first-line scabies treatment",
+   "a-woman-has-pelvic-inflammatory-disease-suitable-for-outpatient-": "outpatient PID regimen"
+  }
+ },
+ "Vulval & vaginal disease": {
+  "gl": "RCOG GTG 58; BASHH; BSSVD; NICE NG12",
+  "b": [
+   "Lichen sclerosus: ultra-potent topical corticosteroid (clobetasol propionate 0.05%) as first-line, with long-term maintenance.",
+   "A hyperkeratotic plaque that does not respond to 3 months of correct steroid: biopsy to exclude differentiated VIN or squamous carcinoma.",
+   "dVIN is HPV-independent and usually arises in lichen sclerosus; treatment is surgical excision.",
+   "Erosive lichen planus: ultra-potent steroid plus specialist input; look for vaginal and oral disease.",
+   "Recurrent candidiasis: induction then fluconazole 150 mg weekly for 6 months.",
+   "Bacterial vaginosis: oral metronidazole; trichomonas needs partner treatment.",
+   "First-episode genital herpes with systemic symptoms: oral aciclovir 400 mg three times daily for 5 days.",
+   "Provoked vestibulodynia is a diagnosis of exclusion: conservative measures, physiotherapy and pain-team input.",
+   "A firm swelling at the site of a Bartholin gland in an older woman, or an eczematous red-white plaque, needs biopsy (carcinoma, Paget disease).",
+   "NICE NG12: an unexplained vulval lump or ulceration goes on the suspected cancer pathway."
+  ],
+  "q": {
+   "per-rcog-gtg-58-a-woman-with-biopsy-confirmed-vulval-lichen-scle": "first-line treatment of lichen sclerosus",
+   "per-rcog-gtg-58-a-woman-with-lichen-sclerosus-has-a-hyperkeratot": "when to biopsy a plaque that is not responding",
+   "which-statement-about-differentiated-vulval-intraepithelial-neop": "the nature of differentiated VIN",
+   "a-woman-has-painful-erosive-vulval-and-vaginal-inflammation-with": "recognising erosive lichen planus",
+   "per-bashh-a-woman-has-four-episodes-of-vulvovaginal-candidiasis-": "managing recurrent candidiasis",
+   "per-bashh-a-woman-has-thin-grey-fishy-discharge-vaginal-ph-5-5-a": "treating bacterial vaginosis",
+   "per-bashh-a-woman-has-frothy-yellow-green-discharge-itch-and-a-s": "trichomonas and partner treatment",
+   "per-bashh-a-woman-has-first-episode-genital-herpes-on-day-3-with": "first-episode herpes with systemic symptoms",
+   "per-the-bssvd-vulvodynia-guideline-a-woman-has-chronic-vulval-bu": "diagnosing provoked vestibulodynia",
+   "a-68-year-old-woman-has-a-firm-non-tender-swelling-at-the-site-o": "a Bartholin swelling in an older woman",
+   "a-70-year-old-has-a-slowly-enlarging-eczematous-red-white-vulval": "Paget disease of the vulva",
+   "under-nice-ng12-which-vulval-findings-require-a-suspected-cancer": "the NG12 referral criteria"
+  }
  }
 };
