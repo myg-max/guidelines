@@ -30,7 +30,7 @@
   function start(){
     if(started)return;started=true;
     document.body.classList.add('myg-in');
-    stamp();demoRoll();markRead();
+    stamp();demoRoll();markRead();indexTitles();
   }
   if(!reduce){
     var waited=0,iv=setInterval(function(){
@@ -128,6 +128,8 @@
     if(guard||!e.target||e.target.id!=='q')return;
     e.stopPropagation();
     var q=e.target;
+    var term=(q.value||'').trim();
+    if(term.length>=2)showSug(term);else hideSug();
     showSk();
     clearTimeout(skTimer);
     skTimer=setTimeout(function(){
@@ -224,12 +226,111 @@
     celebrate();
   }
 
+
+  /* ---------- sound waves while the revision audio plays ---------- */
+  function waveOn(){
+    var b=document.querySelector('#rcov .rcplay');
+    if(!b||b.querySelector('.myg-wave'))return;
+    var s=document.createElement('span');s.className='myg-wave';
+    s.innerHTML='<i></i><i></i><i></i>';
+    b.appendChild(s);
+  }
+  function waveOff(){
+    var w=document.querySelectorAll('#rcov .rcplay .myg-wave');
+    for(var i=0;i<w.length;i++)w[i].remove();
+  }
+  ['play','playing'].forEach(function(ev){document.addEventListener(ev,waveOn,true)});
+  ['pause','ended','waiting'].forEach(function(ev){document.addEventListener(ev,waveOff,true)});
+
+  /* ---------- tabs slide instead of cutting ---------- */
+  var lastTab=0;
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document&&!(t.classList&&t.classList.contains('tab')))t=t.parentNode;
+    if(!t||t===document||!t.classList)return;
+    var tabs=[].slice.call(document.querySelectorAll('#tabs .tab'));
+    var i=tabs.indexOf(t);
+    if(i<0)return;
+    document.body.classList.remove('myg-slide-l','myg-slide-r');
+    void document.body.offsetWidth;
+    if(i!==lastTab)document.body.classList.add(i>lastTab?'myg-slide-r':'myg-slide-l');
+    lastTab=i;
+    setTimeout(function(){document.body.classList.remove('myg-slide-l','myg-slide-r')},900);
+  },true);
+
+  /* ---------- search suggestions ---------- */
+  var titles=[],sug=null;
+  function indexTitles(){
+    var q=document.getElementById('q');
+    if(q&&q.value.trim())return;
+    titles=[];
+    var rows=document.querySelectorAll('#list .card a.r');
+    for(var i=0;i<rows.length;i++){
+      var t=rows[i].querySelector('.t');
+      if(t&&t.textContent)titles.push(t.textContent.trim());
+    }
+  }
+  function hideSug(){if(sug)sug.classList.remove('on')}
+  function showSug(term){
+    var q=document.getElementById('q');
+    if(!q||!titles.length)return;
+    var t=term.toLowerCase(),hits=[],seen={};
+    for(var i=0;i<titles.length&&hits.length<4;i++){
+      var s=titles[i];
+      if(s.toLowerCase().indexOf(t)<0||seen[s])continue;
+      seen[s]=1;hits.push(s);
+    }
+    if(!hits.length){hideSug();return}
+    if(!sug){
+      sug=document.createElement('div');sug.id='mygSug';
+      document.body.appendChild(sug);
+      sug.addEventListener('click',function(e){
+        var b=e.target;while(b&&b!==sug&&b.tagName!=='BUTTON')b=b.parentNode;
+        if(!b||b===sug)return;
+        var v=b.getAttribute('data-t')||b.textContent;
+        q.value=v;hideSug();
+        guard=true;
+        try{q.dispatchEvent(new Event('input',{bubbles:true}))}finally{guard=false}
+      });
+    }
+    var r=q.getBoundingClientRect(),html='';
+    for(var j=0;j<hits.length;j++){
+      var s2=hits[j],idx=s2.toLowerCase().indexOf(t);
+      var marked=s2.slice(0,idx)+'<b>'+s2.slice(idx,idx+term.length)+'</b>'+s2.slice(idx+term.length);
+      html+='<button type="button" class="myg-in" style="animation-delay:'+(j*35)+'ms" data-t="'+s2.replace(/"/g,'&quot;')+'">'+marked+'</button>';
+    }
+    sug.innerHTML=html;
+    sug.style.cssText='left:'+r.left+'px;top:'+(r.bottom+4)+'px;width:'+r.width+'px';
+    sug.classList.add('on');
+  }
+  document.addEventListener('blur',function(e){if(e.target&&e.target.id==='q')setTimeout(hideSug,150)},true);
+  addEventListener('scroll',hideSug,{passive:true});
+
+  /* ---------- badge pop when a tab count changes ---------- */
+  var badgeVals=[];
+  function popBadge(s){
+    if(!s)return;
+    s.classList.remove('myg-pop2');void s.offsetWidth;s.classList.add('myg-pop2');
+    setTimeout(function(){s.classList.remove('myg-pop2')},470);
+  }
+  function badgeScan(){
+    var list=document.querySelectorAll('#tabs .tab small');
+    for(var i=0;i<list.length;i++){
+      var v=list[i].textContent;
+      if(badgeVals[i]!==undefined&&badgeVals[i]!==v)popBadge(list[i]);
+      badgeVals[i]=v;
+    }
+  }
+  badgeScan();
+  var tabsEl=document.getElementById('tabs');
+  if(tabsEl)new MutationObserver(badgeScan).observe(tabsEl,{childList:true,characterData:true,subtree:true});
+
   /* completion check also on a slow tick, so it never depends on one scroll event */
   setInterval(function(){try{checkRead()}catch(e){}},900);
 
   document.addEventListener('toggle',function(){setTimeout(function(){try{checkRead()}catch(e){}},400)},true);
   var listEl=document.getElementById('list');
-  if(listEl)new MutationObserver(function(){stamp();if(!started)start()}).observe(listEl,{childList:true});
+  if(listEl)new MutationObserver(function(){stamp();indexTitles();if(!started)start()}).observe(listEl,{childList:true});
   stamp();
 
   function chip(){
