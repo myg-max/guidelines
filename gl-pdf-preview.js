@@ -17,7 +17,7 @@ function css(){
  if(document.getElementById('glpdfcss'))return;
  var s=document.createElement('style');s.id='glpdfcss';
  s.textContent=
- '.fc-trow{flex-wrap:nowrap;gap:2px}'+
+ '.fc-trow{flex-wrap:nowrap;gap:2px}'+'.fc-trow .fc-chip{font-size:9px!important;line-height:1.06!important;padding:1px 3px!important;min-height:0!important;height:auto!important;min-width:0;border-radius:6px!important}'+'.fc-trow .fc-chip svg{width:10px!important;height:10px!important}'+
  '.fc-trow .fc-chip{font-size:9.5px;padding:1px 4px;gap:3px;border-radius:6px}'+
  '.fc-trow .fc-chip svg{width:11px;height:11px}'+
  '.fc-trow .pdfb{font-size:9.5px;padding:1px 5px;border-radius:6px;border:1px solid #b9d3d6;background:#fff;color:#124658;font-weight:800;line-height:1.13;cursor:pointer}'+
