@@ -341,20 +341,31 @@ html[data-theme=dark] .x-fb textarea,html[data-theme=dark] .x-fb .rate button,ht
 </div>
 <footer><div class="credit">Made by Dr. Mostafa ElGendy - MRCOG</div><details><summary style="cursor:pointer;font-weight:600;font-size:11px;padding:2px 0">Sources &#9662;</summary><div class="revline">Clinical references are linked where available. CTG questions on intrapartum monitoring refer to NICE NG229. Reference links open in a new tab.</div></details><div>MRCOG Question Bank · For revision only — not a substitute for current guidelines or clinical judgement.</div></footer>
 </div>
-<script src="9-sba-1.js?v=aud12"></script>
-<script src="9-sba-2.js?v=aud5"></script>
-<script src="9-sba-3.js?v=aud4"></script>
- <script src="9-sba-4.js?v=aud4"></script>
- <script src="9-sba-5.js?v=c2"></script>
- <script src="9-sba-6.js?v=20261213a"></script>
-<script src="9-hard.js?v=h1"></script>
-<script src="9-emq-1.js?v=aud4"></script>
-<script src="9-emq-2.js?v=aud2"></script>
-<script src="9-emq-3.js?v=aud3"></script><script src="9-emqx.js?v=ax1"></script>
-<script src="9-di.js?v=p2di1"></script>
-<script src="9-clinical-revisions.js?v=20261215b"></script>
-<script src="9-order.js?v=20261215a"></script>
-<script src="9-sba-study-addon.js?v=20261215a"></script>
+<div id="p2-veil" style="position:fixed;inset:0;background:#f3f6fa;z-index:9998;display:flex;align-items:center;justify-content:center;font:600 1rem system-ui,sans-serif;color:#12355B">Checking access...</div>
+<script>
+window.QUESTIONS=window.QUESTIONS||[];
+(function(){
+  var A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+  var B="https://script.google.com/macros/s/AKfycbwRVZgnL6NFzHPNwPNm2tumCRvEFacyw8bYNkEc7PnOnYyW2rUMJgR6Ge-mkGG-mozA/exec";
+  var t=''; try{ t=localStorage['qb_tok']||''; }catch(e){}
+  function grab(u){ try{ var x=new XMLHttpRequest(); x.open('POST',u,false); x.setRequestHeader('Content-Type','text/plain;charset=UTF-8'); x.send(JSON.stringify({a:'bank',t:t,p:'p2'})); if(x.status>=200&&x.status<400){ var r=JSON.parse(x.responseText); if(r&&r.ok===1&&r.js) return r.js; } }catch(e){} return null; }
+  if(t){ var js=grab(A)||grab(B); if(js){ try{ (0,eval)(js); }catch(e){} } }
+  var n=0; var iv=setInterval(function(){ var v=document.getElementById('p2-veil'); if(!v){clearInterval(iv);return;} if(document.getElementById('glgate')||document.getElementById('qblock')){ v.parentNode.removeChild(v); clearInterval(iv); } else if(++n>60){ clearInterval(iv); } },250);
+})();
+</script>
+
+
+ 
+ 
+ 
+
+
+
+
+
+
+
+
 <script src="9-gate.js?v=20261215-count-uxfix1"></script>
 <script>
 
