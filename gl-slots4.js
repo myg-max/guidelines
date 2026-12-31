@@ -5,12 +5,12 @@
    Nothing else on the page is touched. */
 (function(){
 'use strict';
-var GAP=0, ICON=7, ICONGAP=1, CLEAR=6, CELLS=5;
+var GAP=0, ICON=7, ICONGAP=1, CLEAR=4, CELLS=5;
 var CARDIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4.5 17.5l4.8-4.3 3.4 3 2.6-2.2 4.2 3.5"/></svg>';
 var CSS=[
  '#list .card>.fc-trow{padding-inline:0!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:'+GAP+'px!important;justify-content:stretch!important;align-items:stretch!important}',
  '#list .card>.fc-trow>.fc-slot:not(.fc-chip){display:none!important}',
- '#list .card>.fc-trow>.fc-chip{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:'+ICONGAP+'px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.05!important;letter-spacing:-0.1px!important}',
+ '#list .card>.fc-trow>.fc-chip{font-family:Helvetica,Arial,sans-serif!important;font-weight:600!important;-webkit-text-size-adjust:none!important;text-size-adjust:none!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:'+ICONGAP+'px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;line-height:1.05!important;letter-spacing:-0.1px!important}',
  '#list .card>.fc-trow>.fc-chip svg{display:inline-block!important;width:'+ICON+'px!important;height:'+ICON+'px!important;flex:0 0 '+ICON+'px!important;opacity:.85!important}',
  '#list .card>.fc-trow>.fc-chip>.fc-lab{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;display:inline-block!important;line-height:1.05!important}',
  '#list .card>.fc-trow>.fc-chip::before{inset:2px 2px!important}'
@@ -54,6 +54,14 @@ function run(){
  try{
   var rs=rows(),all=[],i,j;
   for(i=0;i<rs.length;i++){
+   var card=rs[i].closest('.card');
+   if(card){
+    var own=[].slice.call(card.querySelectorAll('button,a')).filter(function(x){return !x.closest('.fc-trow') && /^(revision cards|cards)$/i.test((x.textContent||'').trim());});
+    if(own.length){rs[i].style.setProperty('display','none','important');}
+   }
+  }
+  for(i=0;i<rs.length;i++){
+   if(rs[i].style.display==='none'||rs[i].clientWidth===0)continue;
    var cs=[].slice.call(rs[i].querySelectorAll('.fc-chip')),used={};
    for(j=0;j<cs.length;j++){
     var lab=prep(cs[j]);
@@ -67,7 +75,8 @@ function run(){
    }
   }
   if(!all.length)return;
-  var rowW=rs[0].clientWidth;
+  var rowW=0;for(i=0;i<rs.length;i++){if(rs[i].clientWidth>0){rowW=rs[i].clientWidth;break;}}
+  if(!rowW)return;
   var avail=(rowW-GAP*(CELLS-1))/CELLS;
   var fs=11.5,guard=0,maxNeed=0;
   function need(c){
@@ -80,7 +89,7 @@ function run(){
   while(guard++<50){
    maxNeed=0;
    for(i=0;i<all.length;i++){var n=need(all[i]);if(n>maxNeed)maxNeed=n;}
-   if(maxNeed<=avail||fs<=6.5)break;
+   if(maxNeed<=avail||fs<=6)break;
    fs-=0.25;setFs(fs);
   }
  }catch(e){}
