@@ -61,7 +61,7 @@ def build(title1,title2,subtitle,rows,pearl_head,pearl_body,source,out,facebook=
     d.rounded_rectangle((42,1148,1038,1229),radius=19,fill='#fff',outline='#162940',width=2)
     text(60,1163,pearl_head,23,'#162940',True); text(60,1196,pearl_body,21,'#162940')
     d.rectangle((0,1247,1080,1350),fill=FOOT)
-    text(49,1269,'Dr. Mostafa ElGendy, MRCOG',27,'#fff',True)
+    text(49,1269,'Dr. Mostafa ElGendy - MRCOG',27,'#fff',True)
     text(49,1310,source,20,'#edf0ff')
     if facebook:
         d.text((1002,1272),PAGE,font=ImageFont.truetype(NOTO+'SemiBold.ttf',23),fill='#FFFFFF',anchor='rm')
