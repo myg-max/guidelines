@@ -178,7 +178,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function place(){
     var d=document.getElementById('tnbox');if(!d)return;
     var b=d.querySelector('.tnbtn');if(b)b.classList.add('tn-bulb');
-    var ic=d.querySelector('.tni');if(ic&&!ic.textContent.trim())ic.textContent='\uD83D\uDCA1';
+    var ic=d.querySelector('.tni');if(ic&&!ic.textContent.trim())ic.textContent='Tips';
     var strip=document.getElementById('mygShell');
     if(strip){d.classList.add('tn-instrip');d.classList.remove('tn-floating');
       if(!strip.contains(d)){var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);}}
@@ -194,7 +194,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var strip=document.getElementById('mygShell')||document.getElementById('tabs');if(!strip)return;
       d=document.createElement('div');d.id='tnbox';d.className='tn-instrip is-off';
       var b=document.createElement('button');b.type='button';b.className='tnbtn tn-bulb';b.setAttribute('aria-label','Tips');
-      b.innerHTML='<span class="tni">\uD83D\uDCA1</span>';
+      b.innerHTML='<span class="tni">Tips</span>';
       b.addEventListener('click',function(ev){ev.preventDefault();if(window.__tnShow)window.__tnShow();});
       d.appendChild(b);
       var rf=document.getElementById('msRf');if(rf)strip.insertBefore(d,rf);else strip.appendChild(d);
@@ -224,7 +224,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var st=document.createElement('style');st.id='tnbulb-top-css';
   st.textContent=
    '#tnbox.tn-topright{position:relative;margin:0 2px 0 0;padding:0;background:none;box-shadow:none;border:0;display:flex;align-items:center;align-self:center}'+
-   '#tnbox.tn-topright .tnbtn.tn-bulb{width:21px;height:21px;font-size:14px;overflow:hidden}#tnbox.tn-topright .tnbtn.tn-bulb .tni{width:21px;height:21px;line-height:21px;font-size:12px;display:block;text-align:center;overflow:hidden}'+
+   '#tnbox.tn-topright .tnbtn.tn-bulb{width:auto;min-width:36px;height:21px;min-height:0;padding:0 7px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font:700 9.5px/1 system-ui,-apple-system,sans-serif;letter-spacing:.2px;display:inline-flex;align-items:center;justify-content:center;overflow:visible;text-shadow:none;box-shadow:none;animation:none}#tnbox.tn-topright:not(.is-off) .tnbtn.tn-bulb{background:#FFC43D;border-color:#FFD97A;color:#3A2200;animation:tnChipPulse 1.8s ease-in-out infinite}@keyframes tnChipPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,196,61,.75)}50%{box-shadow:0 0 0 3px rgba(255,196,61,.3)}}#tnbox.tn-topright.is-off .tnbtn.tn-bulb{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.62);animation:none}#tnbox.tn-topright .tnbtn.tn-bulb .tni{width:auto;height:auto;line-height:1;font-size:9.5px;display:inline;text-align:center;overflow:visible}'+
    '#tnbox.tn-topright .tnpn{position:fixed;top:132px;right:8px;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:9999}';
   document.head.appendChild(st);
   var busy=false;
