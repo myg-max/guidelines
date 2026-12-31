@@ -20,7 +20,7 @@ function overlay(){
 function close(){
  var o=overlay();
  if(o){o.style.display='none';try{o.parentNode&&o.parentNode.removeChild(o)}catch(e){}}
- try{if(history.state&&history.state.g60open)history.back()}catch(e){}
+
 }
 function addClose(){
  var btns=[].slice.call(document.querySelectorAll('button,a'));
