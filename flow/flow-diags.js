@@ -21,3 +21,14 @@ window.FLOW_MANIFEST.push({"slug":"gdm-arrows-ng3","title":"Gestational diabetes
  add("https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-breech-presentation-green-top-guideline-no-20b/",{slug:"breech-at-term-gtg20b",title:"Persistent breech at term: the arrows card"});
  add("https://www.nice.org.uk/guidance/ng3/",{slug:"gdm-arrows-ng3",title:"Gestational diabetes: the arrows card"});
 })();
+
+window.FLOW_MANIFEST.push({"slug":"ectopic-single-card-ng126","title":"Ectopic pregnancy: presentation to surgery","subtitle":"The single portrait card, from symptoms to anti-D","category":"nice","code":"NG126","guideline_title":"Ectopic pregnancy and miscarriage: diagnosis and initial management","app_group":"Early pregnancy and gynaecology","source_line":"NICE NG126, published April 2019, updated June 2026","source_urls":["https://www.nice.org.uk/guidance/ng126/"],"cross_references":[],"keywords":["ectopic pregnancy","methotrexate","anti-D","NG126"]});
+window.FLOW_MANIFEST.push({"slug":"accreta-gtg27a","title":"Placenta praevia and accreta: what changed in 2026","subtitle":"Risk, the scan pathway and when to plan the birth","category":"gtg","code":"27a","guideline_title":"Placenta Praevia and Placenta Accreta: Diagnosis and Management","app_group":"Antenatal care","source_line":"RCOG Green-top Guideline No. 27a, fifth edition, June 2026","source_urls":["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/"],"cross_references":[],"keywords":["placenta praevia","placenta accreta spectrum","GTG 27a"]});
+window.FLOW_MANIFEST.push({"slug":"hmb-ferritin-ng88","title":"Heavy menstrual bleeding: ferritin is back on the list","subtitle":"What changed in NG88 in July 2026","category":"nice","code":"NG88","guideline_title":"Heavy menstrual bleeding: assessment and management","app_group":"Gynaecology","source_line":"NICE NG88, updated 7 July 2026","source_urls":["https://www.nice.org.uk/guidance/ng88/"],"cross_references":[],"keywords":["heavy menstrual bleeding","ferritin","NG88"]});
+
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ function add(u,item){var k=B[u]||(B[u]=[]);if(!k.some(function(x){return x.slug===item.slug}))k.push(item);}
+ add("https://www.nice.org.uk/guidance/ng126/",{slug:"ectopic-single-card-ng126",title:"Ectopic pregnancy: presentation to surgery"});
+ add("https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/",{slug:"accreta-gtg27a",title:"Placenta praevia and accreta: what changed in 2026"});
+ add("https://www.nice.org.uk/guidance/ng88/",{slug:"hmb-ferritin-ng88",title:"Heavy menstrual bleeding: ferritin is back on the list"});
+})();
