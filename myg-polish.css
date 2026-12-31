@@ -187,6 +187,11 @@ body.myg-night .sum td,body.myg-night .sum th{border-color:#2b3946!important}
 body.myg-night footer{color:#8fa0b0}
 body.myg-night #q{background:#1a222c;color:#e6ecf2}
 body.myg-night .btns span,body.myg-night .rcrow button{background:#1f2a35;border-color:#2c3a47;color:#bcd2e2}
+body.myg-night .rcrow{background:#18222c}
+body.myg-night .sum{background:#172029}
+body.myg-night .card{border-left-color:var(--c)}
+body.myg-night .tab{background:rgba(255,255,255,.10)}
+body.myg-night .b{background:#22303c}
 body.myg-night #mygDemo{background:#1a222c;border-color:#2c3a47;color:#e6ecf2}
 body.myg-night #mygDemo .dnum b{color:#e6ecf2}
 body.myg-night #mygSug{background:#1a222c;border-color:#2c3a47}
