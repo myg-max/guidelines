@@ -224,7 +224,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var st=document.createElement('style');st.id='tnbulb-top-css';
   st.textContent=
    '#tnbox.tn-topright{position:relative;margin:0 2px 0 0;padding:0;background:none;box-shadow:none;border:0;display:flex;align-items:center;align-self:center}'+
-   '#tnbox.tn-topright .tnbtn.tn-bulb{width:21px;height:21px;font-size:14px}'+
+   '#tnbox.tn-topright .tnbtn.tn-bulb{width:21px;height:21px;font-size:14px;overflow:hidden}#tnbox.tn-topright .tnbtn.tn-bulb .tni{width:21px;height:21px;line-height:21px;font-size:12px;display:block;text-align:center;overflow:hidden}'+
    '#tnbox.tn-topright .tnpn{position:fixed;top:132px;right:8px;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:9999}';
   document.head.appendChild(st);
   var busy=false;
