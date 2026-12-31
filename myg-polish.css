@@ -225,6 +225,25 @@ body.myg-night #list>h3{background:#11161d}
   transition:transform 160ms ease-out,opacity 160ms ease-out;opacity:0}
 #mygPull.on{transform:translate(-50%,6px);opacity:1}
 #mygPull.ready{background:#1F8A5B}
+
+/* ---------- 28. soft glow on card borders ---------- */
+.card a.r{position:relative}
+.card a.r::after{content:'';position:absolute;inset:0;border-radius:13px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.75);opacity:.9;transition:box-shadow 200ms}
+.card a.r:active::after{box-shadow:inset 0 0 0 2px rgba(242,176,30,.55),inset 0 0 14px rgba(242,176,30,.22)}
+body.myg-night .card a.r::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+body.myg-night .card a.r:active::after{box-shadow:inset 0 0 0 2px rgba(242,176,30,.5)}
+/* ---------- 29. latest updates ticker ---------- */
+#mygTick{position:relative;overflow:hidden;height:26px;margin:0;background:linear-gradient(90deg,#12355B,#1B6F8A);color:#fff;
+  font:600 11.5px/26px system-ui,-apple-system,sans-serif;letter-spacing:.2px;white-space:nowrap}
+#mygTick .t{display:inline-block;padding-left:100%;animation:myg-tick 34s linear infinite;will-change:transform}
+#mygTick.pause .t{animation-play-state:paused}
+@keyframes myg-tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+/* ---------- 30. favourites drag reorder ---------- */
+#list>.card.myg-drag{position:relative;z-index:20;transform:scale(1.02);box-shadow:0 12px 26px rgba(18,53,91,.28);
+  transition:none;touch-action:none}
+#list>.card.myg-shift{transition:transform 160ms var(--myg-e-out)}
+body.myg-dragging{cursor:grabbing}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }

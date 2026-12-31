@@ -382,6 +382,110 @@
     pullReady=false;
   },{passive:true})});
 
+
+  /* ---------- latest updates ticker ---------- */
+  try{
+    var sub=document.getElementById('sub'),badges=document.querySelectorAll('#tabs .tab'),parts=[];
+    if(sub&&sub.textContent.trim())parts.push(sub.textContent.trim());
+    for(var bi2=0;bi2<badges.length;bi2++){
+      var nm=(badges[bi2].textContent||'').replace(/\s+/g,' ').trim();
+      if(nm)parts.push(nm);
+    }
+    if(parts.length){
+      var tk=document.createElement('div');tk.id='mygTick';
+      tk.innerHTML='<span class="t">'+parts.join('   \u00b7   ')+'   \u00b7   Made by Dr. Mostafa ElGendy, MRCOG</span>';
+      var hd=document.querySelector('header');
+      if(hd&&hd.parentNode)hd.parentNode.insertBefore(tk,hd.nextSibling);
+      tk.addEventListener('touchstart',function(){tk.classList.add('pause')},{passive:true});
+      tk.addEventListener('touchend',function(){tk.classList.remove('pause')},{passive:true});
+    }
+  }catch(e){}
+
+  /* ---------- drag to reorder favourites ---------- */
+  var FAVORD='mygFavOrderV1';
+  function favMode(){
+    var f=document.getElementById('fvTab');
+    return !!(f&&(f.classList.contains('on')||f.getAttribute('aria-pressed')==='true'));
+  }
+  function loadOrder(){try{return JSON.parse(localStorage.getItem(FAVORD)||'[]')||[]}catch(e){return []}}
+  function saveOrder(a){try{localStorage.setItem(FAVORD,JSON.stringify(a))}catch(e){}}
+  function applyOrder(){
+    if(!favMode())return;
+    var list=document.getElementById('list');if(!list)return;
+    var order=loadOrder();if(!order.length)return;
+    var cards=[].slice.call(list.querySelectorAll(':scope > .card'));
+    if(cards.length<2)return;
+    var rank={};order.forEach(function(h,i){rank[h]=i});
+    cards.sort(function(a,b){
+      var ha=(a.querySelector('a.r')||{}).getAttribute?a.querySelector('a.r').getAttribute('href'):'';
+      var hb=(b.querySelector('a.r')||{}).getAttribute?b.querySelector('a.r').getAttribute('href'):'';
+      var ra=rank[ha]===undefined?1e9:rank[ha],rb=rank[hb]===undefined?1e9:rank[hb];
+      return ra-rb;
+    });
+    cards.forEach(function(c){list.appendChild(c)});
+  }
+  var dragCard=null,dragStartY=0,dragFrom=0,dragCards=[],dragIdx=0,dragTimer=null;
+  function beginDrag(card,y){
+    var list=document.getElementById('list');if(!list)return;
+    dragCards=[].slice.call(list.querySelectorAll(':scope > .card'));
+    dragIdx=dragCards.indexOf(card);
+    dragCard=card;dragStartY=y;dragFrom=dragIdx;
+    card.classList.add('myg-drag');
+    document.body.classList.add('myg-dragging');
+    if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}
+  }
+  function moveDrag(y){
+    if(!dragCard)return;
+    var dy=y-dragStartY;
+    dragCard.style.transform='translateY('+dy+'px) scale(1.02)';
+    var h=dragCard.offsetHeight||80;
+    var target=Math.max(0,Math.min(dragCards.length-1,dragFrom+Math.round(dy/h)));
+    if(target!==dragIdx){
+      dragIdx=target;
+      for(var i=0;i<dragCards.length;i++){
+        var c=dragCards[i];
+        if(c===dragCard)continue;
+        var shift=0;
+        if(i>dragFrom&&i<=target)shift=-h;
+        else if(i<dragFrom&&i>=target)shift=h;
+        c.classList.add('myg-shift');
+        c.style.transform=shift?'translateY('+shift+'px)':'';
+      }
+    }
+  }
+  function endDrag(){
+    if(!dragCard)return;
+    var card=dragCard,list=document.getElementById('list');
+    dragCard=null;document.body.classList.remove('myg-dragging');
+    card.classList.remove('myg-drag');card.style.transform='';
+    dragCards.forEach(function(c){c.classList.remove('myg-shift');c.style.transform=''});
+    if(dragIdx!==dragFrom&&list){
+      var ref=dragCards[dragIdx];
+      if(ref){ if(dragIdx>dragFrom) list.insertBefore(card,ref.nextSibling); else list.insertBefore(card,ref); }
+      var order=[];
+      list.querySelectorAll(':scope > .card').forEach(function(c){
+        var a=c.querySelector('a.r');if(a)order.push(a.getAttribute('href'));
+      });
+      saveOrder(order);
+    }
+    dragCards=[];dragIdx=0;dragFrom=0;
+  }
+  addEventListener('touchstart',function(e){
+    if(!favMode()||!e.touches||!e.touches.length)return;
+    var t=e.target;
+    while(t&&t!==document&&!(t.classList&&t.classList.contains('card')))t=t.parentNode;
+    if(!t||t===document||!t.classList)return;
+    var card=t,y=e.touches[0].clientY;
+    clearTimeout(dragTimer);
+    dragTimer=setTimeout(function(){beginDrag(card,y)},260);
+  },{passive:true});
+  addEventListener('touchmove',function(e){
+    if(!e.touches||!e.touches.length)return;
+    if(dragCard){e.preventDefault&&e.preventDefault();moveDrag(e.touches[0].clientY);return}
+    if(dragTimer){clearTimeout(dragTimer);dragTimer=null}
+  },{passive:false});
+  ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){clearTimeout(dragTimer);dragTimer=null;endDrag()},{passive:true})});
+
   /* ---------- night mode ---------- */
   var nightBtn=document.createElement('button');
   nightBtn.id='mygNight';nightBtn.type='button';
@@ -472,7 +576,7 @@
   if(tabsEl)new MutationObserver(function(){badgeScan()}).observe(tabsEl,{childList:true,characterData:true,subtree:true});
 
   var listEl=document.getElementById('list');
-  if(listEl)new MutationObserver(function(){stamp();dealIn();if(!started)start()}).observe(listEl,{childList:true});
+  if(listEl)new MutationObserver(function(){stamp();dealIn();try{applyOrder()}catch(e){};if(!started)start()}).observe(listEl,{childList:true});
   stamp();
 
   function chip(){
