@@ -61,9 +61,20 @@ function showExit(st){
 function arm(){
  try{history.pushState({mygBack:1},'',location.href)}catch(e){}
 }
+function overlayOpen(){
+ try{
+  var sels=['#hvG60Panel.open','.pdfpanel','.tn-panel','#fcPanel'];
+  for(var i=0;i<sels.length;i++){
+   var n=document.querySelector(sels[i]);
+   if(n&&n.offsetParent!==null&&getComputedStyle(n).display!=='none')return true;
+  }
+ }catch(e){}
+ return false;
+}
 window.addEventListener('popstate',function(){
  var onExit=!!document.getElementById('mygExit');
  if(onExit){try{window.close()}catch(e){}return}
+ if(overlayOpen()){arm();return}   /* Back closes the open card, not the app */
  showExit(isStandalone());
 });
 function go(){
