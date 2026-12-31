@@ -302,9 +302,12 @@ function closeDetail(){
  var list=document.getElementById('list');if(list)list.scrollIntoView({block:'start'});
 }
 btn.addEventListener('click',function(){
- /* If we pushed a detail state, browser back pops it and restores library view. */
- if(history.state&&history.state.glDetail){history.back();setTimeout(function(){if(detailOpen())closeDetail()},350)}
- else closeDetail();
+ /* Close the detail in place. Never call history.back() from here: the app keeps
+    one armed history entry for its exit screen (gl-exit.js), so popping it draws
+    "Leaving already?" instead of returning to the library. */
+ if(history.state&&history.state.glDetail){try{history.replaceState(Object.assign({},history.state,{glDetail:0}),'')}catch(x){}}
+ pushed=false;
+ closeDetail();
 });
 var pushed=false;
 document.addEventListener('click',function(e){
@@ -325,6 +328,21 @@ window.addEventListener('popstate',function(){
  if(detailOpen()){pushed=false;closeDetail()}
  else sync();
 });
+/* Phone back gesture while a card or detail row is open: close it and stay in the
+   library. gl-exit.js draws its "Leaving already?" screen on any pop it does not
+   recognise, and it may run before or after this handler, so close the detail,
+   drop the pushed flag and clear that screen either way. */
+var lastDetail=0;
+setInterval(function(){try{if(pageDetailOpen())lastDetail=Date.now()}catch(e){}},250);
+function killExit(){var e=document.getElementById('mygExit');if(e&&e.parentNode)e.parentNode.removeChild(e)}
+window.addEventListener('popstate',function(ev){
+ if(!pageDetailOpen()&&Date.now()-lastDetail>1500)return;
+ if(ev&&ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+ pushed=false;
+ try{history.replaceState(Object.assign({},history.state,{glDetail:0}),'')}catch(x){}
+ closeDetail();
+ killExit();setTimeout(killExit,0);setTimeout(killExit,120);
+},true);
 setInterval(sync,800);sync();
 })();
 </script>
