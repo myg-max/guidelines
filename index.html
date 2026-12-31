@@ -315,6 +315,322 @@ h1{display:inline-block;font-size:16px;vertical-align:baseline}
 #sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
 #q{padding:8px 10px;border-radius:10px}
 .ap-row{gap:5px;margin:0 0 6px}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Guidelines - Obstetrics and Gynaecology guidelines in one place</title>
+<meta name="description" content="RCOG Green-top, NICE, CoSRH, BASHH, RCOG Consent Advice, TOG, Scientific Impact Papers and patient leaflets, linked to their official pages.">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="5-icon-192.png"><link rel="apple-touch-icon" href="7-apple-touch-icon.png">
+<link rel="manifest" href="4-manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Guidelines">
+<link rel="stylesheet" href="3-style.css?v=h1">
+<style>
+/* compact header override (staged proposal) */
+#glnws{padding:5px 10px;font-size:11.5px;line-height:1.3}
+#glnws span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glnws i.glndot{width:7px;height:7px}
+header{padding:7px 10px 0}
+#hvRefreshTop,#hvExitTop{position:absolute;top:6px;margin:0}
+#hvRefreshTop{right:46px}
+#hvExitTop{right:8px}
+h1{display:inline-block;font-size:16px;vertical-align:baseline}
+#sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
+#q{padding:8px 10px;border-radius:10px}
+.ap-row{gap:5px;margin:0 0 6px}
+#calc summary{font-size:12px;padding:7px 10px}
+.ap-btn{font-size:12px;padding:0 10px;border-radius:8px}
+#tabs{padding:6px 0;gap:5px}
+.tab{padding:5px 10px;font-size:12px;border-radius:14px}
+.tab small{font-size:10px;padding:1px 5px}
+#glacct{font-size:11px!important;padding:4px 8px!important;margin:0 0 6px!important;border-radius:8px!important}
+</style><link rel="stylesheet" href="gl-changes.css?v=1">
+<link rel="stylesheet" href="gl-recent.css?v=4">
+<link rel="stylesheet" href="gl-ask-local.css?v=1">
+<link rel="stylesheet" href="esc-2025/topic.css?v=2">
+<link rel="stylesheet" href="hysteroscopy/topic.css?v=2"><style id="lap-hys-theme">
+/* Laparoscopy and Hysteroscopy: own colour scheme (deep plum), distinct from every other tab. */
+.k-hys,.k-lap{--c:#7A1F5C;--t:#F9E6F1}
+.tab.k-hys{--c:#7A1F5C}
+#list>h3.k-hys,#list>h3.k-lap{color:#7A1F5C}
+.k-hys .esc-actions.hys-actions,.k-lap .esc-actions.hys-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px;padding:7px}
+.k-hys .esc-actions button,.k-lap .esc-actions button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-actions button[aria-expanded=true],.k-lap .esc-actions button[aria-expanded=true]{background:#F6D8E8;border-color:#A8347B}
+.k-hys .esc-actions svg,.k-lap .esc-actions svg{color:#A8347B}
+.k-hys .esc-panel h4,.k-lap .esc-panel h4{color:#7A1F5C}
+.k-hys .esc-point b,.k-lap .esc-point b{color:#8E2A63}
+.k-hys .esc-sources a,.k-lap .esc-sources a{background:#FDF0F6;color:#6E1B52}
+.k-hys .hys-trap-k,.k-lap .hys-trap-k{color:#7A1F5C}
+.k-hys .esc-cardnav button,.k-lap .esc-cardnav button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-map-btn,.k-lap .esc-map-btn{color:#7A1F5C}
+.k-hys .hys-trap,.k-lap .hys-trap{border-color:#EBC9DC}
+</style>
+
+<style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
+<script>(function(){var w=setInterval(function(){try{var g=document.getElementById('glgate');var f=document.getElementById('gl-prelock-fallback');if(f&&g){f.remove();clearInterval(w)}}catch(e){}},500);setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},30000)})()</script>
+
+<style>.myg-install-tip{box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #cfe2f0;border-radius:.7rem;padding:3px 8px;background:#eff7fc;color:#12355b;text-align:left;font:14px/1.3 system-ui,-apple-system,sans-serif;margin:8px 10px}
+.myg-install-tip[hidden]{display:none!important}
+.myg-install-tip svg{flex:0 0 22px;width:22px;height:22px;stroke:#1b6f8a;fill:none}
+.myg-install-tip .myg-install-text{flex:1;min-width:0}.myg-install-tip strong{display:block;font-size:13px}.myg-install-tip small{display:block;margin-top:2px;font-size:11px;line-height:1.38;color:#2b4e68}
+button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-box;min-height:44px;width:auto;flex:0 0 auto;margin:0;padding:0 10px;border:1px solid #b5d3e7;border-radius:9px;background:#fff;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}
+.myg-install-action:focus-visible,.myg-install-help button:focus-visible{outline:2px solid #0e7490;outline-offset:2px}
+#glgate .myg-install-tip{margin:8px 0 0}
+@media(max-width:375px){.myg-install-tip svg{display:none}}
+.myg-install-help{box-sizing:border-box;display:block;padding:11px 12px;border:1px solid #cfe2f0;border-radius:.7rem;background:white;color:#12355b;text-align:left;font:14px/1.45 system-ui,-apple-system,sans-serif;margin:0 10px 8px}
+#glgate .myg-install-help{margin:6px 0 0}
+.myg-install-help h2{margin:0 0 3px;color:#12355b;font-size:15px}.myg-install-help .myg-install-brand{margin:0 0 9px;color:#475c73;font-size:12px}.myg-install-help ol{margin:5px 0 8px;padding:0 0 0 19px}.myg-install-help li+li{margin-top:4px}
+.myg-install-help button,#glgate .myg-install-help button{width:auto;min-height:44px;margin:0;padding:4px 12px;border:1px solid #b5d3e7;border-radius:9px;background:#eff7fc;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}</style>
+<script>(() => {
+  let promptEvent = null, installedHere = false;
+  const standalone = matchMedia('(display-mode: standalone)');
+  const installed = () => installedHere || standalone.matches || navigator.standalone === true;
+  const sync = () => document.querySelectorAll('.myg-install-tip').forEach(tip => {
+    tip.hidden = installed();
+    if (tip.hidden && tip.nextElementSibling?.classList.contains('myg-install-help')) {
+      tip.nextElementSibling.remove();
+      tip.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('beforeinstallprompt', event => { promptEvent = event; });
+  window.addEventListener('appinstalled', () => { promptEvent = null; installedHere = true; sync(); });
+  if (standalone.addEventListener) standalone.addEventListener('change', sync);
+  let helpId = 0;
+  function help(button) {
+    const tip = button.closest('.myg-install-tip');
+    const open = tip.nextElementSibling;
+    function close(pane) {
+      pane.remove(); button.setAttribute('aria-expanded', 'false'); button.removeAttribute('aria-controls');
+      if (button.isConnected) button.focus({preventScroll:true});
+    }
+    if (open?.classList.contains('myg-install-help')) { close(open); return; }
+    const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const pane = document.createElement('section');
+    pane.className = 'myg-install-help'; pane.id = 'myg-install-help-' + (++helpId);
+    pane.setAttribute('aria-labelledby', pane.id + '-title');
+    pane.innerHTML = '<h2 tabindex="-1">Add My Guidelines to your device</h2><p class="myg-install-brand">Made by Dr. Mostafa ElGendy</p>' +
+      (ios ? '<ol><li>Open My Guidelines in Safari.</li><li>Tap <strong>Share</strong> (sometimes under the page menu).</li><li>Tap <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol>' :
+      '<p>Open your browser menu and look for <strong>Install app</strong> or <strong>Add to Home screen</strong>. If you don’t see either, try opening this page in Chrome or Edge.</p>') +
+      '<button type="button">Done</button>';
+    const title = pane.querySelector('h2'); title.id = pane.id + '-title';
+    button.setAttribute('aria-expanded', 'true'); button.setAttribute('aria-controls', pane.id);
+    pane.querySelector('button').addEventListener('click', () => close(pane));
+    tip.after(pane); title.focus();
+  }
+  document.addEventListener('click', async event => {
+    const button = event.target.closest?.('.myg-install-action');
+    if (!button || installed() || button.disabled) return;
+    const pending = promptEvent;
+    if (!pending) { help(button); return; }
+    promptEvent = null; button.disabled = true;
+    try {
+      await pending.prompt();
+      const result = await pending.userChoice;
+      if (result?.outcome === 'accepted') { installedHere = true; sync(); }
+    } catch (_) { if (button.isConnected) help(button); }
+    finally { button.disabled = false; }
+  });
+  window.mygInstallTip = () => {
+    const tip = document.getElementById('myg-install-template').content.firstElementChild.cloneNode(true);
+    tip.hidden = installed(); return tip;
+  };
+  document.addEventListener('DOMContentLoaded', sync, {once:true});
+})();</script>
+<!-- myg-entry: start -->
+<link rel="stylesheet" href="/guidelines/myg-entry-v1.css">
+<script src="/guidelines/myg-entry-v1.js" data-poster="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.jpg" data-video="https://myg-max.github.io/promo/my-guidelines-walkthrough-v2.mp4" data-title="My Guidelines"></script>
+<!-- myg-entry: end -->
+<style id="myg-source-table-heading-wrap">
+/* Search highlight marks must flow inline with the rest of every source table heading. */
+#list .card .sum .tb:not(.kp-table) .tbt{display:block;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#list .card .sum .tb:not(.kp-table):not(.orig) .tbt::before{display:inline-block;margin-inline-end:7px;vertical-align:-2px}
+#list .card .sum .tb.orig .tbt::before{display:inline;margin-inline-end:.25em}
+</style>
+<style id="myg-key-points-tables">
+/* Key points: one panel language based on the GTG 63 tables; leave all source tables and details intact. */
+#list .card .sum .kp-table{margin:6px 0 8px;background:#fff;border:1px solid #d6dfe6;border-radius:10px;overflow:hidden}
+#list .card .sum .kp-table>.tbt{color:#B42318;padding:8px 9px 1px;font-size:12px;line-height:1.25;display:flex;align-items:flex-start;gap:7px;font-weight:750}
+#list .card .sum .kp-table>.tbt:before{content:"";width:4px;height:15px;margin-top:0;flex:none;border-radius:3px;background:#1F8A5B}
+#list .card .sum .kp-table .kp-tbw{padding:6px 8px 8px}
+#list .card .sum .kp-table :is(ul[data-u],.kp-grid){list-style:none;padding:0;margin:0;border-inline:1px solid #dce4eb;border-top:1px solid #dce4eb;min-width:0}
+#list .card .sum .kp-table .kp-head,#list .card .sum .kp-table .kp-entry,#list .card .sum .kp-table .esc-point{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr)}
+#list .card .sum .kp-table .kp-head{background:#E2F4EB;color:#1F8A5B;font-weight:750;font-size:11.5px;border:1px solid #dce4eb;border-bottom:0}
+#list .card .sum .kp-table .kp-head>span{padding:5px 7px}
+#list .card .sum .kp-table .kp-head>span+span{border-inline-start:1px solid #dce4eb}
+#list .card .sum .kp-table .kp-entry,#list .card .sum .kp-table .esc-point{margin:0;padding:0;border:0;border-bottom:1px solid #dce4eb;border-radius:0;background:#fff;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+#list .card .sum .kp-table .kp-entry:nth-child(even),#list .card .sum .kp-table .esc-point:nth-child(even){background:#f8fafd}
+#list .card .sum .kp-table .kp-entry.hl{background:#fff3b0}
+#list .card .sum .kp-table :is(.kp-topic,.kp-detail){padding:6px 7px;min-width:0}
+#list .card .sum .kp-table .kp-topic{font-size:12px;font-weight:720;letter-spacing:-.12px;color:#17364c;border-inline-end:1px solid #dce4eb}
+#list .card .sum .kp-table .kp-topic :is(.hd,b){color:inherit}
+#list .card .sum .kp-table .kp-full{grid-column:1/-1}
+#list .card .sum .kp-table .kp-source{color:#566778;font-size:11.5px}
+#list .card .sum .kp-table .esc-point>b{grid-row:1/3;padding:6px 7px;color:#17364c;border-inline-end:1px solid #dce4eb;overflow-wrap:anywhere}
+#list .card .sum .kp-table .esc-point p{margin:0;padding:6px 7px 2px}
+#list .card .sum .kp-table .esc-point small{grid-column:2;padding:0 7px 6px}
+@media(max-width:350px){#list .card .sum .kp-table :is(.kp-head,.kp-entry,.esc-point){grid-template-columns:minmax(0,36%) minmax(0,1fr)}#list .card .sum .kp-table .kp-tbw{padding-inline:5px}#list .card .sum .kp-table .kp-topic,#list .card .sum .kp-table .kp-detail,#list .card .sum .kp-table .kp-head>span{padding-inline:5px}}
+</style>
+<style id="myg-compact-topic-slots">
+body #list .card>.fc-trow{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.45fr) 0 minmax(0,1.10fr) minmax(0,1.27fr) minmax(0,1.13fr);align-items:stretch;column-gap:0;padding:5px 3px 7px}
+body #list .card>.fc-trow>.fc-chip{min-width:0;min-height:44px;margin:0 1.5px;padding:2px 2px;font-size:11px;line-height:1.13;gap:2px}
+body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]{font-size:10.5px}
+body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{grid-column:6;grid-row:1;font-size:10.5px}
+body #list .card>.fc-trow>.fc-chip svg{width:11px;height:11px;flex:0 0 11px}
+@media(max-width:390px){body #list .card>.fc-trow>.fc-chip svg{display:none}body #list .card>.fc-trow>.fc-chip[data-fc-slot="1"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="4"]{font-size:10px}}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{font-size:9.5px;margin-inline:1px;padding-inline:0;gap:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"] svg{width:9px;height:9px;flex-basis:9px}}
+body #list .card>.fc-trow>.fc-chip{position:relative;inset:auto;isolation:isolate;border-color:transparent;background:transparent;padding:2px 4px}
+body #list .card>.fc-trow>.fc-chip::before{content:"";position:absolute;z-index:-1;inset:4px 3px;border:1px solid #c9e1e7;border-radius:6px;background:#edf7f8;pointer-events:none}
+body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible){border-color:transparent;background:transparent}
+body #list .card>.fc-trow>.fc-chip:is([aria-expanded=true],:focus-visible)::before{border-color:#287a89;background:#d5eef0}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip{padding-inline:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="4"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{font-size:9.25px;letter-spacing:-.23px;gap:1px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"] svg{width:8px;height:8px;flex-basis:8px}}
+body #list .card>.fc-trow>.fc-chip[data-rc-combined]{font-size:10px;line-height:1.03}
+@media(max-width:350px){body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"],body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]{letter-spacing:-.3px}body #list .card>.fc-trow>.fc-chip[data-fc-slot="5"]::before,body #list .card>.fc-trow>.fc-chip[data-fc-slot="6"]::before{left:2px;right:2px}}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Guidelines - Obstetrics and Gynaecology guidelines in one place</title>
+<meta name="description" content="RCOG Green-top, NICE, CoSRH, BASHH, RCOG Consent Advice, TOG, Scientific Impact Papers and patient leaflets, linked to their official pages.">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="5-icon-192.png"><link rel="apple-touch-icon" href="7-apple-touch-icon.png">
+<link rel="manifest" href="4-manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Guidelines">
+<link rel="stylesheet" href="3-style.css?v=h1">
+<style>
+/* compact header override (staged proposal) */
+#glnws{padding:5px 10px;font-size:11.5px;line-height:1.3}
+#glnws span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glnws i.glndot{width:7px;height:7px}
+header{padding:7px 10px 0}
+#hvRefreshTop,#hvExitTop{position:absolute;top:6px;margin:0}
+#hvRefreshTop{right:46px}
+#hvExitTop{right:8px}
+h1{display:inline-block;font-size:16px;vertical-align:baseline}
+#sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
+#q{padding:8px 10px;border-radius:10px}
+.ap-row{gap:5px;margin:0 0 6px}
+#calc summary{font-size:12px;padding:7px 10px}
+.ap-btn{font-size:12px;padding:0 10px;border-radius:8px}
+#tabs{padding:6px 0;gap:5px}
+.tab{padding:5px 10px;font-size:12px;border-radius:14px}
+.tab small{font-size:10px;padding:1px 5px}
+#glacct{font-size:11px!important;padding:4px 8px!important;margin:0 0 6px!important;border-radius:8px!important}
+</style><link rel="stylesheet" href="gl-changes.css?v=1">
+<link rel="stylesheet" href="gl-recent.css?v=4">
+<link rel="stylesheet" href="gl-ask-local.css?v=1">
+<link rel="stylesheet" href="esc-2025/topic.css?v=2">
+<link rel="stylesheet" href="hysteroscopy/topic.css?v=2"><style id="lap-hys-theme">
+/* Laparoscopy and Hysteroscopy: own colour scheme (deep plum), distinct from every other tab. */
+.k-hys,.k-lap{--c:#7A1F5C;--t:#F9E6F1}
+.tab.k-hys{--c:#7A1F5C}
+#list>h3.k-hys,#list>h3.k-lap{color:#7A1F5C}
+.k-hys .esc-actions.hys-actions,.k-lap .esc-actions.hys-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px;padding:7px}
+.k-hys .esc-actions button,.k-lap .esc-actions button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-actions button[aria-expanded=true],.k-lap .esc-actions button[aria-expanded=true]{background:#F6D8E8;border-color:#A8347B}
+.k-hys .esc-actions svg,.k-lap .esc-actions svg{color:#A8347B}
+.k-hys .esc-panel h4,.k-lap .esc-panel h4{color:#7A1F5C}
+.k-hys .esc-point b,.k-lap .esc-point b{color:#8E2A63}
+.k-hys .esc-sources a,.k-lap .esc-sources a{background:#FDF0F6;color:#6E1B52}
+.k-hys .hys-trap-k,.k-lap .hys-trap-k{color:#7A1F5C}
+.k-hys .esc-cardnav button,.k-lap .esc-cardnav button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-map-btn,.k-lap .esc-map-btn{color:#7A1F5C}
+.k-hys .hys-trap,.k-lap .hys-trap{border-color:#EBC9DC}
+</style>
+
+<style id="gl-prelock">body>*:not(#glgate):not(#gl-prelock-fallback),body>*:not(#glgate):not(#gl-prelock-fallback) *{visibility:hidden!important}</style>
+<script>(function(){var w=setInterval(function(){try{var g=document.getElementById('glgate');var f=document.getElementById('gl-prelock-fallback');if(f&&g){f.remove();clearInterval(w)}}catch(e){}},500);setTimeout(function(){if(!document.getElementById('gl-prelock')||document.getElementById('glgate')||document.getElementById('gl-prelock-fallback')||!document.body)return;var d=document.createElement('div');d.id='gl-prelock-fallback';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#f3f6fa;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#1c2733;text-align:center;padding:24px';var b=document.createElement('div');var p1=document.createElement('p');p1.textContent='This app needs its access check to load.';var p2=document.createElement('p');p2.textContent='Check your internet connection and reload.';var r=document.createElement('button');r.textContent='Reload';r.style.cssText='font:inherit;padding:12px 18px;border:0;border-radius:12px;background:#12355B;color:#fff';r.onclick=function(){location.reload()};b.appendChild(p1);b.appendChild(p2);b.appendChild(r);d.appendChild(b);document.body.appendChild(d)},30000)})()</script>
+
+<style>.myg-install-tip{box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #cfe2f0;border-radius:.7rem;padding:3px 8px;background:#eff7fc;color:#12355b;text-align:left;font:14px/1.3 system-ui,-apple-system,sans-serif;margin:8px 10px}
+.myg-install-tip[hidden]{display:none!important}
+.myg-install-tip svg{flex:0 0 22px;width:22px;height:22px;stroke:#1b6f8a;fill:none}
+.myg-install-tip .myg-install-text{flex:1;min-width:0}.myg-install-tip strong{display:block;font-size:13px}.myg-install-tip small{display:block;margin-top:2px;font-size:11px;line-height:1.38;color:#2b4e68}
+button.myg-install-action,#glgate button.myg-install-action{box-sizing:border-box;min-height:44px;width:auto;flex:0 0 auto;margin:0;padding:0 10px;border:1px solid #b5d3e7;border-radius:9px;background:#fff;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}
+.myg-install-action:focus-visible,.myg-install-help button:focus-visible{outline:2px solid #0e7490;outline-offset:2px}
+#glgate .myg-install-tip{margin:8px 0 0}
+@media(max-width:375px){.myg-install-tip svg{display:none}}
+.myg-install-help{box-sizing:border-box;display:block;padding:11px 12px;border:1px solid #cfe2f0;border-radius:.7rem;background:white;color:#12355b;text-align:left;font:14px/1.45 system-ui,-apple-system,sans-serif;margin:0 10px 8px}
+#glgate .myg-install-help{margin:6px 0 0}
+.myg-install-help h2{margin:0 0 3px;color:#12355b;font-size:15px}.myg-install-help .myg-install-brand{margin:0 0 9px;color:#475c73;font-size:12px}.myg-install-help ol{margin:5px 0 8px;padding:0 0 0 19px}.myg-install-help li+li{margin-top:4px}
+.myg-install-help button,#glgate .myg-install-help button{width:auto;min-height:44px;margin:0;padding:4px 12px;border:1px solid #b5d3e7;border-radius:9px;background:#eff7fc;color:#12355b;font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer}</style>
+<script>(() => {
+  let promptEvent = null, installedHere = false;
+  const standalone = matchMedia('(display-mode: standalone)');
+  const installed = () => installedHere || standalone.matches || navigator.standalone === true;
+  const sync = () => document.querySelectorAll('.myg-install-tip').forEach(tip => {
+    tip.hidden = installed();
+    if (tip.hidden && tip.nextElementSibling?.classList.contains('myg-install-help')) {
+      tip.nextElementSibling.remove();
+      tip.querySelector('button').setAttribute('aria-expanded', 'false');
+    }
+  });
+  window.addEventListener('beforeinstallprompt', event => { promptEvent = event; });
+  window.addEventListener('appinstalled', () => { promptEvent = null; installedHere = true; sync(); });
+  if (standalone.addEventListener) standalone.addEventListener('change', sync);
+  let helpId = 0;
+  function help(button) {
+    const tip = button.closest('.myg-install-tip');
+    const open = tip.nextElementSibling;
+    function close(pane) {
+      pane.remove(); button.setAttribute('aria-expanded', 'false'); button.removeAttribute('aria-controls');
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Guidelines - Obstetrics and Gynaecology guidelines in one place</title>
+<meta name="description" content="RCOG Green-top, NICE, CoSRH, BASHH, RCOG Consent Advice, TOG, Scientific Impact Papers and patient leaflets, linked to their official pages.">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="5-icon-192.png"><link rel="apple-touch-icon" href="7-apple-touch-icon.png">
+<link rel="manifest" href="4-manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Guidelines">
+<link rel="stylesheet" href="3-style.css?v=h1">
+<style>
+/* compact header override (staged proposal) */
+#glnws{padding:5px 10px;font-size:11.5px;line-height:1.3}
+#glnws span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glnws i.glndot{width:7px;height:7px}
+header{padding:7px 10px 0}
+#hvRefreshTop,#hvExitTop{position:absolute;top:6px;margin:0}
+#hvRefreshTop{right:46px}
+#hvExitTop{right:8px}
+h1{display:inline-block;font-size:16px;vertical-align:baseline}
+#sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
+#q{padding:8px 10px;border-radius:10px}
+.ap-row{gap:5px;margin:0 0 6px}
+#calc summary{font-size:12px;padding:7px 10px}
+.ap-btn{font-size:12px;padding:0 10px;border-radius:8px}
+#tabs{padding:6px 0;gap:5px}
+.tab{padding:5px 10px;font-size:12px;border-radius:14px}
+.tab small{font-size:10px;padding:1px 5px}
+#glacct{font-size:11px!important;padding:4px 8px!important;margin:0 0 6px!important;border-radius:8px!important}
+</style><link rel="stylesheet" href="gl-changes.css?v=1">
+<link rel="stylesheet" href="gl-recent.css?v=4">
+<link rel="stylesheet" href="gl-ask-local.css?v=1">
+<link rel="stylesheet" href="esc-2025/topic.css?v=2">
+<link rel="stylesheet" href="hysteroscopy/topic.css?v=2"><style id="lap-hys-theme">
+/* Laparoscopy and Hysteroscopy: own colour scheme (deep plum), distinct from every other tab. */
+.k-hys,.k-lap{--c:#7A1F5C;--t:#F9E6F1}
+.tab.k-hys{--c:#7A1F5C}
+#list>h3.k-hys,#list>h3.k-lap{color:#7A1F5C}
+.k-hys .esc-actions.hys-actions,.k-lap .esc-actions.hys-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px;padding:7px}
+.k-hys .esc-actions button,.k-lap .esc-actions button{background:#FDF0F6;border-color:#EBC9DC;color:#6E1B52}
+.k-hys .esc-actions button[aria-expanded=true],.k-lap .esc-actions button[aria-expanded=true]{background:#F6D8E8;border-color:#A8347B}
+.k-hys .esc-actions svg,.k-lap .esc-actions svg{color:#A8347B}
+.k-hys .esc-panel h4,.k-lap .esc-panel h4{color:#7A1F5C}
+.k-hys .esc-point b,.k-lap .esc-point b{color:#8E2A63}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Guidelines - Obstetrics and Gynaecology guidelines in one place</title>
+<meta name="description" content="RCOG Green-top, NICE, CoSRH, BASHH, RCOG Consent Advice, TOG, Scientific Impact Papers and patient leaflets, linked to their official pages.">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="5-icon-192.png"><link rel="apple-touch-icon" href="7-apple-touch-icon.png">
+<link rel="manifest" href="4-manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Guidelines">
+<link rel="stylesheet" href="3-style.css?v=h1">
+<style>
+/* compact header override (staged proposal) */
+#glnws{padding:5px 10px;font-size:11.5px;line-height:1.3}
+#glnws span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#glnws i.glndot{width:7px;height:7px}
+header{padding:7px 10px 0}
+#hvRefreshTop,#hvExitTop{position:absolute;top:6px;margin:0}
+#hvRefreshTop{right:46px}
+#hvExitTop{right:8px}
+h1{display:inline-block;font-size:16px;vertical-align:baseline}
+#sub{display:inline-block;font-size:10.5px;margin:0 0 5px 8px;opacity:.75;vertical-align:baseline}
+#q{padding:8px 10px;border-radius:10px}
+.ap-row{gap:5px;margin:0 0 6px}
 #calc summary{font-size:12px;padding:7px 10px}
 .ap-btn{font-size:12px;padding:0 10px;border-radius:8px}
 #tabs{padding:6px 0;gap:5px}
@@ -714,4 +1030,4 @@ setInterval(sync,800);sync();
 })();
 </script>
 <script src="gl-live.js?v=2"></script><script src="gl-apk.js?v=1"></script><script src="gl-exit.js?v=5"></script><script src="gl-slots.js?v=1"></script><script src="gl-malaria.js?v=2"></script>
-<script src="gl-hyst.js?v=2"></script><script src="gl-bulb-top.js?v=1"></script><script src="gl-card-btn.js?v=1"></script><script src="gl-g60-close.js?v=1"></script></body></html>
+<script src="gl-hyst.js?v=2"></script><script src="gl-bulb-top.js?v=1"></script><script src="gl-chips2.js?v=1"></script><script src="gl-g60-close.js?v=1"></script></body></html>
