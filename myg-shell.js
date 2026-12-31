@@ -233,15 +233,33 @@ function adoptTips(bar){
    sv.innerHTML='<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.9 1 .9 1.7V16h5.4v-.5c0-.7.4-1.3.9-1.7A6 6 0 0 0 12 3z"/>';
   }
   var seenKey='myg_tips_seen_'+NAME;
-  function sig(){
+  /* Tips are tracked by their own id (the calc-tip-<name> class), never by their
+     visible text: the text is rewritten when the app switches language, which used
+     to make every visit look like a new tip and kept the bulb lit. */
+  function tipIds(){
    var g=el.querySelector('.calc-tip-grid');
-   var n=g?g.querySelectorAll('.calc-tip').length:0;
-   var t=g&&g.firstElementChild?(g.firstElementChild.textContent||'').slice(0,40):'';
-   return n+'|'+t;
+   if(!g)return [];
+   var list=[].slice.call(g.querySelectorAll('.calc-tip')),out=[];
+   for(var i=0;i<list.length;i++){
+    var n=list[i],m=(n.className||'').match(/calc-tip-([a-z0-9_-]+)/i);
+    out.push(m?m[1]:(n.id||('tip'+i)));
+   }
+   return out;
   }
-  function isRead(){try{return localStorage.getItem(seenKey)===sig()}catch(e){return false}}
+  function stored(){try{var v=JSON.parse(localStorage.getItem(seenKey)||'[]');return v&&v.length?v:[]}catch(e){return []}}
+  function isRead(){
+   var have=stored(),now=tipIds();
+   if(!now.length)return true;
+   for(var i=0;i<now.length;i++){if(have.indexOf(now[i])<0)return false}
+   return true;
+  }
   function paintBulb(){host.classList.toggle('is-read',isRead());host.classList.toggle('is-new',!isRead())}
-  function markRead(){try{localStorage.setItem(seenKey,sig())}catch(e){}paintBulb()}
+  function markRead(){
+   var have=stored(),now=tipIds();
+   for(var i=0;i<now.length;i++){if(have.indexOf(now[i])<0)have.push(now[i])}
+   try{localStorage.setItem(seenKey,JSON.stringify(have))}catch(e){}
+   paintBulb();
+  }
   paintBulb();
   el.addEventListener('toggle',function(){if(el.open)markRead();else paintBulb()});
  }
