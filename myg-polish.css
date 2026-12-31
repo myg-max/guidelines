@@ -1,4 +1,4 @@
-/* My Guidelines - preview polish kit v3. No dependencies. Remove the two tags to revert. */
+/* My Guidelines - preview polish kit v5. No dependencies. Remove the two tags to revert. */
 :root{
   --myg-e-out:cubic-bezier(.22,1,.36,1);
   --myg-e-io:cubic-bezier(.65,0,.35,1);
@@ -111,6 +111,14 @@ body.myg-scrolled header::after{opacity:1}
   background:#E2F4EB;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;vertical-align:1px;
   animation:myg-tick 420ms var(--myg-e-spring)}
 @keyframes myg-tick{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- 17. buttons press down like physical buttons ---------- */
+.rcb1,.btns span,.ap-btn,#refresh,.tab,.dnum button,#mygSug button{will-change:transform}
+.rcb1,.btns span,.ap-btn,#refresh{box-shadow:0 1px 0 rgba(18,53,91,.14);transition:transform 90ms var(--myg-e-out),box-shadow 90ms var(--myg-e-out)}
+.rcb1:active,.btns span:active,.ap-btn:active,#refresh:active{transform:translateY(2px) scale(.985);box-shadow:inset 0 2px 5px rgba(18,53,91,.25),0 0 0 rgba(0,0,0,0)}
+.tab:active{transform:translateY(2px) scale(.97)}
+.card a.r:active{transform:translateY(1.5px) scale(.992);box-shadow:0 0 0 rgba(24,40,60,0)}
+#mygSug button:active{transform:translateY(1.5px)}
 /* ---------- preview chip and demo panel ---------- */
 #mygPv{position:fixed;left:10px;bottom:10px;z-index:9000;font:600 10px/1 system-ui,sans-serif;letter-spacing:.3px;
   color:#fff;background:rgba(18,53,91,.82);border-radius:20px;padding:7px 11px;opacity:0;transform:translateY(6px);
