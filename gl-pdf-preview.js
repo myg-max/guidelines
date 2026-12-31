@@ -52,12 +52,12 @@ function open(card,key){
 }
 window.addEventListener('popstate',function(){close()});
 function hideBoxes(){
- var h=document.getElementById('hysCard');if(h)h.style.display='none';
+ var h=document.getElementById('hysCard');if(h&&h.style.display!=='none')h.style.display='none';
  var cards=document.querySelectorAll('.card');
  for(var i=0;i<cards.length;i++){
   var bs=cards[i].querySelectorAll('button'),rb=null;
   for(var j=0;j<bs.length;j++){if(/read the series/i.test(bs[j].textContent||'')){rb=bs[j];break}}
-  if(rb){var box=rb.parentNode;while(box&&box.parentNode!==cards[i])box=box.parentNode;if(box)box.style.display='none';}
+  if(rb){var box=rb.parentNode;while(box&&box.parentNode!==cards[i])box=box.parentNode;if(box&&box.style.display!=='none')box.style.display='none';}
  }
 }
 function add(){
@@ -77,6 +77,6 @@ function add(){
   row.appendChild(b);
  }
 }
-function start(){css();hideBoxes();add();try{new MutationObserver(function(){hideBoxes();add()}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+function start(){css();hideBoxes();add();try{var tq=null;new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=null;hideBoxes();add()},120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
