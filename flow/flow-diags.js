@@ -55,3 +55,11 @@ window.FLOW_MANIFEST.push({"slug":"endometriosis-ng73","title":"Suspected endome
  var u="https://www.nice.org.uk/guidance/ng73/";var k=B[u]||(B[u]=[]);
  if(!k.some(function(x){return x.slug==="endometriosis-ng73"}))k.push({slug:"endometriosis-ng73",title:"Suspected endometriosis: a normal scan does not rule it out"});
 })();
+
+window.FLOW_MANIFEST.push({"slug":"cord-prolapse-gtg50","title":"Cord prolapse: from diagnosis to birth in theatre","subtitle":"The Guideline to Algorithm card","category":"gtg","code":"50","guideline_title":"Umbilical Cord Prolapse","app_group":"Labour and birth","source_line":"RCOG Green-top Guideline No. 50, 2nd edition (2014), reviewed 2024; follow local protocol","source_urls":["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/"],"cross_references":[],"keywords":["cord prolapse","category 1 caesarean","tocolysis","GTG 50"],"asset_sha256":"6857e6a41428538e94c31b85c4653384917a187fa7ec04dc9d97c02b78992cbf"});
+
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ var u="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/";
+ var k=B[u]||(B[u]=[]);
+ if(!k.some(function(x){return x.slug==="cord-prolapse-gtg50"}))k.push({slug:"cord-prolapse-gtg50",title:"Cord prolapse: from diagnosis to birth in theatre"});
+})();
