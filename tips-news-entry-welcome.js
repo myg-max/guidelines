@@ -37,7 +37,7 @@ var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;width:100%;max
 +'@keyframes tnglow{0%,100%{box-shadow:0 2px 8px 0 rgba(255,90,0,.45);filter:brightness(1)}50%{box-shadow:0 3px 20px 5px rgba(255,100,0,.95);filter:brightness(1.12)}}'
 +'@media (prefers-reduced-motion:reduce){#tnbox .tnbtn{animation:none;box-shadow:0 3px 16px 4px rgba(255,100,0,.8)}}'
 +'@media (prefers-color-scheme:dark){#tnbox .tnpn{background:#3a2412;border-color:#9a5a1e;color:#fde3c4}}';
-window.__tnShow=function(){window.__tnForce=1;var d0=document.getElementById('tnbox');if(d0)d0.remove();try{show();}finally{window.__tnForce=0;}var d2=document.getElementById('tnbox');if(d2){var b2=d2.querySelector('.tnbtn');var p2=d2.querySelector('.tnpn');if(b2&&p2&&p2.hidden)b2.click();}};
+window.__tnShow=function(){window.__tnForce=1;var d0=document.getElementById('tnbox');if(d0)d0.remove();try{show();}finally{window.__tnForce=0;}var d2=document.getElementById('tnbox');if(d2){var b2=d2.querySelector('.tnbtn');var p2=d2.querySelector('.tnpn');if(b2&&p2&&p2.hidden){b2.click();var br=b2.getBoundingClientRect();p2.style.position='fixed';p2.style.top=Math.round(br.bottom+6)+'px';p2.style.right='8px';p2.style.left='auto';p2.style.zIndex='9999';}}};
 function show(){
  if(!document.body||document.getElementById('tnbox'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
@@ -172,7 +172,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    '#tnbox .tnbtn.tn-bulb .tnt,#tnbox .tnbtn.tn-bulb .tnc{display:none}'+
    '#tnbox.is-off .tnbtn.tn-bulb{color:rgba(255,255,255,.34);animation:none;text-shadow:none}'+
    '#tnbox.tn-floating{position:fixed;top:6px;right:10px;left:auto;z-index:9999;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}'+
-   '#tnbox.tn-instrip .tnpn{position:absolute;top:32px;right:0;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:80}'+
+   '#tnbox.tn-instrip .tnpn{position:fixed;top:132px;right:8px;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:9999}'+
    '@keyframes tnPulse{0%,100%{opacity:1}50%{opacity:.62}}';
   document.head.appendChild(st);
   function place(){
