@@ -20,8 +20,9 @@ publishing route; nothing here publishes anything by itself.
   along the bottom, one in each side margin. Nothing in the middle, nothing over
   text, a table, a chip or the footer. The watermark sits on top of the page
   footer, not instead of it.
-- Credit lines as each series has them: G60 `Dr. Mostafa ElGendy, MRCOG`
-  (comma, in the navy footer); Arrows `Dr. Mostafa ElGendy - MRCOG` (hyphen).
+- Credit line, same on both series and on every card: `Dr. Mostafa ElGendy - MRCOG`
+  (dash, in the navy footer). His branding since 2 Dec 2026. The 18 cards
+  published before that change keep the comma form; history stays as published.
 - Clinical content only from the cited guideline's own text, with the section
   line on the card. Every number checked against the live guideline before
   publishing; nothing from memory.
