@@ -5,6 +5,7 @@
 'use strict';
 var BASE='/guidelines/';
 var SERIES={
+ 'GTG 42':{t:'Shoulder dystocia - RCOG Green-top 42 (2012 vs 2026)',pre:'shoulder-dystocia-gtg42-p-',n:5,pad:1,ext:'.png'},
  'GTG 76':{t:'Thyroid in Pregnancy - Green-top 76 summary',pre:'thyroid-gtg76-p-',n:6,pad:1},
  'Laparoscopy':{t:'Laparoscopy Essentials - the full series',pre:'lap-series-p-',n:21,pad:2},
  'GTG 54a':{t:'Malaria in pregnancy - the full series',pre:'m-',n:16,pad:2},
@@ -32,7 +33,7 @@ function open(card,code){
  var p=document.createElement('div');p.className='pdfpanel';
  var h=document.createElement('div');h.className='ph';h.textContent=s.t+' - '+s.n+' pages';
  p.appendChild(h);
- for(var i=1;i<=s.n;i++){var im=document.createElement('img');im.loading=i<=2?'eager':'lazy';im.alt=s.t+' page '+i;im.src=BASE+s.pre+pad(i,s.pad)+'.jpg';p.appendChild(im)}
+ for(var i=1;i<=s.n;i++){var im=document.createElement('img');im.loading=i<=2?'eager':'lazy';im.alt=s.t+' page '+i;im.src=BASE+s.pre+pad(i,s.pad)+(s.ext||'.jpg');p.appendChild(im)}
  var row=card.querySelector('.fc-trow');
  if(row&&row.nextSibling)row.parentNode.insertBefore(p,row.nextSibling);else card.appendChild(p);
  var b=card.querySelector('.pdfb');if(b)b.classList.add('on');
