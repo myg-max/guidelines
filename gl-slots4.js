@@ -34,18 +34,18 @@ function prep(c){
  return lab;
 }
 function slotOf(c,lab){
- var v=parseInt(c.getAttribute('data-fc-slot')||'',10);
- if(v===1)return 1;
- if(v===2)return 2;
- if(v===4)return 3;
- if(v===5)return 4;
- if(v===6)return 5;
  var t=((lab||c).textContent||'').toLowerCase();
  if(/key\s*point/.test(t))return 1;
  if(/revision|revise/.test(t))return 2;
  if(/pearl/.test(t))return 3;
  if(/mnemonic/.test(t))return 4;
  if(/card/.test(t))return 5;
+ var v=parseInt(c.getAttribute('data-fc-slot')||'',10);
+ if(v===1)return 1;
+ if(v===2)return 2;
+ if(v===4)return 3;
+ if(v===5)return 4;
+ if(v===6)return 5;
  return 0;
 }
 function rows(){return [].slice.call(document.querySelectorAll('#list .card>.fc-trow'));}
