@@ -49,6 +49,23 @@ function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
 function css(){
  if(document.getElementById('glpdfcss'))return;
  var s=document.createElement('style');s.id='glpdfcss';
+   One small "Card" button in the card's own button row. It opens the topic's
+   posted pages inline, under the row. Second tap or the phone's Back closes it.
+   The series box is hidden; CLINICAL PEARL is untouched. */
+(function(){
+"use strict";
+var BASE='/guidelines/';
+var SERIES={
+ 'GTG 76':{t:'Thyroid in Pregnancy - Green-top 76 summary',pre:'thyroid-gtg76-p-',n:6,pad:1},
+ 'Laparoscopy':{t:'Laparoscopy Essentials - the full series',pre:'lap-series-p-',n:21,pad:2},
+ 'GTG 54a':{t:'Malaria in pregnancy - the full series',pre:'m-',n:16,pad:2},
+ 'GTG 54b':{t:'Malaria in pregnancy - the full series',pre:'m-',n:16,pad:2},
+ 'Hysteroscopy':{t:'Hysteroscopy Essentials - the full series',pre:'h-',n:51,pad:2}
+};
+function pad(n,w){n=String(n);while(n.length<w)n='0'+n;return n}
+function css(){
+ if(document.getElementById('glpdfcss'))return;
+ var s=document.createElement('style');s.id='glpdfcss';
  s.textContent=
  '.fc-trow{flex-wrap:nowrap;gap:2px}'+'.fc-trow .fc-chip{font-size:9px!important;line-height:1.06!important;padding:1px 3px!important;min-height:0!important;height:auto!important;min-width:0;border-radius:6px!important}'+'.fc-trow .fc-chip svg{width:10px!important;height:10px!important}'+
  '.fc-trow .fc-chip{font-size:9.5px;padding:1px 4px;gap:3px;border-radius:6px}'+
@@ -110,7 +127,18 @@ function add(){
   row.appendChild(b);
  }
 }
-function start(){css();hideBoxes();add();var __n=0,__t=setInterval(function(){hideBoxes();add();if(window.__fcSlots)window.__fcSlots();if(++__n>=20)clearInterval(__t)},800);}
+function needsSlots(){var r=document.querySelectorAll('.fc-trow');for(var i=0;i<r.length;i++){if(!r[i].__fixed)return true}return false}
+function run(){try{hideBoxes();add();if(window.__fcSlots&&needsSlots())window.__fcSlots()}catch(e){}}
+function start(){css();run();
+ /* the app renders cards lazily (section tabs), so re-run on every change of the list */
+ var t=null,bump=function(){clearTimeout(t);t=setTimeout(run,250)};
+ var list=document.getElementById('list');
+ if(list&&window.MutationObserver)new MutationObserver(bump).observe(list,{childList:true,subtree:true});
+ var tabs=document.getElementById('tabs');
+ if(tabs&&window.MutationObserver)new MutationObserver(bump).observe(tabs,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',function(){setTimeout(run,300)},true);
+ [800,2500,6000].forEach(function(x){setTimeout(run,x)});
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
