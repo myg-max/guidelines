@@ -37,7 +37,7 @@ var CSS='#tnbox{position:relative;z-index:5;box-sizing:border-box;width:100%;max
 +'@keyframes tnglow{0%,100%{box-shadow:0 2px 8px 0 rgba(255,90,0,.45);filter:brightness(1)}50%{box-shadow:0 3px 20px 5px rgba(255,100,0,.95);filter:brightness(1.12)}}'
 +'@media (prefers-reduced-motion:reduce){#tnbox .tnbtn{animation:none;box-shadow:0 3px 16px 4px rgba(255,100,0,.8)}}'
 +'@media (prefers-color-scheme:dark){#tnbox .tnpn{background:#3a2412;border-color:#9a5a1e;color:#fde3c4}}';
-window.__tnShow=function(){window.__tnForce=1;var d0=document.getElementById('tnbox');if(d0)d0.remove();try{show();}finally{window.__tnForce=0;}};
+window.__tnShow=function(){window.__tnForce=1;var d0=document.getElementById('tnbox');if(d0)d0.remove();try{show();}finally{window.__tnForce=0;}var d2=document.getElementById('tnbox');if(d2){var b2=d2.querySelector('.tnbtn');var p2=d2.querySelector('.tnpn');if(b2&&p2&&p2.hidden)b2.click();}};
 function show(){
  if(!document.body||document.getElementById('tnbox'))return;
  var app=(location.pathname.split('/').pop()||'index.html');
