@@ -32,3 +32,11 @@ window.FLOW_MANIFEST.push({"slug":"hmb-ferritin-ng88","title":"Heavy menstrual b
  add("https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/",{slug:"accreta-gtg27a",title:"Placenta praevia and accreta: what changed in 2026"});
  add("https://www.nice.org.uk/guidance/ng88/",{slug:"hmb-ferritin-ng88",title:"Heavy menstrual bleeding: ferritin is back on the list"});
 })();
+
+window.FLOW_MANIFEST.push({"slug":"thyroid-reel-cover-gtg76","title":"Thyroid in pregnancy: six numbers to carry","subtitle":"The reel cover: who to test, what to aim for, when to switch the drug","category":"gtg","code":"76","guideline_title":"Management of Thyroid Disorders in Pregnancy","app_group":"Medical disorders in pregnancy","source_line":"RCOG Green-top Guideline No. 76, current edition; every number on the card is the guideline's own","source_urls":["https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-thyroid-disorders-in-pregnancy-no-76/"],"cross_references":[],"keywords":["thyroid","TSH","pregnancy","GTG 76"]});
+
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ var u="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-thyroid-disorders-in-pregnancy-no-76/";
+ var k=B[u]||(B[u]=[]);
+ if(!k.some(function(x){return x.slug==="thyroid-reel-cover-gtg76"}))k.push({slug:"thyroid-reel-cover-gtg76",title:"Thyroid in pregnancy: six numbers to carry"});
+})();
