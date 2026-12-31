@@ -1,47 +1,132 @@
-/* My Guidelines - polish kit v1 (preview). No dependencies. Remove these two tags to revert. */
+/* My Guidelines - preview polish kit v3. No dependencies. Remove the two tags to revert. */
 :root{
   --myg-e-out:cubic-bezier(.22,1,.36,1);
   --myg-e-io:cubic-bezier(.65,0,.35,1);
   --myg-e-spring:cubic-bezier(.34,1.56,.64,1);
   --myg-t1:120ms; --myg-t2:220ms; --myg-t3:380ms;
+  --myg-warm:#f7f5f0;
 }
-/* 1. staggered card entry, played once the sign-in overlay clears */
+/* ---------- look: lighter, warmer, airier (structure and fonts unchanged) ---------- */
+body{background:var(--myg-warm)}
+main{padding:10px 10px 6px}
+#list>.card,a.r,.sum{transition:box-shadow var(--myg-t2) linear}
+a.r{border-radius:13px;box-shadow:0 2px 9px rgba(24,40,60,.07);padding:12px 13px}
+.card a.r{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.card{margin:0 0 10px}
+.sum{border-radius:0 0 13px 13px;box-shadow:0 2px 9px rgba(24,40,60,.07)}
+.b{border-radius:8px;padding:4px 7px;letter-spacing:.2px}
+.btns span,.rcrow button,.rcb1{border-radius:10px}
+h3{font-size:13.5px;letter-spacing:.7px;position:relative;padding-left:11px;margin:20px 4px 8px}
+h3::before{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;border-radius:50%;background:var(--c);transform:translateY(-50%);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent)}
+.tab{border-radius:20px;transition:transform 90ms var(--myg-e-out),background-color var(--myg-t2) linear}
+.tab.on{box-shadow:0 2px 8px rgba(0,0,0,.16)}
+#q{border-radius:13px;box-shadow:inset 0 1px 2px rgba(18,53,91,.06)}
+header{background-image:linear-gradient(135deg,rgba(18,53,91,.93) 0%,rgba(27,111,138,.93) 62%,rgba(38,132,120,.92) 100%);position:sticky}
+header::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 88% 0%,rgba(255,214,140,.30),rgba(255,214,140,0) 60%)}
+footer{padding-bottom:34px}
+
+/* ---------- reading comfort: size, line height, spacing, contrast ---------- */
+.t{font-size:15.5px;line-height:1.42}
+.s{color:#54626f;line-height:1.45;font-size:12.5px}
+.sum{background:#edf6f3}
+.sum li{font-size:13.5px;line-height:1.6;margin:0 0 7px}
+.sum ul{padding:2px 0 4px 18px}
+.sum p{line-height:1.6;margin:9px 0}
+.sum table{font-size:13px;border-spacing:0}
+.sum td,.sum th{padding:8px 9px;line-height:1.45}
+.sum summary{font-size:12.5px;padding:2px 0}
+h3{margin-top:24px}
+#list>h3:first-child{margin-top:10px}
+footer{color:#5b6874}
+/* ---------- 1. staggered card entry, played once the sign-in overlay clears ---------- */
 @keyframes myg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-body.myg-in #list>.card{animation:myg-rise var(--myg-t3) var(--myg-e-out) both;animation-delay:calc(var(--myg-i,0)*26ms)}
-/* 2. press feedback */
-.card a.r{transition:transform var(--myg-t1) var(--myg-e-out),background-color var(--myg-t1) linear}
+body.myg-in #list>.card{animation:myg-rise var(--myg-t3) var(--myg-e-out) backwards;animation-delay:calc(var(--myg-i,0)*26ms)}
+/* ---------- 2. press feedback ---------- */
+.card a.r{transition:transform var(--myg-t1) var(--myg-e-out),background-color var(--myg-t1) linear,box-shadow var(--myg-t2) linear}
 .card a.r:active{transform:scale(.985)}
-.rcb1,.tab,.ap-btn,#refresh{transition:transform 90ms var(--myg-e-out)}
-.rcb1:active,.tab:active,.ap-btn:active,#refresh:active{transform:scale(.955)}
-/* 3. shine sweep on New/Updated cards */
+.rcb1,.ap-btn,#refresh{transition:transform 90ms var(--myg-e-out)}
+.rcb1:active,.ap-btn:active,#refresh:active{transform:scale(.955)}
+/* ---------- 3. shine sweep on New/Updated cards ---------- */
 @property --myg-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes myg-spin{to{--myg-ang:360deg}}
-.card:has(.nw){position:relative}
-.card:has(.nw)::after{content:'';position:absolute;inset:-1px;border-radius:13px;padding:2px;
+.card:has(.nw),.myg-shine{position:relative}
+.card:has(.nw)::after,.myg-shine::after{content:'';position:absolute;inset:-1px;border-radius:14px;padding:2px;
   background:conic-gradient(from var(--myg-ang),rgba(232,163,23,0) 0 52%,#E8A317 66%,#FFF0C2 74%,#E8A317 82%,rgba(232,163,23,0) 96% 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
   animation:myg-spin 4.5s linear infinite;pointer-events:none}
-/* 4. sticky header turns to glass once the page has scrolled */
-header{backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);
-  background:linear-gradient(135deg,rgba(18,53,91,.91),rgba(27,111,138,.91))}
+/* ---------- 4. sticky header turns to glass ---------- */
+header{backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
 header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
   opacity:0;transition:opacity var(--myg-t2) linear}
 body.myg-scrolled header::after{opacity:1}
-/* 5. smooth Key points open/close (browsers without this rule keep today's instant open) */
+/* ---------- 5. smooth Key points open/close ---------- */
 @supports selector(details::details-content){
   details.sum::details-content{block-size:0;overflow:hidden;
     transition:block-size var(--myg-t2) var(--myg-e-out),content-visibility var(--myg-t2) allow-discrete}
   details.sum[open]::details-content{block-size:auto}
 }
-/* 6. visible keyboard focus */
-:where(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px rgba(18,53,91,.35)}
-/* preview chip */
+/* ---------- 6. favourite star: pop, ring, sparks ---------- */
+.fv-star.myg-pop{animation:myg-pop 520ms var(--myg-e-spring)}
+@keyframes myg-pop{0%{transform:scale(1)}34%{transform:scale(1.55) rotate(-13deg)}66%{transform:scale(.9) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.myg-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:8000}
+.myg-burst i{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:#F2B01E;animation:myg-spark 640ms cubic-bezier(.2,.7,.3,1) forwards}
+.myg-burst i:nth-child(even){background:#FFF3C9}
+@keyframes myg-spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+.myg-ring{position:fixed;border:2px solid rgba(232,163,23,.85);border-radius:50%;pointer-events:none;z-index:7999;
+  animation:myg-ring 520ms ease-out forwards}
+@keyframes myg-ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+/* ---------- 7. search skeleton ---------- */
+#mygSk{position:fixed;z-index:50;background:var(--myg-warm);padding:10px 10px 0;display:none}
+#mygSk.on{display:block}
+#mygSk .r{height:68px;border-radius:13px;margin:0 0 10px;background:linear-gradient(100deg,#eae6dd 20%,#f8f6f1 38%,#eae6dd 56%);
+  background-size:220% 100%;animation:myg-shim 1.05s linear infinite}
+#mygSk .r:nth-child(2){width:92%}#mygSk .r:nth-child(3){width:97%}#mygSk .r:nth-child(4){width:86%}
+@keyframes myg-shim{from{background-position:120% 0}to{background-position:-120% 0}}
+/* ---------- 8. back to top, with reading ring ---------- */
+#mygTop{position:fixed;right:12px;bottom:18px;z-index:60;width:46px;height:46px;border:0;border-radius:50%;
+  color:#fff;font-size:17px;line-height:46px;text-align:center;cursor:pointer;padding:0;
+  background:radial-gradient(closest-side,#12355B 76%,transparent 77%),
+             conic-gradient(#E8A317 calc(var(--p,0) * 360deg),rgba(255,255,255,.22) 0);
+  box-shadow:0 4px 14px rgba(18,53,91,.3);opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;
+  transition:opacity var(--myg-t2) linear,transform var(--myg-t2) var(--myg-e-out)}
+#mygTop.on{opacity:1;transform:none;pointer-events:auto}
+/* ---------- 9. cards tilt with the finger ---------- */
+#list>.card{transition:transform 160ms ease-out}
+/* ---------- 10. revision card flips in ---------- */
+#rcov{perspective:1100px}
+#rcov .rcc{transform-origin:50% 50%;animation:myg-flip 460ms var(--myg-e-out)}
+@keyframes myg-flip{0%{transform:rotateY(-72deg) scale(.94);opacity:.25}60%{opacity:1}100%{transform:none;opacity:1}}
+/* ---------- 11. confetti ---------- */
+.myg-confetti{position:fixed;inset:0;pointer-events:none;z-index:8500;overflow:hidden}
+.myg-confetti i{position:absolute;top:-14px;width:8px;height:13px;border-radius:2px;opacity:0;
+  animation:myg-fall 1500ms cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes myg-fall{0%{opacity:0;transform:translateY(-10px) rotate(0)}12%{opacity:1}
+  100%{opacity:0;transform:translateY(78vh) rotate(var(--rot,320deg))}}
+/* ---------- 12. read tick ---------- */
+.myg-read .t::after{content:'\2713';display:inline-block;margin-left:7px;font-size:11px;font-weight:700;color:#1F8A5B;
+  background:#E2F4EB;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;vertical-align:1px;
+  animation:myg-tick 420ms var(--myg-e-spring)}
+@keyframes myg-tick{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+/* ---------- preview chip and demo panel ---------- */
 #mygPv{position:fixed;left:10px;bottom:10px;z-index:9000;font:600 10px/1 system-ui,sans-serif;letter-spacing:.3px;
   color:#fff;background:rgba(18,53,91,.82);border-radius:20px;padding:7px 11px;opacity:0;transform:translateY(6px);
   transition:opacity .35s ease,transform .35s ease;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #mygPv.on{opacity:1;transform:none}
+#mygDemo{margin:8px 10px 12px;background:#fff;border:1px dashed #c9c3b6;border-radius:14px;padding:9px 11px 11px;
+  box-shadow:0 2px 9px rgba(24,40,60,.06)}
+#mygDemo .dh{display:flex;align-items:center;gap:7px;font:700 11px/1 system-ui,sans-serif;color:#12355B;letter-spacing:.4px;text-transform:uppercase}
+#mygDemo .dh span{font-weight:600;color:#8a97a4;letter-spacing:0;text-transform:none}
+#mygDemo .dx{margin-left:auto;border:0;background:transparent;color:#8a97a4;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px}
+#mygDemo .dr{display:flex;gap:10px;align-items:center;margin-top:9px}
+#mygDemo .dcard{flex:1;min-width:0}
+#mygDemo .dnum{flex:none;text-align:center;min-width:96px}
+#mygDemo .dnum b{display:block;font:700 26px/1 system-ui,sans-serif;color:#12355B;font-variant-numeric:tabular-nums}
+#mygDemo .dnum button{margin-top:6px;border:1px solid #1B6F8A;color:#1B6F8A;background:#fff;border-radius:14px;
+  padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
