@@ -336,7 +336,7 @@ var lastDetail=0;
 setInterval(function(){try{if(pageDetailOpen())lastDetail=Date.now()}catch(e){}},250);
 function killExit(){var e=document.getElementById('mygExit');if(e&&e.parentNode)e.parentNode.removeChild(e)}
 window.addEventListener('popstate',function(ev){
- if(!pageDetailOpen()&&Date.now()-lastDetail>1500)return;
+ if(!pageDetailOpen()&&Date.now()-lastDetail>800)return;
  if(ev&&ev.stopImmediatePropagation)ev.stopImmediatePropagation();
  pushed=false;
  try{history.replaceState(Object.assign({},history.state,{glDetail:0}),'')}catch(x){}
