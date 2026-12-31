@@ -214,3 +214,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 })();
+/* Tips bulb placement: the bulb belongs in the top bar, beside refresh.
+   The banner code above appends #tnbox to the scrolling #tabs strip, which on a
+   phone leaves it past the right edge next to Favourites. Keep it in #hvTopRight,
+   immediately left of the refresh button, at the same 21px size as the other
+   top-bar icons; the panel opens below the header. */
+(function(){
+  if(document.getElementById('tnbulb-top-css'))return;
+  var st=document.createElement('style');st.id='tnbulb-top-css';
+  st.textContent=
+   '#tnbox.tn-topright{position:relative;margin:0 2px 0 0;padding:0;background:none;box-shadow:none;border:0;display:flex;align-items:center;align-self:center}'+
+   '#tnbox.tn-topright .tnbtn.tn-bulb{width:21px;height:21px;font-size:14px}'+
+   '#tnbox.tn-topright .tnpn{position:fixed;top:132px;right:8px;left:auto;width:min(92vw,430px);max-height:70vh;overflow:auto;z-index:9999}';
+  document.head.appendChild(st);
+  var busy=false;
+  function fix(){
+    if(busy)return;busy=true;
+    try{
+      var d=document.getElementById('tnbox'),top=document.getElementById('hvTopRight');
+      if(d&&top){
+        if(!top.contains(d)){var rf=document.getElementById('hvRefreshTop');
+          if(rf)top.insertBefore(d,rf);else top.appendChild(d);}
+        if(!d.classList.contains('tn-topright')||d.classList.contains('tn-instrip')||d.classList.contains('tn-floating')){
+          d.classList.add('tn-topright');d.classList.remove('tn-instrip','tn-floating');}
+      }
+    }catch(e){}
+    busy=false;
+  }
+  try{new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  setInterval(fix,500);setTimeout(fix,300);
+})();
