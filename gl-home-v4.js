@@ -179,12 +179,10 @@ function ensure(){
   var row=el('div','hv-g60row');
   var d=new Date(),pad=function(n){return (n<10?'0':'')+n};
   var fn='g60-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.png';
-  var sv=document.createElement('a');sv.className='hv-g60btn';sv.textContent='Save';
-  sv.href=src;sv.setAttribute('download',fn);sv.setAttribute('title','Save '+fn);
-  sv.addEventListener('click',function(){sv.setAttribute('download',fn)});
+  
   var full=el('button','hv-g60btn','Open full card');full.type='button';
   full.addEventListener('click',function(){var b=document.querySelector('.g60 .b');if(b)b.click()});
-  row.appendChild(sv);row.appendChild(full);
+  row.appendChild(full);
   g60Panel.appendChild(im);g60Panel.appendChild(row);
  }
  var appT=null;
