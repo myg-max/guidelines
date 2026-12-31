@@ -53,6 +53,6 @@ window.addEventListener('popstate',function(){
  var o=overlay();
  if(o){try{o.parentNode&&o.parentNode.removeChild(o)}catch(e){}}
 });
-function start(){css();watchOpen();addClose();try{new MutationObserver(addClose).observe(document.body,{childList:true,subtree:true})}catch(e){}}
+function start(){css();watchOpen();addClose();try{var q=null;new MutationObserver(function(){if(q)return;q=setTimeout(function(){q=null;addClose()},150)}).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
