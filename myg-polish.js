@@ -79,9 +79,11 @@
     document.body.classList.toggle('myg-scrolled',y>4);
     topBtn.classList.toggle('on',y>380);
     topBtn.style.setProperty('--p',progress().toFixed(3));
+    try{bar.style.transform='scaleX('+progress().toFixed(3)+')'}catch(e){}
     checkRead();
   }
   addEventListener('scroll',function(){if(!rafP){rafP=true;requestAnimationFrame(scrollState)}},{passive:true});
+  try{var hd=document.querySelector('header');if(hd)document.body.style.setProperty('--myg-hdr',hd.offsetHeight+'px')}catch(e){}
   scrollState();
 
   /* ---------- favourite star ---------- */
@@ -109,7 +111,7 @@
     var t=e.target;
     while(t&&t!==document&&!(t.classList&&t.classList.contains('fv-star')))t=t.parentNode;
     if(!t||t===document||!t.classList)return;
-    popStar(t);
+    popStar(t);flyStar(t);
   },true);
 
   var fvTab=document.getElementById('fvTab');
@@ -190,6 +192,13 @@
     });
   }
   buildDemo();
+  try{
+    var btns=document.querySelectorAll('button,a');
+    for(var bi=0;bi<btns.length;bi++){
+      var tx=(btns[bi].textContent||'').toLowerCase();
+      if(tx.indexOf('g60')>=0){btns[bi].classList.add('myg-glow');break}
+    }
+  }catch(e){}
 
   /* ---------- cards tilt with the finger (touch, not hover) ---------- */
   var tiltEl=null;
@@ -257,7 +266,7 @@
     if(m[k])return;
     m[k]=Date.now();saveRead(m);
     card.classList.add('myg-read');
-    celebrate();
+    if(sectionDone(card)){celebrate();setTimeout(celebrate,260);setTimeout(celebrate,520);}else{celebrate()}
   }
   window.__mygCheck=checkRead;
   setInterval(function(){try{checkRead()}catch(e){}},700);
@@ -352,6 +361,27 @@
   ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){setTimeout(hidePeek,900)},{passive:true})});
   addEventListener('scroll',hidePeek,{passive:true});
 
+  /* ---------- pull to refresh ---------- */
+  var pullStart=null,pullDist=0,pullReady=false;
+  addEventListener('touchstart',function(e){
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    if(y<=0&&e.touches&&e.touches.length)pullStart=e.touches[0].clientY;
+  },{passive:true});
+  addEventListener('touchmove',function(e){
+    if(pullStart===null||!e.touches||!e.touches.length)return;
+    var d=e.touches[0].clientY-pullStart;
+    if(d<=0){pullStart=null;pull.classList.remove('on','ready');return}
+    pullDist=d;
+    if(d>24){pull.classList.add('on');pullReady=d>95;pull.classList.toggle('ready',pullReady);pull.textContent=pullReady?'\u21bb':'\u2193'}
+  },{passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){
+    if(pullStart===null)return;
+    pullStart=null;
+    if(pullReady){pull.textContent='\u21bb';setTimeout(function(){try{location.reload()}catch(e){}},160)}
+    else{pull.classList.remove('on','ready')}
+    pullReady=false;
+  },{passive:true})});
+
   /* ---------- night mode ---------- */
   var nightBtn=document.createElement('button');
   nightBtn.id='mygNight';nightBtn.type='button';
@@ -370,6 +400,42 @@
   document.body.appendChild(nightBtn);
   try{if(localStorage.getItem('mygNight')==='1')document.body.classList.add('myg-night')}catch(e){}
   paintNight();
+
+
+  /* ---------- reading progress line ---------- */
+  var bar=document.createElement('div');bar.id='mygBar';document.body.appendChild(bar);
+  var pull=document.createElement('div');pull.id='mygPull';pull.textContent='\u2193';document.body.appendChild(pull);
+
+  /* ---------- star flies to the Favourites tab ---------- */
+  function flyStar(el){
+    var tab=document.getElementById('fvTab');if(!tab||!el)return;
+    var a=el.getBoundingClientRect(),b=tab.getBoundingClientRect();
+    if(!a.width)return;
+    var s=document.createElement('span');s.className='myg-fly';s.textContent='\u2605';
+    s.style.left=(a.left+a.width/2-10)+'px';s.style.top=(a.top+a.height/2-10)+'px';
+    document.body.appendChild(s);
+    var dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
+    requestAnimationFrame(function(){
+      s.style.transform='translate('+dx+'px,'+dy+'px) scale(.5) rotate(340deg)';
+      s.style.opacity='.25';
+    });
+    setTimeout(function(){s.remove();tab.classList.add('myg-tabflash');setTimeout(function(){tab.classList.remove('myg-tabflash')},640)},720);
+  }
+
+  /* ---------- section completion celebration ---------- */
+  function sectionDone(card){
+    var list=document.getElementById('list');if(!list)return false;
+    var kids=list.children,i=0,start=-1;
+    for(i=0;i<kids.length;i++){if(kids[i]===card){start=i;break}}
+    if(start<0)return false;
+    var j=start;while(j>=0&&!(kids[j].tagName==='H3'))j--;
+    if(j<0)return false;
+    var total=0,read=0;
+    for(var k=j+1;k<kids.length&&kids[k].tagName!=='H3';k++){
+      if(kids[k].classList&&kids[k].classList.contains('card')){total++;if(kids[k].classList.contains('myg-read'))read++}
+    }
+    return total>0&&read===total;
+  }
 
   /* ---------- tabs slide ---------- */
   var lastTab=0;

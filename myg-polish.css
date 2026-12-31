@@ -196,6 +196,30 @@ body.myg-night #mygPeek b{color:#cfe0ee}
 body.myg-night #mygPeek span{color:#b6c6d4}
 body.myg-night #mygTop{background:radial-gradient(closest-side,#1a222c 72%,transparent 73%),conic-gradient(#F2B01E calc(var(--p,0) * 360deg),rgba(255,255,255,.18) 0)}
 body.myg-night #mygNight{background:rgba(26,34,44,.96);color:#F2B01E}
+
+/* ---------- 22. reading progress line at the very top ---------- */
+#mygBar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9998;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,#F2B01E,#1F8A5B 55%,#1B6F8A);pointer-events:none;transition:transform 90ms linear}
+/* ---------- 23. star flying to Favourites ---------- */
+.myg-fly{position:fixed;width:20px;height:20px;z-index:8700;font-size:18px;line-height:20px;text-align:center;color:#E8A317;
+  pointer-events:none;transition:transform 700ms cubic-bezier(.4,.1,.2,1),opacity 700ms ease-out}
+.tab.myg-tabflash{animation:myg-tabflash 620ms var(--myg-e-spring)}
+@keyframes myg-tabflash{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+/* ---------- 24. section headers stick ---------- */
+#list>h3{position:sticky;top:var(--myg-hdr,0px);z-index:4;background:var(--myg-warm);padding:8px 4px 7px;margin-left:0;margin-right:0}
+body.myg-night #list>h3{background:#11161d}
+/* ---------- 25. G60 glow ---------- */
+.myg-glow{animation:myg-glow 2.6s ease-in-out infinite}
+@keyframes myg-glow{0%,100%{box-shadow:0 0 0 rgba(242,176,30,0)}50%{box-shadow:0 0 16px rgba(242,176,30,.75),0 0 3px rgba(242,176,30,.9)}}
+/* ---------- 26. recently opened slides in ---------- */
+@keyframes myg-fromright{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+#recentPanel,.recent-panel,[id^="recent"]{animation:myg-fromright 420ms var(--myg-e-out) backwards}
+/* ---------- 27. pull to refresh ---------- */
+#mygPull{position:fixed;left:50%;top:6px;transform:translate(-50%,-46px);z-index:9997;width:34px;height:34px;border-radius:50%;
+  background:rgba(18,53,91,.9);color:#fff;font-size:15px;line-height:34px;text-align:center;pointer-events:none;
+  transition:transform 160ms ease-out,opacity 160ms ease-out;opacity:0}
+#mygPull.on{transform:translate(-50%,6px);opacity:1}
+#mygPull.ready{background:#1F8A5B}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
