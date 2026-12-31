@@ -332,26 +332,37 @@ h1,.byline,.tabs button,.chip b,.stem,.opt .letter,.feedback h3,.bigscore,.emq-t
 </div>
 <footer><div class="credit">Made by Dr. Mostafa ElGendy - MRCOG</div><div class="revline">Last reviewed: December 2026 · CTG content verified against NICE NG229 (2022, amended 2025) · Reference links open in a new tab · MRCOG Part 1: Questions and Study Notes · For revision only — not a substitute for current guidelines or clinical judgement.</div></footer>
 </div>
-<script src="15-total.js?v=p1weekly20261227"></script>
-<script src="15-sba-1.js"></script>
-<script src="15-sba-2.js?v=repair1"></script>
-<script src="15-sba-3.js?v=p1clinical3"></script>
-<script src="15-sba-4.js?v=p1clinical1"></script>
-<script src="15-sba-5.js?v=p1clinical3"></script>
-<script src="15-sba-6.js?v=varicella1"></script>
-<script src="15-sba-7.js?v=p1clinical3"></script>
-<script src="15-sba-8.js?v=repair1"></script>
-<script src="15-sba-9.js?v=p1clinical1"></script>
-<script src="15-sba-10.js?v=p1clinical4"></script>
-<script src="15-sba-11.js?v=p1clinical5"></script>
-<script src="15-sba-12.js?v=p1clinical3"></script>
-<script src="15-hard.js?v=h1"></script>
+<div id="p1-veil" style="position:fixed;inset:0;background:#f3f6fa;z-index:9998;display:flex;align-items:center;justify-content:center;font:600 1rem system-ui,sans-serif;color:#12355B">Checking access...</div>
+<script>
+window.QUESTIONS=window.QUESTIONS||[];
+(function(){
+  var A="https://script.google.com/macros/s/AKfycbxaKSJAF0WZFVxUiuavQEh4w2z0sk0lrcqqThx88uQjosZr246Ew0fvU_yDyJN9BTmcNw/exec";
+  var B="https://script.google.com/macros/s/AKfycbwRVZgnL6NFzHPNwPNm2tumCRvEFacyw8bYNkEc7PnOnYyW2rUMJgR6Ge-mkGG-mozA/exec";
+  var t=''; try{ t=localStorage['p1_tok']||''; }catch(e){}
+  function grab(u){ try{ var x=new XMLHttpRequest(); x.open('POST',u,false); x.setRequestHeader('Content-Type','text/plain;charset=UTF-8'); x.send(JSON.stringify({a:'bank',t:t,p:'p1'})); if(x.status>=200&&x.status<400){ var r=JSON.parse(x.responseText); if(r&&r.ok===1&&r.js) return r.js; } }catch(e){} return null; }
+  if(t){ var js=grab(A)||grab(B); if(js){ try{ (0,eval)(js); }catch(e){} } }
+  var n=0; var iv=setInterval(function(){ var v=document.getElementById('p1-veil'); if(!v){clearInterval(iv);return;} if(document.getElementById('glgate')){ v.parentNode.removeChild(v); clearInterval(iv); } else if(++n>40){ clearInterval(iv); } },250);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script>var EMQ_THEMES=[];</script>
-<script src="15-order.js"></script>
+
 <script src="15-gate.js?v=prelock1-p1trial5-uxfix1"></script>
-<script src="15-p1-data-interpretation.js?v=2"></script>
+
 <script>if(QUESTIONS.length>50)QUESTIONS.push.apply(QUESTIONS,P1_ADDITIONS);</script>
-<script src="15-sba-13.js?v=repair1"></script>
+
 <script src="15-sba-14.js?v=repair1"></script>
 <script src="15-weekly-sba-2026-12-20.js"></script>
 <script src="15-clinical-sba-2026-12-21.js"></script>
