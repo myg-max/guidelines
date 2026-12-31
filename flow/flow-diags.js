@@ -41,13 +41,11 @@ window.FLOW_MANIFEST.push({"slug":"thyroid-reel-cover-gtg76","title":"Thyroid in
  if(!k.some(function(x){return x.slug==="thyroid-reel-cover-gtg76"}))k.push({slug:"thyroid-reel-cover-gtg76",title:"Thyroid in pregnancy: six numbers to carry"});
 })();
 
-window.FLOW_MANIFEST.push({"slug":"hrt-unscheduled-bleeding-ng23","title":"Unscheduled bleeding on HRT","subtitle":"The review card","category":"nice","code":"NG23","guideline_title":"Menopause: identification and management","app_group":"Gynaecology","source_line":"NICE NG23","source_urls":["https://www.nice.org.uk/guidance/ng23/"],"cross_references":[],"keywords":["HRT","unscheduled bleeding","NG23"]});
 window.FLOW_MANIFEST.push({"slug":"leopold-manoeuvres-ng201","title":"Leopold manoeuvres","subtitle":"Abdominal palpation in routine antenatal assessment","category":"nice","code":"NG201","guideline_title":"Antenatal care","app_group":"Antenatal care","source_line":"NICE NG201, antenatal assessment","source_urls":["https://www.nice.org.uk/guidance/ng201/"],"cross_references":[],"keywords":["Leopold","abdominal palpation","antenatal assessment"]});
 
 (function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
  function add(u,item){var k=B[u]||(B[u]=[]);if(!k.some(function(x){return x.slug===item.slug}))k.push(item);}
  var g27a="https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/placenta-praevia-and-placenta-accreta-diagnosis-and-management-green-top-guideline-no-27a/";
- add("https://www.nice.org.uk/guidance/ng23/",{slug:"hrt-unscheduled-bleeding-ng23",title:"Unscheduled bleeding on HRT"});
  add("https://www.nice.org.uk/guidance/ng201/",{slug:"leopold-manoeuvres-ng201",title:"Leopold manoeuvres"});
 })();
 
