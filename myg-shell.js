@@ -237,9 +237,9 @@ function adoptTips(bar){
      visible text: the text is rewritten when the app switches language, which used
      to make every visit look like a new tip and kept the bulb lit. */
   function tipIds(){
-   var g=el.querySelector('.calc-tip-grid');
-   if(!g)return [];
-   var list=[].slice.call(g.querySelectorAll('.calc-tip')),out=[];
+   /* The shell moves the tip grid out of the details element, so look for the
+      tips across the document instead of inside the panel. */
+   var list=[].slice.call(document.querySelectorAll('.calc-tip')),out=[];
    for(var i=0;i<list.length;i++){
     var n=list[i],m=(n.className||'').match(/calc-tip-([a-z0-9_-]+)/i);
     out.push(m?m[1]:(n.id||('tip'+i)));
