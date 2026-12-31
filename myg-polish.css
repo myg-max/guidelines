@@ -1,0 +1,47 @@
+/* My Guidelines - polish kit v1 (preview). No dependencies. Remove these two tags to revert. */
+:root{
+  --myg-e-out:cubic-bezier(.22,1,.36,1);
+  --myg-e-io:cubic-bezier(.65,0,.35,1);
+  --myg-e-spring:cubic-bezier(.34,1.56,.64,1);
+  --myg-t1:120ms; --myg-t2:220ms; --myg-t3:380ms;
+}
+/* 1. staggered card entry, played once the sign-in overlay clears */
+@keyframes myg-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.myg-in #list>.card{animation:myg-rise var(--myg-t3) var(--myg-e-out) both;animation-delay:calc(var(--myg-i,0)*26ms)}
+/* 2. press feedback */
+.card a.r{transition:transform var(--myg-t1) var(--myg-e-out),background-color var(--myg-t1) linear}
+.card a.r:active{transform:scale(.985)}
+.rcb1,.tab,.ap-btn,#refresh{transition:transform 90ms var(--myg-e-out)}
+.rcb1:active,.tab:active,.ap-btn:active,#refresh:active{transform:scale(.955)}
+/* 3. shine sweep on New/Updated cards */
+@property --myg-ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes myg-spin{to{--myg-ang:360deg}}
+.card:has(.nw){position:relative}
+.card:has(.nw)::after{content:'';position:absolute;inset:-1px;border-radius:13px;padding:2px;
+  background:conic-gradient(from var(--myg-ang),rgba(232,163,23,0) 0 52%,#E8A317 66%,#FFF0C2 74%,#E8A317 82%,rgba(232,163,23,0) 96% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:myg-spin 4.5s linear infinite;pointer-events:none}
+/* 4. sticky header turns to glass once the page has scrolled */
+header{backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35);
+  background:linear-gradient(135deg,rgba(18,53,91,.91),rgba(27,111,138,.91))}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+  opacity:0;transition:opacity var(--myg-t2) linear}
+body.myg-scrolled header::after{opacity:1}
+/* 5. smooth Key points open/close (browsers without this rule keep today's instant open) */
+@supports selector(details::details-content){
+  details.sum::details-content{block-size:0;overflow:hidden;
+    transition:block-size var(--myg-t2) var(--myg-e-out),content-visibility var(--myg-t2) allow-discrete}
+  details.sum[open]::details-content{block-size:auto}
+}
+/* 6. visible keyboard focus */
+:where(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px rgba(18,53,91,.35)}
+/* preview chip */
+#mygPv{position:fixed;left:10px;bottom:10px;z-index:9000;font:600 10px/1 system-ui,sans-serif;letter-spacing:.3px;
+  color:#fff;background:rgba(18,53,91,.82);border-radius:20px;padding:7px 11px;opacity:0;transform:translateY(6px);
+  transition:opacity .35s ease,transform .35s ease;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#mygPv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
