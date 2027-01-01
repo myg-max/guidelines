@@ -31,7 +31,7 @@ function pointsHtml(){
   }).join('');
   return '<div class="hys-sec"><h5>'+escape(s.label)+'</h5>'+body+'</div>';
  }).join('');
- return '<p class="esc-note">Hysteroscopy Essentials summary for revision and theatre. Follow the full guideline and local protocols for patient care.</p><div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw">'+rows+'</div></div><div class="esc-sources">'+link(D.source,'RCOG GTG 59 (2024)')+link(D.pdf,'View-only PDF')+'</div>';
+ return '<p class="esc-note">Hysteroscopy Essentials summary for revision and theatre. Follow the full guideline and local protocols for patient care.</p><div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw">'+rows+'</div></div><div class="esc-sources">'+link(D.source,'RCOG GTG 59 (2024)')+'</div>';
 }
 function trapsHtml(){
  return '<div class="esc-cardnav"><button type="button" data-hys-trap-step="-1" aria-label="Previous card" disabled>\u2039</button><b data-hys-trap-counter aria-live="polite">1 / '+D.cards.length+'</b><button type="button" data-hys-trap-step="1" aria-label="Next card">\u203a</button></div>'+
@@ -45,7 +45,7 @@ function galleryHtml(){
 }
 function pearlHtml(){
  var imgs=D.pearl.map(function(p){return '<button type="button" class="esc-image hys-pearl-img" data-hys-view="'+escape(p.file)+'" data-hys-label="'+escape(p.label)+'"><img src="'+escape(asset(p.file))+'" alt="'+escape(p.label)+'" loading="lazy"></button><p class="esc-note">'+escape(p.label)+'</p>'}).join('');
- return '<button type="button" class="esc-map-btn" data-hys-view="quick-reference" data-hys-label="Quick reference">Open the quick reference full size</button>'+imgs+'<div class="esc-sources">'+link(D.pdf,'Hysteroscopy Essentials PDF (view only)')+'</div><p class="esc-note">The PDF opens in Drive as a view-only reader: no download, print or copy.</p>';
+ return '<button type="button" class="esc-map-btn" data-hys-view="quick-reference" data-hys-label="Quick reference">Open the quick reference full size</button>'+imgs+'';
 }
 function row(i,snippet){
  var ctr=IDS.map(function(id,n){return '<button type="button" data-hys-open="'+id+'" aria-expanded="false" aria-controls="hys-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+ICONS[n]+'"/></svg><span>'+NAMES[n]+'</span></button>'}).join('');

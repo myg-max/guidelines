@@ -66,8 +66,7 @@ function block(){
  var row=document.createElement('div');row.className='hbtns';
  var b=document.createElement('button');b.type='button';b.className='hb';b.textContent='Read the series';
  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();viewer()});
- var a=document.createElement('a');a.className='hp';a.href=PDF;a.target='_blank';a.rel='noopener';a.textContent='PDF';
- row.appendChild(b);row.appendChild(a);
+ row.appendChild(b);
  tx.appendChild(t);tx.appendChild(s);tx.appendChild(row);
  d.appendChild(im);d.appendChild(tx);
  return d;
@@ -91,14 +90,7 @@ function fill(){
   var d=block();
   if(anchor&&anchor.parentNode===c)anchor.parentNode.insertBefore(d,anchor.nextSibling);
   else c.appendChild(d);
-  fixLinks(c);
  }
-}
-function fixLinks(c){
- var as=c.querySelectorAll('a[href*="drive.google.com"]'),i;
- for(i=0;i<as.length;i++){as[i].href=PDF;as[i].target='_blank';as[i].rel='noopener noreferrer';as[i].textContent='Hysteroscopy Essentials PDF (view only)'}
- var ns=c.querySelectorAll('.esc-note'),j;
- for(j=0;j<ns.length;j++){if((ns[j].textContent||'').indexOf('Drive')>=0)ns[j].textContent='The PDF opens in the app as a view-only reader: no download or print.'}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fill);else fill();
 setInterval(fill,1500);

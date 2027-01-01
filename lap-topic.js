@@ -29,7 +29,7 @@ function pointsHtml(){
   }).join('');
   return '<div class="hys-sec"><h5>'+escape(s.label)+'</h5>'+body+'</div>';
  }).join('');
- return '<p class="esc-note">Laparoscopy Essentials summary for revision and theatre. Follow the full series, the guideline and local protocols for patient care.</p><div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw">'+rows+'</div></div><div class="esc-sources">'+link(D.pdf,'View the full series (PDF, view only)')+'</div>';
+ return '<p class="esc-note">Laparoscopy Essentials summary for revision and theatre. Follow the full series, the guideline and local protocols for patient care.</p><div class="tb kp-table"><div class="tbt">Key points</div><div class="kp-tbw">'+rows+'</div></div>';
 }
 function trapsHtml(){
  var rows=D.cards.filter(function(c){return c.trap||c.theatre}).map(function(c){
@@ -46,7 +46,7 @@ function galleryHtml(){
 function row(i,snippet){
  var ctr=IDS.map(function(id,n){return '<button type="button" data-lap-open="'+id+'" aria-expanded="false" aria-controls="lap-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+ICONS[n]+'"/></svg><span>'+NAMES[n]+'</span></button>'}).join('');
  var panes=[pointsHtml(),trapsHtml(),galleryHtml()];
- return '<article class="card k-lap esc-topic" data-card-index="0"><a class="r k-lap" id="i-'+encodeURIComponent(i.key)+'" href="'+escape(i.u)+'" target="_blank" rel="noopener noreferrer"><span class="b">Laparoscopy</span><span><span class="t"><b>'+escape(i.t)+'</b></span><span class="s">Illustrated card series \u00b7 <span class="esc-source-label">View-only PDF \u2197</span></span></span></a>'+(snippet||'')+'<div class="esc-actions hys-actions">'+ctr+'</div>'+IDS.map(function(id,n){return '<details class="sum esc-details" id="lap-'+id+'"><summary>'+NAMES[n]+'</summary><div class="esc-panel"><h4>'+NAMES[n]+'</h4>'+panes[n]+'</div></details>'}).join('')+'</article>';
+ return '<article class="card k-lap esc-topic" data-card-index="0"><a class="r k-lap" id="i-'+encodeURIComponent(i.key)+'" href="'+escape(i.u)+'" target="_blank" rel="noopener noreferrer"><span class="b">Laparoscopy</span><span><span class="t"><b>'+escape(i.t)+'</b></span><span class="s">Illustrated card series</span></span></a>'+(snippet||'')+'<div class="esc-actions hys-actions">'+ctr+'</div>'+IDS.map(function(id,n){return '<details class="sum esc-details" id="lap-'+id+'"><summary>'+NAMES[n]+'</summary><div class="esc-panel"><h4>'+NAMES[n]+'</h4>'+panes[n]+'</div></details>'}).join('')+'</article>';
 }
 function sync(card){IDS.forEach(function(id){var d=card.querySelector('#lap-'+id),b=card.querySelector('[data-lap-open="'+id+'"]');if(b&&d)b.setAttribute('aria-expanded',String(d.open))})}
 function updateCard(card,at){
