@@ -123,7 +123,7 @@
 
   /* ---------- 3. risk badge pulse ---------- */
   function pulseBadges(){
-    var els=document.querySelectorAll('.calc-panel b, .calc-panel strong, .calc-panel span, .calc-panel div, .panel b, .panel strong, .panel span, .panel div');
+    var els=document.querySelectorAll('b, strong, span, div');
     for(var i=0;i<els.length;i++){
       var t=(els[i].textContent||'').trim().toUpperCase();
       if(els[i].children.length)continue;
