@@ -9,7 +9,13 @@
     return s.visibility!=='hidden'&&s.display!=='none';
   }
   function start(){if(document.body.classList.contains('myg-in'))return;document.body.classList.add('myg-in');wire()}
-  var waited=0,iv=setInterval(function(){waited+=150;if(ready()){clearInterval(iv);setTimeout(start,150)}else if(waited>30000)clearInterval(iv)},150);
+  var waited=0,iv=setInterval(function(){
+    waited+=150;
+    if(ready()){clearInterval(iv);setTimeout(start,150)}
+    else if(waited>2500){clearInterval(iv);setTimeout(start,150)}
+    else if(waited>30000)clearInterval(iv);
+  },150);
+  addEventListener('pointerdown',function(){setTimeout(function(){try{start()}catch(e){}},300)},{passive:true});
 
   /* ---------- 22. press ---------- */
   function pressEl(t){
