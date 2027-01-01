@@ -37,9 +37,14 @@
     openHTML(body);
   }
   function compare(a,b){
-    var head='<title>Compare results</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:13px/1.5 system-ui,sans-serif;padding:14px;color:#0d2b28;display:flex;gap:12px}div{flex:1;min-width:0}p{white-space:pre-wrap;padding:10px;border:1px solid #dfe6e4;border-radius:10px}h2{font-size:14px}</style>';
-    var body=head+'<div><h2>'+esc(a.title)+'</h2><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div><div><h2>'+esc(b.title)+'</h2><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>';
-    openHTML(body);
+    var host=document.getElementById('mygRecent');
+    if(!host)return;
+    var old=host.querySelector('.myg-cmp');if(old)old.parentNode.removeChild(old);
+    var d=document.createElement('div');d.className='myg-cmp';
+    d.innerHTML='<div><h4>'+esc(a.title)+'</h4><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div>'+
+      '<div><h4>'+esc(b.title)+'</h4><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>';
+    host.appendChild(d);
+    try{d.scrollIntoView({block:'nearest'})}catch(e){}
   }
   var lastSig='';
   function render(){
