@@ -204,7 +204,17 @@
   function addShareBtn(){
     if(document.getElementById('mygShareCard'))return;
     var b=document.createElement('button');b.id='mygShareCard';b.type='button';b.textContent='Save result card';
-    b.onclick=shareCard;document.body.appendChild(b);
+    b.onclick=shareCard;
+    /* dock the button inside the result card so it can never sit on the app's own bottom
+       action row (Copy summary / Print / Reset). Only fall back to a small top-right pill
+       when no result container exists on this screen. */
+    var host=document.getElementById('calc-results')||document.querySelector('.calc-results,.calc-result,.calc-panel');
+    if(host){
+      var anchor=host.querySelector('button')?host.lastElementChild:null;
+      host.appendChild(b);
+    }else{
+      b.className='myg-float';document.body.appendChild(b);
+    }
   }
   setTimeout(function(){try{addShareBtn()}catch(e){}},1500);
 })();
