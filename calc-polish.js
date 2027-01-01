@@ -261,6 +261,22 @@
   /* the app already has its own Save to history in the result card, so the polish layer adds no save button */
 })();
 
+  /* ---------- 24/27/28: hand the finished result to the page, which keeps the history ---------- */
+  var lastPosted='';
+  function postResult(){
+    try{
+      var p=activePanel();if(!p)return;
+      var t=(p.innerText||'').replace(/\s+/g,' ').trim();
+      if(t.length<20)return;
+      var head=(p.querySelector('h1,h2,.calc-title')||{}).innerText||'';
+      var sig=head+'|'+t.slice(0,300);
+      if(sig===lastPosted)return;
+      lastPosted=sig;
+      parent.postMessage({myg:'res',title:head.slice(0,80),text:t.slice(0,600)},'*');
+    }catch(e){}
+  }
+  setInterval(function(){try{postResult()}catch(e){}},1800);
+
   /* ---------- 15 shock index needle gauge ---------- */
   function shockGauge(){
     var p=activePanel();if(!p)return;
