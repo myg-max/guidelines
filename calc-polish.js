@@ -268,7 +268,7 @@
       var p=activePanel();if(!p)return;
       var t=(p.innerText||'').replace(/\s+/g,' ').trim();
       if(t.length<20)return;
-      var head=(p.querySelector('h1,h2,.calc-title')||{}).innerText||'';
+      var head=String(document.title||'').split('|')[0].trim()||'Calculator';
       var sig=head+'|'+t.slice(0,300);
       if(sig===lastPosted)return;
       lastPosted=sig;
@@ -295,7 +295,7 @@
         '<path class="high" d="M140 34 A82 82 0 0 1 182 100"/>'+
         '<line class="needle" x1="100" y1="100" x2="100" y2="34"/>'+
         '<circle class="hub" cx="100" cy="100" r="6"/></svg><div class="val"></div>';
-      var host=p.querySelector('#calc-results')||p;
+      var host=p.querySelector('#resultCard')||p.querySelector('#calc-results')||p;
       host.appendChild(el);
     }
     var pct=Math.max(0,Math.min(1,v/2));
@@ -361,7 +361,11 @@
   function activePanel(){
     var ps=[].slice.call(document.querySelectorAll('.panel,.calc-panel'));
     for(var i=0;i<ps.length;i++){if(ps[i].offsetParent!==null)return ps[i]}
-    return null;
+    var w=[].slice.call(document.querySelectorAll('.calc-wrap,.wrap')).filter(function(e){return e.offsetParent!==null});
+    if(w.length)return w[0];
+    var rc=document.getElementById('resultCard')||document.querySelector('.calc-results-title');
+    if(rc){return rc.closest?rc.closest('.card'):rc.parentElement}
+    return document.body;
   }
   function updSteps(){
     var p=activePanel();if(!p)return;
