@@ -86,15 +86,16 @@
     if(!m)return;
     var to=parseFloat(m[1]);
     if(isNaN(to)||Math.abs(to)>100000)return;
-    var from=0,steps=16,i=0;
     el.classList.add('myg-pop');
-    var iv2=setInterval(function(){
-      i++;
-      var p=i/steps,e=1-Math.pow(1-p,3);
-      var v=to*e;
-      el.textContent=(Math.abs(to)%1? v.toFixed(1) : Math.round(v));
-      if(i>=steps){clearInterval(iv2);el.textContent=m[1]}
-    },26);
+    /* digit by digit: reveal the number one digit at a time */
+    var digits=m[1].replace(/[^0-9]/g,'');
+    var lead=m[1].slice(0,m[1].indexOf(digits.charAt(0)));
+    var i2=0;
+    var iv3=setInterval(function(){
+      i2++;
+      el.textContent=lead+digits.slice(0,i2);
+      if(i2>=digits.length){clearInterval(iv3);el.textContent=m[1]}
+    },90);
   }
   function scanResults(root){
     var nodes=root.querySelectorAll?root.querySelectorAll('*'):[];
@@ -259,6 +260,35 @@
 
   /* the app already has its own Save to history in the result card, so the polish layer adds no save button */
 })();
+
+  /* ---------- 15 shock index needle gauge ---------- */
+  function shockGauge(){
+    var p=activePanel();if(!p)return;
+    var t=(p.innerText||'');
+    if(t.indexOf('Shock Index')<0&&t.indexOf('shock index')<0)return;
+    var m=t.match(/Shock\s*Index[^0-9\-]{0,24}([0-9]+(?:\.[0-9]+)?)/i);
+    if(!m)return;
+    var v=parseFloat(m[1]);if(isNaN(v)||v<0||v>5)return;
+    var el=p.querySelector('.myg-gauge');
+    if(!el){
+      el=document.createElement('div');el.className='myg-gauge';
+      el.innerHTML='<svg viewBox="0 0 200 116" aria-hidden="true">'+
+        '<path class="track" d="M18 100 A82 82 0 0 1 182 100"/>'+
+        '<path class="ok" d="M18 100 A82 82 0 0 1 74 27"/>'+
+        '<path class="warn" d="M74 27 A82 82 0 0 1 140 34"/>'+
+        '<path class="high" d="M140 34 A82 82 0 0 1 182 100"/>'+
+        '<line class="needle" x1="100" y1="100" x2="100" y2="34"/>'+
+        '<circle class="hub" cx="100" cy="100" r="6"/></svg><div class="val"></div>';
+      var host=p.querySelector('#calc-results')||p;
+      host.appendChild(el);
+    }
+    var pct=Math.max(0,Math.min(1,v/2));
+    var ang=-90+pct*180;
+    el.querySelector('.needle').setAttribute('transform','rotate('+ang.toFixed(1)+' 100 100)');
+    el.querySelector('.val').textContent='Shock Index '+v.toFixed(2);
+    el.dataset.v=String(v);
+  }
+  setInterval(function(){try{shockGauge()}catch(e){}},900);
 
   /* ---------- 25 example button, 16 Anti-D recommendation colour ---------- */
   function fillExample(){
