@@ -93,7 +93,13 @@
     try{bar.style.transform='scaleX('+progress().toFixed(3)+')'}catch(e){}
     checkRead();
   }
-  addEventListener('scroll',function(){if(!rafP){rafP=true;requestAnimationFrame(scrollState)}},{passive:true});
+  addEventListener('scroll',function(){
+    if(rafP)return;
+    rafP=true;
+    var run=function(){if(rafP){rafP=false;try{scrollState()}catch(e){}}};
+    requestAnimationFrame(run);
+    setTimeout(run,120);
+  },{passive:true});
   try{var hd=document.querySelector('header');if(hd)document.body.style.setProperty('--myg-hdr',hd.offsetHeight+'px')}catch(e){}
   scrollState();
 
