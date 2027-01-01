@@ -282,9 +282,18 @@
     var p=activePanel();if(!p)return;
     var t=(p.innerText||'');
     if(t.indexOf('Shock Index')<0&&t.indexOf('shock index')<0)return;
-    var m=t.match(/Shock\s*Index[^0-9\-]{0,24}([0-9]+(?:\.[0-9]+)?)/i);
-    if(!m)return;
-    var v=parseFloat(m[1]);if(isNaN(v)||v<0||v>5)return;
+    var v=NaN;
+    var leaves=[].slice.call(p.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/shock\s*index/i.test(e.textContent||'')});
+    for(var li=0;li<leaves.length&&isNaN(v);li++){
+      var host=leaves[li].closest?leaves[li].closest('div,li,td'):leaves[li].parentElement;
+      var mt=host?String(host.innerText||'').match(/([0-9]+(?:\.[0-9]+)?)/):null;
+      if(mt){var cand=parseFloat(mt[1]);if(cand>=0&&cand<=5)v=cand}
+    }
+    if(isNaN(v)){
+      var all=(t.match(/[0-9]+(?:\.[0-9]{1,2})?/g)||[]).map(Number).filter(function(x){return x>0&&x<=5});
+      if(all.length)v=all[0];
+    }
+    if(isNaN(v)||v<0||v>5)return;
     var el=p.querySelector('.myg-gauge');
     if(!el){
       el=document.createElement('div');el.className='myg-gauge';
