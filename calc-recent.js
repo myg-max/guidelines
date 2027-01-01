@@ -70,6 +70,7 @@
       var b=e.target.closest('button');if(!b)return;
       if(b.dataset.act==='compare'){
         var same=a.filter(function(r){return r.title===a[0].title}).slice(0,2);
+        if(same.length<2){same=a.slice(0,2)}
         if(same.length<2)return;
         compare(same[0],same[1]);return;
       }
