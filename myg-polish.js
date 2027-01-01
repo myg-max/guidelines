@@ -229,8 +229,25 @@
   }).observe(document.body,{childList:true,subtree:true});
 
   /* ---------- Listen sound waves ---------- */
-  function waveOn(){
+  var lastPlayBtn=null;
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document&&!(t.tagName==='BUTTON'||t.tagName==='A'))t=t.parentNode;
+    if(t&&t!==document&&/listen|play|audio|read aloud|\u23f8|\u25b6/i.test(t.textContent||''))lastPlayBtn=t;
+  },true);
+  function playerBtn(){
     var b=document.querySelector('#rcov .rcplay');
+    if(b)return b;
+    if(lastPlayBtn&&lastPlayBtn.isConnected)return lastPlayBtn;
+    var all=[].slice.call(document.querySelectorAll('button'));
+    for(var i=0;i<all.length;i++){
+      var t=(all[i].textContent||'');
+      if(/listen|read aloud|\u25b6|\u23f8/i.test(t)&&all[i].offsetParent!==null)return all[i];
+    }
+    return null;
+  }
+  function waveOn(){
+    var b=playerBtn();
     if(!b)return;
     if(b.querySelector('.myg-wave'))return;
     var s=document.createElement('span');s.className='myg-wave';
@@ -238,7 +255,7 @@
     b.appendChild(s);
   }
   function waveOff(){
-    var w=document.querySelectorAll('#rcov .rcplay .myg-wave');
+    var w=document.querySelectorAll('.myg-wave');
     for(var i=0;i<w.length;i++)w[i].remove();
   }
   var audioPlaying=false;
@@ -264,7 +281,7 @@
   /* the button label is rewritten when playback starts, so put the bars back */
   new MutationObserver(function(){
     if(!audioPlaying)return;
-    var b=document.querySelector('#rcov .rcplay');
+    var b=playerBtn();
     if(b&&!b.querySelector('.myg-wave')){
       var s=document.createElement('span');s.className='myg-wave';s.innerHTML='<i></i><i></i><i></i>';b.appendChild(s);
     }
