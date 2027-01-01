@@ -1,0 +1,52 @@
+/* My O&G Calculators - trial polish kit v1. Additive only, no dependencies. Remove the two tags to revert. */
+:root{--cpe:cubic-bezier(.22,1,.36,1);--cps:cubic-bezier(.34,1.56,.64,1);--cpw:#f7f5f0}
+/* 9. warmer, roomier look */
+body{background:var(--cpw)}
+.calc-panel,.wrap{--cp-radius:14px}
+.tile,.calc-panel section,.calc-release-panel{border-radius:14px}
+input,select,textarea{border-radius:10px}
+/* 5. focused field glow */
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(13,100,92,.22),0 1px 2px rgba(0,0,0,.06);border-color:#0d645c;transition:box-shadow 160ms var(--cpe)}
+/* 22. press on every control */
+button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 90ms linear}
+.myg-press{transform:translateY(3px) scale(.965)!important;filter:brightness(.96)!important}
+/* 2. result panel opens softly */
+@keyframes cp-open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.myg-res-open{animation:cp-open 340ms var(--cpe) both}
+/* 18. result number pops */
+@keyframes cp-pop{0%{transform:scale(.86);opacity:.4}55%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.myg-pop{animation:cp-pop 420ms var(--cps) both;display:inline-block}
+/* 3. risk badge pulse */
+@keyframes cp-pulse{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 6px rgba(198,40,40,.16)}}
+.myg-badge{animation:cp-pulse 1.9s ease-in-out infinite}
+/* 4. gentle shake */
+@keyframes cp-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.myg-shake{animation:cp-shake 380ms ease-in-out}
+/* 6. copy button tick */
+.myg-copied{background:#1F8A5B!important;color:#fff!important}
+/* 8. clear wipe */
+@keyframes cp-wipe{from{opacity:1;transform:none}to{opacity:.35;transform:translateY(-6px)}}
+.myg-wipe{animation:cp-wipe 260ms var(--cpe)}
+/* 11. interpretation slides in */
+@keyframes cp-slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.myg-slide{animation:cp-slide 320ms var(--cpe) both}
+/* 13. calculator switch */
+@keyframes cp-pane{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.myg-pane-in{animation:cp-pane 320ms var(--cpe) both}
+/* 19. share panel slides down */
+@keyframes cp-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.myg-drop{animation:cp-drop 300ms var(--cpe) both}
+/* 20. success pulse on the main action */
+@keyframes cp-ok{0%{box-shadow:0 0 0 0 rgba(13,100,92,.45)}100%{box-shadow:0 0 0 14px rgba(13,100,92,0)}}
+.myg-ok{animation:cp-ok 620ms ease-out}
+/* 12/21. required field dot, green when filled */
+.myg-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C62828;margin-left:6px;vertical-align:1px;
+  transition:background-color 200ms linear,transform 200ms var(--cps)}
+.myg-dot.on{background:#1F8A5B;transform:scale(1.15)}
+/* 17. favourite pin pop */
+@keyframes cp-star{0%{transform:scale(1)}30%{transform:scale(1.9) rotate(-18deg)}65%{transform:scale(.88) rotate(6deg)}100%{transform:scale(1)}}
+.myg-star{animation:cp-star 700ms var(--cps)}
+/* share card link */
+#mygShareCard{position:fixed;right:12px;bottom:16px;z-index:60;border:0;border-radius:22px;padding:10px 14px;
+  background:#0d645c;color:#fff;font:700 12px/1 system-ui,sans-serif;box-shadow:0 6px 18px rgba(13,100,92,.35);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}

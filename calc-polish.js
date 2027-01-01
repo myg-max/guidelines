@@ -1,0 +1,204 @@
+/* My O&G Calculators - trial polish kit v1. Additive only, no dependencies. */
+(function(){
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){}
+
+  function ready(){
+    var c=document.getElementById('calc-secure-content');
+    if(!c)return false;
+    var s=getComputedStyle(c);
+    return s.visibility!=='hidden'&&s.display!=='none';
+  }
+  function start(){if(document.body.classList.contains('myg-in'))return;document.body.classList.add('myg-in');wire()}
+  var waited=0,iv=setInterval(function(){waited+=150;if(ready()){clearInterval(iv);setTimeout(start,150)}else if(waited>30000)clearInterval(iv)},150);
+
+  /* ---------- 22. press ---------- */
+  function pressEl(t){
+    while(t&&t!==document){
+      if(t.tagName==='BUTTON'||t.tagName==='A'||t.tagName==='SUMMARY')return t;
+      if(t.getAttribute&&t.getAttribute('role')==='button')return t;
+      t=t.parentNode;
+    }
+    return null;
+  }
+  var pressed=null;
+  function unpress(){if(pressed){pressed.classList.remove('myg-press');pressed=null}}
+  addEventListener('touchstart',function(e){
+    if(!e.touches||!e.touches.length)return;
+    var el=pressEl(e.target);if(!el)return;
+    unpress();el.classList.add('myg-press');pressed=el;
+  },{passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){setTimeout(unpress,90)},{passive:true})});
+
+  /* ---------- 12/21. field dots that turn green ---------- */
+  function dotFor(inp){
+    var lab=inp.closest('label')||(inp.id&&document.querySelector('label[for="'+inp.id+'"]'));
+    var host=inp.parentNode;
+    var d=host&&host.querySelector?host.querySelector('.myg-dot'):null;
+    if(d)return d;
+    d=document.createElement('span');d.className='myg-dot';
+    if(lab&&lab.appendChild){lab.appendChild(d);return d}
+    if(host&&host.insertBefore){host.insertBefore(d,inp);return d}
+    return null;
+  }
+  function paintDot(inp){
+    var d=dotFor(inp);if(!d)return;
+    var v=(inp.value||'').trim();
+    d.classList.toggle('on',!!v);
+  }
+  function wireInputs(){
+    var ins=document.querySelectorAll('.calc-panel input, .calc-panel select, .calc-panel textarea');
+    for(var i=0;i<ins.length;i++){
+      var inp=ins[i];
+      if(inp.dataset.mygDot)continue;
+      inp.dataset.mygDot='1';
+      if(inp.type==='checkbox'||inp.type==='radio'||inp.type==='hidden'||inp.type==='datetime-local')continue;
+      paintDot(inp);
+      inp.addEventListener('input',function(){paintDot(this)});
+      inp.addEventListener('change',function(){paintDot(this)});
+    }
+  }
+
+  /* ---------- 26. Enter moves to the next field ---------- */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var t=e.target;
+    if(!t||(t.tagName!=='INPUT'&&t.tagName!=='SELECT'))return;
+    var fields=[].slice.call(document.querySelectorAll('.calc-panel input:not([type=hidden]):not([disabled]), .calc-panel select:not([disabled])'))
+      .filter(function(f){return f.offsetParent!==null});
+    var i=fields.indexOf(t);
+    if(i<0||i===fields.length-1)return;
+    e.preventDefault();
+    fields[i+1].focus();
+    try{fields[i+1].select&&fields[i+1].select()}catch(x){}
+  },true);
+
+  /* ---------- result numbers: 1 count-up, 7 step count, 18 pop, 2 panel open ---------- */
+  var lastText={};
+  function animateNumber(el){
+    var txt=el.textContent||'';
+    var m=txt.match(/^\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if(!m)return;
+    var to=parseFloat(m[1]);
+    if(isNaN(to)||Math.abs(to)>100000)return;
+    if(reduce){el.classList.add('myg-pop');return}
+    var from=0,steps=16,i=0;
+    el.classList.add('myg-pop');
+    var iv2=setInterval(function(){
+      i++;
+      var p=i/steps,e=1-Math.pow(1-p,3);
+      var v=to*e;
+      el.textContent=(Math.abs(to)%1? v.toFixed(1) : Math.round(v));
+      if(i>=steps){clearInterval(iv2);el.textContent=m[1]}
+    },26);
+  }
+  function scanResults(root){
+    var nodes=root.querySelectorAll?root.querySelectorAll('*'):[];
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(el.children.length)continue;
+      var t=(el.textContent||'').trim();
+      if(!t||t.length>12)continue;
+      if(!/^-?\d+(\.\d+)?$/.test(t))continue;
+      if(el.dataset.mygN===t)continue;
+      el.dataset.mygN=t;
+      animateNumber(el);
+    }
+  }
+  function wire(){
+    wireInputs();
+    var pane=document.getElementById('panes');
+    if(pane)new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var t=muts[i].target;
+        if(t&&t.nodeType===1)scanResults(t.parentNode||t);
+      }
+    }).observe(pane,{childList:true,subtree:true,characterData:true});
+  }
+
+  /* ---------- 3. risk badge pulse ---------- */
+  function pulseBadges(){
+    var els=document.querySelectorAll('.calc-panel b, .calc-panel strong, .calc-panel span, .calc-panel div');
+    for(var i=0;i<els.length;i++){
+      var t=(els[i].textContent||'').trim().toUpperCase();
+      if(els[i].children.length)continue;
+      if(/^(HIGH|MODERATE|INTERMEDIATE|LOW)\s*RISK/.test(t)&&!els[i].classList.contains('myg-badge'))els[i].classList.add('myg-badge');
+    }
+  }
+  setInterval(function(){try{pulseBadges()}catch(e){}},1500);
+
+  /* ---------- 6 copy tick, 8 clear wipe, 20 success pulse ---------- */
+  document.addEventListener('click',function(e){
+    var b=pressEl(e.target);
+    if(!b)return;
+    var label=(b.textContent||'').toLowerCase();
+    if(/copy/.test(label)){
+      b.classList.add('myg-copied');
+      var old=b.textContent;
+      b.textContent='\u2713 Copied';
+      setTimeout(function(){b.textContent=old;b.classList.remove('myg-copied')},1100);
+    }else if(/clear|reset/.test(label)){
+      b.classList.add('myg-wipe');
+      setTimeout(function(){b.classList.remove('myg-wipe')},300);
+    }else if(/calculate|add reading|compute|result/.test(label)){
+      b.classList.add('myg-ok');
+      setTimeout(function(){b.classList.remove('myg-ok')},700);
+      setTimeout(function(){try{scanResults(document.getElementById('panes')||document.body)}catch(x){}},260);
+    }
+  },true);
+
+  /* ---------- 13. calculator switch slides ---------- */
+  addEventListener('hashchange',function(){
+    var p=document.getElementById('panes');
+    if(!p)return;
+    p.classList.remove('myg-pane-in');void p.offsetWidth;p.classList.add('myg-pane-in');
+    setTimeout(function(){p.classList.remove('myg-pane-in')},360);
+    setTimeout(function(){try{wireInputs()}catch(e){}},320);
+  });
+
+  /* ---------- 17. favourite pin pop ---------- */
+  document.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==document&&!(b.classList&&(b.classList.contains('pin')||b.getAttribute&&/pin|favourite/i.test(b.getAttribute('aria-label')||''))))b=b.parentNode;
+    if(!b||b===document||!b.classList)return;
+    b.classList.remove('myg-star');void b.offsetWidth;b.classList.add('myg-star');
+  },true);
+
+  /* ---------- 19. share / review panel slides down ---------- */
+  var sh=document.getElementById('share-review'),pr=document.getElementById('patient-review');
+  [sh,pr].forEach(function(el){
+    if(!el)return;
+    new MutationObserver(function(){
+      if(el.hidden||getComputedStyle(el).display==='none')return;
+      el.classList.remove('myg-drop');void el.offsetWidth;el.classList.add('myg-drop');
+    }).observe(el,{attributes:true,attributeFilter:['hidden','style','class']});
+  });
+
+  /* ---------- 23. share the result as an image card ---------- */
+  function shareCard(){
+    var pane=document.getElementById('panes');if(!pane)return;
+    var txt=(pane.innerText||'').split('\n').filter(function(s){return s.trim()}).slice(0,12).join('\n');
+    if(!txt)return;
+    var c=document.createElement('canvas');c.width=1080;c.height=1350;
+    var g=c.getContext('2d');
+    g.fillStyle='#0d645c';g.fillRect(0,0,1080,150);
+    g.fillStyle='#fff';g.font='bold 46px system-ui,sans-serif';g.fillText('My O&G Calculators',40,95);
+    g.fillStyle='#f7f5f0';g.fillRect(0,150,1080,1200);
+    g.fillStyle='#12355B';g.font='30px system-ui,sans-serif';
+    var y=230;
+    txt.split('\n').forEach(function(line){
+      if(y>1280)return;
+      g.fillText(line.slice(0,52),50,y);y+=52;
+    });
+    g.fillStyle='#0d645c';g.fillRect(0,1280,1080,70);
+    g.fillStyle='#fff';g.font='bold 28px system-ui,sans-serif';
+    g.fillText('Dr. Mostafa ElGendy - MRCOG',40,1326);
+    var a=document.createElement('a');
+    a.href=c.toDataURL('image/png');a.download='myg-calculator-result.png';a.click();
+  }
+  function addShareBtn(){
+    if(document.getElementById('mygShareCard'))return;
+    var b=document.createElement('button');b.id='mygShareCard';b.type='button';b.textContent='Save result card';
+    b.onclick=shareCard;document.body.appendChild(b);
+  }
+  setTimeout(function(){try{addShareBtn()}catch(e){}},1500);
+})();
