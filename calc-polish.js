@@ -283,15 +283,16 @@
     var t=(p.innerText||'');
     if(t.indexOf('Shock Index')<0&&t.indexOf('shock index')<0)return;
     var v=NaN;
-    var leaves=[].slice.call(p.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/shock\s*index/i.test(e.textContent||'')});
-    for(var li=0;li<leaves.length&&isNaN(v);li++){
-      var host=leaves[li].closest?leaves[li].closest('div,li,td'):leaves[li].parentElement;
-      var mt=host?String(host.innerText||'').match(/([0-9]+(?:\.[0-9]+)?)/):null;
+    var lbls=[].slice.call(p.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/^\s*shock\s*index\s*$/i.test(e.textContent||'')});
+    for(var li=0;li<lbls.length&&isNaN(v);li++){
+      var host=lbls[li].closest?lbls[li].closest('div,li,td'):lbls[li].parentElement;
+      if(!host)continue;
+      var mt=String(host.innerText||'').match(/([0-9]+(?:\.[0-9]+)?)/);
       if(mt){var cand=parseFloat(mt[1]);if(cand>=0&&cand<=5)v=cand}
     }
     if(isNaN(v)){
-      var all=(t.match(/[0-9]+(?:\.[0-9]{1,2})?/g)||[]).map(Number).filter(function(x){return x>0&&x<=5});
-      if(all.length)v=all[0];
+      var m2=t.match(/([0-9]+(?:\.[0-9]+)?)\s*\|\s*shock\s*index/i);
+      if(m2)v=parseFloat(m2[1]);
     }
     if(isNaN(v)||v<0||v>5)return;
     var el=p.querySelector('.myg-gauge');
