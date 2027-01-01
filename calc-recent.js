@@ -9,7 +9,12 @@
     var d=e.data||{};
     if(!d||d.myg!=='res'||!d.text)return;
     var a=load();
-    if(a[0]&&a[0].text===d.text&&a[0].title===d.title)return;
+    var head=String(d.text).slice(0,120);
+    var same=-1;
+    for(var i=0;i<a.length;i++){
+      if(a[i].title===d.title&&a[i].text.slice(0,120)===head){same=i;break}
+    }
+    if(same>-1){a[same].ts=Date.now();save(a);return}
     a.unshift({hash:location.hash||'',title:(d.title||'Calculator').slice(0,80),text:String(d.text).slice(0,600),ts:Date.now()});
     save(a);render();
   });
