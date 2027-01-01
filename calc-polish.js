@@ -260,6 +260,57 @@
   /* the app already has its own Save to history in the result card, so the polish layer adds no save button */
 })();
 
+  /* ---------- 25 example button, 16 Anti-D recommendation colour ---------- */
+  function fillExample(){
+    var p=activePanel();if(!p)return;
+    var fs=[].slice.call(p.querySelectorAll('input,select')).filter(function(r){
+      return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
+    var today=new Date(),d90=new Date(today.getTime()-90*86400000);
+    var iso=d90.toISOString().slice(0,10);
+    fs.forEach(function(r){
+      var v=String(r.value||''),d=String(r.defaultValue||'');
+      if(v&&v!==d)return;
+      if(r.tagName==='SELECT'){
+        var opt=[].slice.call(r.options).filter(function(o){return o.value})[0];
+        if(opt){r.value=opt.value;r.dispatchEvent(new Event('change',{bubbles:true}))}
+        return;
+      }
+      if(r.type==='date'||r.type==='datetime-local'){
+        r.value=r.type==='date'?iso:iso+'T09:00';
+      }else if(r.type==='number'){
+        var mn=parseFloat(r.min),mx=parseFloat(r.max);
+        r.value=String(isNaN(mn)?(isNaN(mx)?28:Math.round(mx/2)):Math.min(mx||mn+5,mn+2));
+      }
+      r.dispatchEvent(new Event('input',{bubbles:true}));
+      r.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    var calc=[].slice.call(p.querySelectorAll('button')).filter(function(b){return /calculate|compute/i.test(b.textContent)})[0];
+    if(calc)calc.click();
+  }
+  function addExampleButton(){
+    var p=activePanel();if(!p)return;
+    if(p.querySelector('.myg-example'))return;
+    var calc=[].slice.call(p.querySelectorAll('button')).filter(function(b){return /calculate|compute/i.test(b.textContent)&&b.offsetParent})[0];
+    if(!calc||!calc.parentNode)return;
+    var b=document.createElement('button');b.type='button';b.className='myg-example';b.textContent='Example';
+    b.onclick=function(e){e.preventDefault();try{fillExample()}catch(x){}};
+    calc.parentNode.insertBefore(b,calc.nextSibling);
+  }
+  function colourAntiD(){
+    var p=activePanel();if(!p)return;
+    if(!/anti-d|anti d|rh/i.test(p.innerText.slice(0,600)))return;
+    var blocks=p.querySelectorAll('section,div');
+    for(var i=0;i<blocks.length;i++){
+      var el=blocks[i];
+      if(el.children.length>3)continue;
+      var t=(el.innerText||'').toLowerCase();
+      if(t.length<40||t.length>400)continue;
+      if(t.indexOf('routine')>-1&&t.indexOf('anti-d')>-1){el.classList.add('myg-antid-routine');el.classList.remove('myg-antid-event')}
+      else if((t.indexOf('after')>-1||t.indexOf('event')>-1)&&t.indexOf('anti-d')>-1){el.classList.add('myg-antid-event');el.classList.remove('myg-antid-routine')}
+    }
+  }
+  setInterval(function(){try{addExampleButton();colourAntiD()}catch(e){}},900);
+
   /* ---------- 14 pregnancy progress bar, 21 steps feel ---------- */
   function activePanel(){
     var ps=[].slice.call(document.querySelectorAll('.panel,.calc-panel'));
