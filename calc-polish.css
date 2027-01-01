@@ -113,3 +113,6 @@ button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 
 .myg-cmp small{color:#5b6b6a;font-size:11px}
 .myg-cmp p{margin:6px 0 0;font-size:12px;line-height:1.45;white-space:pre-wrap}
 @media (max-width:520px){.myg-cmp{grid-template-columns:1fr}}
+
+/* ---------- 19. the patient explain sheet drops in when it opens ---------- */
+#patient-review[open],#share-review[open]{animation:cp-drop 380ms var(--cpe) both}
