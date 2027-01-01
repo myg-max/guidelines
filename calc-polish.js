@@ -283,15 +283,16 @@
     var t=(p.innerText||'');
     if(t.indexOf('Shock Index')<0&&t.indexOf('shock index')<0)return;
     var v=NaN;
-    var lbls=[].slice.call(p.querySelectorAll('*')).filter(function(e){return e.children.length===0&&/^\s*shock\s*index\s*$/i.test(e.textContent||'')});
-    for(var li=0;li<lbls.length&&isNaN(v);li++){
-      var host=lbls[li].closest?lbls[li].closest('div,li,td'):lbls[li].parentElement;
-      if(!host)continue;
-      var mt=String(host.innerText||'').match(/([0-9]+(?:\.[0-9]+)?)/);
-      if(mt){var cand=parseFloat(mt[1]);if(cand>=0&&cand<=5)v=cand}
+    var tiles=[].slice.call(p.querySelectorAll('.idx,[class*=idx]'));
+    for(var ti=0;ti<tiles.length&&isNaN(v);ti++){
+      var tt=String(tiles[ti].innerText||'');
+      if(/shock\s*index/i.test(tt)){
+        var mt=tt.match(/([0-9]+(?:\.[0-9]+)?)/);
+        if(mt){var cand=parseFloat(mt[1]);if(cand>=0&&cand<=5)v=cand}
+      }
     }
     if(isNaN(v)){
-      var m2=t.match(/([0-9]+(?:\.[0-9]+)?)\s*\|\s*shock\s*index/i);
+      var m2=t.match(/([0-9]+(?:\.[0-9]+)?)[^0-9]{0,6}shock\s*index/i);
       if(m2)v=parseFloat(m2[1]);
     }
     if(isNaN(v)||v<0||v>5)return;
