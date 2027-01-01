@@ -41,7 +41,7 @@ function trapsHtml(){
 function galleryHtml(){
  return '<div class="esc-cardnav"><button type="button" data-lap-card-step="-1" aria-label="Previous card" disabled>\u2039</button><b data-lap-card-counter aria-live="polite">1 / '+D.cards.length+'</b><button type="button" data-lap-card-step="1" aria-label="Next card">\u203a</button></div>'+
   '<button type="button" class="esc-image" data-lap-view="card"><img data-lap-card alt=""></button><p class="esc-note" data-lap-card-cap></p><p class="esc-note">Tap the card to open full size.</p>'+
-  '<div class="esc-sources">'+link(D.pdf,'Full series PDF (view only)')+'</div>';
+  '';
 }
 function row(i,snippet){
  var ctr=IDS.map(function(id,n){return '<button type="button" data-lap-open="'+id+'" aria-expanded="false" aria-controls="lap-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+ICONS[n]+'"/></svg><span>'+NAMES[n]+'</span></button>'}).join('');
