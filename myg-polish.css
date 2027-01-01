@@ -107,9 +107,9 @@ body.myg-scrolled header::after{opacity:1}
 @keyframes myg-fall{0%{opacity:0;transform:translateY(-10px) rotate(0)}12%{opacity:1}
   100%{opacity:0;transform:translateY(78vh) rotate(var(--rot,320deg))}}
 /* ---------- 12. read tick ---------- */
-.myg-read .t::after{content:'\2713';display:inline-block;margin-left:7px;font-size:11px;font-weight:700;color:#1F8A5B;
-  background:#E2F4EB;border-radius:50%;width:16px;height:16px;line-height:16px;text-align:center;vertical-align:1px;
-  animation:myg-tick 420ms var(--myg-e-spring)}
+.myg-read .t::after{content:'\2713';display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;
+  background:#1F8A5B;border-radius:50%;width:19px;height:19px;line-height:19px;text-align:center;vertical-align:-2px;
+  box-shadow:0 1px 4px rgba(31,138,91,.45);animation:myg-tick 420ms var(--myg-e-spring)}
 @keyframes myg-tick{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
 
 /* ---------- 17. buttons press down like physical buttons ---------- */
@@ -174,13 +174,18 @@ body.myg-deal #list>.card{animation:myg-deal 340ms var(--myg-e-out) backwards;an
 /* ---------- 28. soft glow on card borders ---------- */
 .card a.r{position:relative}
 .card a.r::after{content:'';position:absolute;inset:0;border-radius:13px;pointer-events:none;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.75);opacity:.9;transition:box-shadow 200ms}
-.card a.r:active::after{box-shadow:inset 0 0 0 2px rgba(242,176,30,.55),inset 0 0 14px rgba(242,176,30,.22)}
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),inset 0 1.5px 0 rgba(255,255,255,.95),0 1px 2px rgba(18,53,91,.06);
+  opacity:1;transition:box-shadow 200ms}
+.card a.r:active::after{box-shadow:inset 0 0 0 2.5px rgba(242,176,30,.85),inset 0 0 22px rgba(242,176,30,.35),0 0 14px rgba(242,176,30,.4)}
 /* ---------- 30. favourites drag reorder ---------- */
 #list>.card.myg-drag{position:relative;z-index:20;transform:scale(1.02);box-shadow:0 12px 26px rgba(18,53,91,.28);
   transition:none;touch-action:none}
 #list>.card.myg-shift{transition:transform 160ms var(--myg-e-out)}
 body.myg-dragging{cursor:grabbing}
+
+/* ---------- 31. one press behaviour for every control ---------- */
+button,a,summary,[role="button"]{transition:transform 90ms var(--myg-e-out),filter 90ms linear}
+.myg-press{transform:translateY(3px) scale(.965)!important;filter:brightness(.96)!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }

@@ -197,7 +197,8 @@
     if(!p)return;
     var r=p.getBoundingClientRect();
     if(r.height<200)return;
-    if(r.bottom>window.innerHeight-6)return;   /* the end of the panel must be on screen */
+    var scrolledThrough=(-r.top)>=(r.height*0.95);
+    if(r.bottom>window.innerHeight-6&&!scrolledThrough)return;
     var card=p.closest('.card');if(!card)return;
     var k=cardKey(card);if(!k)return;
     var m=loadRead();
@@ -312,7 +313,17 @@
   var FAVORD='mygFavOrderV1';
   function favMode(){
     var f=document.getElementById('fvTab');
-    return !!(f&&(f.classList.contains('on')||f.getAttribute('aria-pressed')==='true'));
+    if(f&&(f.classList.contains('on')||f.getAttribute('aria-pressed')==='true'))return true;
+    var cards=document.querySelectorAll('#list>.card');
+    if(cards.length<2)return false;
+    var favs={};
+    try{favs=JSON.parse(localStorage.getItem('glFavV1')||'{}')||{}}catch(e){}
+    for(var i=0;i<cards.length;i++){
+      var a=cards[i].querySelector('a.r');
+      if(!a)return false;
+      if(!favs[a.getAttribute('href')])return false;
+    }
+    return true;
   }
   function loadOrder(){try{return JSON.parse(localStorage.getItem(FAVORD)||'[]')||[]}catch(e){return []}}
   function saveOrder(a){try{localStorage.setItem(FAVORD,JSON.stringify(a))}catch(e){}}
@@ -427,6 +438,27 @@
     }
     return total>0&&read===total;
   }
+
+  /* ---------- one press behaviour for every control ---------- */
+  function pressEl(t){
+    while(t&&t!==document){
+      if(t.tagName==='BUTTON'||t.tagName==='A'||t.tagName==='SUMMARY')return t;
+      if(t.classList&&(t.classList.contains('btns')||t.classList.contains('card')))return t;
+      if(t.getAttribute&&t.getAttribute('role')==='button')return t;
+      t=t.parentNode;
+    }
+    return null;
+  }
+  var pressedEl=null;
+  function unpress(){if(pressedEl){pressedEl.classList.remove('myg-press');pressedEl=null}}
+  addEventListener('touchstart',function(e){
+    if(!e.touches||!e.touches.length)return;
+    var el=pressEl(e.target);
+    if(!el)return;
+    unpress();el.classList.add('myg-press');pressedEl=el;
+  },{passive:true});
+  ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){setTimeout(unpress,90)},{passive:true})});
+  addEventListener('scroll',function(){setTimeout(unpress,60)},{passive:true});
 
   /* ---------- tabs slide ---------- */
   var lastTab=0;
