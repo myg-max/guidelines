@@ -65,6 +65,6 @@
       if(rec&&rec.hash){location.hash=rec.hash;setTimeout(function(){location.reload()},120)}
     };
   }
-  render();
+  render();setInterval(render,3000);
   addEventListener('hashchange',function(){setTimeout(render,300)});
 })();
