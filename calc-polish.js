@@ -97,8 +97,8 @@
 
   /* ---------- result numbers: 1 count-up, 7 step count, 18 pop, 2 panel open ---------- */
   var lastText={};
-  function nfReady(){try{return !!(window.customElements&&customElements.get('number-flow'))}catch(e){return false}}
-  (function ensureNF(){
+  function nfReady(){return false}
+  (function ensureNF(){return;
     if(nfReady())return;
     try{
       var U='/guidelines/calc-numberflow.js?v=4';
