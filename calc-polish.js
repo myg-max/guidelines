@@ -178,19 +178,20 @@
     if(!b)return;
     var label=(b.textContent||'').toLowerCase();
     if(!/calculate|compute|add reading/.test(label))return;
-    /* if the app produces nothing, shake the panel so the tap is not a dead click */
-    var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
-    var res=d.getElementById('calc-results')||host;
-    var before=(res.innerText||'').trim();
-    setTimeout(function(){
-      try{
-        var after=(res.innerText||'').trim();
-        if(after===before){
-          host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
-          setTimeout(function(){host.classList.remove('myg-shake')},560);
-        }
-      }catch(x){}
-    },380);
+    /* shake when nothing has been entered yet: a tap that cannot do anything should say so */
+    var fields=[].slice.call(d.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
+      .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
+    var touched=false;
+    for(var i=0;i<fields.length;i++){
+      var v=String(fields[i].value||''),dv=String(fields[i].defaultValue||'');
+      if(v&&v!==dv)touched=true;
+    }
+    var host0=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
+    if(fields.length&&!touched){
+      host0.classList.remove('myg-shake');void host0.offsetWidth;host0.classList.add('myg-shake');
+      setTimeout(function(){host0.classList.remove('myg-shake')},620);
+      return;
+    }
     setTimeout(function(){
       try{
         var res2=document.getElementById('calc-results')||host;
