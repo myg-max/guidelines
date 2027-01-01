@@ -105,3 +105,11 @@ button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 
 #mygRecent .myg-recent-row span{font-weight:500;color:#5b6b6a;font-size:12px}
 #mygRecent .myg-recent-actions{display:flex;gap:8px;margin-top:10px}
 #mygRecent .myg-recent-actions button{flex:1;padding:10px;border:1px solid #0d645c;border-radius:12px;background:#fff;color:#0d645c;font:700 12px/1 system-ui,sans-serif}
+
+/* ---------- 27 compare two results side by side ---------- */
+.myg-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.myg-cmp>div{border:1px solid #dfe6e4;border-radius:12px;padding:10px;background:#fff}
+.myg-cmp h4{margin:0 0 2px;font-size:13px}
+.myg-cmp small{color:#5b6b6a;font-size:11px}
+.myg-cmp p{margin:6px 0 0;font-size:12px;line-height:1.45;white-space:pre-wrap}
+@media (max-width:520px){.myg-cmp{grid-template-columns:1fr}}
