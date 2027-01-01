@@ -251,7 +251,7 @@
     if(!b)return;
     if(b.querySelector('.myg-wave'))return;
     var s=document.createElement('span');s.className='myg-wave';
-    s.innerHTML='<i></i><i></i><i></i>';
+    s.innerHTML='<svg viewBox="0 0 44 12" aria-hidden="true">'+'<path d="M0 6 q5.5 -4.6 11 0 t11 0 t11 0 t11 0"/>'+'<path d="M0 6 q5.5 -4.6 11 0 t11 0 t11 0 t11 0" transform="translate(44 0)"/>'+'</svg>';
     b.appendChild(s);
   }
   function waveOff(){
@@ -283,7 +283,7 @@
     if(!audioPlaying)return;
     var b=playerBtn();
     if(b&&!b.querySelector('.myg-wave')){
-      var s=document.createElement('span');s.className='myg-wave';s.innerHTML='<i></i><i></i><i></i>';b.appendChild(s);
+      var s=document.createElement('span');s.className='myg-wave';s.innerHTML='<svg viewBox="0 0 44 12" aria-hidden="true">'+'<path d="M0 6 q5.5 -4.6 11 0 t11 0 t11 0 t11 0"/>'+'<path d="M0 6 q5.5 -4.6 11 0 t11 0 t11 0 t11 0" transform="translate(44 0)"/>'+'</svg>';b.appendChild(s);
     }
   }).observe(document.body,{childList:true,subtree:true});
 
