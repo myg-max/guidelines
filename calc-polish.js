@@ -86,7 +86,6 @@
     if(!m)return;
     var to=parseFloat(m[1]);
     if(isNaN(to)||Math.abs(to)>100000)return;
-    if(reduce){el.classList.add('myg-pop');return}
     var from=0,steps=16,i=0;
     el.classList.add('myg-pop');
     var iv2=setInterval(function(){
@@ -119,7 +118,7 @@
     if(!/^-?\d+$/.test(txt))return;
     if(sc.dataset.mygS===txt)return;
     sc.dataset.mygS=txt;
-    if(reduce)return;
+    
     var to=parseInt(txt,10),i=0,steps=18;
     sc.classList.remove('myg-pop');void sc.offsetWidth;sc.classList.add('myg-pop');
     var iv=setInterval(function(){
