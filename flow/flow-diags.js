@@ -63,3 +63,11 @@ window.FLOW_MANIFEST.push({"slug":"cord-prolapse-gtg50","title":"Cord prolapse: 
  var k=B[u]||(B[u]=[]);
  if(!k.some(function(x){return x.slug==="cord-prolapse-gtg50"}))k.push({slug:"cord-prolapse-gtg50",title:"Cord prolapse: from diagnosis to birth in theatre"});
 })();
+
+window.FLOW_MANIFEST.push({"slug":"twin-chorionicity-ng137","title":"Twin pregnancy: chorionicity decides","subtitle":"Chorionicity, scans and timing of birth","category":"nice","code":"NG137","guideline_title":"Twin and triplet pregnancy","app_group":"Antenatal care","source_line":"NICE NG137 (2019): chorionicity at the first-trimester scan, the contact and scan schedule, 14-day monochorionic surveillance, aspirin, and timing of birth","source_urls":["https://www.nice.org.uk/guidance/ng137/"],"cross_references":[],"keywords":["twins","chorionicity","monochorionic","NG137"],"asset_sha256":"00262908b2f98107d22336c42f87c2e617de67de8dd2b8dc78e2479b34aba181"});
+
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ var u="https://www.nice.org.uk/guidance/ng137/";
+ var k=B[u]||(B[u]=[]);
+ if(!k.some(function(x){return x.slug==="twin-chorionicity-ng137"}))k.push({slug:"twin-chorionicity-ng137",title:"Twin pregnancy: chorionicity decides"});
+})();
