@@ -52,7 +52,7 @@
     d.classList.toggle('on',!!v);
   }
   function wireInputs(){
-    var ins=document.querySelectorAll('.calc-panel input, .calc-panel select, .calc-panel textarea');
+    var ins=document.querySelectorAll('.calc-panel input, .calc-panel select, .calc-panel textarea, .panel input, .panel select, .panel textarea');
     for(var i=0;i<ins.length;i++){
       var inp=ins[i];
       if(inp.dataset.mygDot)continue;
@@ -69,7 +69,7 @@
     if(e.key!=='Enter')return;
     var t=e.target;
     if(!t||(t.tagName!=='INPUT'&&t.tagName!=='SELECT'))return;
-    var fields=[].slice.call(document.querySelectorAll('.calc-panel input:not([type=hidden]):not([disabled]), .calc-panel select:not([disabled])'))
+    var fields=[].slice.call(document.querySelectorAll('.calc-panel input:not([type=hidden]):not([disabled]), .calc-panel select:not([disabled]), .panel input:not([type=hidden]):not([disabled]), .panel select:not([disabled])'))
       .filter(function(f){return f.offsetParent!==null});
     var i=fields.indexOf(t);
     if(i<0||i===fields.length-1)return;
