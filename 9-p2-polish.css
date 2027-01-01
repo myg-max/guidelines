@@ -64,6 +64,18 @@ body.p2p #emqReviewList>*,body.p2p #reviewList>*{animation:p2pFadeUp var(--p2p-t
 body.p2p button{transition:transform 120ms var(--p2p-ease),filter 120ms var(--p2p-ease)}
 body.p2p button:active{transform:scale(.95);filter:brightness(.94)}
 
+
+/* score numbers roll into place so a change is visible even for 0 -> 1 */
+@keyframes p2pNumRoll{from{transform:translateY(.7em);opacity:0}to{transform:none;opacity:1}}
+body.p2p .p2p-roll{display:inline-block;animation:p2pNumRoll 460ms var(--p2p-ease) both}
+
+/* nav toggles: a button stays lit while the section it opened is open */
+@keyframes p2pOnPop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+body.p2p button.p2p-on{background:#1f5c45!important;color:#fff!important;border-color:#1f5c45!important;
+ box-shadow:0 0 0 2px rgba(31,92,69,.28),0 3px 12px rgba(31,92,69,.35);animation:p2pOnPop 280ms var(--p2p-ease) both}
+body.p2p button.p2p-on:hover{transform:none}
+body.p2p button.p2p-on:active{transform:scale(.95)}
+
 /* Gentler, not off: a phone with "Remove animations" still sees the change. */
 @media (prefers-reduced-motion: reduce){
  :root{--p2p-rise:12px;--p2p-t2:260ms;--p2p-t3:300ms}

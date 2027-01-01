@@ -62,6 +62,10 @@
     new MutationObserver(function(){
       if(el.textContent===last) return;
       last=el.textContent;
+      el.classList.remove('p2p-roll');
+      void el.offsetWidth;
+      el.classList.add('p2p-roll');
+      setTimeout(function(){el.classList.remove('p2p-roll')},480);
       countUp(el);
       bump(el.closest('.chip')||el.parentElement);
     }).observe(el,{childList:true,characterData:true,subtree:true});
@@ -140,5 +144,34 @@
       var el=document.getElementById(id); if(el) mo.observe(el,{childList:true,subtree:true,characterData:true});
     });
     if(stem) mo.observe(stem,{childList:true,subtree:true,characterData:true});
+
+    /* Nav sections: the button stays lit while its panel is open, and a second
+       tap on the same button closes it again. */
+    var NAV='#p2progBtn,#p2notesBtn,#p2fcBtn,#p2knBtn,#p2guBtn,#p2preBtn,#p2enBtn,#p2mmBtn,#p2taBtn,#p2dailyBtn';
+    function panelEl(){ return document.getElementById('p2panel'); }
+    function clearOn(){ [].slice.call(document.querySelectorAll('button.p2p-on')).forEach(function(b){b.classList.remove('p2p-on');b.removeAttribute('aria-expanded')}); }
+    function light(b){ clearOn(); if(!b) return; b.classList.add('p2p-on'); b.setAttribute('aria-expanded','true'); }
+    document.addEventListener('click', function(e){
+      var b=e.target && e.target.closest ? e.target.closest(NAV) : null;
+      if(!b) return;
+      var p=panelEl();
+      if(b.classList.contains('p2p-on')){          /* second tap: close it */
+        e.preventDefault(); e.stopPropagation();
+        if(p){ p.style.display='none'; }
+        clearOn();
+        return;
+      }
+      setTimeout(function(){ light(b); }, 0);
+    }, true);
+    var p0=panelEl();
+    if(p0){
+      new MutationObserver(function(){
+        if(p0.style.display==='none'||getComputedStyle(p0).display==='none') clearOn();
+      }).observe(p0,{attributes:true,attributeFilter:['style','class']});
+    }
+    document.addEventListener('click', function(e){
+      var t=e.target && e.target.closest ? e.target.closest('#p2panel button') : null;
+      if(t && /close|✕|×|إغلاق/i.test(t.textContent||'')) setTimeout(clearOn,0);
+    }, true);
   });
 })();
