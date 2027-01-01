@@ -123,14 +123,12 @@ body.myg-scrolled header::after{opacity:1}
   color:#fff;background:rgba(18,53,91,.82);border-radius:20px;padding:7px 11px;opacity:0;transform:translateY(6px);
   transition:opacity .35s ease,transform .35s ease;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #mygPv.on{opacity:1;transform:none}
-  box-shadow:0 2px 9px rgba(24,40,60,.06)}
-  padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 
 /* ---------- 13. sound waves on the Listen button while it plays ---------- */
 .myg-wave{position:relative!important;display:inline-block!important;width:22px!important;min-width:22px!important;max-width:22px!important;height:12px!important;min-height:12px!important;flex:0 0 22px!important;margin-left:7px!important;vertical-align:-2px!important;overflow:hidden!important;contain:layout size;box-sizing:content-box!important}
 .myg-wave svg{position:absolute;left:0;top:0;width:44px;height:12px;display:block;animation:myg-wave-scroll 1.7s linear infinite;will-change:transform}
 .myg-wave path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-@keyframes myg-wave-scroll{from{transform:translateX(0)}to{transform:translateX(-22px)}}}
+@keyframes myg-wave-scroll{from{transform:translateX(0)}to{transform:translateX(-22px)}}
 /* ---------- 14. tabs slide instead of cutting ---------- */
 @keyframes myg-rise-r{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
 @keyframes myg-rise-l{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
