@@ -39,48 +39,47 @@
   window.__mygSheetHTML=function(){return sheetHTML(load().slice(0,6),'Combined calculator sheet')};
   function sheet(items,title){openHTML(sheetHTML(items,title))}
   function compare(a,b){
-    var host=document.getElementById('mygRecent');
-    if(!host)return;
-    var old=host.querySelector('.myg-cmp');if(old)old.parentNode.removeChild(old);
-    var d=document.createElement('div');d.className='myg-cmp';
-    d.innerHTML='<div><h4>'+esc(a.title)+'</h4><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div>'+
-      '<div><h4>'+esc(b.title)+'</h4><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>';
-    host.appendChild(d);
-    try{d.scrollIntoView({block:'nearest'})}catch(e){}
+    var head='<title>Compare results</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:13px/1.5 system-ui,sans-serif;padding:14px;color:#0d2b28}div.col{min-width:0;margin:0 0 14px}p{white-space:pre-wrap;padding:10px;border:1px solid #dfe6e4;border-radius:10px}h2{font-size:14px;margin:0 0 2px}small{color:#5b6b6a}</style>';
+    var body=head+'<div class="col"><h2>'+esc(a.title)+'</h2><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div>'+
+      '<div class="col"><h2>'+esc(b.title)+'</h2><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>';
+    openHTML(body);
   }
-  var lastSig='';
-  function render(){
-    var a=load();
-    var sig=JSON.stringify(a.map(function(r){return r.title+'|'+r.text.slice(0,60)}));
-    if(sig===lastSig&&document.getElementById('mygRecent'))return;
-    lastSig=sig;
-    var home=document.querySelector('.tile');
-    var host=document.getElementById('mygRecent');
-    if(!home){if(host)host.style.display='none';return}
-    if(!host){
-      host=document.createElement('div');host.id='mygRecent';
-      home.parentNode.insertBefore(host,home);
-    }
-    if(!a.length){host.style.display='none';return}
-    host.style.display='block';
-    var rows=a.slice(0,5).map(function(r,i){
-      return '<button class="myg-recent-row" data-i="'+i+'"><b>'+esc(r.title)+'</b><span>'+new Date(r.ts).toLocaleTimeString()+'</span></button>';
-    }).join('');
-    host.innerHTML='<h3>Recent calculations</h3><div class="myg-recent-list">'+rows+'</div>'+
-      '<div class="myg-recent-actions"><button data-act="compare">Compare last two</button><button data-act="sheet">Print sheet</button></div>';
-    host.onclick=function(e){
-      var b=e.target.closest('button');if(!b)return;
-      if(b.dataset.act==='compare'){
-        var same=a.filter(function(r){return r.title===a[0].title}).slice(0,2);
-        if(same.length<2){same=a.slice(0,2)}
-        if(same.length<2)return;
-        compare(same[0],same[1]);return;
-      }
-      if(b.dataset.act==='sheet'){sheet(a.slice(0,6),'Combined calculator sheet');return}
-      var rec=a[parseInt(b.dataset.i,10)];
-      if(rec&&rec.hash){location.hash=rec.hash;setTimeout(function(){location.reload()},120)}
-    };
+  /* no history strip: compare and print live in the calculator's own header */
+  function mountActions(){
+    try{
+      if(!document.querySelector("iframe"))return;
+      var back=document.querySelector("a.back");
+      if(!back||!back.parentNode)return;
+      if(document.getElementById("mygCalcActions"))return;
+      var d=document.createElement("div");
+      d.id="mygCalcActions";
+      d.style.cssText="display:flex;gap:8px;margin:8px 0 2px;flex-wrap:wrap";
+      var mk=function(label,act){
+        var b=document.createElement("button");
+        b.type="button";b.textContent=label;b.dataset.act=act;
+        b.style.cssText="flex:0 0 auto;padding:8px 12px;border:1px solid #0d645c;border-radius:999px;background:#fff;color:#0d645c;font:700 12px/1 system-ui,sans-serif";
+        return b;
+      };
+      d.appendChild(mk("Compare last two","compare"));
+      d.appendChild(mk("Print sheet","sheet"));
+      d.onclick=function(e){
+        var b=e.target.closest("button");if(!b)return;
+        var a=load();
+        if(b.dataset.act==="compare"){
+          if(a.length<2){b.textContent="Need two results";setTimeout(function(){b.textContent="Compare last two"},1600);return}
+          var same=a.filter(function(r){return r.title===a[0].title}).slice(0,2);
+          if(same.length<2)same=a.slice(0,2);
+          compare(same[0],same[1]);return;
+        }
+        if(b.dataset.act==="sheet"){
+          if(!a.length){b.textContent="No results yet";setTimeout(function(){b.textContent="Print sheet"},1600);return}
+          sheet(a.slice(0,6),"Combined calculator sheet");
+        }
+      };
+      back.parentNode.insertBefore(d,back.nextSibling);
+    }catch(e){}
   }
-  render();setInterval(render,3000);
-  addEventListener('hashchange',function(){setTimeout(render,300)});
+  setInterval(mountActions,900);
+  addEventListener("hashchange",function(){setTimeout(mountActions,300)});
+  mountActions();
 })();
