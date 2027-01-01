@@ -28,8 +28,12 @@
     w.document.write('<title>Compare results</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:13px/1.5 system-ui,sans-serif;padding:14px;color:#0d2b28;display:flex;gap:12px}div{flex:1;min-width:0}p{white-space:pre-wrap;padding:10px;border:1px solid #dfe6e4;border-radius:10px}h2{font-size:14px}</style><div><h2>'+esc(a.title)+'</h2><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div><div><h2>'+esc(b.title)+'</h2><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>');
     w.document.close();
   }
+  var lastSig='';
   function render(){
     var a=load();
+    var sig=JSON.stringify(a.map(function(r){return r.title+r.ts}));
+    if(sig===lastSig&&document.getElementById('mygRecent'))return;
+    lastSig=sig;
     var home=document.querySelector('.tile');
     var host=document.getElementById('mygRecent');
     if(!home){if(host)host.style.display='none';return}
