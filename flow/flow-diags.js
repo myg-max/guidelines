@@ -91,10 +91,19 @@ window.FLOW_MANIFEST.push({"slug":"hmb-hysteroscopy-ng88","title":"Heavy menstru
  add("https://www.nice.org.uk/guidance/ng88/","hmb-hysteroscopy-ng88","Heavy menstrual bleeding: when to use hysteroscopy first");
 })();
 
-window.FLOW_MANIFEST.push({"slug":"noonan-chart-fetalmed","title":"Noonan syndrome: what to look for on prenatal ultrasound","subtitle":"The prenatal ultrasound findings","category":"fetal","code":"Fetal","guideline_title":"Fetal medicine","app_group":"Fetal medicine","source_line":"Original teaching chart, published on the MRCOG Tools Facebook page","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["Noonan syndrome","prenatal ultrasound","fetal medicine"],"asset_sha256":"ecc82a7c5b2fd17523b9b2a6a3faf8f2f01d50f427dafd0716f1043ce1494a2c"});
+window.FLOW_MANIFEST.push({"slug":"noonan-chart-fetalmed","title":"Noonan syndrome: what to look for on prenatal ultrasound","subtitle":"The prenatal ultrasound findings","category":"fetal","code":"Fetal","guideline_title":"Fetal medicine","app_group":"Fetal medicine","source_line":"Original teaching chart, published on the MRCOG Tools Facebook page","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["Noonan syndrome","prenatal ultrasound","fetal medicine"],"asset_sha256":"c91a7484f67e5e92762bb3bd60b199947cd1fded28e2d5f287cb0352e0ff6eea"});
 
 (function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
  var u="https://www.facebook.com/1587736961080629";
  var k=B[u]||(B[u]=[]);
  if(!k.some(function(x){return x.slug==="noonan-chart-fetalmed"}))k.push({slug:"noonan-chart-fetalmed",title:"Noonan syndrome: what to look for on prenatal ultrasound"});
+})();
+
+window.FLOW_MANIFEST.push({"slug":"ca125-five-thresholds-ng12","title":"CA125: one test, five thresholds","subtitle":"NICE sets the threshold by age","category":"nice","code":"NG12","guideline_title":"Suspected cancer: recognition and referral","app_group":"Gynaecological oncology","source_line":"NICE NG12, updated April 2026","source_urls":["https://www.nice.org.uk/guidance/ng12/"],"cross_references":[],"keywords":["CA125","ovarian cancer","NG12"],"asset_sha256":"333f64a803a2ed8671043ec1ede32d82ef44f5f9f60b0113e39d5db6a2595d25"});
+window.FLOW_MANIFEST.push({"slug":"fetal-monitoring-by-stage-ng229","title":"Fetal monitoring in labour: by stage","subtitle":"The monitoring table, one page","category":"nice","code":"NG229","guideline_title":"Fetal monitoring in labour","app_group":"Labour and birth","source_line":"NICE NG229, with NG235","source_urls":["https://www.nice.org.uk/guidance/ng229/"],"cross_references":[],"keywords":["fetal monitoring","cardiotocograph","NG229"],"asset_sha256":"0181b87be8eaedb280bd71378e4278a8a67183c1b8deaa7b409c6f611e106fb4"});
+
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ function add(u,slug,title){var k=B[u]||(B[u]=[]);if(!k.some(function(x){return x.slug===slug}))k.push({slug:slug,title:title});}
+ add("https://www.nice.org.uk/guidance/ng12/","ca125-five-thresholds-ng12","CA125: one test, five thresholds");
+ add("https://www.nice.org.uk/guidance/ng229/","fetal-monitoring-by-stage-ng229","Fetal monitoring in labour: by stage");
 })();
