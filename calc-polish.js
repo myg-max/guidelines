@@ -148,18 +148,20 @@
     var first=sc.firstChild; if(!first||first.nodeType!==3) return;
     var to=parseInt(txt,10); if(isNaN(to)) return;
     var from=(sc.__mygVal===undefined?0:sc.__mygVal);
+    if(from===to){ mygWrite(sc,first,to); sc.__mygT=String(to); return; }
     clearInterval(sc.__mygIv);
     sc.__mygT=txt; sc.__mygVal=from;
     mygWrite(sc,first,from);
     sc.classList.remove('myg-pop');void sc.offsetWidth;sc.classList.add('myg-pop');
-    var steps=20,i=0;
+    var delta=Math.abs(to-from), step=(to>from?1:-1);
+    var gap=Math.round(1400/Math.max(delta,1)); gap=Math.max(70,Math.min(160,gap));
+    var i=0;
     sc.__mygIv=setInterval(function(){
       i++;
-      var p=i/steps,e=1-Math.pow(1-p,3);
-      var v=Math.round(from+(to-from)*e);
+      var v=(i>=delta?to:from+step*i);
       mygWrite(sc,first,v);
-      if(i>=steps){clearInterval(sc.__mygIv);mygWrite(sc,first,to);sc.__mygVal=to;sc.__mygT=String(to);}
-    },45);
+      if(i>=delta){clearInterval(sc.__mygIv);sc.__mygVal=to;sc.__mygT=String(to);}
+    },gap);
   }
   function mygScoreWatch(){
     var sc=document.getElementById('sc');
