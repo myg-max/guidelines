@@ -96,9 +96,10 @@ body.myg-scrolled header::after{opacity:1}
   transition:opacity var(--myg-t2) linear,transform var(--myg-t2) var(--myg-e-out)}
 #mygTop.on{opacity:1;transform:none;pointer-events:auto}
 /* ---------- 10. revision card flips in ---------- */
-#rcov{perspective:1100px}
-#rcov .rcc{transform-origin:50% 50%;animation:myg-flip 460ms var(--myg-e-out)}
-@keyframes myg-flip{0%{transform:rotateY(-72deg) scale(.94);opacity:.25}60%{opacity:1}100%{transform:none;opacity:1}}
+#rcov{perspective:1200px}
+#rcov .rcc{transform-origin:0% 50%;animation:myg-flip 620ms var(--myg-e-out)}
+#rcov .rcc.myg-flip{animation:myg-flip 620ms var(--myg-e-out)}
+@keyframes myg-flip{0%{transform:perspective(900px) rotateY(-88deg) scale(.9);opacity:.1}55%{opacity:1}100%{transform:none;opacity:1}}
 /* ---------- 11. confetti ---------- */
 .myg-confetti{position:fixed;inset:0;pointer-events:none;z-index:8500;overflow:hidden}
 .myg-confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;opacity:0;
@@ -162,7 +163,7 @@ body.myg-deal #list>.card{animation:myg-deal 340ms var(--myg-e-out) backwards;an
 @keyframes myg-glow{0%,100%{box-shadow:0 0 0 rgba(242,176,30,0)}50%{box-shadow:0 0 16px rgba(242,176,30,.75),0 0 3px rgba(242,176,30,.9)}}
 /* ---------- 26. recently opened slides in ---------- */
 @keyframes myg-fromright{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
-#recentPanel,.recent-panel,[id^="recent"]{animation:myg-fromright 420ms var(--myg-e-out) backwards}
+#hvRecentPanel.open,.recent-panel.open,[id^="recent"][class*="open"]{animation:myg-fromright 420ms var(--myg-e-out) backwards}
 /* ---------- 27. pull to refresh ---------- */
 #mygPull{position:fixed;left:50%;top:6px;transform:translate(-50%,-46px);z-index:9997;width:34px;height:34px;border-radius:50%;
   background:rgba(18,53,91,.9);color:#fff;font-size:15px;line-height:34px;text-align:center;pointer-events:none;

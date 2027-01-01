@@ -34,6 +34,17 @@
     if(started)return;started=true;
     document.body.classList.add('myg-in');
     stamp();markRead();
+    try{
+      var tries=0;
+      (function glow(){
+        var cand=document.querySelectorAll('#hvG60Panel button,button.hv-b,button,a');
+        for(var i=0;i<cand.length;i++){
+          var tx=(cand[i].textContent||'').toLowerCase();
+          if(tx.indexOf('g60')>=0){cand[i].classList.add('myg-glow');return}
+        }
+        if(++tries<6)setTimeout(glow,600);
+      })();
+    }catch(e){}
   }
   var waited=0,iv=setInterval(function(){
     waited+=120;
@@ -127,7 +138,7 @@
   var sk=document.createElement('div');sk.id='mygSk';
   sk.innerHTML='<div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div>';
   document.body.appendChild(sk);
-  var skTimer=null,guard=false,skShownAt=0;
+  var skTimer=null,guard=false,skShownAt=0,pendingSearch=false;
   function showSk(ms){
     var list=document.getElementById('list');if(!list)return;
     var r=list.getBoundingClientRect();
@@ -144,6 +155,7 @@
     if(guard||!e.target||e.target.id!=='q')return;
     e.stopPropagation();
     var q=e.target;
+    pendingSearch=true;
     showSk();
     clearTimeout(skTimer);
     skTimer=setTimeout(function(){
@@ -198,6 +210,17 @@
   setInterval(function(){try{checkRead()}catch(e){}},700);
   document.addEventListener('toggle',function(){setTimeout(function(){try{checkRead()}catch(e){}},500)},true);
 
+  /* ---------- revision card flip, re-triggered when the overlay opens ---------- */
+  new MutationObserver(function(){
+    var ov=document.getElementById('rcov');
+    if(!ov)return;
+    var c=ov.querySelector('.rcc');
+    if(!c||c.dataset.mygFlip)return;
+    c.dataset.mygFlip='1';
+    c.style.animation='none';void c.offsetWidth;c.style.animation='';
+    c.classList.remove('myg-flip');void c.offsetWidth;c.classList.add('myg-flip');
+  }).observe(document.body,{childList:true,subtree:true});
+
   /* ---------- Listen sound waves ---------- */
   function waveOn(){
     var b=document.querySelector('#rcov .rcplay');
@@ -211,15 +234,31 @@
     var w=document.querySelectorAll('#rcov .rcplay .myg-wave');
     for(var i=0;i<w.length;i++)w[i].remove();
   }
+  var audioPlaying=false;
+  try{
+    var MP=HTMLMediaElement.prototype,origPlay=MP.play,origPause=MP.pause;
+    MP.play=function(){
+      var el=this;
+      try{
+        document.dispatchEvent(new CustomEvent('mygplay'));
+        el.addEventListener('ended',function(){document.dispatchEvent(new CustomEvent('mygpause'))},{once:true});
+      }catch(e){}
+      return origPlay.apply(this,arguments);
+    };
+    MP.pause=function(){
+      try{document.dispatchEvent(new CustomEvent('mygpause'))}catch(e){}
+      return origPause.apply(this,arguments);
+    };
+  }catch(e){}
   ['play','playing'].forEach(function(ev){document.addEventListener(ev,waveOn,true)});
   ['pause','ended'].forEach(function(ev){document.addEventListener(ev,waveOff,true)});
-  /* the button text is rewritten when playback starts, so put the bars back */
-  var rcOv=document.getElementById('rcov');
+  document.addEventListener('mygplay',function(){audioPlaying=true;waveOn();setTimeout(waveOn,120);setTimeout(waveOn,400)});
+  document.addEventListener('mygpause',function(){audioPlaying=false;waveOff()});
+  /* the button label is rewritten when playback starts, so put the bars back */
   new MutationObserver(function(){
+    if(!audioPlaying)return;
     var b=document.querySelector('#rcov .rcplay');
-    if(!b)return;
-    var a=document.querySelector('audio');
-    if(a&&!a.paused&&!b.querySelector('.myg-wave')){
+    if(b&&!b.querySelector('.myg-wave')){
       var s=document.createElement('span');s.className='myg-wave';s.innerHTML='<i></i><i></i><i></i>';b.appendChild(s);
     }
   }).observe(document.body,{childList:true,subtree:true});
@@ -239,7 +278,9 @@
   /* ---------- search results deal in one after another ---------- */
   function dealIn(){
     var q=document.getElementById('q');
-    if(!q||!q.value.trim())return;
+    var searching=pendingSearch||(q&&q.value&&q.value.trim());
+    pendingSearch=false;
+    if(!searching)return;
     document.body.classList.add('myg-deal');
     clearTimeout(window.__mygDealT);
     window.__mygDealT=setTimeout(function(){document.body.classList.remove('myg-deal')},1400);
