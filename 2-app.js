@@ -5,7 +5,7 @@ try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&s
 var TABS=[["gtg","Green-top"],["nice","NICE"],["cosrh","CoSRH"],["bashh","BASHH"],["consent","Consent"],["tog","TOG"],["sip","SIPs"],["pil","Leaflets"]];
 if(window.ESC25)TABS.splice(2,0,["esc","ESC"]);else if(tab==="esc")tab="gtg";
 if(window.HYST||window.LAP)TABS.splice(3,0,["hys","Laparoscopy and Hysteroscopy"]);else if(tab==="hys")tab="gtg";
-if(window.FETAL)TABS.splice(4,0,["fetal","Fetal medicine"]);else if(tab==="fetal")tab="gtg";
+if((D&&D.fetal)||(window.DATA&&window.DATA.fetal))TABS.splice(4,0,["fetal","Fetal medicine"]);else if(tab==="fetal")tab="gtg";
 var SM=window.SUMS||{};
 /* Standalone TOG fetal medicine recap, My Guidelines only. */
 var FMTOG={url:"https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/tog.70059",title:"Spotlight on fetal medicine",panel:"<ul class=\"fm-teaching\" data-u=\"https://obgyn.onlinelibrary.wiley.com/doi/full/10.1111/tog.70059\"><li><span class=\"hd\">AI SUPPORTS THE SCAN:</span> Check the views yourself. A flag is not a diagnosis.</li><li><span class=\"hd\">GROWTH IS A TRAJECTORY:</span> Read centiles with interval growth, Doppler and maternal risk.</li><li><span class=\"hd\">SCREENING IS NOT DIAGNOSIS:</span> Confirm high-risk cfDNA results. Consider rapid exome with genetics for selected anomalies.</li><li><span class=\"hd\">ASK WHAT MRI WILL ANSWER:</span> Use expert neurosonography first for suspected brain anomalies.</li><li><span class=\"hd\">REFER EARLY WHEN TIMING MATTERS:</span> Primary early CMV, TTTS and selected structural anomalies need specialist review. Fetal treatment has trade-offs.</li></ul>"};
