@@ -1,0 +1,59 @@
+/* Part 2 question bank - motion layer (preview)
+   Subtle entrance, stagger and state animation, matching the calculators' polish.
+   Everything is disabled under prefers-reduced-motion. */
+:root{--p2p-ease:cubic-bezier(.22,.61,.36,1);--p2p-fast:180ms;--p2p-mid:340ms;--p2p-slow:520ms}
+
+@keyframes p2pFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes p2pFade{from{opacity:0}to{opacity:1}}
+@keyframes p2pPop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.01)}100%{transform:scale(1);opacity:1}}
+@keyframes p2pSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* page entrance */
+body.p2p .scorebar,body.p2p #emqSection>.qnum,body.p2p .progress,body.p2p .controls{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
+body.p2p .scorebar{animation-delay:40ms}
+body.p2p #emqSection>.qnum{animation-delay:90ms}
+body.p2p .progress{animation-delay:130ms}
+body.p2p .controls{animation-delay:170ms}
+
+/* theme grid */
+body.p2p #emqGrid>*,body.p2p .grid>*{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*32ms)}
+body.p2p .emq-panel,body.p2p #emqGrid button,body.p2p .grid button{transition:transform var(--p2p-fast) var(--p2p-ease),box-shadow var(--p2p-fast) var(--p2p-ease)}
+body.p2p #emqGrid button:hover,body.p2p .grid button:hover{transform:translateY(-2px)}
+body.p2p #emqGrid button:active,body.p2p .grid button:active{transform:translateY(0) scale(.985)}
+
+/* the question card */
+body.p2p .card{transition:box-shadow var(--p2p-mid) var(--p2p-ease)}
+body.p2p .card.p2p-swap{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
+body.p2p .stem{animation:p2pFade var(--p2p-mid) var(--p2p-ease) both}
+
+/* answer options stagger in, then respond to state */
+body.p2p .opts>*{animation:p2pSlideIn var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*45ms);
+ transition:transform var(--p2p-fast) var(--p2p-ease),background-color var(--p2p-fast) linear,box-shadow var(--p2p-fast) var(--p2p-ease),border-color var(--p2p-fast) linear}
+body.p2p .opts>*:hover{transform:translateX(2px)}
+body.p2p .opts>*:active{transform:scale(.995)}
+body.p2p .opts>*.correct,body.p2p .opts>*.right{animation:p2pPop var(--p2p-mid) var(--p2p-ease) both}
+body.p2p .opts>*.wrong,body.p2p .opts>*.incorrect{animation:p2pShake var(--p2p-mid) var(--p2p-ease) both}
+@keyframes p2pShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+
+/* feedback panel */
+body.p2p #emqFeedback:not(.hidden){animation:p2pSlideIn var(--p2p-mid) var(--p2p-ease) both}
+
+/* progress bar */
+body.p2p .progress i{transition:width var(--p2p-slow) var(--p2p-ease)}
+
+/* score chips */
+body.p2p .scorebar .chip{transition:transform var(--p2p-fast) var(--p2p-ease)}
+body.p2p .scorebar .chip.p2p-bump{transform:translateY(-3px)}
+
+/* results */
+body.p2p #emqResults:not(.hidden){animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
+body.p2p .bigscore{animation:p2pPop var(--p2p-mid) var(--p2p-ease) both}
+body.p2p #emqReviewList>*{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*40ms)}
+
+/* buttons: press feedback everywhere on this page */
+body.p2p button{transition:transform var(--p2p-fast) var(--p2p-ease),filter var(--p2p-fast) var(--p2p-ease)}
+body.p2p button:active{transform:scale(.98)}
+
+@media (prefers-reduced-motion: reduce){
+ body.p2p *,body.p2p *::before,body.p2p *::after{animation:none!important;transition:none!important}
+}
