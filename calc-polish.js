@@ -97,12 +97,26 @@
 
   /* ---------- result numbers: 1 count-up, 7 step count, 18 pop, 2 panel open ---------- */
   var lastText={};
+  function nfReady(){try{return !!(window.customElements&&customElements.get('number-flow'))}catch(e){return false}}
+  function nfFor(el){
+    if(!nfReady())return null;
+    if(el.__mygNF)return el.__mygNF;
+    var nf=document.createElement('number-flow');
+    nf.style.font='inherit';nf.style.color='inherit';nf.style.letterSpacing='inherit';
+    el.textContent='';
+    el.appendChild(nf);
+    el.__mygNF=nf;
+    return nf;
+  }
   function animateNumber(el){
     var txt=el.textContent||'';
     var m=txt.match(/^\s*(-?\d+(?:\.\d+)?)\s*$/);
-    if(!m)return;
-    var to=parseFloat(m[1]);
-    if(isNaN(to)||Math.abs(to)>100000)return;
+    if(!m&&!el.__mygNF)return;
+    var to=m?parseFloat(m[1]):NaN;
+    if(m&&(isNaN(to)||Math.abs(to)>100000))return;
+    var nf=nfFor(el);
+    if(nf){ if(m){try{nf.update(to)}catch(e){}}
+      el.classList.remove('myg-pop');void el.offsetWidth;el.classList.add('myg-pop');return }
     el.classList.add('myg-pop');
     /* digit by digit: reveal the number one digit at a time */
     var digits=m[1].replace(/[^0-9]/g,'');
@@ -139,6 +153,11 @@
     
     var to=parseInt(txt,10),i=0,steps=18;
     sc.classList.remove('myg-pop');void sc.offsetWidth;sc.classList.add('myg-pop');
+    if(nfReady()){
+      var nf=sc.querySelector('number-flow');
+      if(!nf){nf=document.createElement('number-flow');nf.style.font='inherit';nf.style.color='inherit';first.nodeValue='';sc.insertBefore(nf,sc.firstChild)}
+      try{nf.update(to);return}catch(e){}
+    }
     var iv=setInterval(function(){
       i++;
       var p=i/steps,e=1-Math.pow(1-p,3);
