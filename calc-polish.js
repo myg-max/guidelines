@@ -127,7 +127,7 @@
     for(var i=0;i<els.length;i++){
       var t=(els[i].textContent||'').trim().toUpperCase();
       if(els[i].children.length)continue;
-      if(/^(HIGH|MODERATE|INTERMEDIATE|LOW)\s*RISK/.test(t)&&!els[i].classList.contains('myg-badge'))els[i].classList.add('myg-badge');
+      if(/^(HIGH|HIGHER|MODERATE|INTERMEDIATE|LOW|LOWER)\s*RISK/.test(t)&&!els[i].classList.contains('myg-badge'))els[i].classList.add('myg-badge');
     }
   }
   setInterval(function(){try{pulseBadges()}catch(e){}},1500);
