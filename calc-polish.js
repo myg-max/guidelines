@@ -130,6 +130,7 @@
     },28);
   }
   setInterval(function(){try{animateScore()}catch(e){}},700);
+  setInterval(function(){try{scanResults(document.querySelector('.calc-wrap')||document.body)}catch(e){}},800);
 
   function wire(){
     wireInputs();
@@ -180,8 +181,8 @@
     var label=(b.textContent||'').toLowerCase();
     if(!/calculate|compute|add reading/.test(label))return;
     window.__mygCalcClicks=(window.__mygCalcClicks||0)+1;
-    var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
-    var fields=[].slice.call(document.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
+    var host=(b.closest&&b.closest('.calc-wrap,.panel,.calc-panel,.card'))||document.querySelector('.calc-wrap')||document.body;
+    var fields=[].slice.call(document.querySelectorAll('.calc-wrap input,.calc-wrap select,.panel input,.panel select,.calc-panel input,.calc-panel select'))
       .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
     var touched=false;
     for(var i=0;i<fields.length;i++){
@@ -196,9 +197,9 @@
     }
     setTimeout(function(){
       try{
-        var res=document.getElementById('calc-results')||host;
+        var res=document.getElementById('calc-results')||document.getElementById('res')||document.getElementById('resultCard')||host;
         res.classList.remove('myg-res-open');void res.offsetWidth;res.classList.add('myg-res-open');
-        var nodes=document.querySelectorAll('.panel p, .calc-panel p, .panel li, .calc-panel li');
+        var nodes=document.querySelectorAll('#res p, #res li, #resultCard p, #resultCard li, .calc-wrap p, .calc-wrap li');
         for(var j=0,n=0;j<nodes.length&&n<8;j++){
           var el=nodes[j];
           if(el.offsetParent===null)continue;
@@ -209,6 +210,7 @@
   },true);
 
   /* ---------- 13. calculator switch slides ---------- */
+  (function(){try{document.body.classList.add('myg-pane-in');setTimeout(function(){document.body.classList.remove('myg-pane-in')},420)}catch(e){}})();
   addEventListener('hashchange',function(){
     var p=document.getElementById('panes');
     if(!p)return;
@@ -226,6 +228,17 @@
   },true);
 
   /* ---------- 19. share / review panel slides down ---------- */
+  function watchPanels(){
+    var cands=[].slice.call(document.querySelectorAll('[id*=share],[id*=review],[id*=explain],[id*=patient],[class*=share],[class*=review],[class*=explain],[class*=patient]'));
+    cands.forEach(function(el){
+      if(el.__mygW)return; el.__mygW=1;
+      new MutationObserver(function(){
+        if(el.hidden||getComputedStyle(el).display==='none')return;
+        el.classList.remove('myg-drop');void el.offsetWidth;el.classList.add('myg-drop');
+      }).observe(el,{attributes:true,attributeFilter:['hidden','style','class']});
+    });
+  }
+  setInterval(function(){try{watchPanels()}catch(e){}},1500);
   var sh=document.getElementById('share-review'),pr=document.getElementById('patient-review');
   [sh,pr].forEach(function(el){
     if(!el)return;
