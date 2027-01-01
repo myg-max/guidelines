@@ -36,7 +36,7 @@
   var lastSig='';
   function render(){
     var a=load();
-    var sig=JSON.stringify(a.map(function(r){return r.title+r.ts}));
+    var sig=JSON.stringify(a.map(function(r){return r.title+'|'+r.text.slice(0,60)}));
     if(sig===lastSig&&document.getElementById('mygRecent'))return;
     lastSig=sig;
     var home=document.querySelector('.tile');
@@ -65,6 +65,6 @@
       if(rec&&rec.hash){location.hash=rec.hash;setTimeout(function(){location.reload()},120)}
     };
   }
-  setInterval(render,1200);
+  render();
   addEventListener('hashchange',function(){setTimeout(render,300)});
 })();
