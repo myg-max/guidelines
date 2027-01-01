@@ -6,7 +6,7 @@ body{background:var(--cpw)}
 .tile,.calc-panel section,.calc-release-panel{border-radius:14px}
 input,select,textarea{border-radius:10px}
 /* 5. focused field glow */
-input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(13,100,92,.22),0 1px 2px rgba(0,0,0,.06);border-color:#0d645c;transition:box-shadow 160ms var(--cpe)}
+.panel input:focus,.panel select:focus,.panel textarea:focus,input:focus,select:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 3px rgba(13,100,92,.22),0 1px 2px rgba(0,0,0,.06)!important;border-color:#0d645c!important;transition:box-shadow 160ms var(--cpe)}
 /* 22. press on every control */
 button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 90ms linear}
 .myg-press{transform:translateY(3px) scale(.965)!important;filter:brightness(.96)!important}
