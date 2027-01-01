@@ -132,6 +132,18 @@ function handle(r){
  }
  showSignIn('Something went wrong. Try again.');
 }
+/* A session verified within the offline grace window: show the content at once and
+   re-check silently, so returning from an outside link (back navigation) never lands
+   on the access page. Any failure still gates through checkMe(). */
+function freshSession(){
+ try{
+  if(!tok()||!+LS.gl_okts)return false;
+  var okts=+LS.gl_okts,now=Date.now(),exp=Number(LS.gl_exp),plan=LS.gl_plan||'trial';
+  if(Number.isFinite(exp)&&exp>0&&now>=exp)return false;
+  var end=exp>0?Math.min(okts+GRACE,exp):(plan==='full'&&LS.gl_exp==='0'?okts+GRACE:0);
+  return !!(end&&now<end);
+ }catch(e){return false}
+}
 function checkMe(){
  clearTimeout(offlineTimer);
  if(!tok()){showSignIn();return}
@@ -151,6 +163,13 @@ function checkMe(){
  });
 }
 /* ---------- go ---------- */
-if(!document.body){document.addEventListener('DOMContentLoaded',function(){showChecking();checkMe()})}
-else{showChecking();checkMe()}
+function boot(){
+ if(freshSession()){unoverlay();checkMe();return}
+ showChecking();checkMe();
+}
+if(!document.body){document.addEventListener('DOMContentLoaded',boot)}else{boot()}
+if(window.addEventListener){window.addEventListener('pageshow',function(e){
+ if(!e.persisted)return;
+ if(freshSession()){unoverlay();checkMe()}
+})}
 })();
