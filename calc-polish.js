@@ -101,10 +101,19 @@
   (function ensureNF(){
     if(nfReady())return;
     try{
+      var U='/guidelines/calc-numberflow.js?v=4';
       var s=document.createElement('script');
-      s.src='/guidelines/calc-numberflow.js?v=3';
+      s.src=U;
       s.async=false;
       (document.head||document.documentElement).appendChild(s);
+      setTimeout(function(){
+        if(nfReady())return;
+        try{
+          fetch(U,{cache:'force-cache'}).then(function(r){return r.text()}).then(function(t){
+            try{(0,eval)(t)}catch(e){}
+          }).catch(function(){});
+        }catch(e){}
+      },700);
     }catch(e){}
   })();
   function nfFor(el){
