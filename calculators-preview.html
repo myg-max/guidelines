@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My O&amp;G Calculators - trial build</title><meta name="robots" content="noindex,nofollow"><meta http-equiv="cache-control" content="no-store"><p id="calc-load-status" role="status">Loading My O&amp;G Calculators…</p><script>(function(){try{var k='myg_purge_v9';if(localStorage.getItem(k)==='1')return;localStorage.setItem(k,'1');if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(n){try{caches.delete(n)}catch(e){}})})}}catch(e){}})();</script><script>(async()=>{try{
-var VER='v37',TOK=VER+'&t='+Date.now();
+var VER='v38',TOK=VER+'&t='+Date.now();
 var CSSU='/guidelines/calc-polish.css?'+TOK, JSU='/guidelines/calc-polish.js?'+TOK;
 const res=await fetch('/guidelines/1-calc-release-v2-content.html?v=9',{cache:'no-store'});
 if(!res.ok)throw Error();
 const raw=await res.text();
 if(!raw.includes('calc-secure-content'))throw Error();
 var out=raw.replaceAll('/guidelines/calculator-gate.js','/guidelines/7-calc-release-v2-gate-offline48.js').replaceAll('/guidelines/calculator-192.png','/guidelines/2-calc-release-v2-192.png').replaceAll('/guidelines/calculator-512.png','/guidelines/8-calc-release-v2-512.png').replaceAll('/guidelines/calculator.webmanifest','/guidelines/calc-release-v2-public.webmanifest').replaceAll('/guidelines/calculator-sw.js','/guidelines/calc-release-v2-worker.js');
-out='<link rel="stylesheet" href="'+CSSU+'"><scr'+'ipt src="/guidelines/calc-recent.js?v=37"><'+'/scr'+'ipt>'+out.replace('</body>','<scr'+'ipt src="'+JSU+'"><'+'/scr'+'ipt></body>');
+out='<link rel="stylesheet" href="'+CSSU+'"><scr'+'ipt src="/guidelines/calc-recent.js?v=38"><'+'/scr'+'ipt>'+out.replace('</body>','<scr'+'ipt src="'+JSU+'"><'+'/scr'+'ipt></body>');
 /* the calculators open inside sandboxed srcdoc frames, so carry the same tags into each decoded document */
 try{
   var D=TextDecoder.prototype.decode;
@@ -24,4 +24,14 @@ try{
 document.open();document.write(out);document.close();
 var sh=document.createElement('script');sh.src='/guidelines/myg-shell-rb.js?v=1';sh.dataset.name='My O&G Calculators';sh.dataset.accent='#0d645c';sh.dataset.apk='/My-OG-Calculators-2.0-a9.apk';sh.dataset.ready='#calc-secure-content';sh.dataset.hide='.myi-block[data-place=page],.home-controls .search-box,#calc-search-state';sh.dataset.tips='.calc-release-tips';sh.dataset.lang='[data-locale-control]';sh.dataset.theme='#theme-toggle';document.body.appendChild(sh);
 var ab=document.createElement('script');ab.src='/guidelines/calc-allbtn2.js?v=1';document.body.appendChild(ab);
-}catch(_){document.getElementById('calc-load-status').textContent='The calculators could not load. Reconnect and reload.';}})();</script></html>
+}catch(_){document.getElementById('calc-load-status').textContent='The calculators could not load. Reconnect and reload.';}})();</script><script>
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==document&&!String(b.textContent||'').trim().match(/^[\u2606\u2605\u2b50]$/))b=b.parentNode;
+    if(!b||b===document)return;
+    b.classList.remove('myg-star');void b.offsetWidth;b.classList.add('myg-star');
+  },true);
+})();
+</script>
+</html>
