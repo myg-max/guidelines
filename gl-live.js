@@ -44,9 +44,15 @@ function apiStamp(cb,force){
  try{x.send()}catch(e){cb(null)}
 }
 
+function veil(){
+ try{var d=document.getElementById("mygVeil");if(d)return;d=document.createElement("div");d.id="mygVeil";
+  d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#F1F5F9;color:#12355B;display:flex;align-items:center;justify-content:center;font:600 16px system-ui,-apple-system,sans-serif";
+  d.textContent="Updating to the latest version...";document.body.appendChild(d)}catch(e){}
+}
 function hardReload(){
  var btn=document.getElementById('hvRefreshTop');
  if(btn){btn.style.opacity='.55'}
+ veil();
  /* drop any service worker and stored caches so nothing can serve an old shell */
  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}catch(e){}
  try{if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){try{caches.delete(k)}catch(e){}})})}catch(e){}
