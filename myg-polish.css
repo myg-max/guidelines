@@ -143,8 +143,8 @@ body.myg-slide-l #list>.card{animation-name:myg-rise-l}
 @keyframes myg-pop2{0%{transform:scale(1)}40%{transform:scale(1.7)}70%{transform:scale(.94)}100%{transform:scale(1)}}
 
 /* ---------- 18. the card grows as it opens ---------- */
-.card.myg-grow{animation:myg-grow 320ms var(--myg-e-out);position:relative;z-index:5}
-@keyframes myg-grow{0%{transform:scale(1)}55%{transform:scale(1.035);box-shadow:0 12px 28px rgba(18,53,91,.20)}100%{transform:scale(1)}}
+.card.myg-grow{animation:myg-grow 420ms var(--myg-e-out);position:relative;z-index:5}
+@keyframes myg-grow{0%{transform:scale(1)}55%{transform:scale(1.05);box-shadow:0 14px 32px rgba(18,53,91,.24)}100%{transform:scale(1)}}
 /* ---------- 19. search results deal in one after another ---------- */
 body.myg-deal #list>.card{animation:myg-deal 340ms var(--myg-e-out) backwards;animation-delay:calc(var(--myg-i,0)*38ms)}
 @keyframes myg-deal{from{opacity:0;transform:translateY(-16px) scale(.99)}to{opacity:1;transform:none}}

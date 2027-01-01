@@ -456,6 +456,12 @@
     var el=pressEl(e.target);
     if(!el)return;
     unpress();el.classList.add('myg-press');pressedEl=el;
+    /* 14: the card grows the moment the finger lands, before the page moves */
+    var card=el.closest?el.closest('.card'):null;
+    if(card){
+      card.classList.remove('myg-grow');void card.offsetWidth;card.classList.add('myg-grow');
+      setTimeout(function(){card.classList.remove('myg-grow')},420);
+    }
   },{passive:true});
   ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){setTimeout(unpress,90)},{passive:true})});
   addEventListener('scroll',function(){setTimeout(unpress,60)},{passive:true});
