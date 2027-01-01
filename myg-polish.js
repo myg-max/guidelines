@@ -342,17 +342,16 @@
     var cards=[].slice.call(list.querySelectorAll(':scope > .card'));
     if(cards.length<2)return;
     var rank={};order.forEach(function(h,i){rank[h]=i});
-    cards.sort(function(a,b){
-      var ha=(a.querySelector('a.r')||{}).getAttribute?a.querySelector('a.r').getAttribute('href'):'';
-      var hb=(b.querySelector('a.r')||{}).getAttribute?b.querySelector('a.r').getAttribute('href'):'';
-      var ra=rank[ha]===undefined?1e9:rank[ha],rb=rank[hb]===undefined?1e9:rank[hb];
+    function hrefOf(c){var a=c.querySelector('a.r');return a?a.getAttribute('href'):''}
+    var want=cards.slice().sort(function(a,b){
+      var ra=rank[hrefOf(a)],rb=rank[hrefOf(b)];
+      if(ra===undefined)ra=1e9;if(rb===undefined)rb=1e9;
       return ra-rb;
     });
-    var orig=cards.slice();
     var same=true;
-    for(var i=0;i<cards.length;i++){if(cards[i]!==orig[i]){same=false;break}}
+    for(var i=0;i<cards.length;i++){if(cards[i]!==want[i]){same=false;break}}
     if(same)return;
-    cards.forEach(function(c){list.appendChild(c)});
+    want.forEach(function(c){list.appendChild(c)});
   }
   var dragCard=null,dragStartY=0,dragFrom=0,dragCards=[],dragIdx=0,dragTimer=null;
   function beginDrag(card,y){
