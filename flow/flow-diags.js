@@ -91,7 +91,7 @@ window.FLOW_MANIFEST.push({"slug":"hmb-hysteroscopy-ng88","title":"Heavy menstru
  add("https://www.nice.org.uk/guidance/ng88/","hmb-hysteroscopy-ng88","Heavy menstrual bleeding: when to use hysteroscopy first");
 })();
 
-window.FLOW_MANIFEST.push({"slug":"noonan-chart-fetalmed","title":"Noonan syndrome: what to look for on prenatal ultrasound","subtitle":"The prenatal ultrasound findings","category":"fetal","code":"Fetal","guideline_title":"Fetal medicine","app_group":"Fetal medicine","source_line":"Original teaching chart, published on the MRCOG Tools Facebook page","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["Noonan syndrome","prenatal ultrasound","fetal medicine"],"asset_sha256":"bb5c988f760c40402b098dd4be8c54f6a93f961d012616ccf8c57b9e9ae16efd"});
+window.FLOW_MANIFEST.push({"slug":"noonan-chart-fetalmed","title":"Noonan syndrome: what to look for on prenatal ultrasound","subtitle":"The prenatal ultrasound findings","category":"fetal","code":"Fetal","guideline_title":"Fetal medicine","app_group":"Fetal medicine","source_line":"Original teaching chart, published on the MRCOG Tools Facebook page","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["Noonan syndrome","prenatal ultrasound","fetal medicine"],"asset_sha256":"7ccdb72ece06172b68ef1d394638c589e016295ba8ad2ab97cfe15e0e2bc68d9"});
 
 (function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
  var u="https://www.facebook.com/1587736961080629";
@@ -116,7 +116,7 @@ window.FLOW_MANIFEST.push({"slug":"preterm-labour-ng25","title":"Preterm labour 
  add("https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-thyroid-disorders-in-pregnancy-no-76/","thyroid-summary-gtg76","Thyroid disorders in pregnancy: the guideline summary");
  add("https://www.nice.org.uk/guidance/ng25/","preterm-labour-ng25","Preterm labour and birth: the guideline at a glance");
 })();
-window.FLOW_MANIFEST.push({"slug":"pmos-diagnostic-algorithm","title":"PMOS (formerly PCOS): the diagnostic algorithm","subtitle":"Diagnosis and management guided by life stage","category":"pcos","code":"PMOS","guideline_title":"PCOS and PMOS","app_group":"PCOS and PMOS","source_line":"Original teaching chart from the 2023 International Evidence-based Guideline, renamed PMOS May 2026","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["PMOS","PCOS","polycystic ovary syndrome","hyperandrogenism","PCOM"],"asset_sha256":"1c2c393d8c2b891f49b23b9f16292fd8638b09996908c1cd0c6d5c8e2a0bb981"});
+window.FLOW_MANIFEST.push({"slug":"pmos-diagnostic-algorithm","title":"PMOS (formerly PCOS): the diagnostic algorithm","subtitle":"Diagnosis and management guided by life stage","category":"pcos","code":"PMOS","guideline_title":"PCOS and PMOS","app_group":"PCOS and PMOS","source_line":"Original teaching chart from the 2023 International Evidence-based Guideline, renamed PMOS May 2026","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["PMOS","PCOS","polycystic ovary syndrome","hyperandrogenism","PCOM"],"asset_sha256":"a6ac9da6b99cceb599da5e80eef596bb096df9d0ece21911fdb0f6abfcc3bd96"});
 (function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
  var u="https://www.facebook.com/1587736961080629";
  var k=B[u]||(B[u]=[]);
