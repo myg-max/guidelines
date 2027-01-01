@@ -127,11 +127,12 @@ body.myg-scrolled header::after{opacity:1}
   padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 
 /* ---------- 13. sound waves on the Listen button while it plays ---------- */
-.myg-wave{display:inline-flex;align-items:flex-end;gap:2px;height:12px;min-width:16px;flex:0 0 auto;margin-left:7px;vertical-align:-1px}
-.myg-wave i{display:block;width:3px;min-width:3px;flex:0 0 3px;height:5px;background:currentColor;border-radius:2px;opacity:.95;animation:myg-wave 900ms ease-in-out infinite}
-.myg-wave i:nth-child(2){animation-delay:150ms}
-.myg-wave i:nth-child(3){animation-delay:300ms}
-@keyframes myg-wave{0%,100%{height:4px}50%{height:11px}}
+.myg-wave{position:relative;display:inline-block;width:14px;height:12px;min-width:14px;flex:0 0 14px;margin-left:7px;vertical-align:-2px;overflow:visible;contain:layout size}
+.myg-wave i{position:absolute;bottom:0;left:0;width:3px;height:12px;border-radius:2px;background:currentColor;opacity:.92;transform-origin:50% 100%;transform:scaleY(.28);animation:myg-wave 1.15s cubic-bezier(.42,0,.58,1) infinite;will-change:transform}
+.myg-wave i:nth-child(1){left:0;animation-duration:1.05s;animation-delay:-.15s}
+.myg-wave i:nth-child(2){left:5.5px;opacity:1;animation-duration:1.35s;animation-delay:-.5s}
+.myg-wave i:nth-child(3){left:11px;animation-duration:.95s;animation-delay:-.8s}
+@keyframes myg-wave{0%{transform:scaleY(.28)}15%{transform:scaleY(.56)}30%{transform:scaleY(.38)}45%{transform:scaleY(.86)}60%{transform:scaleY(.5)}75%{transform:scaleY(1)}90%{transform:scaleY(.44)}100%{transform:scaleY(.28)}}
 /* ---------- 14. tabs slide instead of cutting ---------- */
 @keyframes myg-rise-r{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
 @keyframes myg-rise-l{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
