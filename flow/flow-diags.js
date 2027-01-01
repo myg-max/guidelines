@@ -116,3 +116,9 @@ window.FLOW_MANIFEST.push({"slug":"preterm-labour-ng25","title":"Preterm labour 
  add("https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/management-of-thyroid-disorders-in-pregnancy-no-76/","thyroid-summary-gtg76","Thyroid disorders in pregnancy: the guideline summary");
  add("https://www.nice.org.uk/guidance/ng25/","preterm-labour-ng25","Preterm labour and birth: the guideline at a glance");
 })();
+window.FLOW_MANIFEST.push({"slug":"pmos-diagnostic-algorithm","title":"PMOS (formerly PCOS): the diagnostic algorithm","subtitle":"Diagnosis and management guided by life stage","category":"pcos","code":"PMOS","guideline_title":"PCOS and PMOS","app_group":"PCOS and PMOS","source_line":"Original teaching chart from the 2023 International Evidence-based Guideline, renamed PMOS May 2026","source_urls":["https://www.facebook.com/1587736961080629"],"cross_references":[],"keywords":["PMOS","PCOS","polycystic ovary syndrome","hyperandrogenism","PCOM"],"asset_sha256":"1c2c393d8c2b891f49b23b9f16292fd8638b09996908c1cd0c6d5c8e2a0bb981"});
+(function(){var B=window.FLOW_BY_URL=window.FLOW_BY_URL||{};
+ var u="https://www.facebook.com/1587736961080629";
+ var k=B[u]||(B[u]=[]);
+ if(!k.some(function(x){return x.slug==="pmos-diagnostic-algorithm"}))k.push({slug:"pmos-diagnostic-algorithm",title:"PMOS (formerly PCOS): the diagnostic algorithm"});
+})();
