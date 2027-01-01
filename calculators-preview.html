@@ -24,4 +24,4 @@ try{
 document.open();document.write(out);document.close();
 var sh=document.createElement('script');sh.src='/guidelines/myg-shell-rb.js?v=1';sh.dataset.name='My O&G Calculators';sh.dataset.accent='#0d645c';sh.dataset.apk='/My-OG-Calculators-2.0-a9.apk';sh.dataset.ready='#calc-secure-content';sh.dataset.hide='.myi-block[data-place=page],.home-controls .search-box,#calc-search-state';sh.dataset.tips='.calc-release-tips';sh.dataset.lang='[data-locale-control]';sh.dataset.theme='#theme-toggle';document.body.appendChild(sh);
 var ab=document.createElement('script');ab.src='/guidelines/calc-allbtn2.js?v=1';document.body.appendChild(ab);
-</script></html>
+}catch(_){document.getElementById('calc-load-status').textContent='The calculators could not load. Reconnect and reload.';}})();</script></html>
