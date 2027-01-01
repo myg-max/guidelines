@@ -6,7 +6,7 @@
 
   function countUp(el,to,ms){
     var from=parseInt(String(el.textContent).replace(/[^\d]/g,''),10)||0;
-    if(reduce||from===to){el.textContent=Number(to).toLocaleString('en-US');return}
+    if(from===to){el.textContent=Number(to).toLocaleString('en-US');return}
     var t0=performance.now(),d=ms||520;
     (function step(t){
       var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);
@@ -102,7 +102,6 @@
     if(!t)return;
     t.classList.remove('myg-pop');void t.offsetWidth;t.classList.add('myg-pop');
     setTimeout(function(){t.classList.remove('myg-pop')},760);
-    if(reduce)return;
     var r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
     var ring=document.createElement('span');ring.className='myg-ring';
     ring.style.cssText='left:'+(cx-30)+'px;top:'+(cy-30)+'px;width:60px;height:60px';
@@ -185,7 +184,6 @@
     });
   }
   function celebrate(){
-    if(reduce)return;
     var w=document.createElement('div');w.className='myg-confetti';
     var cols=['#E8A317','#1F8A5B','#1B6F8A','#D1486E','#8B4FC4','#FFF0C2'];
     for(var i=0;i<34;i++){
