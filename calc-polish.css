@@ -51,7 +51,8 @@ button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 
   background:#0d645c;color:#fff;font:700 15px/1 system-ui,sans-serif;box-shadow:0 6px 18px rgba(13,100,92,.28);cursor:pointer}
 #mygShareCard.myg-float{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);width:auto;margin:0;
   border-radius:22px;padding:10px 14px;font-size:12px;z-index:60}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* motion is the point of this layer: the owner asked for visible feedback, so the polish
+   animations are not switched off by the phone's reduced-motion setting */
 
 /* the score circle and the risk badge must never collide, whatever the badge wording or the
    phone's font scale: a real gap, and the badge wraps instead of sliding over the circle */
