@@ -52,3 +52,10 @@ button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 
 #mygShareCard.myg-float{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 64px);width:auto;margin:0;
   border-radius:22px;padding:10px 14px;font-size:12px;z-index:60}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+/* the score circle and the risk badge must never collide, whatever the badge wording or the
+   phone's font scale: a real gap, and the badge wraps instead of sliding over the circle */
+.in{display:flex!important;align-items:center!important;gap:12px!important}
+.in>.sc{flex:0 0 auto!important;margin-right:0!important}
+.in>.bt{flex:1 1 auto!important;min-width:0!important;margin-left:0!important}
+.in .pill{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.25!important;box-sizing:border-box}
