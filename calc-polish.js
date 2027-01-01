@@ -64,6 +64,23 @@
     }
   }
 
+  /* remember how every field started, so "nothing entered" means nothing changed */
+  function stampInit(){
+    var fs=document.querySelectorAll('.calc-wrap input,.calc-wrap select,.calc-wrap textarea,.calc-panel input,.calc-panel select,.panel input,.panel select');
+    for(var i=0;i<fs.length;i++){
+      var f=fs[i];
+      if(f.__mygInit!==undefined)continue;
+      f.__mygInit=(f.type==='checkbox'||f.type==='radio')?String(!!f.checked):String(f.value||'');
+    }
+  }
+  setInterval(function(){try{stampInit()}catch(e){}},500);
+  document.addEventListener('focusin',function(e){
+    var f=e.target;
+    if(f&&f.__mygInit===undefined&&(f.tagName==='INPUT'||f.tagName==='SELECT'||f.tagName==='TEXTAREA')){
+      f.__mygInit=(f.type==='checkbox'||f.type==='radio')?String(!!f.checked):String(f.value||'');
+    }
+  },true);
+
   /* ---------- 26. Enter moves to the next field ---------- */
   document.addEventListener('keydown',function(e){
     if(e.key!=='Enter')return;
@@ -187,9 +204,9 @@
     var touched=false;
     for(var i=0;i<fields.length;i++){
       var r0=fields[i];
-      if(r0.type==='checkbox'||r0.type==='radio'){if(r0.checked)touched=true;continue}
-      var v=String(r0.value||''),dv=String(r0.defaultValue||'');
-      if(v&&v!==dv)touched=true;
+      var cur=(r0.type==='checkbox'||r0.type==='radio')?String(!!r0.checked):String(r0.value||'');
+      if(r0.__mygInit===undefined){r0.__mygInit=cur}
+      else if(cur!==r0.__mygInit){touched=true;break}
     }
     if(fields.length&&!touched){
       host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
