@@ -128,10 +128,18 @@
   var fvTab=document.getElementById('fvTab');
   if(fvTab){
     var fvSmall=fvTab.querySelector('small');
-    if(fvSmall)new MutationObserver(function(){
-      var v=parseInt(fvSmall.textContent,10);
-      if(!isNaN(v))countUp(fvSmall,v,360);
-    }).observe(fvSmall,{childList:true,characterData:true,subtree:true});
+    if(fvSmall){
+      /* guard: countUp writes textContent, which would re-fire this observer forever */
+      var fvLast=parseInt(fvSmall.textContent,10),fvBusy=false;
+      new MutationObserver(function(){
+        if(fvBusy)return;
+        var v=parseInt(fvSmall.textContent,10);
+        if(isNaN(v)||v===fvLast)return;
+        fvLast=v;fvBusy=true;
+        try{countUp(fvSmall,v,360)}catch(e){}
+        setTimeout(function(){fvBusy=false},460);
+      }).observe(fvSmall,{childList:true,characterData:true,subtree:true});
+    }
   }
 
   /* ---------- search shimmer ---------- */
@@ -340,7 +348,11 @@
       var ra=rank[ha]===undefined?1e9:rank[ha],rb=rank[hb]===undefined?1e9:rank[hb];
       return ra-rb;
     });
-    cards.forEach(function(c){list.appendChild(c)});
+    var want=cards.slice();
+    var same=true;
+    for(var i=0;i<cards.length;i++){if(want[i]!==cards[i]){same=false;break}}
+    if(same)return;
+    want.forEach(function(c){list.appendChild(c)});
   }
   var dragCard=null,dragStartY=0,dragFrom=0,dragCards=[],dragIdx=0,dragTimer=null;
   function beginDrag(card,y){
