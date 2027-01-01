@@ -158,22 +158,23 @@
     if(!b)return;
     var label=(b.textContent||'').toLowerCase();
     if(!/calculate|compute|add reading/.test(label))return;
-    /* nothing filled in at all -> the app has nothing to calculate: shake instead of a dead click */
-    var fields=[].slice.call(document.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
-      .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio'].indexOf(r.type)<0});
-    var any=false;
-    for(var i=0;i<fields.length;i++){if(String(fields[i].value||'').trim())any=true}
-    var empty=fields.length>0&&!any;
+    /* if the app produces nothing, shake the panel so the tap is not a dead click */
     var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
-    if(empty){
-      host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
-      setTimeout(function(){host.classList.remove('myg-shake')},520);
-      return;
-    }
+    var res=d.getElementById('calc-results')||host;
+    var before=(res.innerText||'').trim();
     setTimeout(function(){
       try{
-        var res=document.getElementById('calc-results')||host;
-        res.classList.remove('myg-res-open');void res.offsetWidth;res.classList.add('myg-res-open');
+        var after=(res.innerText||'').trim();
+        if(after===before){
+          host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
+          setTimeout(function(){host.classList.remove('myg-shake')},560);
+        }
+      }catch(x){}
+    },380);
+    setTimeout(function(){
+      try{
+        var res2=document.getElementById('calc-results')||host;
+        res2.classList.remove('myg-res-open');void res2.offsetWidth;res2.classList.add('myg-res-open');
         var nodes=document.querySelectorAll('.panel p, .calc-panel p, .panel li, .calc-panel li');
         for(var j=0,n=0;j<nodes.length&&n<8;j++){
           var el=nodes[j];
