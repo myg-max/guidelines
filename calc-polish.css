@@ -17,8 +17,13 @@ button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 
 @keyframes cp-pop{0%{transform:scale(.55);opacity:.15}55%{transform:scale(1.22)}100%{transform:scale(1);opacity:1}}
 .myg-pop{animation:cp-pop 560ms var(--cps) both;display:inline-block}
 /* 3. risk badge pulse */
-@keyframes cp-pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.55)}50%{box-shadow:0 0 0 12px rgba(198,40,40,.05)}}
-.myg-badge{animation:cp-pulse 1.5s ease-in-out infinite}
+@keyframes cp-pulse-lo{0%,100%{box-shadow:0 0 0 0 rgba(31,138,91,.55)}50%{box-shadow:0 0 0 12px rgba(31,138,91,.05)}}
+@keyframes cp-pulse-mo{0%,100%{box-shadow:0 0 0 0 rgba(196,138,0,.60)}50%{box-shadow:0 0 0 12px rgba(196,138,0,.05)}}
+@keyframes cp-pulse-hi{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.60)}50%{box-shadow:0 0 0 12px rgba(198,40,40,.05)}}
+.myg-badge{animation:cp-pulse-hi 1.5s ease-in-out infinite}
+.pill.lo.myg-badge{animation-name:cp-pulse-lo}
+.pill.mo.myg-badge{animation-name:cp-pulse-mo}
+.pill.hi.myg-badge{animation-name:cp-pulse-hi}
 /* 4. gentle shake */
 @keyframes cp-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-11px)}30%{transform:translateX(10px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}80%{transform:translateX(-4px)}}
 .myg-shake{animation:cp-shake 520ms ease-in-out}
