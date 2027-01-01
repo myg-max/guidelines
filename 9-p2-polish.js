@@ -47,9 +47,42 @@
     }
   }
 
+
+  /* Boot helper: the bank loads its question payload once, at parse time, and only
+     if a bank token is already in localStorage. On a fresh origin (or right after a
+     sign-in) that token arrives later, so the questions never load and every option
+     is inert. If the payload is missing and a token shows up, reload once. */
+  function bootWatch(){
+    try{
+      if(window.QUESTIONS && window.QUESTIONS.length) return;
+      if(sessionStorage.getItem('p2p_boot')==='1') return;
+      var n=0;
+      var iv=setInterval(function(){
+        n++;
+        var qb='',gl='';
+        try{ qb=localStorage['qb_tok']||''; gl=localStorage['gl_tok']||''; }catch(e){}
+        if(window.QUESTIONS && window.QUESTIONS.length){clearInterval(iv);return;}
+        var tok=qb||gl;
+        if(tok){
+          clearInterval(iv);
+          try{
+            /* The page's loader only reads qb_tok, so adopt the session token once.
+               The data endpoint accepts the guidelines token for the same account. */
+            if(!qb) localStorage.setItem('qb_tok',gl);
+            sessionStorage.setItem('p2p_boot','1');
+          }catch(e){}
+          location.reload();
+          return;
+        }
+        if(n>80) clearInterval(iv);
+      },250);
+    }catch(e){}
+  }
+
   ready(function(){
     document.body.classList.add('p2p');
     enhance();
+    bootWatch();
 
     // Re-stagger whenever the bank swaps in new options, results or theme cards.
     var targets=['emqAnswers','emqOptList','emqGrid','emqReviewList','emqResults','emqFeedback'];
