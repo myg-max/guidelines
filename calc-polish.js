@@ -152,6 +152,39 @@
     }
   },true);
 
+  /* ---------- 2 result panel opens, 4 gentle shake, 11 interpretation slides in ---------- */
+  document.addEventListener('click',function(e){
+    var b=pressEl(e.target);
+    if(!b)return;
+    var label=(b.textContent||'').toLowerCase();
+    if(!/calculate|compute|add reading/.test(label))return;
+    var empty=false,req=document.querySelectorAll('input[required],select[required],[aria-required="true"]');
+    for(var i=0;i<req.length;i++){
+      var r=req[i];
+      if(r.offsetParent===null)continue;
+      if(r.type==='checkbox'){if(!r.checked)empty=true}
+      else if(!String(r.value||'').trim())empty=true;
+    }
+    var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
+    if(empty){
+      host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
+      setTimeout(function(){host.classList.remove('myg-shake')},520);
+      return;
+    }
+    setTimeout(function(){
+      try{
+        var res=document.getElementById('calc-results')||host;
+        res.classList.remove('myg-res-open');void res.offsetWidth;res.classList.add('myg-res-open');
+        var nodes=document.querySelectorAll('.panel p, .calc-panel p, .panel li, .calc-panel li');
+        for(var j=0,n=0;j<nodes.length&&n<8;j++){
+          var el=nodes[j];
+          if(el.offsetParent===null)continue;
+          el.classList.remove('myg-slide');void el.offsetWidth;el.classList.add('myg-slide');n++;
+        }
+      }catch(x){}
+    },140);
+  },true);
+
   /* ---------- 13. calculator switch slides ---------- */
   addEventListener('hashchange',function(){
     var p=document.getElementById('panes');
