@@ -241,22 +241,6 @@
     });
   }
   setInterval(function(){try{watchPanels()}catch(e){}},1500);
-  setInterval(function(){
-    try{
-      var els=[].slice.call(document.querySelectorAll('div,section,aside'));
-      for(var i=0;i<els.length;i++){
-        var e=els[i];
-        if(e.__mygDrop)continue;
-        var st=getComputedStyle(e);
-        if(st.position!=='fixed'&&st.position!=='absolute')continue;
-        var r=e.getBoundingClientRect();
-        if(r.height<window.innerHeight*0.25)continue;
-        if(!/\bclose\b|إغلاق|حسنا/i.test(e.textContent||''))continue;
-        e.__mygDrop=1;
-        e.classList.remove('myg-drop');void e.offsetWidth;e.classList.add('myg-drop');
-      }
-    }catch(e){}
-  },700);
   var sh=document.getElementById('share-review'),pr=document.getElementById('patient-review');
   [sh,pr].forEach(function(el){
     if(!el)return;
