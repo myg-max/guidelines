@@ -6,46 +6,46 @@ body{background:var(--cpw)}
 .tile,.calc-panel section,.calc-release-panel{border-radius:14px}
 input,select,textarea{border-radius:10px}
 /* 5. focused field glow */
-.panel input:focus,.panel select:focus,.panel textarea:focus,input:focus,select:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 3px rgba(13,100,92,.22),0 1px 2px rgba(0,0,0,.06)!important;border-color:#0d645c!important;transition:box-shadow 160ms var(--cpe)}
+.panel input:focus,.panel select:focus,.panel textarea:focus,input:focus,select:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 4px rgba(13,100,92,.38),0 0 0 1px #0d645c,0 2px 6px rgba(0,0,0,.10)!important;border-color:#0d645c!important;transition:box-shadow 160ms var(--cpe)}
 /* 22. press on every control */
 button,a.tile,.tile,[role="button"]{transition:transform 90ms var(--cpe),filter 90ms linear}
-.myg-press{transform:translateY(3px) scale(.965)!important;filter:brightness(.96)!important}
+.myg-press{transform:translateY(6px) scale(.93)!important;filter:brightness(.90)!important}
 /* 2. result panel opens softly */
-@keyframes cp-open{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.myg-res-open{animation:cp-open 340ms var(--cpe) both}
+@keyframes cp-open{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.myg-res-open{animation:cp-open 420ms var(--cpe) both}
 /* 18. result number pops */
-@keyframes cp-pop{0%{transform:scale(.86);opacity:.4}55%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
-.myg-pop{animation:cp-pop 420ms var(--cps) both;display:inline-block}
+@keyframes cp-pop{0%{transform:scale(.55);opacity:.15}55%{transform:scale(1.22)}100%{transform:scale(1);opacity:1}}
+.myg-pop{animation:cp-pop 560ms var(--cps) both;display:inline-block}
 /* 3. risk badge pulse */
-@keyframes cp-pulse{0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 6px rgba(198,40,40,.16)}}
-.myg-badge{animation:cp-pulse 1.9s ease-in-out infinite}
+@keyframes cp-pulse{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.55)}50%{box-shadow:0 0 0 12px rgba(198,40,40,.05)}}
+.myg-badge{animation:cp-pulse 1.5s ease-in-out infinite}
 /* 4. gentle shake */
-@keyframes cp-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-.myg-shake{animation:cp-shake 380ms ease-in-out}
+@keyframes cp-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-11px)}30%{transform:translateX(10px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}80%{transform:translateX(-4px)}}
+.myg-shake{animation:cp-shake 520ms ease-in-out}
 /* 6. copy button tick */
 .myg-copied{background:#1F8A5B!important;color:#fff!important}
 /* 8. clear wipe */
-@keyframes cp-wipe{from{opacity:1;transform:none}to{opacity:.35;transform:translateY(-6px)}}
-.myg-wipe{animation:cp-wipe 260ms var(--cpe)}
+@keyframes cp-wipe{from{opacity:1;transform:none}to{opacity:.12;transform:translateY(-16px) scale(.96)}}
+.myg-wipe{animation:cp-wipe 340ms var(--cpe)}
 /* 11. interpretation slides in */
-@keyframes cp-slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.myg-slide{animation:cp-slide 320ms var(--cpe) both}
+@keyframes cp-slide{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+.myg-slide{animation:cp-slide 420ms var(--cpe) both}
 /* 13. calculator switch */
-@keyframes cp-pane{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-.myg-pane-in{animation:cp-pane 320ms var(--cpe) both}
+@keyframes cp-pane{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
+.myg-pane-in{animation:cp-pane 400ms var(--cpe) both}
 /* 19. share panel slides down */
-@keyframes cp-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-.myg-drop{animation:cp-drop 300ms var(--cpe) both}
+@keyframes cp-drop{from{opacity:0;transform:translateY(-44px)}to{opacity:1;transform:none}}
+.myg-drop{animation:cp-drop 360ms var(--cpe) both}
 /* 20. success pulse on the main action */
-@keyframes cp-ok{0%{box-shadow:0 0 0 0 rgba(13,100,92,.45)}100%{box-shadow:0 0 0 14px rgba(13,100,92,0)}}
-.myg-ok{animation:cp-ok 620ms ease-out}
+@keyframes cp-ok{0%{box-shadow:0 0 0 0 rgba(13,100,92,.75);transform:scale(1)}35%{transform:scale(1.06)}100%{box-shadow:0 0 0 26px rgba(13,100,92,0);transform:scale(1)}}
+.myg-ok{animation:cp-ok 760ms ease-out}
 /* 12/21. required field dot, green when filled */
-.myg-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C62828;margin-left:6px;vertical-align:1px;
+.myg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#C62828;margin-left:7px;vertical-align:0px;box-shadow:0 0 0 2px rgba(198,40,40,.18);
   transition:background-color 200ms linear,transform 200ms var(--cps)}
-.myg-dot.on{background:#1F8A5B;transform:scale(1.15)}
+.myg-dot.on{background:#1F8A5B;transform:scale(1.35);box-shadow:0 0 0 3px rgba(31,138,91,.28)}
 /* 17. favourite pin pop */
-@keyframes cp-star{0%{transform:scale(1)}30%{transform:scale(1.9) rotate(-18deg)}65%{transform:scale(.88) rotate(6deg)}100%{transform:scale(1)}}
-.myg-star{animation:cp-star 700ms var(--cps)}
+@keyframes cp-star{0%{transform:scale(1)}30%{transform:scale(2.6) rotate(-22deg)}65%{transform:scale(.8) rotate(8deg)}100%{transform:scale(1)}}
+.myg-star{animation:cp-star 780ms var(--cps)}
 /* share card link */
 #mygShareCard{display:block;width:100%;margin:12px 0 4px;border:0;border-radius:14px;padding:14px 16px;
   background:#0d645c;color:#fff;font:700 15px/1 system-ui,sans-serif;box-shadow:0 6px 18px rgba(13,100,92,.28);cursor:pointer}
