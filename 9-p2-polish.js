@@ -1,52 +1,71 @@
-/* Part 2 question bank - motion layer (preview)
-   Adds stagger indices, a card swap animation, chip bumps and score count-ups.
-   Nothing here changes quiz logic; it only observes the DOM the bank already builds. */
+/* Part 2 question bank - motion layer v3
+   Adds stagger indices, a card swap, tap rings and visible count-ups.
+   Nothing here changes quiz logic; it only observes the DOM the bank builds. */
 (function(){
   'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced(){ return !!(mq && mq.matches); }
   function ready(fn){ if(document.readyState!=='loading') fn(); else document.addEventListener('DOMContentLoaded',fn); }
 
-  function index(container,sel){
+  function index(container){
     if(!container) return;
-    var kids = container.querySelectorAll(sel||':scope > *');
-    for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--p2p-i', Math.min(i,12));
+    var kids = container.children;
+    for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--p2p-i', Math.min(i,14));
   }
 
+  function enhance(){
+    ['#emqOptList','#qOpts','#emqGrid','.grid','#emqReviewList','#reviewList'].forEach(function(sel){
+      var els=document.querySelectorAll(sel);
+      for(var i=0;i<els.length;i++) index(els[i]);
+    });
+  }
+
+  /* count a number up so the change is visible, not a jump */
   function countUp(el){
-    if(!el||reduce) return;
+    if(!el) return;
     var raw=(el.textContent||'').trim();
     var m=raw.match(/-?\d+(\.\d+)?/);
     if(!m) return;
     var target=parseFloat(m[0]);
-    if(!isFinite(target)||target===0) return;
-    var suffix=raw.slice(m.index+m[0].length);
-    var prefix=raw.slice(0,m.index);
-    var start=performance.now(), dur=520;
+    if(!isFinite(target)) return;
+    var prefix=raw.slice(0,m.index), suffix=raw.slice(m.index+m[0].length);
+    if(target===0){ el.textContent=prefix+m[0]+suffix; return; }
+    var from=parseFloat(el.getAttribute('data-p2p-from'));
+    if(!isFinite(from)) from=0;
+    el.setAttribute('data-p2p-from', String(target));
+    if(from===target) return;
+    var dur=reduced()?300:700;
+    var start=performance.now();
     function step(now){
       var p=Math.min(1,(now-start)/dur);
       var eased=1-Math.pow(1-p,3);
-      el.textContent=prefix+Math.round(target*eased)+suffix;
+      var v=from+(target-from)*eased;
+      el.textContent=prefix+Math.round(v)+suffix;
       if(p<1) requestAnimationFrame(step); else el.textContent=prefix+m[0]+suffix;
     }
     requestAnimationFrame(step);
   }
 
-  function bump(el){
-    if(!el||reduce) return;
-    el.classList.remove('p2p-bump');
-    void el.offsetWidth;
-    el.classList.add('p2p-bump');
-    setTimeout(function(){el.classList.remove('p2p-bump')},380);
+  function bump(chip){
+    if(!chip) return;
+    chip.classList.remove('p2p-bump');
+    void chip.offsetWidth;
+    chip.classList.add('p2p-bump');
+    setTimeout(function(){chip.classList.remove('p2p-bump')},640);
   }
 
-  function enhance(){
-    var sel=['#emqGrid','.grid','#emqOptList','#emqAnswers','.opts','#emqReviewList'];
-    for(var i=0;i<sel.length;i++){
-      var els=document.querySelectorAll(sel[i]);
-      for(var j=0;j<els.length;j++) index(els[j]);
-    }
+  function watchNumber(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.setAttribute('data-p2p-from', (el.textContent||'').replace(/[^\d.-]/g,'') || '0');
+    var last=el.textContent;
+    new MutationObserver(function(){
+      if(el.textContent===last) return;
+      last=el.textContent;
+      countUp(el);
+      bump(el.closest('.chip')||el.parentElement);
+    }).observe(el,{childList:true,characterData:true,subtree:true});
   }
-
 
   /* Boot helper: the bank loads its question payload once, at parse time, and only
      if a bank token is already in localStorage. On a fresh origin (or right after a
@@ -66,8 +85,6 @@
         if(tok){
           clearInterval(iv);
           try{
-            /* The page's loader only reads qb_tok, so adopt the session token once.
-               The data endpoint accepts the guidelines token for the same account. */
             if(!qb) localStorage.setItem('qb_tok',gl);
             sessionStorage.setItem('p2p_boot','1');
           }catch(e){}
@@ -84,33 +101,44 @@
     enhance();
     bootWatch();
 
-    // Re-stagger whenever the bank swaps in new options, results or theme cards.
-    var targets=['emqAnswers','emqOptList','emqGrid','emqReviewList','emqResults','emqFeedback'];
+    ['emqScCorrect','emqScAttempted','emqScPct','emqFinalScore','scCorrect','scAttempted','scPct','finalScore'].forEach(watchNumber);
+
+    /* A tap should be felt: ring the option you touched. */
+    document.addEventListener('pointerdown', function(e){
+      var t=e.target && e.target.closest ? e.target.closest('.opts>*') : null;
+      if(!t) return;
+      t.classList.remove('p2p-tapped');
+      void t.offsetWidth;
+      t.classList.add('p2p-tapped');
+      setTimeout(function(){t.classList.remove('p2p-tapped')},560);
+    }, true);
+
+    /* New options, new question text: re-stagger and bring the card back in. */
+    var card=document.getElementById('quizCard')||document.querySelector('#emqSection .card')||document.querySelector('.card');
+    var stem=document.getElementById('emqStemQ')||document.getElementById('qStem');
+    var lastStem=stem?stem.textContent:'';
+    function swap(){
+      enhance();
+      if(!card) return;
+      card.classList.remove('p2p-in','p2p-out');
+      void card.offsetWidth;
+      card.classList.add('p2p-in');
+      setTimeout(function(){card.classList.remove('p2p-in')},700);
+    }
     var mo=new MutationObserver(function(muts){
       var touched=false;
       for(var i=0;i<muts.length;i++){
         var t=muts[i].target;
         if(!t||!t.closest) continue;
-        if(t.closest('#emqAnswers,#emqOptList,#emqGrid,#emqReviewList,#emqResults,#emqFeedback')){touched=true;break;}
+        if(t.closest('#emqAnswers,#emqOptList,#qOpts,#emqGrid,#emqReviewList,#reviewList,#emqResults,#emqFeedback,#feedback')){touched=true;break;}
       }
       if(!touched) return;
-      enhance();
-      var card=document.querySelector('#emqSection .card');
-      if(card){card.classList.remove('p2p-swap');void card.offsetWidth;card.classList.add('p2p-swap')}
+      var nowStem=stem?stem.textContent:'';
+      if(stem && nowStem!==lastStem){ lastStem=nowStem; swap(); } else { enhance(); }
     });
-    targets.forEach(function(id){var el=document.getElementById(id); if(el) mo.observe(el,{childList:true,subtree:true})});
-
-    // Score chips and final score: count up and nudge when they change.
-    ['emqScCorrect','emqScAttempted','emqScPct','emqFinalScore'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(!el) return;
-      var last=el.textContent;
-      new MutationObserver(function(){
-        if(el.textContent===last) return;
-        last=el.textContent;
-        countUp(el);
-        bump(el.closest('.chip')||el);
-      }).observe(el,{childList:true,characterData:true,subtree:true});
+    ['emqAnswers','emqOptList','qOpts','emqGrid','emqReviewList','reviewList','emqResults','emqFeedback','feedback'].forEach(function(id){
+      var el=document.getElementById(id); if(el) mo.observe(el,{childList:true,subtree:true,characterData:true});
     });
+    if(stem) mo.observe(stem,{childList:true,subtree:true,characterData:true});
   });
 })();

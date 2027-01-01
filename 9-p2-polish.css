@@ -1,59 +1,72 @@
-/* Part 2 question bank - motion layer (preview)
-   Subtle entrance, stagger and state animation, matching the calculators' polish.
-   Everything is disabled under prefers-reduced-motion. */
-:root{--p2p-ease:cubic-bezier(.22,.61,.36,1);--p2p-fast:180ms;--p2p-mid:340ms;--p2p-slow:520ms}
+/* Part 2 question bank - motion layer v3
+   Every effect is sized to read on a phone: long staggers, large travel,
+   a press state that shows on touch, and numbers that visibly count.
+   Reduced motion is softened, not switched off, so a phone with "Remove
+   animations" still shows the change. */
+:root{--p2p-ease:cubic-bezier(.2,.8,.2,1);--p2p-t1:200ms;--p2p-t2:460ms;--p2p-t3:700ms;--p2p-rise:30px}
 
-@keyframes p2pFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes p2pFadeUp{from{opacity:0;transform:translateY(var(--p2p-rise))}to{opacity:1;transform:none}}
 @keyframes p2pFade{from{opacity:0}to{opacity:1}}
-@keyframes p2pPop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.01)}100%{transform:scale(1);opacity:1}}
-@keyframes p2pSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes p2pPop{0%{transform:scale(.88);opacity:0}55%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes p2pSlideIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes p2pShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}42%{transform:translateX(8px)}66%{transform:translateX(-5px)}84%{transform:translateX(3px)}}
+@keyframes p2pCardIn{from{opacity:0;transform:translateY(34px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes p2pCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-16px) scale(.99)}}
+@keyframes p2pChipBump{0%{transform:scale(1)}30%{transform:scale(1.3)}58%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes p2pTapRing{0%{box-shadow:0 0 0 0 rgba(31,92,69,.45)}100%{box-shadow:0 0 0 16px rgba(31,92,69,0)}}
+@keyframes p2pFlashOk{0%{background:#dff2e4}100%{background:transparent}}
 
-/* page entrance */
-body.p2p .scorebar,body.p2p #emqSection>.qnum,body.p2p .progress,body.p2p .controls{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
-body.p2p .scorebar{animation-delay:40ms}
-body.p2p #emqSection>.qnum{animation-delay:90ms}
-body.p2p .progress{animation-delay:130ms}
-body.p2p .controls{animation-delay:170ms}
+/* page entrance: score bar, counter, progress, controls arrive in turn */
+body.p2p .scorebar,body.p2p #emqSection>.qnum,body.p2p .progress,body.p2p .controls{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
+body.p2p .scorebar{animation-delay:60ms}
+body.p2p #emqSection>.qnum{animation-delay:180ms}
+body.p2p .progress{animation-delay:300ms}
+body.p2p .controls{animation-delay:420ms}
 
-/* theme grid */
-body.p2p #emqGrid>*,body.p2p .grid>*{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*32ms)}
-body.p2p .emq-panel,body.p2p #emqGrid button,body.p2p .grid button{transition:transform var(--p2p-fast) var(--p2p-ease),box-shadow var(--p2p-fast) var(--p2p-ease)}
-body.p2p #emqGrid button:hover,body.p2p .grid button:hover{transform:translateY(-2px)}
-body.p2p #emqGrid button:active,body.p2p .grid button:active{transform:translateY(0) scale(.985)}
+/* theme grid: cards arrive one after another */
+body.p2p #emqGrid>*,body.p2p .grid>*{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*70ms)}
+body.p2p .emq-panel,body.p2p #emqGrid button,body.p2p .grid button{transition:transform var(--p2p-t1) var(--p2p-ease),box-shadow var(--p2p-t1) var(--p2p-ease)}
+body.p2p #emqGrid button:hover,body.p2p .grid button:hover{transform:translateY(-3px)}
+body.p2p #emqGrid button:active,body.p2p .grid button:active{transform:translateY(0) scale(.96)}
 
-/* the question card */
-body.p2p .card{transition:box-shadow var(--p2p-mid) var(--p2p-ease)}
-body.p2p .card.p2p-swap{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
-body.p2p .stem{animation:p2pFade var(--p2p-mid) var(--p2p-ease) both}
+/* the question card: leaves and returns when the question changes */
+body.p2p .card{transition:box-shadow var(--p2p-t2) var(--p2p-ease)}
+body.p2p .card.p2p-out{animation:p2pCardOut var(--p2p-t1) var(--p2p-ease) both}
+body.p2p .card.p2p-in{animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
+body.p2p .stem{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
 
-/* answer options stagger in, then respond to state */
-body.p2p .opts>*{animation:p2pSlideIn var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*45ms);
- transition:transform var(--p2p-fast) var(--p2p-ease),background-color var(--p2p-fast) linear,box-shadow var(--p2p-fast) var(--p2p-ease),border-color var(--p2p-fast) linear}
-body.p2p .opts>*:hover{transform:translateX(2px)}
-body.p2p .opts>*:active{transform:scale(.995)}
-body.p2p .opts>*.correct,body.p2p .opts>*.right{animation:p2pPop var(--p2p-mid) var(--p2p-ease) both}
-body.p2p .opts>*.wrong,body.p2p .opts>*.incorrect{animation:p2pShake var(--p2p-mid) var(--p2p-ease) both}
-@keyframes p2pShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}55%{transform:translateX(3px)}80%{transform:translateX(-1px)}}
+/* answer options: a clear one-by-one entrance, then touch feedback */
+body.p2p .opts>*{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*120ms);
+ transition:transform 120ms var(--p2p-ease),background-color 120ms linear,box-shadow 160ms var(--p2p-ease),border-color 120ms linear}
+body.p2p .opts>*:hover{transform:translateX(3px)}
+body.p2p .opts>*:active{transform:scale(.955);background-color:#efe6d6;box-shadow:inset 0 0 0 2px rgba(31,92,69,.35)}
+body.p2p .opts>*.p2p-tapped{animation:p2pTapRing 520ms var(--p2p-ease) both}
+body.p2p .opts>*.correct,body.p2p .opts>*.right{animation:p2pPop 520ms var(--p2p-ease) both}
+body.p2p .opts>*.wrong,body.p2p .opts>*.incorrect{animation:p2pShake 520ms var(--p2p-ease) both}
 
 /* feedback panel */
-body.p2p #emqFeedback:not(.hidden){animation:p2pSlideIn var(--p2p-mid) var(--p2p-ease) both}
+body.p2p #emqFeedback:not(.hidden),body.p2p #feedback:not(.hidden){animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both}
 
-/* progress bar */
-body.p2p .progress i{transition:width var(--p2p-slow) var(--p2p-ease)}
+/* progress bar: travels instead of jumping */
+body.p2p .progress i,body.p2p #emqProgressFill{transition:width var(--p2p-t3) var(--p2p-ease)}
 
-/* score chips */
-body.p2p .scorebar .chip{transition:transform var(--p2p-fast) var(--p2p-ease)}
-body.p2p .scorebar .chip.p2p-bump{transform:translateY(-3px)}
+/* score chips: bump and flash whenever a number changes */
+body.p2p .scorebar .chip{transition:transform 160ms var(--p2p-ease),background-color 220ms linear}
+body.p2p .scorebar .chip.p2p-bump{animation:p2pChipBump 620ms var(--p2p-ease) both}
+body.p2p .scorebar .chip.p2p-flash{animation:p2pFlashOk 700ms linear both}
 
 /* results */
-body.p2p #emqResults:not(.hidden){animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both}
-body.p2p .bigscore{animation:p2pPop var(--p2p-mid) var(--p2p-ease) both}
-body.p2p #emqReviewList>*{animation:p2pFadeUp var(--p2p-mid) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*40ms)}
+body.p2p #emqResults:not(.hidden),body.p2p #resultsCard:not(.hidden){animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
+body.p2p .bigscore{animation:p2pPop 620ms var(--p2p-ease) both}
+body.p2p #emqReviewList>*,body.p2p #reviewList>*{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*90ms)}
 
-/* buttons: press feedback everywhere on this page */
-body.p2p button{transition:transform var(--p2p-fast) var(--p2p-ease),filter var(--p2p-fast) var(--p2p-ease)}
-body.p2p button:active{transform:scale(.98)}
+/* every button on this page answers a tap */
+body.p2p button{transition:transform 120ms var(--p2p-ease),filter 120ms var(--p2p-ease)}
+body.p2p button:active{transform:scale(.95);filter:brightness(.94)}
 
+/* Gentler, not off: a phone with "Remove animations" still sees the change. */
 @media (prefers-reduced-motion: reduce){
- body.p2p *,body.p2p *::before,body.p2p *::after{animation:none!important;transition:none!important}
+ :root{--p2p-rise:12px;--p2p-t2:260ms;--p2p-t3:300ms}
+ body.p2p .opts>*{animation-delay:calc(var(--p2p-i,0)*60ms)}
+ body.p2p #emqGrid>*,body.p2p .grid>*,body.p2p #emqReviewList>*,body.p2p #reviewList>*{animation-delay:calc(var(--p2p-i,0)*40ms)}
 }
