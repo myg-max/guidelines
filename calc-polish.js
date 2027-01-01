@@ -260,6 +260,47 @@
   /* the app already has its own Save to history in the result card, so the polish layer adds no save button */
 })();
 
+  /* ---------- 14 pregnancy progress bar, 21 steps feel ---------- */
+  function activePanel(){
+    var ps=[].slice.call(document.querySelectorAll('.panel,.calc-panel'));
+    for(var i=0;i<ps.length;i++){if(ps[i].offsetParent!==null)return ps[i]}
+    return null;
+  }
+  function updSteps(){
+    var p=activePanel();if(!p)return;
+    var fs=[].slice.call(p.querySelectorAll('input,select')).filter(function(r){
+      return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
+    if(!fs.length)return;
+    var done=0;
+    fs.forEach(function(r){var v=String(r.value||''),d=String(r.defaultValue||'');
+      var filled=!!(v&&v!==d);if(filled)done++;r.classList.toggle('myg-filled',filled)});
+    var el=p.querySelector('.myg-steps');
+    if(!el){
+      el=document.createElement('div');el.className='myg-steps';
+      var anchor=[].slice.call(p.querySelectorAll('button')).filter(function(b){return /calculate/i.test(b.textContent)})[0];
+      if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor);else p.appendChild(el);
+    }
+    el.textContent=done+' of '+fs.length+' filled';
+    el.classList.toggle('myg-steps-done',done===fs.length);
+  }
+  function updPreg(){
+    var p=activePanel();if(!p)return;
+    var lmp=p.querySelector('#lmp');if(!lmp||!lmp.value)return;
+    var d0=new Date(lmp.value+'T00:00:00'),now=new Date();
+    var days=Math.floor((now-d0)/86400000);
+    if(isNaN(days)||days<0||days>320)return;
+    var weeks=days/7,pct=Math.max(0,Math.min(1,weeks/40));
+    var el=p.querySelector('.myg-preg');
+    if(!el){
+      el=document.createElement('div');el.className='myg-preg';
+      el.innerHTML='<div class="bar"><i></i></div><div class="lbl"></div>';
+      if(lmp.parentNode)lmp.parentNode.appendChild(el);
+    }
+    el.querySelector('i').style.width=(pct*100).toFixed(1)+'%';
+    el.querySelector('.lbl').textContent=Math.floor(weeks)+' weeks today - '+(weeks<13?'first':weeks<28?'second':'third')+' trimester';
+  }
+  setInterval(function(){try{updSteps();updPreg()}catch(e){}},800);
+
 /* The calculators render inside a same-origin srcdoc iframe. When this kit runs in the top
    document, carry the same CSS and JS into every such frame so the calculator body is styled too. */
 (function(){
