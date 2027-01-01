@@ -208,3 +208,23 @@
   }
   setTimeout(function(){try{addShareBtn()}catch(e){}},1500);
 })();
+
+/* The calculators render inside a same-origin srcdoc iframe. When this kit runs in the top
+   document, carry the same CSS and JS into every such frame so the calculator body is styled too. */
+(function(){
+  if(window.top!==window)return;
+  var C='/guidelines/calc-polish.css?v=7',J='/guidelines/calc-polish.js?v=7';
+  function carry(){
+    var fs=document.querySelectorAll('iframe');
+    for(var i=0;i<fs.length;i++){
+      var cd=null;try{cd=fs[i].contentDocument}catch(e){}
+      if(!cd||!cd.documentElement||!cd.head||!cd.body)continue;
+      if(cd.getElementById('myg-kit-js'))continue;
+      try{
+        if(!cd.getElementById('myg-kit-css')){var l=cd.createElement('link');l.id='myg-kit-css';l.rel='stylesheet';l.href=C;cd.head.appendChild(l);}
+        var sc=cd.createElement('script');sc.id='myg-kit-js';sc.src=J;cd.body.appendChild(sc);
+      }catch(e){}
+    }
+  }
+  setInterval(carry,400);
+})();
