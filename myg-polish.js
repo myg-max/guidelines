@@ -348,11 +348,11 @@
       var ra=rank[ha]===undefined?1e9:rank[ha],rb=rank[hb]===undefined?1e9:rank[hb];
       return ra-rb;
     });
-    var want=cards.slice();
+    var orig=cards.slice();
     var same=true;
-    for(var i=0;i<cards.length;i++){if(want[i]!==cards[i]){same=false;break}}
+    for(var i=0;i<cards.length;i++){if(cards[i]!==orig[i]){same=false;break}}
     if(same)return;
-    want.forEach(function(c){list.appendChild(c)});
+    cards.forEach(function(c){list.appendChild(c)});
   }
   var dragCard=null,dragStartY=0,dragFrom=0,dragCards=[],dragIdx=0,dragTimer=null;
   function beginDrag(card,y){
