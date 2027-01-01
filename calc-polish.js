@@ -284,6 +284,8 @@
       var t=(p.innerText||'').replace(/\s+/g,' ').trim();
       if(t.length<20)return;
       var head=String(document.title||'').split('|')[0].trim()||'Calculator';
+      if(/^My O&G Calculators$/i.test(head))return;
+      if(/CHOOSE A CALCULATOR|Six clinical calculators/i.test(t))return;
       var sig=head+'|'+t.slice(0,300);
       if(sig===lastPosted)return;
       lastPosted=sig;
