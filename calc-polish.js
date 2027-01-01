@@ -142,30 +142,42 @@
     }
   }
   /* the score circle keeps its number as a bare text node followed by <small>SCORE</small> */
-  function animateScore(){
-    var sc=document.getElementById('sc');if(!sc)return;
-    var first=sc.firstChild;
-    if(!first||first.nodeType!==3)return;
-    var txt=(first.nodeValue||'').trim();
-    if(!/^-?\d+$/.test(txt))return;
-    if(sc.dataset.mygS===txt)return;
-    sc.dataset.mygS=txt;
-    
-    var to=parseInt(txt,10),i=0,steps=18;
+  /* the score circle: count from the previous score to the new one, starting at once */
+  function mygWrite(sc,first,v){ first.nodeValue=String(v); sc.__mygLast=String(v); }
+  function mygScoreAnim(sc,txt){
+    var first=sc.firstChild; if(!first||first.nodeType!==3) return;
+    var to=parseInt(txt,10); if(isNaN(to)) return;
+    var from=(sc.__mygVal===undefined?0:sc.__mygVal);
+    clearInterval(sc.__mygIv);
+    sc.__mygT=txt; sc.__mygVal=from;
+    mygWrite(sc,first,from);
     sc.classList.remove('myg-pop');void sc.offsetWidth;sc.classList.add('myg-pop');
-    if(nfReady()){
-      var nf=sc.querySelector('number-flow');
-      if(!nf){nf=document.createElement('number-flow');nf.style.font='inherit';nf.style.color='inherit';first.nodeValue='';sc.insertBefore(nf,sc.firstChild)}
-      try{nf.update(to);return}catch(e){}
-    }
-    var iv=setInterval(function(){
+    var steps=20,i=0;
+    sc.__mygIv=setInterval(function(){
       i++;
       var p=i/steps,e=1-Math.pow(1-p,3);
-      first.nodeValue=String(Math.round(to*e));
-      if(i>=steps){clearInterval(iv);first.nodeValue=txt}
-    },28);
+      var v=Math.round(from+(to-from)*e);
+      mygWrite(sc,first,v);
+      if(i>=steps){clearInterval(sc.__mygIv);mygWrite(sc,first,to);sc.__mygVal=to;sc.__mygT=String(to);}
+    },45);
   }
-  setInterval(function(){try{animateScore()}catch(e){}},700);
+  function mygScoreWatch(){
+    var sc=document.getElementById('sc');
+    if(!sc||sc.__mygW) return;
+    sc.__mygW=1;
+    try{
+      new MutationObserver(function(){
+        try{
+          var t=(sc.firstChild&&sc.firstChild.nodeValue||'').trim();
+          if(!/^-?\d+$/.test(t)) return;
+          if(t===sc.__mygLast) return;
+          if(t===sc.__mygT) return;
+          mygScoreAnim(sc,t);
+        }catch(e){}
+      }).observe(sc,{childList:true,characterData:true,subtree:true});
+    }catch(e){}
+  }
+  setInterval(function(){try{mygScoreWatch()}catch(e){}},400);
   setInterval(function(){try{scanResults(document.querySelector('.calc-wrap')||document.body)}catch(e){}},800);
 
   function wire(){
