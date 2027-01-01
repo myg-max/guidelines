@@ -63,7 +63,7 @@
   var topBtn=document.createElement('button');
   topBtn.id='mygTop';topBtn.type='button';topBtn.textContent='\u2191';
   topBtn.setAttribute('aria-label','Back to top');
-  topBtn.onclick=function(){try{scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){scrollTo(0,0)}};
+  topBtn.onclick=function(){try{scrollTo({top:0,behavior:reduce?'auto':'smooth'})}catch(e){scrollTo(0,0)}try{if(lastScroller)lastScroller.scrollTop=0}catch(e){}};
   document.body.appendChild(topBtn);
 
   function openPanel(){
@@ -84,22 +84,27 @@
     return max>0?Math.max(0,Math.min(1,y/max)):0;
   }
   var rafP=false;
+  var lastScroller=null;
   function scrollState(){
     rafP=false;
-    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var se=document.scrollingElement||document.documentElement;
+    var y=window.scrollY||se.scrollTop||0;
+    if(!y&&lastScroller&&lastScroller.scrollTop>0)y=lastScroller.scrollTop;
     document.body.classList.toggle('myg-scrolled',y>4);
     topBtn.classList.toggle('on',y>380);
     topBtn.style.setProperty('--p',progress().toFixed(3));
     try{bar.style.transform='scaleX('+progress().toFixed(3)+')'}catch(e){}
     checkRead();
   }
-  addEventListener('scroll',function(){
+  addEventListener('scroll',function(ev){
+    var tg=ev&&ev.target;
+    if(tg&&tg.nodeType===1&&tg!==document.documentElement&&tg.scrollTop>0)lastScroller=tg;
     if(rafP)return;
     rafP=true;
     var run=function(){if(rafP){rafP=false;try{scrollState()}catch(e){}}};
     requestAnimationFrame(run);
     setTimeout(run,120);
-  },{passive:true});
+  },{passive:true,capture:true});
   try{var hd=document.querySelector('header');if(hd)document.body.style.setProperty('--myg-hdr',hd.offsetHeight+'px')}catch(e){}
   scrollState();
 
