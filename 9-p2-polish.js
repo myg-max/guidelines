@@ -40,10 +40,11 @@
   }
 
   function enhance(){
-    index(document.getElementById('emqGrid'));
-    index(document.getElementById('emqOptList'));
-    index(document.getElementById('emqAnswers'));
-    index(document.getElementById('emqReviewList'));
+    var sel=['#emqGrid','.grid','#emqOptList','#emqAnswers','.opts','#emqReviewList'];
+    for(var i=0;i<sel.length;i++){
+      var els=document.querySelectorAll(sel[i]);
+      for(var j=0;j<els.length;j++) index(els[j]);
+    }
   }
 
   ready(function(){
