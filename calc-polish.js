@@ -158,13 +158,12 @@
     if(!b)return;
     var label=(b.textContent||'').toLowerCase();
     if(!/calculate|compute|add reading/.test(label))return;
-    var empty=false,req=document.querySelectorAll('input[required],select[required],[aria-required="true"]');
-    for(var i=0;i<req.length;i++){
-      var r=req[i];
-      if(r.offsetParent===null)continue;
-      if(r.type==='checkbox'){if(!r.checked)empty=true}
-      else if(!String(r.value||'').trim())empty=true;
-    }
+    /* nothing filled in at all -> the app has nothing to calculate: shake instead of a dead click */
+    var fields=[].slice.call(document.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
+      .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio'].indexOf(r.type)<0});
+    var any=false;
+    for(var i=0;i<fields.length;i++){if(String(fields[i].value||'').trim())any=true}
+    var empty=fields.length>0&&!any;
     var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
     if(empty){
       host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
