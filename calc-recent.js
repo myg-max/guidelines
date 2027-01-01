@@ -1,0 +1,61 @@
+/* My O&G Calculators trial: recent calculations, compare, combined sheet. Additive only. */
+/* 24 recent calculations, 27 compare two results, 28 combined print sheet.
+   The calculator screens run in sandboxed frames, so they post each finished result here. */
+(function(){
+  var KEY='mygCalcRecent';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){return []}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,12)))}catch(e){}}
+  addEventListener('message',function(e){
+    var d=e.data||{};
+    if(!d||d.myg!=='res'||!d.text)return;
+    var a=load();
+    if(a[0]&&a[0].text===d.text&&a[0].title===d.title)return;
+    a.unshift({hash:location.hash||'',title:(d.title||'Calculator').slice(0,80),text:String(d.text).slice(0,600),ts:Date.now()});
+    save(a);render();
+  });
+  function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function sheet(items,title){
+    var w=open('','_blank');
+    if(!w)return;
+    w.document.write('<title>'+esc(title)+'</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:14px/1.5 system-ui,sans-serif;padding:18px;color:#0d2b28}h2{font-size:16px;margin:18px 0 4px}p{white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid #dfe6e4;border-radius:10px}small{color:#5b6b6a}</style><h1 style="font-size:18px">'+esc(title)+'</h1><small>Dr. Mostafa ElGendy - MRCOG</small>');
+    items.forEach(function(r){w.document.write('<h2>'+esc(r.title)+'</h2><small>'+new Date(r.ts).toLocaleString()+'</small><p>'+esc(r.text)+'</p>')});
+    w.document.write('<script>setTimeout(function(){window.print()},400)<'+'/script>');
+    w.document.close();
+  }
+  function compare(a,b){
+    var w=open('','_blank');
+    if(!w)return;
+    w.document.write('<title>Compare results</title><meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:13px/1.5 system-ui,sans-serif;padding:14px;color:#0d2b28;display:flex;gap:12px}div{flex:1;min-width:0}p{white-space:pre-wrap;padding:10px;border:1px solid #dfe6e4;border-radius:10px}h2{font-size:14px}</style><div><h2>'+esc(a.title)+'</h2><small>'+new Date(a.ts).toLocaleString()+'</small><p>'+esc(a.text)+'</p></div><div><h2>'+esc(b.title)+'</h2><small>'+new Date(b.ts).toLocaleString()+'</small><p>'+esc(b.text)+'</p></div>');
+    w.document.close();
+  }
+  function render(){
+    var a=load();
+    var home=document.querySelector('.tile');
+    var host=document.getElementById('mygRecent');
+    if(!home){if(host)host.style.display='none';return}
+    if(!host){
+      host=document.createElement('div');host.id='mygRecent';
+      home.parentNode.insertBefore(host,home);
+    }
+    if(!a.length){host.style.display='none';return}
+    host.style.display='block';
+    var rows=a.slice(0,5).map(function(r,i){
+      return '<button class="myg-recent-row" data-i="'+i+'"><b>'+esc(r.title)+'</b><span>'+new Date(r.ts).toLocaleTimeString()+'</span></button>';
+    }).join('');
+    host.innerHTML='<h3>Recent calculations</h3><div class="myg-recent-list">'+rows+'</div>'+
+      '<div class="myg-recent-actions"><button data-act="compare">Compare last two</button><button data-act="sheet">Print sheet</button></div>';
+    host.onclick=function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.act==='compare'){
+        var same=a.filter(function(r){return r.title===a[0].title}).slice(0,2);
+        if(same.length<2)return;
+        compare(same[0],same[1]);return;
+      }
+      if(b.dataset.act==='sheet'){sheet(a.slice(0,6),'Combined calculator sheet');return}
+      var rec=a[parseInt(b.dataset.i,10)];
+      if(rec&&rec.hash){location.hash=rec.hash;setTimeout(function(){location.reload()},120)}
+    };
+  }
+  setInterval(render,1200);
+  addEventListener('hashchange',function(){setTimeout(render,300)});
+})();
