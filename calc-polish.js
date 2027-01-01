@@ -98,6 +98,15 @@
   /* ---------- result numbers: 1 count-up, 7 step count, 18 pop, 2 panel open ---------- */
   var lastText={};
   function nfReady(){try{return !!(window.customElements&&customElements.get('number-flow'))}catch(e){return false}}
+  (function ensureNF(){
+    if(nfReady())return;
+    try{
+      var s=document.createElement('script');
+      s.src='/guidelines/calc-numberflow.js?v=3';
+      s.async=false;
+      (document.head||document.documentElement).appendChild(s);
+    }catch(e){}
+  })();
   function nfFor(el){
     if(!nfReady())return null;
     if(el.__mygNF)return el.__mygNF;
