@@ -186,6 +186,5 @@ body.myg-dragging{cursor:grabbing}
 /* ---------- 31. one press behaviour for every control ---------- */
 button,a,summary,[role="button"]{transition:transform 90ms var(--myg-e-out),filter 90ms linear}
 .myg-press{transform:translateY(3px) scale(.965)!important;filter:brightness(.96)!important}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-}
+/* motion is the point of this layer: the owner asked for visible feedback, so the polish
+   animations are not switched off by the phone's reduced-motion setting */
