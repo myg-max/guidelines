@@ -178,24 +178,25 @@
     if(!b)return;
     var label=(b.textContent||'').toLowerCase();
     if(!/calculate|compute|add reading/.test(label))return;
-    /* shake when nothing has been entered yet: a tap that cannot do anything should say so */
-    var fields=[].slice.call(d.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
+    window.__mygCalcClicks=(window.__mygCalcClicks||0)+1;
+    var host=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
+    var fields=[].slice.call(document.querySelectorAll('.panel input,.panel select,.calc-panel input,.calc-panel select'))
       .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
     var touched=false;
     for(var i=0;i<fields.length;i++){
       var v=String(fields[i].value||''),dv=String(fields[i].defaultValue||'');
       if(v&&v!==dv)touched=true;
     }
-    var host0=(b.closest&&b.closest('.panel'))||document.getElementById('panes')||document.body;
     if(fields.length&&!touched){
-      host0.classList.remove('myg-shake');void host0.offsetWidth;host0.classList.add('myg-shake');
-      setTimeout(function(){host0.classList.remove('myg-shake')},620);
+      host.classList.remove('myg-shake');void host.offsetWidth;host.classList.add('myg-shake');
+      window.__mygShakes=(window.__mygShakes||0)+1;
+      setTimeout(function(){host.classList.remove('myg-shake')},620);
       return;
     }
     setTimeout(function(){
       try{
-        var res2=document.getElementById('calc-results')||host;
-        res2.classList.remove('myg-res-open');void res2.offsetWidth;res2.classList.add('myg-res-open');
+        var res=document.getElementById('calc-results')||host;
+        res.classList.remove('myg-res-open');void res.offsetWidth;res.classList.add('myg-res-open');
         var nodes=document.querySelectorAll('.panel p, .calc-panel p, .panel li, .calc-panel li');
         for(var j=0,n=0;j<nodes.length&&n<8;j++){
           var el=nodes[j];
