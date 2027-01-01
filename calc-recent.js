@@ -29,13 +29,15 @@
       return w;
     }catch(e){return null}
   }
-  function sheet(items,title){
+  function sheetHTML(items,title){
     var head='<meta name=viewport content="width=device-width,initial-scale=1"><style>body{font:14px/1.5 system-ui,sans-serif;padding:18px;color:#0d2b28}h2{font-size:16px;margin:18px 0 4px}p{white-space:pre-wrap;margin:0 0 10px;padding:10px;border:1px solid #dfe6e4;border-radius:10px}small{color:#5b6b6a}</style>';
     var body='<title>'+esc(title)+'</title>'+head+'<h1 style="font-size:18px">'+esc(title)+'</h1><small>Dr. Mostafa ElGendy - MRCOG</small>';
     items.forEach(function(r){body+='<h2>'+esc(r.title)+'</h2><small>'+new Date(r.ts).toLocaleString()+'</small><p>'+esc(r.text)+'</p>'});
     body+='<scr'+'ipt>setTimeout(function(){window.print()},500)</scr'+'ipt>';
-    openHTML(body);
+    return body;
   }
+  window.__mygSheetHTML=function(){return sheetHTML(load().slice(0,6),'Combined calculator sheet')};
+  function sheet(items,title){openHTML(sheetHTML(items,title))}
   function compare(a,b){
     var host=document.getElementById('mygRecent');
     if(!host)return;
