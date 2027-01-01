@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My O&amp;G Calculators - trial build</title><meta name="robots" content="noindex,nofollow"><p id="calc-load-status" role="status">Loading My O&amp;G Calculators…</p><script>(function(){try{var k='myg_purge_v9';if(localStorage.getItem(k)==='1')return;localStorage.setItem(k,'1');if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(n){try{caches.delete(n)}catch(e){}})})}}catch(e){}})();</script><script>(async()=>{try{const res=await fetch('/guidelines/1-calc-release-v2-content.html?v=9',{cache:'no-store'});if(!res.ok)throw Error();const raw=await res.text();if(!raw.includes('calc-secure-content'))throw Error();var out=raw.replaceAll('/guidelines/calculator-gate.js','/guidelines/7-calc-release-v2-gate-offline48.js').replaceAll('/guidelines/calculator-192.png','/guidelines/2-calc-release-v2-192.png').replaceAll('/guidelines/calculator-512.png','/guidelines/8-calc-release-v2-512.png').replaceAll('/guidelines/calculator.webmanifest','/guidelines/calc-release-v2-public.webmanifest').replaceAll('/guidelines/calculator-sw.js','/guidelines/calc-release-v2-worker.js');
-out='<link rel="stylesheet" href="/guidelines/calc-polish.css?v=13">'+out.replace('</body>','<scr'+'ipt src="/guidelines/calc-polish.js?v=13"><'+'/scr'+'ipt></body>');
+out='<link rel="stylesheet" href="/guidelines/calc-polish.css?v=14">'+out.replace('</body>','<scr'+'ipt src="/guidelines/calc-polish.js?v=14"><'+'/scr'+'ipt></body>');
 document.open();document.write(out);document.close();
 /* The calculators run inside sandboxed srcdoc frames (no allow-same-origin), so the parent page
    cannot reach into them. Their HTML is decoded from base64 at runtime; wrap the decoder so the
@@ -11,8 +11,8 @@ document.open();document.write(out);document.close();
       var t=D.apply(this,arguments);
       try{
         if(t&&t.indexOf('myg-kit-js')<0&&t.indexOf('</body>')>-1&&t.indexOf('<')>-1&&t.length>500){
-          t=t.replace('</head>','<link rel="stylesheet" href="/guidelines/calc-polish.css?v=13"></head>')
-             .replace('</body>','<scr'+'ipt id="myg-kit-js" src="/guidelines/calc-polish.js?v=13"><'+'/scr'+'ipt></body>');
+          t=t.replace('</head>','<link rel="stylesheet" href="/guidelines/calc-polish.css?v=14"></head>')
+             .replace('</body>','<scr'+'ipt id="myg-kit-js" src="/guidelines/calc-polish.js?v=14"><'+'/scr'+'ipt></body>');
         }
       }catch(e){}
       return t;
