@@ -110,6 +110,27 @@
       animateNumber(el);
     }
   }
+  /* the score circle keeps its number as a bare text node followed by <small>SCORE</small> */
+  function animateScore(){
+    var sc=document.getElementById('sc');if(!sc)return;
+    var first=sc.firstChild;
+    if(!first||first.nodeType!==3)return;
+    var txt=(first.nodeValue||'').trim();
+    if(!/^-?\d+$/.test(txt))return;
+    if(sc.dataset.mygS===txt)return;
+    sc.dataset.mygS=txt;
+    if(reduce)return;
+    var to=parseInt(txt,10),i=0,steps=18;
+    sc.classList.remove('myg-pop');void sc.offsetWidth;sc.classList.add('myg-pop');
+    var iv=setInterval(function(){
+      i++;
+      var p=i/steps,e=1-Math.pow(1-p,3);
+      first.nodeValue=String(Math.round(to*e));
+      if(i>=steps){clearInterval(iv);first.nodeValue=txt}
+    },28);
+  }
+  setInterval(function(){try{animateScore()}catch(e){}},700);
+
   function wire(){
     wireInputs();
     var pane=document.getElementById('panes');
