@@ -33,7 +33,7 @@
   function start(){
     if(started)return;started=true;
     document.body.classList.add('myg-in');
-    stamp();demoRoll();markRead();
+    stamp();markRead();
   }
   var waited=0,iv=setInterval(function(){
     waited+=120;
@@ -154,80 +154,6 @@
     setTimeout(function(){sk.classList.remove('on')},1600);
   },true);
 
-  /* ---------- demo panel ---------- */
-  var demo=null,demoNum=null;
-  function demoRoll(){
-    if(!demoNum)return;
-    countUp(demoNum,1284+Math.floor(Math.random()*40),620);
-  }
-  function buildDemo(){
-    var list=document.getElementById('list');
-    if(!list||!list.parentNode||document.getElementById('mygDemo'))return;
-    demo=document.createElement('div');demo.id='mygDemo';
-    demo.innerHTML='<div class="dh">Demo <span>- not real data</span><button class="dx" type="button" aria-label="Hide demo">&times;</button></div>'
-      +'<div class="dr"><div class="dcard"><div class="card k-gtg" style="margin:0"><div class="r">'
-      +'<span class="nw">NEW</span><span class="b">GTG 63</span><span class="t">New card, with the gold sweep</span>'
-      +'</div></div></div><div class="dnum"><b id="mygDemoNum">0</b>'
-      +'<button id="mygDemoRoll" type="button">Roll</button></div></div>'
-      +'<div class="chips"><button data-t="wave" type="button">Card wave</button>'
-      +'<button data-t="slide" type="button">Tab slide</button>'
-      +'<button data-t="confetti" type="button">Confetti</button>'
-      +'<button data-t="star" type="button">Star</button>'
-      +'<button data-t="loading" type="button">Loading</button>'
-      +'<button data-t="count" type="button">Counter</button></div>';
-    list.parentNode.insertBefore(demo,list);
-    demoNum=document.getElementById('mygDemoNum');
-    document.getElementById('mygDemoRoll').onclick=demoRoll;
-    demo.querySelector('.dx').onclick=function(){demo.remove();demo=null;demoNum=null};
-    demo.querySelector('.chips').addEventListener('click',function(e){
-      var b=e.target;while(b&&b!==demo&&b.tagName!=='BUTTON')b=b.parentNode;
-      if(!b||b===demo)return;
-      var t=b.getAttribute('data-t');
-      if(t==='wave')replayWave();
-      else if(t==='slide'){document.body.classList.remove('myg-slide-l','myg-slide-r');void document.body.offsetWidth;document.body.classList.add('myg-slide-r');setTimeout(function(){document.body.classList.remove('myg-slide-r')},900)}
-      else if(t==='confetti')celebrate();
-      else if(t==='star'){var s=document.querySelector('.fv-star');if(s){s.scrollIntoView({block:'center'});setTimeout(function(){popStar(s)},250)}}
-      else if(t==='loading'){showSk();setTimeout(function(){hideSk(0)},1100)}
-      else if(t==='count')demoRoll();
-    });
-  }
-  buildDemo();
-  try{
-    var btns=document.querySelectorAll('button,a');
-    for(var bi=0;bi<btns.length;bi++){
-      var tx=(btns[bi].textContent||'').toLowerCase();
-      if(tx.indexOf('g60')>=0){btns[bi].classList.add('myg-glow');break}
-    }
-  }catch(e){}
-
-  /* ---------- cards tilt with the finger (touch, not hover) ---------- */
-  var tiltEl=null;
-  function resetTilt(){if(tiltEl){tiltEl.style.transform='';tiltEl=null}}
-  function tiltAt(x,y,el){
-    var t=el||document.elementFromPoint(x,y);
-    while(t&&t!==document&&!(t.classList&&t.classList.contains('card')))t=t.parentNode;
-    if(!t||t===document||!t.classList){resetTilt();return}
-    if(tiltEl&&tiltEl!==t)resetTilt();
-    var r=t.getBoundingClientRect();
-    var dx=Math.max(-1,Math.min(1,(x-r.left-r.width/2)/(r.width/2)));
-    var dy=Math.max(-1,Math.min(1,(y-r.top-r.height/2)/(r.height/2)));
-    t.style.transform='perspective(620px) rotateY('+(dx*7).toFixed(2)+'deg) rotateX('+(-dy*5).toFixed(2)+'deg) scale(.995)';
-    tiltEl=t;
-  }
-  if(!reduce){
-    addEventListener('touchstart',function(e){
-      if(!e.touches||!e.touches.length)return;
-      tiltAt(e.touches[0].clientX,e.touches[0].clientY,e.target);
-    },{passive:true});
-    addEventListener('touchmove',function(e){
-      if(!e.touches||!e.touches.length)return;
-      tiltAt(e.touches[0].clientX,e.touches[0].clientY,e.target);
-    },{passive:true});
-    ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,resetTilt,{passive:true})});
-    addEventListener('pointermove',function(e){if(e.pointerType==='mouse')tiltAt(e.clientX,e.clientY)},{passive:true});
-    addEventListener('pointerup',resetTilt,{passive:true});
-  }
-
   /* ---------- finishing a topic ---------- */
   function loadRead(){try{return JSON.parse(localStorage.getItem(READKEY)||'{}')||{}}catch(e){return {}}}
   function saveRead(m){try{localStorage.setItem(READKEY,JSON.stringify(m))}catch(e){}}
@@ -319,48 +245,6 @@
     window.__mygDealT=setTimeout(function(){document.body.classList.remove('myg-deal')},1400);
   }
 
-  /* ---------- long press peek ---------- */
-  var peek=null,peekT=null,peekStart=null;
-  function hidePeek(){if(peek){peek.remove();peek=null}clearTimeout(peekT);peekT=null}
-  function showPeek(card,x,y){
-    var title=card.querySelector('.t'),badge=card.querySelector('.b');
-    if(!title)return;
-    var body='';
-    var sw=card.querySelector('details .sw');
-    if(sw){
-      var txt=(sw.textContent||'').replace(/\s+/g,' ').trim();
-      body=txt.slice(0,180)+(txt.length>180?'\u2026':'');
-    }
-    peek=document.createElement('div');peek.id='mygPeek';
-    peek.innerHTML='<b>'+(badge?badge.textContent+' \u00b7 ':'')+title.textContent+'</b>'
-      +(body?'<span>'+body+'</span>':'')
-      +'<i>Peek - tap the card to open</i>';
-    document.body.appendChild(peek);
-    var w=Math.min(360,window.innerWidth*0.86);
-    var left=Math.max(10,Math.min(window.innerWidth-w-10,x-w/2));
-    var top=Math.max(70,Math.min(window.innerHeight-160,y+18));
-    peek.style.left=left+'px';peek.style.top=top+'px';peek.style.width=w+'px';
-    if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
-  }
-  addEventListener('touchstart',function(e){
-    if(!e.touches||!e.touches.length)return;
-    var t=e.target;
-    while(t&&t!==document&&!(t.classList&&t.classList.contains('card')))t=t.parentNode;
-    if(!t||t===document||!t.classList)return;
-    var card=t,x=e.touches[0].clientX,y=e.touches[0].clientY;
-    peekStart={x:x,y:y};
-    clearTimeout(peekT);
-    peekT=setTimeout(function(){showPeek(card,x,y)},480);
-  },{passive:true});
-  addEventListener('touchmove',function(e){
-    if(!peekT&&!peek)return;
-    if(!e.touches||!e.touches.length)return;
-    var dx=Math.abs(e.touches[0].clientX-(peekStart?peekStart.x:0)),dy=Math.abs(e.touches[0].clientY-(peekStart?peekStart.y:0));
-    if(dx>12||dy>12)hidePeek();
-  },{passive:true});
-  ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){setTimeout(hidePeek,900)},{passive:true})});
-  addEventListener('scroll',hidePeek,{passive:true});
-
   /* ---------- pull to refresh ---------- */
   var pullStart=null,pullDist=0,pullReady=false;
   addEventListener('touchstart',function(e){
@@ -382,24 +266,6 @@
     pullReady=false;
   },{passive:true})});
 
-
-  /* ---------- latest updates ticker ---------- */
-  try{
-    var sub=document.getElementById('sub'),badges=document.querySelectorAll('#tabs .tab'),parts=[];
-    if(sub&&sub.textContent.trim())parts.push(sub.textContent.trim());
-    for(var bi2=0;bi2<badges.length;bi2++){
-      var nm=(badges[bi2].textContent||'').replace(/\s+/g,' ').trim();
-      if(nm)parts.push(nm);
-    }
-    if(parts.length){
-      var tk=document.createElement('div');tk.id='mygTick';
-      tk.innerHTML='<span class="t">'+parts.join('   \u00b7   ')+'   \u00b7   Made by Dr. Mostafa ElGendy, MRCOG</span>';
-      var hd=document.querySelector('header');
-      if(hd&&hd.parentNode)hd.parentNode.insertBefore(tk,hd.nextSibling);
-      tk.addEventListener('touchstart',function(){tk.classList.add('pause')},{passive:true});
-      tk.addEventListener('touchend',function(){tk.classList.remove('pause')},{passive:true});
-    }
-  }catch(e){}
 
   /* ---------- drag to reorder favourites ---------- */
   var FAVORD='mygFavOrderV1';
@@ -485,26 +351,6 @@
     if(dragTimer){clearTimeout(dragTimer);dragTimer=null}
   },{passive:false});
   ['touchend','touchcancel'].forEach(function(ev){addEventListener(ev,function(){clearTimeout(dragTimer);dragTimer=null;endDrag()},{passive:true})});
-
-  /* ---------- night mode ---------- */
-  var nightBtn=document.createElement('button');
-  nightBtn.id='mygNight';nightBtn.type='button';
-  function paintNight(){
-    var on=document.body.classList.contains('myg-night');
-    nightBtn.textContent=on?'\u2600':'\u263E';
-    nightBtn.setAttribute('aria-label',on?'Switch to day mode':'Switch to night mode');
-  }
-  nightBtn.onclick=function(){
-    var on=document.body.classList.toggle('myg-night');
-    try{localStorage.setItem('mygNight',on?'1':'0')}catch(e){}
-    nightBtn.classList.add('spin');
-    setTimeout(function(){nightBtn.classList.remove('spin')},480);
-    paintNight();
-  };
-  document.body.appendChild(nightBtn);
-  try{if(localStorage.getItem('mygNight')==='1')document.body.classList.add('myg-night')}catch(e){}
-  paintNight();
-
 
   /* ---------- reading progress line ---------- */
   var bar=document.createElement('div');bar.id='mygBar';document.body.appendChild(bar);

@@ -95,8 +95,6 @@ body.myg-scrolled header::after{opacity:1}
   box-shadow:0 6px 20px rgba(18,53,91,.4);opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;
   transition:opacity var(--myg-t2) linear,transform var(--myg-t2) var(--myg-e-out)}
 #mygTop.on{opacity:1;transform:none;pointer-events:auto}
-/* ---------- 9. cards tilt with the finger ---------- */
-#list>.card{transition:transform 160ms ease-out}
 /* ---------- 10. revision card flips in ---------- */
 #rcov{perspective:1100px}
 #rcov .rcc{transform-origin:50% 50%;animation:myg-flip 460ms var(--myg-e-out)}
@@ -119,26 +117,12 @@ body.myg-scrolled header::after{opacity:1}
 .rcb1:active,.btns span:active,.ap-btn:active,#refresh:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 3px 7px rgba(18,53,91,.32),0 0 0 rgba(0,0,0,0)}
 .tab:active{transform:translateY(3px) scale(.95)}
 .card a.r:active{transform:translateY(2.5px) scale(.982);box-shadow:inset 0 3px 8px rgba(24,40,60,.13)}
-/* ---------- demo chips ---------- */
-#mygDemo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#mygDemo .chips button{border:1px solid #cfd8e2;background:#f7f9fb;color:#12355B;border-radius:14px;
-  padding:7px 11px;font:700 11.5px/1 system-ui,sans-serif;cursor:pointer;transition:transform 90ms var(--myg-e-out),background-color 120ms}
-#mygDemo .chips button:active{transform:translateY(2px) scale(.95);background:#e8eff6}
 /* ---------- preview chip and demo panel ---------- */
 #mygPv{position:fixed;left:10px;bottom:10px;z-index:9000;font:600 10px/1 system-ui,sans-serif;letter-spacing:.3px;
   color:#fff;background:rgba(18,53,91,.82);border-radius:20px;padding:7px 11px;opacity:0;transform:translateY(6px);
   transition:opacity .35s ease,transform .35s ease;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #mygPv.on{opacity:1;transform:none}
-#mygDemo{margin:8px 10px 12px;background:#fff;border:1px dashed #c9c3b6;border-radius:14px;padding:9px 11px 11px;
   box-shadow:0 2px 9px rgba(24,40,60,.06)}
-#mygDemo .dh{display:flex;align-items:center;gap:7px;font:700 11px/1 system-ui,sans-serif;color:#12355B;letter-spacing:.4px;text-transform:uppercase}
-#mygDemo .dh span{font-weight:600;color:#8a97a4;letter-spacing:0;text-transform:none}
-#mygDemo .dx{margin-left:auto;border:0;background:transparent;color:#8a97a4;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px}
-#mygDemo .dr{display:flex;gap:10px;align-items:center;margin-top:9px}
-#mygDemo .dcard{flex:1;min-width:0}
-#mygDemo .dnum{flex:none;text-align:center;min-width:96px}
-#mygDemo .dnum b{display:block;font:700 26px/1 system-ui,sans-serif;color:#12355B;font-variant-numeric:tabular-nums}
-#mygDemo .dnum button{margin-top:6px;border:1px solid #1B6F8A;color:#1B6F8A;background:#fff;border-radius:14px;
   padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
 
 /* ---------- 13. sound waves on the Listen button while it plays ---------- */
@@ -163,45 +147,6 @@ body.myg-slide-l #list>.card{animation-name:myg-rise-l}
 /* ---------- 19. search results deal in one after another ---------- */
 body.myg-deal #list>.card{animation:myg-deal 340ms var(--myg-e-out) backwards;animation-delay:calc(var(--myg-i,0)*38ms)}
 @keyframes myg-deal{from{opacity:0;transform:translateY(-16px) scale(.99)}to{opacity:1;transform:none}}
-/* ---------- 20. long press peek ---------- */
-#mygPeek{position:fixed;z-index:8600;max-width:min(86vw,360px);background:#fff;border-radius:14px;padding:12px 14px;
-  box-shadow:0 16px 36px rgba(10,30,50,.3);border:1px solid #e6ebf0;animation:myg-peek 220ms var(--myg-e-out)}
-@keyframes myg-peek{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
-#mygPeek b{display:block;font:700 13.5px/1.35 system-ui,-apple-system,sans-serif;color:#12355B;margin:0 0 5px}
-#mygPeek span{display:block;font:400 12.5px/1.5 system-ui,-apple-system,sans-serif;color:#4a5a68}
-#mygPeek i{display:block;font:600 10px/1 system-ui,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#8a97a4;margin:8px 0 0;font-style:normal}
-/* ---------- 21. night mode ---------- */
-#mygNight{position:fixed;right:12px;top:56px;z-index:65;width:40px;height:40px;border:0;border-radius:50%;
-  background:rgba(255,255,255,.94);color:#12355B;font-size:17px;line-height:40px;text-align:center;cursor:pointer;padding:0;
-  box-shadow:0 4px 14px rgba(18,53,91,.25);transition:transform 460ms var(--myg-e-spring),background-color 240ms linear}
-#mygNight:active{transform:scale(.9)}
-#mygNight.spin{transform:rotate(360deg)}
-body.myg-night{background:#11161d;color:#e6ecf2}
-body.myg-night a.r{background:#1a222c;color:#e6ecf2;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-body.myg-night .t{color:#e6ecf2}
-body.myg-night .s{color:#9fb0c0}
-body.myg-night .sum{background:#172029;color:#dbe4ec}
-body.myg-night .sum li,body.myg-night .sum p{color:#dbe4ec}
-body.myg-night .sum summary{color:#cfe0ee}
-body.myg-night .sum td,body.myg-night .sum th{border-color:#2b3946!important}
-body.myg-night footer{color:#8fa0b0}
-body.myg-night #q{background:#1a222c;color:#e6ecf2}
-body.myg-night .btns span,body.myg-night .rcrow button{background:#1f2a35;border-color:#2c3a47;color:#bcd2e2}
-body.myg-night .rcrow{background:#18222c}
-body.myg-night .sum{background:#172029}
-body.myg-night .card{border-left-color:var(--c)}
-body.myg-night .tab{background:rgba(255,255,255,.10)}
-body.myg-night .b{background:#22303c}
-body.myg-night #mygDemo{background:#1a222c;border-color:#2c3a47;color:#e6ecf2}
-body.myg-night #mygDemo .dnum b{color:#e6ecf2}
-body.myg-night #mygSug{background:#1a222c;border-color:#2c3a47}
-body.myg-night #mygSug button{background:#1a222c;color:#e6ecf2;border-color:#2c3a47}
-body.myg-night #mygPeek{background:#1a222c;border-color:#2c3a47}
-body.myg-night #mygPeek b{color:#cfe0ee}
-body.myg-night #mygPeek span{color:#b6c6d4}
-body.myg-night #mygTop{background:radial-gradient(closest-side,#1a222c 72%,transparent 73%),conic-gradient(#F2B01E calc(var(--p,0) * 360deg),rgba(255,255,255,.18) 0)}
-body.myg-night #mygNight{background:rgba(26,34,44,.96);color:#F2B01E}
-
 /* ---------- 22. reading progress line at the very top ---------- */
 #mygBar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:9998;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,#F2B01E,#1F8A5B 55%,#1B6F8A);pointer-events:none;transition:transform 90ms linear}
@@ -212,7 +157,6 @@ body.myg-night #mygNight{background:rgba(26,34,44,.96);color:#F2B01E}
 @keyframes myg-tabflash{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* ---------- 24. section headers stick ---------- */
 #list>h3{position:sticky;top:var(--myg-hdr,0px);z-index:4;background:var(--myg-warm);padding:8px 4px 7px;margin-left:0;margin-right:0}
-body.myg-night #list>h3{background:#11161d}
 /* ---------- 25. G60 glow ---------- */
 .myg-glow{animation:myg-glow 2.6s ease-in-out infinite}
 @keyframes myg-glow{0%,100%{box-shadow:0 0 0 rgba(242,176,30,0)}50%{box-shadow:0 0 16px rgba(242,176,30,.75),0 0 3px rgba(242,176,30,.9)}}
@@ -231,14 +175,6 @@ body.myg-night #list>h3{background:#11161d}
 .card a.r::after{content:'';position:absolute;inset:0;border-radius:13px;pointer-events:none;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.75);opacity:.9;transition:box-shadow 200ms}
 .card a.r:active::after{box-shadow:inset 0 0 0 2px rgba(242,176,30,.55),inset 0 0 14px rgba(242,176,30,.22)}
-body.myg-night .card a.r::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-body.myg-night .card a.r:active::after{box-shadow:inset 0 0 0 2px rgba(242,176,30,.5)}
-/* ---------- 29. latest updates ticker ---------- */
-#mygTick{position:relative;overflow:hidden;height:26px;margin:0;background:linear-gradient(90deg,#12355B,#1B6F8A);color:#fff;
-  font:600 11.5px/26px system-ui,-apple-system,sans-serif;letter-spacing:.2px;white-space:nowrap}
-#mygTick .t{display:inline-block;padding-left:100%;animation:myg-tick 34s linear infinite;will-change:transform}
-#mygTick.pause .t{animation-play-state:paused}
-@keyframes myg-tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 /* ---------- 30. favourites drag reorder ---------- */
 #list>.card.myg-drag{position:relative;z-index:20;transform:scale(1.02);box-shadow:0 12px 26px rgba(18,53,91,.28);
   transition:none;touch-action:none}
