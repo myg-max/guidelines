@@ -183,10 +183,12 @@
     window.__mygCalcClicks=(window.__mygCalcClicks||0)+1;
     var host=(b.closest&&b.closest('.calc-wrap,.panel,.calc-panel,.card'))||document.querySelector('.calc-wrap')||document.body;
     var fields=[].slice.call(document.querySelectorAll('.calc-wrap input,.calc-wrap select,.panel input,.panel select,.calc-panel input,.calc-panel select'))
-      .filter(function(r){return r.offsetParent!==null&&['hidden','search','checkbox','radio','submit','button'].indexOf(r.type)<0});
+      .filter(function(r){return r.offsetParent!==null&&['hidden','search','submit','button'].indexOf(r.type)<0});
     var touched=false;
     for(var i=0;i<fields.length;i++){
-      var v=String(fields[i].value||''),dv=String(fields[i].defaultValue||'');
+      var r0=fields[i];
+      if(r0.type==='checkbox'||r0.type==='radio'){if(r0.checked)touched=true;continue}
+      var v=String(r0.value||''),dv=String(r0.defaultValue||'');
       if(v&&v!==dv)touched=true;
     }
     if(fields.length&&!touched){
