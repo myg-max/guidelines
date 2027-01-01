@@ -1,4 +1,5 @@
 var SUMS_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/sums.json";
+var DATA_VER="20270101c"; /* bumped when the payload must be re-fetched past any cache */
 var REFRESH_URL="https://raw.githubusercontent.com/myg-max/guidelines-data/main/data.json";
 var D=window.DATA,DATE=window.DATA_DATE;
 try{var sv=JSON.parse(localStorage.getItem("gl_data")||"null");if(sv&&sv.data&&sv.data.gtg){D=sv.data;DATE=sv.date||DATE;}}catch(e){}
@@ -250,12 +251,12 @@ function diff(nd){var o=idx(D),n=idx(nd),r=[];
  return r}
 function syncAll(manual){
  if(manual)rm.textContent="Checking...";
- load(REFRESH_URL,function(t,e){
+ load(REFRESH_URL+"?v="+DATA_VER,function(t,e){
   var ok=false;
   if(!e){try{var j=JSON.parse(t);if(!j.data||!j.data.gtg)throw 1;
    var ch=diff(j.data);if(ch.length){AL=ch.concat(AL).slice(0,40);localStorage.setItem("gl_alerts",JSON.stringify(AL))}
    D=j.data;DATE=j.date||DATE;localStorage.setItem("gl_data",JSON.stringify(j));ok=true;render()}catch(x){}}
-  load(SUMS_URL,function(t2,e2){
+  load(SUMS_URL+"?v="+DATA_VER,function(t2,e2){
    var ok2=false;
    if(!e2){try{var j2=JSON.parse(t2);if(!j2.sums)throw 1;fixGtg34Summary(j2.sums);fixGtg57Summary(j2.sums);redirectGtg27a(j2.sums);redirectGtg37a(j2.sums);addGtg31Update(j2.sums);addNg257Tog26(j2.sums);redirectGtg52(j2.sums);redirectGtg64(j2.sums);mergeSums(j2.sums);localStorage.setItem("gl_sums",JSON.stringify(j2));ok2=true;render()}catch(x){}}
    if(manual)rm.textContent=(ok||ok2)?"Updated.":(e&&e2?"No connection. Using the saved list.":"Update file not valid. Using the saved list.")})})}
