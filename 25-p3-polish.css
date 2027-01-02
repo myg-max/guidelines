@@ -1,0 +1,118 @@
+/* Part 2 question bank - motion layer v3
+   Every effect is sized to read on a phone: long staggers, large travel,
+   a press state that shows on touch, and numbers that visibly count.
+   Reduced motion is softened, not switched off, so a phone with "Remove
+   animations" still shows the change. */
+:root{--p2p-ease:cubic-bezier(.2,.8,.2,1);--p2p-t1:200ms;--p2p-t2:460ms;--p2p-t3:700ms;--p2p-rise:30px}
+
+@keyframes p2pFadeUp{from{opacity:0;transform:translateY(var(--p2p-rise))}to{opacity:1;transform:none}}
+@keyframes p2pFade{from{opacity:0}to{opacity:1}}
+@keyframes p2pPop{0%{transform:scale(.88);opacity:0}55%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes p2pSlideIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes p2pShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-8px)}42%{transform:translateX(8px)}66%{transform:translateX(-5px)}84%{transform:translateX(3px)}}
+@keyframes p2pCardIn{from{opacity:0;transform:translateY(34px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes p2pCardOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-16px) scale(.99)}}
+@keyframes p2pChipBump{0%{transform:scale(1)}30%{transform:scale(1.3)}58%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes p2pTapRing{0%{box-shadow:0 0 0 0 rgba(31,92,69,.45)}100%{box-shadow:0 0 0 16px rgba(31,92,69,0)}}
+@keyframes p2pFlashOk{0%{background:#dff2e4}100%{background:transparent}}
+
+/* page entrance: score bar, counter, progress, controls arrive in turn */
+body.p3p .scorebar,body.p3p #emqSection>.qnum,body.p3p .progress,body.p3p .controls{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
+body.p3p .scorebar{animation-delay:60ms}
+body.p3p #emqSection>.qnum{animation-delay:180ms}
+body.p3p .progress{animation-delay:300ms}
+body.p3p .controls{animation-delay:420ms}
+
+/* theme grid: cards arrive one after another */
+body.p3p #emqGrid>*,body.p3p .grid>*{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*70ms)}
+body.p3p .emq-panel,body.p3p #emqGrid button,body.p3p .grid button{transition:transform var(--p2p-t1) var(--p2p-ease),box-shadow var(--p2p-t1) var(--p2p-ease)}
+body.p3p #emqGrid button:hover,body.p3p .grid button:hover{transform:translateY(-3px)}
+body.p3p #emqGrid button:active,body.p3p .grid button:active{transform:translateY(0) scale(.96)}
+
+/* the question card: leaves and returns when the question changes */
+body.p3p .card{transition:box-shadow var(--p2p-t2) var(--p2p-ease)}
+body.p3p .card.p2p-out{animation:p2pCardOut var(--p2p-t1) var(--p2p-ease) both}
+body.p3p .card.p2p-in{animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
+body.p3p .stem{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
+
+/* answer options: a clear one-by-one entrance, then touch feedback */
+body.p3p .opts>*{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*120ms);
+ transition:transform 120ms var(--p2p-ease),background-color 120ms linear,box-shadow 160ms var(--p2p-ease),border-color 120ms linear}
+body.p3p .opts>*:hover{transform:translateX(3px)}
+body.p3p .opts>*:active{transform:scale(.955);background-color:#efe6d6;box-shadow:inset 0 0 0 2px rgba(31,92,69,.35)}
+body.p3p .opts>*.p2p-tapped{animation:p2pTapRing 520ms var(--p2p-ease) both}
+body.p3p .opts>*.correct,body.p3p .opts>*.right{animation:p2pPop 520ms var(--p2p-ease) both}
+body.p3p .opts>*.wrong,body.p3p .opts>*.incorrect{animation:p2pShake 520ms var(--p2p-ease) both}
+
+/* feedback panel */
+body.p3p #emqFeedback:not(.hidden),body.p3p #feedback:not(.hidden){animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both}
+
+/* progress bar: travels instead of jumping */
+body.p3p .progress i,body.p3p #emqProgressFill{transition:width var(--p2p-t3) var(--p2p-ease)}
+
+/* score chips: bump and flash whenever a number changes */
+body.p3p .scorebar .chip{transition:transform 160ms var(--p2p-ease),background-color 220ms linear}
+body.p3p .scorebar .chip.p2p-bump{animation:p2pChipBump 620ms var(--p2p-ease) both}
+body.p3p .scorebar .chip.p2p-flash{animation:p2pFlashOk 700ms linear both}
+
+/* results */
+body.p3p #emqResults:not(.hidden),body.p3p #resultsCard:not(.hidden){animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
+body.p3p .bigscore{animation:p2pPop 620ms var(--p2p-ease) both}
+body.p3p #emqReviewList>*,body.p3p #reviewList>*{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*90ms)}
+
+/* every button on this page answers a tap */
+body.p3p button{transition:transform 120ms var(--p2p-ease),filter 120ms var(--p2p-ease)}
+body.p3p button:active{transform:scale(.95);filter:brightness(.94)}
+
+
+/* score numbers roll into place so a change is visible even for 0 -> 1 */
+@keyframes p2pNumRoll{from{transform:translateY(.7em);opacity:0}to{transform:none;opacity:1}}
+body.p3p .p2p-roll{display:inline-block;animation:p2pNumRoll 460ms var(--p2p-ease) both}
+
+/* nav toggles: a button stays lit while the section it opened is open */
+@keyframes p2pOnPop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+body.p3p button.p2p-on{background:#1f5c45!important;color:#fff!important;border-color:#1f5c45!important;
+ box-shadow:0 0 0 2px rgba(31,92,69,.28),0 3px 12px rgba(31,92,69,.35);animation:p2pOnPop 280ms var(--p2p-ease) both}
+body.p3p button.p2p-on:hover{transform:none}
+body.p3p button.p2p-on:active{transform:scale(.95)}
+
+
+/* Part 1: the tab bar is the section switcher, so the open tab stays lit */
+body.p3p .tabs button.active,body.p3p .tabs button[aria-selected="true"]{
+ background:#1f5c45!important;color:#fff!important;border-color:#1f5c45!important;
+ box-shadow:0 0 0 2px rgba(31,92,69,.28),0 3px 12px rgba(31,92,69,.35)}
+body.p3p .tabs button{transition:transform 120ms var(--p2p-ease),background-color 160ms linear,color 160ms linear}
+body.p3p .tabs button:active{transform:scale(.96)}
+
+/* Part 1 study notes and module cards join the same entrance */
+body.p3p .note,body.p3p .revline,body.p3p .source{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
+
+
+/* Part 3: answers, panels, tiles and the tab/filter toggles */
+body.p3p #ansList>*{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*120ms);
+ transition:transform 120ms var(--p2p-ease),background-color 120ms linear,box-shadow 160ms var(--p2p-ease)}
+body.p3p #ansList>*:active{transform:scale(.955);box-shadow:inset 0 0 0 2px rgba(31,92,69,.35)}
+body.p3p #ansList>*.p2p-tapped{animation:p2pTapRing 520ms var(--p2p-ease) both}
+body.p3p #ansList>*.sel,body.p3p #ansList>*.on{animation:p2pPop 520ms var(--p2p-ease) both}
+body.p3p #ansList>*.right{animation:p2pPop 520ms var(--p2p-ease) both}
+body.p3p #ansList>*.wrong{animation:p2pShake 520ms var(--p2p-ease) both}
+
+/* tiles and panels enter in turn */
+body.p3p .tile{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*70ms)}
+body.p3p .panel:not(.hidden){animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
+body.p3p .progress-fill{transition:width var(--p2p-t3) var(--p2p-ease)}
+
+/* the open tab and the chosen filter stay lit */
+body.p3p .tab-btn[aria-selected="true"]{background:#1f5c45!important;color:#fff!important;
+ box-shadow:0 0 0 2px rgba(31,92,69,.28),0 3px 12px rgba(31,92,69,.35)}
+body.p3p .fbtn.on{background:#1f5c45!important;color:#fff!important;border-color:#1f5c45!important;
+ box-shadow:0 0 0 2px rgba(31,92,69,.22)}
+body.p3p .tab-btn,body.p3p .fbtn{transition:transform 120ms var(--p2p-ease),background-color 160ms linear,color 160ms linear}
+body.p3p .tab-btn:active,body.p3p .fbtn:active,body.p3p .tile:active{transform:scale(.96)}
+
+/* Gentler, not off: a phone with "Remove animations" still sees the change. */
+@media (prefers-reduced-motion: reduce){
+ :root{--p2p-rise:12px;--p2p-t2:260ms;--p2p-t3:300ms}
+ body.p3p .opts>*{animation-delay:calc(var(--p2p-i,0)*60ms)}
+ body.p3p #emqGrid>*,body.p3p .grid>*,body.p3p #emqReviewList>*,body.p3p #reviewList>*{animation-delay:calc(var(--p2p-i,0)*40ms)}
+}
