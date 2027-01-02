@@ -130,13 +130,23 @@
       var area=document.getElementById('viva-area'); if(!area) return null;
       var el=document.getElementById('p3-viva-pct');
       if(el && area.contains(el)) return el;
+      /* The tally renders as <span>Viva score: <b>100%</b></span>, so the digits
+         live in the <b> child, not in the label's text node. */
+      var cands=[].slice.call(area.querySelectorAll('span,div,p,li'));
+      for(var i=0;i<cands.length;i++){
+        var s=cands[i];
+        if(/^Viva score/i.test((s.textContent||'').trim())){
+          var b=s.querySelector('b,strong');
+          if(b && /\d+%/.test(b.textContent||'')){ b.id='p3-viva-pct'; return b; }
+        }
+      }
       var w=document.createTreeWalker(area, NodeFilter.SHOW_TEXT, null);
       var n;
       while((n=w.nextNode())){
         var v=n.nodeValue||'';
         if(/Viva score/i.test(v)){
           var m=v.match(/(\d+)%/);
-          if(!m) return null;
+          if(!m) continue;
           try{
             var range=document.createRange();
             range.setStart(n, m.index);
