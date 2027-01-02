@@ -53,6 +53,7 @@ var CSS='#fcOv{position:fixed;inset:0;z-index:99999;background:#f4f6f8;display:f
 +'.fc-zoom-controls{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 6px}'
 +'.fc-zoom-btn{min-height:44px;padding:5px 10px;border:1px solid #0B5394;border-radius:8px;background:#fff;color:#0B5394;font:700 13px system-ui;cursor:pointer}'
 +'.fc-zoom-hint{font:12px/1.35 system-ui;color:#405365}'
++'.fc-img-failed{min-height:180px;background:#fff5f5;border:1px dashed #b42318;color:#b42318;font:600 14px system-ui;padding:18px}'
 +'.fc-dt{font:700 17px/1.3 system-ui;color:#1c2733;margin:12px 2px 2px}'
 +'.fc-ds{font:400 13.5px/1.4 system-ui;color:#5a6572;margin:2px 2px 8px}'
 +'.fc-src{font-size:12.5px;color:#5a6572;margin:8px 2px}'
@@ -189,10 +190,10 @@ var fcDepth=0,fcInPop=false,fcSkip=0;
 function fcActive(){return isOpen()||!!(fcPage&&fcPage.style.display!=='none')}
 function fcCurView(){return isOpen()?ovView:(fcPage&&fcPage.style.display!=='none'?fcView:null)}
 function fcPush(){fcDepth++;try{history.pushState({fcDepth:fcDepth},'',location.href)}catch(e){fcDepth--}}
-function fcUnwind(){if(fcDepth>0){var n=fcDepth;fcDepth=0;fcSkip++;try{history.go(-n)}catch(e){}setTimeout(function(){fcSkip=0},700)}}
+function fcUnwind(){/* never call history.go/back from here: inside the installed wrapper a programmatic back is read as a request to leave the app. We only drop our own bookkeeping and let the phone's own back arrive as a popstate. */fcDepth=0}
 function fcCloseTop(){if(!fcCurView())return false;if(isOpen())close();else deactivate();return true}
-function fcStep(){if(!fcCurView())return false;if(fcCurView().goBack())return true;if(!fcInPop)fcUnwind();return fcCloseTop()}
-function fcBackPress(){if(fcDepth>0){try{history.back();return true}catch(e){}}return fcStep()}
+function fcStep(){if(!fcCurView())return false;if(fcCurView().goBack())return true;return fcCloseTop()}
+function fcBackPress(){return fcStep()}
 function fcCloseViewer(){fcUnwind();close()}
 window.addEventListener('popstate',function(ev){
  if(!fcActive())return;
@@ -362,6 +363,23 @@ function deactivate(){
  if(fcPage)fcPage.style.display='none';
  var me=document.getElementById('fcTabBtn');if(me){me.classList.remove('active','on');me.setAttribute('aria-selected','false')}
 }
+/* The app ships a copy of the manifest through a plain script tag, so a phone that
+   cached it keeps an old chart count. Pull a cache-busted copy once per session and
+   re-render if the library grew. */
+function refreshManifest(){
+ try{
+  var before=(window.FLOW_MANIFEST||[]).length;
+  var s=document.createElement('script');
+  /* always the original site, so a backup or mirror origin cannot keep serving an old library */
+  s.src='https://myg-max.github.io/guidelines/flow/flow-manifest.js?v='+Date.now();
+  s.async=true;
+  s.onload=function(){
+    var after=(window.FLOW_MANIFEST||[]).length;
+    if(after!==before&&typeof fcView!=='undefined'&&fcView){try{fcView.entered='list';fcView.stack=[];fcView.renderList()}catch(e){}}
+  };
+  document.head.appendChild(s);
+ }catch(e){}
+}
 function entryInit(){
  ensureCSS();
  var cont=null,btn=null;
@@ -406,6 +424,37 @@ function init(){
  else entryInit();
  tipInit();
 }
+
+/* Hardware back for the installed wrapper on every surface, not only My Guidelines:
+   while Flow Charts is open it steps inside the section and reports handled. */
+(function(){
+ var old=window.appBack;
+ window.appBack=function(){ if(typeof fcActive==='function'&&fcActive()){ try{ fcStep(); }catch(e){} return true; } return old?old():false; };
+})();
+setTimeout(refreshManifest,1200);
+
+/* A chart image that fails to load leaves a blank white viewport. Retry once with a
+   cache-buster (a phone can cache a failure), and if it still fails say so instead of
+   showing nothing. */
+(function(){
+ document.addEventListener('error',function(ev){
+  var img=ev.target;
+  if(!img||img.tagName!=='IMG')return;
+  var src=img.getAttribute('src')||'';
+  if(src.indexOf('/flow/release/')<0)return;
+  if(img.getAttribute('data-fc-retry')){img.classList.add('fc-img-failed');img.alt='This chart did not load. Tap to try again.';return}
+  img.setAttribute('data-fc-retry','1');
+  img.src=src+(src.indexOf('?')>-1?'&':'?')+'r='+Date.now();
+ },true);
+ document.addEventListener('click',function(ev){
+  var img=ev.target;
+  if(img&&img.tagName==='IMG'&&img.classList.contains('fc-img-failed')){
+   var base=(img.getAttribute('src')||'').split('?')[0];
+   img.classList.remove('fc-img-failed');
+   img.src=base+'?r='+Date.now();
+  }
+ },true);
+})();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.FlowCharts={open:open,close:close,isOpen:isOpen};
 })();
