@@ -14,7 +14,7 @@
     for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--p2p-i', Math.min(i,14));
   }
   function enhance(){
-    ['#emqOptList','#qOpts','#ansList','#emqGrid','.grid','#emqReviewList','#reviewList','#home'].forEach(function(sel){
+    ['#emqOptList','#qOpts','#ansList','#probes','#viva-answer','#viva-mark-row','#emqGrid','.grid','#emqReviewList','#reviewList','#home'].forEach(function(sel){
       var els=document.querySelectorAll(sel);
       for(var i=0;i<els.length;i++) index(els[i]);
     });
@@ -114,7 +114,51 @@
       }
     }
 
-    setInterval(function(){ try{ trackNumbers(); trackQuestion(); }catch(e){} }, 180);
+    var lastVivaQ='', lastVivaScore='';
+    function vivaEls(){
+      var area=document.getElementById('viva-area'); if(!area) return null;
+      var q=area.querySelector('.viva-q');
+      var ans=document.getElementById('viva-answer');
+      var row=document.getElementById('viva-mark-row');
+      var score=[].slice.call(area.querySelectorAll('div,p,span')).filter(function(x){
+        return /^Viva score/i.test((x.textContent||'').trim()) && x.children.length===0;
+      })[0];
+      return {q:q, ans:ans, row:row, score:score};
+    }
+    function trackViva(){
+      var v=vivaEls(); if(!v) return;
+      var qt=v.q?v.q.textContent:'';
+      if(qt && qt!==lastVivaQ){
+        lastVivaQ=qt;
+        var card=v.q.closest('.viva-card');
+        if(card){ card.classList.remove('p2p-in'); void card.offsetWidth; card.classList.add('p2p-in'); }
+        enhance();
+      }
+      if(v.ans && v.ans.classList.contains('open')) index(v.ans);
+      if(v.row && v.row.classList.contains('open')) index(v.row);
+      if(v.score){
+        var st=(v.score.textContent||'').trim();
+        if(lastVivaScore && st!==lastVivaScore) countViva(v.score, lastVivaScore, st);
+        lastVivaScore=st;
+      }
+    }
+    function countViva(el, prev, next){
+      var a=prev.match(/(\d+)%/), b=next.match(/(\d+)%/);
+      el.classList.remove('viva-score-flash'); void el.offsetWidth; el.classList.add('viva-score-flash');
+      setTimeout(function(){el.classList.remove('viva-score-flash')},700);
+      if(!a||!b) return;
+      var from=parseInt(a[1],10), to=parseInt(b[1],10);
+      if(from===to) return;
+      var dur=reduced()?300:650, start=performance.now();
+      var pre=next.slice(0,b.index), post=next.slice(b.index+b[0].length);
+      function step(now){
+        var p=Math.min(1,(now-start)/dur), e=1-Math.pow(1-p,3);
+        el.textContent=pre+Math.round(from+(to-from)*e)+'%'+post;
+        if(p<1) requestAnimationFrame(step); else el.textContent=next;
+      }
+      requestAnimationFrame(step);
+    }
+    setInterval(function(){ try{ trackNumbers(); trackQuestion(); trackViva(); }catch(e){} }, 180);
 
     /* ---- a tap should be felt: ring the option you touched ---- */
     document.addEventListener('pointerdown', function(e){

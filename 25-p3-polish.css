@@ -110,6 +110,24 @@ body.p3p .fbtn.on{background:#1f5c45!important;color:#fff!important;border-color
 body.p3p .tab-btn,body.p3p .fbtn{transition:transform 120ms var(--p2p-ease),background-color 160ms linear,color 160ms linear}
 body.p3p .tab-btn:active,body.p3p .fbtn:active,body.p3p .tile:active{transform:scale(.96)}
 
+
+/* Viva flow: card, revealed answer list, rating row */
+body.p3p .viva-card{animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
+body.p3p .viva-q{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
+body.p3p #viva-answer.open{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
+body.p3p #viva-answer.open>li{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*110ms)}
+body.p3p #viva-answer.open h4{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
+body.p3p #viva-mark-row.open .btn{animation:p2pPop var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*90ms)}
+body.p3p #viva-mark-row.open .btn:active{transform:scale(.95)}
+body.p3p #viva-mark-row.open .btn.correct{border-color:#1f7a4d;box-shadow:0 0 0 2px rgba(31,122,77,.25)}
+body.p3p #viva-reveal:active{transform:scale(.96)}
+body.p3p .viva-score-flash{animation:p2pChipBump 620ms var(--p2p-ease) both;display:inline-block}
+
+/* Station / quiz template */
+body.p3p #answerBox:not(.hidden){animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
+body.p3p #probes>*{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*100ms)}
+body.p3p #scoreTxt{transition:transform 160ms var(--p2p-ease)}
+
 /* Gentler, not off: a phone with "Remove animations" still sees the change. */
 @media (prefers-reduced-motion: reduce){
  :root{--p2p-rise:12px;--p2p-t2:260ms;--p2p-t3:300ms}
