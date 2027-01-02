@@ -114,16 +114,43 @@
       }
     }
 
-    var lastVivaQ='', lastVivaScore='';
+    var lastVivaQ='', lastPct=null, vivaBusy=false;
     function vivaEls(){
       var area=document.getElementById('viva-area'); if(!area) return null;
       var q=area.querySelector('.viva-q');
       var ans=document.getElementById('viva-answer');
       var row=document.getElementById('viva-mark-row');
-      var score=[].slice.call(area.querySelectorAll('*')).filter(function(x){
-        return x.children.length===0 && /^Viva score/i.test((x.textContent||'').trim());
-      })[0];
+      var score=vivaScoreNode();
       return {q:q, ans:ans, row:row, score:score};
+    }
+    /* The viva tally is a bare text node ("Viva score: 100% ..."), so stamp the
+       percentage into a span of our own and count that. Re-stamped if the app
+       rewrites the line on the next mark. */
+    function vivaScoreNode(){
+      var area=document.getElementById('viva-area'); if(!area) return null;
+      var el=document.getElementById('p3-viva-pct');
+      if(el && area.contains(el)) return el;
+      var w=document.createTreeWalker(area, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while((n=w.nextNode())){
+        var v=n.nodeValue||'';
+        if(/Viva score/i.test(v)){
+          var m=v.match(/(\d+)%/);
+          if(!m) return null;
+          try{
+            var range=document.createRange();
+            range.setStart(n, m.index);
+            range.setEnd(n, m.index+m[0].length);
+            var span=document.createElement('span');
+            span.id='p3-viva-pct';
+            span.textContent=m[0];
+            range.deleteContents();
+            range.insertNode(span);
+            return span;
+          }catch(e){ return null; }
+        }
+      }
+      return null;
     }
     function trackViva(){
       var v=vivaEls(); if(!v) return;
@@ -136,25 +163,39 @@
       }
       if(v.ans && v.ans.classList.contains('open')){ var ul=v.ans.querySelector('ul'); if(ul) index(ul); }
       if(v.row && v.row.classList.contains('open')) index(v.row);
-      if(v.score){
-        var st=(v.score.textContent||'').trim();
-        if(lastVivaScore && st!==lastVivaScore) countViva(v.score, lastVivaScore, st);
-        lastVivaScore=st;
+      if(!vivaBusy){
+        var area=document.getElementById('viva-area');
+        var m=area?((area.textContent||'').match(/Viva score:\s*(\d+)%/i)):null;
+        if(m){
+          var pct=parseInt(m[1],10);
+          var span=vivaScoreNode();
+          if(span){
+            if(lastPct!==null && pct!==lastPct){
+              vivaBusy=true;
+              countViva(span, lastPct+'%', pct+'%');
+              setTimeout(function(){ vivaBusy=false; }, reduced()?400:800);
+            }
+            lastPct=pct;
+          }
+        }
       }
     }
     function countViva(el, prev, next){
-      var a=prev.match(/(\d+)%/), b=next.match(/(\d+)%/);
-      el.classList.remove('viva-score-flash'); void el.offsetWidth; el.classList.add('viva-score-flash');
-      setTimeout(function(){el.classList.remove('viva-score-flash')},700);
-      if(!a||!b) return;
-      var from=parseInt(a[1],10), to=parseInt(b[1],10);
-      if(from===to) return;
+      var b=(next||'').match(/(\d+)%/);
+      if(!b) return;
+      var to=parseInt(b[1],10);
+      var a=(prev||'').match(/(\d+)%/);
+      var from=a?parseInt(a[1],10):0;
+      var line=document.getElementById('viva-area');
+      var flashEl=line||el;
+      flashEl.classList.remove('viva-score-flash'); void flashEl.offsetWidth; flashEl.classList.add('viva-score-flash');
+      setTimeout(function(){flashEl.classList.remove('viva-score-flash')},700);
+      if(from===to) { el.textContent=to+'%'; return; }
       var dur=reduced()?300:650, start=performance.now();
-      var pre=next.slice(0,b.index), post=next.slice(b.index+b[0].length);
       function step(now){
         var p=Math.min(1,(now-start)/dur), e=1-Math.pow(1-p,3);
-        el.textContent=pre+Math.round(from+(to-from)*e)+'%'+post;
-        if(p<1) requestAnimationFrame(step); else el.textContent=next;
+        el.textContent=Math.round(from+(to-from)*e)+'%';
+        if(p<1) requestAnimationFrame(step); else el.textContent=to+'%';
       }
       requestAnimationFrame(step);
     }
