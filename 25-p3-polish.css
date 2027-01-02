@@ -115,7 +115,7 @@ body.p3p .tab-btn:active,body.p3p .fbtn:active,body.p3p .tile:active{transform:s
 body.p3p .viva-card{animation:p2pCardIn var(--p2p-t2) var(--p2p-ease) both}
 body.p3p .viva-q{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
 body.p3p #viva-answer.open{animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
-body.p3p #viva-answer.open>li{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*110ms)}
+body.p3p #viva-answer.open ul>li{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*110ms)}
 body.p3p #viva-answer.open h4{animation:p2pFade var(--p2p-t2) var(--p2p-ease) both}
 body.p3p #viva-mark-row.open .btn{animation:p2pPop var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*90ms)}
 body.p3p #viva-mark-row.open .btn:active{transform:scale(.95)}
@@ -124,9 +124,16 @@ body.p3p #viva-reveal:active{transform:scale(.96)}
 body.p3p .viva-score-flash{animation:p2pChipBump 620ms var(--p2p-ease) both;display:inline-block}
 
 /* Station / quiz template */
-body.p3p #answerBox:not(.hidden){animation:p2pFadeUp var(--p2p-t2) var(--p2p-ease) both}
-body.p3p #probes>*{animation:p2pSlideIn var(--p2p-t2) var(--p2p-ease) both;animation-delay:calc(var(--p2p-i,0)*100ms)}
 body.p3p #scoreTxt{transition:transform 160ms var(--p2p-ease)}
+
+body.p3p #viva-answer.open ul>li:nth-child(1){animation-delay:0ms}
+body.p3p #viva-answer.open ul>li:nth-child(2){animation-delay:110ms}
+body.p3p #viva-answer.open ul>li:nth-child(3){animation-delay:220ms}
+body.p3p #viva-answer.open ul>li:nth-child(4){animation-delay:330ms}
+body.p3p #viva-answer.open ul>li:nth-child(5){animation-delay:440ms}
+body.p3p #viva-answer.open ul>li:nth-child(n+6){animation-delay:550ms}
+body.p3p #viva-mark-row.open .btn:nth-child(2){animation-delay:90ms}
+body.p3p #viva-mark-row.open .btn:nth-child(3){animation-delay:180ms}
 
 /* Gentler, not off: a phone with "Remove animations" still sees the change. */
 @media (prefers-reduced-motion: reduce){

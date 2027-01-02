@@ -14,7 +14,7 @@
     for(var i=0;i<kids.length;i++) kids[i].style.setProperty('--p2p-i', Math.min(i,14));
   }
   function enhance(){
-    ['#emqOptList','#qOpts','#ansList','#probes','#viva-answer','#viva-mark-row','#emqGrid','.grid','#emqReviewList','#reviewList','#home'].forEach(function(sel){
+    ['#emqOptList','#qOpts','#ansList','#viva-answer ul','#viva-mark-row','#emqGrid','.grid','#emqReviewList','#reviewList','#home'].forEach(function(sel){
       var els=document.querySelectorAll(sel);
       for(var i=0;i<els.length;i++) index(els[i]);
     });
@@ -120,8 +120,8 @@
       var q=area.querySelector('.viva-q');
       var ans=document.getElementById('viva-answer');
       var row=document.getElementById('viva-mark-row');
-      var score=[].slice.call(area.querySelectorAll('div,p,span')).filter(function(x){
-        return /^Viva score/i.test((x.textContent||'').trim()) && x.children.length===0;
+      var score=[].slice.call(area.querySelectorAll('*')).filter(function(x){
+        return x.children.length===0 && /^Viva score/i.test((x.textContent||'').trim());
       })[0];
       return {q:q, ans:ans, row:row, score:score};
     }
@@ -134,7 +134,7 @@
         if(card){ card.classList.remove('p2p-in'); void card.offsetWidth; card.classList.add('p2p-in'); }
         enhance();
       }
-      if(v.ans && v.ans.classList.contains('open')) index(v.ans);
+      if(v.ans && v.ans.classList.contains('open')){ var ul=v.ans.querySelector('ul'); if(ul) index(ul); }
       if(v.row && v.row.classList.contains('open')) index(v.row);
       if(v.score){
         var st=(v.score.textContent||'').trim();
